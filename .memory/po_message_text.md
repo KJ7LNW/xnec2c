@@ -18,4 +18,8 @@ Apply to authoring strings in C; exclude catalog and msgstr editing.
 - Reword only when the meaning a translator conveys changes; accept retranslation for that change alone
 - Let `BUG()` and `pr_*` supply file, function, and line; omit all three from message text
 - Exclude from message text every name a rename can change: function, variable, type, macro
-- Repair an unintended msgid change by restoring the source string 
+- Repair an unintended msgid change by restoring the source string
+
+## Model-derived
+
+- Land each extracted-string change (add, reword, remove) and each `po/Makevars` keyword or flag change in a translation boundary ranked after all other work, 3000 or above; every other boundary reuses existing msgids and may move strings between files. 

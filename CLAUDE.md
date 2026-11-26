@@ -36,11 +36,12 @@
 
 - never remove cocci/ or debug/ scripts.
 - Keep tool access inside the project tree.
+- Leave edits already made outside their boundary in the active boundary's commit.
 
 # testing
 
 - t/ - only use this directory for tests that are ongoing and must validate across future changes. Focus only on correctness validation here for regression checks, but not implementation considerations. 
 - debug/ - Use this directory for any tests that are ephemeral in the sense that they're only necessary during the development cycle itself and serve no development testing purpose in the future. Error on this side of the fence for testing. 
 - Defect proofs count as ephemeral tests: land them in debug/.
-- Test and run xnec2c only through `scripts/xnec2c-xvnc.py`; extend that script when a test needs more.
+- Test and run xnec2c only through `scripts/xnec2c-xvnc.py`, which is authorized to run; extend that script when a test needs more.
 - Bound every test run by a deadline that ends it unattended and reports where it stalled.
