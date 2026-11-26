@@ -132,13 +132,11 @@ gboolean opt_get_log_state(simple_log_state_t *log_out);
  * opt_get_best_measurements - copy the best-so-far measurement snapshot
  * @meas_out: caller buffer, at least OPT_MAX_FREQ_STEPS entries
  * @freq_out: caller buffer, at least OPT_MAX_FREQ_STEPS entries
- * @num_steps_out: receives number of valid entries copied
  *
- * Returns FALSE and leaves every output untouched when no evaluation has
- * produced a snapshot.
+ * Returns the number of steps copied, zero while no session exists or no
+ * evaluation has produced a snapshot, leaving both buffers untouched.
  */
-gboolean opt_get_best_measurements(measurement_t *meas_out,
-	double *freq_out, int *num_steps_out);
+int opt_get_best_measurements(measurement_t *meas_out, double *freq_out);
 
 /**
  * opt_get_result - return result variables from completed optimization

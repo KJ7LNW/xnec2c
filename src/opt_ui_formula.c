@@ -497,9 +497,13 @@ static gboolean running_best_band(opt_goal_band_t *band)
 {
 	int best_steps;
 
-	if (timer_meas == NULL || timer_freq == NULL
-		|| !opt_get_best_measurements(timer_meas, timer_freq,
-			&best_steps))
+	if (timer_meas == NULL || timer_freq == NULL)
+	{
+		return FALSE;
+	}
+
+	best_steps = opt_get_best_measurements(timer_meas, timer_freq);
+	if (best_steps <= 0)
 	{
 		return FALSE;
 	}
