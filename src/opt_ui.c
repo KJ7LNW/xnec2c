@@ -235,6 +235,10 @@ void opt_ui_init(GtkBuilder *builder)
 		*widget_map[i].ptr = lookup_widget(builder, widget_map[i].id);
 	}
 
+	/* Allocate the best-measurement buffers before any goal row refresh reads them */
+	mem_array_alloc(&timer_meas, OPT_MAX_FREQ_STEPS);
+	mem_array_alloc(&timer_freq, OPT_MAX_FREQ_STEPS);
+
 	/* Build fitness goals grid programmatically into container */
 	build_goals_grid();
 
@@ -279,11 +283,7 @@ void opt_ui_init(GtkBuilder *builder)
 		}
 	}
 
-	/* Pre-allocate buffers for timer-driven best-measurement display */
-	mem_array_alloc(&timer_meas, OPT_MAX_FREQ_STEPS);
-	mem_array_alloc(&timer_freq, OPT_MAX_FREQ_STEPS);
-
-	/* Load saved configuration, then initialize formula display */
+	/* Load saved configuration, then refresh the formula and every readout */
 	opt_file_load();
 
 	/* Sync algorithm widget visibility with current combo selection;
@@ -291,6 +291,7 @@ void opt_ui_init(GtkBuilder *builder)
 	on_algo_changed(GTK_COMBO_BOX(algo_combo), NULL);
 
 	opt_ui_update_formula();
+	opt_ui_update_values();
 }
 
 /*------------------------------------------------------------------------*/
