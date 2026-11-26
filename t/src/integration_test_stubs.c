@@ -248,6 +248,13 @@ isFlagClear(unsigned long long int flag)
   return TRUE;
 }
 
+/* Stub for the redraw hold, which no owner holds in the test */
+gboolean
+intermediate_redraws_suppressed(void)
+{
+  return FALSE;
+}
+
 void
 SetFlag(unsigned long long int flag)
 {

@@ -238,20 +238,10 @@ static inline int dl_feq_eps(double a, double b, double eps) { return fabs(a - b
 /* Signal start of xnec2c */
 #define XNEC2C_START        0x0040000000000000ll
 
-/* Claim suppression of intermediate redraws during frequency loops, one bit
- * per owner: the --optimize option until the optimizer starts, the optimizer
- * output file watcher, the SY optimizer session and SY overrides auto-apply.
- * Each owner sets and clears only its own bit, and intermediate redraws stay
- * suppressed while any claim holds (intermediate_redraws_suppressed). */
-#define SUPPRESS_REDRAWS_OPTIMIZE_OPTION 0x0080000000000000ll
-#define SUPPRESS_REDRAWS_WATCHER         0x0100000000000000ll
-#define SUPPRESS_REDRAWS_SY_OPTIMIZER    0x0400000000000000ll
-#define SUPPRESS_REDRAWS_AUTO_APPLY      0x0800000000000000ll
-#define SUPPRESS_REDRAWS_CLAIMS ( \
-  SUPPRESS_REDRAWS_OPTIMIZE_OPTION | \
-  SUPPRESS_REDRAWS_WATCHER         | \
-  SUPPRESS_REDRAWS_SY_OPTIMIZER    | \
-  SUPPRESS_REDRAWS_AUTO_APPLY )
+/* Mark the --optimize launch pending, from option parsing until the optimizer
+ * starts; the pending launch holds intermediate redraws
+ * (intermediate_redraws_suppressed) */
+#define OPTIMIZE_LAUNCH_PENDING          0x0080000000000000ll
 
 /* SY optimizer evaluation in progress — suppresses inotify reload */
 #define SY_OPTIMIZER_ACTIVE 0x0200000000000000ll
@@ -1971,6 +1961,8 @@ void *Optimizer_Output(void *arg);
 void optimizer_output_start(void);
 void optimizer_output_stop(void);
 int opt_have_files_to_save(void);
+gboolean optimizer_output_active(void);
+gboolean intermediate_redraws_suppressed(void);
 /* freqplots */
 void Plot_Frequency_Data(freqplots_view_t *view, cairo_t *cr);
 void Plots_Window_Killed(void);
@@ -2031,18 +2023,6 @@ void SetFlag(unsigned long long int flag);
 void ClearFlag(unsigned long long int flag);
 void ToggleFlag(unsigned long long int flag);
 void SaveFlag(unsigned long long int *flag, unsigned long long int mask);
-
-/**
- * intermediate_redraws_suppressed - report whether any owner claims
- * suppression of intermediate redraws (SUPPRESS_REDRAWS_CLAIMS)
- *
- * Return: TRUE while any claim holds
- */
-static inline gboolean
-intermediate_redraws_suppressed( void )
-{
-  return( !isFlagClear(SUPPRESS_REDRAWS_CLAIMS) );
-}
 
 void freq_sweep_arm(void);
 void freq_sweep_run_begin(void);

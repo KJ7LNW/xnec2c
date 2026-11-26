@@ -21,6 +21,10 @@
 /* Active optimizer session (one at a time) */
 static opt_session_t *active_session = NULL;
 
+/* Whether an optimizer run is in progress; written on the GTK main thread
+ * and read from any thread through opt_is_running() */
+static _Atomic gboolean opt_running = FALSE;
+
 /*------------------------------------------------------------------------*/
 
 /**
@@ -112,9 +116,9 @@ static void opt_log_callback(const simple_var_t *vars, int num_vars,
  * @_data: unused; the worker posts NULL
  *
  * Posted by the worker as its last act, once its final evaluation ends.
- * Clears running, then fires the completion notifier set at opt_start, so
- * every reader, all on this thread, finds the run in progress until this
- * completion runs, and the notifier finds it ended.
+ * Clears opt_running, then fires the completion notifier set at opt_start,
+ * so every reader finds the run in progress until this completion runs, and
+ * the notifier finds it ended.
  */
 static void opt_session_complete(gpointer _data)
 {
@@ -126,7 +130,7 @@ static void opt_session_complete(gpointer _data)
 		return;
 	}
 
-	active_session->running = FALSE;
+	opt_running = FALSE;
 	active_session->on_complete(NULL);
 }
 
@@ -140,8 +144,6 @@ static void *opt_thread_func(void *arg)
 {
 	opt_session_t *session = (opt_session_t *)arg;
 	double best_fitness;
-
-	SetFlag(SUPPRESS_REDRAWS_SY_OPTIMIZER);
 
 	nec2_eval_init();
 
@@ -168,9 +170,8 @@ static void *opt_thread_func(void *arg)
 	}
 
 	nec2_eval_cleanup();
-	ClearFlag(SUPPRESS_REDRAWS_SY_OPTIMIZER);
 
-	/* End the run on the GTK main thread, the only thread reading running */
+	/* End the run on the GTK main thread, the only thread writing opt_running */
 	g_idle_add_once(opt_session_complete, NULL);
 
 	return NULL;
@@ -182,8 +183,8 @@ static void *opt_thread_func(void *arg)
  * opt_session_free - join the worker thread and release the active session
  *
  * Single source for tearing down active_session: waits for the worker to
- * exit, releases the optimizer, fitness config, simplex step sizes, and the
- * mutex, then frees and clears the session pointer.
+ * exit, ends the run record, releases the optimizer, fitness config, simplex
+ * step sizes, and the mutex, then frees and clears the session pointer.
  */
 static void opt_session_free(void)
 {
@@ -193,6 +194,7 @@ static void opt_session_free(void)
 	}
 
 	pthread_join(active_session->thread, NULL);
+	opt_running = FALSE;
 	simple_free(active_session->simple);
 	fitness_config_free(&active_session->fitness_cfg);
 	if (active_session->simple_cfg.algorithm == OPT_SIMPLEX)
@@ -217,7 +219,7 @@ int opt_start(simple_var_t *vars, int num_vars,
 	opt_session_t *session = NULL;
 	int ret;
 
-	if (active_session != NULL && active_session->running)
+	if (active_session != NULL && opt_running)
 	{
 		pr_err("optimizer already running\n");
 		return -1;
@@ -237,7 +239,6 @@ int opt_start(simple_var_t *vars, int num_vars,
 	mem_new(&session);
 	g_mutex_init(&session->best_lock);
 	fitness_config_copy(&session->fitness_cfg, fitness_cfg);
-	session->running = TRUE;
 	session->on_complete = on_complete;
 	session->best_fitness = INFINITY;
 	session->best_snap_fitness = INFINITY;
@@ -298,10 +299,12 @@ int opt_start(simple_var_t *vars, int num_vars,
 		goto cleanup;
 	}
 
+	/* The run is in progress from its worker's creation until opt_session_complete */
+	opt_running = TRUE;
+
 	return 0;
 
 cleanup:
-	session->running = FALSE;
 	if (algo == OPT_SIMPLEX)
 	{
 		mem_array_free(&session->simple_cfg.opts.simplex.ssize);
@@ -317,7 +320,7 @@ cleanup:
  */
 void opt_cancel(void)
 {
-	if (active_session == NULL || !active_session->running)
+	if (active_session == NULL || !opt_running)
 	{
 		return;
 	}
@@ -349,17 +352,13 @@ void opt_shutdown(void)
 /**
  * opt_is_running - report whether an optimizer run is in progress
  *
- * TRUE from opt_start until the run's completion notifier fires; read and
- * written only on the GTK main thread.
+ * TRUE from the worker's creation in opt_start until the run's completion
+ * or the session teardown clears it; written on the GTK main thread and
+ * readable from any thread.
  */
 gboolean opt_is_running(void)
 {
-	if (active_session == NULL)
-	{
-		return FALSE;
-	}
-
-	return active_session->running;
+	return opt_running;
 }
 
 /*------------------------------------------------------------------------*/

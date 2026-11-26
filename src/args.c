@@ -1004,7 +1004,7 @@ static void apply_version(const usage_entry_t *_entry, char *_arg)
  */
 static void apply_optimize(const usage_entry_t *_entry, char *_arg)
 {
-	SetFlag( SUPPRESS_REDRAWS_OPTIMIZE_OPTION );
+	SetFlag( OPTIMIZE_LAUNCH_PENDING );
 }
 
 /**

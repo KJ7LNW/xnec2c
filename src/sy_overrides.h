@@ -102,6 +102,13 @@ void sy_overrides_apply_suspend(void);
 void sy_overrides_apply_resume(void);
 
 /**
+ * sy_overrides_auto_apply_active - report whether auto-apply is on
+ *
+ * Readable from any thread; auto-apply holds intermediate redraws while on.
+ */
+gboolean sy_overrides_auto_apply_active(void);
+
+/**
  * sy_overrides_apply_pending - run a pending auto-apply once the calculation is idle
  *
  * Posted to the GTK main thread by calculation_idle_announce().

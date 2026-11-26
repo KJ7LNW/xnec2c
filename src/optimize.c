@@ -18,6 +18,8 @@
  */
 
 #include "shared.h"
+#include "optimizers/opt_session.h"
+#include "sy_overrides.h"
 
 /*------------------------------------------------------------------------*/
 
@@ -50,6 +52,22 @@ static optimizer_save_entry_t save_entries[] =
 	{ &rc_config.opt_write_patch_currents, &rc_config.filename_patch_currents,
 	  "-patch-currents.csv", "patch currents", Save_Patch_Currents_CSV },
 	{ NULL, NULL, NULL, NULL, NULL }
+};
+
+static gboolean optimize_launch_pending(void);
+
+/* Owners of the hold on intermediate redraws, each answering from its own
+ * record whether its optimization activity runs: the --optimize launch until
+ * the optimizer starts, the optimizer output file watcher, the SY optimizer
+ * session and SY overrides auto-apply.  Every row reads from any thread, and
+ * the list ends at NULL. */
+static gboolean (*const redraw_hold_owners[])(void) =
+{
+	optimize_launch_pending,
+	optimizer_output_active,
+	opt_is_running,
+	sy_overrides_auto_apply_active,
+	NULL
 };
 
 int opt_have_files_to_save(void)
@@ -93,6 +111,42 @@ void Write_Optimizer_Data( void )
 	g_rec_mutex_unlock(&freq_data_lock);
 }
 
+/*------------------------------------------------------------------------*/
+
+/**
+ * optimize_launch_pending - report whether the --optimize launch is pending
+ *
+ * Gives the launch its row in redraw_hold_owners[], whose rows share one
+ * signature: TRUE from option parsing until opt_start_optimizer_thread()
+ * starts the optimizer.
+ */
+static gboolean
+optimize_launch_pending(void)
+{
+	return isFlagSet(OPTIMIZE_LAUNCH_PENDING);
+}
+
+/*------------------------------------------------------------------------*/
+
+/**
+ * intermediate_redraws_suppressed - report whether an optimization holds intermediate redraws
+ *
+ * Asks each owner in redraw_hold_owners[] whether its activity runs, reading
+ * only records each owner keeps readable from any thread.
+ *
+ * Return: TRUE while any owner's activity runs
+ */
+gboolean
+intermediate_redraws_suppressed(void)
+{
+	gboolean held = FALSE;
+
+	for (int idx = 0; !held && (redraw_hold_owners[idx] != NULL); idx++)
+		held = redraw_hold_owners[idx]();
+
+	return held;
+}
+
 
 // If inotify was not detected then create stubs:
 #ifndef HAVE_INOTIFY
@@ -100,6 +154,7 @@ void Write_Optimizer_Data( void )
 void *Optimizer_Output( void *arg ) { pr_err("xnec2c was built without inotify.\n"); return NULL; }
 void optimizer_output_start( void ) { }
 void optimizer_output_stop( void ) { }
+gboolean optimizer_output_active( void ) { return FALSE; }
 
 // Otherwise, normal optimize code:
 #else
@@ -116,8 +171,8 @@ static const char *watch_extensions[] = { ".nec", ".sy", NULL };
 
 /* External optimizer watcher thread handle and its private run flag.  The flag
  * is the watcher's sole control: optimizer_output_stop() clears it and joins.
- * The watcher holds the SUPPRESS_REDRAWS_WATCHER claim while it runs: start
- * sets it, stop clears it, so the claim tracks the active optimization. */
+ * The flag also answers optimizer_output_active(), so the watcher holds
+ * intermediate redraws while it runs. */
 static pthread_t optimizer_output_thread;
 static _Atomic gboolean optimizer_output_running = FALSE;
 
@@ -127,9 +182,8 @@ static int optimizer_output_wakefd = -1;
 
 /* optimizer_output_release()
  *
- * Closes the wake eventfd, resets its handle, and releases the watcher's
- * redraw-suppression claim.  Called by stop(), the start() thread-create
- * failure path, and the watcher's own pre-loop abort.
+ * Closes the wake eventfd and resets its handle.  Called by stop(), the
+ * start() thread-create failure path, and the watcher's own pre-loop abort.
  */
 static void
 optimizer_output_release( void )
@@ -137,7 +191,20 @@ optimizer_output_release( void )
   if( optimizer_output_wakefd >= 0 )
     close( optimizer_output_wakefd );
   optimizer_output_wakefd = -1;
-  ClearFlag( SUPPRESS_REDRAWS_WATCHER );
+}
+
+/*------------------------------------------------------------------------*/
+
+/* optimizer_output_active()
+ *
+ * Reports whether the file watcher runs, from optimizer_output_start() until
+ * optimizer_output_stop() or the watcher's own abort clears its run flag.
+ * Readable from any thread.
+ */
+  gboolean
+optimizer_output_active( void )
+{
+  return( optimizer_output_running );
 }
 
 /* Derive companion filename by replacing extension
@@ -517,13 +584,11 @@ optimizer_output_start( void )
     return;
 
   optimizer_output_running = TRUE;
-  SetFlag( SUPPRESS_REDRAWS_WATCHER );
 
   optimizer_output_wakefd = eventfd( 0, EFD_CLOEXEC );
   if( optimizer_output_wakefd == -1 )
   {
     optimizer_output_running = FALSE;
-    ClearFlag( SUPPRESS_REDRAWS_WATCHER );
     pr_err("failed to create optimizer wake eventfd\n");
     perror( "eventfd()" );
     exit( -1 );

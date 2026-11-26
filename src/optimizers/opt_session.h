@@ -54,7 +54,6 @@ typedef struct
 	double           freq[OPT_MAX_FREQ_STEPS];   /**< Per-step frequencies */
 	int              num_steps;                  /**< Actual step count */
 	pthread_t        thread;                     /**< Worker thread handle */
-	gboolean         running;                    /**< Run in progress; GTK thread only */
 
 	/* Published by the optimizer thread under best_lock once per iteration,
 	 * copied by the GTK main thread through opt_get_best_fitness and
@@ -74,7 +73,7 @@ typedef struct
 	gboolean         has_best_meas;              /**< TRUE after first best */
 
 	/* Generic completion notifier fired on the main thread once the worker's
-	 * final evaluation ends and running is cleared; set once at opt_start,
+	 * final evaluation ends and the run is marked ended; set once at opt_start,
 	 * immutable thereafter, carries no quit meaning. */
 	GSourceOnceFunc  on_complete;
 } opt_session_t;
@@ -112,8 +111,9 @@ void opt_shutdown(void);
 /**
  * opt_is_running - report whether an optimizer run is in progress
  *
- * TRUE from opt_start until the run's completion notifier fires; read and
- * written only on the GTK main thread.
+ * TRUE from the worker's creation in opt_start until the run's completion
+ * or the session teardown clears it; written on the GTK main thread and
+ * readable from any thread.
  */
 gboolean opt_is_running(void);
 

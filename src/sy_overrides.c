@@ -87,7 +87,7 @@ static gboolean dirty = FALSE;
 
 /* Auto-apply state */
 static guint debounce_timer_id = 0;
-static gboolean auto_apply_enabled = FALSE;
+static _Atomic gboolean auto_apply_enabled = FALSE;
 static gboolean pending_apply = FALSE;
 static guint last_applied_hash = 0;
 static GtkWidget *busy_spinner = NULL;
@@ -683,14 +683,26 @@ apply_widgets_sync(void)
 /*------------------------------------------------------------------------*/
 
 /**
- * auto_apply_end - end auto-apply: its state, its activity and its redraw-suppression claim
+ * auto_apply_end - end auto-apply: its state and its activity
  */
 static void
 auto_apply_end(void)
 {
   auto_apply_enabled = FALSE;
   auto_apply_cancel();
-  ClearFlag( SUPPRESS_REDRAWS_AUTO_APPLY );
+}
+
+/*------------------------------------------------------------------------*/
+
+/**
+ * sy_overrides_auto_apply_active - report whether auto-apply is on
+ *
+ * Readable from any thread; auto-apply holds intermediate redraws while on.
+ */
+gboolean
+sy_overrides_auto_apply_active(void)
+{
+  return( auto_apply_enabled );
 }
 
 /*------------------------------------------------------------------------*/
@@ -705,7 +717,6 @@ on_auto_apply_toggled(GtkToggleButton *button, gpointer user_data)
 
   if( auto_apply_enabled )
   {
-    SetFlag( SUPPRESS_REDRAWS_AUTO_APPLY );
     try_auto_apply();
   }
   else

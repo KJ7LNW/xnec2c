@@ -948,7 +948,7 @@ freq_step_update_ui_idle( gpointer p )
   return G_SOURCE_REMOVE;
 }
 
-/* Idle wrapper: terminal step — draws forced through SUPPRESS gate.
+/* Idle wrapper: terminal step — draws forced past the redraw suppression gate.
  * Do not flush GTK events here — _callback_g_idle_add_once flushes
  * after we return for sync paths; flushing here would process arbitrary
  * idle sources (e.g. eval_apply_and_reload) and deadlock on pthread_join. */

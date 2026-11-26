@@ -41,7 +41,7 @@ static pid_t child_pid = (pid_t)(-1);
  * opt_start_optimizer_thread - start the optimizer the --optimize option requested
  *
  * Checks the optimizer output menu item, whose handler starts the file
- * watcher, then releases the option's claim on redraw suppression.
+ * watcher, then ends the pending launch.
  */
 static gint opt_start_optimizer_thread(void)
 {
@@ -50,8 +50,8 @@ static gint opt_start_optimizer_thread(void)
 	w = Builder_Get_Object(main_window_builder, "optimizer_output");
 	gtk_check_menu_item_set_active( GTK_CHECK_MENU_ITEM(w), TRUE);
 
-	/* Release the option's claim; a watcher the menu item started holds its own */
-	ClearFlag( SUPPRESS_REDRAWS_OPTIMIZE_OPTION );
+	/* End the pending launch; a watcher the menu item started holds redraws itself */
+	ClearFlag( OPTIMIZE_LAUNCH_PENDING );
 
 	return FALSE;
 }
@@ -127,7 +127,7 @@ main (int argc, char *argv[])
   /* Process command line options */
   args_parse(argc, argv);
 
-  if (rc_config.batch_mode && isFlagSet(SUPPRESS_REDRAWS_OPTIMIZE_OPTION))
+  if (rc_config.batch_mode && isFlagSet(OPTIMIZE_LAUNCH_PENDING))
   {
 	  pr_crit("--batch and --optimize are mutual exclusive.\n");
 	  exit(1);
@@ -357,7 +357,7 @@ main (int argc, char *argv[])
 
   init_mathlib_menu();
 
-  if (isFlagSet(SUPPRESS_REDRAWS_OPTIMIZE_OPTION))
+  if (isFlagSet(OPTIMIZE_LAUNCH_PENDING))
 	  g_idle_add_once((GSourceOnceFunc)opt_start_optimizer_thread, NULL);
 
   gtk_main ();
