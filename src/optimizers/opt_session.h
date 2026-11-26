@@ -56,15 +56,14 @@ typedef struct
 	pthread_t        thread;                     /**< Worker thread handle */
 
 	/* Published by the optimizer thread under best_lock once per iteration,
-	 * copied by the GTK main thread through opt_get_best_fitness and
-	 * opt_get_log_state. */
-	double           best_fitness;               /**< Best fitness found */
+	 * copied by the GTK main thread through opt_get_log_state. */
 	simple_log_state_t last_log;                 /**< Most recent log state */
 	gboolean         has_log;                    /**< TRUE after first log */
 
-	/* Snapshot of measurements from the best evaluation so far.
-	 * Written by optimizer thread under best_lock, copied by the GTK
-	 * main thread through opt_get_best_measurements. */
+	/* Snapshot of measurements from the best evaluation so far, and its
+	 * fitness, the least of every evaluation in the run.  Written by
+	 * optimizer thread under best_lock, copied by the GTK main thread
+	 * through opt_get_best_measurements and opt_get_best_fitness. */
 	measurement_t    best_meas[OPT_MAX_FREQ_STEPS]; /**< Best meas snapshot */
 	double           best_freq[OPT_MAX_FREQ_STEPS]; /**< Best freq snapshot */
 	int              best_num_steps;             /**< Steps in best snapshot; 0 until one exists */

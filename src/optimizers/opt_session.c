@@ -57,9 +57,8 @@ static double opt_fitness_callback(const simple_var_t *vars, int num_vars,
 		session->meas, steps, session->freq);
 
 	/* Snapshot measurements when this evaluation improves on the
-	 * best snapshot seen so far.  Uses best_snap_fitness rather
-	 * than best_fitness which is only updated by the log callback
-	 * once per iteration and would allow worse evals to overwrite. */
+	 * best snapshot seen so far, whose fitness is then the least of
+	 * every evaluation in the run. */
 	if (fitness < session->best_snap_fitness)
 	{
 		g_mutex_lock(&session->best_lock);
@@ -95,7 +94,6 @@ static void opt_log_callback(const simple_var_t *vars, int num_vars,
 	/* Publish the iteration under best_lock, through which the GTK main
 	 * thread copies it */
 	g_mutex_lock(&session->best_lock);
-	session->best_fitness = state->best_minima;
 	session->last_log = *state;
 	session->has_log = TRUE;
 	g_mutex_unlock(&session->best_lock);
@@ -147,10 +145,6 @@ static void *opt_thread_func(void *arg)
 	nec2_eval_init();
 
 	best_fitness = simple_optimize(session->simple);
-
-	g_mutex_lock(&session->best_lock);
-	session->best_fitness = best_fitness;
-	g_mutex_unlock(&session->best_lock);
 
 	pr_notice("opt: optimization complete, best fitness: %.6g\n",
 		best_fitness);
@@ -239,7 +233,6 @@ int opt_start(simple_var_t *vars, int num_vars,
 	g_mutex_init(&session->best_lock);
 	fitness_config_copy(&session->fitness_cfg, fitness_cfg);
 	session->on_complete = on_complete;
-	session->best_fitness = INFINITY;
 	session->best_snap_fitness = INFINITY;
 
 	/* Configure simple optimizer */
@@ -369,7 +362,7 @@ gboolean opt_is_running(void)
  */
 double opt_get_best_fitness(void)
 {
-	double best_fitness;
+	double best_snap_fitness;
 
 	if (active_session == NULL)
 	{
@@ -377,10 +370,10 @@ double opt_get_best_fitness(void)
 	}
 
 	g_mutex_lock(&active_session->best_lock);
-	best_fitness = active_session->best_fitness;
+	best_snap_fitness = active_session->best_snap_fitness;
 	g_mutex_unlock(&active_session->best_lock);
 
-	return best_fitness;
+	return best_snap_fitness;
 }
 
 /*------------------------------------------------------------------------*/
