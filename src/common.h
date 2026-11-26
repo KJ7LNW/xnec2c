@@ -1892,6 +1892,7 @@ gboolean readmn(char *mn, int *i1, int *i2, int *i3, int *i4, double *f1, double
 gboolean readgm(char *gm, int *i1, int *i2, double *x1, double *y1, double *z1, double *x2, double *y2, double *z2, double *rad);
 /* input_open.c */
 gboolean Open_Input_File(gpointer udata);
+gboolean input_model_ready(void);
 /* interface.c */
 GtkWidget *Builder_Get_Object(GtkBuilder *builder, const gchar *name);
 GtkWidget *create_main_window(GtkBuilder **builder);

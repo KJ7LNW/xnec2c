@@ -506,6 +506,7 @@ List_Comments( void )
 {
   GtkTreeIter iter;
   gboolean ret;
+  gboolean eof = FALSE;
   GtkTreeSelection *selection =
     gtk_tree_view_get_selection( cmnt_treeview );
 
@@ -516,14 +517,19 @@ List_Comments( void )
   ret = gtk_tree_model_get_iter_first(
       GTK_TREE_MODEL(cmnt_store), &iter );
 
-  /* Keep reading till the CE card */
+  /* Keep reading till the CE card or the end of the file */
   do
   {
-    /* Read a line from input file */
+    /* Read a line from input file; the end of the file appends no row
+     * and ends the listing */
     if( Load_Line(line_buf, input_fp) == EOF )
+    {
       Stop( ERR_OK, _("List_Comments():\n"
             "Error reading input file\n"
             "Unexpected EOF (End of File)") );
+      eof = TRUE;
+      continue;
+    }
 
     /* Check for short or missing CM or CE and fix */
     if( strlen(line_buf) < 2 )
@@ -554,7 +560,7 @@ List_Comments( void )
         GTK_TREE_MODEL(cmnt_store), &iter);
 
   } /* do */
-  while( strcmp(ain, "CE") != 0 );
+  while( !eof && (strcmp(ain, "CE") != 0) );
 
   /* Select the first row */
   ret = gtk_tree_model_get_iter_first(

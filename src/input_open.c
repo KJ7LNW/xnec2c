@@ -25,8 +25,24 @@
 #include "shared.h"
 #include "window_lifecycle.h"
 
+/* Set from a failed load until the next load starts; static storage starts
+ * it clear */
+static gboolean input_failed;
+
 /* Forward declaration — full sy_overrides.h conflicts with openblas via gsl */
 extern void sy_overrides_close_if_empty(void);
+
+/**
+ * input_model_ready() - Report whether the loaded model may be drawn or exported
+ *
+ * Return: FALSE while a load runs and after a load failed, until the next
+ * load starts; TRUE otherwise, including before the first load.
+ */
+  gboolean
+input_model_ready( void )
+{
+  return( isFlagClear(INPUT_PENDING) && !input_failed );
+}
 
 /* Open_Input_File()
  *
@@ -50,6 +66,9 @@ Open_Input_File( gpointer arg )
    * waiting for Stop_Frequency_Loop() and deadlock. */
   SetFlag( INPUT_PENDING );
 
+  /* End the previous failure; INPUT_PENDING blocks draws until this load ends */
+  input_failed = FALSE;
+
   /* Invalidate freq loop preconditions before Stop_Frequency_Loop so that
    * the GTK event flush inside Stop_Frequency_Loop cannot re-entrantly
    * start a new freq loop via Start_Frequency_Loop_Greenline.  The
@@ -72,7 +91,11 @@ Open_Input_File( gpointer arg )
 
   /* Open NEC2 input file */
   if( strlen(rc_config.input_file) == 0 )
+  {
+    input_failed = TRUE;
+    ClearFlag( INPUT_PENDING );
     return( FALSE );
+  }
 
   /* Hold freq_data_lock across data reset and reallocation so draw
    * handlers (which may fire during g_idle_add_once_sync flush loops)
@@ -83,10 +106,9 @@ Open_Input_File( gpointer arg )
 
   mem_array_free(&freqplots_main_view()->fr_plots);
 
-  Open_File( &input_fp, rc_config.input_file, "r");
-
-  /* Read input file, record failures */
-  ok = Read_Comments() && Read_Geometry() && Read_Commands();
+  /* Read input file, record failures; a file that fails to open is not parsed */
+  ok = Open_File( &input_fp, rc_config.input_file, "r") &&
+    Read_Comments() && Read_Geometry() && Read_Commands();
 
   /* Zero validity flags and invalidate the result set under lock so draw
    * and save handlers cannot observe stale fstep=1 paired with
@@ -119,6 +141,11 @@ Open_Input_File( gpointer arg )
         Nec2_Input_File_Treeview( NEC2_EDITOR_CLEAR );
     }
 
+    /* Release the load once the editor listing is done, so a later save,
+     * open, revert or file change loads the deck again; draws stay blocked
+     * until a load succeeds */
+    input_failed = TRUE;
+    ClearFlag( INPUT_PENDING );
     return( FALSE );
   } /* if( !ok ) */
 

@@ -1108,8 +1108,8 @@ on_freqplots_drawingarea_draw(
   if( view == NULL )
     return( FALSE );
 
-  /* No redraws if new input pending */
-  if( isFlagSet(INPUT_PENDING) )
+  /* No redraws while a load runs or after it failed */
+  if( !input_model_ready() )
     return( FALSE );
 
   /* Draw the frequency dependent data plots */
@@ -2188,7 +2188,7 @@ on_nec2_revert_clicked(
 {
   /* Open NEC2 input file */
   if( strlen(rc_config.input_file) == 0 ) return;
-  Open_File( &input_fp, rc_config.input_file, "r" );
+  if( !Open_File( &input_fp, rc_config.input_file, "r" ) ) return;
   Nec2_Input_File_Treeview( NEC2_EDITOR_REVERT );
 }
 

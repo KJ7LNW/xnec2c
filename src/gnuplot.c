@@ -497,8 +497,8 @@ Save_Struct_Gnuplot_Data( char *filename )
     return;
   setlocale(LC_NUMERIC, "C");
 
-  /* Output if patch segs and no new input pending */
-  if( data.m && isFlagClear(INPUT_PENDING) )
+  /* Output if patch segs and the loaded model is ready */
+  if( data.m && input_model_ready() )
   {
     int idx;
 
@@ -530,10 +530,10 @@ Save_Struct_Gnuplot_Data( char *filename )
     } /* for( idx = 0; idx < data.m; idx++ ) */
 
     fprintf( fp, "\n\n" );
-  } /* if( data.m && isFlagSet(INPUT_PENDING) ) */
+  } /* if( data.m && input_model_ready() ) */
 
-  /* Output if wire segs and no new input pending */
-  if( data.n && isFlagClear(INPUT_PENDING) )
+  /* Output if wire segs and the loaded model is ready */
+  if( data.n && input_model_ready() )
   {
     int idx;
 
@@ -563,7 +563,7 @@ Save_Struct_Gnuplot_Data( char *filename )
         fprintf( fp, "\n\n" );
 
     } /* for( idx = 1; idx < data.n; idx++ ) */
-  } /* if( data.n && isFlagSet(INPUT_PENDING) ) */
+  } /* if( data.n && input_model_ready() ) */
 
   setlocale(LC_NUMERIC, orig_numeric_locale);
   fclose( fp );

@@ -145,7 +145,7 @@ Child_Input_File( void )
 
   /* Open NEC2 input file */
   if( strlen(rc_config.input_file) == 0 ) return;
-  Open_File( &input_fp, rc_config.input_file, "r" );
+  if( !Open_File( &input_fp, rc_config.input_file, "r" ) ) return;
 
   /* Read input file */
   ClearFlag( ALL_FLAGS );

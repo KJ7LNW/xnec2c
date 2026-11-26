@@ -159,7 +159,7 @@ render_check(view_type_t view_type)
     .mode = RENDER_MODE_NONE, .fstep = -1, .message = NULL,
     .overlay_active = FALSE };
 
-  if( isFlagSet(INPUT_PENDING) )
+  if( !input_model_ready() )
   {
     result.status = RENDER_NO_GEOMETRY;
     result.message = STATUS_MSG_OPEN_FILE;

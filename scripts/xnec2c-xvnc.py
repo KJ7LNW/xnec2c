@@ -1,10 +1,11 @@
 #!/usr/bin/env python3.11
-"""Run the in-tree xnec2c on a private Xvnc display that closes when xnec2c exits.
+"""Run the in-tree xnec2c, or each run of a test suite, on a private Xvnc display that closes when the run exits.
 
 Xvnc listens on no network port; a VNC viewer attaches through a socket in the run directory.
 """
 
 import argparse
+import importlib.util
 import os
 from pathlib import Path
 import signal
@@ -101,19 +102,49 @@ def run_on_display(run_dir: Path, glx: bool, egl_vendor: Path | None, command: l
     return status
 
 
+def run_suite(suite: Path, run_dir: Path, glx: bool, egl_vendor: Path | None, suite_args: list[str]) -> int:
+    """Run the test suite a Python file defines and return its exit status.
+
+    The file's run_suite(launch, xnec2c, run_dir, suite_args) calls launch(case_dir, command) once per run; each launch
+    runs its command on its own private display with this run's GL options.
+    """
+    spec = importlib.util.spec_from_file_location(suite.stem, suite)
+    module = importlib.util.module_from_spec(spec)
+
+    # Register the module before running it, as import does, so code looking its module up by name finds it
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+
+    def launch(case_dir: Path, command: list[str]) -> int:
+        """Run one command of the suite on a private display homed in its case directory."""
+        return run_on_display(case_dir, glx, egl_vendor, command)
+
+    return module.run_suite(launch, XNEC2C, run_dir, suite_args)
+
+
 def main() -> int:
-    """Parse the options, run xnec2c on a private display, and return its exit status."""
+    """Parse the options, run xnec2c or a test suite on private displays, and return the exit status."""
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("-r", "--run-dir", type=Path, required=True,
-                        help=f"directory for {DISPLAY_LOG}, {VIEWER_SOCKET}, and the app's home; created when absent")
+                        help=f"directory for {DISPLAY_LOG}, {VIEWER_SOCKET}, and the app's home, or with --suite the "
+                             "parent of each run's directory; created when absent")
     parser.add_argument("-G", "--no-glx", dest="glx", action="store_false",
                         help="start the display without GLX, so OpenGL is unavailable")
     parser.add_argument("-E", "--egl-vendor", type=Path, help="glvnd EGL vendor manifest for xnec2c, eg Mesa's")
-    parser.add_argument("app_args", nargs="*", metavar="XNEC2C_ARG", help="xnec2c options, after --")
+    parser.add_argument("-S", "--suite", type=Path,
+                        help="Python file whose run_suite() runs a test suite, each xnec2c run on its own display")
+    parser.add_argument("app_args", nargs="*", metavar="XNEC2C_ARG",
+                        help="xnec2c options, or the suite's options with --suite, after --")
     args = parser.parse_args()
     if args.egl_vendor is not None and not args.egl_vendor.is_file():
         parser.error(f"--egl-vendor {args.egl_vendor}: no such manifest file")
-    return run_on_display(args.run_dir, args.glx, args.egl_vendor, [str(XNEC2C), *args.app_args])
+    if args.suite is not None and not args.suite.is_file():
+        parser.error(f"--suite {args.suite}: no such file")
+    if args.suite is None:
+        status = run_on_display(args.run_dir, args.glx, args.egl_vendor, [str(XNEC2C), *args.app_args])
+    else:
+        status = run_suite(args.suite, args.run_dir, args.glx, args.egl_vendor, args.app_args)
+    return status
 
 
 if __name__ == "__main__":
