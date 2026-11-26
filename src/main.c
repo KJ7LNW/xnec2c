@@ -96,7 +96,6 @@ main (int argc, char *argv[])
   sigaction( SIGFPE,  &sa_new, NULL );
   sigaction( SIGTERM, &sa_new, NULL );
   sigaction( SIGABRT, &sa_new, NULL );
-  sigaction( SIGCHLD, &sa_new, NULL );
 
   /* Use the non-fatal initializer so informational options such as
    * --help and --version remain usable without a display (e.g. when
