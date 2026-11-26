@@ -2206,8 +2206,9 @@ freq_loop_begin( int scan_lo )
 /**
  * freq_loop_complete - publish frequency-loop driver completion
  *
- * Clear the running state after either driver finishes.  A successful batch
- * sweep posts its capture-and-quit endpoint to the GTK main thread.
+ * Clear the running state after either driver finishes, then announce that
+ * the calculation may be idle.  A successful batch sweep posts its
+ * capture-and-quit endpoint to the GTK main thread.
  */
 static void
 freq_loop_complete( void )
@@ -2243,6 +2244,7 @@ freq_loop_complete( void )
   freq_sweep_run_end();
 
   freq_sweep_controls_refresh();
+  calculation_idle_announce();
 }
 
 /*-----------------------------------------------------------------------*/
@@ -2503,6 +2505,7 @@ Stop_Frequency_Loop( void )
   }
 
   freq_sweep_controls_refresh();
+  calculation_idle_announce();
 } /* Stop_Frequency_Loop() */
 
 /**

@@ -108,7 +108,6 @@ static guint compute_override_hash(void);
 static void apply_overrides_to_symbols(void);
 static void try_auto_apply(void);
 static gboolean debounce_expired(gpointer user_data);
-static gboolean check_pending_apply(gpointer user_data);
 static void on_auto_apply_toggled(GtkToggleButton *button, gpointer user_data);
 static void on_override_value_changed(GtkWidget *widget, gpointer user_data);
 static gboolean on_override_entry_focus_out(GtkWidget *widget, GdkEvent *event, gpointer user_data);
@@ -530,6 +529,7 @@ try_auto_apply(void)
 
   if( is_calculation_busy() )
   {
+    /* sy_overrides_apply_pending() runs the apply once the calculation is idle */
     pending_apply = TRUE;
     if( busy_spinner != NULL )
     {
@@ -540,7 +540,6 @@ try_auto_apply(void)
     {
       /* Spinner not available */
     }
-    g_idle_add(check_pending_apply, NULL);
     return;
   }
   else
@@ -571,17 +570,22 @@ debounce_expired(gpointer user_data)
 
 /*------------------------------------------------------------------------*/
 
-/* Check if pending apply can proceed */
-static gboolean
-check_pending_apply(gpointer user_data)
+/**
+ * sy_overrides_apply_pending - run a pending auto-apply once the calculation is idle
+ *
+ * Runs on the GTK main thread as the idle source calculation_idle_announce()
+ * posts at each edge that can end a busy calculation.  An announcement that
+ * arrives while a load or sweep still runs leaves the apply pending for the
+ * next edge.
+ */
+void
+sy_overrides_apply_pending(void)
 {
-  (void)user_data;
-
   if( !pending_apply )
-    return G_SOURCE_REMOVE;
+    return;
 
   if( is_calculation_busy() )
-    return G_SOURCE_CONTINUE;
+    return;
 
   pending_apply = FALSE;
 
@@ -596,8 +600,6 @@ check_pending_apply(gpointer user_data)
   }
 
   try_auto_apply();
-
-  return G_SOURCE_REMOVE;
 }
 
 /*------------------------------------------------------------------------*/

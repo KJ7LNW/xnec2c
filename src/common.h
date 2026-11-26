@@ -1894,6 +1894,7 @@ gboolean readgm(char *gm, int *i1, int *i2, double *x1, double *y1, double *z1, 
 gboolean Open_Input_File(gpointer udata);
 gboolean input_model_ready(void);
 gboolean is_calculation_busy(void);
+void calculation_idle_announce(void);
 /* interface.c */
 GtkWidget *Builder_Get_Object(GtkBuilder *builder, const gchar *name);
 GtkWidget *create_main_window(GtkBuilder **builder);

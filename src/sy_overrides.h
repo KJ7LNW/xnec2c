@@ -93,4 +93,11 @@ void sy_overrides_set_opt_results(const simple_var_t *vars, int num_vars);
  */
 void sy_overrides_set_apply_enabled(gboolean enabled);
 
+/**
+ * sy_overrides_apply_pending - run a pending auto-apply once the calculation is idle
+ *
+ * Posted to the GTK main thread by calculation_idle_announce().
+ */
+void sy_overrides_apply_pending(void);
+
 #endif

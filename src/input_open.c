@@ -23,14 +23,12 @@
 #include "fork.h"
 #include "nec2_model.h"
 #include "shared.h"
+#include "sy_overrides.h"
 #include "window_lifecycle.h"
 
 /* Set from a failed load until the next load starts; static storage starts
  * it clear */
 static gboolean input_failed;
-
-/* Forward declaration — full sy_overrides.h conflicts with openblas via gsl */
-extern void sy_overrides_close_if_empty(void);
 
 /**
  * input_model_ready() - Report whether the loaded model may be drawn or exported
@@ -54,6 +52,35 @@ input_model_ready( void )
 is_calculation_busy( void )
 {
   return( isFlagSet(INPUT_PENDING) || freq_sweep_active() || freq_sweep_armed() );
+}
+
+/**
+ * calculation_idle_announce() - Post the work waiting for an idle calculation
+ *
+ * Callable from any thread.  Each edge that can end a busy calculation calls
+ * this: each exit of Open_Input_File() that releases its load, and every
+ * retirement of the frequency sweep.  The waiting work runs on the GTK main
+ * thread and rechecks is_calculation_busy() itself, so an announcement made
+ * while a load or sweep still runs leaves it waiting for the next edge.
+ */
+  void
+calculation_idle_announce( void )
+{
+  g_idle_add_once( (GSourceOnceFunc)sy_overrides_apply_pending, NULL );
+}
+
+/**
+ * input_load_release_failed() - End a load that read no model
+ *
+ * Draws stay blocked until a load succeeds, while the released INPUT_PENDING
+ * lets a later save, open, revert or file change load the deck again.
+ */
+  static void
+input_load_release_failed( void )
+{
+  input_failed = TRUE;
+  ClearFlag( INPUT_PENDING );
+  calculation_idle_announce();
 }
 
 /* Open_Input_File()
@@ -104,8 +131,7 @@ Open_Input_File( gpointer arg )
   /* Open NEC2 input file */
   if( strlen(rc_config.input_file) == 0 )
   {
-    input_failed = TRUE;
-    ClearFlag( INPUT_PENDING );
+    input_load_release_failed();
     return( FALSE );
   }
 
@@ -153,11 +179,8 @@ Open_Input_File( gpointer arg )
         Nec2_Input_File_Treeview( NEC2_EDITOR_CLEAR );
     }
 
-    /* Release the load once the editor listing is done, so a later save,
-     * open, revert or file change loads the deck again; draws stay blocked
-     * until a load succeeds */
-    input_failed = TRUE;
-    ClearFlag( INPUT_PENDING );
+    /* Release the load once the editor listing is done */
+    input_load_release_failed();
     return( FALSE );
   } /* if( !ok ) */
 
@@ -350,6 +373,9 @@ Open_Input_File( gpointer arg )
 
   /* Close symbol overrides window if no symbols defined */
   sy_overrides_close_if_empty();
+
+  /* A load that started no sweep leaves the calculation idle */
+  calculation_idle_announce();
 
   return( FALSE );
 } /* Open_Input_File() */
