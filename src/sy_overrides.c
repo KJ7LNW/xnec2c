@@ -511,11 +511,31 @@ sy_overrides_save_state(void)
 
 /*------------------------------------------------------------------------*/
 
+/**
+ * apply_overrides_and_reload - apply the overrides, record them as applied and queue the model's reload
+ *
+ * Open_Input_File() runs as an idle source on the GTK main thread and reads
+ * its new-file flag through its argument after this returns, so the flag
+ * is static.
+ */
+static void
+apply_overrides_and_reload(void)
+{
+  static gboolean new_flag = 0;
+
+  apply_overrides_to_symbols();
+  last_applied_hash = compute_override_hash();
+  dirty = FALSE;
+
+  g_idle_add(Open_Input_File, (gpointer)&new_flag);
+}
+
+/*------------------------------------------------------------------------*/
+
 /* Try to auto-apply changes */
 static void
 try_auto_apply(void)
 {
-  static gboolean new_flag = 0;
   guint current_hash;
 
   /* Blocked during optimization to prevent deadlock */
@@ -547,11 +567,7 @@ try_auto_apply(void)
     /* Not busy: proceed with apply */
   }
 
-  apply_overrides_to_symbols();
-  last_applied_hash = current_hash;
-  dirty = FALSE;
-
-  g_idle_add(Open_Input_File, (gpointer)&new_flag);
+  apply_overrides_and_reload();
 }
 
 /*------------------------------------------------------------------------*/
@@ -1461,8 +1477,6 @@ on_sy_overrides_window_destroy(GObject *object, gpointer user_data)
 void
 on_sy_overrides_apply_clicked(GtkButton *button, gpointer user_data)
 {
-  static gboolean new_flag = 0;
-
   (void)button;
   (void)user_data;
 
@@ -1470,11 +1484,7 @@ on_sy_overrides_apply_clicked(GtkButton *button, gpointer user_data)
   if( opt_is_running() )
     return;
 
-  apply_overrides_to_symbols();
-  last_applied_hash = compute_override_hash();
-  dirty = FALSE;
-
-  g_idle_add(Open_Input_File, (gpointer)&new_flag);
+  apply_overrides_and_reload();
 }
 
 /*------------------------------------------------------------------------*/
