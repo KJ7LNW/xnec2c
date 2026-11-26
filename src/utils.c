@@ -395,8 +395,6 @@ Stop( int err, const char *format, ... )
       pr_err("%s\n", mesg);
 
     freq_sweep_stop_request();
-    if (!locked)
-      Stop_Frequency_Loop();
     /* Marshal the completion primitive onto the main thread; runs on the
      * worker thread, so it must not enter the coordinator (see
      * src/quit.c banner). */
@@ -412,9 +410,10 @@ Stop( int err, const char *format, ... )
     else
       pr_err("Stop during freq loop, deadlock prevented: %s\n", mesg);
 
+    /* The driver retires the sweep at its next step boundary and the GTK
+     * main thread joins and frees it, since a failing step on the driver
+     * also reaches this call. */
     freq_sweep_stop_request();
-    if (!locked)
-      Stop_Frequency_Loop();
     return( err );
   }
 
