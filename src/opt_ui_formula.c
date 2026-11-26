@@ -291,22 +291,23 @@ static void update_goal_values(const measurement_t *selected)
 /*------------------------------------------------------------------------*/
 
 /**
- * update_goal_scores - write every goal row's Score, formula, and total
+ * update_goal_scores - write goal row Scores and formulas, return their fitness
  * @band: band of ordinary sweep entries the reduction runs over
  *
  * Reduces each objective over @band->count entries, the same bound the
  * optimizer reduces over, and writes the Score column together with the
- * per-row formula fragment and its tooltip.  Returns the accumulated score
- * of the enabled objectives.
+ * per-row formula fragment and its tooltip.  Returns fitness_compute()
+ * over the goal rows' objectives, the fitness each optimizer evaluation
+ * computes.
  */
 static double update_goal_scores(const opt_goal_band_t *band)
 {
 	GList *iter;
+	fitness_config_t cfg;
 	double total_score;
 	gchar buf[32];
 
-	/* Update each row's Score label, accumulate total */
-	total_score = 0.0;
+	/* Update each row's Score label */
 	for (iter = goal_row_list; iter != NULL; iter = iter->next)
 	{
 		opt_goal_row_t *gr = (opt_goal_row_t *)iter->data;
@@ -324,7 +325,6 @@ static double update_goal_scores(const opt_goal_band_t *band)
 		if (obj.enabled)
 		{
 			snprintf(buf, sizeof(buf), "%.4g", score);
-			total_score += score;
 		}
 		else
 		{
@@ -428,6 +428,12 @@ static double update_goal_scores(const opt_goal_band_t *band)
 			g_free(metric_compact);
 		}
 	}
+
+	/* Add up the goal rows' objectives through fitness_compute(), as each
+	 * optimizer evaluation does */
+	opt_ui_get_fitness_config(&cfg);
+	total_score = fitness_compute(&cfg, band->measurement, band->count);
+	fitness_config_free(&cfg);
 
 	return total_score;
 }
