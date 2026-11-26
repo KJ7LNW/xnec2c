@@ -224,7 +224,7 @@ freq_sweep_paused( void )
 gboolean
 freq_sweep_armed( void )
 {
-  return( sweep_state == FREQ_SWEEP_ARMED );
+  return( freq_sweep_row() == &freq_sweep_rows[FREQ_SWEEP_ARMED] );
 }
 
 /**
@@ -235,7 +235,7 @@ freq_sweep_armed( void )
 gboolean
 freq_sweep_stopping( void )
 {
-  return( sweep_state == FREQ_SWEEP_STOPPING );
+  return( freq_sweep_row() == &freq_sweep_rows[FREQ_SWEEP_STOPPING] );
 }
 
 /**
