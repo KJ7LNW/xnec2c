@@ -250,7 +250,6 @@ static int eval_collect(const eval_apply_ctx_t *ctx, measurement_t *meas_out,
 {
 	int steps;
 	int count;
-	int i;
 
 	g_rec_mutex_lock(&freq_data_lock);
 
@@ -259,10 +258,7 @@ static int eval_collect(const eval_apply_ctx_t *ctx, measurement_t *meas_out,
 		steps = calc_data.steps_total;
 		count = (steps < max_steps) ? steps : max_steps;
 
-		for (i = 0; i < count; i++)
-		{
-			meas_calc(&meas_out[i], i, calc_data.ex_port);
-		}
+		meas_calc_steps(meas_out, count, calc_data.ex_port);
 	}
 	else
 	{

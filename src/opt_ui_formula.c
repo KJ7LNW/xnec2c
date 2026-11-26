@@ -609,7 +609,6 @@ static void update_idle_values(void)
 	measurement_t selected_extra;
 	const measurement_t *selected;
 	opt_goal_band_t band;
-	int idx;
 	int selected_step;
 	int steps;
 
@@ -620,11 +619,7 @@ static void update_idle_values(void)
 	}
 
 	mem_array_alloc(&meas_all, steps);
-
-	for (idx = 0; idx < steps; idx++)
-	{
-		meas_calc(&meas_all[idx], idx, calc_data.ex_port);
-	}
+	meas_calc_steps(meas_all, steps, calc_data.ex_port);
 
 	selected_step = idle_selected_step();
 	if (selected_step < steps)

@@ -873,6 +873,27 @@ void meas_calc(measurement_t *m, int idx, int port)
 	g_rec_mutex_unlock(&freq_data_lock);
 }
 
+/**
+ * meas_calc_steps - compute one measurement for each of the first sweep steps
+ * @m: array receiving one measurement per step, holding at least @count
+ * @count: sweep steps to compute, from step 0; none below 1
+ * @port: excitation port the measurements read
+ *
+ * Holds freq_data_lock across every step, so all measurements come from one
+ * model.
+ */
+void meas_calc_steps(measurement_t *m, int count, int port)
+{
+	int idx;
+
+	g_rec_mutex_lock(&freq_data_lock);
+	for (idx = 0; idx < count; idx++)
+	{
+		_meas_calc(&m[idx], idx, port);
+	}
+	g_rec_mutex_unlock(&freq_data_lock);
+}
+
 // Format a string with values from the measurement.
 //         m: The measurement provided by meas_calc()
 //    format: The format string. For example "{mhz} {vswr}" becomes "1.8 2.0"

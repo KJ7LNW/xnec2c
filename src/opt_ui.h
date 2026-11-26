@@ -77,9 +77,9 @@ void opt_ui_update_selected_values(void);
  * snapshot exists yet, leaves the row labels untouched to avoid flashing
  * dashes and shows the total from opt_get_best_fitness().
  *
- * When idle, computes measurements via meas_calc(), updates each goal row's
- * Value/Score labels, and shows the total fitness score in the
- * formula display as "F = ... = Score".
+ * When idle, computes the sweep's measurements via meas_calc_steps(), updates
+ * each goal row's Value/Score labels, and shows the total fitness score in
+ * the formula display as "F = ... = Score".
  *
  * Called on the GTK main thread.  Safe to call when no goals exist
  * or when frequency data is unavailable.
