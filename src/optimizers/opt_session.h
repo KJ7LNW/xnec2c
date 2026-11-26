@@ -54,7 +54,11 @@ typedef struct
 	double           freq[OPT_MAX_FREQ_STEPS];   /**< Per-step frequencies */
 	int              num_steps;                  /**< Actual step count */
 	pthread_t        thread;                     /**< Worker thread handle */
-	gboolean         running;                    /**< Thread active flag */
+	gboolean         running;                    /**< Run in progress; GTK thread only */
+
+	/* Published by the optimizer thread under best_lock once per iteration,
+	 * copied by the GTK main thread through opt_get_best_fitness and
+	 * opt_get_log_state. */
 	double           best_fitness;               /**< Best fitness found */
 	simple_log_state_t last_log;                 /**< Most recent log state */
 	gboolean         has_log;                    /**< TRUE after first log */
@@ -66,12 +70,12 @@ typedef struct
 	double           best_freq[OPT_MAX_FREQ_STEPS]; /**< Best freq snapshot */
 	int              best_num_steps;             /**< Steps in best snapshot */
 	double           best_snap_fitness;           /**< Fitness of snapshot */
-	GMutex           best_lock;                  /**< Guards best_meas/freq */
+	GMutex           best_lock;                  /**< Guards published state */
 	gboolean         has_best_meas;              /**< TRUE after first best */
 
-	/* Generic completion notifier fired on the main thread via g_idle_add_once
-	 * after the worker clears running; set once at opt_start, immutable
-	 * thereafter, carries no quit meaning. */
+	/* Generic completion notifier fired on the main thread once the worker's
+	 * final evaluation ends and running is cleared; set once at opt_start,
+	 * immutable thereafter, carries no quit meaning. */
 	GSourceOnceFunc  on_complete;
 } opt_session_t;
 
@@ -106,7 +110,10 @@ void opt_cancel(void);
 void opt_shutdown(void);
 
 /**
- * opt_is_running - check if optimizer thread is active
+ * opt_is_running - report whether an optimizer run is in progress
+ *
+ * TRUE from opt_start until the run's completion notifier fires; read and
+ * written only on the GTK main thread.
  */
 gboolean opt_is_running(void);
 
@@ -116,12 +123,12 @@ gboolean opt_is_running(void);
 double opt_get_best_fitness(void);
 
 /**
- * opt_get_log_state - return most recent log state snapshot
+ * opt_get_log_state - copy the most recent log state snapshot
+ * @log_out: receives the log state
  *
- * Returns NULL if no log callback has fired yet.
- * Pointer valid until session is freed.
+ * Returns FALSE and leaves @log_out untouched when no log callback has fired.
  */
-const simple_log_state_t *opt_get_log_state(void);
+gboolean opt_get_log_state(simple_log_state_t *log_out);
 
 /**
  * opt_get_best_measurements - copy best-so-far measurements via trylock

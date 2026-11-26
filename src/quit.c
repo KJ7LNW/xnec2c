@@ -39,17 +39,17 @@
  *  join a thread that still needs the live main loop and deadlock:
  *
  *    running -> opt_cancel(); return.  The worker settles its own loop and
- *      fires its generic completion notifier; opt_finished (opt_ui_session.c),
- *      the registered on_complete handler, resolves the pending quit via
+ *      posts its completion; opt_finished (opt_ui_session.c), the registered
+ *      on_complete handler, resolves the pending quit via
  *      xnec2c_quit_if_pending() -> xnec2c_quit().
  *    idle    -> Stop_Frequency_Loop(); xnec2c_quit(NULL) at once.
  *
- *  Worker completion is event-based, never polled.  The worker fires
- *  on_complete via a single g_idle_add_once after it has cleared running and
- *  finished all nec2_eval work; that lone cross-thread edge lands on the
- *  serialized GTK main thread.  Both the coordinator and opt_finished run on
- *  that thread, and running transitions monotonically true->false under the
- *  worker's best_lock, so the completion is race-free.
+ *  Worker completion is event-based, never polled.  The worker posts its
+ *  completion via a single g_idle_add_once once it has finished all nec2_eval
+ *  work; that lone cross-thread edge lands on the serialized GTK main thread,
+ *  where opt_session clears running and fires on_complete.  The coordinator,
+ *  opt_finished, and every reader and writer of running run on that thread, so
+ *  the completion is race-free.
  *
  *  Every path converges on xnec2c_quit(), which destroys main_window and
  *  enters the destroy chain (on_main_window_destroy -> Gtk_Quit ->

@@ -89,9 +89,13 @@ static void opt_log_callback(const simple_var_t *vars, int num_vars,
 	(void)vars;
 	(void)num_vars;
 
+	/* Publish the iteration under best_lock, through which the GTK main
+	 * thread copies it */
+	g_mutex_lock(&session->best_lock);
 	session->best_fitness = state->best_minima;
 	session->last_log = *state;
 	session->has_log = TRUE;
+	g_mutex_unlock(&session->best_lock);
 
 	pr_notice("opt: pass %d/%d iter %d fitness %.6g best %.6g ssize %.4g "
 		"stagnant %d cache %d/%d\n",
@@ -104,21 +108,51 @@ static void opt_log_callback(const simple_var_t *vars, int num_vars,
 /*------------------------------------------------------------------------*/
 
 /**
+ * opt_session_complete - end the active run on the GTK main thread
+ * @_data: unused; the worker posts NULL
+ *
+ * Posted by the worker as its last act, once its final evaluation ends.
+ * Clears running, then fires the completion notifier set at opt_start, so
+ * every reader, all on this thread, finds the run in progress until this
+ * completion runs, and the notifier finds it ended.
+ */
+static void opt_session_complete(gpointer _data)
+{
+	(void)_data;
+
+	if (active_session == NULL)
+	{
+		BUG("optimizer run completion found no active session\n");
+		return;
+	}
+
+	active_session->running = FALSE;
+	active_session->on_complete(NULL);
+}
+
+/*------------------------------------------------------------------------*/
+
+/**
  * opt_thread_func - optimizer worker thread entry point
  * @arg: pointer to opt_session_t
  */
 static void *opt_thread_func(void *arg)
 {
 	opt_session_t *session = (opt_session_t *)arg;
+	double best_fitness;
 
 	SetFlag(SUPPRESS_REDRAWS_SY_OPTIMIZER);
 
 	nec2_eval_init();
 
-	session->best_fitness = simple_optimize(session->simple);
+	best_fitness = simple_optimize(session->simple);
+
+	g_mutex_lock(&session->best_lock);
+	session->best_fitness = best_fitness;
+	g_mutex_unlock(&session->best_lock);
 
 	pr_notice("opt: optimization complete, best fitness: %.6g\n",
-		session->best_fitness);
+		best_fitness);
 
 	/* Final evaluation with best result to update xnec2c display */
 	{
@@ -136,14 +170,8 @@ static void *opt_thread_func(void *arg)
 	nec2_eval_cleanup();
 	ClearFlag(SUPPRESS_REDRAWS_SY_OPTIMIZER);
 
-	/* Clear running under best_lock for snapshot consistency, then fire the
-	 * immutable completion notifier set at opt_start.  No lock guards
-	 * on_complete: it never changes after the worker was created. */
-	g_mutex_lock(&session->best_lock);
-	session->running = FALSE;
-	g_mutex_unlock(&session->best_lock);
-
-	g_idle_add_once(session->on_complete, NULL);
+	/* End the run on the GTK main thread, the only thread reading running */
+	g_idle_add_once(opt_session_complete, NULL);
 
 	return NULL;
 }
@@ -195,8 +223,8 @@ int opt_start(simple_var_t *vars, int num_vars,
 		return -1;
 	}
 
-	/* The worker fires on_complete unconditionally at exit; a NULL notifier
-	 * would crash the worker thread inside g_idle_add_once. */
+	/* The run's completion fires on_complete unconditionally; a NULL
+	 * notifier would crash the GTK main thread in opt_session_complete. */
 	if (on_complete == NULL)
 	{
 		BUG("on_complete notifier is NULL\n");
@@ -319,7 +347,10 @@ void opt_shutdown(void)
 /*------------------------------------------------------------------------*/
 
 /**
- * opt_is_running - check if optimizer thread is active
+ * opt_is_running - report whether an optimizer run is in progress
+ *
+ * TRUE from opt_start until the run's completion notifier fires; read and
+ * written only on the GTK main thread.
  */
 gboolean opt_is_running(void)
 {
@@ -335,30 +366,57 @@ gboolean opt_is_running(void)
 
 /**
  * opt_get_best_fitness - return best fitness from last or current run
+ *
+ * Reads under best_lock, which the worker holds only while it publishes.
  */
 double opt_get_best_fitness(void)
 {
+	double best_fitness;
+
 	if (active_session == NULL)
 	{
 		return INFINITY;
 	}
 
-	return active_session->best_fitness;
+	g_mutex_lock(&active_session->best_lock);
+	best_fitness = active_session->best_fitness;
+	g_mutex_unlock(&active_session->best_lock);
+
+	return best_fitness;
 }
 
 /*------------------------------------------------------------------------*/
 
 /**
- * opt_get_log_state - return most recent log state snapshot
+ * opt_get_log_state - copy the most recent log state snapshot
+ * @log_out: receives the log state
+ *
+ * Copies under best_lock, which the worker holds only while it publishes.
+ * Returns FALSE and leaves @log_out untouched when no log callback has fired.
  */
-const simple_log_state_t *opt_get_log_state(void)
+gboolean opt_get_log_state(simple_log_state_t *log_out)
 {
-	if (active_session == NULL || !active_session->has_log)
+	gboolean logged;
+
+	if (active_session == NULL)
 	{
-		return NULL;
+		return FALSE;
 	}
 
-	return &active_session->last_log;
+	g_mutex_lock(&active_session->best_lock);
+	if (active_session->has_log)
+	{
+		*log_out = active_session->last_log;
+		logged = TRUE;
+	}
+	else
+	{
+		/* No iteration has logged yet: nothing to copy */
+		logged = FALSE;
+	}
+	g_mutex_unlock(&active_session->best_lock);
+
+	return logged;
 }
 
 /*------------------------------------------------------------------------*/

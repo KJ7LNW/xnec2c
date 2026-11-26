@@ -327,7 +327,7 @@ static void update_running_goal_readouts(void)
  */
 void opt_ui_update_status(void)
 {
-	const simple_log_state_t *log;
+	simple_log_state_t log;
 	gchar buf[256];
 
 	if (status_label == NULL)
@@ -335,8 +335,7 @@ void opt_ui_update_status(void)
 		return;
 	}
 
-	log = opt_get_log_state();
-	if (log == NULL)
+	if (!opt_get_log_state(&log))
 	{
 		return;
 	}
@@ -344,11 +343,11 @@ void opt_ui_update_status(void)
 	snprintf(buf, sizeof(buf),
 		_("Pass %d/%d  Iter %d  Evals %d  Fitness %.6g  Best %.6g  "
 		"Stagnant %d  Cache %d/%d"),
-		log->optimization_pass, log->num_passes,
-		log->log_count, log->iter_count,
-		log->minima, log->best_minima,
-		log->prev_minima_count,
-		log->cache_hits, log->cache_misses);
+		log.optimization_pass, log.num_passes,
+		log.log_count, log.iter_count,
+		log.minima, log.best_minima,
+		log.prev_minima_count,
+		log.cache_hits, log.cache_misses);
 
 	gtk_label_set_text(GTK_LABEL(status_label), buf);
 	update_running_goal_readouts();
