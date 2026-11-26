@@ -30,6 +30,11 @@
  * it clear */
 static gboolean input_failed;
 
+/* Generation of the model in memory, advanced by each load as it invalidates
+ * the previous model; written on the GTK main thread under freq_data_lock and
+ * read from any thread */
+static _Atomic uint32_t load_generation;
+
 /**
  * input_model_ready() - Report whether the loaded model may be drawn or exported
  *
@@ -40,6 +45,22 @@ static gboolean input_failed;
 input_model_ready( void )
 {
   return( isFlagClear(INPUT_PENDING) && !input_failed );
+}
+
+/**
+ * input_load_generation() - Read the generation of the model in memory
+ *
+ * Callable from any thread.  Open_Input_File() advances it under
+ * freq_data_lock as it invalidates the previous model, before it reads the
+ * deck, so a reader holding freq_data_lock pairs it with the step count and
+ * results it reads.
+ *
+ * Return: generation of the most recent load to start
+ */
+  uint32_t
+input_load_generation( void )
+{
+  return( load_generation );
 }
 
 /**
@@ -116,6 +137,9 @@ Open_Input_File( gpointer arg )
   g_rec_mutex_lock(&freq_data_lock);
   calc_data.FR_cards    = 0;
   calc_data.steps_total = 0;
+
+  /* Name this load as the model's generation before any of the model changes */
+  load_generation++;
   g_rec_mutex_unlock(&freq_data_lock);
 
   /* Always call Stop_Frequency_Loop: the thread retires the sweep state

@@ -49,8 +49,10 @@ void nec2_eval_signal(void);
  * @max_steps: capacity of meas_out array
  *
  * Applies SY overrides from vars, triggers Open_Input_File via the GTK
- * main loop, blocks until the frequency loop completes, then fills
- * meas_out with measurement_t for each frequency step.
+ * main loop, blocks until the sweep of the load it triggered completes,
+ * then fills meas_out with measurement_t for each frequency step of that
+ * sweep.  A load another source dispatches first replaces the model, and
+ * the evaluation reloads again.
  *
  * Returns the number of frequency steps evaluated, or -1 on error.
  */

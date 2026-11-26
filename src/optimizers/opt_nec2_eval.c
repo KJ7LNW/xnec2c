@@ -22,11 +22,14 @@ static GMutex eval_mutex;
 static GCond eval_cond;
 static gboolean eval_initialized = FALSE;
 
-/* Context passed to the GTK callback for override-and-reload */
+/* Context passed to the GTK callback for override-and-reload, which records
+ * the load generation before and after its reload */
 typedef struct
 {
 	const simple_var_t *vars;
 	int num_vars;
+	uint32_t generation_before;
+	uint32_t generation_after;
 } eval_apply_ctx_t;
 
 /*------------------------------------------------------------------------*/
@@ -157,6 +160,8 @@ static void gtk_drain_pending(gpointer user_data)
  * Runs on the GTK main thread via g_idle_add_once_sync.  Sets optimizer
  * variable overrides in the symbol table, persists all overrides to the
  * .sy file, and triggers Open_Input_File to re-read and run the freq loop.
+ * Records the load generation around the reload, from which
+ * eval_load_current() tells whether the model is this reload's own load.
  */
 static void eval_apply_and_reload(gpointer user_data)
 {
@@ -173,7 +178,102 @@ static void eval_apply_and_reload(gpointer user_data)
 		sy_save_overrides(sy_filename);
 	}
 
+	/* The reentry guard refuses a reload dispatched inside another load's
+	 * nested main loop, leaving the load generation unchanged */
+	ctx->generation_before = input_load_generation();
 	Open_Input_File((gpointer)&reload_flag);
+	ctx->generation_after = input_load_generation();
+}
+
+/*------------------------------------------------------------------------*/
+
+/**
+ * eval_load_current - report whether the model is the evaluation's own load
+ * @ctx: evaluation context its reload filled
+ *
+ * The reload's own Open_Input_File() advanced the load generation during the
+ * call unless the reentry guard refused it; the model stays that load's until
+ * a later load advances the generation again.
+ *
+ * Return: TRUE while the load the evaluation's reload started holds the model
+ */
+static gboolean eval_load_current(const eval_apply_ctx_t *ctx)
+{
+	return (ctx->generation_after != ctx->generation_before)
+		&& (input_load_generation() == ctx->generation_after);
+}
+
+/*------------------------------------------------------------------------*/
+
+/**
+ * eval_wait_own_sweep - block until the evaluation's own sweep completes
+ * @ctx: evaluation context its reload filled
+ *
+ * Returns at once when the evaluation's own load never ran or no longer
+ * holds the model, so the caller reloads again.
+ */
+static void eval_wait_own_sweep(const eval_apply_ctx_t *ctx)
+{
+	/* Lock after the sync callback returns; the loop condition rechecks
+	 * the sweep at each timed wake, so a completion signalled before the
+	 * lock is not lost, and a reload the reentry guard refused skips the
+	 * wait */
+	g_mutex_lock(&eval_mutex);
+
+	/* Wait for the completion signal of the evaluation's own sweep */
+	while (eval_load_current(ctx) && !freq_sweep_complete())
+	{
+		/* Timed wait: 100ms to allow periodic flag checks */
+		gint64 end_time = g_get_monotonic_time() + 100 * G_TIME_SPAN_MILLISECOND;
+		g_cond_wait_until(&eval_cond, &eval_mutex, end_time);
+	}
+
+	g_mutex_unlock(&eval_mutex);
+}
+
+/*------------------------------------------------------------------------*/
+
+/**
+ * eval_collect - collect the measurements of the evaluation's own sweep
+ * @ctx: evaluation context its reload filled
+ * @meas_out: measurement array to fill
+ * @max_steps: capacity of meas_out
+ *
+ * Reads under freq_data_lock, so the load generation, the step count and the
+ * results come from one model.
+ *
+ * Return: steps collected, or -1 when the evaluation's own load no longer
+ * holds the model or its sweep is incomplete
+ */
+static int eval_collect(const eval_apply_ctx_t *ctx, measurement_t *meas_out,
+	int max_steps)
+{
+	int steps;
+	int count;
+	int i;
+
+	g_rec_mutex_lock(&freq_data_lock);
+
+	if (eval_load_current(ctx) && freq_sweep_complete())
+	{
+		steps = calc_data.steps_total;
+		count = (steps < max_steps) ? steps : max_steps;
+
+		for (i = 0; i < count; i++)
+		{
+			meas_calc(&meas_out[i], i, calc_data.ex_port);
+		}
+	}
+	else
+	{
+		/* Another load replaced the evaluation's own, or its sweep holds no
+		 * full result set; the caller reloads */
+		count = -1;
+	}
+
+	g_rec_mutex_unlock(&freq_data_lock);
+
+	return count;
 }
 
 /*------------------------------------------------------------------------*/
@@ -185,8 +285,6 @@ int nec2_eval_run(const simple_var_t *vars, int num_vars,
 	measurement_t *meas_out, int max_steps)
 {
 	eval_apply_ctx_t ctx;
-	int steps;
-	int i;
 	int count;
 
 	if (!eval_initialized)
@@ -204,43 +302,25 @@ int nec2_eval_run(const simple_var_t *vars, int num_vars,
 	 * after the freq loop completes but before the next eval cycle. */
 	SetFlag( SY_OPTIMIZER_ACTIVE );
 
-	/* Apply overrides, save .sy, reload via GTK main loop.
-	 * eval_mutex must NOT be held here: the callback calls
-	 * Open_Input_File → Stop_Frequency_Loop → pthread_join, and the
-	 * freq thread needs eval_mutex in nec2_eval_signal to exit. */
-	g_idle_add_once_sync(eval_apply_and_reload, &ctx);
-
-	/* Lock after the sync callback returns.  The freq loop was just
-	 * spawned by the callback and cannot have finished yet, so the
-	 * signal from nec2_eval_signal cannot be missed. */
-	g_mutex_lock(&eval_mutex);
-
-	/* Wait for frequency loop completion signal */
-	while (!freq_sweep_complete())
+	/* Reload until a sweep of the evaluation's own load is collected: a load
+	 * the GTK main loop dispatches first replaces the model the evaluation's
+	 * overrides produced */
+	do
 	{
-		/* Timed wait: 100ms to allow periodic flag checks */
-		gint64 end_time = g_get_monotonic_time() + 100 * G_TIME_SPAN_MILLISECOND;
-		g_cond_wait_until(&eval_cond, &eval_mutex, end_time);
-	}
+		/* Apply overrides, save .sy, reload via GTK main loop.
+		 * eval_mutex must NOT be held here: the callback calls
+		 * Open_Input_File → Stop_Frequency_Loop → pthread_join, and the
+		 * freq thread needs eval_mutex in nec2_eval_signal to exit. */
+		g_idle_add_once_sync(eval_apply_and_reload, &ctx);
 
-	g_mutex_unlock(&eval_mutex);
+		eval_wait_own_sweep(&ctx);
 
-	/* Flush pending GTK draw events before the next evaluation to reduce
-	 * graph flicker caused by back-to-back frequency loop triggers */
-	g_idle_add_once_sync(gtk_drain_pending, NULL);
+		/* Flush pending GTK draw events before the next evaluation to reduce
+		 * graph flicker caused by back-to-back frequency loop triggers */
+		g_idle_add_once_sync(gtk_drain_pending, NULL);
 
-	/* Collect measurements under freq_data_lock */
-	g_rec_mutex_lock(&freq_data_lock);
-
-	steps = calc_data.steps_total;
-	count = (steps < max_steps) ? steps : max_steps;
-
-	for (i = 0; i < count; i++)
-	{
-		meas_calc(&meas_out[i], i, calc_data.ex_port);
-	}
-
-	g_rec_mutex_unlock(&freq_data_lock);
+		count = eval_collect(&ctx, meas_out, max_steps);
+	} while (count < 0);
 
 	ClearFlag( SY_OPTIMIZER_ACTIVE );
 
