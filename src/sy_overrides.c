@@ -458,12 +458,13 @@ compute_override_hash(void)
 
 /*------------------------------------------------------------------------*/
 
-/* Check if calculation is busy */
+/* Check if calculation is busy: a load is pending, or a sweep runs or is
+ * armed to start later in the load that released INPUT_PENDING */
 static gboolean
 is_calculation_busy(void)
 {
   if( isFlagSet(INPUT_PENDING) ||
-      sweep_state != FREQ_SWEEP_COMPLETE )
+      freq_sweep_active() || freq_sweep_armed() )
   {
     return TRUE;
   }
