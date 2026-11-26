@@ -85,13 +85,21 @@ void sy_overrides_free_opt_vars(simple_var_t *vars, int num_vars);
 void sy_overrides_set_opt_results(const simple_var_t *vars, int num_vars);
 
 /**
- * sy_overrides_set_apply_enabled - suppress or restore apply/auto-apply
- * @enabled: FALSE to suppress (during optimization), TRUE to restore
+ * sy_overrides_apply_suspend - end auto-apply activity and disable Apply and Auto Apply for an optimizer run
  *
- * When suppressed: disables Apply button and Auto-apply checkbox,
- * cancels pending debounce timers, and blocks try_auto_apply().
+ * Call once opt_start() succeeds.  Cancels the pending debounce timer and
+ * pending apply and disables the Apply button and Auto Apply checkbox;
+ * applies stay blocked while opt_is_running() holds.
  */
-void sy_overrides_set_apply_enabled(gboolean enabled);
+void sy_overrides_apply_suspend(void);
+
+/**
+ * sy_overrides_apply_resume - enable Apply and Auto Apply after an optimizer run
+ *
+ * Call from the optimizer's completion handler, once opt_is_running() no
+ * longer holds; applies resume with the next override edit.
+ */
+void sy_overrides_apply_resume(void);
 
 /**
  * sy_overrides_apply_pending - run a pending auto-apply once the calculation is idle

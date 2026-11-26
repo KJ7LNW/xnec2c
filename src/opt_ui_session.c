@@ -60,7 +60,7 @@ static void opt_finished(gpointer _u)
 	/* Optimization finished: update UI */
 	gtk_widget_set_sensitive(start_button, TRUE);
 	gtk_widget_set_sensitive(cancel_button, FALSE);
-	sy_overrides_set_apply_enabled(TRUE);
+	sy_overrides_apply_resume();
 	config_widget_set_sensitive(&calc_data.fmhz_save, TRUE);
 
 	/* Apply results back to override entries */
@@ -279,7 +279,7 @@ void on_opt_start_clicked(GtkButton *button, gpointer user_data)
 	{
 		gtk_widget_set_sensitive(start_button, FALSE);
 		gtk_widget_set_sensitive(cancel_button, TRUE);
-		sy_overrides_set_apply_enabled(FALSE);
+		sy_overrides_apply_suspend();
 		config_widget_set_sensitive(&calc_data.fmhz_save, FALSE);
 
 		if (status_label != NULL)

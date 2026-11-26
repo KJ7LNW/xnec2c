@@ -28,6 +28,7 @@
 
 #include "opt_ui.h"
 #include "opt_file.h"
+#include "optimizers/opt_session.h"
 #include "utils.h"
 
 /* Character width for numeric input fields */
@@ -88,7 +89,6 @@ static gboolean dirty = FALSE;
 static guint debounce_timer_id = 0;
 static gboolean auto_apply_enabled = FALSE;
 static gboolean pending_apply = FALSE;
-static gboolean apply_suppressed = FALSE;
 static guint last_applied_hash = 0;
 static GtkWidget *busy_spinner = NULL;
 static GtkWidget *auto_apply_check = NULL;
@@ -519,7 +519,7 @@ try_auto_apply(void)
   guint current_hash;
 
   /* Blocked during optimization to prevent deadlock */
-  if( apply_suppressed )
+  if( opt_is_running() )
     return;
 
   current_hash = compute_override_hash();
@@ -639,16 +639,15 @@ auto_apply_cancel(void)
 /**
  * apply_widgets_sync - set Apply and Auto Apply sensitivity from the apply state
  *
- * Apply is usable while no optimizer run suppresses applies and auto-apply
- * does not apply each edit itself; Auto Apply is usable while no optimizer
- * run suppresses applies.
+ * Apply is usable while no optimizer runs and auto-apply does not apply each
+ * edit itself; Auto Apply is usable while no optimizer runs.
  */
 static void
 apply_widgets_sync(void)
 {
   if( apply_button != NULL )
   {
-    gtk_widget_set_sensitive(apply_button, !apply_suppressed && !auto_apply_enabled);
+    gtk_widget_set_sensitive(apply_button, !opt_is_running() && !auto_apply_enabled);
   }
   else
   {
@@ -657,7 +656,7 @@ apply_widgets_sync(void)
 
   if( auto_apply_check != NULL )
   {
-    gtk_widget_set_sensitive(auto_apply_check, !apply_suppressed);
+    gtk_widget_set_sensitive(auto_apply_check, !opt_is_running());
   }
   else
   {
@@ -1468,7 +1467,7 @@ on_sy_overrides_apply_clicked(GtkButton *button, gpointer user_data)
   (void)user_data;
 
   /* Blocked during optimization to prevent deadlock */
-  if( apply_suppressed )
+  if( opt_is_running() )
     return;
 
   apply_overrides_to_symbols();
@@ -1665,22 +1664,27 @@ sy_overrides_free_opt_vars(simple_var_t *vars, int num_vars)
 /*------------------------------------------------------------------------*/
 
 /**
- * sy_overrides_set_apply_enabled - suppress or restore apply/auto-apply
+ * sy_overrides_apply_suspend - end auto-apply activity and disable Apply and Auto Apply for an optimizer run
  */
 void
-sy_overrides_set_apply_enabled(gboolean enabled)
+sy_overrides_apply_suspend(void)
 {
-  apply_suppressed = !enabled;
+  auto_apply_cancel();
+  apply_widgets_sync();
+}
 
-  if( !enabled )
-  {
-    auto_apply_cancel();
-  }
-  else
-  {
-    /* Restored applies resume with the next override edit */
-  }
+/*------------------------------------------------------------------------*/
 
+/**
+ * sy_overrides_apply_resume - enable Apply and Auto Apply after an optimizer run
+ *
+ * Interface entry for the optimizer's completion handler, which reaches the
+ * private widget state only through it; applies resume with the next
+ * override edit.
+ */
+void
+sy_overrides_apply_resume(void)
+{
   apply_widgets_sync();
 }
 
