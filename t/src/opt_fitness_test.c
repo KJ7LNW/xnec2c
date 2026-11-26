@@ -76,6 +76,24 @@ static void build_meas(int n, int field_idx, const double *values,
 
 /*------------------------------------------------------------------------*/
 
+/**
+ * set_meas_mhz - set each synthetic measurement's frequency
+ * @n: number of steps
+ * @mhz: array of n frequencies in MHz
+ * @out: measurement_t array to update (caller allocated)
+ */
+static void set_meas_mhz(int n, const double *mhz, measurement_t *out)
+{
+	int i;
+
+	for (i = 0; i < n; i++)
+	{
+		out[i].mhz = mhz[i];
+	}
+}
+
+/*------------------------------------------------------------------------*/
+
 static void test_transform_minimize(void)
 {
 	double result;
@@ -347,7 +365,8 @@ static void test_compute_vswr_only(void)
 
 	build_meas(4, MEAS_VSWR, vswr_vals, meas);
 
-	result = fitness_compute(&cfg, meas, 4, freq);
+	set_meas_mhz(4, freq, meas);
+	result = fitness_compute(&cfg, meas, 4);
 
 	/* avg of fitness_transform(MINIMIZE, val, 1.0, 2.0) for each step:
 	 * norm = hypot(1.0, 1.0) = sqrt(2), tau = pow(1e-4, 2) = 1e-8
@@ -390,7 +409,8 @@ static void test_compute_gain_only(void)
 
 	build_meas(3, MEAS_GAIN_MAX, gain_vals, meas);
 
-	result = fitness_compute(&cfg, meas, 3, freq);
+	set_meas_mhz(3, freq, meas);
+	result = fitness_compute(&cfg, meas, 3);
 
 	/* avg of fitness_transform(MAXIMIZE, val, 12.0, 0.5):
 	 * norm = hypot(12.0, 1.0), tau = pow(1e-4, 0.5)
@@ -441,7 +461,8 @@ static void test_compute_combined(void)
 		meas[i].a[MEAS_GAIN_MAX] = gain_vals[i];
 	}
 
-	result = fitness_compute(&cfg, meas, 2, freq);
+	set_meas_mhz(2, freq, meas);
+	result = fitness_compute(&cfg, meas, 2);
 
 	{
 		double nv = hypot(1.0, 1.0);
@@ -477,13 +498,14 @@ static void test_compute_mhz_range(void)
 	build_meas(5, MEAS_VSWR, vswr_vals, meas);
 
 	/* All frequencies */
-	result_all = fitness_compute(&cfg, meas, 5, freq);
+	set_meas_mhz(5, freq, meas);
+	result_all = fitness_compute(&cfg, meas, 5);
 
 	/* Restrict to 144-148 MHz */
 	cfg.obj[0].mhz_min = 144.0;
 	cfg.obj[0].mhz_max = 148.0;
 
-	result_band = fitness_compute(&cfg, meas, 5, freq);
+	result_band = fitness_compute(&cfg, meas, 5);
 
 	/* Band result excludes the 5.0 VSWR outliers */
 	ASSERT_TRUE(result_band < result_all, "MHz range excludes outliers");
@@ -514,7 +536,8 @@ static void test_compute_invalid_measurements(void)
 		}
 	}
 
-	result = fitness_compute(&cfg, meas, 3, freq);
+	set_meas_mhz(3, freq, meas);
+	result = fitness_compute(&cfg, meas, 3);
 
 	/* No valid steps: result is 0 (no contributions) */
 	ASSERT_NEAR(result, 0.0, 1e-10, "all invalid measurements yield 0");
@@ -549,7 +572,8 @@ static void test_reduce_diff(void)
 
 	build_meas(4, MEAS_GAIN_MAX, gain_vals, meas);
 
-	result = fitness_compute(&cfg, meas, 4, freq);
+	set_meas_mhz(4, freq, meas);
+	result = fitness_compute(&cfg, meas, 4);
 
 	/* diff reduce: max - min of transformed values
 	 * MINIMIZE direction, target=3.0, exp=1.0
@@ -587,7 +611,8 @@ static void test_reduce_max(void)
 
 	build_meas(3, MEAS_VSWR, vswr_vals, meas);
 
-	result = fitness_compute(&cfg, meas, 3, freq);
+	set_meas_mhz(3, freq, meas);
+	result = fitness_compute(&cfg, meas, 3);
 
 	/* max reduce picks worst VSWR step (3.0):
 	 * norm = hypot(1, 1), excess = 2.0, tau = pow(1e-4, 2) */
@@ -649,7 +674,8 @@ static void test_zero_weight_skipped(void)
 
 	build_meas(2, MEAS_VSWR, vswr_vals, meas);
 
-	result = fitness_compute(&cfg, meas, 2, freq);
+	set_meas_mhz(2, freq, meas);
+	result = fitness_compute(&cfg, meas, 2);
 
 	ASSERT_NEAR(result, 0.0, 1e-10, "zero weight contributes nothing");
 
@@ -684,7 +710,8 @@ static void test_duplicate_measurement(void)
 
 	build_meas(3, MEAS_VSWR, vswr_vals, meas);
 
-	result = fitness_compute(&cfg, meas, 3, freq);
+	set_meas_mhz(3, freq, meas);
+	result = fitness_compute(&cfg, meas, 3);
 
 	/* First VSWR: avg reduce, target=1.0, weight=5, exp=2
 	 * norm = hypot(1, 1), tau = pow(1e-4, 2) */

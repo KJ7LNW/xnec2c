@@ -13,13 +13,13 @@
 #include "optimizers/opt_session.h"
 #include "shared.h"
 
-/* Bind each score band to its measurements, frequencies, and entry count.
- * Pass only that count to the fitness reduction so an extra selected-frequency
- * slot computed beyond the sweep never reaches a score. */
+/* Bind each score band to its measurements, each carrying its frequency in
+ * mhz, and to its entry count.  Pass only that count to the fitness reduction
+ * so an extra selected-frequency slot computed beyond the sweep never reaches
+ * a score. */
 typedef struct
 {
 	const measurement_t *measurement;
-	const double        *frequency_mhz;
 	int                  count;
 } opt_goal_band_t;
 
@@ -319,7 +319,7 @@ static double update_goal_scores(const opt_goal_band_t *band)
 		}
 
 		score = fitness_compute_objective(&obj, band->measurement,
-			band->count, band->frequency_mhz);
+			band->count);
 
 		if (obj.enabled)
 		{
@@ -488,21 +488,21 @@ static void update_idle_selected_values(void)
 
 /**
  * running_best_band - view the optimizer's best-so-far snapshot as a band
- * @band: receives the snapshot measurements, their frequencies, and count
+ * @band: receives the snapshot measurements and their count
  *
- * Copies the snapshot into the preallocated timer buffers.  Returns FALSE
+ * Copies the snapshot into the preallocated timer buffer.  Returns FALSE
  * and leaves @band untouched when no snapshot exists yet.
  */
 static gboolean running_best_band(opt_goal_band_t *band)
 {
 	int best_steps;
 
-	if (timer_meas == NULL || timer_freq == NULL)
+	if (timer_meas == NULL)
 	{
 		return FALSE;
 	}
 
-	best_steps = opt_get_best_measurements(timer_meas, timer_freq);
+	best_steps = opt_get_best_measurements(timer_meas);
 	if (best_steps <= 0)
 	{
 		return FALSE;
@@ -510,11 +510,28 @@ static gboolean running_best_band(opt_goal_band_t *band)
 
 	*band = (opt_goal_band_t){
 		.measurement = timer_meas,
-		.frequency_mhz = timer_freq,
 		.count = best_steps,
 	};
 
 	return TRUE;
+}
+
+/*------------------------------------------------------------------------*/
+
+/**
+ * project_band_frequencies - copy each band measurement's frequency onto an axis
+ * @band: band to read
+ * @frequency_mhz: frequency axis in MHz receiving @band->count entries
+ */
+static void project_band_frequencies(const opt_goal_band_t *band,
+	double *frequency_mhz)
+{
+	int idx;
+
+	for (idx = 0; idx < band->count; idx++)
+	{
+		frequency_mhz[idx] = band->measurement[idx].mhz;
+	}
 }
 
 /*------------------------------------------------------------------------*/
@@ -528,9 +545,11 @@ static gboolean running_best_band(opt_goal_band_t *band)
  */
 static void update_band_selected_values(const opt_goal_band_t *band)
 {
+	double frequency_mhz[band->count];
 	int selected;
 
-	selected = nearest_frequency_index(band->frequency_mhz, band->count,
+	project_band_frequencies(band, frequency_mhz);
+	selected = nearest_frequency_index(frequency_mhz, band->count,
 		calc_data.fmhz_save);
 	update_goal_values(&band->measurement[selected]);
 }
@@ -621,7 +640,6 @@ static void update_idle_values(void)
 	update_goal_values(selected);
 	band = (opt_goal_band_t){
 		.measurement = meas_all,
-		.frequency_mhz = save.freq,
 		.count = steps,
 	};
 	set_formula_with_score(update_goal_scores(&band));

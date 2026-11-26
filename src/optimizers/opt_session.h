@@ -51,7 +51,6 @@ typedef struct
 	simple_config_t  simple_cfg;                 /**< Simple optimizer config */
 	fitness_config_t fitness_cfg;                /**< Fitness function config */
 	measurement_t    meas[OPT_MAX_FREQ_STEPS];   /**< Per-step measurements */
-	double           freq[OPT_MAX_FREQ_STEPS];   /**< Per-step frequencies */
 	int              num_steps;                  /**< Actual step count */
 	pthread_t        thread;                     /**< Worker thread handle */
 
@@ -65,7 +64,6 @@ typedef struct
 	 * optimizer thread under best_lock, copied by the GTK main thread
 	 * through opt_get_best_measurements and opt_get_best_fitness. */
 	measurement_t    best_meas[OPT_MAX_FREQ_STEPS]; /**< Best meas snapshot */
-	double           best_freq[OPT_MAX_FREQ_STEPS]; /**< Best freq snapshot */
 	int              best_num_steps;             /**< Steps in best snapshot; 0 until one exists */
 	double           best_snap_fitness;           /**< Fitness of snapshot */
 	GMutex           best_lock;                  /**< Guards published state */
@@ -131,12 +129,12 @@ gboolean opt_get_log_state(simple_log_state_t *log_out);
 /**
  * opt_get_best_measurements - copy the best-so-far measurement snapshot
  * @meas_out: caller buffer, at least OPT_MAX_FREQ_STEPS entries
- * @freq_out: caller buffer, at least OPT_MAX_FREQ_STEPS entries
  *
+ * Each measurement carries its step's frequency in its mhz field.
  * Returns the number of steps copied, zero while no session exists or no
- * evaluation has produced a snapshot, leaving both buffers untouched.
+ * evaluation has produced a snapshot, leaving @meas_out untouched.
  */
-int opt_get_best_measurements(measurement_t *meas_out, double *freq_out);
+int opt_get_best_measurements(measurement_t *meas_out);
 
 /**
  * opt_get_result - return result variables from completed optimization

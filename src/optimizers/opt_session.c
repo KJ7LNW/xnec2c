@@ -51,10 +51,9 @@ static double opt_fitness_callback(const simple_var_t *vars, int num_vars,
 	}
 
 	session->num_steps = steps;
-	nec2_eval_get_freq(session->freq, OPT_MAX_FREQ_STEPS);
 
 	fitness = fitness_compute(&session->fitness_cfg,
-		session->meas, steps, session->freq);
+		session->meas, steps);
 
 	/* Snapshot measurements when this evaluation improves on the
 	 * best snapshot seen so far, whose fitness is then the least of
@@ -64,8 +63,6 @@ static double opt_fitness_callback(const simple_var_t *vars, int num_vars,
 		g_mutex_lock(&session->best_lock);
 		memcpy(session->best_meas, session->meas,
 			steps * sizeof(measurement_t));
-		memcpy(session->best_freq, session->freq,
-			steps * sizeof(double));
 		session->best_num_steps = steps;
 		session->best_snap_fitness = fitness;
 		g_mutex_unlock(&session->best_lock);
@@ -415,13 +412,13 @@ gboolean opt_get_log_state(simple_log_state_t *log_out)
 /**
  * opt_get_best_measurements - copy the best-so-far measurement snapshot
  * @meas_out: caller buffer, at least OPT_MAX_FREQ_STEPS entries
- * @freq_out: caller buffer, at least OPT_MAX_FREQ_STEPS entries
  *
  * Copies under best_lock, which the worker holds only while it publishes.
+ * Each measurement carries its step's frequency in its mhz field.
  * Returns the number of steps copied, zero while no session exists or no
- * evaluation has produced a snapshot, leaving both buffers untouched.
+ * evaluation has produced a snapshot, leaving @meas_out untouched.
  */
-int opt_get_best_measurements(measurement_t *meas_out, double *freq_out)
+int opt_get_best_measurements(measurement_t *meas_out)
 {
 	int best_num_steps;
 
@@ -434,8 +431,6 @@ int opt_get_best_measurements(measurement_t *meas_out, double *freq_out)
 	best_num_steps = active_session->best_num_steps;
 	memcpy(meas_out, active_session->best_meas,
 		best_num_steps * sizeof(measurement_t));
-	memcpy(freq_out, active_session->best_freq,
-		best_num_steps * sizeof(double));
 	g_mutex_unlock(&active_session->best_lock);
 
 	return best_num_steps;

@@ -74,7 +74,6 @@ extern GtkWidget *totals_formula_label;
 extern GtkWidget *totals_score_label;
 extern const char *formula_base_markup;
 extern measurement_t *timer_meas;
-extern double *timer_freq;
 
 /* Utilities — opt_ui.c */
 double get_entry_double(GtkWidget *entry);

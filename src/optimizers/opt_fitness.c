@@ -589,7 +589,7 @@ static double reduce_values(const double *values, int n,
  * fitness_compute_objective - evaluate one objective's weighted contribution
  */
 double fitness_compute_objective(const fitness_objective_t *obj,
-	const measurement_t *meas, int num_steps, const double *freq_mhz)
+	const measurement_t *meas, int num_steps)
 {
 	double transformed[num_steps];
 	int i;
@@ -617,7 +617,7 @@ double fitness_compute_objective(const fitness_objective_t *obj,
 	step_count = 0;
 	for (i = 0; i < num_steps; i++)
 	{
-		if (freq_mhz[i] < mhz_lo || freq_mhz[i] > mhz_hi)
+		if (FREQ_LT(meas[i].mhz, mhz_lo) || FREQ_GT(meas[i].mhz, mhz_hi))
 		{
 			continue;
 		}
@@ -657,7 +657,7 @@ double fitness_compute_objective(const fitness_objective_t *obj,
  * fitness_compute - evaluate fitness across frequency steps
  */
 double fitness_compute(const fitness_config_t *cfg,
-	const measurement_t *meas, int num_steps, const double *freq_mhz)
+	const measurement_t *meas, int num_steps)
 {
 	double total;
 	int m;
@@ -667,7 +667,7 @@ double fitness_compute(const fitness_config_t *cfg,
 	for (m = 0; m < cfg->num_obj; m++)
 	{
 		total += fitness_compute_objective(&cfg->obj[m],
-			meas, num_steps, freq_mhz);
+			meas, num_steps);
 	}
 
 	return total;

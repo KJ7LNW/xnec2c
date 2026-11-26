@@ -184,26 +184,26 @@ void fitness_config_free(fitness_config_t *cfg);
  * @obj: single objective to evaluate
  * @meas: array of measurement_t, one per frequency step
  * @num_steps: length of meas array
- * @freq_mhz: array of frequency values in MHz, one per step
  *
+ * Reduces over the steps whose measurement frequency, its mhz field, lies
+ * inside the objective's MHz range to within FREQ_EPSILON_MHZ.
  * Returns weight * reduce(transform(...)) for this objective,
  * or 0.0 if disabled or no valid steps.
  */
 double fitness_compute_objective(const fitness_objective_t *obj,
-	const measurement_t *meas, int num_steps, const double *freq_mhz);
+	const measurement_t *meas, int num_steps);
 
 /**
  * fitness_compute - evaluate fitness across frequency steps
  * @cfg: fitness configuration
  * @meas: array of measurement_t, one per frequency step
  * @num_steps: length of meas array
- * @freq_mhz: array of frequency values in MHz, one per step
  *
  * Returns a scalar to be minimized.  Lower values indicate better
  * antenna performance according to the configured objectives.
  */
 double fitness_compute(const fitness_config_t *cfg,
-	const measurement_t *meas, int num_steps, const double *freq_mhz);
+	const measurement_t *meas, int num_steps);
 
 /**
  * fitness_transform - apply direction formula to a single value

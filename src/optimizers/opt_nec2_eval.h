@@ -57,14 +57,4 @@ void nec2_eval_signal(void);
 int nec2_eval_run(const simple_var_t *vars, int num_vars,
 	measurement_t *meas_out, int max_steps);
 
-/**
- * nec2_eval_get_freq - get frequency array after evaluation
- * @freq_out: output array, caller-allocated, sized for max_steps
- * @max_steps: capacity of freq_out array
- *
- * Copies save.freq[] into freq_out after a successful nec2_eval_run().
- * Returns the number of steps copied.
- */
-int nec2_eval_get_freq(double *freq_out, int max_steps);
-
 #endif

@@ -246,25 +246,3 @@ int nec2_eval_run(const simple_var_t *vars, int num_vars,
 
 	return count;
 }
-
-/*------------------------------------------------------------------------*/
-
-/**
- * nec2_eval_get_freq - get frequency array after evaluation
- */
-int nec2_eval_get_freq(double *freq_out, int max_steps)
-{
-	int steps;
-	int count;
-
-	g_rec_mutex_lock(&freq_data_lock);
-
-	steps = calc_data.steps_total;
-	count = (steps < max_steps) ? steps : max_steps;
-
-	memcpy(freq_out, save.freq, count * sizeof(double));
-
-	g_rec_mutex_unlock(&freq_data_lock);
-
-	return count;
-}

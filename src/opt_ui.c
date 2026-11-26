@@ -58,9 +58,8 @@ GtkWidget *totals_score_label     = NULL;
 /* Formula markup for totals row (points to string literal) */
 const char *formula_base_markup = NULL;
 
-/* Pre-allocated buffers for timer-driven best-measurement display */
+/* Pre-allocated buffer for timer-driven best-measurement display */
 measurement_t *timer_meas = NULL;
-double *timer_freq = NULL;
 
 /* Widget lookup table shared by init and cleanup */
 static const struct
@@ -235,9 +234,8 @@ void opt_ui_init(GtkBuilder *builder)
 		*widget_map[i].ptr = lookup_widget(builder, widget_map[i].id);
 	}
 
-	/* Allocate the best-measurement buffers before any goal row refresh reads them */
+	/* Allocate the best-measurement buffer before any goal row refresh reads it */
 	mem_array_alloc(&timer_meas, OPT_MAX_FREQ_STEPS);
-	mem_array_alloc(&timer_freq, OPT_MAX_FREQ_STEPS);
 
 	/* Build fitness goals grid programmatically into container */
 	build_goals_grid();
@@ -325,7 +323,6 @@ void opt_ui_cleanup(void)
 	formula_base_markup = NULL;
 
 	mem_array_free(&timer_meas);
-	mem_array_free(&timer_freq);
 }
 
 /*------------------------------------------------------------------------*/
