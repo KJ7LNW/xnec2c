@@ -105,7 +105,6 @@ static gint compare_rows_by_calculated(gconstpointer a, gconstpointer b);
 static void create_column_headers(GtkWidget **header_widgets, GtkGrid *grid, gint row_index, gint num_columns);
 static void on_expander_notify_expanded(GObject *object, GParamSpec *pspec, gpointer user_data);
 static guint compute_override_hash(void);
-static gboolean is_calculation_busy(void);
 static void apply_overrides_to_symbols(void);
 static void try_auto_apply(void);
 static gboolean debounce_expired(gpointer user_data);
@@ -454,21 +453,6 @@ compute_override_hash(void)
   g_string_free(state, TRUE);
 
   return hash;
-}
-
-/*------------------------------------------------------------------------*/
-
-/* Check if calculation is busy: a load is pending, or a sweep runs or is
- * armed to start later in the load that released INPUT_PENDING */
-static gboolean
-is_calculation_busy(void)
-{
-  if( isFlagSet(INPUT_PENDING) ||
-      freq_sweep_active() || freq_sweep_armed() )
-  {
-    return TRUE;
-  }
-  return FALSE;
 }
 
 /*------------------------------------------------------------------------*/

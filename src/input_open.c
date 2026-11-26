@@ -44,6 +44,18 @@ input_model_ready( void )
   return( isFlagClear(INPUT_PENDING) && !input_failed );
 }
 
+/**
+ * is_calculation_busy() - Report whether a load or the sweep it starts is in progress
+ *
+ * Return: TRUE while a load is pending, and while a sweep runs or is armed to
+ * start later in the load that released INPUT_PENDING; FALSE otherwise.
+ */
+  gboolean
+is_calculation_busy( void )
+{
+  return( isFlagSet(INPUT_PENDING) || freq_sweep_active() || freq_sweep_armed() );
+}
+
 /* Open_Input_File()
  *
  * Opens NEC2 input file

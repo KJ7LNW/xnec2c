@@ -401,9 +401,9 @@ Optimizer_Output( void *arg )
 
 		pr_debug("inotify: read %zd bytes from inotify fd\n", len);
 
-		/* Skip while a sweep runs or is armed; an armed sweep starts later in
-		 * the load that released INPUT_PENDING */
-		if ( isFlagSet(INPUT_PENDING) || isFlagSet(SY_OPTIMIZER_ACTIVE) || freq_sweep_active() || freq_sweep_armed())
+		/* Skip while a load or the sweep it starts is in progress, and while
+		 * an SY optimizer evaluation runs */
+		if ( is_calculation_busy() || isFlagSet(SY_OPTIMIZER_ACTIVE))
 		{
 			pr_debug("inotify: SKIP all events (flags) - INPUT_PENDING=%d sweep_state=%s\n",
 				isFlagSet(INPUT_PENDING) ? 1 : 0,
