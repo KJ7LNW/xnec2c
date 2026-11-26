@@ -698,7 +698,7 @@ on_main_freqplots_activate(
     freqplots_window_build();
     window_present( FREQPLOTS_WINDOW );
 
-    if( (rc_config.main_loop_start || intermediate_redraws_suppressed()) && !freq_sweep_has_results())
+    if( freq_sweep_starts_automatically() && !freq_sweep_has_results())
       Start_Frequency_Loop();
   }
   else

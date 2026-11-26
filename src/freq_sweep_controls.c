@@ -80,3 +80,18 @@ freq_sweep_controls_refresh( void )
 {
   g_idle_add_once( (GSourceOnceFunc)freq_sweep_controls_apply, NULL );
 }
+
+/**
+ * freq_sweep_starts_automatically - report whether the sweep begins without a press of play
+ *
+ * Either the Begin Frequency Loop at Startup option or the intermediate redraw
+ * hold, which an optimization or SY auto-apply keeps while it reloads the
+ * model, starts the sweep in place of a press of play.
+ *
+ * Return: TRUE when the option is set or the redraw hold is held
+ */
+gboolean
+freq_sweep_starts_automatically( void )
+{
+  return( rc_config.main_loop_start || intermediate_redraws_suppressed() );
+}

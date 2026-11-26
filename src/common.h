@@ -2040,6 +2040,7 @@ const char *freq_sweep_state_name(void);
 
 /* freq_sweep_controls.c */
 void freq_sweep_controls_refresh(void);
+gboolean freq_sweep_starts_automatically(void);
 void Strlcpy(char *dest, const char *src, size_t n);
 void Strlcat(char *dest, const char *src, size_t n);
 double Strtod(char *nptr, char **endptr);

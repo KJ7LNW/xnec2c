@@ -274,12 +274,12 @@ Open_Input_File( gpointer arg )
           (float)(rc_config.rdpattern_zoom_spinbutton / 100.0) );
 
     /* Simulate activation of main rdpattern button */
-    if( !intermediate_redraws_suppressed() && !rc_config.main_loop_start)
+    if( !freq_sweep_starts_automatically() )
       Main_Rdpattern_Activate( FALSE );
 
     /* Re-apply the persisted radiation-pattern field mode for the reloaded
      * file; the rc_config enum selects far-field gain or near E/H field */
-    if( !intermediate_redraws_suppressed() && !rc_config.main_loop_start )
+    if( !freq_sweep_starts_automatically() )
       rdpattern_mode_apply();
 
     GtkWidget *box = Builder_Get_Object( rdpattern_window_builder, "rdpattern_box" );
@@ -306,7 +306,7 @@ Open_Input_File( gpointer arg )
   {
     GtkWidget *box = Builder_Get_Object( freqplots_window_builder, "freqplots_box" );
     gtk_widget_show( box );
-    if( rc_config.main_loop_start || intermediate_redraws_suppressed() )
+    if( freq_sweep_starts_automatically() )
       Main_Freqplots_Activate();
   }
 
@@ -323,7 +323,7 @@ Open_Input_File( gpointer arg )
     ClearFlag( XNEC2C_START );
   }
 
-  if( rc_config.main_loop_start || intermediate_redraws_suppressed() )
+  if( freq_sweep_starts_automatically() )
   {
     if( calc_data.steps_total >= 1 )
       Start_Frequency_Loop();
