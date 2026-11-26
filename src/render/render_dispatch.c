@@ -318,7 +318,7 @@ render_scene(render_surface_t *surface)
      *
      * During optimization, freeze the previous frame to avoid flicker
      * while the freq loop is in flight. */
-    if( isFlagSet(SUPPRESS_INTERMEDIATE_REDRAWS) )
+    if( intermediate_redraws_suppressed() )
     {
       g_rec_mutex_unlock(&freq_data_lock);
       return FALSE;

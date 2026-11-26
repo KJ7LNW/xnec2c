@@ -725,8 +725,10 @@ Display_Fstep( GtkEntry *entry, int fstep )
  *  See xnec2c.h for definition of flow control flags
  */
 
-/* An int variable holding the single-bit flags */
-static unsigned long long int Flags = 0;
+/* An atomic variable holding the single-bit flags: owners on the GTK, file
+ * watcher and SY optimizer threads write their own bits, so each compound
+ * assignment to Flags below is an atomic read-modify-write */
+static _Atomic unsigned long long int Flags = 0;
 
   int
 isFlagSet( unsigned long long int flag )

@@ -986,7 +986,7 @@ void mathlib_benchmark(int slow)
 		return;
 	}
 
-	if (isFlagSet(SUPPRESS_INTERMEDIATE_REDRAWS))
+	if (intermediate_redraws_suppressed())
 	{
 		Notice(GTK_BUTTONS_OK, _("Mathlib Benchmark"),
 			_("Benchmarks are disabled while optimization is activated."));

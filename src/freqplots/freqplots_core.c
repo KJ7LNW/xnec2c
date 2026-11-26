@@ -1412,7 +1412,7 @@ void freqplots_redraw_if_showing(const fp_panel_t *panels)
 	gboolean showing = FALSE;
 	int i;
 
-	if (isFlagSet(SUPPRESS_INTERMEDIATE_REDRAWS))
+	if (intermediate_redraws_suppressed())
 		return;
 
 	for (i = 0; !showing && panels[i] != FP_PANEL_COUNT; i++)

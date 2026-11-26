@@ -1594,7 +1594,7 @@ freq_loop_finalize( freq_loop_state_t *state )
                             GINT_TO_POINTER(display) );
   }
 
-  if( (rc_config.batch_mode || isFlagSet(SUPPRESS_INTERMEDIATE_REDRAWS)) &&
+  if( (rc_config.batch_mode || intermediate_redraws_suppressed()) &&
       opt_have_files_to_save() )
     /* Async: sync would deadlock if the optimizer queues
      * eval_apply_and_reload before this idle source is processed. */
@@ -2145,7 +2145,7 @@ Frequency_Loop( gpointer udata )
     return FALSE;
   }
 
-  if( isFlagClear(SUPPRESS_INTERMEDIATE_REDRAWS) )
+  if( !intermediate_redraws_suppressed() )
   {
     int display = freq_loop_display_step();
     if( display >= 0 )
@@ -2345,7 +2345,7 @@ freq_loop_start_internal( int scan_lo )
   floop_state = freq_loop_begin( scan_lo );
 
   /* Intermediate-step draws use force=FALSE and are gated by
-   * SUPPRESS_INTERMEDIATE_REDRAWS inside redraw_schedule(). */
+   * intermediate_redraws_suppressed() inside redraw_schedule(). */
 
   if( !rc_config.disable_pthread_freqloop )
   {

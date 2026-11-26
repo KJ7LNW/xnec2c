@@ -230,7 +230,7 @@ Open_Input_File( gpointer arg )
   /* Set projection at 45 deg rotation and inclination if NEC2 editor window
    * is not open, not while optimizing, and only when opening a different file */
   if( (nec2_edit_window == NULL) &&
-      isFlagClear(SUPPRESS_INTERMEDIATE_REDRAWS) &&
+      !intermediate_redraws_suppressed() &&
       !same_file )
   {
     view_set_angles( structure_view,
@@ -260,7 +260,7 @@ Open_Input_File( gpointer arg )
   /* Set input file to NEC2 editor. It will only
    * happen if the NEC2 editor window is open */
   new = *( (gboolean *)arg );
-  if( new && isFlagClear(SUPPRESS_INTERMEDIATE_REDRAWS) )
+  if( new && !intermediate_redraws_suppressed() )
     Nec2_Input_File_Treeview( NEC2_EDITOR_CLEAR );
   else
     Nec2_Input_File_Treeview( NEC2_EDITOR_RELOAD );
@@ -269,17 +269,17 @@ Open_Input_File( gpointer arg )
   if( window_is_open(RDPATTERN_WINDOW) )
   {
     // Don't reset the zoom during optimization:
-    if( isFlagClear(SUPPRESS_INTERMEDIATE_REDRAWS) )
+    if( !intermediate_redraws_suppressed() )
       view_set_zoom( rdpattern_view,
           (float)(rc_config.rdpattern_zoom_spinbutton / 100.0) );
 
     /* Simulate activation of main rdpattern button */
-    if( isFlagClear(SUPPRESS_INTERMEDIATE_REDRAWS) && !rc_config.main_loop_start)
+    if( !intermediate_redraws_suppressed() && !rc_config.main_loop_start)
       Main_Rdpattern_Activate( FALSE );
 
     /* Re-apply the persisted radiation-pattern field mode for the reloaded
      * file; the rc_config enum selects far-field gain or near E/H field */
-    if( isFlagClear(SUPPRESS_INTERMEDIATE_REDRAWS) && !rc_config.main_loop_start )
+    if( !intermediate_redraws_suppressed() && !rc_config.main_loop_start )
       rdpattern_mode_apply();
 
     GtkWidget *box = Builder_Get_Object( rdpattern_window_builder, "rdpattern_box" );
@@ -306,7 +306,7 @@ Open_Input_File( gpointer arg )
   {
     GtkWidget *box = Builder_Get_Object( freqplots_window_builder, "freqplots_box" );
     gtk_widget_show( box );
-    if( rc_config.main_loop_start || isFlagSet(SUPPRESS_INTERMEDIATE_REDRAWS) )
+    if( rc_config.main_loop_start || intermediate_redraws_suppressed() )
       Main_Freqplots_Activate();
   }
 
@@ -323,7 +323,7 @@ Open_Input_File( gpointer arg )
     ClearFlag( XNEC2C_START );
   }
 
-  if( rc_config.main_loop_start || isFlagSet(SUPPRESS_INTERMEDIATE_REDRAWS) )
+  if( rc_config.main_loop_start || intermediate_redraws_suppressed() )
   {
     if( calc_data.steps_total >= 1 )
       Start_Frequency_Loop();
@@ -366,7 +366,7 @@ Open_Input_File( gpointer arg )
    * During optimization freq_step_update_ui_idle_force draws after valid
    * data is ready, so suppress here to prevent expose-driven rebuilds
    * seeing freq_step=-1 (gray flash). */
-  if( isFlagClear(SUPPRESS_INTERMEDIATE_REDRAWS) )
+  if( !intermediate_redraws_suppressed() )
   {
     canvas_queue_redraw(CANVAS_STRUCTURE, TRUE);
   }

@@ -759,7 +759,7 @@ datagn( void )
         {
           if( !verify_segments() )
           {
-            if( isFlagClear(SUPPRESS_INTERMEDIATE_REDRAWS) )
+            if( !intermediate_redraws_suppressed() )
             {
               Notice( GTK_BUTTONS_OK, _("Probable invalid segment geometry.\n"),
                     _("Invalid segment geometry.\n"

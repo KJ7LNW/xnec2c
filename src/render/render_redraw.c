@@ -41,7 +41,7 @@ redraw_suppressed(gboolean force)
   gboolean suppressed;
 
   suppressed = !force &&
-      isFlagSet(SUPPRESS_INTERMEDIATE_REDRAWS) &&
+      intermediate_redraws_suppressed() &&
       freq_sweep_active();
 
   if( suppressed )

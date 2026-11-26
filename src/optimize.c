@@ -116,8 +116,8 @@ static const char *watch_extensions[] = { ".nec", ".sy", NULL };
 
 /* External optimizer watcher thread handle and its private run flag.  The flag
  * is the watcher's sole control: optimizer_output_stop() clears it and joins.
- * The watcher owns SUPPRESS_INTERMEDIATE_REDRAWS while it runs: start sets it,
- * stop clears it, so the render flag tracks the active optimization. */
+ * The watcher holds the SUPPRESS_REDRAWS_WATCHER claim while it runs: start
+ * sets it, stop clears it, so the claim tracks the active optimization. */
 static pthread_t optimizer_output_thread;
 static _Atomic gboolean optimizer_output_running = FALSE;
 
@@ -127,9 +127,9 @@ static int optimizer_output_wakefd = -1;
 
 /* optimizer_output_release()
  *
- * Closes the wake eventfd, resets its handle, and clears the render-suppression
- * flag.  Called by stop(), the start() thread-create failure path, and the
- * watcher's own pre-loop abort.
+ * Closes the wake eventfd, resets its handle, and releases the watcher's
+ * redraw-suppression claim.  Called by stop(), the start() thread-create
+ * failure path, and the watcher's own pre-loop abort.
  */
 static void
 optimizer_output_release( void )
@@ -137,7 +137,7 @@ optimizer_output_release( void )
   if( optimizer_output_wakefd >= 0 )
     close( optimizer_output_wakefd );
   optimizer_output_wakefd = -1;
-  ClearFlag( SUPPRESS_INTERMEDIATE_REDRAWS );
+  ClearFlag( SUPPRESS_REDRAWS_WATCHER );
 }
 
 /* Derive companion filename by replacing extension
@@ -517,13 +517,13 @@ optimizer_output_start( void )
     return;
 
   optimizer_output_running = TRUE;
-  SetFlag( SUPPRESS_INTERMEDIATE_REDRAWS );
+  SetFlag( SUPPRESS_REDRAWS_WATCHER );
 
   optimizer_output_wakefd = eventfd( 0, EFD_CLOEXEC );
   if( optimizer_output_wakefd == -1 )
   {
     optimizer_output_running = FALSE;
-    ClearFlag( SUPPRESS_INTERMEDIATE_REDRAWS );
+    ClearFlag( SUPPRESS_REDRAWS_WATCHER );
     pr_err("failed to create optimizer wake eventfd\n");
     perror( "eventfd()" );
     exit( -1 );

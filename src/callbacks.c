@@ -294,7 +294,7 @@ on_new_activate(
   /* Reset on opening new file */
   calc_data.FR_cards    = 0;
   calc_data.steps_total = 0;
-  if( isFlagClear(SUPPRESS_INTERMEDIATE_REDRAWS) )
+  if( !intermediate_redraws_suppressed() )
   {
     calc_data.fmhz_save = 0.0;
   }
@@ -329,7 +329,7 @@ on_open_input_activate(
   SetFlag( OPEN_INPUT );
 
   /* Reset on opening new file */
-  if( isFlagClear(SUPPRESS_INTERMEDIATE_REDRAWS) )
+  if( !intermediate_redraws_suppressed() )
   {
     calc_data.fmhz_save = 0.0;
   }
@@ -443,7 +443,6 @@ on_optimizer_output_toggled(
 
     Notice(GTK_BUTTONS_OK, _("xnec2c geometry optimizer"),
         _("xnec2c was built without inotify support: the optimizer cannot be enabled."));
-    ClearFlag( SUPPRESS_INTERMEDIATE_REDRAWS );
     gtk_check_menu_item_set_active(GTK_CHECK_MENU_ITEM(menuitem), FALSE);
     return;
 #endif
@@ -474,23 +473,7 @@ on_optimizer_output_toggled(
   }
   else
   {
-    GtkWidget *auto_checkbox = NULL;
-    gboolean auto_active = FALSE;
-
-    if( sy_overrides_builder != NULL )
-    {
-      auto_checkbox = Builder_Get_Object(sy_overrides_builder, "sy_overrides_auto_apply");
-      if( auto_checkbox != NULL )
-      {
-        auto_active = gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(auto_checkbox));
-      }
-    }
-
-    // Auto-apply active: keep the watcher running
-    if( !auto_active )
-    {
-      optimizer_output_stop();
-    }
+    optimizer_output_stop();
   }
 }
 
@@ -715,7 +698,7 @@ on_main_freqplots_activate(
     freqplots_window_build();
     window_present( FREQPLOTS_WINDOW );
 
-    if( (rc_config.main_loop_start || isFlagSet(SUPPRESS_INTERMEDIATE_REDRAWS)) && !freq_sweep_has_results())
+    if( (rc_config.main_loop_start || intermediate_redraws_suppressed()) && !freq_sweep_has_results())
       Start_Frequency_Loop();
   }
   else

@@ -73,7 +73,7 @@ render_check_nearfield(render_check_result_t *result)
     return;
   }
 
-  if( isFlagSet(SUPPRESS_INTERMEDIATE_REDRAWS) )
+  if( intermediate_redraws_suppressed() )
   {
     result->status = RENDER_SUPPRESS;
     return;

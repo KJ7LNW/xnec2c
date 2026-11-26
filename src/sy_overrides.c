@@ -571,6 +571,27 @@ debounce_expired(gpointer user_data)
 /*------------------------------------------------------------------------*/
 
 /**
+ * pending_apply_end - end a pending auto-apply: clear its mark and stop the busy spinner
+ */
+static void
+pending_apply_end(void)
+{
+  pending_apply = FALSE;
+
+  if( busy_spinner != NULL )
+  {
+    gtk_spinner_stop(GTK_SPINNER(busy_spinner));
+    gtk_widget_hide(busy_spinner);
+  }
+  else
+  {
+    /* Spinner not available */
+  }
+}
+
+/*------------------------------------------------------------------------*/
+
+/**
  * sy_overrides_apply_pending - run a pending auto-apply once the calculation is idle
  *
  * Runs on the GTK main thread as the idle source calculation_idle_announce()
@@ -587,19 +608,74 @@ sy_overrides_apply_pending(void)
   if( is_calculation_busy() )
     return;
 
-  pending_apply = FALSE;
+  pending_apply_end();
 
-  if( busy_spinner != NULL )
+  try_auto_apply();
+}
+
+/*------------------------------------------------------------------------*/
+
+/**
+ * auto_apply_cancel - end auto-apply activity: drop the debounce timer and any pending apply
+ */
+static void
+auto_apply_cancel(void)
+{
+  if( debounce_timer_id != 0 )
   {
-    gtk_spinner_stop(GTK_SPINNER(busy_spinner));
-    gtk_widget_hide(busy_spinner);
+    g_source_remove(debounce_timer_id);
+    debounce_timer_id = 0;
   }
   else
   {
-    /* Spinner not available */
+    /* No debounce timer running */
   }
 
-  try_auto_apply();
+  pending_apply_end();
+}
+
+/*------------------------------------------------------------------------*/
+
+/**
+ * apply_widgets_sync - set Apply and Auto Apply sensitivity from the apply state
+ *
+ * Apply is usable while no optimizer run suppresses applies and auto-apply
+ * does not apply each edit itself; Auto Apply is usable while no optimizer
+ * run suppresses applies.
+ */
+static void
+apply_widgets_sync(void)
+{
+  if( apply_button != NULL )
+  {
+    gtk_widget_set_sensitive(apply_button, !apply_suppressed && !auto_apply_enabled);
+  }
+  else
+  {
+    /* Apply button not available */
+  }
+
+  if( auto_apply_check != NULL )
+  {
+    gtk_widget_set_sensitive(auto_apply_check, !apply_suppressed);
+  }
+  else
+  {
+    /* Auto-apply checkbox not available */
+  }
+}
+
+/*------------------------------------------------------------------------*/
+
+/**
+ * auto_apply_end - end auto-apply: its state, its activity and its redraw-suppression claim
+ */
+static void
+auto_apply_end(void)
+{
+  auto_apply_enabled = FALSE;
+  auto_apply_cancel();
+  ClearFlag( SUPPRESS_REDRAWS_AUTO_APPLY );
 }
 
 /*------------------------------------------------------------------------*/
@@ -614,41 +690,15 @@ on_auto_apply_toggled(GtkToggleButton *button, gpointer user_data)
 
   if( auto_apply_enabled )
   {
-    SetFlag( SUPPRESS_INTERMEDIATE_REDRAWS );
+    SetFlag( SUPPRESS_REDRAWS_AUTO_APPLY );
     try_auto_apply();
   }
   else
   {
-    if( debounce_timer_id != 0 )
-    {
-      g_source_remove(debounce_timer_id);
-      debounce_timer_id = 0;
-    }
-
-    pending_apply = FALSE;
-
-    if( busy_spinner != NULL )
-    {
-      gtk_spinner_stop(GTK_SPINNER(busy_spinner));
-      gtk_widget_hide(busy_spinner);
-    }
-
-    // Optimizer menu active: keep flag set
-    GtkWidget *optimizer_menu = Builder_Get_Object(main_window_builder, "optimizer_output");
-    if( optimizer_menu == NULL || !gtk_check_menu_item_get_active(GTK_CHECK_MENU_ITEM(optimizer_menu)) )
-    {
-      ClearFlag( SUPPRESS_INTERMEDIATE_REDRAWS );
-    }
+    auto_apply_end();
   }
 
-  if( apply_button != NULL )
-  {
-    gtk_widget_set_sensitive(apply_button, !auto_apply_enabled);
-  }
-  else
-  {
-    /* Apply button not available */
-  }
+  apply_widgets_sync();
 }
 
 /*------------------------------------------------------------------------*/
@@ -1135,6 +1185,9 @@ sy_overrides_init(void)
     /* Auto-apply checkbox not found in glade */
   }
 
+  /* Show the apply suppression of an optimizer run that outlived an earlier window */
+  apply_widgets_sync();
+
   /* Initialize optimizer panel widgets from builder */
   opt_ui_init(sy_overrides_builder);
 
@@ -1328,6 +1381,9 @@ sy_overrides_close_if_empty(void)
 void
 sy_overrides_cleanup(void)
 {
+  /* End auto-apply with the window */
+  auto_apply_end();
+
   opt_ui_cleanup();
   clear_rows();
 
@@ -1355,6 +1411,9 @@ sy_overrides_cleanup(void)
   content_grid = NULL;
   input_expander = NULL;
   calc_expander = NULL;
+  busy_spinner = NULL;
+  auto_apply_check = NULL;
+  apply_button = NULL;
 }
 
 /*------------------------------------------------------------------------*/
@@ -1615,25 +1674,14 @@ sy_overrides_set_apply_enabled(gboolean enabled)
 
   if( !enabled )
   {
-    /* Cancel any pending debounce timer */
-    if( debounce_timer_id > 0 )
-    {
-      g_source_remove(debounce_timer_id);
-      debounce_timer_id = 0;
-    }
-
-    pending_apply = FALSE;
+    auto_apply_cancel();
   }
-
-  if( apply_button != NULL )
+  else
   {
-    gtk_widget_set_sensitive(apply_button, enabled && !auto_apply_enabled);
+    /* Restored applies resume with the next override edit */
   }
 
-  if( auto_apply_check != NULL )
-  {
-    gtk_widget_set_sensitive(auto_apply_check, enabled);
-  }
+  apply_widgets_sync();
 }
 
 /*------------------------------------------------------------------------*/

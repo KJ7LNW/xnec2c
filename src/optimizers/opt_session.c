@@ -111,7 +111,7 @@ static void *opt_thread_func(void *arg)
 {
 	opt_session_t *session = (opt_session_t *)arg;
 
-	SetFlag(SUPPRESS_INTERMEDIATE_REDRAWS);
+	SetFlag(SUPPRESS_REDRAWS_SY_OPTIMIZER);
 
 	nec2_eval_init();
 
@@ -134,7 +134,7 @@ static void *opt_thread_func(void *arg)
 	}
 
 	nec2_eval_cleanup();
-	ClearFlag(SUPPRESS_INTERMEDIATE_REDRAWS);
+	ClearFlag(SUPPRESS_REDRAWS_SY_OPTIMIZER);
 
 	/* Clear running under best_lock for snapshot consistency, then fire the
 	 * immutable completion notifier set at opt_start.  No lock guards
