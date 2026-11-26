@@ -7,9 +7,10 @@
  * place.
  *
  * The three bits are independent readings of one lifecycle: a driver owns the
- * sweep, the result set is full, any results are retained.  The two remaining
+ * sweep, the result set is full, any results are retained.  The three remaining
  * conditions are state identities rather than bits: armed announces a pending
- * start, stopping announces that the owning driver must retire. */
+ * start, stopping announces that the owning driver must retire, paused
+ * announces a retired sweep with steps left to compute. */
 typedef struct {
   freq_sweep_state_t  arm;
   freq_sweep_state_t  run_begin;
@@ -203,17 +204,12 @@ freq_sweep_has_results( void )
 /**
  * freq_sweep_paused - report a retired sweep with work remaining
  *
- * Derived from the three bits: results are retained, no driver owns them and
- * the set is not full, which is reachable only by retiring a running sweep.
- *
  * Returns: TRUE when a resume has steps left to compute
  */
 gboolean
 freq_sweep_paused( void )
 {
-  const freq_sweep_row_t *row = freq_sweep_row();
-
-  return( row->has_results && !row->active && !row->complete );
+  return( freq_sweep_row() == &freq_sweep_rows[FREQ_SWEEP_PAUSED] );
 }
 
 /**
