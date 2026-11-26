@@ -401,7 +401,7 @@ Optimizer_Output( void *arg )
 
 		pr_debug("inotify: read %zd bytes from inotify fd\n", len);
 
-		if ( isFlagSet(INPUT_PENDING | SY_OPTIMIZER_ACTIVE) || sweep_state != FREQ_SWEEP_COMPLETE)
+		if ( isFlagSet(INPUT_PENDING) || isFlagSet(SY_OPTIMIZER_ACTIVE) || sweep_state != FREQ_SWEEP_COMPLETE)
 		{
 			pr_debug("inotify: SKIP all events (flags) - INPUT_PENDING=%d sweep_state=%s\n",
 				isFlagSet(INPUT_PENDING) ? 1 : 0,
