@@ -69,7 +69,6 @@ static double opt_fitness_callback(const simple_var_t *vars, int num_vars,
 			steps * sizeof(double));
 		session->best_num_steps = steps;
 		session->best_snap_fitness = fitness;
-		session->has_best_meas = TRUE;
 		g_mutex_unlock(&session->best_lock);
 	}
 
@@ -441,7 +440,7 @@ gboolean opt_get_best_measurements(measurement_t *meas_out,
 	}
 
 	g_mutex_lock(&active_session->best_lock);
-	if (active_session->has_best_meas && active_session->best_num_steps > 0)
+	if (active_session->best_num_steps > 0)
 	{
 		memcpy(meas_out, active_session->best_meas,
 			active_session->best_num_steps * sizeof(measurement_t));

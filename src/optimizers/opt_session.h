@@ -67,10 +67,9 @@ typedef struct
 	 * main thread through opt_get_best_measurements. */
 	measurement_t    best_meas[OPT_MAX_FREQ_STEPS]; /**< Best meas snapshot */
 	double           best_freq[OPT_MAX_FREQ_STEPS]; /**< Best freq snapshot */
-	int              best_num_steps;             /**< Steps in best snapshot */
+	int              best_num_steps;             /**< Steps in best snapshot; 0 until one exists */
 	double           best_snap_fitness;           /**< Fitness of snapshot */
 	GMutex           best_lock;                  /**< Guards published state */
-	gboolean         has_best_meas;              /**< TRUE after first best */
 
 	/* Generic completion notifier fired on the main thread once the worker's
 	 * final evaluation ends and the run is marked ended; set once at opt_start,
