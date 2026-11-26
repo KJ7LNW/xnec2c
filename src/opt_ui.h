@@ -73,8 +73,7 @@ void opt_ui_update_selected_values(void);
  * selection never enters a score.
  *
  * When the optimizer is running, refreshes from the best-so-far
- * measurement snapshot (non-blocking trylock via
- * opt_get_best_measurements).  If the lock is contended or no
+ * measurement snapshot copied through opt_get_best_measurements.  If no
  * snapshot exists yet, leaves the row labels untouched to avoid flashing
  * dashes and shows the total from opt_get_best_fitness().
  *

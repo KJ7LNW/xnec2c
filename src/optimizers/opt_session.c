@@ -422,43 +422,43 @@ gboolean opt_get_log_state(simple_log_state_t *log_out)
 /*------------------------------------------------------------------------*/
 
 /**
- * opt_get_best_measurements - copy best-so-far measurements via trylock
+ * opt_get_best_measurements - copy the best-so-far measurement snapshot
  * @meas_out: caller buffer, at least OPT_MAX_FREQ_STEPS entries
  * @freq_out: caller buffer, at least OPT_MAX_FREQ_STEPS entries
  * @num_steps_out: receives number of valid entries copied
  *
- * Non-blocking: uses g_mutex_trylock so the GTK main thread never
- * stalls waiting on the optimizer thread.
+ * Copies under best_lock, which the worker holds only while it publishes.
+ * Returns FALSE and leaves every output untouched when no evaluation has
+ * produced a snapshot.
  */
 gboolean opt_get_best_measurements(measurement_t *meas_out,
 	double *freq_out, int *num_steps_out)
 {
-	opt_session_t *s = active_session;
+	gboolean copied;
 
-	if (s == NULL)
+	if (active_session == NULL)
 	{
 		return FALSE;
 	}
 
-	if (!g_mutex_trylock(&s->best_lock))
+	g_mutex_lock(&active_session->best_lock);
+	if (active_session->has_best_meas && active_session->best_num_steps > 0)
 	{
-		return FALSE;
+		memcpy(meas_out, active_session->best_meas,
+			active_session->best_num_steps * sizeof(measurement_t));
+		memcpy(freq_out, active_session->best_freq,
+			active_session->best_num_steps * sizeof(double));
+		*num_steps_out = active_session->best_num_steps;
+		copied = TRUE;
 	}
-
-	if (!s->has_best_meas || s->best_num_steps <= 0)
+	else
 	{
-		g_mutex_unlock(&s->best_lock);
-		return FALSE;
+		/* No evaluation has produced a snapshot yet: nothing to copy */
+		copied = FALSE;
 	}
+	g_mutex_unlock(&active_session->best_lock);
 
-	int n = s->best_num_steps;
-
-	memcpy(meas_out, s->best_meas, n * sizeof(measurement_t));
-	memcpy(freq_out, s->best_freq, n * sizeof(double));
-	*num_steps_out = n;
-
-	g_mutex_unlock(&s->best_lock);
-	return TRUE;
+	return copied;
 }
 
 /*------------------------------------------------------------------------*/

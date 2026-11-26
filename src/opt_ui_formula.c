@@ -490,10 +490,8 @@ static void update_idle_selected_values(void)
  * running_best_band - view the optimizer's best-so-far snapshot as a band
  * @band: receives the snapshot measurements, their frequencies, and count
  *
- * Copies the snapshot into the preallocated timer buffers through a
- * non-blocking trylock, so the GTK main thread never waits on the optimizer
- * thread.  Returns FALSE and leaves @band untouched when no snapshot exists
- * yet or another thread holds its lock.
+ * Copies the snapshot into the preallocated timer buffers.  Returns FALSE
+ * and leaves @band untouched when no snapshot exists yet.
  */
 static gboolean running_best_band(opt_goal_band_t *band)
 {
@@ -538,7 +536,7 @@ static void update_band_selected_values(const opt_goal_band_t *band)
 /**
  * update_running_selected_values - write Value from the best snapshot
  *
- * Leaves Value labels standing when the non-blocking snapshot copy misses.
+ * Leaves Value labels standing until the optimizer produces a snapshot.
  */
 static void update_running_selected_values(void)
 {
@@ -557,7 +555,7 @@ static void update_running_selected_values(void)
 /**
  * update_running_values - refresh every readout from the best snapshot
  *
- * Leaves row labels standing when the non-blocking snapshot copy misses and
+ * Until the optimizer produces a snapshot, leaves row labels standing and
  * refreshes the formula total from the authoritative running fitness.
  */
 static void update_running_values(void)
