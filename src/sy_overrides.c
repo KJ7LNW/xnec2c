@@ -83,7 +83,6 @@ static GtkWidget *calc_expander = NULL;
 static GtkWidget *calc_col_headers[9] = {NULL};
 static GtkCssProvider *css_provider = NULL;
 static sy_size_groups_t sg = {0};
-static gboolean dirty = FALSE;
 
 /* Auto-apply state */
 static guint debounce_timer_id = 0;
@@ -196,7 +195,6 @@ on_override_check_toggled(GtkToggleButton *button, gpointer user_data)
   set_row_sensitivity(row, active);
 
   update_strikethrough(row);
-  dirty = TRUE;
 }
 
 /*------------------------------------------------------------------------*/
@@ -236,7 +234,6 @@ on_slider_value_changed(GtkRange *range, gpointer user_data)
 
   /* Update override entry to match slider */
   set_entry_value(GTK_ENTRY(row->override_entry), val);
-  dirty = TRUE;
 }
 
 /* Block slider value-changed signal */
@@ -280,8 +277,6 @@ on_override_entry_changed(GtkEditable *editable, gpointer user_data)
   {
     /* Invalid or empty input: slider unchanged */
   }
-
-  dirty = TRUE;
 }
 
 /*------------------------------------------------------------------------*/
@@ -348,8 +343,6 @@ on_min_entry_changed(GtkEditable *editable, gpointer user_data)
   {
     /* Invalid input: adjustment unchanged */
   }
-
-  dirty = TRUE;
 }
 
 /*------------------------------------------------------------------------*/
@@ -376,8 +369,6 @@ on_max_entry_changed(GtkEditable *editable, gpointer user_data)
   {
     /* Invalid input: adjustment unchanged */
   }
-
-  dirty = TRUE;
 }
 
 /*------------------------------------------------------------------------*/
@@ -525,7 +516,6 @@ apply_overrides_and_reload(void)
 
   apply_overrides_to_symbols();
   last_applied_hash = compute_override_hash();
-  dirty = FALSE;
 
   g_idle_add(Open_Input_File, (gpointer)&new_flag);
 }
@@ -1272,7 +1262,6 @@ sy_overrides_refresh(void)
   if( collect_array->len == 0 )
   {
     g_ptr_array_free(collect_array, TRUE);
-    dirty = FALSE;
     return;
   }
 
@@ -1357,7 +1346,6 @@ sy_overrides_refresh(void)
 
   apply_visibility_filter();
   last_applied_hash = compute_override_hash();
-  dirty = FALSE;
 }
 
 /*------------------------------------------------------------------------*/
@@ -1561,8 +1549,6 @@ on_opt_check_toggled(GtkToggleButton *button, gpointer user_data)
     set_row_sensitivity(row,
         gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(row->override_check)));
   }
-
-  dirty = TRUE;
 }
 
 /*------------------------------------------------------------------------*/
