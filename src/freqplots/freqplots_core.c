@@ -1327,8 +1327,6 @@ _Plot_Frequency_Data( freqplots_view_t *v, cairo_t *cr )
 
 void Plot_Frequency_Data( freqplots_view_t *view, cairo_t *cr )
 {
-	if (isFlagSet(ERROR_CONDX))
-		return;
 	g_rec_mutex_lock(&freq_data_lock);
 	_Plot_Frequency_Data( view, cr );
 	g_rec_mutex_unlock(&freq_data_lock);

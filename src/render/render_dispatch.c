@@ -176,9 +176,6 @@ render_scene(render_surface_t *surface)
 
   render_deposit_colors(surface);
 
-  if( isFlagSet(ERROR_CONDX) )
-    return FALSE;
-
   g_rec_mutex_lock(&freq_data_lock);
 
   phase = anim_phase_get();

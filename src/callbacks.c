@@ -1742,20 +1742,19 @@ on_quit_dialog_destroy(
 
 
 /**
- * on_error_dialog_destroy - end the wait the error dialog holds
+ * on_error_dialog_destroy - forget the destroyed error dialog
  * @object: unused; the destroyed dialog is the error_dialog global
  * @user_data: unused; the glade signal connection passes none
  *
  * The OK button and the title bar close button both destroy the dialog,
- * so clearing ERROR_CONDX here ends the wait loop that Stop() or
- * Nec2_Save_Warn() opened with SetFlag( ERROR_CONDX ).
+ * so clearing error_dialog here lets the next error Stop() or
+ * Nec2_Save_Warn() reports show a dialog of its own.
  */
   void
 on_error_dialog_destroy(
     GObject       *object,
     gpointer       user_data)
 {
-  ClearFlag( ERROR_CONDX );
   error_dialog = NULL;
 }
 

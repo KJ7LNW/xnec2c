@@ -231,7 +231,6 @@ static inline int dl_feq_eps(double a, double b, double eps) { return fabs(a - b
   OPEN_NEW_NEC2 )
 
 /* Other flags */
-#define ERROR_CONDX         0x0000100000000000ll
 #define INPUT_PENDING       0x0000200000000000ll
 #define ENABLE_EXCITN       0x0000400000000000ll
 

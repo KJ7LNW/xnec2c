@@ -126,7 +126,8 @@ Open_Input_File( gpointer arg )
   gboolean ok, new;
 
   /* Reject reentry while a load holds input_fp, so the Close_File below
-   * cannot null the handle mid-parse in a nested Stop() event loop. */
+   * cannot null the handle mid-parse in a nested main loop, eg the modal
+   * run of a Notice() the parse raises. */
   if( isFlagSet(INPUT_PENDING) )
     return( FALSE );
 

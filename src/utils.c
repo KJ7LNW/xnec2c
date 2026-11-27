@@ -36,6 +36,41 @@
 #define NOTICE_WRAP_CHARS 80
 #define NOTICE_SCREEN_FRACTION 0.6
 
+/* Capacity of the message Stop() formats and of the line it logs */
+#define STOP_MESG_SIZE 1024
+
+/* Report of an err value outside ERR_OK and ERR_STOP, with the message it carried */
+#define STOP_ERR_INVALID "invalid err=%d: %s\n"
+
+/* One calling context's route through Stop(): the first row whose applies()
+ * holds selects the outcome, and the sentinel row's outcome serves every other
+ * context. */
+typedef struct
+{
+  gboolean (*applies)( void );
+  void     (*outcome)( int err, const char *mesg );
+} stop_route_t;
+
+static gboolean stop_in_batch( void );
+static gboolean stop_in_optimizer( void );
+static void stop_log( int err, const char *mesg );
+static void stop_log_quit( int err, const char *mesg );
+static void stop_log_halt( int err, const char *mesg );
+static void stop_dialog( int err, const char *mesg );
+
+/* Routes in priority order: a child process has no display and a batch run no
+ * operator, a running sweep's driver retires at its next step, and an
+ * optimizer evaluation would raise one dialog per point, so each of them logs;
+ * every other context shows the error dialog. */
+static const stop_route_t stop_routes[] =
+{
+  { .applies = isChild,           .outcome = stop_log      },
+  { .applies = stop_in_batch,     .outcome = stop_log_quit },
+  { .applies = freq_sweep_active, .outcome = stop_log_halt },
+  { .applies = stop_in_optimizer, .outcome = stop_log      },
+  { .applies = NULL,              .outcome = stop_dialog   },
+};
+
 /**
  * notice_format_message() - format a message into a buffer sized to hold it
  * @msg_fmt: printf-style format string
@@ -350,133 +385,184 @@ int Notice_Question(GtkButtonsType buttons, const char *title,
 
 /*------------------------------------------------------------------------*/
 
-/* Does the STOP function of fortran but with a warning dialog */
+/**
+ * stop_mesg_fold() - copy a message as one log line
+ * @line: buffer receiving the line
+ * @size: capacity of @line
+ * @mesg: message, possibly holding newlines
+ *
+ * Folds each newline into a space and drops trailing whitespace, since a
+ * console line carries one message.
+ */
+static void
+stop_mesg_fold( char *line, size_t size, const char *mesg )
+{
+  g_strlcpy( line, mesg, size );
+  g_strchomp( g_strdelimit(line, "\n", ' ') );
+}
+
+/**
+ * stop_log() - log an error on one console line
+ * @err: ERR_STOP logs at critical severity, ERR_OK at error severity
+ * @mesg: message, possibly holding newlines
+ */
+static void
+stop_log( int err, const char *mesg )
+{
+  char line[STOP_MESG_SIZE];
+
+  stop_mesg_fold( line, sizeof(line), mesg );
+  if( err == ERR_STOP )
+    pr_crit("%s\n", line);
+  else if( err == ERR_OK )
+    pr_err("%s\n", line);
+  else
+    BUG(STOP_ERR_INVALID, err, line);
+}
+
+/**
+ * stop_log_quit() - log a batch run's error and end the run
+ * @err: log severity, as stop_log() takes it
+ * @mesg: message, possibly holding newlines
+ *
+ * A batch run has no operator to read the error, so it stops any sweep and
+ * queues the run's one quit.
+ */
+static void
+stop_log_quit( int err, const char *mesg )
+{
+  stop_log( err, mesg );
+  freq_sweep_stop_request();
+  xnec2c_queue_quit();
+}
+
+/**
+ * stop_log_halt() - log an error raised while a sweep runs and stop the sweep
+ * @err: ERR_STOP logs at critical severity, ERR_OK at error severity
+ * @mesg: message, possibly holding newlines
+ */
+static void
+stop_log_halt( int err, const char *mesg )
+{
+  char line[STOP_MESG_SIZE];
+
+  stop_mesg_fold( line, sizeof(line), mesg );
+  if( err == ERR_STOP )
+    pr_crit("Stop during freq loop, deadlock prevented: %s\n", line);
+  else if( err == ERR_OK )
+    pr_err("Stop during freq loop, deadlock prevented: %s\n", line);
+  else
+    BUG(STOP_ERR_INVALID, err, line);
+
+  /* The driver retires the sweep at its next step boundary and the GTK
+   * main thread joins and frees it, since a failing step on the driver
+   * also reaches this call. */
+  freq_sweep_stop_request();
+}
+
+/**
+ * stop_dialog_show() - show an error in the error dialog
+ * @mesg: message the dialog shows as written
+ *
+ * The dialog is non-modal and the call returns at once; the dialog's OK and
+ * close buttons destroy it.
+ */
+static void
+stop_dialog_show( const char *mesg )
+{
+  GtkBuilder *builder;
+
+  /* A dialog already showing holds the user's attention; the log line
+   * carries this message */
+  if( error_dialog != NULL )
+    return;
+
+  error_dialog = create_error_dialog( &builder );
+  gtk_label_set_text( GTK_LABEL(
+        Builder_Get_Object(builder, "error_label")), mesg );
+  gtk_widget_show( error_dialog );
+  g_object_unref( builder );
+}
+
+/**
+ * stop_dialog() - log an error and show it in the error dialog
+ * @err: log severity, as stop_log() takes it
+ * @mesg: message, possibly holding newlines
+ */
+static void
+stop_dialog( int err, const char *mesg )
+{
+  stop_log( err, mesg );
+  stop_dialog_show( mesg );
+}
+
+/**
+ * stop_in_batch() - report whether xnec2c runs a batch run
+ *
+ * Return: TRUE in a batch run, which no operator watches
+ */
+static gboolean
+stop_in_batch( void )
+{
+  return( rc_config.batch_mode != 0 );
+}
+
+/**
+ * stop_in_optimizer() - report whether an optimizer evaluation runs
+ *
+ * Return: TRUE while an evaluation holds SY_OPTIMIZER_ACTIVE
+ */
+static gboolean
+stop_in_optimizer( void )
+{
+  return( isFlagSet(SY_OPTIMIZER_ACTIVE) != 0 );
+}
+
+/**
+ * Stop() - report an error through the route its calling context selects
+ * @err: ERR_STOP for an error ending the operation's result, ERR_OK otherwise;
+ *       selects the log severity
+ * @format: printf-style message format
+ * @...: arguments matching @format
+ *
+ * The first stop_routes[] row whose applies() holds selects the route, and
+ * Stop() returns once that route has logged or shown the error.
+ *
+ * Return: @err
+ */
   int
 Stop( int err, const char *format, ... )
 {
-  char mesg[1024];
+  char mesg[STOP_MESG_SIZE];
   va_list args;
-  GtkBuilder *builder;
-
-  int locked = 0;
+  const stop_route_t *route = stop_routes;
 
   va_start(args, format);
   vsnprintf(mesg, sizeof(mesg), format, args);
   va_end(args);
 
-  if (!g_rec_mutex_trylock(&freq_data_lock))
-    locked = 1;
-  else
-    g_rec_mutex_unlock(&freq_data_lock);
-
-  pr_err("%s\n", mesg);
-
-  /* For child processes */
-  if( CHILD )
-  {
-    if( err )
-    {
-      pr_crit("%s\n", mesg);
-    }
-    else
-    {
-      pr_err("%s\n", mesg);
-    }
-    return( err );
-
-  } /* if( CHILD ) */
-
-  /* Handle batch mode gracefully */
-  if (rc_config.batch_mode)
-  {
-    if( err )
-      pr_crit("%s\n", mesg);
-    else
-      pr_err("%s\n", mesg);
-
-    freq_sweep_stop_request();
-    xnec2c_queue_quit();
-    return( err );
-  }
-
-  /* During freq loop, allow loop to complete with error state */
-  if (freq_sweep_active())
-  {
-    if( err )
-      pr_crit("Stop during freq loop, deadlock prevented: %s\n", mesg);
-    else
-      pr_err("Stop during freq loop, deadlock prevented: %s\n", mesg);
-
-    /* The driver retires the sweep at its next step boundary and the GTK
-     * main thread joins and frees it, since a failing step on the driver
-     * also reaches this call. */
-    freq_sweep_stop_request();
-    return( err );
-  }
-
-  freq_sweep_stop_request();
-
-  if (!locked)
-    /* Stop operation */
-    Stop_Frequency_Loop();
-
-
-  /* Create error dialog */
-  if( !error_dialog )
-  {
-    error_dialog = create_error_dialog( &builder );
-    gtk_label_set_text( GTK_LABEL(
-          Builder_Get_Object(builder, "error_label")), mesg );
-    gtk_widget_show( error_dialog );
-    g_object_unref( builder );
-  }
-
-  /* Loop over usleep till user decides what to do */
-  /* Could not think of another way to do this :-( */
-  SetFlag( ERROR_CONDX );
-  while( isFlagSet(ERROR_CONDX) )
-  {
-	// We are out of gtk_main() so iterate manually:
-	while( g_main_context_iteration(NULL, FALSE) ) {}
-
-    if( isFlagSet(MAIN_QUIT) ) exit(-1);
-
-    usleep(100000);
-  }
+  while( (route->applies != NULL) && !route->applies() )
+    route++;
+  route->outcome( err, mesg );
 
   return( err );
 } /* Stop() */
 
 /*------------------------------------------------------------------*/
 
+/**
+ * Nec2_Save_Warn() - refuse a deck save or open while a sweep runs
+ * @mesg: refusal the error dialog shows and the log records
+ *
+ * Return: FALSE when a sweep runs and the refusal is shown, TRUE otherwise
+ */
   gboolean
 Nec2_Save_Warn( const gchar *mesg )
 {
+  /* A running sweep holds the model the save or open would replace */
   if(freq_sweep_active())
   {
-    GtkBuilder *builder;
-    if( !error_dialog )
-    {
-      error_dialog = create_error_dialog( &builder );
-      gtk_label_set_text( GTK_LABEL(
-            Builder_Get_Object(builder, "error_label")), mesg );
-      gtk_widget_show( error_dialog );
-      g_object_unref( builder );
-    }
-
-    /* Loop over usleep till user decides what to do */
-    /* Could not think of another way to do this :-( */
-    SetFlag( ERROR_CONDX );
-    while( isFlagSet(ERROR_CONDX) )
-    {
-      // We are out of gtk_main() so iterate manually:
-      while( g_main_context_iteration(NULL, FALSE) ) {}
-
-      if( isFlagSet(MAIN_QUIT) ) exit(-1);
-
-      usleep(100000);
-    }
-
+    stop_dialog( ERR_OK, mesg );
     return( FALSE );
   }
 
