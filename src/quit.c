@@ -25,13 +25,17 @@
  *  xnec2c_request_quit().  Successful batch completion from either
  *  frequency-loop driver posts capture and teardown to the GTK main thread.
  *  That endpoint delivers xnec2c_quit() after the sweep has quiesced;
- *  it does not re-enter the interactive coordinator.
+ *  it does not re-enter the interactive coordinator.  A batch error, raised
+ *  on whichever thread hit it, queues xnec2c_quit() once through
+ *  xnec2c_queue_quit() and never waits for it.
  *
  *  MAIN_QUIT is the single quit-state datum.  It is set as intent at the
  *  interactive boundary (Nec2_Edit_Save and the confirm-dialog re-prompt read
  *  it upstream of the coordinator) and set again unconditionally in the
  *  coordinator; the coordinator's bit-or is idempotent over the boundary set
- *  and is never conditioned on optimizer liveness.
+ *  and is never conditioned on optimizer liveness.  A batch error sets it
+ *  through xnec2c_queue_quit(), where only the call setting it queues the
+ *  quit.
  *
  *  The coordinator quiesces two coupled request-phase subsystems by optimizer
  *  liveness.  The optimizer worker drives the frequency loop through
@@ -87,10 +91,12 @@ main_window_destroy( void )
  * xnec2c_quit - complete application shutdown on the GTK main thread
  * @user_data: unused callback data
  *
- * The coordinator, optimizer completion, successful normal-batch completion,
- * and the synchronous batch-error path converge here after workers quiesce.
- * This is the confirmed exit edge, so the configuration is captured and
- * written here, while every window still stands to report its geometry.
+ * The coordinator, optimizer completion and successful normal-batch
+ * completion converge here after workers quiesce; a batch error's queued
+ * quit can converge here while a sweep it stopped still winds down, and
+ * parent_cleanup joins that sweep.  This is the confirmed exit edge, so the configuration is
+ * captured and written here, while every window still stands to report its
+ * geometry.
  */
   void
 xnec2c_quit( gpointer user_data )
@@ -121,6 +127,28 @@ xnec2c_quit_if_pending( void )
   return( TRUE );
 
 } /* xnec2c_quit_if_pending() */
+
+/*-----------------------------------------------------------------------*/
+
+/**
+ * xnec2c_queue_quit() - Queue the quit once onto the GTK main thread
+ *
+ * Serves batch teardown on an error, which can run on the sweep worker while
+ * it holds freq_data_lock.  The quit is queued without waiting, since the GTK
+ * main thread can itself be waiting on that lock, and only by the call that
+ * sets MAIN_QUIT, since teardown dispatches every quit still queued.  It
+ * never enters the coordinator, whose Stop_Frequency_Loop() joins the sweep
+ * worker.
+ */
+  void
+xnec2c_queue_quit( void )
+{
+  /* An earlier request already queued the quit */
+  if( !set_flag_from_clear( MAIN_QUIT ) ) return;
+
+  g_idle_add_once( (GSourceOnceFunc)xnec2c_quit, NULL );
+
+} /* xnec2c_queue_quit() */
 
 /*-----------------------------------------------------------------------*/
 

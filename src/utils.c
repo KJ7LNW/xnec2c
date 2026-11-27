@@ -395,10 +395,7 @@ Stop( int err, const char *format, ... )
       pr_err("%s\n", mesg);
 
     freq_sweep_stop_request();
-    /* Marshal the completion primitive onto the main thread; runs on the
-     * worker thread, so it must not enter the coordinator (see
-     * src/quit.c banner). */
-    g_idle_add_once_sync((GSourceOnceFunc)xnec2c_quit, NULL);
+    xnec2c_queue_quit();
     return( err );
   }
 
@@ -742,6 +739,20 @@ SetFlag( unsigned long long int flag )
   Flags |= flag;
 }
 
+/**
+ * set_flag_from_clear() - Set a flag, reporting whether this call set it
+ * @flag: flag bits to set
+ *
+ * Return: TRUE when every bit of @flag was clear before this call set them.
+ * The test and the set are one atomic read-modify-write, so of the callers
+ * racing to set a clear single-bit flag exactly one sees TRUE.
+ */
+  gboolean
+set_flag_from_clear( unsigned long long int flag )
+{
+  return( (atomic_fetch_or( &Flags, flag ) & flag) == 0 );
+}
+
   void
 ClearFlag( unsigned long long int flag )
 {
@@ -972,10 +983,8 @@ guint _g_idle_add_once(GSourceOnceFunc function, gpointer data, int lock)
 
 	// A synchronous wait issued from the thread that owns the GTK main
 	// context would block the dispatcher that must run the scheduled
-	// callback, deadlocking.  Stop() reaches its batch teardown this way
-	// from Open_Input_File, which runs as a main-thread idle callback.
-	// Downgrade to async so the callback runs on a later main-loop
-	// iteration once the caller unwinds.
+	// callback, deadlocking.  Downgrade to async so the callback runs on a
+	// later main-loop iteration once the caller unwinds.
 	if (lock && g_main_context_is_owner(g_main_context_default()))
 		lock = 0;
 
