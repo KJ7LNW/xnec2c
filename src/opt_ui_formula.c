@@ -110,7 +110,8 @@ void set_formula_with_score(double total_score)
 		else
 		{
 			gtk_label_set_text(
-				GTK_LABEL(totals_score_label), "—");
+				GTK_LABEL(totals_score_label),
+				READOUT_PLACEHOLDER);
 		}
 	}
 
@@ -286,7 +287,7 @@ static void update_goal_values(const measurement_t *selected)
 		if (raw_value == -1.0)
 		{
 			gtk_label_set_text(GTK_LABEL(gr->w[GR_VALUE]),
-				"—");
+				READOUT_PLACEHOLDER);
 		}
 		else
 		{

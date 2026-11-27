@@ -188,6 +188,9 @@ static inline int dl_feq_eps(double a, double b, double eps) { return fabs(a - b
 #define ERR_OK      FALSE
 #define ERR_STOP    TRUE
 
+/* Text a readout shows while it holds no value */
+#define READOUT_PLACEHOLDER "—"
+
 /* Frequency comparison tolerance: 1 Hz expressed in MHz */
 #define FREQ_EPSILON_MHZ  1e-6
 

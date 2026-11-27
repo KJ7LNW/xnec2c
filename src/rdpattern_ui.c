@@ -237,7 +237,7 @@ ant_temp_entry_set_unresolved(GtkWidget *entry)
   if (!entry || gtk_widget_has_focus(entry))
     return;
 
-  gtk_entry_set_text(GTK_ENTRY(entry), "— K");
+  gtk_entry_set_text(GTK_ENTRY(entry), READOUT_PLACEHOLDER " K");
 }
 
 /*-----------------------------------------------------------------------*/
@@ -362,7 +362,7 @@ Update_Rdpattern_UI(void)
       if (meas.ant_temp_tot >= 0.0)
         snprintf(buf, sizeof(buf), "%.0f K", meas.ant_temp_tot);
       else
-        snprintf(buf, sizeof(buf), "— K");
+        snprintf(buf, sizeof(buf), READOUT_PLACEHOLDER " K");
       gtk_entry_set_text(GTK_ENTRY(temp_entry), buf);
     }
 

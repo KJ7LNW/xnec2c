@@ -144,7 +144,7 @@ static opt_goal_row_t *create_goal_row(int meas_index, int enabled)
 		G_CALLBACK(on_metric_changed), gr);
 
 	/* Value display (read-only, shows current NEC2 value) */
-	gr->w[GR_VALUE] = gtk_label_new("—");
+	gr->w[GR_VALUE] = gtk_label_new(READOUT_PLACEHOLDER);
 	gtk_label_set_xalign(GTK_LABEL(gr->w[GR_VALUE]), 1.0);
 	gtk_label_set_width_chars(GTK_LABEL(gr->w[GR_VALUE]), OPT_UI_ENTRY_WIDTH);
 	gtk_widget_set_tooltip_text(gr->w[GR_VALUE],
@@ -219,14 +219,14 @@ static opt_goal_row_t *create_goal_row(int meas_index, int enabled)
 		G_CALLBACK(on_goal_param_changed), gr);
 
 	/* Formula fragment (read-only, Pango markup showing this row's term) */
-	gr->w[GR_FORMULA] = gtk_label_new("—");
+	gr->w[GR_FORMULA] = gtk_label_new(READOUT_PLACEHOLDER);
 	gtk_label_set_use_markup(GTK_LABEL(gr->w[GR_FORMULA]), TRUE);
 	gtk_label_set_xalign(GTK_LABEL(gr->w[GR_FORMULA]), 1.0);
 	gtk_widget_set_tooltip_text(gr->w[GR_FORMULA],
 		_("Formula term for this objective"));
 
 	/* Score display (read-only, shows weight × reduce(transform(...))) */
-	gr->w[GR_SCORE] = gtk_label_new("—");
+	gr->w[GR_SCORE] = gtk_label_new(READOUT_PLACEHOLDER);
 	gtk_label_set_xalign(GTK_LABEL(gr->w[GR_SCORE]), 1.0);
 	gtk_label_set_width_chars(GTK_LABEL(gr->w[GR_SCORE]), OPT_UI_ENTRY_WIDTH);
 	gtk_widget_set_tooltip_text(gr->w[GR_SCORE],
@@ -351,7 +351,7 @@ void build_goals_grid(void)
 	gtk_label_set_use_markup(GTK_LABEL(totals_formula_label), TRUE);
 	gtk_label_set_xalign(GTK_LABEL(totals_formula_label), 1.0);
 
-	totals_score_label = gtk_label_new("—");
+	totals_score_label = gtk_label_new(READOUT_PLACEHOLDER);
 	gtk_label_set_use_markup(GTK_LABEL(totals_score_label), TRUE);
 	gtk_label_set_xalign(GTK_LABEL(totals_score_label), 1.0);
 	gtk_label_set_width_chars(GTK_LABEL(totals_score_label),

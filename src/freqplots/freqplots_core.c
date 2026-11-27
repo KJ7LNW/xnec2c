@@ -607,7 +607,7 @@ Display_Frequency_Data( void )
   if( fed )
     snprintf( txt, sizeof(txt)-1, "%.2f", vswr );
   else
-    snprintf( txt, sizeof(txt)-1, "—" );
+    snprintf( txt, sizeof(txt)-1, READOUT_PLACEHOLDER );
   gtk_entry_set_text( GTK_ENTRY(Builder_Get_Object(
           freqplots_window_builder, "freqplots_vswr_entry")), txt );
 
@@ -615,7 +615,7 @@ Display_Frequency_Data( void )
   if( fed )
     snprintf( txt, sizeof(txt)-1, "%.1f", zreal);
   else
-    snprintf( txt, sizeof(txt)-1, "—" );
+    snprintf( txt, sizeof(txt)-1, READOUT_PLACEHOLDER );
   gtk_entry_set_text( GTK_ENTRY(Builder_Get_Object(
           freqplots_window_builder, "freqplots_zreal_entry")), txt );
 
@@ -623,7 +623,7 @@ Display_Frequency_Data( void )
   if( fed )
     snprintf( txt, sizeof(txt)-1, "%.1f", zimag);
   else
-    snprintf( txt, sizeof(txt)-1, "—" );
+    snprintf( txt, sizeof(txt)-1, READOUT_PLACEHOLDER );
   gtk_entry_set_text( GTK_ENTRY(Builder_Get_Object(
           freqplots_window_builder, "freqplots_zimag_entry")), txt );
 
@@ -631,21 +631,21 @@ Display_Frequency_Data( void )
   if (meas.ant_temp_tot >= 0.0)
     snprintf( txt, sizeof(txt)-1, "%.0f K", meas.ant_temp_tot );
   else
-    snprintf( txt, sizeof(txt)-1, "— K" );
+    snprintf( txt, sizeof(txt)-1, READOUT_PLACEHOLDER " K" );
   gtk_entry_set_text( GTK_ENTRY(Builder_Get_Object(
           freqplots_window_builder, "freqplots_ant_temp_tot_entry")), txt );
 
   if (meas.ant_temp >= 0.0)
     snprintf( txt, sizeof(txt)-1, "%.0f K", meas.ant_temp );
   else
-    snprintf( txt, sizeof(txt)-1, "— K" );
+    snprintf( txt, sizeof(txt)-1, READOUT_PLACEHOLDER " K" );
   gtk_entry_set_text( GTK_ENTRY(Builder_Get_Object(
           freqplots_window_builder, "freqplots_ant_temp_entry")), txt );
 
   if (meas.gt > -999.0)
     snprintf( txt, sizeof(txt)-1, "%.1f", meas.gt );
   else
-    snprintf( txt, sizeof(txt)-1, "— dB" );
+    snprintf( txt, sizeof(txt)-1, READOUT_PLACEHOLDER " dB" );
   gtk_entry_set_text( GTK_ENTRY(Builder_Get_Object(
           freqplots_window_builder, "freqplots_gt_entry")), txt );
 
@@ -952,7 +952,7 @@ fp_readout_format(const fp_readout_field_t *f, measurement_t *m,
 
   if( fp_value_unavailable(val, f->invalid_min) )
   {
-    snprintf( out, outlen, "—%s", f->unit );
+    snprintf( out, outlen, READOUT_PLACEHOLDER "%s", f->unit );
     return;
   }
 
@@ -985,7 +985,7 @@ freqplots_readout_bar_new(freqplots_view_t *v)
     const fp_readout_field_t *f = fp_readout_field_at( v->filter, i );
     GtkWidget *cell = gtk_box_new( GTK_ORIENTATION_HORIZONTAL, 4 );
     GtkWidget *name = gtk_label_new( NULL );
-    GtkWidget *val  = gtk_label_new( "—" );
+    GtkWidget *val  = gtk_label_new( READOUT_PLACEHOLDER );
     char markup[96];
 
     snprintf( markup, sizeof(markup), "<b>%s:</b>",
