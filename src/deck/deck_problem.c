@@ -1,0 +1,202 @@
+/*
+ * deck_problem.c - problems a deck load finds, and their log lines
+ *
+ * A problem's log line leads with the deck path, the card's physical line
+ * and its NEC2 editor card, as a compiler locates a diagnostic.
+ */
+
+#include <stdarg.h>
+
+#include "deck_problem.h"
+#include "deck_text.h"
+#include "../shared.h"
+
+/* Problems the current load found */
+static deck_problems_t load_problems;
+
+/**
+ * deck_problem_equal() - report whether two problems say the same thing
+ * @a: problem
+ * @b: problem
+ *
+ * Return: TRUE when severity, card, field and text all match
+ */
+static gboolean
+deck_problem_equal( const deck_problem_t *a, const deck_problem_t *b )
+{
+  return( (a->severity == b->severity) &&
+      (a->card.section == b->card.section) &&
+      (a->card.row == b->card.row) &&
+      (a->card.line == b->card.line) &&
+      (strcmp(a->card.mnemonic, b->card.mnemonic) == 0) &&
+      (a->field == b->field) &&
+      (strcmp(a->text, b->text) == 0) );
+}
+
+/**
+ * deck_problems_hold() - report whether a list holds a problem
+ * @list: problem list
+ * @problem: problem to look for
+ *
+ * Return: TRUE when @list holds a problem equal to @problem
+ */
+static gboolean
+deck_problems_hold( const deck_problems_t *list, const deck_problem_t *problem )
+{
+  int idx = mem_array_count( list->items );
+
+  while( (idx > 0) && !deck_problem_equal(&list->items[idx - 1], problem) )
+    idx--;
+
+  return( idx > 0 );
+}
+
+/**
+ * deck_problem_line() - compose the one-line log text naming a card
+ * @at: card the line names
+ * @text: message, possibly holding newlines
+ *
+ * Return: "<deck path>:<line>: <MN> <row>: <text>", omitting the line of an
+ * inserted card and the row of a card the editor lists no row for, or
+ * "<deck path>: <text>" when @at names no card; released with g_free()
+ */
+static gchar *
+deck_problem_line( deck_card_t at, const char *text )
+{
+  gchar *folded = mesg_fold_line( g_strdup(text) );
+  gchar *location, *card, *line;
+
+  location = (at.line > 0)
+    ? g_strdup_printf( "%s:%d:", rc_config.input_file, at.line )
+    : g_strdup_printf( "%s:", rc_config.input_file );
+
+  /* Name the card by its mnemonic and 1-based editor row */
+  if( at.section == DECK_SECTION_NONE )
+    card = g_strdup( "" );
+  else if( at.row >= 0 )
+    card = g_strdup_printf( " %s %d:", at.mnemonic, at.row + 1 );
+  else
+    card = g_strdup_printf( " %s:", at.mnemonic );
+
+  line = g_strdup_printf( "%s%s %s", location, card, folded );
+  g_free( card );
+  g_free( location );
+  g_free( folded );
+
+  return( line );
+}
+
+/**
+ * deck_problem_vrecord() - record a problem once and present it
+ * @list: problem list receiving the problem
+ * @at: card the problem names
+ * @severity: problem severity
+ * @field: card field the problem names
+ * @fmt: printf-style message format
+ * @args: arguments matching @fmt
+ *
+ * The error dialog shows a new problem's log line and the log records it.
+ */
+static void
+deck_problem_vrecord( deck_problems_t *list, deck_card_t at,
+    deck_severity_t severity, deck_field_t field, const char *fmt,
+    va_list args )
+{
+  gchar *text = g_strdup_vprintf( fmt, args );
+  deck_problem_t problem =
+  {
+    .severity = severity,
+    .card     = at,
+    .field    = field,
+    .text     = text,
+  };
+  gchar *line;
+  int count;
+
+  /* List a problem once, though the NEC2 editor's re-reading of the deck
+   * reports it again */
+  if( deck_problems_hold(list, &problem) )
+  {
+    g_free( text );
+    return;
+  }
+
+  count = mem_array_count( list->items );
+  mem_array_realloc( &list->items, count + 1 );
+  list->items[count] = problem;
+  list->items[count].text = mem_strdup( text );
+
+  line = deck_problem_line( at, text );
+  Stop( ERR_OK, "%s", line );
+  g_free( line );
+  g_free( text );
+}
+
+/**
+ * deck_load_problems() - name the problem list of the current deck load
+ *
+ * Return: the list the load owners clear before each read of the deck
+ */
+deck_problems_t *
+deck_load_problems( void )
+{
+  return( &load_problems );
+}
+
+/**
+ * deck_problems_clear() - empty a problem list and release its entries
+ * @list: problem list
+ */
+void
+deck_problems_clear( deck_problems_t *list )
+{
+  int idx;
+
+  for( idx = 0; idx < mem_array_count(list->items); idx++ )
+    mem_free( &list->items[idx].text );
+
+  mem_array_free( &list->items );
+}
+
+/**
+ * deck_report() - record a problem at the card the parser read last
+ * @severity: problem severity
+ * @field: card field the problem names, DECK_FIELD_NONE for the whole card
+ * @fmt: printf-style message format, translated by the caller
+ * @...: arguments matching @fmt
+ */
+void
+deck_report( deck_severity_t severity, deck_field_t field,
+    const char *fmt, ... )
+{
+  va_list args;
+
+  va_start( args, fmt );
+  deck_problem_vrecord( &load_problems, deck_card_current(),
+      severity, field, fmt, args );
+  va_end( args );
+}
+
+/**
+ * deck_repair_log() - log a lossless deck repair on one line
+ * @at: card the repair inserted or moved
+ * @fmt: printf-style message format, translated by the caller
+ * @...: arguments matching @fmt
+ *
+ * A repair changes nothing the deck means, so it records no problem.
+ */
+void
+deck_repair_log( deck_card_t at, const char *fmt, ... )
+{
+  va_list args;
+  gchar *text, *line;
+
+  va_start( args, fmt );
+  text = g_strdup_vprintf( fmt, args );
+  va_end( args );
+
+  line = deck_problem_line( at, text );
+  pr_notice( "%s\n", line );
+  g_free( line );
+  g_free( text );
+}

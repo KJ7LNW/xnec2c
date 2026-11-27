@@ -25,6 +25,7 @@
 #include "themes/theme.h"
 #include "rdpattern_ui.h"
 #include "window_lifecycle.h"
+#include "deck/deck_text.h"
 #include "anim/anim_dialog.h"
 #include "config_hooks.h"
 #include "rdpattern_noise_menu.h"
@@ -2167,7 +2168,7 @@ on_nec2_revert_clicked(
 {
   /* Open NEC2 input file */
   if( strlen(rc_config.input_file) == 0 ) return;
-  if( !Open_File( &input_fp, rc_config.input_file, "r" ) ) return;
+  if( !deck_text_open( rc_config.input_file ) ) return;
   Nec2_Input_File_Treeview( NEC2_EDITOR_REVERT );
 }
 

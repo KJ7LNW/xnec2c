@@ -23,6 +23,8 @@
 #include "prerender/prerender_color.h"
 #include "prerender/prerender_state.h"
 #include "mathlib.h"
+#include "deck/deck_problem.h"
+#include "deck/deck_text.h"
 
 /*-----------------------------------------------------------------------*/
 
@@ -143,9 +145,10 @@ Child_Input_File( void )
   /* Close open files if any */
   Close_File( &input_fp );
 
-  /* Open NEC2 input file */
+  /* Open NEC2 input file; this load owns the problem list it starts empty */
   if( strlen(rc_config.input_file) == 0 ) return;
-  if( !Open_File( &input_fp, rc_config.input_file, "r" ) ) return;
+  deck_problems_clear( deck_load_problems() );
+  if( !deck_text_open( rc_config.input_file ) ) return;
 
   /* Read input file */
   ClearFlag( ALL_FLAGS );

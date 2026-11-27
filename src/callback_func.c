@@ -32,6 +32,8 @@
 #include "mem/mem_track.h"
 
 #include "sy_expr.h"
+#include "deck/deck_problem.h"
+#include "deck/deck_text.h"
 #include "optimizers/opt_session.h"
 
 /* Card editor windows, NULL-terminated; each edits one NEC2 editor row
@@ -679,6 +681,11 @@ engine_buffers_free( void )
 
   /* Free the symbol table now that every reader has stopped. */
   sy_cleanup();
+
+  /* Free the deck's card table and the last load's problems; parent and
+   * children each read the deck. */
+  deck_card_table_free();
+  deck_problems_clear( deck_load_problems() );
 
   /* child_procs is inherited across fork(); both processes free their copy. */
   child_procs_free();

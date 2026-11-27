@@ -1,0 +1,85 @@
+/*
+ * deck_problem.h - problems a deck load finds, and the cards they name
+ */
+
+#ifndef __DECK_PROBLEM_H
+#define __DECK_PROBLEM_H
+
+/* Severity of a deck problem, least severe first */
+typedef enum
+{
+  DECK_INFO,
+  DECK_WARNING,
+  DECK_ERROR,
+  DECK_SEVERITY_COUNT
+} deck_severity_t;
+
+/* Deck section a card belongs to; each section has its own NEC2 editor list */
+typedef enum
+{
+  DECK_SECTION_NONE = -1,
+  DECK_SECTION_COMMENT,
+  DECK_SECTION_GEOMETRY,
+  DECK_SECTION_COMMAND,
+  DECK_SECTION_COUNT
+} deck_section_t;
+
+/* Card field a problem names: the integer fields, then the float fields */
+typedef enum
+{
+  DECK_FIELD_NONE = -1,
+  DECK_FIELD_I1,
+  DECK_FIELD_I2,
+  DECK_FIELD_I3,
+  DECK_FIELD_I4,
+  DECK_FIELD_F1,
+  DECK_FIELD_F2,
+  DECK_FIELD_F3,
+  DECK_FIELD_F4,
+  DECK_FIELD_F5,
+  DECK_FIELD_F6,
+  DECK_FIELD_F7,
+  DECK_FIELD_COUNT
+} deck_field_t;
+
+/* Position of one card in the deck and in the NEC2 editor */
+typedef struct
+{
+  /* DECK_SECTION_NONE when a problem names no card */
+  deck_section_t section;
+
+  /* 0-based row in the section's editor list; -1 for a card it lists no row for */
+  int row;
+
+  /* 1-based physical line; 0 for a card a repair inserted */
+  int line;
+
+  char mnemonic[3];
+} deck_card_t;
+
+/* One problem a deck load found */
+typedef struct
+{
+  deck_severity_t severity;
+  deck_card_t     card;
+  deck_field_t    field;
+
+  /* Translated message with its newlines; a managed string */
+  char *text;
+} deck_problem_t;
+
+/* Problems one load found, in the order found */
+typedef struct
+{
+  /* Managed array; its header holds the count */
+  deck_problem_t *items;
+} deck_problems_t;
+
+deck_problems_t *deck_load_problems( void );
+void deck_problems_clear( deck_problems_t *list );
+void deck_report( deck_severity_t severity, deck_field_t field,
+    const char *fmt, ... ) __attribute__((format(printf, 3, 4)));
+void deck_repair_log( deck_card_t at, const char *fmt, ... )
+  __attribute__((format(printf, 2, 3)));
+
+#endif

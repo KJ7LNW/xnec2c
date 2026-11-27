@@ -55,6 +55,8 @@
 #include "sy_overrides.h"
 #include "utils.h"
 #include "sy_expr.h"
+#include "deck/deck_problem.h"
+#include "deck/deck_text.h"
 
 // For use if you need to pr_debug based on line number in readgm()
 static int readgm_line_count = 0;
@@ -1282,7 +1284,11 @@ Read_Commands( void )
     {
       case CM: /* "cm" card ignored, comments in data cards as in NEC4 */
         pr_warn("ignoring CM card in commands\n");
-        Stop( ERR_OK, _("Ignoring CM card in commands") );
+
+        /* Warn that the NEC2 editor lists no row for the card, so an
+         * editor save drops it */
+        deck_report( DECK_WARNING, DECK_FIELD_NONE,
+            _("Ignoring CM card in commands") );
         continue;
 
       /* CP requests an auxiliary maximum-coupling and isolation report
@@ -1456,7 +1462,8 @@ Read_Commands( void )
         if( fld->freq_steps > 1 && fld->max_freq <= fld->min_freq )
         {
           pr_err("Max frequency <= Min frequency in FR card\n");
-          Stop( ERR_OK, _("Max frequency <= Min frequency in FR card\n"
+          deck_report( DECK_ERROR, DECK_FIELD_NONE,
+              _("Max frequency <= Min frequency in FR card\n"
                 "Please check FR card data and correct") );
           return( FALSE );
         }
@@ -1479,7 +1486,7 @@ Read_Commands( void )
 
         if (itmp1 == -1 && gnd.gpflag != 0)
         {
-            Stop(ERR_OK, _("Fix the GE/GN cards:\nThe GE card specifies that a ground is present, but the GN indicates otherwise."));
+            deck_report(DECK_ERROR, DECK_FIELD_NONE, _("Fix the GE/GN cards:\nThe GE card specifies that a ground is present, but the GN indicates otherwise."));
             return( FALSE );
         }
 
@@ -1494,7 +1501,8 @@ Read_Commands( void )
         if( (gnd.ifar != 1) && (test > 90.0) )
         {
           pr_err("theta > 90 deg. with ground specified\n");
-          Stop( ERR_OK, _("Theta > 90 deg with ground specified\n"
+          deck_report( DECK_ERROR, DECK_FIELD_NONE,
+              _("Theta > 90 deg with ground specified\n"
                 "Please check RP card data and correct") );
           return( FALSE );
         }
@@ -1504,7 +1512,8 @@ Read_Commands( void )
           if( gnd.iperf == 2)
           {
             pr_err("radial wire g.s. approximation: may not be used with Sommerfeld ground option\n");
-            Stop( ERR_OK, _("radial wire g.s. approximation\n"
+            deck_report( DECK_ERROR, DECK_FIELD_NONE,
+                _("radial wire g.s. approximation\n"
                   "may not be used with Sommerfeld ground option") );
             return( FALSE );
           }
@@ -1554,7 +1563,8 @@ Read_Commands( void )
           {
             pr_err("data fault on loading card no %d: itag step1 %d is greater than itag step2 %d\n",
                    zload.nload, itmp3, itmp4);
-            Stop( ERR_OK, _("Data fault on loading card\n"
+            deck_report( DECK_ERROR, DECK_FIELD_NONE,
+                _("Data fault on loading card\n"
                   "itag step1 is greater than itag step2") );
             return( FALSE );
           }
@@ -1684,7 +1694,8 @@ Read_Commands( void )
             if( tmp1 == 0.0 )
             {
               pr_err("Transmission Line impedance = 0: is not valid. Please correct NT or TL card\n");
-              Stop( ERR_OK, _("Transmission Line impedance = 0\n"
+              deck_report( DECK_ERROR, DECK_FIELD_NONE,
+                  _("Transmission Line impedance = 0\n"
                     "is not valid. Please correct NT or TL card") );
               return( FALSE );
             }
@@ -1696,7 +1707,8 @@ Read_Commands( void )
               ((netcx.iseg2[idx] = isegno(itmp3, itmp4)) < 0) )
           {
             pr_err("Segment number error in TL or NT card\n");
-            Stop( ERR_OK, _("Segment number\n"
+            deck_report( DECK_ERROR, DECK_FIELD_NONE,
+              _("Segment number\n"
                 "error in NT or TL card") );
             return( FALSE );
           }
@@ -1729,7 +1741,8 @@ Read_Commands( void )
         if( itmp1 == 1 )
         {
           pr_err("Surface wave option (I1=1): of RP command not implemented\n");
-          Stop( ERR_OK, _("Surface wave option (I1=1)\n"
+          deck_report( DECK_ERROR, DECK_FIELD_NONE,
+              _("Surface wave option (I1=1)\n"
                 "of RP command not implemented") );
           return( FALSE );
         }
@@ -1762,7 +1775,8 @@ Read_Commands( void )
         if( (gnd.ksymp == 2) && (gnd.ifar != 1) && (tmp1 > 90.0) )
         {
           pr_err("Theta > 90 deg. with ground specified: Please check RP card data and correct\n");
-          Stop( ERR_OK, _("Theta > 90 deg. with ground specified\n"
+          deck_report( DECK_ERROR, DECK_FIELD_NONE,
+              _("Theta > 90 deg. with ground specified\n"
                 "Please check RP card data and correct") );
           return( FALSE );
         }
@@ -1834,7 +1848,7 @@ Read_Commands( void )
           snprintf(notice, sizeof(notice)-1, "%s: %s (mpcnt=%d)\n",
               _("Unrecognized command card"), ain, mpcnt);
         pr_err("%s", notice);
-        Stop(ERR_OK, "%s", notice);
+        deck_report(DECK_ERROR, DECK_FIELD_NONE, "%s", notice);
         return( FALSE );
     } /* switch( ain_num ) */
 
@@ -1904,7 +1918,7 @@ Read_Commands( void )
     return( TRUE );
   } /* while( TRUE ) */
 
-  Stop(ERR_OK, _("Unexpected exit from while loop"));
+  deck_report(DECK_ERROR, DECK_FIELD_NONE, _("Unexpected exit from while loop"));
   return( FALSE );
 
 } /* Read_Commands() */
@@ -1992,15 +2006,17 @@ readmn( char *mn, int *i1, int *i2, int *i3, int *i4,
   if( (line_buf[1] > 0x60) && (line_buf[1] < 0x79) )
     line_buf[1] = (char)toupper( (int)line_buf[1] );
 
+  /* Read the end of the file as an appended EN card, so the deck loads */
   if( eof == EOF )
   {
     Strlcpy( mn, "EN", 3 );
     pr_err("command data card error: Unexpected EOF while reading input file - appending EN card\n");
-    Stop( ERR_OK, _("Command data card error\n"
+    deck_repair_append( DECK_SECTION_COMMAND, "EN",
+        _("Command data card error\n"
           "Unexpected EOF while reading input file\n"
-            "Appending a default EN card") );
+          "Appending a default EN card") );
     mem_free(&startptr);
-    return( FALSE );
+    return( TRUE );
   }
 
   /* drop inline '!' comment tail before parsing */
@@ -2014,7 +2030,8 @@ readmn( char *mn, int *i1, int *i2, int *i3, int *i4,
   {
     Strlcpy( mn, "XX", 3 );
     pr_err("command data card error: card's mnemonic code too short or missing\n");
-    Stop( ERR_OK, _("Command data card error\n"
+    deck_report( DECK_ERROR, DECK_FIELD_NONE,
+        _("Command data card error\n"
           "Mnemonic code too short or missing") );
     mem_free(&startptr);
     return( FALSE );

@@ -20,6 +20,8 @@
 #include "common.h"
 #include "callbacks.h"
 #include "config/widget/config_widget.h"
+#include "deck/deck_problem.h"
+#include "deck/deck_text.h"
 #include "fork.h"
 #include "nec2_model.h"
 #include "optimizers/opt_session.h"
@@ -180,8 +182,11 @@ Open_Input_File( gpointer arg )
 
   mem_array_free(&freqplots_main_view()->fr_plots);
 
+  /* Start the load's problem list empty; this load owns it */
+  deck_problems_clear( deck_load_problems() );
+
   /* Read input file, record failures; a file that fails to open is not parsed */
-  ok = Open_File( &input_fp, rc_config.input_file, "r") &&
+  ok = deck_text_open( rc_config.input_file ) &&
     Read_Comments() && Read_Geometry() && Read_Commands();
 
   /* Zero validity flags and invalidate the result set under lock so draw
@@ -204,16 +209,15 @@ Open_Input_File( gpointer arg )
      * pinned to ports and cards the read never established. */
     freqplots_destroy_all_popups();
 
-    /* Batch mode has no operator to dismiss the editor; Stop() already
-     * scheduled the quit, so opening it here only loops the read/allocate
-     * path headlessly. Restrict the editor to interactive sessions. */
-    if( !rc_config.batch_mode )
-    {
-      if( nec2_edit_window == NULL )
-        Open_Nec2_Editor( NEC2_EDITOR_RELOAD );
-      else
-        Nec2_Input_File_Treeview( NEC2_EDITOR_CLEAR );
-    }
+    /* A batch run has no operator to read the problems or dismiss the
+     * editor, so its failed load ends the run; an interactive session
+     * opens the editor on the rejected deck. */
+    if( rc_config.batch_mode != 0 )
+      xnec2c_queue_quit();
+    else if( nec2_edit_window == NULL )
+      Open_Nec2_Editor( NEC2_EDITOR_RELOAD );
+    else
+      Nec2_Input_File_Treeview( NEC2_EDITOR_CLEAR );
 
     /* Release the load once the editor listing is done */
     input_load_release_failed();

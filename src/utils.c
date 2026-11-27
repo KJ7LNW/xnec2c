@@ -51,6 +51,7 @@ typedef struct
   void     (*outcome)( int err, const char *mesg );
 } stop_route_t;
 
+static gboolean stop_in_batch_load( void );
 static gboolean stop_in_batch( void );
 static gboolean stop_in_optimizer( void );
 static void stop_log( int err, const char *mesg );
@@ -58,17 +59,19 @@ static void stop_log_quit( int err, const char *mesg );
 static void stop_log_halt( int err, const char *mesg );
 static void stop_dialog( int err, const char *mesg );
 
-/* Routes in priority order: a child process has no display and a batch run no
- * operator, a running sweep's driver retires at its next step, and an
- * optimizer evaluation would raise one dialog per point, so each of them logs;
- * every other context shows the error dialog. */
+/* Routes in priority order: a child process has no display, a batch run's
+ * load leaves ending the run to the load's failure path, the rest of a batch
+ * run has no operator, a running sweep's driver retires at its next step, and
+ * an optimizer evaluation would raise one dialog per point, so each of them
+ * logs; every other context shows the error dialog. */
 static const stop_route_t stop_routes[] =
 {
-  { .applies = isChild,           .outcome = stop_log      },
-  { .applies = stop_in_batch,     .outcome = stop_log_quit },
-  { .applies = freq_sweep_active, .outcome = stop_log_halt },
-  { .applies = stop_in_optimizer, .outcome = stop_log      },
-  { .applies = NULL,              .outcome = stop_dialog   },
+  { .applies = isChild,            .outcome = stop_log      },
+  { .applies = stop_in_batch_load, .outcome = stop_log      },
+  { .applies = stop_in_batch,      .outcome = stop_log_quit },
+  { .applies = freq_sweep_active,  .outcome = stop_log_halt },
+  { .applies = stop_in_optimizer,  .outcome = stop_log      },
+  { .applies = NULL,               .outcome = stop_dialog   },
 };
 
 /**
@@ -386,19 +389,31 @@ int Notice_Question(GtkButtonsType buttons, const char *title,
 /*------------------------------------------------------------------------*/
 
 /**
- * stop_mesg_fold() - copy a message as one log line
- * @line: buffer receiving the line
- * @size: capacity of @line
+ * mesg_fold_line() - fold a message onto one line in place
  * @mesg: message, possibly holding newlines
  *
  * Folds each newline into a space and drops trailing whitespace, since a
  * console line carries one message.
+ *
+ * Return: @mesg
+ */
+char *
+mesg_fold_line( char *mesg )
+{
+  return( g_strchomp(g_strdelimit(mesg, "\n", ' ')) );
+}
+
+/**
+ * stop_mesg_fold() - copy a message as one log line
+ * @line: buffer receiving the line
+ * @size: capacity of @line
+ * @mesg: message, possibly holding newlines
  */
 static void
 stop_mesg_fold( char *line, size_t size, const char *mesg )
 {
   g_strlcpy( line, mesg, size );
-  g_strchomp( g_strdelimit(line, "\n", ' ') );
+  mesg_fold_line( line );
 }
 
 /**
@@ -505,6 +520,20 @@ static gboolean
 stop_in_batch( void )
 {
   return( rc_config.batch_mode != 0 );
+}
+
+/**
+ * stop_in_batch_load() - report whether a batch run's load reads its deck
+ *
+ * The load's failure path ends a batch run its deck rejects, and an accepted
+ * deck sweeps, warnings included.
+ *
+ * Return: TRUE while a batch run's load holds INPUT_PENDING
+ */
+static gboolean
+stop_in_batch_load( void )
+{
+  return( stop_in_batch() && (isFlagSet(INPUT_PENDING) != 0) );
 }
 
 /**
