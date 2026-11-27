@@ -166,7 +166,6 @@ static void gtk_drain_pending(gpointer user_data)
 static void eval_apply_and_reload(gpointer user_data)
 {
 	eval_apply_ctx_t *ctx = (eval_apply_ctx_t *)user_data;
-	static gboolean reload_flag = FALSE;
 	char sy_filename[FILENAME_LEN];
 
 	apply_vars_as_overrides(ctx->vars, ctx->num_vars);
@@ -181,7 +180,7 @@ static void eval_apply_and_reload(gpointer user_data)
 	/* The reentry guard refuses a reload dispatched inside another load's
 	 * nested main loop, leaving the load generation unchanged */
 	ctx->generation_before = input_load_generation();
-	Open_Input_File((gpointer)&reload_flag);
+	input_reload_now();
 	ctx->generation_after = input_load_generation();
 }
 

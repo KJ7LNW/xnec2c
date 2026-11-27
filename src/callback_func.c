@@ -453,7 +453,6 @@ Filechooser_Response(
   {
     gchar *fname;
     gchar filename[LINE_LEN];
-    gboolean new;
     char *str;
 
     /* Get the "save as" file name */
@@ -473,9 +472,8 @@ Filechooser_Response(
       Save_Nec2_Input_File( nec2_edit_window, rc_config.input_file );
 
       /* Re-open NEC2 input file */
-      new = FALSE;
       if( Nec2_Apply_Checkbutton() && isFlagClear(MAIN_QUIT) )
-        Open_Input_File( (gpointer)(&new) );
+        input_reload_now();
     }
     else if( isFlagSet(OPEN_INPUT) )
     {

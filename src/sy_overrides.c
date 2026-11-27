@@ -504,20 +504,14 @@ sy_overrides_save_state(void)
 
 /**
  * apply_overrides_and_reload - apply the overrides, record them as applied and queue the model's reload
- *
- * Open_Input_File() runs as an idle source on the GTK main thread and reads
- * its new-file flag through its argument after this returns, so the flag
- * is static.
  */
 static void
 apply_overrides_and_reload(void)
 {
-  static gboolean new_flag = 0;
-
   apply_overrides_to_symbols();
   last_applied_hash = compute_override_hash();
 
-  g_idle_add(Open_Input_File, (gpointer)&new_flag);
+  input_reload_queue();
 }
 
 /*------------------------------------------------------------------------*/

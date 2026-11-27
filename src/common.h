@@ -1901,6 +1901,9 @@ void calculation_idle_announce(void);
 void input_open_request(const char *path);
 void input_open_pending(void);
 void input_open_pending_free(void);
+void input_open_queue(void);
+void input_reload_now(void);
+void input_reload_queue(void);
 /* interface.c */
 GtkWidget *Builder_Get_Object(GtkBuilder *builder, const gchar *name);
 GtkWidget *create_main_window(GtkBuilder **builder);

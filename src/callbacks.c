@@ -1855,8 +1855,6 @@ on_nec2_save_clicked(
     GtkButton       *button,
     gpointer         user_data)
 {
-  gboolean new = FALSE;
-
   /* No save/open file while freq loop is running */
   if( !Nec2_Save_Warn(
         _("NEC2 Editor's data may not be saved\n"
@@ -1878,7 +1876,7 @@ on_nec2_save_clicked(
   /* Save NEC2 editor data */
   Save_Nec2_Input_File( nec2_edit_window, rc_config.input_file );
   if( Nec2_Apply_Checkbutton() )
-    Open_Input_File( (gpointer)(&new) );
+    input_reload_now();
 }
 
 
@@ -1957,9 +1955,8 @@ on_nec2_save_dialog_response(
       Save_Nec2_Input_File( nec2_edit_window, rc_config.input_file );
 
     /* Re-open NEC2 input file */
-    gboolean new = FALSE;
     if( Nec2_Apply_Checkbutton() && isFlagClear(MAIN_QUIT) )
-      Open_Input_File( (gpointer)(&new) );
+      input_reload_now();
 
     /* Open file chooser if user requested an input file to be opened */
     if( isFlagSet(OPEN_INPUT) )

@@ -41,6 +41,11 @@ static _Atomic uint32_t load_generation;
  * is held.  Read and written on the GTK main thread */
 static char *open_pending_path;
 
+/* New-file values Open_Input_File() reads through its argument; static so a
+ * queued load reads them after the function queuing it has returned */
+static const gboolean load_as_new_file = TRUE;
+static const gboolean load_as_same_file = FALSE;
+
 /**
  * input_model_ready() - Report whether the loaded model may be drawn or exported
  *
@@ -289,7 +294,7 @@ Open_Input_File( gpointer arg )
 
   /* Set input file to NEC2 editor. It will only
    * happen if the NEC2 editor window is open */
-  new = *( (gboolean *)arg );
+  new = *( (const gboolean *)arg );
   if( new && !intermediate_redraws_suppressed() )
     Nec2_Input_File_Treeview( NEC2_EDITOR_CLEAR );
   else
@@ -419,10 +424,43 @@ Open_Input_File( gpointer arg )
   static void
 input_open_now( const char *path )
 {
-  gboolean new = TRUE;
-
   Strlcpy( rc_config.input_file, path, sizeof(rc_config.input_file) );
-  Open_Input_File( (gpointer)(&new) );
+  Open_Input_File( (gpointer)&load_as_new_file );
+}
+
+/**
+ * input_open_queue() - Queue a load of the input file as a new project
+ *
+ * Queues Open_Input_File() on the GTK main loop with the new-file reset, for
+ * a load requested before the main loop runs.
+ */
+  void
+input_open_queue( void )
+{
+  g_idle_add( Open_Input_File, (gpointer)&load_as_new_file );
+}
+
+/**
+ * input_reload_now() - Reload the input file into the current project
+ *
+ * Runs Open_Input_File() on the GTK main thread without the new-file reset.
+ */
+  void
+input_reload_now( void )
+{
+  Open_Input_File( (gpointer)&load_as_same_file );
+}
+
+/**
+ * input_reload_queue() - Queue a reload of the input file into the current project
+ *
+ * Queues Open_Input_File() on the GTK main loop without the new-file reset.
+ * Callable from any thread.
+ */
+  void
+input_reload_queue( void )
+{
+  g_idle_add( Open_Input_File, (gpointer)&load_as_same_file );
 }
 
 /**

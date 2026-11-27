@@ -351,9 +351,8 @@ main (int argc, char *argv[])
   SetFlag( XNEC2C_START );
 
   /* Open input file if specified */
-  gboolean new = TRUE;
   if( strlen(rc_config.input_file) > 0 )
-    g_idle_add( Open_Input_File, (gpointer)(&new) );
+    input_open_queue();
 
   init_mathlib_menu();
 
