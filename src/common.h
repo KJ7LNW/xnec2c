@@ -1476,6 +1476,7 @@ void Nf_Peak_Vector(double exm, double eym, double ezm, double fx, double fy, do
 void Draw_Colorcode(cairo_t *cr);
 void draw_colorcode_projected(cairo_t *cr);
 void Gtk_Widget_Destroy(GtkWidget **widget);
+void card_editors_close(void);
 /* callbacks.c */
 gboolean on_window_configure_event(GtkWidget *widget, GdkEventConfigure *event, gpointer user_data);
 void on_main_window_destroy(GObject *object, gpointer user_data);

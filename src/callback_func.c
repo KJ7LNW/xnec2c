@@ -34,6 +34,19 @@
 #include "sy_expr.h"
 #include "optimizers/opt_session.h"
 
+/* Card editor windows, NULL-terminated; each edits one NEC2 editor row
+ * through a list store iterator it stores */
+static GtkWidget **const card_editor_windows[] =
+{
+  &wire_editor, &arc_editor, &helix_editor, &patch_editor, &reflect_editor,
+  &scale_editor, &cylinder_editor, &transform_editor, &gend_editor,
+  &excitation_command, &frequency_command, &ground_command, &ground2_command,
+  &loading_command, &network_command, &txline_command, &radiation_command,
+  &nearfield_command, &kernel_command, &intrange_command, &execute_command,
+  &zo_command,
+  NULL
+};
+
 /*-----------------------------------------------------------------------*/
 
 /* Save_Pixbuf()
@@ -828,6 +841,22 @@ Gtk_Widget_Destroy( GtkWidget **widget )
   }
 
 } /* Gtk_Widget_Destroy() */
+
+/*------------------------------------------------------------------*/
+
+/**
+ * card_editors_close() - close every open card editor window
+ *
+ * Each card editor edits one NEC2 editor row through a list store iterator it
+ * stores; closing them leaves no iterator naming a row about to be removed.
+ */
+  void
+card_editors_close( void )
+{
+  for( size_t idx = 0; card_editor_windows[idx] != NULL; idx++ )
+    Gtk_Widget_Destroy( card_editor_windows[idx] );
+
+} /* card_editors_close() */
 
 /*------------------------------------------------------------------*/
 

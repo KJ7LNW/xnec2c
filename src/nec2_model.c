@@ -497,6 +497,30 @@ Create_Default_File( void )
 
 /*------------------------------------------------------------------------*/
 
+/**
+ * editor_rows_remove_from() - remove a listed store's rows from one row onward
+ * @store: the NEC2 editor list store a listing filled
+ * @iter: the first row past the listed deck's last card
+ * @valid: whether @iter names a row
+ *
+ * A removed row's iterator keeps the store's stamp, so a card editor still
+ * holding it would read the removed row; the card editors close before the
+ * first removal.
+ */
+  static void
+editor_rows_remove_from( GtkListStore *store, GtkTreeIter *iter, gboolean valid )
+{
+  /* Return when no row lies past the deck's last card */
+  if( !valid ) return;
+
+  card_editors_close();
+  while( valid )
+    valid = gtk_list_store_remove( store, iter );
+
+} /* editor_rows_remove_from() */
+
+/*------------------------------------------------------------------------*/
+
 /* List_Comments()
  *
  * Reads comments from file and lists in tree view
@@ -513,7 +537,7 @@ List_Comments( void )
   /* "Card" mnemonic and line buffer */
   char ain[3], line_buf[LINE_LEN+1];
 
-  /* Check that store is empty */
+  /* Take the store's first row; ret holds whether a row remains to overwrite */
   ret = gtk_tree_model_get_iter_first(
       GTK_TREE_MODEL(cmnt_store), &iter );
 
@@ -562,6 +586,9 @@ List_Comments( void )
   } /* do */
   while( !eof && (strcmp(ain, "CE") != 0) );
 
+  /* Remove rows a longer earlier deck left after this deck's last card */
+  editor_rows_remove_from( cmnt_store, &iter, ret );
+
   /* Select the first row */
   ret = gtk_tree_model_get_iter_first(
       GTK_TREE_MODEL(cmnt_store), &iter );
@@ -598,7 +625,7 @@ List_Geometry( void )
   const char *sy_line = NULL;
 
 
-  /* Check that store is empty */
+  /* Take the store's first row; ret holds whether a row remains to overwrite */
   ret = gtk_tree_model_get_iter_first(
       GTK_TREE_MODEL(geom_store), &iter );
   do
@@ -646,6 +673,9 @@ List_Geometry( void )
   }
   while( strcmp(ain, "GE") != 0 );
 
+  /* Remove rows a longer earlier deck left after this deck's last card */
+  editor_rows_remove_from( geom_store, &iter, ret );
+
 } /* List_Geometry() */
 
 /*------------------------------------------------------------------------*/
@@ -677,7 +707,7 @@ List_Commands( void )
   const char *sy_line = NULL;
 
 
-  /* Check that store is empty */
+  /* Take the store's first row; ret holds whether a row remains to overwrite */
   ret = gtk_tree_model_get_iter_first(
       GTK_TREE_MODEL(cmnd_store), &iter );
   do
@@ -727,6 +757,9 @@ List_Commands( void )
         GTK_TREE_MODEL(cmnd_store), &iter);
   }
   while( strcmp(ain, "EN") != 0 );
+
+  /* Remove rows a longer earlier deck left after this deck's last card */
+  editor_rows_remove_from( cmnd_store, &iter, ret );
 
 } /* List_Commands() */
 
