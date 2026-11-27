@@ -73,6 +73,19 @@
 /* polarization stores an int; the "%d"/sizeof(int) row accessor requires it */
 CONFIG_FIELD_INT_ASSERT(calc_data.pol_type);
 
+/* One window Restore_Windows reopens: the rc_config fields persisting its
+ * open state and size, the main-window menu item opening it, and a query
+ * requiring it open whatever those fields hold, NULL when none does. */
+typedef struct
+{
+  const int  *is_open;
+  const int  *width;
+  const int  *height;
+  const char *menu_item;
+  gboolean  (*open_required)(void);
+
+} restored_window_t;
+
 static void working_dir_set_default(rc_config_vars_t *v);
 static gboolean config_file_write(void);
 
@@ -989,6 +1002,26 @@ rc_config_vars_t rc_config_vars[] = {
 rc_config_vars_t rc_config_vars[];
 int num_rc_config_vars = sizeof(rc_config_vars) / sizeof(rc_config_vars_t);
 
+/* Windows Restore_Windows reopens, in opening order; a NULL menu item ends
+ * the table. */
+static const restored_window_t restored_windows[] =
+{
+  { .is_open = &rc_config.freqplots_is_open,
+    .width = &rc_config.freqplots_width,
+    .height = &rc_config.freqplots_height,
+    .menu_item = "main_freqplots",
+    .open_required = freq_sweep_starts_automatically },
+  { .is_open = &rc_config.rdpattern_is_open,
+    .width = &rc_config.rdpattern_width,
+    .height = &rc_config.rdpattern_height,
+    .menu_item = "main_rdpattern" },
+  { .is_open = &rc_config.sy_overrides_is_open,
+    .width = &rc_config.sy_overrides_width,
+    .height = &rc_config.sy_overrides_height,
+    .menu_item = "show_sy_overrides" },
+  { .menu_item = NULL },
+};
+
 char *get_conf_dir(char *s, int len)
 {
 	char *home = getenv("HOME");
@@ -1399,35 +1432,43 @@ notice_non_total_polarization( void )
 
 /*------------------------------------------------------------------------*/
 
-/* Restore_Windows()
+/**
+ * restored_window_reopens() - Decide whether Restore_Windows reopens a window
+ * @row: restore row of the window
  *
- * Restores the rdpattern and freq plots windows
+ * Return: TRUE when the row's query requires the window open, or when its
+ * persisted state records it open with a nonzero width and height.
  */
   static gboolean
-Restore_Windows( gpointer dat )
+restored_window_reopens( const restored_window_t *row )
 {
-  GtkWidget *widget;
+  return( ((row->open_required != NULL) && row->open_required()) ||
+      ((*row->is_open != 0) && (*row->width != 0) && (*row->height != 0)) );
+}
 
-  /* Open frequency plots window if state data available */
-  if( freq_sweep_starts_automatically() ||
-	  (rc_config.freqplots_is_open && rc_config.freqplots_width && rc_config.freqplots_height))
-  {
-    widget = Builder_Get_Object( main_window_builder, "main_freqplots" );
-    gtk_menu_item_activate( GTK_MENU_ITEM(widget) );
-  }
+/*------------------------------------------------------------------------*/
 
-  /* Open radiation pattern window if state data available */
-  if( rc_config.rdpattern_is_open && rc_config.rdpattern_width && rc_config.rdpattern_height)
-  {
-    widget = Builder_Get_Object( main_window_builder, "main_rdpattern" );
-    gtk_menu_item_activate( GTK_MENU_ITEM(widget) );
-  }
+/**
+ * Restore_Windows() - Reopen the windows the config file records as open
+ * @_dat: unused; gui_present() queues no data
+ *
+ * Activates the main-window menu item of each restored_windows[] row that
+ * restored_window_reopens() marks due, in table order.
+ *
+ * Return: FALSE, so the idle source runs once.
+ */
+  static gboolean
+Restore_Windows( gpointer _dat )
+{
+  const restored_window_t *row;
 
-  /* Open symbol overrides window if state data available */
-  if( rc_config.sy_overrides_is_open && rc_config.sy_overrides_width && rc_config.sy_overrides_height)
+  for( row = restored_windows; row->menu_item != NULL; row++ )
   {
-    widget = Builder_Get_Object( main_window_builder, "show_sy_overrides" );
-    gtk_menu_item_activate( GTK_MENU_ITEM(widget) );
+    if( !restored_window_reopens( row ) )
+      continue;
+
+    gtk_menu_item_activate( GTK_MENU_ITEM(
+          Builder_Get_Object( main_window_builder, row->menu_item )) );
   }
 
   return( FALSE );
