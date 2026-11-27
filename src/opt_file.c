@@ -672,10 +672,6 @@ gboolean opt_file_load(void)
 
 	loading = FALSE;
 
-	/* Refresh formula display after loading goals */
-	opt_ui_update_formula();
-	opt_ui_update_values();
-
 	g_key_file_free(kf);
 	return TRUE;
 }

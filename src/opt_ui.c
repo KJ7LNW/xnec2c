@@ -288,8 +288,7 @@ void opt_ui_init(GtkBuilder *builder)
 	 * GTK does not emit 'changed' on initial load, so call explicitly. */
 	on_algo_changed(GTK_COMBO_BOX(algo_combo), NULL);
 
-	opt_ui_update_formula();
-	opt_ui_update_values();
+	opt_ui_update_formula_and_values();
 }
 
 /*------------------------------------------------------------------------*/

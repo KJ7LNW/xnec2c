@@ -297,8 +297,7 @@ static void add_goal_row(int meas_index, int enabled)
 	gr = create_goal_row(meas_index, enabled);
 	goal_row_list = g_list_append(goal_row_list, gr);
 	rebuild_grid_rows();
-	opt_ui_update_formula();
-	opt_ui_update_values();
+	opt_ui_update_formula_and_values();
 }
 
 /*------------------------------------------------------------------------*/
@@ -384,8 +383,7 @@ static void on_goal_toggled(GtkToggleButton *togglebutton, gpointer user_data)
 	(void)togglebutton;
 	(void)user_data;
 
-	opt_ui_update_formula();
-	opt_ui_update_values();
+	opt_ui_update_formula_and_values();
 }
 
 /*------------------------------------------------------------------------*/
@@ -424,8 +422,7 @@ static void on_goal_param_changed(GtkWidget *widget, gpointer user_data)
 		}
 	}
 
-	opt_ui_update_formula();
-	opt_ui_update_values();
+	opt_ui_update_formula_and_values();
 }
 
 /*------------------------------------------------------------------------*/
@@ -589,7 +586,6 @@ static void on_remove_row_clicked(GtkButton *button, gpointer user_data)
 	goal_row_list = g_list_delete_link(goal_row_list, link);
 	destroy_goal_row(gr);
 	rebuild_grid_rows();
-	opt_ui_update_formula();
-	opt_ui_update_values();
+	opt_ui_update_formula_and_values();
 	opt_file_save();
 }

@@ -23,6 +23,14 @@ typedef struct
 	int                  count;
 } opt_goal_band_t;
 
+/* Name the readout writer for a running optimizer and the one for an idle
+ * panel, so one refresh routine calls the writer the run state selects. */
+typedef struct
+{
+	void (*running)(void);
+	void (*idle)(void);
+} goal_readout_refresh_t;
+
 /* Display format strings for each FIT_DIR_* value.
  * All directions use 5 args: weight_str, reduce_name, val1, val2, exp_str.
  * MINIMIZE/MAXIMIZE use 𝑛 for √(t²+1); full formula in per-row tooltip.
@@ -118,7 +126,7 @@ void set_formula_with_score(double total_score)
  * the formula without a computed score; the score is appended later
  * by opt_ui_update_values() when NEC2 data is available.
  */
-void opt_ui_update_formula(void)
+static void opt_ui_update_formula(void)
 {
 	int term_count;
 	int m;
@@ -651,12 +659,13 @@ static void update_idle_values(void)
 /*------------------------------------------------------------------------*/
 
 /**
- * opt_ui_update_selected_values - refresh Value from the selected frequency
+ * refresh_goal_readouts - refresh goal readouts through the run state's writer
+ * @refresh: writer for a running optimizer and writer for an idle panel
  *
- * Writes the Value column alone, leaving every Score and the formula total
- * as they stand.
+ * Runs neither writer until goal rows exist and a frequency is selected, and
+ * holds freq_data_lock while the writer reads the sweep data.
  */
-void opt_ui_update_selected_values(void)
+static void refresh_goal_readouts(const goal_readout_refresh_t *refresh)
 {
 	if (goal_row_list == NULL || calc_data.fmhz_save <= 0.0)
 	{
@@ -667,14 +676,30 @@ void opt_ui_update_selected_values(void)
 
 	if (opt_is_running())
 	{
-		update_running_selected_values();
+		refresh->running();
 	}
 	else
 	{
-		update_idle_selected_values();
+		refresh->idle();
 	}
 
 	g_rec_mutex_unlock(&freq_data_lock);
+}
+
+/*------------------------------------------------------------------------*/
+
+/**
+ * opt_ui_update_selected_values - refresh Value from the selected frequency
+ *
+ * Writes the Value column alone, leaving every Score and the formula total
+ * as they stand.
+ */
+void opt_ui_update_selected_values(void)
+{
+	refresh_goal_readouts(&(const goal_readout_refresh_t){
+		.running = update_running_selected_values,
+		.idle = update_idle_selected_values,
+	});
 }
 
 /*------------------------------------------------------------------------*/
@@ -688,23 +713,25 @@ void opt_ui_update_selected_values(void)
  */
 void opt_ui_update_values(void)
 {
-	if (goal_row_list == NULL || calc_data.fmhz_save <= 0.0)
-	{
-		return;
-	}
+	refresh_goal_readouts(&(const goal_readout_refresh_t){
+		.running = update_running_values,
+		.idle = update_idle_values,
+	});
+}
 
-	g_rec_mutex_lock(&freq_data_lock);
+/*------------------------------------------------------------------------*/
 
-	if (opt_is_running())
-	{
-		update_running_values();
-	}
-	else
-	{
-		update_idle_values();
-	}
-
-	g_rec_mutex_unlock(&freq_data_lock);
+/**
+ * opt_ui_update_formula_and_values - refresh the totals formula and every readout
+ *
+ * Rebuilds the formula from the enabled goals before refreshing the readouts,
+ * and rebuilds it even when no goal row remains for the readout refresh to
+ * write.
+ */
+void opt_ui_update_formula_and_values(void)
+{
+	opt_ui_update_formula();
+	opt_ui_update_values();
 }
 
 /*------------------------------------------------------------------------*/

@@ -94,7 +94,7 @@ void clear_goal_rows(void);
 void add_goal_from_obj(const fitness_objective_t *obj);
 
 /* Formula and scoring — opt_ui_formula.c */
-void opt_ui_update_formula(void);
+void opt_ui_update_formula_and_values(void);
 void set_formula_with_score(double total_score);
 gboolean read_objective_from_row(opt_goal_row_t *gr,
 	fitness_objective_t *obj);
