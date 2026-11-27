@@ -22,4 +22,4 @@ Apply to authoring strings in C; exclude catalog and msgstr editing.
 
 ## Model-derived
 
-- Land each extracted-string change (add, reword, remove) and each `po/Makevars` keyword or flag change in a translation boundary ranked after all other work, 3000 or above; every other boundary reuses existing msgids and may move strings between files. 
+- Land each extracted-string change (add, reword, remove) and each `po/Makevars` keyword or flag change in a translation boundary ranked after the plan's other boundaries; every other boundary reuses existing msgids and may move strings between files. 

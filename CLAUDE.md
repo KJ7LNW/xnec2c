@@ -37,6 +37,7 @@
 - never remove cocci/ or debug/ scripts; keep cocci/ files out of commits and commit records.
 - Keep tool access inside the project tree.
 - Leave edits already made outside their boundary in the active boundary's commit.
+- Hold in the task tree the plan's boundaries and only the refactors and bug fixes their progression requires; rank every other cleanup after the plan's last boundary.
 
 # testing
 
@@ -45,4 +46,3 @@
 - Defect proofs count as ephemeral tests: land them in debug/.
 - Test and run xnec2c only through `scripts/xnec2c-xvnc.py`, which is authorized to run; extend that script when a test needs more.
 - Bound every test run by a deadline that ends it unattended and reports where it stalled.
-- While developing tests for new behavior, run only the tests covering it; once they pass, run every test.
