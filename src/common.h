@@ -1556,7 +1556,6 @@ void on_animation_cancelbutton_clicked(GtkButton *button, gpointer user_data);
 void on_animation_okbutton_clicked(GtkButton *button, gpointer user_data);
 void on_animate_dialog_destroy(GObject *object, gpointer user_data);
 void on_quit_dialog_destroy(GObject *object, gpointer user_data);
-gboolean on_error_dialog_delete_event(GtkWidget *widget, GdkEvent *event, gpointer user_data);
 void on_nec2_edit_activate(GtkMenuItem *menuitem, gpointer user_data);
 gboolean on_nec2_editor_key_press_event(GtkWidget *widget, GdkEventKey *event, gpointer user_data);
 gboolean on_nec2_editor_delete_event(GtkWidget *widget, GdkEvent *event, gpointer user_data);
@@ -1574,10 +1573,8 @@ gboolean on_nec2_cmnd_treeview_key_press_event(GtkWidget *widget, GdkEventKey *e
 void on_nec2_revert_clicked(GtkButton *button, gpointer user_data);
 void on_nec2_save_dialog_response(GtkDialog *dialog, gint response_id, gpointer user_data);
 void on_nec2_save_dialog_destroy(GtkDialog *dialog, gpointer user_data);
-void on_error_stopbutton_clicked(GtkButton *button, gpointer user_data);
 void on_error_okbutton_clicked(GtkButton *button, gpointer user_data);
 void on_error_dialog_destroy( GObject *object, gpointer user_data);
-void on_error_quitbutton_clicked(GtkButton *button, gpointer user_data);
 void on_wire_editor_destroy(GObject *object, gpointer user_data);
 void on_wire_pcl_spinbutton_value_changed(GtkSpinButton *spinbutton, gpointer user_data);
 void on_wire_data_spinbutton_value_changed(GtkSpinButton *spinbutton, gpointer user_data);

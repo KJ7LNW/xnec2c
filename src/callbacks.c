@@ -1741,21 +1741,21 @@ on_quit_dialog_destroy(
 }
 
 
-  gboolean
-on_error_dialog_delete_event(
-    GtkWidget       *widget,
-    GdkEvent        *event,
-    gpointer         user_data)
-{
-  return( TRUE );
-}
-
-
+/**
+ * on_error_dialog_destroy - end the wait the error dialog holds
+ * @object: unused; the destroyed dialog is the error_dialog global
+ * @user_data: unused; the glade signal connection passes none
+ *
+ * The OK button and the title bar close button both destroy the dialog,
+ * so clearing ERROR_CONDX here ends the wait loop that Stop() or
+ * Nec2_Save_Warn() opened with SetFlag( ERROR_CONDX ).
+ */
   void
 on_error_dialog_destroy(
     GObject       *object,
     gpointer       user_data)
 {
+  ClearFlag( ERROR_CONDX );
   error_dialog = NULL;
 }
 
@@ -2184,37 +2184,19 @@ on_nec2_save_dialog_destroy(
 }
 
 
-void on_error_stopbutton_clicked(
-    GtkButton *button, gpointer user_data) __attribute__((noreturn));
-  void
-on_error_stopbutton_clicked(
-    GtkButton       *button,
-    gpointer         user_data)
-{
-  ClearFlag( ERROR_CONDX );
-  Gtk_Widget_Destroy( &error_dialog );
-  gtk_main();
-  exit(0);
-}
-
-
+/**
+ * on_error_okbutton_clicked - close the error dialog
+ * @button: unused; the dialog it closes is the error_dialog global
+ * @user_data: unused; the glade signal connection passes none
+ *
+ * Destroys the dialog; on_error_dialog_destroy() ends the wait for it.
+ */
   void
 on_error_okbutton_clicked(
     GtkButton       *button,
     gpointer         user_data)
 {
-  ClearFlag( ERROR_CONDX );
   Gtk_Widget_Destroy( &error_dialog );
-}
-
-
-  void
-on_error_quitbutton_clicked(
-    GtkButton       *button,
-    gpointer         user_data)
-{
-  Gtk_Widget_Destroy( &error_dialog );
-  xnec2c_request_quit();
 }
 
 

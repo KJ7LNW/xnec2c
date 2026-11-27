@@ -764,7 +764,6 @@ PLEASE read the documentation in the doc/ sub-directory as xnec2c is not fully c
     <property name="window-position">center</property>
     <property name="icon">xnec2c.svg</property>
     <property name="type-hint">dialog</property>
-    <signal name="delete-event" handler="on_error_dialog_delete_event" swapped="no"/>
     <signal name="destroy" handler="on_error_dialog_destroy" swapped="no"/>
     <child internal-child="vbox">
       <object class="GtkBox">
@@ -777,23 +776,6 @@ PLEASE read the documentation in the doc/ sub-directory as xnec2c is not fully c
             <property name="visible">True</property>
             <property name="can-focus">False</property>
             <property name="layout-style">end</property>
-            <child>
-              <object class="GtkButton" id="error_quitbutton">
-                <property name="label">gtk-quit</property>
-                <property name="visible">True</property>
-                <property name="can-focus">True</property>
-                <property name="can-default">True</property>
-                <property name="receives-default">False</property>
-                <property name="use-stock">True</property>
-                <property name="always-show-image">True</property>
-                <signal name="clicked" handler="on_error_quitbutton_clicked" swapped="no"/>
-              </object>
-              <packing>
-                <property name="expand">False</property>
-                <property name="fill">True</property>
-                <property name="position">0</property>
-              </packing>
-            </child>
             <child>
               <object class="GtkButton" id="error_okbutton">
                 <property name="label">gtk-ok</property>
@@ -808,24 +790,7 @@ PLEASE read the documentation in the doc/ sub-directory as xnec2c is not fully c
               <packing>
                 <property name="expand">False</property>
                 <property name="fill">True</property>
-                <property name="position">1</property>
-              </packing>
-            </child>
-            <child>
-              <object class="GtkButton" id="error_stopbutton">
-                <property name="label">gtk-stop</property>
-                <property name="visible">True</property>
-                <property name="can-focus">True</property>
-                <property name="can-default">True</property>
-                <property name="receives-default">False</property>
-                <property name="use-stock">True</property>
-                <property name="always-show-image">True</property>
-                <signal name="clicked" handler="on_error_stopbutton_clicked" swapped="no"/>
-              </object>
-              <packing>
-                <property name="expand">False</property>
-                <property name="fill">True</property>
-                <property name="position">2</property>
+                <property name="position">0</property>
               </packing>
             </child>
           </object>
@@ -885,9 +850,7 @@ PLEASE read the documentation in the doc/ sub-directory as xnec2c is not fully c
       </object>
     </child>
     <action-widgets>
-      <action-widget response="-5">error_quitbutton</action-widget>
       <action-widget response="-5">error_okbutton</action-widget>
-      <action-widget response="0">error_stopbutton</action-widget>
     </action-widgets>
   </object>
   <object class="GtkAdjustment" id="excitation_f1_adjustment">
