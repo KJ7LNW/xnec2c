@@ -247,9 +247,16 @@ Open_Input_File( gpointer arg )
 
   /* Initialize xnec2c */
   rc_config.freq_apply = 1;
-  /* A batch run builds no frequency plots window yet always starts the
-   * load's sweep, so it arms the sweep as an open window does */
-  if( window_is_open(FREQPLOTS_WINDOW) || rc_config.batch_mode ) freq_sweep_arm();
+  /* Announce the sweep start this load makes below, so the frequency hook
+   * the load runs first leaves the sweep to that start; main() sets the
+   * startup option in batch mode */
+  if( freq_sweep_starts_automatically() )
+    freq_sweep_arm();
+  else
+  {
+    /* Leave the selected frequency to the frequency hook, since no sweep
+     * start follows */
+  }
   floop_tag = 0;
 
   /* Scale geometry for current frequency before potential loop start.
@@ -373,7 +380,7 @@ Open_Input_File( gpointer arg )
     }
   }
 
-  /* Release the pending-start announcement raised for the plots window: a
+  /* Release the pending-start announcement raised for the load's sweep: a
    * sweep that started has already consumed it, and one that never started
    * would otherwise leave it announced for the rest of the session. */
   if( !freq_sweep_active() )
