@@ -384,14 +384,16 @@ Open_Input_File( gpointer arg )
     }
   }
 
-  /* Release the pending-start announcement raised for the load's sweep: a
-   * sweep that started has already consumed it, and one that never started
-   * would otherwise leave it announced for the rest of the session. */
-  if( !freq_sweep_active() )
+  /* Release the pending-start announcement raised for the load's sweep when
+   * no sweep consumed it, since it would otherwise stay announced for the
+   * rest of the session.  A started sweep keeps the state it reached, a
+   * completion its worker reached before this load returned included. */
+  if( freq_sweep_armed() )
     freq_sweep_results_clear();
   else
   {
-    /* The sweep's own start consumed the announcement. */
+    /* No announcement remains: the sweep's start consumed it, or the load
+     * raised none. */
   }
 
   /* Open NEC2 editor if there is a saved geometry state */
