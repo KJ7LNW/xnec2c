@@ -1893,7 +1893,6 @@ gboolean Read_Commands(void);
 gboolean readmn(char *mn, int *i1, int *i2, int *i3, int *i4, double *f1, double *f2, double *f3, double *f4, double *f5, double *f6);
 gboolean readgm(char *gm, int *i1, int *i2, double *x1, double *y1, double *z1, double *x2, double *y2, double *z2, double *rad);
 /* input_open.c */
-gboolean Open_Input_File(gpointer udata);
 gboolean input_model_ready(void);
 uint32_t input_load_generation(void);
 gboolean is_calculation_busy(void);

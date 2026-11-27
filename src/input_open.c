@@ -119,7 +119,7 @@ input_load_release_failed( void )
  *
  * Opens NEC2 input file
  */
-  gboolean
+  static gboolean
 Open_Input_File( gpointer arg )
 {
   static char prev_input_file[PATH_MAX] = "";

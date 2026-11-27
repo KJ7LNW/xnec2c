@@ -484,7 +484,6 @@ Optimizer_Output( void *arg )
 		for (ptr = buf; ptr < buf + len; )
 		{
 			struct stat st;
-			gboolean flag;
 
 			event = (const struct inotify_event *) ptr;
 
@@ -526,8 +525,7 @@ Optimizer_Output( void *arg )
 
 				if (wait_for_nonempty_file(&st))
 				{
-					flag = FALSE;
-					g_idle_add( Open_Input_File, (gpointer) &flag );
+					input_reload_queue();
 				}
 
 				modify_seen = FALSE;
@@ -543,8 +541,7 @@ Optimizer_Output( void *arg )
 
 					if (wait_for_nonempty_file(&st))
 					{
-						gboolean flag = FALSE;
-						g_idle_add( Open_Input_File, (gpointer) &flag );
+						input_reload_queue();
 					}
 
 					modify_seen = FALSE;
