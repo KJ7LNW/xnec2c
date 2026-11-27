@@ -1898,6 +1898,9 @@ gboolean input_model_ready(void);
 uint32_t input_load_generation(void);
 gboolean is_calculation_busy(void);
 void calculation_idle_announce(void);
+void input_open_request(const char *path);
+void input_open_pending(void);
+void input_open_pending_free(void);
 /* interface.c */
 GtkWidget *Builder_Get_Object(GtkBuilder *builder, const gchar *name);
 GtkWidget *create_main_window(GtkBuilder **builder);

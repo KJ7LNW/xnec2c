@@ -22,6 +22,7 @@
 #include "config/widget/config_widget.h"
 #include "fork.h"
 #include "nec2_model.h"
+#include "optimizers/opt_session.h"
 #include "shared.h"
 #include "sy_overrides.h"
 #include "window_lifecycle.h"
@@ -34,6 +35,11 @@ static gboolean input_failed;
  * the previous model; written on the GTK main thread under freq_data_lock and
  * read from any thread */
 static _Atomic uint32_t load_generation;
+
+/* Deck path the user chose to open during an SY optimizer run, held until the
+ * run's completion handler loads it or teardown frees it; NULL while no open
+ * is held.  Read and written on the GTK main thread */
+static char *open_pending_path;
 
 /**
  * input_model_ready() - Report whether the loaded model may be drawn or exported
@@ -403,3 +409,77 @@ Open_Input_File( gpointer arg )
 
   return( FALSE );
 } /* Open_Input_File() */
+
+/**
+ * input_open_now() - Load the deck at a path as a new project
+ * @path: deck file to load
+ *
+ * Makes @path the input file and loads it with the new-file reset.
+ */
+  static void
+input_open_now( const char *path )
+{
+  gboolean new = TRUE;
+
+  Strlcpy( rc_config.input_file, path, sizeof(rc_config.input_file) );
+  Open_Input_File( (gpointer)(&new) );
+}
+
+/**
+ * input_open_request() - Load the deck the user chose to open
+ * @path: deck file the user chose
+ *
+ * An SY optimizer run evaluates the deck it started on and writes its
+ * overrides into that deck's companion files.  During a run this holds @path
+ * and cancels the run; input_open_pending(), called from the run's completion
+ * handler, then loads it.  The latest choice replaces a held one.  With no run
+ * in progress it loads @path at once.
+ */
+  void
+input_open_request( const char *path )
+{
+  if( opt_is_running() )
+  {
+    mem_free( &open_pending_path );
+    open_pending_path = mem_strdup( path );
+    opt_cancel();
+  }
+  else
+  {
+    input_open_now( path );
+  }
+}
+
+/**
+ * input_open_pending() - Load the deck held by an open during an optimizer run
+ *
+ * Called from the SY optimizer's completion handler once opt_is_running() no
+ * longer holds; returns at its top when no open is held.  It takes the held
+ * path before loading, so the held open runs once.
+ */
+  void
+input_open_pending( void )
+{
+  char *path;
+
+  if( open_pending_path == NULL )
+    return;
+
+  path = open_pending_path;
+  open_pending_path = NULL;
+  input_open_now( path );
+  mem_free( &path );
+}
+
+/**
+ * input_open_pending_free() - Release the deck path an open holds for an optimizer run's end
+ *
+ * Called from parent_cleanup(): a quit during the run returns from the run's
+ * completion handler before input_open_pending(), so the held path, never
+ * loaded, is freed here.
+ */
+  void
+input_open_pending_free( void )
+{
+  mem_free( &open_pending_path );
+}

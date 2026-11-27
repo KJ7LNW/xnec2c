@@ -479,12 +479,7 @@ Filechooser_Response(
     }
     else if( isFlagSet(OPEN_INPUT) )
     {
-      /* Save any changes to an open file */
-      Strlcpy( rc_config.input_file, fname, sizeof(rc_config.input_file) );
-
-      /* Open new file */
-      new = TRUE;
-      Open_Input_File( (gpointer)(&new) );
+      input_open_request( fname );
       ClearFlag( OPEN_INPUT );
     }
     else if( isFlagSet(IMAGE_SAVE) )
@@ -702,6 +697,11 @@ parent_cleanup( void )
    * and joins it. */
   opt_shutdown();
   optimizer_output_stop();
+
+  /* Free a deck path an open holds for the optimizer run's end: a quit
+   * during the run returns from its completion handler before the load,
+   * and no load starts once teardown begins. */
+  input_open_pending_free();
 
   /* Join the frequency driver before the state its steps write is freed. */
   Stop_Frequency_Loop();

@@ -39,7 +39,8 @@ static gboolean opt_status_tick(gpointer user_data)
  *
  * Registered with opt_start and fired on the main thread when the worker
  * exits.  Resolves a pending quit first (see src/quit.c banner); on a
- * normal finish it restores the UI and applies results.
+ * normal finish it restores the UI, applies results, then loads a deck the
+ * user chose to open during the run.
  */
 static void opt_finished(gpointer _u)
 {
@@ -97,6 +98,10 @@ static void opt_finished(gpointer _u)
 
 	pr_notice("opt_ui: optimization finished, best fitness: %.6g\n",
 		opt_get_best_fitness());
+
+	/* Load the deck an open held during the run, now that the run's
+	 * companion writes are done */
+	input_open_pending();
 }
 
 /*------------------------------------------------------------------------*/
