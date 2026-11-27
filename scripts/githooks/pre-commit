@@ -9,6 +9,11 @@
 #
 # Bypass:  FORCE_COMMIT=true git commit ...
 #
+# Skip the PO gates alone, keeping the check-deck gate, while a file named
+# .ignore-check-po exists at the top of the work tree:
+#
+#   touch .ignore-check-po
+#
 # Installed by scripts/po/po-update.sh --sync via core.hooksPath.
 
 set -euo pipefail
@@ -17,87 +22,94 @@ cd "$(git rev-parse --show-toplevel)"
 
 . scripts/githooks/hook-notice.sh commit FORCE_COMMIT
 
-if [ "${FORCE_COMMIT:-}" != "true" ]; then
-	# Gate 1: POTFILES.in must match the git-tracked source list.
-	# Show the drift listing only on failure; stay quiet when clean.
-	if ! check_output=$(./scripts/po/po-update.sh --check 2>&1); then
-		echo "$check_output"
-		hook_notice_print_failed
-		hook_notice_print_section "po/POTFILES.in is out of date with the git-tracked source list."
-		hook_notice_print_fix "./scripts/po/po-update.sh --sync" "git add po/POTFILES.in"
-		hook_notice_print_bypass
-		exit 1
-	fi
+readonly po_gate_marker=.ignore-check-po
 
-	# Gate 2: refresh xnec2c.pot and merge .po catalogs so string-only
-	# changes land in the po/ tree before the staging check below. Each
-	# producer discards its own churn, so Gate 3 blocks solely on genuine
-	# drift.
-	if [ -f po/Makefile ]; then
-		if ! po_output=$(make -s po-refresh 2>&1); then
-			echo "$po_output"
-			hook_notice_print_failed "make po-refresh failed"
+if [ "${FORCE_COMMIT:-}" != "true" ]; then
+	if [ -e "$po_gate_marker" ]; then
+		# Report the skipped PO gates on stderr so the commit proceeds visibly.
+		printf '%s\n' "$hook_notice_hook_name: $po_gate_marker exists; PO gates (POTFILES.in, po-refresh, po/ staging, catalog delta) skipped." >&2
+	else
+		# Gate 1: POTFILES.in must match the git-tracked source list.
+		# Show the drift listing only on failure; stay quiet when clean.
+		if ! check_output=$(./scripts/po/po-update.sh --check 2>&1); then
+			echo "$check_output"
+			hook_notice_print_failed
+			hook_notice_print_section "po/POTFILES.in is out of date with the git-tracked source list."
+			hook_notice_print_fix "./scripts/po/po-update.sh --sync" "git add po/POTFILES.in"
+			hook_notice_print_bypass
 			exit 1
 		fi
-	else
-		hook_notice_print_skipped po/Makefile po-refresh
-	fi
 
-	# Gate 3: translation files must land with the commit that changed them.
-	if ! git diff --quiet -- po; then
-		hook_notice_print_failed
-		hook_notice_print_section "po/ tree modified but not staged for commit:"
-		git status -s -- po
-		hook_notice_print_section
-		hook_notice_print_fix "git add po/"
-		hook_notice_print_bypass
-		exit 1
-	fi
+		# Gate 2: refresh xnec2c.pot and merge .po catalogs so string-only
+		# changes land in the po/ tree before the staging check below. Each
+		# producer discards its own churn, so Gate 3 blocks solely on genuine
+		# drift.
+		if [ -f po/Makefile ]; then
+			if ! po_output=$(make -s po-refresh 2>&1); then
+				echo "$po_output"
+				hook_notice_print_failed "make po-refresh failed"
+				exit 1
+			fi
+		else
+			hook_notice_print_skipped po/Makefile po-refresh
+		fi
 
-	# Gate 4: no commit introduces a new fuzzy or untranslated entry.
-	# Work-tree catalogs are compared against HEAD, so entries already fuzzy
-	# on committed history never block and po-refresh line churn never
-	# registers; an unborn HEAD compares against the empty tree.
-	delta_base=$(git rev-parse --verify --quiet HEAD || echo 4b825dc642cb6eb9a060e54bf8d69288fbee4904)
-	delta_rc=0
-
-	# Capture the registered languages first so the reader's exit status gates
-	# the loop, then split them into words as the make recipes do.
-	if ! languages=$(scripts/po/po-linguas.sh po/LINGUAS); then
-		hook_notice_print_failed "po/LINGUAS could not be read"
-		exit 1
-	fi
-
-	for lang in $languages; do
-		po="po/$lang.po"
-		# Skip languages whose catalog is absent from the work tree.
-		[ -f "$po" ] || continue
-		delta_status=0
-		delta_output=$(scripts/po/po-delta.sh "$delta_base" "$po") || delta_status=$?
-
-		# Dispatch on the po-delta.sh status: 0 no new entry, 1 new entries
-		# listed, above 1 a usage error or failed read.
-		case $delta_status in
-		0)
-			# Pass a catalog introducing no new entry.
-			;;
-		1)
-			printf '%s\n' "$delta_output"
-			delta_rc=1
-			;;
-		*)
-			hook_notice_print_failed "scripts/po/po-delta.sh $po"
+		# Gate 3: translation files must land with the commit that changed them.
+		if ! git diff --quiet -- po; then
+			hook_notice_print_failed
+			hook_notice_print_section "po/ tree modified but not staged for commit:"
+			git status -s -- po
+			hook_notice_print_section
+			hook_notice_print_fix "git add po/"
+			hook_notice_print_bypass
 			exit 1
-			;;
-		esac
-	done
+		fi
 
-	if [ "$delta_rc" -ne 0 ]; then
-		hook_notice_print_failed
-		hook_notice_print_section "This commit introduces new fuzzy or untranslated catalog entries." \
-			"Translate or resolve the entries listed above and stage po/."
-		hook_notice_print_bypass
-		exit 1
+		# Gate 4: no commit introduces a new fuzzy or untranslated entry.
+		# Work-tree catalogs are compared against HEAD, so entries already fuzzy
+		# on committed history never block and po-refresh line churn never
+		# registers; an unborn HEAD compares against the empty tree.
+		delta_base=$(git rev-parse --verify --quiet HEAD || echo 4b825dc642cb6eb9a060e54bf8d69288fbee4904)
+		delta_rc=0
+
+		# Capture the registered languages first so the reader's exit status gates
+		# the loop, then split them into words as the make recipes do.
+		if ! languages=$(scripts/po/po-linguas.sh po/LINGUAS); then
+			hook_notice_print_failed "po/LINGUAS could not be read"
+			exit 1
+		fi
+
+		for lang in $languages; do
+			po="po/$lang.po"
+			# Skip languages whose catalog is absent from the work tree.
+			[ -f "$po" ] || continue
+			delta_status=0
+			delta_output=$(scripts/po/po-delta.sh "$delta_base" "$po") || delta_status=$?
+
+			# Dispatch on the po-delta.sh status: 0 no new entry, 1 new entries
+			# listed, above 1 a usage error or failed read.
+			case $delta_status in
+			0)
+				# Pass a catalog introducing no new entry.
+				;;
+			1)
+				printf '%s\n' "$delta_output"
+				delta_rc=1
+				;;
+			*)
+				hook_notice_print_failed "scripts/po/po-delta.sh $po"
+				exit 1
+				;;
+			esac
+		done
+
+		if [ "$delta_rc" -ne 0 ]; then
+			hook_notice_print_failed
+			hook_notice_print_section "This commit introduces new fuzzy or untranslated catalog entries." \
+				"Translate or resolve the entries listed above and stage po/."
+			hook_notice_print_bypass
+			exit 1
+		fi
 	fi
 
 	# Gate 5: examples/ tree must match the Makefile.am distribution list.
