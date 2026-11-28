@@ -57,6 +57,7 @@
 #include "color/color_tone.h"
 #include "config/config_refresh.h"
 #include "config/widget/config_widget_scope.h"
+#include "deck/deck_problem.h"
 
 // Define GSourceOnceFunc if compiling against an older version of GLIB:
 #if GLIB_VERSION_CUR_STABLE < G_ENCODE_VERSION(2,74)
@@ -1891,7 +1892,7 @@ void sflds(double t, complex double *e);
 gboolean Read_Comments(void);
 gboolean Read_Geometry(void);
 gboolean Read_Commands(void);
-gboolean readmn(char *mn, int *i1, int *i2, int *i3, int *i4, double *f1, double *f2, double *f3, double *f4, double *f5, double *f6);
+deck_read_t readmn(char *mn, int *i1, int *i2, int *i3, int *i4, double *f1, double *f2, double *f3, double *f4, double *f5, double *f6);
 gboolean readgm(char *gm, int *i1, int *i2, double *x1, double *y1, double *z1, double *x2, double *y2, double *z2, double *rad);
 /* input_open.c */
 gboolean input_model_ready(void);

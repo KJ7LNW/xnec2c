@@ -159,6 +159,29 @@ deck_problems_clear( deck_problems_t *list )
 }
 
 /**
+ * deck_problems_count() - count a problem list's entries of one severity
+ * @list: problem list
+ * @severity: severity to count
+ *
+ * Return: the number of @list entries holding @severity
+ */
+int
+deck_problems_count( const deck_problems_t *list, deck_severity_t severity )
+{
+  int count = 0;
+  int idx;
+
+  for( idx = 0; idx < mem_array_count(list->items); idx++ )
+  {
+    /* Count only the entries holding the asked severity */
+    if( list->items[idx].severity != severity ) continue;
+    count++;
+  }
+
+  return( count );
+}
+
+/**
  * deck_report() - record a problem at the card the parser read last
  * @severity: problem severity
  * @field: card field the problem names, DECK_FIELD_NONE for the whole card

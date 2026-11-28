@@ -264,6 +264,7 @@ zero_tag_notice( const char *card, int tag, int seg )
  *
  * Validates characters in NEC2 card data fields
  * Accepts numeric values and expression syntax (for SY card support)
+ * Logs the first spurious character it finds; its caller reports the card
  */
 static gboolean
 validate_card_characters(const char *line_buf, int start_idx, int len, const char *card_type)
@@ -301,8 +302,6 @@ validate_card_characters(const char *line_buf, int start_idx, int len, const cha
     {
       pr_err("%s data card error: Spurious character '%c' at column %d\n",
           card_type, line_buf[idx], idx + 1);
-      Stop( ERR_OK, _("Data card error\n"
-            "Spurious character in card") );
       return FALSE;
     }
   }
@@ -1269,12 +1268,29 @@ Read_Commands( void )
   {
     /* Main input section - standard read statement - jumps */
     /* to appropriate section for specific parameter set up */
-    if( !readmn(
-          ain, &itmp1, &itmp2, &itmp3, &itmp4,
-          &tmp1, &tmp2, &tmp3, &tmp4, &tmp5, &tmp6) )
-      return( FALSE );
+    deck_read_t card_read = readmn(
+        ain, &itmp1, &itmp2, &itmp3, &itmp4,
+        &tmp1, &tmp2, &tmp3, &tmp4, &tmp5, &tmp6 );
 
     mpcnt++;
+
+    /* Skip a card readmn listed as unreadable; end the section at an
+     * unreadable card the load's problem list holds no entry for */
+    switch( card_read )
+    {
+      case DECK_READ_OK:
+        break;
+
+      case DECK_READ_SKIP:
+        continue;
+
+      case DECK_READ_FAIL:
+        return( FALSE );
+
+      case DECK_READ_COUNT:
+        BUG("readmn returned DECK_READ_COUNT, which names no read outcome\n");
+        return( FALSE );
+    }
 
     /* identify command card id mnemonic */
     ain_num = cmnd_mnemonic_num( ain );
@@ -1403,11 +1419,60 @@ Read_Commands( void )
         /* The child sweeps one step per card; the parent sweeps the count the
          * card states, and one step where it states none */
         int card_steps = 1;
+
+        /* The parent reads the card's stepping before the card registers, so
+         * a card failing its range check changes no frequency state; the
+         * child leaves the stepping unread */
+        int    ifreq      = itmp1;
+        int    freq_steps = 1;
+        double max_freq   = 0.0;
+        double delta_freq = NAN;
         if( !CHILD )
         {
           card_steps = itmp2;
           if( card_steps <= 0 ) card_steps = 1;
-        }
+          freq_steps = card_steps;
+
+          /* My addition, max frequency */
+          if( ifreq == 0 )
+            max_freq = (double)tmp1 + (double)tmp2 * (double)(itmp2 - 1);
+          else if( ifreq == 1 )
+            max_freq = (double)tmp1 * pow( (double)tmp2, (double)(itmp2 - 1) );
+
+          /* My addition, extra features in "fr" card. */
+          /* Specifies lower and upper value of frequency range */
+          if( ifreq == 2 )
+          {
+            freq_steps++;
+
+            /* Linear frequency stepping */
+            if( freq_steps > 1 )
+              delta_freq = ( tmp2 - tmp1 ) / (double)( freq_steps - 1 );
+            ifreq    = 0;
+            max_freq = (double)tmp2; /* Max frequency */
+          }
+          else if( ifreq == 3 )
+          {
+            freq_steps++;
+
+            /* Multiplicative frequency stepping */
+            if( freq_steps > 1 )
+              delta_freq = pow( (tmp2 - tmp1), 1.0 / (double)(freq_steps - 1) );
+            ifreq    = 1;
+            max_freq = (double)tmp2; /* Max frequency */
+          }
+          else delta_freq = tmp2;
+
+          /* Skip a card whose max frequency <= its min frequency */
+          if( freq_steps > 1 && max_freq <= tmp1 )
+          {
+            pr_err("Max frequency <= Min frequency in FR card\n");
+            deck_report( DECK_ERROR, DECK_FIELD_NONE,
+                _("Max frequency <= Min frequency in FR card\n"
+                  "Please check FR card data and correct") );
+            continue;
+          }
+        } /* if( !CHILD ) */
 
         freq_loop_data_t *fld = freq_card_append( card_steps );
 
@@ -1419,53 +1484,16 @@ Read_Commands( void )
         if( CHILD ) continue;
 
         /* Per FR card data */
-        fld->ifreq    = itmp1;
-        fld->min_freq = tmp1;
+        fld->ifreq      = ifreq;
+        fld->min_freq   = tmp1;
+        fld->max_freq   = max_freq;
+        fld->freq_steps = freq_steps;
+        fld->delta_freq = delta_freq;
 
         /* Data from first FR card only used here */
         if( calc_data.FR_cards == 1 )
         {
           calc_data.freq_mhz = tmp1;
-        }
-
-        /* My addition, max frequency */
-        if( itmp1 == 0 )
-          fld->max_freq = (double)tmp1 + (double)tmp2 * (double)(itmp2 - 1);
-        else if( itmp1 == 1 )
-          fld->max_freq = (double)tmp1 * pow( (double)tmp2, (double)(itmp2 - 1) );
-
-        /* My addition, extra features in "fr" card. */
-        /* Specifies lower and upper value of frequency range */
-        if( fld->ifreq == 2 )
-        {
-          fld->freq_steps++;
-
-          /* Linear frequency stepping */
-          if( fld->freq_steps > 1 )
-            fld->delta_freq = ( tmp2 - tmp1 ) / (double)( fld->freq_steps - 1 );
-          fld->ifreq  = 0;
-          fld->max_freq = (double)tmp2; /* Max frequency */
-        }
-        else if( fld->ifreq == 3 )
-        {
-          fld->freq_steps++;
-
-          /* Multiplicative frequency stepping */
-          if( fld->freq_steps > 1 )
-            fld->delta_freq = pow( (tmp2 - tmp1), 1.0 / (double)(fld->freq_steps - 1) );
-          fld->ifreq  = 1;
-          fld->max_freq = (double)tmp2; /* Max frequency */
-        }
-        else fld->delta_freq = tmp2;
-
-        /* Warn user if max frequency <= min frequency */
-        if( fld->freq_steps > 1 && fld->max_freq <= fld->min_freq )
-        {
-          pr_err("Max frequency <= Min frequency in FR card\n");
-          deck_report( DECK_ERROR, DECK_FIELD_NONE,
-              _("Max frequency <= Min frequency in FR card\n"
-                "Please check FR card data and correct") );
-          return( FALSE );
         }
 
         if( calc_data.iped == 1) calc_data.zpnorm = 0.0;
@@ -1487,14 +1515,8 @@ Read_Commands( void )
         if (itmp1 == -1 && gnd.gpflag != 0)
         {
             deck_report(DECK_ERROR, DECK_FIELD_NONE, _("Fix the GE/GN cards:\nThe GE card specifies that a ground is present, but the GN indicates otherwise."));
-            return( FALSE );
+            continue;
         }
-
-        gnd.iperf = itmp1;
-        gnd.nradl = itmp2;
-        gnd.ksymp = 2;
-        save.epsr = tmp1;
-        save.sig  = tmp2;
 
         /* Theta must be less than 90 if ground present */
         double test = (double)(fpat.nth - 1) * fpat.dth + fpat.thets;
@@ -1504,20 +1526,27 @@ Read_Commands( void )
           deck_report( DECK_ERROR, DECK_FIELD_NONE,
               _("Theta > 90 deg with ground specified\n"
                 "Please check RP card data and correct") );
-          return( FALSE );
+          continue;
         }
+
+        /* Skip a card placing radial wires over a Sommerfeld ground */
+        if( (itmp2 > 0) && (itmp1 == 2) )
+        {
+          pr_err("radial wire g.s. approximation: may not be used with Sommerfeld ground option\n");
+          deck_report( DECK_ERROR, DECK_FIELD_NONE,
+              _("radial wire g.s. approximation\n"
+                "may not be used with Sommerfeld ground option") );
+          continue;
+        }
+
+        gnd.iperf = itmp1;
+        gnd.nradl = itmp2;
+        gnd.ksymp = 2;
+        save.epsr = tmp1;
+        save.sig  = tmp2;
 
         if( gnd.nradl > 0)
         {
-          if( gnd.iperf == 2)
-          {
-            pr_err("radial wire g.s. approximation: may not be used with Sommerfeld ground option\n");
-            deck_report( DECK_ERROR, DECK_FIELD_NONE,
-                _("radial wire g.s. approximation\n"
-                  "may not be used with Sommerfeld ground option") );
-            return( FALSE );
-          }
-
           save.scrwlt = tmp3;
           save.scrwrt = tmp4;
           continue; /* continue card input loop */
@@ -1542,6 +1571,19 @@ Read_Commands( void )
         {
           int idx, nseg;
 
+          if( itmp4 == 0) itmp4= itmp3;
+
+          /* Skip a card whose tag step range runs backwards */
+          if( itmp4 < itmp3 )
+          {
+            pr_err("data fault on loading card no %d: itag step1 %d is greater than itag step2 %d\n",
+                   zload.nload + 1, itmp3, itmp4);
+            deck_report( DECK_ERROR, DECK_FIELD_NONE,
+                _("Data fault on loading card\n"
+                  "itag step1 is greater than itag step2") );
+            continue;
+          }
+
           /* Reallocate loading buffers */
           zload.nload++;
           mem_array_realloc(&calc_data.ldtyp, zload.nload);
@@ -1555,19 +1597,8 @@ Read_Commands( void )
           idx = zload.nload-1;
           calc_data.ldtyp[idx]= itmp1;
           calc_data.ldtag[idx]= itmp2;
-          if( itmp4 == 0) itmp4= itmp3;
           calc_data.ldtagf[idx]= itmp3;
           calc_data.ldtagt[idx]= itmp4;
-
-          if( itmp4 < itmp3 )
-          {
-            pr_err("data fault on loading card no %d: itag step1 %d is greater than itag step2 %d\n",
-                   zload.nload, itmp3, itmp4);
-            deck_report( DECK_ERROR, DECK_FIELD_NONE,
-                _("Data fault on loading card\n"
-                  "itag step1 is greater than itag step2") );
-            return( FALSE );
-          }
 
           calc_data.zlr[idx]= tmp1;
           calc_data.zli[idx]= tmp2;
@@ -1671,7 +1702,29 @@ Read_Commands( void )
 
       case NT: case TL: /* "nt" & "tl" cards, network parameters */
         {
-          int idx;
+          int idx, iseg1, iseg2;
+
+          /* Skip a TL card whose line impedance is zero */
+          if( (ain_num == TL) && (tmp1 == 0.0) )
+          {
+            pr_err("Transmission Line impedance = 0: is not valid. Please correct NT or TL card\n");
+            deck_report( DECK_ERROR, DECK_FIELD_NONE,
+                _("Transmission Line impedance = 0\n"
+                  "is not valid. Please correct NT or TL card") );
+            continue;
+          }
+
+          zero_tag_notice( ain, itmp1, itmp2 );
+          zero_tag_notice( ain, itmp3, itmp4 );
+          if( ((iseg1 = isegno(itmp1, itmp2)) < 0) ||
+              ((iseg2 = isegno(itmp3, itmp4)) < 0) )
+          {
+            pr_err("Segment number error in TL or NT card\n");
+            deck_report( DECK_ERROR, DECK_FIELD_NONE,
+              _("Segment number\n"
+                "error in NT or TL card") );
+            continue;
+          }
 
           /* Re-allocate network buffers */
           netcx.nonet++;
@@ -1689,29 +1742,10 @@ Read_Commands( void )
           if( ain_num == NT )
             netcx.ntyp[idx] = 1;
           else
-          {
             netcx.ntyp[idx] = 2;
-            if( tmp1 == 0.0 )
-            {
-              pr_err("Transmission Line impedance = 0: is not valid. Please correct NT or TL card\n");
-              deck_report( DECK_ERROR, DECK_FIELD_NONE,
-                  _("Transmission Line impedance = 0\n"
-                    "is not valid. Please correct NT or TL card") );
-              return( FALSE );
-            }
-          }
 
-          zero_tag_notice( ain, itmp1, itmp2 );
-          zero_tag_notice( ain, itmp3, itmp4 );
-          if( ((netcx.iseg1[idx] = isegno(itmp1, itmp2)) < 0) ||
-              ((netcx.iseg2[idx] = isegno(itmp3, itmp4)) < 0) )
-          {
-            pr_err("Segment number error in TL or NT card\n");
-            deck_report( DECK_ERROR, DECK_FIELD_NONE,
-              _("Segment number\n"
-                "error in NT or TL card") );
-            return( FALSE );
-          }
+          netcx.iseg1[idx] = iseg1;
+          netcx.iseg2[idx] = iseg2;
           netcx.x11r[idx]  = tmp1;
           netcx.x11i[idx]  = tmp2;
           netcx.x12r[idx]  = tmp3;
@@ -1744,15 +1778,26 @@ Read_Commands( void )
           deck_report( DECK_ERROR, DECK_FIELD_NONE,
               _("Surface wave option (I1=1)\n"
                 "of RP command not implemented") );
-          return( FALSE );
+          continue;
+        }
+
+        /* Theta must be less than 90 if ground present */
+        int rp_nth = itmp2;
+        if( rp_nth <= 0 ) rp_nth = 1;
+        double theta_end = (double)(rp_nth - 1) * tmp3 + tmp1;
+        if( (gnd.ksymp == 2) && (itmp1 != 1) && (theta_end > 90.0) )
+        {
+          pr_err("Theta > 90 deg. with ground specified: Please check RP card data and correct\n");
+          deck_report( DECK_ERROR, DECK_FIELD_NONE,
+              _("Theta > 90 deg. with ground specified\n"
+                "Please check RP card data and correct") );
+          continue;
         }
 
         gnd.ifar = itmp1;
-        fpat.nth = itmp2;
+        fpat.nth = rp_nth;
         fpat.nph = itmp3;
 
-        if( fpat.nth <= 0)
-          fpat.nth=1;
         if( fpat.nph <= 0)
           fpat.nph=1;
 
@@ -1769,17 +1814,6 @@ Read_Commands( void )
         fpat.dph   = tmp4;
         fpat.rfld  = tmp5;
         fpat.gnor  = tmp6;
-
-        /* Theta must be less than 90 if ground present */
-        tmp1 = (double)(fpat.nth - 1) * fpat.dth + fpat.thets;
-        if( (gnd.ksymp == 2) && (gnd.ifar != 1) && (tmp1 > 90.0) )
-        {
-          pr_err("Theta > 90 deg. with ground specified: Please check RP card data and correct\n");
-          deck_report( DECK_ERROR, DECK_FIELD_NONE,
-              _("Theta > 90 deg. with ground specified\n"
-                "Please check RP card data and correct") );
-          return( FALSE );
-        }
 
         /* Because of the interactive GUI, program
          * execution is not triggered by any card */
@@ -1849,7 +1883,7 @@ Read_Commands( void )
               _("Unrecognized command card"), ain, mpcnt);
         pr_err("%s", notice);
         deck_report(DECK_ERROR, DECK_FIELD_NONE, "%s", notice);
-        return( FALSE );
+        continue;
     } /* switch( ain_num ) */
 
     /* Match the upstream Fortran, which enters the frequency loop with NFRQ
@@ -1968,7 +2002,14 @@ readmn_get_field_exprs( char iexprs[][EXPR_FIELD_LEN],
 
 /*-----------------------------------------------------------------------*/
 
-  gboolean
+/* readmn()
+ *
+ * Reads the next command card from input_fp into its mnemonic and fields.
+ * Returns DECK_READ_OK for a card read, the end of the file reading as an
+ * appended EN card; DECK_READ_SKIP for an unreadable card the load's problem
+ * list holds; DECK_READ_FAIL for an unreadable card the list holds no entry for
+ */
+  deck_read_t
 readmn( char *mn, int *i1, int *i2, int *i3, int *i4,
     double *f1, double *f2, double *f3,
     double *f4, double *f5, double *f6 )
@@ -1996,7 +2037,7 @@ readmn( char *mn, int *i1, int *i2, int *i3, int *i4,
 
   /* read a line from input file */
   mem_alloc(&line_buf, LINE_LEN);
-  if( line_buf == NULL ) return( FALSE );
+  if( line_buf == NULL ) return( DECK_READ_FAIL );
   startptr = line_buf;
   eof = Load_Line( line_buf, input_fp );
 
@@ -2016,7 +2057,7 @@ readmn( char *mn, int *i1, int *i2, int *i3, int *i4,
           "Unexpected EOF while reading input file\n"
           "Appending a default EN card") );
     mem_free(&startptr);
-    return( TRUE );
+    return( DECK_READ_OK );
   }
 
   /* drop inline '!' comment tail before parsing */
@@ -2034,7 +2075,7 @@ readmn( char *mn, int *i1, int *i2, int *i3, int *i4,
         _("Command data card error\n"
           "Mnemonic code too short or missing") );
     mem_free(&startptr);
-    return( FALSE );
+    return( DECK_READ_SKIP );
   }
 
   /* extract card's mnemonic code */
@@ -2045,7 +2086,7 @@ readmn( char *mn, int *i1, int *i2, int *i3, int *i4,
   if( strcmp( mn, "PL" ) == 0 )
   {
     mem_free(&startptr);
-    return( TRUE );
+    return( DECK_READ_OK );
   }
 
   /* Preserve full line for SY card parsing in command section */
@@ -2053,7 +2094,7 @@ readmn( char *mn, int *i1, int *i2, int *i3, int *i4,
   {
     Strlcpy(sy_line_buffer_cmnd, line_buf + 2, sizeof(sy_line_buffer_cmnd));
     mem_free(&startptr);
-    return( TRUE );
+    return( DECK_READ_OK );
   }
   else
   {
@@ -2064,21 +2105,25 @@ readmn( char *mn, int *i1, int *i2, int *i3, int *i4,
   if( len == 2 )
   {
     mem_free(&startptr);
-    return( TRUE );
+    return( DECK_READ_OK );
   }
 
   /* Compatibility with NEC4, comments between data cards */
   if( strncmp(mn, "CM", 2) == 0 )
   {
     mem_free(&startptr);
-    return( TRUE );
+    return( DECK_READ_OK );
   }
 
-  /* Validate characters in command card data */
+  /* Validate characters in command card data; the validator logs the
+   * spurious character and the card's problem is listed here */
   if( !validate_card_characters(line_buf, 2, len, "command") )
   {
+    deck_report( DECK_ERROR, DECK_FIELD_NONE,
+        _("Data card error\n"
+          "Spurious character in card") );
     mem_free(&startptr);
-    return( FALSE );
+    return( DECK_READ_SKIP );
   }
 
   /* Read integers from line with expression support */
@@ -2090,7 +2135,7 @@ readmn( char *mn, int *i1, int *i2, int *i3, int *i4,
     if( !parse_field_with_expression(&line_ptr, &endptr, &value, _("command data"), cmnd_iexprs[i]) )
     {
       mem_free(&startptr);
-      return( FALSE );
+      return( DECK_READ_FAIL );
     }
     iarr[i] = (int)value;
     line_buf = (char *)line_ptr;
@@ -2111,7 +2156,7 @@ readmn( char *mn, int *i1, int *i2, int *i3, int *i4,
     *f5= rarr[4];
     *f6= rarr[5];
     mem_free(&startptr);
-    return( TRUE );
+    return( DECK_READ_OK );
   }
 
   /* read doubles from line, with expression evaluation support */
@@ -2121,7 +2166,7 @@ readmn( char *mn, int *i1, int *i2, int *i3, int *i4,
     if( !parse_field_with_expression(&line_ptr, &endptr, &rarr[i], _("command data"), cmnd_fexprs[i]) )
     {
       mem_free(&startptr);
-      return( FALSE );
+      return( DECK_READ_FAIL );
     }
     line_buf = (char *)line_ptr;
     if( *endptr == '\0' ) break;
@@ -2140,7 +2185,7 @@ readmn( char *mn, int *i1, int *i2, int *i3, int *i4,
   *f6= rarr[5];
 
   mem_free(&startptr);
-  return( TRUE );
+  return( DECK_READ_OK );
 } /* readmn() */
 
 /*-----------------------------------------------------------------------*/
@@ -2290,6 +2335,8 @@ readgm( char *gm, int *i1, int *i2, double *x1,
   /* Validate characters in geometry card data */
   if( !validate_card_characters(line_buf, 2, len, "geometry") )
   {
+    Stop( ERR_OK, _("Data card error\n"
+          "Spurious character in card") );
     mem_free(&startptr);
     return( FALSE );
   }

@@ -75,8 +75,26 @@ typedef struct
   deck_problem_t *items;
 } deck_problems_t;
 
+/* Outcome of reading one card from the deck stream */
+typedef enum
+{
+  /* The card's fields hold the card */
+  DECK_READ_OK,
+
+  /* The card is unreadable and the load's problem list holds why; the next
+   * card follows */
+  DECK_READ_SKIP,
+
+  /* The card is unreadable and the load's problem list holds no entry for
+   * it, so the section ends unread */
+  DECK_READ_FAIL,
+
+  DECK_READ_COUNT
+} deck_read_t;
+
 deck_problems_t *deck_load_problems( void );
 void deck_problems_clear( deck_problems_t *list );
+int deck_problems_count( const deck_problems_t *list, deck_severity_t severity );
 void deck_report( deck_severity_t severity, deck_field_t field,
     const char *fmt, ... ) __attribute__((format(printf, 3, 4)));
 void deck_repair_log( deck_card_t at, const char *fmt, ... )
