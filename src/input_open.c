@@ -21,6 +21,7 @@
 #include "callbacks.h"
 #include "config/widget/config_widget.h"
 #include "deck/deck_problem.h"
+#include "deck/deck_problem_ui.h"
 #include "deck/deck_text.h"
 #include "fork.h"
 #include "nec2_model.h"
@@ -213,13 +214,17 @@ Open_Input_File( gpointer arg )
 
     /* A batch run has no operator to read the problems or dismiss the
      * editor, so its failed load ends the run; an interactive session
-     * opens the editor on the rejected deck. */
+     * opens the editor on the rejected deck, or relists an open editor's
+     * rows in place so its selection and card editors survive. */
     if( rc_config.batch_mode != 0 )
       xnec2c_queue_quit();
     else if( nec2_edit_window == NULL )
       Open_Nec2_Editor( NEC2_EDITOR_RELOAD );
     else
-      Nec2_Input_File_Treeview( NEC2_EDITOR_CLEAR );
+      Nec2_Input_File_Treeview( NEC2_EDITOR_RELOAD );
+
+    /* Show the rejected deck's problems */
+    deck_problem_ui_refresh();
 
     /* Release the load once the editor listing is done */
     input_load_release_failed();
@@ -313,6 +318,9 @@ Open_Input_File( gpointer arg )
     Nec2_Input_File_Treeview( NEC2_EDITOR_CLEAR );
   else
     Nec2_Input_File_Treeview( NEC2_EDITOR_RELOAD );
+
+  /* Show the loaded deck's problems */
+  deck_problem_ui_refresh();
 
   /* Re-initialize Rad Pattern drawing if window open */
   if( window_is_open(RDPATTERN_WINDOW) )

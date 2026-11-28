@@ -33,6 +33,7 @@
 
 #include "sy_expr.h"
 #include "deck/deck_problem.h"
+#include "deck/deck_problem_ui.h"
 #include "deck/deck_text.h"
 #include "optimizers/opt_session.h"
 
@@ -615,8 +616,11 @@ Open_Nec2_Editor( int action )
       Builder_Get_Object(nec2_editor_builder, "nec2_geom_treeview") );
   cmnd_treeview = GTK_TREE_VIEW(
       Builder_Get_Object(nec2_editor_builder, "nec2_cmnd_treeview") );
+  deck_problem_ui_attach();
 
+  /* List the deck's cards, then the current load's problems */
   Nec2_Input_File_Treeview( action );
+  deck_problem_ui_refresh();
 
   geom_adjustment =
     gtk_scrolled_window_get_vadjustment(GTK_SCROLLED_WINDOW(

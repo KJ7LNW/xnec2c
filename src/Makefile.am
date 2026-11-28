@@ -45,6 +45,7 @@ xnec2c_SOURCES = \
     input.c         input.h \
     input_open.c \
     deck/deck_problem.c deck/deck_problem.h \
+    deck/deck_problem_ui.c deck/deck_problem_ui.h \
     deck/deck_text.c deck/deck_text.h \
     matrix.c        matrix.h \
     ui_style.c      ui_style.h \

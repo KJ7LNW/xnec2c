@@ -1572,6 +1572,7 @@ gboolean on_nec2_geom_treeview_button_press_event(GtkWidget *widget, GdkEventBut
 gboolean on_nec2_geom_treeview_key_press_event(GtkWidget *widget, GdkEventKey *event, gpointer user_data);
 gboolean on_nec2_cmnd_treeview_button_press_event(GtkWidget *widget, GdkEventButton *event, gpointer user_data);
 gboolean on_nec2_cmnd_treeview_key_press_event(GtkWidget *widget, GdkEventKey *event, gpointer user_data);
+void open_card_editor(GtkTreeView *view);
 void on_nec2_revert_clicked(GtkButton *button, gpointer user_data);
 void on_nec2_save_dialog_response(GtkDialog *dialog, gint response_id, gpointer user_data);
 void on_nec2_save_dialog_destroy(GtkDialog *dialog, gpointer user_data);

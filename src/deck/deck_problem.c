@@ -52,6 +52,28 @@ deck_problems_hold( const deck_problems_t *list, const deck_problem_t *problem )
 }
 
 /**
+ * deck_card_label() - name a card by its mnemonic and 1-based editor row
+ * @at: card to name
+ *
+ * Return: "<MN> <row>", "<MN>" for a card the editor lists no row for, or ""
+ * when @at names no card; released with g_free()
+ */
+char *
+deck_card_label( deck_card_t at )
+{
+  char *label;
+
+  if( at.section == DECK_SECTION_NONE )
+    label = g_strdup( "" );
+  else if( at.row >= 0 )
+    label = g_strdup_printf( "%s %d", at.mnemonic, at.row + 1 );
+  else
+    label = g_strdup( at.mnemonic );
+
+  return( label );
+}
+
+/**
  * deck_problem_line() - compose the one-line log text naming a card
  * @at: card the line names
  * @text: message, possibly holding newlines
@@ -70,13 +92,16 @@ deck_problem_line( deck_card_t at, const char *text )
     ? g_strdup_printf( "%s:%d:", rc_config.input_file, at.line )
     : g_strdup_printf( "%s:", rc_config.input_file );
 
-  /* Name the card by its mnemonic and 1-based editor row */
+  /* Name the card after the location, as the problem pane names it */
   if( at.section == DECK_SECTION_NONE )
     card = g_strdup( "" );
-  else if( at.row >= 0 )
-    card = g_strdup_printf( " %s %d:", at.mnemonic, at.row + 1 );
   else
-    card = g_strdup_printf( " %s:", at.mnemonic );
+  {
+    char *label = deck_card_label( at );
+
+    card = g_strdup_printf( " %s:", label );
+    g_free( label );
+  }
 
   line = g_strdup_printf( "%s%s %s", location, card, folded );
   g_free( card );
@@ -87,7 +112,35 @@ deck_problem_line( deck_card_t at, const char *text )
 }
 
 /**
- * deck_problem_vrecord() - record a problem once and present it
+ * deck_problem_log() - log a problem's line at its severity's console level
+ * @severity: problem severity
+ * @line: the problem's one-line log text
+ */
+static void
+deck_problem_log( deck_severity_t severity, const char *line )
+{
+  switch( severity )
+  {
+    case DECK_INFO:
+      pr_notice( "%s\n", line );
+      break;
+
+    case DECK_WARNING:
+      pr_warn( "%s\n", line );
+      break;
+
+    case DECK_ERROR:
+      pr_err( "%s\n", line );
+      break;
+
+    case DECK_SEVERITY_COUNT:
+      BUG( "deck problem severity %d names no severity\n", (int)severity );
+      break;
+  }
+}
+
+/**
+ * deck_problem_vrecord() - record a problem once and log it
  * @list: problem list receiving the problem
  * @at: card the problem names
  * @severity: problem severity
@@ -95,7 +148,7 @@ deck_problem_line( deck_card_t at, const char *text )
  * @fmt: printf-style message format
  * @args: arguments matching @fmt
  *
- * The error dialog shows a new problem's log line and the log records it.
+ * The log records a new problem's line once, at its severity's console level.
  */
 static void
 deck_problem_vrecord( deck_problems_t *list, deck_card_t at,
@@ -127,7 +180,7 @@ deck_problem_vrecord( deck_problems_t *list, deck_card_t at,
   list->items[count].text = mem_strdup( text );
 
   line = deck_problem_line( at, text );
-  Stop( ERR_OK, "%s", line );
+  deck_problem_log( severity, line );
   g_free( line );
   g_free( text );
 }

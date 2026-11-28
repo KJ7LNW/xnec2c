@@ -92,6 +92,7 @@ typedef enum
   DECK_READ_COUNT
 } deck_read_t;
 
+char *deck_card_label( deck_card_t at );
 deck_problems_t *deck_load_problems( void );
 void deck_problems_clear( deck_problems_t *list );
 int deck_problems_count( const deck_problems_t *list, deck_severity_t severity );

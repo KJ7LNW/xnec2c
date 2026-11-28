@@ -384,6 +384,8 @@ NULL
 "xq", \
 "cmnd_scrolledwindow", \
 "nec2_cmnd_treeview", \
+"nec2_problem_scrolledwindow", \
+"nec2_problem_treeview", \
 NULL
 
 #define NETWORK_EDITOR_IDS \
@@ -659,6 +661,9 @@ NULL
 "main_hbox1", \
 "main_currents_togglebutton", \
 "main_charges_togglebutton", \
+"main_problem_button", \
+"main_problem_error_label", \
+"main_problem_warning_label", \
 "main_loop_start", \
 "main_loop_reset", \
 "structure_fstep_entry", \

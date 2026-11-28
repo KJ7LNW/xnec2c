@@ -25,6 +25,7 @@
 #include "themes/theme.h"
 #include "rdpattern_ui.h"
 #include "window_lifecycle.h"
+#include "deck/deck_problem_ui.h"
 #include "deck/deck_text.h"
 #include "anim/anim_dialog.h"
 #include "config_hooks.h"
@@ -2085,6 +2086,22 @@ on_nec2_cmnt_treeview_button_press_event(
 }
 
 
+/**
+ * open_card_editor() - open the card editor of a card list's selected row
+ * @view: NEC2 editor card list whose selected row names the card
+ *
+ * The opened editor edits the row's card; editor buttons pressed later open
+ * new cards.
+ */
+  void
+open_card_editor( GtkTreeView *view )
+{
+  editor_action = EDITOR_EDIT;
+  Open_Editor( view );
+  editor_action = EDITOR_NEW;
+}
+
+
   gboolean
 on_nec2_geom_treeview_button_press_event(
     GtkWidget       *widget,
@@ -2094,9 +2111,7 @@ on_nec2_geom_treeview_button_press_event(
   selected_treeview = GTK_TREE_VIEW( widget );
   if( event->button == 3 )
   {
-    editor_action = EDITOR_EDIT;
-    Open_Editor( selected_treeview );
-    editor_action = EDITOR_NEW;
+    open_card_editor( selected_treeview );
     return( TRUE );
   }
   return( FALSE );
@@ -2114,9 +2129,7 @@ on_nec2_geom_treeview_key_press_event(
         (event->keyval == GDK_KEY_KP_Enter) ) &&
       (event->state & GDK_CONTROL_MASK) )
   {
-    editor_action = EDITOR_EDIT;
-    Open_Editor( selected_treeview );
-    editor_action = EDITOR_NEW;
+    open_card_editor( selected_treeview );
     return( TRUE );
   }
   return( FALSE );
@@ -2132,9 +2145,7 @@ on_nec2_cmnd_treeview_button_press_event(
   selected_treeview = GTK_TREE_VIEW(widget);
   if( event->button == 3 )
   {
-    editor_action = EDITOR_EDIT;
-    Open_Editor( selected_treeview );
-    editor_action = EDITOR_NEW;
+    open_card_editor( selected_treeview );
     return( TRUE );
   }
   return( FALSE );
@@ -2152,9 +2163,7 @@ on_nec2_cmnd_treeview_key_press_event(
         (event->keyval == GDK_KEY_KP_Enter) ) &&
       (event->state & GDK_CONTROL_MASK) )
   {
-    editor_action = EDITOR_EDIT;
-    Open_Editor( selected_treeview );
-    editor_action = EDITOR_NEW;
+    open_card_editor( selected_treeview );
     return( TRUE );
   }
   return( FALSE );
@@ -2170,6 +2179,9 @@ on_nec2_revert_clicked(
   if( strlen(rc_config.input_file) == 0 ) return;
   if( !deck_text_open( rc_config.input_file ) ) return;
   Nec2_Input_File_Treeview( NEC2_EDITOR_REVERT );
+
+  /* Show the problems the relisting reported into the load's list */
+  deck_problem_ui_refresh();
 }
 
 
