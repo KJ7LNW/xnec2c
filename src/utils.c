@@ -600,23 +600,25 @@ Nec2_Save_Warn( const gchar *mesg )
 
 /*------------------------------------------------------------------*/
 
-/*  Load_Line()
+/**
+ * Load_Line() - read the next line of a file that is not a comment
+ * @buff: buffer of LINE_LEN + 1 characters receiving the line, CR and LF stripped
+ * @pfile: file to read; NULL reads as the end of the file
  *
- *  loads a line from a file, aborts on failure. lines beginning
- *  with a '#' or ''' are ignored as comments. At the end of file
- *  EOF is returned.
+ * Skips empty lines and lines beginning with '#' or ''' as comments.  A line
+ * ending at the end of the file returns as read.
+ *
+ * Return: 0 when @buff holds a line; EOF, with @buff empty, once no line
+ * remains
  */
-
   int
 Load_Line( char *buff, FILE *pfile )
 {
   int
     num_chr, /* number of characters read, excluding lf/cr */
-    eof,     /* EOF flag */
     chr;     /* character read by getc */
 
   num_chr = 0;
-  eof     = 0;
 
   /* clear buffer at start */
   buff[0] = '\0';
@@ -647,28 +649,20 @@ Load_Line( char *buff, FILE *pfile )
 
   } /* end of while( (chr == '#') || ... */
 
-  while( num_chr < LINE_LEN )
+  /* Read the line up to its CR or LF, the end of the file, or the full buffer */
+  while( (num_chr < LINE_LEN) &&
+      (chr != CR) && (chr != LF) && (chr != EOF) )
   {
-    /* if lf/cr reached before filling buffer, return */
-    if( (chr == CR) || (chr == LF) )
-      break;
-
     /* enter new char to buffer */
     buff[num_chr++] = (char)chr;
+    chr = fgetc( pfile );
 
-    /* terminate buffer as a string on EOF */
-    if( (chr = fgetc(pfile)) == EOF )
-    {
-      buff[num_chr] = '\0';
-      eof = EOF;
-    }
-
-  } /* end of while( num_chr < max_chr ) */
+  } /* end of while( num_chr < LINE_LEN ) */
 
   /* terminate buffer as a string */
   buff[num_chr] = '\0';
 
-  return( eof );
+  return( 0 );
 } /* end of Load_Line() */
 
 /*------------------------------------------------------------------------*/
