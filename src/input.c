@@ -1435,7 +1435,8 @@ Read_Commands( void )
         /* The child sweeps one step per card and leaves the rest of the
          * stepping unread; the parent checks the card before it registers, so
          * a card failing its range check changes no frequency state, and
-         * sweeps the stepping the card states */
+         * sweeps the stepping of its checked fields, which run a range given
+         * high to low from its low end */
         deck_fr_stepping_t stepping =
         {
           .card_steps = 1,
@@ -1463,7 +1464,7 @@ Read_Commands( void )
 
         /* Per FR card data */
         fld->ifreq      = stepping.ifreq;
-        fld->min_freq   = tmp1;
+        fld->min_freq   = fields.fv[0];
         fld->max_freq   = stepping.max_freq;
         fld->freq_steps = stepping.freq_steps;
         fld->delta_freq = stepping.delta_freq;
@@ -1471,7 +1472,7 @@ Read_Commands( void )
         /* Data from first FR card only used here */
         if( calc_data.FR_cards == 1 )
         {
-          calc_data.freq_mhz = tmp1;
+          calc_data.freq_mhz = fields.fv[0];
         }
 
         if( calc_data.iped == 1) calc_data.zpnorm = 0.0;
@@ -1544,18 +1545,20 @@ Read_Commands( void )
         {
           int idx, nseg;
 
-          if( itmp4 == 0) itmp4= itmp3;
-
           /* Log the faulty card's number and tag steps, which its listed
            * problem omits */
-          if( itmp4 < itmp3 )
-            pr_err("data fault on loading card no %d: itag step1 %d is greater than itag step2 %d\n",
-                   zload.nload + 1, itmp3, itmp4);
+          if( (itmp4 != 0) && (itmp4 < itmp3) )
+            pr_warn("data fault on loading card no %d: itag step1 %d is greater than itag step2 %d\n",
+                    zload.nload + 1, itmp3, itmp4);
 
-          /* Skip a card whose tag step range runs backwards */
+          /* Load the tag step range as its check runs it forwards; an I4 of 0
+           * ends the range at I3 */
           if( deck_check_card( deck_load_problems(), deck_card_current(),
                 &fields ) == DECK_CARD_SKIP )
             continue;
+          itmp3 = fields.iv[2];
+          itmp4 = fields.iv[3];
+          if( itmp4 == 0) itmp4= itmp3;
 
           /* Reallocate loading buffers */
           zload.nload++;

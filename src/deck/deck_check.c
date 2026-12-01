@@ -233,26 +233,56 @@ deck_fr_stepping( const deck_card_fields_t *card )
 /*-----------------------------------------------------------------------*/
 
 /**
+ * frequency_range_report() - list an FR card whose range ends at or below its
+ * start
+ * @list: problem list taking the problem
+ * @at: the card listed
+ * @severity: DECK_WARNING for a range its check swapped, DECK_ERROR for a range
+ *            the load skips
+ */
+  static void
+frequency_range_report( deck_problems_t *list, deck_card_t at, deck_severity_t severity )
+{
+  pr_err("Max frequency <= Min frequency in FR card\n");
+  deck_problem_add( list, at, severity, DECK_FIELD_NONE,
+      _("Max frequency <= Min frequency in FR card\n"
+        "Please check FR card data and correct") );
+}
+
+/*-----------------------------------------------------------------------*/
+
+/**
  * check_frequency_range() - check that an FR card's range ends above its start
  * @list: problem list taking the failure
  * @at: the card checked
- * @card: the card's fields, F1 its first frequency
+ * @card: the card's fields, I1 its stepping form, F1 its first frequency and,
+ *        for the range forms 2 and 3, F2 its last; a range given high to low is
+ *        swapped in place to run from its low end
  *
- * Return: DECK_CARD_SKIP when a card sweeping more than one frequency ends at
- * or below its first frequency, else DECK_CARD_ACCEPT
+ * Return: DECK_CARD_SKIP when a card sweeping more than one frequency, its
+ * range swapped, still ends at or below its first frequency, else
+ * DECK_CARD_ACCEPT
  */
   static deck_card_verdict_t
 check_frequency_range( deck_problems_t *list, deck_card_t at, deck_card_fields_t *card )
 {
+  gboolean range_form = (card->iv[0] == 2) || (card->iv[0] == 3);
   deck_fr_stepping_t stepping = deck_fr_stepping( card );
   deck_card_verdict_t verdict;
 
-  if( (stepping.freq_steps > 1) && (stepping.max_freq <= card->fv[0]) )
+  if( range_form && FREQ_LT(card->fv[1], card->fv[0]) )
   {
-    pr_err("Max frequency <= Min frequency in FR card\n");
-    deck_problem_add( list, at, DECK_ERROR, DECK_FIELD_NONE,
-        _("Max frequency <= Min frequency in FR card\n"
-          "Please check FR card data and correct") );
+    double first = card->fv[0];
+
+    /* Sweep a range given high to low from its low end */
+    card->fv[0] = card->fv[1];
+    card->fv[1] = first;
+    frequency_range_report( list, at, DECK_WARNING );
+    verdict = DECK_CARD_ACCEPT;
+  }
+  else if( (stepping.freq_steps > 1) && (stepping.max_freq <= card->fv[0]) )
+  {
+    frequency_range_report( list, at, DECK_ERROR );
     verdict = DECK_CARD_SKIP;
   }
   else
@@ -299,26 +329,26 @@ check_ground_radials( deck_problems_t *list, deck_card_t at, deck_card_fields_t 
  * @list: problem list taking the failure
  * @at: the card checked
  * @card: the card's fields, I3 its first and I4 its last tag step; an I4 of 0
- *        ends the range at I3
+ *        ends the range at I3, and a range given high to low is swapped in
+ *        place to run forwards
  *
- * Return: DECK_CARD_SKIP when I4 lies below I3, else DECK_CARD_ACCEPT
+ * Return: DECK_CARD_ACCEPT
  */
   static deck_card_verdict_t
 check_load_tag_steps( deck_problems_t *list, deck_card_t at, deck_card_fields_t *card )
 {
-  deck_card_verdict_t verdict;
-
   if( (card->iv[3] != 0) && (card->iv[3] < card->iv[2]) )
   {
-    deck_problem_add( list, at, DECK_ERROR, DECK_FIELD_NONE,
+    int first = card->iv[2];
+
+    deck_problem_add( list, at, DECK_WARNING, DECK_FIELD_NONE,
         _("Data fault on loading card\n"
           "itag step1 is greater than itag step2") );
-    verdict = DECK_CARD_SKIP;
+    card->iv[2] = card->iv[3];
+    card->iv[3] = first;
   }
-  else
-    verdict = DECK_CARD_ACCEPT;
 
-  return( verdict );
+  return( DECK_CARD_ACCEPT );
 }
 
 /*-----------------------------------------------------------------------*/
@@ -360,7 +390,8 @@ check_line_impedance( deck_problems_t *list, deck_card_t at, deck_card_fields_t 
  *        count; a count below 1 is raised to one angle in place
  *
  * Return: DECK_CARD_SKIP for the surface wave option, I1 = 1, which xnec2c
- * does not implement, else DECK_CARD_ACCEPT
+ * does not implement and the load ignores with a warning, else
+ * DECK_CARD_ACCEPT
  */
   static deck_card_verdict_t
 check_pattern_request( deck_problems_t *list, deck_card_t at, deck_card_fields_t *card )
@@ -369,8 +400,8 @@ check_pattern_request( deck_problems_t *list, deck_card_t at, deck_card_fields_t
 
   if( card->iv[0] == 1 )
   {
-    pr_err("Surface wave option (I1=1): of RP command not implemented\n");
-    deck_problem_add( list, at, DECK_ERROR, DECK_FIELD_NONE,
+    pr_warn("Surface wave option (I1=1): of RP command not implemented\n");
+    deck_problem_add( list, at, DECK_WARNING, DECK_FIELD_NONE,
         _("Surface wave option (I1=1)\n"
           "of RP command not implemented") );
     verdict = DECK_CARD_SKIP;
