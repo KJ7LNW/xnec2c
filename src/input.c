@@ -55,6 +55,7 @@
 #include "sy_overrides.h"
 #include "utils.h"
 #include "sy_expr.h"
+#include "deck/deck_check.h"
 #include "deck/deck_problem.h"
 #include "deck/deck_text.h"
 
@@ -201,47 +202,6 @@ Read_Comments( void )
 
   return( TRUE );
 } /* Read_Comments() */
-
-/*-----------------------------------------------------------------------*/
-
-/* Tag_Seg_Error()
- *
- * Checks that the geometry card at states a usable tag and segment count,
- * listing each failure at that card. A zero tag leaves the wire untagged,
- * which NEC permits: a card referencing an untagged segment selects it by
- * absolute position in the whole structure.
- */
-  static gboolean
-Tag_Seg_Error( deck_card_t at, int tag, int segs )
-{
-  gboolean retv = FALSE;
-
-  if( tag < 0 )
-  {
-    deck_problem_add( deck_load_problems(), at,
-        DECK_ERROR, DECK_FIELD_NONE,
-        _("Geometry data error\n"
-          "Tag number is negative") );
-    retv = TRUE;
-  }
-
-  if( segs <= 0 )
-  {
-    deck_problem_add( deck_load_problems(), at,
-        DECK_ERROR, DECK_FIELD_NONE,
-        _("Geometry data error\n"
-          "Number of segments is less than 1") );
-    retv = TRUE;
-  }
-
-  if( segs > 1000000 )
-  {
-    pr_warn("warning - number of segments is greater than 1000000\n");
-    retv = FALSE;
-  }
-
-  return( retv );
-}
 
 /*-----------------------------------------------------------------------*/
 
@@ -621,6 +581,13 @@ datagn( void )
     card = deck_card_current();
     deck_card_elements_mark( data.n, data.m );
 
+    /* Pack this card's fields for the checks its case runs */
+    deck_card_fields_t fields =
+    {
+      .iv = { itg, ns },
+      .fv = { xw1, yw1, zw1, xw2, yw2, zw2, rad }
+    };
+
     /* identify card id mnemonic */
     for( gm_num = 0; geom_mnemonics[gm_num] != NULL; gm_num++ )
       if( strncmp( gm, geom_mnemonics[gm_num], 2) == 0 )
@@ -661,18 +628,22 @@ datagn( void )
               return( FALSE );
           }
 
-          if( (ys1 == 0.0) || (zs1 == 0.0) )
+          /* Check the GC card's fields; the look-ahead reads its fields past
+           * F3 into dummy */
+          deck_card_fields_t taper =
           {
-            deck_report( DECK_ERROR, DECK_FIELD_NONE,
-                _("Geometry GC data card error") );
+            .iv = { ix, iy },
+            .fv = { xs1, ys1, zs1, NAN, NAN, NAN, NAN }
+          };
+          if( deck_check_card( deck_load_problems(), deck_card_current(),
+                &taper ) == DECK_CARD_SKIP )
             continue;
-          }
 
           rad= ys1;
           ys1= pow( (zs1/ys1), (1.0/(ns-1.0)) );
         }
 
-        if( Tag_Seg_Error(card, itg, ns) ) continue;
+        if( deck_check_card( deck_load_problems(), card, &fields ) == DECK_CARD_SKIP ) continue;
         nwire++;
 
         wire( xw1, yw1, zw1, xw2, yw2, zw2, rad, xs1, ys1, ns, itg);
@@ -973,7 +944,7 @@ datagn( void )
         continue;
 
       case GA: /* "ga" card, generate segment data for wire arc */
-        if( Tag_Seg_Error(card, itg, ns) ) continue;
+        if( deck_check_card( deck_load_problems(), card, &fields ) == DECK_CARD_SKIP ) continue;
         nwire++;
         if( !arc(itg, ns, xw1, yw1, zw1, xw2) ) return( FALSE );
         continue;
@@ -1030,15 +1001,13 @@ datagn( void )
         continue;
 
       case GH: /* "gh" card, generate helix */
-        if( Tag_Seg_Error(card, itg, ns) ) continue;
+        if( deck_check_card( deck_load_problems(), card, &fields ) == DECK_CARD_SKIP ) continue;
         nwire++;
         helix( xw1, yw1, zw1, xw2, yw2, zw2, rad, ns, itg);
         continue;
 
-      case GF: /* "gf" card, not supported */
-        deck_report( DECK_ERROR, DECK_FIELD_NONE,
-            _("\"GF\" card (NGF solution)\n"
-              "is not supported") );
+      case GF: /* "gf" card, not supported: its check skips every GF card */
+        deck_check_card( deck_load_problems(), card, &fields );
         continue;
 
       case CT: /* Ignore in-data comments (NEC4 compatibility) */
@@ -1331,6 +1300,13 @@ Read_Commands( void )
         return( FALSE );
     }
 
+    /* Pack this card's fields for the checks its case runs */
+    deck_card_fields_t fields =
+    {
+      .iv = { itmp1, itmp2, itmp3, itmp4 },
+      .fv = { tmp1, tmp2, tmp3, tmp4, tmp5, tmp6, NAN }
+    };
+
     /* identify command card id mnemonic */
     ain_num = cmnd_mnemonic_num( ain );
 
@@ -1452,65 +1428,27 @@ Read_Commands( void )
           continue;
         }
 
-        /* The child sweeps one step per card; the parent sweeps the count the
-         * card states, and one step where it states none */
-        int card_steps = 1;
-
-        /* The parent reads the card's stepping before the card registers, so
-         * a card failing its range check changes no frequency state; the
-         * child leaves the stepping unread */
-        int    ifreq      = itmp1;
-        int    freq_steps = 1;
-        double max_freq   = 0.0;
-        double delta_freq = NAN;
+        /* The child sweeps one step per card and leaves the rest of the
+         * stepping unread; the parent checks the card before it registers, so
+         * a card failing its range check changes no frequency state, and
+         * sweeps the stepping the card states */
+        deck_fr_stepping_t stepping =
+        {
+          .card_steps = 1,
+          .ifreq      = itmp1,
+          .freq_steps = 1,
+          .delta_freq = NAN
+        };
         if( !CHILD )
         {
-          card_steps = itmp2;
-          if( card_steps <= 0 ) card_steps = 1;
-          freq_steps = card_steps;
-
-          /* My addition, max frequency */
-          if( ifreq == 0 )
-            max_freq = (double)tmp1 + (double)tmp2 * (double)(itmp2 - 1);
-          else if( ifreq == 1 )
-            max_freq = (double)tmp1 * pow( (double)tmp2, (double)(itmp2 - 1) );
-
-          /* My addition, extra features in "fr" card. */
-          /* Specifies lower and upper value of frequency range */
-          if( ifreq == 2 )
-          {
-            freq_steps++;
-
-            /* Linear frequency stepping */
-            if( freq_steps > 1 )
-              delta_freq = ( tmp2 - tmp1 ) / (double)( freq_steps - 1 );
-            ifreq    = 0;
-            max_freq = (double)tmp2; /* Max frequency */
-          }
-          else if( ifreq == 3 )
-          {
-            freq_steps++;
-
-            /* Multiplicative frequency stepping */
-            if( freq_steps > 1 )
-              delta_freq = pow( (tmp2 - tmp1), 1.0 / (double)(freq_steps - 1) );
-            ifreq    = 1;
-            max_freq = (double)tmp2; /* Max frequency */
-          }
-          else delta_freq = tmp2;
-
-          /* Skip a card whose max frequency <= its min frequency */
-          if( freq_steps > 1 && max_freq <= tmp1 )
-          {
-            pr_err("Max frequency <= Min frequency in FR card\n");
-            deck_report( DECK_ERROR, DECK_FIELD_NONE,
-                _("Max frequency <= Min frequency in FR card\n"
-                  "Please check FR card data and correct") );
+          if( deck_check_card( deck_load_problems(), deck_card_current(),
+                &fields ) == DECK_CARD_SKIP )
             continue;
-          }
-        } /* if( !CHILD ) */
 
-        freq_loop_data_t *fld = freq_card_append( card_steps );
+          stepping = deck_fr_stepping( &fields );
+        }
+
+        freq_loop_data_t *fld = freq_card_append( stepping.card_steps );
 
         /* Store raw card identity before the child skips per-card math so the
          * duplicate scan sees identical signatures in both processes */
@@ -1520,11 +1458,11 @@ Read_Commands( void )
         if( CHILD ) continue;
 
         /* Per FR card data */
-        fld->ifreq      = ifreq;
+        fld->ifreq      = stepping.ifreq;
         fld->min_freq   = tmp1;
-        fld->max_freq   = max_freq;
-        fld->freq_steps = freq_steps;
-        fld->delta_freq = delta_freq;
+        fld->max_freq   = stepping.max_freq;
+        fld->freq_steps = stepping.freq_steps;
+        fld->delta_freq = stepping.delta_freq;
 
         /* Data from first FR card only used here */
         if( calc_data.FR_cards == 1 )
@@ -1566,14 +1504,9 @@ Read_Commands( void )
         }
 
         /* Skip a card placing radial wires over a Sommerfeld ground */
-        if( (itmp2 > 0) && (itmp1 == 2) )
-        {
-          pr_err("radial wire g.s. approximation: may not be used with Sommerfeld ground option\n");
-          deck_report( DECK_ERROR, DECK_FIELD_NONE,
-              _("radial wire g.s. approximation\n"
-                "may not be used with Sommerfeld ground option") );
+        if( deck_check_card( deck_load_problems(), deck_card_current(),
+              &fields ) == DECK_CARD_SKIP )
           continue;
-        }
 
         gnd.iperf = itmp1;
         gnd.nradl = itmp2;
@@ -1609,16 +1542,16 @@ Read_Commands( void )
 
           if( itmp4 == 0) itmp4= itmp3;
 
-          /* Skip a card whose tag step range runs backwards */
+          /* Log the faulty card's number and tag steps, which its listed
+           * problem omits */
           if( itmp4 < itmp3 )
-          {
             pr_err("data fault on loading card no %d: itag step1 %d is greater than itag step2 %d\n",
                    zload.nload + 1, itmp3, itmp4);
-            deck_report( DECK_ERROR, DECK_FIELD_NONE,
-                _("Data fault on loading card\n"
-                  "itag step1 is greater than itag step2") );
+
+          /* Skip a card whose tag step range runs backwards */
+          if( deck_check_card( deck_load_problems(), deck_card_current(),
+                &fields ) == DECK_CARD_SKIP )
             continue;
-          }
 
           /* Reallocate loading buffers */
           zload.nload++;
@@ -1741,14 +1674,9 @@ Read_Commands( void )
           int idx, iseg1, iseg2;
 
           /* Skip a TL card whose line impedance is zero */
-          if( (ain_num == TL) && (tmp1 == 0.0) )
-          {
-            pr_err("Transmission Line impedance = 0: is not valid. Please correct NT or TL card\n");
-            deck_report( DECK_ERROR, DECK_FIELD_NONE,
-                _("Transmission Line impedance = 0\n"
-                  "is not valid. Please correct NT or TL card") );
+          if( deck_check_card( deck_load_problems(), deck_card_current(),
+                &fields ) == DECK_CARD_SKIP )
             continue;
-          }
 
           zero_tag_notice( ain, itmp1, itmp2 );
           zero_tag_notice( ain, itmp3, itmp4 );
@@ -1808,19 +1736,16 @@ Read_Commands( void )
         continue; /* continue card input loop */
 
       case RP: /* "rp" card, standard observation angle parameters */
-        if( itmp1 == 1 )
-        {
-          pr_err("Surface wave option (I1=1): of RP command not implemented\n");
-          deck_report( DECK_ERROR, DECK_FIELD_NONE,
-              _("Surface wave option (I1=1)\n"
-                "of RP command not implemented") );
+        /* Skip a card requesting the surface wave option, and read the angle
+         * counts its check raised to at least one */
+        if( deck_check_card( deck_load_problems(), deck_card_current(),
+              &fields ) == DECK_CARD_SKIP )
           continue;
-        }
+        itmp2 = fields.iv[1];
+        itmp3 = fields.iv[2];
 
         /* Theta must be less than 90 if ground present */
-        int rp_nth = itmp2;
-        if( rp_nth <= 0 ) rp_nth = 1;
-        double theta_end = (double)(rp_nth - 1) * tmp3 + tmp1;
+        double theta_end = (double)(itmp2 - 1) * tmp3 + tmp1;
         if( (gnd.ksymp == 2) && (itmp1 != 1) && (theta_end > 90.0) )
         {
           pr_err("Theta > 90 deg. with ground specified: Please check RP card data and correct\n");
@@ -1831,11 +1756,8 @@ Read_Commands( void )
         }
 
         gnd.ifar = itmp1;
-        fpat.nth = rp_nth;
+        fpat.nth = itmp2;
         fpat.nph = itmp3;
-
-        if( fpat.nph <= 0)
-          fpat.nph=1;
 
         fpat.ipd  = itmp4 / 10;
         fpat.inor = fpat.ipd / 10;
