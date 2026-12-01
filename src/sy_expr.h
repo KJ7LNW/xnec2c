@@ -128,4 +128,9 @@ gboolean sy_errors_end(void);
  */
 void sy_errors_discard(void);
 
+/* Read the messages the open accumulation holds, each ending in a newline,
+ * or "" when none.  The text stays valid until the accumulation ends.
+ */
+const char *sy_errors_text(void);
+
 #endif

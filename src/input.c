@@ -62,7 +62,7 @@
 static int readgm_line_count = 0;
 
 /* Forward declarations for internal helper functions */
-static gboolean parse_sy_card(const char *line_content);
+static void parse_sy_card(const char *line_content);
 static gboolean validate_card_characters(const char *line_buf, int start_idx, int len, const char *card_type);
 static gboolean parse_field_with_expression(const char **line_ptr, char **endptr, double *result,
     const char *context, char *expr_out);
@@ -331,10 +331,37 @@ strip_card_comment( char *line_buf )
 
 /*-----------------------------------------------------------------------*/
 
+/**
+ * sy_errors_list() - list each message an SY accumulation holds, then end it
+ *
+ * Lists each message recorded since the sy_errors_begin() its caller opened as
+ * one error at the card the deck stream last read, so each expression problem
+ * names its own card, then ends that accumulation.
+ */
+static void
+sy_errors_list( void )
+{
+  gchar **messages = g_strsplit( sy_errors_text(), "\n", -1 );
+  int idx;
+
+  /* Each message ends in a newline, which leaves an empty last element */
+  for( idx = 0; messages[idx] != NULL; idx++ )
+  {
+    if( messages[idx][0] == '\0' ) continue;
+    deck_report( DECK_ERROR, DECK_FIELD_NONE, "%s", messages[idx] );
+  }
+
+  g_strfreev( messages );
+  sy_errors_discard();
+}
+
+/*-----------------------------------------------------------------------*/
+
 /* parse_field_with_expression()
  *
  * Parse a numeric field that can be a plain number or expression
  * Handles field extraction, expression detection, and evaluation
+ * Lists each evaluation error at the card holding the field
  * Updates line_ptr to point past the parsed field
  */
 static gboolean
@@ -374,7 +401,15 @@ parse_field_with_expression(const char **line_ptr, char **endptr, double *result
 
   if( sy_is_expression(field_buf) )
   {
-    if( !sy_evaluate(field_buf, result) )
+    gboolean evaluated;
+
+    /* Accumulate the evaluator's messages, so sy_errors_list() lists each at
+     * the card holding this field and ends the accumulation */
+    sy_errors_begin();
+    evaluated = sy_evaluate(field_buf, result);
+    sy_errors_list();
+
+    if( !evaluated )
     {
       pr_err("%s: expression evaluation failed for \"%s\"\n", context, field_buf);
       return FALSE;
@@ -406,20 +441,23 @@ void readgm_reset_count(void)
  *
  * Parse SY card line content and define symbols
  * Handles comma-separated definitions: name1=expr1, name2=expr2
+ * Lists each failure at the SY card and ends the card at its first failure;
+ * the definitions ahead of it stay defined
  */
-static gboolean
+static void
 parse_sy_card(const char *line_content)
 {
   char *p, *eq, *comma;
   char name[64];
   char expr[256];
   int name_len, expr_len;
+  gboolean defined;
 
   if( line_content == NULL )
   {
     pr_err("SY card: no line content available\n");
-    Stop( ERR_OK, _("SY card: no line content available") );
-    return FALSE;
+    deck_report( DECK_ERROR, DECK_FIELD_NONE, _("SY card: no line content available") );
+    return;
   }
 
   p = (char *)line_content;
@@ -436,8 +474,8 @@ parse_sy_card(const char *line_content)
     if( eq == NULL )
     {
       pr_err("SY card: missing '=' in definition\n");
-      Stop( ERR_OK, _("SY card: missing '=' in definition") );
-      return FALSE;
+      deck_report( DECK_ERROR, DECK_FIELD_NONE, _("SY card: missing '=' in definition") );
+      return;
     }
 
     name_len = (int)(eq - p);
@@ -467,10 +505,16 @@ parse_sy_card(const char *line_content)
     while( expr_len > 0 && isspace((int)expr[expr_len - 1]) )
       expr[--expr_len] = '\0';
 
-    if( !sy_define(name, expr) )
+    /* Accumulate the evaluator's messages, so sy_errors_list() lists each at
+     * this SY card and ends the accumulation */
+    sy_errors_begin();
+    defined = sy_define(name, expr);
+    sy_errors_list();
+
+    if( !defined )
     {
       pr_err("SY card: symbol definition failed for %s=%s\n", name, expr);
-      return FALSE;
+      return;
     }
 
     if( comma != NULL )
@@ -478,8 +522,6 @@ parse_sy_card(const char *line_content)
     else
       break;
   }
-
-  return TRUE;
 }
 
 /*-----------------------------------------------------------------------*/
@@ -1119,12 +1161,11 @@ datagn( void )
 
       case SY_GEOM: /* "sy" card, symbolic variable definition */
         /* SY card handling requires full line content after mnemonic
-         * readgm() preserves this in static buffer for SY cards
+         * readgm() preserves this in static buffer for SY cards;
+         * a failing card lists its problem and is skipped
          */
-        if( !parse_sy_card(readgm_get_raw_text()) )
-          return( FALSE );
-        else
-          continue;
+        parse_sy_card(readgm_get_raw_text());
+        continue;
 
       default: /* error message */
         pr_err("geometry data card error (nwire=%d)\n", nwire);
@@ -1187,19 +1228,13 @@ Read_Geometry( void )
   matpar.imat=0;
   data.n = data.m = 0;
 
-  /* Accumulate expression errors during geometry parsing
-   * so all problems are reported in one dialog */
-  sy_errors_begin();
-
   if( !datagn() )
   {
-    sy_errors_end();
     /* Keep symbol table alive so editors can still display
      * expression text; sy_init() will reset it on next load */
     return( FALSE );
   }
 
-  sy_errors_end();
   mem_array_realloc(&save.xtemp, data.npm);
   mem_array_realloc(&save.ytemp, data.npm);
   mem_array_realloc(&save.ztemp, data.npm);
@@ -1937,10 +1972,8 @@ Read_Commands( void )
         continue; /* continue card input loop */
 
       case SY: /* "sy" card, symbolic variable definition in command section */
-        if( !parse_sy_card(readmn_get_raw_text()) )
-          return( FALSE );
-        else
-          continue;
+        parse_sy_card(readmn_get_raw_text());
+        continue;
 
       case XQ: /* "xq" execute card */
         /* Because of the interactive GUI, program
@@ -2253,8 +2286,10 @@ readmn( char *mn, int *i1, int *i2, int *i3, int *i4,
     double value;
     if( !parse_field_with_expression(&line_ptr, &endptr, &value, _("command data"), cmnd_iexprs[i]) )
     {
+      /* The field's errors are listed; the card text stays for its editor row */
+      Strlcpy(raw_text_buffer_cmnd, startptr + 2, sizeof(raw_text_buffer_cmnd));
       mem_free(&startptr);
-      return( DECK_READ_FAIL );
+      return( DECK_READ_SKIP );
     }
     iarr[i] = (int)value;
     line_buf = (char *)line_ptr;
@@ -2284,8 +2319,10 @@ readmn( char *mn, int *i1, int *i2, int *i3, int *i4,
     const char *line_ptr = line_buf;
     if( !parse_field_with_expression(&line_ptr, &endptr, &rarr[i], _("command data"), cmnd_fexprs[i]) )
     {
+      /* The field's errors are listed; the card text stays for its editor row */
+      Strlcpy(raw_text_buffer_cmnd, startptr + 2, sizeof(raw_text_buffer_cmnd));
       mem_free(&startptr);
-      return( DECK_READ_FAIL );
+      return( DECK_READ_SKIP );
     }
     line_buf = (char *)line_ptr;
     if( *endptr == '\0' ) break;
@@ -2371,8 +2408,8 @@ readgm_get_field_exprs( char iexprs[][EXPR_FIELD_LEN],
  * section.
  *
  * Return: DECK_READ_OK for a card read; DECK_READ_SKIP for an unreadable card
- * the load's problem list holds; DECK_READ_FAIL for an unreadable card the
- * list holds no entry for, a field expression failing to evaluate among them
+ * the load's problem list holds, a field expression failing to evaluate among
+ * them; DECK_READ_FAIL for an unreadable card the list holds no entry for
  */
   deck_read_t
 readgm( char *gm, int *i1, int *i2, double *x1,
@@ -2494,8 +2531,10 @@ readgm( char *gm, int *i1, int *i2, double *x1,
     double value;
     if( !parse_field_with_expression(&line_ptr, &endptr, &value, _("geometry data"), geom_iexprs[i]) )
     {
+      /* The field's errors are listed; the card text stays for its editor row */
+      Strlcpy(raw_text_buffer, startptr + 2, sizeof(raw_text_buffer));
       mem_free(&startptr);
-      return( DECK_READ_FAIL );
+      return( DECK_READ_SKIP );
     }
     iarr[i] = (int)value;
     line_buf = (char *)line_ptr;
@@ -2524,8 +2563,10 @@ readgm( char *gm, int *i1, int *i2, double *x1,
     const char *line_ptr = line_buf;
     if( !parse_field_with_expression(&line_ptr, &endptr, &rarr[i], _("geometry data"), geom_fexprs[i]) )
     {
+      /* The field's errors are listed; the card text stays for its editor row */
+      Strlcpy(raw_text_buffer, startptr + 2, sizeof(raw_text_buffer));
       mem_free(&startptr);
-      return( DECK_READ_FAIL );
+      return( DECK_READ_SKIP );
     }
     line_buf = (char *)line_ptr;
     if( *endptr == '\0' ) break;

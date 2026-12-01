@@ -196,6 +196,24 @@ sy_errors_discard(void)
   }
 }
 
+/**
+ * sy_errors_text() - read the messages the open accumulation holds
+ *
+ * Return: the messages recorded since the outermost sy_errors_begin(), each
+ * ending in a newline, or "" when none; valid until the accumulation ends
+ */
+const char *
+sy_errors_text(void)
+{
+  if( sy_error_depth <= 0 )
+  {
+    BUG("sy_errors_text() read with no accumulation open\n");
+    return "";
+  }
+
+  return sy_error_buf->str;
+}
+
 /* Mathematical function implementations */
 static gdouble sy_func_sin(gdouble a) { return sin(a * DEG2RAD); }
 static gdouble sy_func_cos(gdouble a) { return cos(a * DEG2RAD); }
