@@ -2090,8 +2090,9 @@ on_nec2_cmnt_treeview_button_press_event(
  * open_card_editor() - open the card editor of a card list's selected row
  * @view: NEC2 editor card list whose selected row names the card
  *
- * The opened editor edits the row's card; editor buttons pressed later open
- * new cards.
+ * The opened editor edits the row's card, each of its fields holding a
+ * problem the load listed marked with that problem; editor buttons pressed
+ * later open new cards.
  */
   void
 open_card_editor( GtkTreeView *view )
@@ -2099,6 +2100,7 @@ open_card_editor( GtkTreeView *view )
   editor_action = EDITOR_EDIT;
   Open_Editor( view );
   editor_action = EDITOR_NEW;
+  deck_problem_ui_mark_selected( view );
 }
 
 

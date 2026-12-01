@@ -120,7 +120,7 @@ Tag_Seg_Error( deck_problems_t *list, deck_card_t at, deck_card_fields_t *card )
 
   if( tag < 0 )
   {
-    deck_problem_add( list, at, DECK_ERROR, DECK_FIELD_NONE,
+    deck_problem_add( list, at, DECK_ERROR, DECK_FIELD_I1,
         _("Geometry data error\n"
           "Tag number is negative") );
     verdict = DECK_CARD_SKIP;
@@ -128,7 +128,7 @@ Tag_Seg_Error( deck_problems_t *list, deck_card_t at, deck_card_fields_t *card )
 
   if( segs <= 0 )
   {
-    deck_problem_add( list, at, DECK_WARNING, DECK_FIELD_NONE,
+    deck_problem_add( list, at, DECK_WARNING, DECK_FIELD_I2,
         _("Geometry data error\n"
           "Number of segments is less than 1") );
     card->iv[1] = 1;
@@ -160,7 +160,7 @@ check_arc( deck_problems_t *list, deck_card_t at, deck_card_fields_t *card )
 
   if( dl_fgt(fabs(span), ARC_SPAN_MAX_DEG) )
   {
-    deck_problem_add( list, at, DECK_WARNING, DECK_FIELD_NONE,
+    deck_problem_add( list, at, DECK_WARNING, DECK_FIELD_F3,
         _("Arc angle exceeds 360 degrees") );
     card->fv[2] = card->fv[1] + copysign( ARC_SPAN_MAX_DEG, span );
   }
@@ -185,7 +185,16 @@ check_taper_radii( deck_problems_t *list, deck_card_t at, deck_card_fields_t *ca
 
   if( (card->fv[1] == 0.0) || (card->fv[2] == 0.0) )
   {
-    deck_problem_add( list, at, DECK_ERROR, DECK_FIELD_NONE,
+    deck_field_t field;
+
+    /* Name the first radius that is zero; past the guard, a nonzero first
+     * radius leaves the last one zero */
+    if( card->fv[1] == 0.0 )
+      field = DECK_FIELD_F2;
+    else
+      field = DECK_FIELD_F3;
+
+    deck_problem_add( list, at, DECK_ERROR, field,
         _("Geometry GC data card error") );
     verdict = DECK_CARD_SKIP;
   }
@@ -285,12 +294,14 @@ deck_fr_stepping( const deck_card_fields_t *card )
  * @at: the card listed
  * @severity: DECK_WARNING for a range its check swapped, DECK_ERROR for a range
  *            the load skips
+ *
+ * The problem names F2, which states the range's end or the step reaching it.
  */
   static void
 frequency_range_report( deck_problems_t *list, deck_card_t at, deck_severity_t severity )
 {
   pr_err("Max frequency <= Min frequency in FR card\n");
-  deck_problem_add( list, at, severity, DECK_FIELD_NONE,
+  deck_problem_add( list, at, severity, DECK_FIELD_F2,
       _("Max frequency <= Min frequency in FR card\n"
         "Please check FR card data and correct") );
 }
@@ -357,7 +368,7 @@ check_ground_radials( deck_problems_t *list, deck_card_t at, deck_card_fields_t 
   if( (card->iv[1] > 0) && (card->iv[0] == 2) )
   {
     pr_err("radial wire g.s. approximation: may not be used with Sommerfeld ground option\n");
-    deck_problem_add( list, at, DECK_ERROR, DECK_FIELD_NONE,
+    deck_problem_add( list, at, DECK_ERROR, DECK_FIELD_I2,
         _("radial wire g.s. approximation\n"
           "may not be used with Sommerfeld ground option") );
     verdict = DECK_CARD_SKIP;
@@ -387,7 +398,7 @@ check_load_tag_steps( deck_problems_t *list, deck_card_t at, deck_card_fields_t 
   {
     int first = card->iv[2];
 
-    deck_problem_add( list, at, DECK_WARNING, DECK_FIELD_NONE,
+    deck_problem_add( list, at, DECK_WARNING, DECK_FIELD_I4,
         _("Data fault on loading card\n"
           "itag step1 is greater than itag step2") );
     card->iv[2] = card->iv[3];
@@ -415,7 +426,7 @@ check_line_impedance( deck_problems_t *list, deck_card_t at, deck_card_fields_t 
   if( card->fv[0] == 0.0 )
   {
     pr_err("Transmission Line impedance = 0: is not valid. Please correct NT or TL card\n");
-    deck_problem_add( list, at, DECK_ERROR, DECK_FIELD_NONE,
+    deck_problem_add( list, at, DECK_ERROR, DECK_FIELD_F1,
         _("Transmission Line impedance = 0\n"
           "is not valid. Please correct NT or TL card") );
     verdict = DECK_CARD_SKIP;
@@ -447,7 +458,7 @@ check_pattern_request( deck_problems_t *list, deck_card_t at, deck_card_fields_t
   if( card->iv[0] == 1 )
   {
     pr_warn("Surface wave option (I1=1): of RP command not implemented\n");
-    deck_problem_add( list, at, DECK_WARNING, DECK_FIELD_NONE,
+    deck_problem_add( list, at, DECK_WARNING, DECK_FIELD_I1,
         _("Surface wave option (I1=1)\n"
           "of RP command not implemented") );
     verdict = DECK_CARD_SKIP;

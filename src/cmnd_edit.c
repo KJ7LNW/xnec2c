@@ -22,6 +22,7 @@
 #include "expr_edit.h"
 #include "sy_expr.h"
 #include "input.h"
+#include "deck/deck_problem_ui.h"
 
 /*------------------------------------------------------------------------*/
 
@@ -338,6 +339,8 @@ Excitation_Command( int action )
   switch( action )
   {
     case EDITOR_NEW: /* New excitation row to create */
+      deck_problem_ui_marks_clear( "EX" );
+
       /* Insert a default EN card if list is empty */
       Insert_EN_Card( cmnd_store, &iter_ex );
 
@@ -647,6 +650,8 @@ Frequency_Command( int action )
   switch( action )
   {
     case EDITOR_NEW: /* New frequency row to create */
+      deck_problem_ui_marks_clear( "FR" );
+
       /* Insert a default EN card if list is empty */
       Insert_EN_Card( cmnd_store, &iter_fr );
 
@@ -881,6 +886,8 @@ Ground_Command( int action )
   switch( action )
   {
     case EDITOR_NEW: /* New ground row to create */
+      deck_problem_ui_marks_clear( "GN" );
+
       /* Reset to perfect ground */
       radl = scmd = both = FALSE;
       show = TRUE;
@@ -1556,6 +1563,8 @@ Radiation_Command( int action )
   switch( action )
   {
     case EDITOR_NEW: /* New rad pattern row to create */
+      deck_problem_ui_marks_clear( "RP" );
+
       /* Insert a default EN card if list is empty */
       Insert_EN_Card( cmnd_store, &iter_rp );
 
@@ -1882,6 +1891,8 @@ Loading_Command( int action )
   switch( action )
   {
     case EDITOR_NEW: /* New loading row to create */
+      deck_problem_ui_marks_clear( "LD" );
+
       /* Insert a default EN card if list is empty */
       Insert_EN_Card( cmnd_store, &iter_ld );
 
@@ -2169,6 +2180,8 @@ Network_Command( int action )
   switch( action )
   {
     case EDITOR_NEW: /* New network row to create */
+      deck_problem_ui_marks_clear( "NT" );
+
       /* Insert a default EN card if list is empty */
       Insert_EN_Card( cmnd_store, &iter_nt );
 
@@ -2320,6 +2333,8 @@ Txline_Command( int action )
   switch( action )
   {
     case EDITOR_NEW: /* New transmission line row to create */
+      deck_problem_ui_marks_clear( "TL" );
+
       /* Insert a default EN card if list is empty */
       Insert_EN_Card( cmnd_store, &iter_tl );
 

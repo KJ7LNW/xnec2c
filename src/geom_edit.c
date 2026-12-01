@@ -21,6 +21,7 @@
 #include "shared.h"
 #include "expr_edit.h"
 #include "sy_expr.h"
+#include "deck/deck_problem_ui.h"
 
 /*------------------------------------------------------------------------*/
 
@@ -530,6 +531,8 @@ Wire_Editor( int action )
   switch( action )
   {
     case EDITOR_NEW: /* New wire row(s) to create */
+      deck_problem_ui_marks_clear( "GW" );
+
       /* Insert a default GE card if list is empty */
       Insert_GE_Card( geom_store, &iter_gw );
 
@@ -1382,6 +1385,8 @@ Arc_Editor( int action )
   switch( action )
   {
     case EDITOR_NEW: /* New arc row to create */
+      deck_problem_ui_marks_clear( "GA" );
+
       /* Insert a default GE card if list is empty */
       Insert_GE_Card( geom_store, &iter_ga );
 
@@ -1670,6 +1675,8 @@ Helix_Editor( int action )
   switch( action )
   {
     case EDITOR_NEW: /* New helix row to create */
+      deck_problem_ui_marks_clear( "GH" );
+
       /* Insert a default GE card if list is empty */
       Insert_GE_Card( geom_store, &iter_gh );
 

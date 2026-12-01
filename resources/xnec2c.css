@@ -60,3 +60,25 @@ frame.section-cell {
 frame.canvas-border > border {
 	border: 1px solid mix(@theme_bg_color, @canvas_background, 0.5);
 }
+
+/* A card editor field holding a listed problem carries an outline in the
+   theme's color for the problem's severity, as a source editor underlines a
+   diagnostic.  The inset shadow doubles the border so the outline still reads
+   against a focused field's highlight. */
+.deck-error {
+	border-color: @error_color;
+	box-shadow: inset 0 0 0 1px @error_color;
+}
+
+.deck-warning {
+	border-color: @warning_color;
+	box-shadow: inset 0 0 0 1px @warning_color;
+}
+
+/* The outline shows at once rather than fading in through the theme's entry
+   transition, since a mark lands on a field the moment its editor opens or
+   its Apply finds the problem. */
+.deck-error,
+.deck-warning {
+	transition: none;
+}

@@ -7,9 +7,12 @@
  * row selects its card's row in the card lists and opens its card editor.
  */
 
+#include <string.h>
+
 #include "deck_problem_ui.h"
 #include "deck_problem.h"
 #include "../shared.h"
+#include "../editors.h"
 
 /* Columns of the problem pane's store: the texts a row shows, then the
  * severity, section and row its order and activation read */
@@ -40,6 +43,38 @@ typedef struct
   int             row;
 } problem_keys_t;
 
+/* NEC2 editor card list holding one deck section's rows */
+typedef struct
+{
+  GtkTreeView **view;
+
+  /* Store column holding each row's card mnemonic */
+  int name_column;
+} section_list_t;
+
+/* Card editor fields showing the card fields of one mnemonic's cards */
+typedef struct
+{
+  const char *mnemonic;
+
+  /* The card editor's window and builder globals, both NULL while the editor
+   * is closed; cards sharing an editor share both */
+  GtkWidget  **window;
+  GtkBuilder **builder;
+
+  /* Builder id of the field showing each card field; NULL where the editor
+   * shows a card field through no single field, eg a radio button set */
+  const char *widget[DECK_FIELD_COUNT];
+} card_field_widgets_t;
+
+/* Problems naming one card field: the most severe one's severity and every
+ * text, a blank line apart; text is NULL while no problem names the field */
+typedef struct
+{
+  deck_severity_t severity;
+  GString        *text;
+} field_problems_t;
+
 /* Icon a pane row shows for each severity */
 static const char *const severity_icon[DECK_SEVERITY_COUNT] =
 {
@@ -58,11 +93,128 @@ static const problem_text_column_t problem_text_columns[] =
 };
 
 /* NEC2 editor card list holding each section's rows */
-static GtkTreeView **const section_views[DECK_SECTION_COUNT] =
+static const section_list_t section_lists[DECK_SECTION_COUNT] =
 {
-  [DECK_SECTION_COMMENT]  = &cmnt_treeview,
-  [DECK_SECTION_GEOMETRY] = &geom_treeview,
-  [DECK_SECTION_COMMAND]  = &cmnd_treeview,
+  [DECK_SECTION_COMMENT]  = { .view = &cmnt_treeview, .name_column = CMNT_COL_NAME },
+  [DECK_SECTION_GEOMETRY] = { .view = &geom_treeview, .name_column = GEOM_COL_NAME },
+  [DECK_SECTION_COMMAND]  = { .view = &cmnd_treeview, .name_column = CMND_COL_NAME },
+};
+
+/* Style class outlining a card editor field for each severity; information
+ * takes its icon alone, so its class stays NULL */
+static const char *const severity_class[DECK_SEVERITY_COUNT] =
+{
+  [DECK_WARNING] = "deck-warning",
+  [DECK_ERROR]   = "deck-error",
+};
+
+/* Fields each card editor shows its cards' fields in, NULL-mnemonic
+ * terminated */
+static const card_field_widgets_t card_field_widgets[] =
+{
+  { .mnemonic = "GW", .window = &wire_editor, .builder = &wire_editor_builder,
+    .widget = {
+      [DECK_FIELD_I1] = "wire_tagnum_spinbutton",
+      [DECK_FIELD_I2] = "wire_numseg_spinbutton",
+      [DECK_FIELD_F1] = "wire_x1_spinbutton",
+      [DECK_FIELD_F2] = "wire_y1_spinbutton",
+      [DECK_FIELD_F3] = "wire_z1_spinbutton",
+      [DECK_FIELD_F4] = "wire_x2_spinbutton",
+      [DECK_FIELD_F5] = "wire_y2_spinbutton",
+      [DECK_FIELD_F6] = "wire_z2_spinbutton",
+      [DECK_FIELD_F7] = "wire_dia_spinbutton" } },
+
+  /* A taper's GC card shows in the wire editor of the GW card it follows */
+  { .mnemonic = "GC", .window = &wire_editor, .builder = &wire_editor_builder,
+    .widget = {
+      [DECK_FIELD_F1] = "wire_rlen_spinbutton",
+      [DECK_FIELD_F2] = "wire_dia1_spinbutton",
+      [DECK_FIELD_F3] = "wire_dian_spinbutton" } },
+  { .mnemonic = "GA", .window = &arc_editor, .builder = &arc_editor_builder,
+    .widget = {
+      [DECK_FIELD_I1] = "arc_tagnum_spinbutton",
+      [DECK_FIELD_I2] = "arc_numseg_spinbutton",
+      [DECK_FIELD_F1] = "arc_rad_spinbutton",
+      [DECK_FIELD_F2] = "arc_end1_spinbutton",
+      [DECK_FIELD_F3] = "arc_end2_spinbutton",
+      [DECK_FIELD_F4] = "arc_dia_spinbutton" } },
+  { .mnemonic = "GH", .window = &helix_editor, .builder = &helix_editor_builder,
+    .widget = {
+      [DECK_FIELD_I1] = "helix_tagnum_spinbutton",
+      [DECK_FIELD_I2] = "helix_numseg_spinbutton",
+      [DECK_FIELD_F1] = "helix_tspace_spinbutton",
+      [DECK_FIELD_F2] = "helix_len_spinbutton",
+      [DECK_FIELD_F3] = "helix_radxzo_spinbutton",
+      [DECK_FIELD_F4] = "helix_radyzo_spinbutton",
+      [DECK_FIELD_F5] = "helix_radxzhl_spinbutton",
+      [DECK_FIELD_F6] = "helix_radyzhl_spinbutton",
+      [DECK_FIELD_F7] = "helix_dia_spinbutton" } },
+  { .mnemonic = "EX", .window = &excitation_command,
+    .builder = &excitation_editor_builder,
+    .widget = {
+      [DECK_FIELD_I2] = "excitation_i2_spinbutton",
+      [DECK_FIELD_I3] = "excitation_i3_spinbutton",
+      [DECK_FIELD_F1] = "excitation_f1_spinbutton",
+      [DECK_FIELD_F2] = "excitation_f2_spinbutton",
+      [DECK_FIELD_F3] = "excitation_f3_spinbutton",
+      [DECK_FIELD_F4] = "excitation_f4_spinbutton",
+      [DECK_FIELD_F5] = "excitation_f5_spinbutton",
+      [DECK_FIELD_F6] = "excitation_f6_spinbutton" } },
+
+  /* The frequency editor's end field shows the last frequency F2 states or
+   * steps to */
+  { .mnemonic = "FR", .window = &frequency_command,
+    .builder = &frequency_editor_builder,
+    .widget = {
+      [DECK_FIELD_F1] = "frequency_start_spinbutton",
+      [DECK_FIELD_F2] = "frequency_end_spinbutton" } },
+  { .mnemonic = "GN", .window = &ground_command, .builder = &ground_editor_builder,
+    .widget = {
+      [DECK_FIELD_I2] = "ground_nrad_spinbutton" } },
+  { .mnemonic = "RP", .window = &radiation_command,
+    .builder = &radiation_editor_builder,
+    .widget = {
+      [DECK_FIELD_I2] = "radiation_i2_spinbutton",
+      [DECK_FIELD_I3] = "radiation_i3_spinbutton",
+      [DECK_FIELD_F1] = "radiation_f1_spinbutton",
+      [DECK_FIELD_F2] = "radiation_f2_spinbutton",
+      [DECK_FIELD_F3] = "radiation_f3_spinbutton",
+      [DECK_FIELD_F4] = "radiation_f4_spinbutton",
+      [DECK_FIELD_F5] = "radiation_f5_spinbutton",
+      [DECK_FIELD_F6] = "radiation_f6_spinbutton" } },
+  { .mnemonic = "LD", .window = &loading_command, .builder = &loading_editor_builder,
+    .widget = {
+      [DECK_FIELD_I2] = "loading_i2_spinbutton",
+      [DECK_FIELD_I3] = "loading_i3_spinbutton",
+      [DECK_FIELD_I4] = "loading_i4_spinbutton",
+      [DECK_FIELD_F1] = "loading_f1_spinbutton",
+      [DECK_FIELD_F2] = "loading_f2_spinbutton",
+      [DECK_FIELD_F3] = "loading_f3_spinbutton" } },
+  { .mnemonic = "NT", .window = &network_command, .builder = &network_editor_builder,
+    .widget = {
+      [DECK_FIELD_I1] = "network_i1_spinbutton",
+      [DECK_FIELD_I2] = "network_i2_spinbutton",
+      [DECK_FIELD_I3] = "network_i3_spinbutton",
+      [DECK_FIELD_I4] = "network_i4_spinbutton",
+      [DECK_FIELD_F1] = "network_f1_spinbutton",
+      [DECK_FIELD_F2] = "network_f2_spinbutton",
+      [DECK_FIELD_F3] = "network_f3_spinbutton",
+      [DECK_FIELD_F4] = "network_f4_spinbutton",
+      [DECK_FIELD_F5] = "network_f5_spinbutton",
+      [DECK_FIELD_F6] = "network_f6_spinbutton" } },
+  { .mnemonic = "TL", .window = &txline_command, .builder = &txline_editor_builder,
+    .widget = {
+      [DECK_FIELD_I1] = "txline_i1_spinbutton",
+      [DECK_FIELD_I2] = "txline_i2_spinbutton",
+      [DECK_FIELD_I3] = "txline_i3_spinbutton",
+      [DECK_FIELD_I4] = "txline_i4_spinbutton",
+      [DECK_FIELD_F1] = "txline_f1_spinbutton",
+      [DECK_FIELD_F2] = "txline_f2_spinbutton",
+      [DECK_FIELD_F3] = "txline_f3_spinbutton",
+      [DECK_FIELD_F4] = "txline_f4_spinbutton",
+      [DECK_FIELD_F5] = "txline_f5_spinbutton",
+      [DECK_FIELD_F6] = "txline_f6_spinbutton" } },
+  { .mnemonic = NULL },
 };
 
 /* Type of each pane store column */
@@ -253,11 +405,303 @@ problem_count_show( const deck_problems_t *list, deck_severity_t severity,
 }
 
 /**
+ * card_field_row() - find the card editor fields showing a mnemonic's cards
+ * @mnemonic: card mnemonic
+ *
+ * Return: the mnemonic's card_field_widgets[] row, NULL for a card no row
+ * names
+ */
+static const card_field_widgets_t *
+card_field_row( const char *mnemonic )
+{
+  const card_field_widgets_t *row = card_field_widgets;
+
+  while( (row->mnemonic != NULL) && (strcmp(row->mnemonic, mnemonic) != 0) )
+    row++;
+
+  return( (row->mnemonic != NULL) ? row : NULL );
+}
+
+/**
+ * field_mark_clear() - remove a card editor field's outline, icon and icon
+ * tooltip
+ * @field: the field's widget
+ */
+static void
+field_mark_clear( GtkWidget *field )
+{
+  GtkStyleContext *context = gtk_widget_get_style_context( field );
+  int severity;
+
+  for( severity = 0; severity < DECK_SEVERITY_COUNT; severity++ )
+  {
+    if( severity_class[severity] == NULL ) continue;
+    gtk_style_context_remove_class( context, severity_class[severity] );
+  }
+
+  if( GTK_IS_ENTRY(field) )
+  {
+    gtk_entry_set_icon_from_icon_name( GTK_ENTRY(field),
+        GTK_ENTRY_ICON_SECONDARY, NULL );
+    gtk_entry_set_icon_tooltip_text( GTK_ENTRY(field),
+        GTK_ENTRY_ICON_SECONDARY, NULL );
+  }
+  else
+  {
+    /* A field that is no entry carries no icon */
+  }
+}
+
+/**
+ * card_row_marks_clear() - clear the marks of every field one
+ * card_field_widgets[] row names
+ * @row: the row, whose editor is open
+ */
+static void
+card_row_marks_clear( const card_field_widgets_t *row )
+{
+  int field;
+
+  for( field = 0; field < DECK_FIELD_COUNT; field++ )
+  {
+    if( row->widget[field] == NULL ) continue;
+    field_mark_clear( Builder_Get_Object(*row->builder, row->widget[field]) );
+  }
+}
+
+/**
+ * card_editor_marks_clear() - clear the marks of every field an open card
+ * editor shows
+ * @window: the editor's window global
+ *
+ * Cards sharing the editor, eg GW and GC, each name some of its fields.
+ */
+static void
+card_editor_marks_clear( GtkWidget **window )
+{
+  const card_field_widgets_t *row;
+
+  for( row = card_field_widgets; row->mnemonic != NULL; row++ )
+  {
+    if( row->window != window ) continue;
+    card_row_marks_clear( row );
+  }
+}
+
+/**
+ * open_card_editors_marks_clear() - clear the marks of every field each open
+ * card editor shows
+ */
+static void
+open_card_editors_marks_clear( void )
+{
+  const card_field_widgets_t *row;
+
+  for( row = card_field_widgets; row->mnemonic != NULL; row++ )
+  {
+    if( *row->window == NULL ) continue;
+    card_row_marks_clear( row );
+  }
+}
+
+/**
+ * field_problems_hold() - add a problem to those naming its card field
+ * @held: the problems already naming the field
+ * @problem: problem naming the field
+ */
+static void
+field_problems_hold( field_problems_t *held, const deck_problem_t *problem )
+{
+  if( held->text == NULL )
+  {
+    held->severity = problem->severity;
+    held->text = g_string_new( problem->text );
+  }
+  else
+  {
+    /* Keep the most severe problem's severity, deck_severity_t running least
+     * severe first, and append each text a blank line apart */
+    held->severity = MAX( held->severity, problem->severity );
+    g_string_append_printf( held->text, "\n\n%s", problem->text );
+  }
+}
+
+/**
+ * field_mark() - outline a card editor field and give it the icon of its
+ * problems
+ * @field: the field's widget
+ * @severity: the most severe problem naming the field
+ * @text: every problem text naming the field
+ *
+ * Information takes the icon alone.  An entry's icon tooltip holds @text,
+ * while the widget's own tooltip keeps describing the field.
+ */
+static void
+field_mark( GtkWidget *field, deck_severity_t severity, const char *text )
+{
+  if( severity_class[severity] != NULL )
+    gtk_style_context_add_class( gtk_widget_get_style_context(field),
+        severity_class[severity] );
+  else
+  {
+    /* Information outlines nothing */
+  }
+
+  if( GTK_IS_ENTRY(field) )
+  {
+    gtk_entry_set_icon_from_icon_name( GTK_ENTRY(field),
+        GTK_ENTRY_ICON_SECONDARY, severity_icon[severity] );
+    gtk_entry_set_icon_tooltip_text( GTK_ENTRY(field),
+        GTK_ENTRY_ICON_SECONDARY, text );
+  }
+  else
+  {
+    /* A field that is no entry takes the outline alone */
+  }
+}
+
+/**
+ * card_fields_mark() - mark each field of a card's editor that a listed
+ * problem names
+ * @list: problem list read
+ * @card: the card, by section and row
+ * @row: the card_field_widgets[] row of the card's mnemonic, whose editor is
+ *       open
+ */
+static void
+card_fields_mark( const deck_problems_t *list, deck_card_t card,
+    const card_field_widgets_t *row )
+{
+  field_problems_t held[DECK_FIELD_COUNT] = { 0 };
+  int idx, field;
+
+  for( idx = 0; idx < mem_array_count(list->items); idx++ )
+  {
+    const deck_problem_t *problem = &list->items[idx];
+
+    /* Gather only the problems naming a field the card's editor shows */
+    if( (problem->card.section != card.section) ||
+        (problem->card.row != card.row) ||
+        (problem->field == DECK_FIELD_NONE) ||
+        (row->widget[problem->field] == NULL) )
+      continue;
+
+    field_problems_hold( &held[problem->field], problem );
+  }
+
+  for( field = 0; field < DECK_FIELD_COUNT; field++ )
+  {
+    if( held[field].text == NULL ) continue;
+
+    field_mark( Builder_Get_Object(*row->builder, row->widget[field]),
+        held[field].severity, held[field].text->str );
+    g_string_free( held[field].text, TRUE );
+  }
+}
+
+/**
+ * card_list_section() - name the deck section a NEC2 editor card list holds
+ * @view: the card list
+ *
+ * Return: the list's section, DECK_SECTION_NONE for a view listing no section
+ */
+static deck_section_t
+card_list_section( GtkTreeView *view )
+{
+  deck_section_t found = DECK_SECTION_NONE;
+  int section;
+
+  for( section = 0; section < DECK_SECTION_COUNT; section++ )
+  {
+    if( *section_lists[section].view != view ) continue;
+    found = (deck_section_t)section;
+  }
+
+  return( found );
+}
+
+/**
+ * deck_problem_ui_mark_selected() - mark the fields of the card editor a card
+ * list's selected row opened
+ * @view: NEC2 editor card list whose selected row names the card
+ *
+ * The editor's fields lose the marks of the card it showed before; each field
+ * showing a card field the load's problems name then takes their outline and
+ * icon.
+ */
+void
+deck_problem_ui_mark_selected( GtkTreeView *view )
+{
+  deck_section_t section = card_list_section( view );
+  deck_card_t card = { .section = section };
+  const card_field_widgets_t *row;
+  GtkTreeModel *model;
+  GtkTreeIter iter;
+  GtkTreePath *path;
+  gchar *mnemonic;
+
+  if( section == DECK_SECTION_NONE )
+  {
+    BUG( "card editor opened from a list holding no deck section\n" );
+    return;
+  }
+
+  /* A list selecting no row opened no card editor */
+  if( !gtk_tree_selection_get_selected(
+        gtk_tree_view_get_selection(view), &model, &iter) )
+    return;
+
+  path = gtk_tree_model_get_path( model, &iter );
+  card.row = gtk_tree_path_get_indices( path )[0];
+  gtk_tree_path_free( path );
+  gtk_tree_model_get( model, &iter,
+      section_lists[section].name_column, &mnemonic, -1 );
+  g_strlcpy( card.mnemonic, mnemonic, sizeof(card.mnemonic) );
+  g_free( mnemonic );
+
+  row = card_field_row( card.mnemonic );
+
+  /* Mark only an open editor showing fields of the card's mnemonic */
+  if( (row != NULL) && (*row->window != NULL) )
+  {
+    card_editor_marks_clear( row->window );
+    card_fields_mark( deck_load_problems(), card, row );
+  }
+  else
+  {
+    /* No field shows the card, eg a GE or an SY card */
+  }
+}
+
+/**
+ * deck_problem_ui_marks_clear() - clear the marks of the open card editor
+ * showing a mnemonic's cards
+ * @mnemonic: card mnemonic the editor shows
+ *
+ * An editor starting a new card calls this, since the new card holds none of
+ * the problems its fields showed.
+ */
+void
+deck_problem_ui_marks_clear( const char *mnemonic )
+{
+  const card_field_widgets_t *row = card_field_row( mnemonic );
+
+  if( (row == NULL) || (*row->window == NULL) )
+  {
+    BUG( "no open card editor shows the fields of %s cards\n", mnemonic );
+    return;
+  }
+
+  card_editor_marks_clear( row->window );
+}
+
+/**
  * deck_problem_ui_refresh() - show the current load's problems in the main
  * window's indicator and the NEC2 editor's pane
  *
  * The indicator shows from the first load on, so its zero counts report a
- * clean deck.
+ * clean deck.  Open card editors lose their marks, which showed the problems
+ * of the load this one replaced.
  */
 void
 deck_problem_ui_refresh( void )
@@ -267,6 +711,7 @@ deck_problem_ui_refresh( void )
   problem_count_show( list, DECK_ERROR, "main_problem_error_label" );
   problem_count_show( list, DECK_WARNING, "main_problem_warning_label" );
   gtk_widget_show( Builder_Get_Object(main_window_builder, "main_problem_button") );
+  open_card_editors_marks_clear();
 
   if( nec2_edit_window != NULL )
     problem_pane_refresh( list );
@@ -332,7 +777,7 @@ on_nec2_problem_treeview_row_activated( GtkTreeView *view, GtkTreePath *path,
 
   /* Reveal the card's row, unless the problem names no card */
   if( keys.section != DECK_SECTION_NONE )
-    problem_card_reveal( *section_views[keys.section], keys.row );
+    problem_card_reveal( *section_lists[keys.section].view, keys.row );
   else
   {
     /* No card row exists to select, so no card editor opens */
