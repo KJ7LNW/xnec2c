@@ -142,6 +142,7 @@ bin_geometry_verify_test_SOURCES = src/geometry_verify_test.c \
 	src/integration_test_stubs.c \
 	$(top_srcdir)/src/geometry.c \
 	$(top_srcdir)/src/geometry.h \
+	$(top_srcdir)/src/deck/deck_mnemonic.c \
 	$(top_srcdir)/src/deck/deck_problem.c \
 	$(top_srcdir)/src/deck/deck_text.c \
 	$(top_srcdir)/src/shared.c \

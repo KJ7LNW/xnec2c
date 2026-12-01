@@ -1058,8 +1058,9 @@ datagn( void )
         pr_err("%2s %3d %5d %10.5f %10.5f %10.5f %10.5f %10.5f %10.5f %10.5f\n",
 			gm, itg, ns, xw1, yw1, zw1, xw2, yw2, zw2, rad);
 
-        /* End the section at a command card, which marks the geometry
-         * section's missing GE card; skip a card neither section knows */
+        /* End the section at a command card, which a stream holds where its
+         * GE card is missing; deck_text_open() closes the geometry ahead of a
+         * deck's first command card.  Skip a card neither section knows */
         if( is_command_mnemonic( gm ) )
         {
           deck_report( DECK_ERROR, DECK_FIELD_NONE,
@@ -2084,7 +2085,9 @@ readmn( char *mn, int *i1, int *i2, int *i3, int *i4,
   if( (line_buf[1] > 0x60) && (line_buf[1] < 0x79) )
     line_buf[1] = (char)toupper( (int)line_buf[1] );
 
-  /* Read the end of the file as an appended EN card, so the deck loads */
+  /* Read a stream ending inside the command section as an appended EN card,
+   * so the deck loads; deck_text_open() closes every deck it opens with an
+   * EN card */
   if( eof == EOF )
   {
     Strlcpy( mn, "EN", 3 );
@@ -2330,7 +2333,9 @@ readgm( char *gm, int *i1, int *i2, double *x1,
   if( (line_buf[1] > 0x60) && (line_buf[1] < 0x79) )
     line_buf[1] = (char)toupper( (int)line_buf[1] );
 
-  /* Read the end of the file as an appended GE card, so the geometry section ends */
+  /* Read a stream ending inside the geometry section as an appended GE card,
+   * so the section ends; deck_text_open() closes the geometry of every deck
+   * it opens with a GE card */
   if( eof == EOF )
   {
     Strlcpy( gm, "GE", 3 );
