@@ -48,7 +48,7 @@ typedef struct
   /* DECK_SECTION_NONE when a problem names no card */
   deck_section_t section;
 
-  /* 0-based row in the section's editor list; -1 for a card it lists no row for */
+  /* 0-based row in the section's editor list */
   int row;
 
   /* 1-based physical line; 0 for a card a repair inserted */

@@ -330,9 +330,8 @@ on_nec2_problem_treeview_row_activated( GtkTreeView *view, GtkTreePath *path,
 
   keys = problem_keys_read( model, &iter );
 
-  /* Reveal the card's row, unless the problem names no card or a card the
-   * NEC2 editor lists no row for */
-  if( (keys.section != DECK_SECTION_NONE) && (keys.row >= 0) )
+  /* Reveal the card's row, unless the problem names no card */
+  if( keys.section != DECK_SECTION_NONE )
     problem_card_reveal( *section_views[keys.section], keys.row );
   else
   {

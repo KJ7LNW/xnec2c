@@ -1,13 +1,15 @@
 /*
- * deck_text.c - open the input deck and index its cards
+ * deck_text.c - open the input deck with its comments repaired and index its cards
  *
- * The card table maps each stream offset the parser reaches to the card it
- * last read, so a problem the parser reports names that card's section,
- * NEC2 editor row and physical line.
+ * The deck opens as a memory stream holding its cards as the parser reads
+ * them, its CM cards gathered ahead of its CE card.  The card table maps each
+ * stream offset the parser reaches to the card it last read, so a problem the
+ * parser reports names that card's section, NEC2 editor row and physical line.
  */
 
 #include <errno.h>
 #include <stdarg.h>
+#include <unistd.h>
 #include "deck_text.h"
 #include "../shared.h"
 #include "../utils.h"
@@ -24,6 +26,17 @@ typedef struct
    * geometry parser has not read at its loop */
   int         first[DECK_ELEMENT_COUNT];
 } deck_card_row_t;
+
+/* One card of the deck file: its text as Load_Line() returns it, the offset
+ * Load_Line() leaves after reading it, its physical line and its capitalized
+ * mnemonic */
+typedef struct
+{
+  const char *text;
+  long        end;
+  int         line;
+  char        mnemonic[3];
+} deck_file_card_t;
 
 /* A section's closing mnemonic and the section the following card opens */
 typedef struct
@@ -45,33 +58,19 @@ static const deck_section_end_t section_ends[DECK_SECTION_COUNT] =
 static deck_card_row_t *card_rows;
 
 /**
- * deck_card_takes_row() - report whether the NEC2 editor lists a row for a card
- * @card: card with its section and mnemonic set
- *
- * The geometry and command lists skip in-data CM comments.
- *
- * Return: TRUE when the card's section list holds a row for it
- */
-static gboolean
-deck_card_takes_row( const deck_card_t *card )
-{
-  return( (card->section == DECK_SECTION_COMMENT) ||
-      (strcmp(card->mnemonic, "CM") != 0) );
-}
-
-/**
  * deck_section_after() - name the section of the card following a card
- * @card: card with its section and mnemonic set
+ * @section: section the card belongs to
+ * @mnemonic: the card's capitalized mnemonic
  *
- * Return: the next section when @card closes its own, else @card's section
+ * Return: the next section when the card closes @section, else @section
  */
 static deck_section_t
-deck_section_after( const deck_card_t *card )
+deck_section_after( deck_section_t section, const char *mnemonic )
 {
-  const deck_section_end_t *end = &section_ends[card->section];
+  const deck_section_end_t *end = &section_ends[section];
 
-  return( ((end->close != NULL) && (strcmp(card->mnemonic, end->close) == 0))
-      ? end->next : card->section );
+  return( ((end->close != NULL) && (strcmp(mnemonic, end->close) == 0))
+      ? end->next : section );
 }
 
 /**
@@ -95,48 +94,55 @@ deck_card_row_init( long end, deck_section_t section )
 }
 
 /**
- * deck_card_rows_scan() - record each card's end offset, section and row
- * @fp: deck stream positioned at its start
+ * deck_file_card_is_cm() - report whether a deck file card is a CM comment card
+ * @card: the card
+ *
+ * Return: TRUE for a CM card
+ */
+static gboolean
+deck_file_card_is_cm( const deck_file_card_t *card )
+{
+  return( strcmp(card->mnemonic, "CM") == 0 );
+}
+
+/**
+ * deck_file_cards_read() - read each card of a deck file
+ * @fp: deck file stream positioned at its start
  *
  * Reads the cards through Load_Line(), the reader every deck section uses,
- * so each recorded end is an offset the parser reaches after that card.
+ * recording each card's text, the offset Load_Line() leaves after reading it
+ * and its capitalized mnemonic.
+ *
+ * Return: the cards in file order, a managed array released through
+ * deck_file_cards_free(); NULL for a deck holding no card
  */
-static void
-deck_card_rows_scan( FILE *fp )
+static deck_file_card_t *
+deck_file_cards_read( FILE *fp )
 {
   char buff[LINE_LEN + 1];
-  int section_rows[DECK_SECTION_COUNT] = { 0 };
-  deck_section_t section = DECK_SECTION_COMMENT;
+  deck_file_card_t *cards = NULL;
   int count;
-
-  mem_array_free( &card_rows );
 
   /* Each Load_Line() call reads one card until it returns EOF */
   while( Load_Line(buff, fp) != EOF )
   {
-    deck_card_row_t row = deck_card_row_init( ftell(fp), section );
+    count = mem_array_count( cards );
+    mem_array_realloc( &cards, count + 1 );
+    cards[count].text = mem_strdup( buff );
+    cards[count].end = ftell( fp );
 
     /* Capitalize the mnemonic, as the section readers compare it */
-    row.card.mnemonic[0] = g_ascii_toupper( buff[0] );
-    row.card.mnemonic[1] = g_ascii_toupper( buff[1] );
-
-    /* Number the card among the rows of its section's editor list */
-    if( deck_card_takes_row(&row.card) )
-      row.card.row = section_rows[section]++;
-    else
-      row.card.row = -1;
-
-    count = mem_array_count( card_rows );
-    mem_array_realloc( &card_rows, count + 1 );
-    card_rows[count] = row;
-
-    section = deck_section_after( &row.card );
+    cards[count].mnemonic[0] = g_ascii_toupper( buff[0] );
+    cards[count].mnemonic[1] = g_ascii_toupper( buff[1] );
   }
+
+  return( cards );
 }
 
 /**
- * deck_card_lines_number() - give each recorded card its physical line
- * @fp: deck stream the card rows were scanned from
+ * deck_file_cards_number() - give each card of a deck file its physical line
+ * @fp: deck file stream the cards were read from
+ * @cards: the cards, each holding its end offset
  *
  * A line break is a CR, or an LF not following a CR, so LF, CRLF and CR
  * decks number alike.  A card's line is one past the breaks before its last
@@ -144,16 +150,16 @@ deck_card_rows_scan( FILE *fp )
  * and none at the end of the file.
  */
 static void
-deck_card_lines_number( FILE *fp )
+deck_file_cards_number( FILE *fp, deck_file_card_t *cards )
 {
   int breaks = 0, prev = EOF, chr, idx;
   gboolean broke = FALSE;
   long pos = 0;
 
   rewind( fp );
-  for( idx = 0; idx < mem_array_count(card_rows); idx++ )
+  for( idx = 0; idx < mem_array_count(cards); idx++ )
   {
-    while( pos < card_rows[idx].end )
+    while( pos < cards[idx].end )
     {
       chr = fgetc( fp );
       broke = (chr == CR) || ((chr == LF) && (prev != CR));
@@ -162,30 +168,264 @@ deck_card_lines_number( FILE *fp )
       pos++;
     }
 
-    card_rows[idx].card.line = breaks - (broke ? 1 : 0) + 1;
+    cards[idx].line = breaks - (broke ? 1 : 0) + 1;
   }
 }
 
 /**
- * deck_text_open() - open the input deck and index its cards
+ * deck_file_cards_free() - release the cards of a deck file
+ * @cards: the managed card array, left NULL
+ */
+static void
+deck_file_cards_free( deck_file_card_t **cards )
+{
+  int idx;
+
+  for( idx = 0; idx < mem_array_count(*cards); idx++ )
+    mem_free( &(*cards)[idx].text );
+
+  mem_array_free( cards );
+}
+
+/**
+ * deck_text_size() - size the memory stream holding a deck's repaired text
+ * @cards: the deck file's cards
+ *
+ * Return: bytes holding each card's text and line break, the CE card a
+ * repair can insert with its line break, and the null byte the stream writes
+ * after its text
+ */
+static size_t
+deck_text_size( const deck_file_card_t *cards )
+{
+  size_t size = strlen( section_ends[DECK_SECTION_COMMENT].close ) + 2;
+  int idx;
+
+  for( idx = 0; idx < mem_array_count(cards); idx++ )
+    size += strlen( cards[idx].text ) + 1;
+
+  return( size );
+}
+
+/**
+ * deck_card_row_append() - write a card into the repaired deck text and index it
+ * @stream: memory stream receiving the repaired deck text
+ * @card: the card; its line is 0 for a card a repair inserts
+ *
+ * Writes the card's text on a line of its own and records the card on the
+ * section and NEC2 editor row following the card written before it.
+ *
+ * Return: the recorded card
+ */
+static deck_card_t
+deck_card_row_append( FILE *stream, const deck_file_card_t *card )
+{
+  int count = mem_array_count( card_rows );
+  const deck_card_t *prev = (count > 0) ? &card_rows[count - 1].card : NULL;
+  deck_section_t section = (prev != NULL)
+    ? deck_section_after( prev->section, prev->mnemonic ) : DECK_SECTION_COMMENT;
+  deck_card_row_t row;
+
+  /* A write overrunning the stream surfaces when deck_text_open() flushes it */
+  fprintf( stream, "%s\n", card->text );
+
+  row = deck_card_row_init( ftell(stream), section );
+  row.card.row = ((prev != NULL) && (prev->section == section)) ? (prev->row + 1) : 0;
+  row.card.line = card->line;
+  memcpy( row.card.mnemonic, card->mnemonic, sizeof(row.card.mnemonic) );
+
+  mem_array_realloc( &card_rows, count + 1 );
+  card_rows[count] = row;
+
+  return( row.card );
+}
+
+/**
+ * deck_comment_move_log() - log a CM card's move into the comments
+ * @moved: the moved card, at its row among the comments
+ * @left: section the card stood in before its move
+ */
+static void
+deck_comment_move_log( deck_card_t moved, deck_section_t left )
+{
+  switch( left )
+  {
+    case DECK_SECTION_GEOMETRY:
+      deck_repair_log( moved, _("Ignoring CM card in geometry") );
+      break;
+
+    case DECK_SECTION_COMMAND:
+      deck_repair_log( moved, _("Ignoring CM card in commands") );
+      break;
+
+    case DECK_SECTION_NONE:
+    case DECK_SECTION_COMMENT:
+    case DECK_SECTION_COUNT:
+      BUG( "CM card on comment row %d moved from section %d, which follows no comments\n",
+          moved.row, left );
+      break;
+  }
+}
+
+/**
+ * deck_comments_move() - write a deck's CM cards among its data cards into its comments
+ * @stream: memory stream receiving the repaired deck text
+ * @cards: the deck file's cards
+ * @first: index of the first card after the deck's comments
+ *
+ * Writes each CM card from @first on, in deck order, and logs its move with
+ * the section the data cards before it open.
+ */
+static void
+deck_comments_move( FILE *stream, const deck_file_card_t *cards, int first )
+{
+  deck_section_t section = section_ends[DECK_SECTION_COMMENT].next;
+  int idx;
+
+  for( idx = first; idx < mem_array_count(cards); idx++ )
+  {
+    if( deck_file_card_is_cm(&cards[idx]) )
+      deck_comment_move_log( deck_card_row_append(stream, &cards[idx]), section );
+    else
+      section = deck_section_after( section, cards[idx].mnemonic );
+  }
+}
+
+/**
+ * deck_comments_end() - find the card ending a deck's leading CM cards
+ * @cards: the deck file's cards
+ *
+ * Return: the index of the first card that is not a CM card; the card count
+ * when every card is one
+ */
+static int
+deck_comments_end( const deck_file_card_t *cards )
+{
+  int idx = 0;
+
+  while( (idx < mem_array_count(cards)) && deck_file_card_is_cm(&cards[idx]) )
+    idx++;
+
+  return( idx );
+}
+
+/**
+ * deck_comments_repair() - write a deck's cards with its comments repaired
+ * @stream: memory stream receiving the repaired deck text
+ * @cards: the deck file's cards
+ *
+ * Writes the deck's leading CM cards, then each CM card among its data cards,
+ * then the CE card closing its comments, inserted when the deck lacks one,
+ * then its data cards in deck order.  Each moved CM card and an inserted CE
+ * card log their repair.
+ */
+static void
+deck_comments_repair( FILE *stream, const deck_file_card_t *cards )
+{
+  const char *ce = section_ends[DECK_SECTION_COMMENT].close;
+  deck_file_card_t inserted = { .text = ce };
+  int count = mem_array_count( cards );
+  int end = deck_comments_end( cards );
+  gboolean closed = (end < count) && (strcmp(cards[end].mnemonic, ce) == 0);
+  int first = closed ? (end + 1) : end;
+  int idx;
+
+  g_strlcpy( inserted.mnemonic, ce, sizeof(inserted.mnemonic) );
+
+  for( idx = 0; idx < end; idx++ )
+    deck_card_row_append( stream, &cards[idx] );
+
+  deck_comments_move( stream, cards, first );
+
+  /* Close the comments with the deck's CE card, else with a CE card inserted
+   * ahead of the first data card, or at the end of a deck holding none */
+  if( closed )
+    deck_card_row_append( stream, &cards[end] );
+  else if( end < count )
+    deck_repair_log( deck_card_row_append(stream, &inserted),
+        _("Read_Comments():\n"
+          " Error reading input file\n"
+          "Comment mnemonic incorrect") );
+  else
+    deck_repair_log( deck_card_row_append(stream, &inserted),
+        _("Error reading Comments\n"
+          "Unexpected EOF (End of File)") );
+
+  for( idx = first; idx < count; idx++ )
+  {
+    /* The CM cards among the data cards stand among the comments */
+    if( deck_file_card_is_cm(&cards[idx]) )
+      continue;
+
+    deck_card_row_append( stream, &cards[idx] );
+  }
+}
+
+/**
+ * deck_text_close() - close the input deck and empty its card table
+ */
+static void
+deck_text_close( void )
+{
+  Close_File( &input_fp );
+  mem_array_free( &card_rows );
+}
+
+/**
+ * deck_text_open() - open the input deck with its comments repaired and index its cards
  * @path: deck file path
  *
- * Opens input_fp on @path, records each card's stream end, section, NEC2
- * editor row and physical line, then rewinds input_fp for the parser.
+ * Reads the deck file's cards and opens input_fp on a memory stream holding
+ * them with the deck's comments repaired, recording each card's stream end,
+ * section, NEC2 editor row and physical line, then rewinds input_fp for the
+ * parser.  The memory stream owns the buffer it allocates and frees it when
+ * input_fp closes.
  *
- * Return: TRUE when the deck opened, FALSE once Open_File() reported failure
+ * Return: TRUE when the deck opened; FALSE, no deck left open, once the file
+ * or its memory stream failed to open
  */
 gboolean
 deck_text_open( char *path )
 {
-  if( !Open_File(&input_fp, path, "r") )
+  FILE *deck_fp = NULL;
+  deck_file_card_t *cards;
+  gboolean opened = FALSE;
+
+  /* Close the open deck, so a deck failing to open leaves none open */
+  deck_text_close();
+  if( !Open_File(&deck_fp, path, "r") )
     return( FALSE );
 
-  deck_card_rows_scan( input_fp );
-  deck_card_lines_number( input_fp );
-  rewind( input_fp );
+  cards = deck_file_cards_read( deck_fp );
+  deck_file_cards_number( deck_fp, cards );
+  Close_File( &deck_fp );
 
-  return( TRUE );
+  input_fp = fmemopen( NULL, deck_text_size(cards), "w+" );
+  if( input_fp == NULL )
+  {
+    Stop( ERR_STOP, _("xnec2c[%d]: %s: Failed to open file: %s\n"),
+        getpid(), path, strerror(errno) );
+  }
+  else
+  {
+    deck_comments_repair( input_fp, cards );
+
+    /* Seeking flushes the text deck_text_size() sized the stream for, so a
+     * failed flush marks a sizing defect */
+    if( fseek(input_fp, 0, SEEK_SET) != 0 )
+    {
+      BUG( "repaired deck text of %s overran its memory stream: %s\n", path, strerror(errno) );
+      deck_text_close();
+    }
+    else
+    {
+      opened = TRUE;
+    }
+  }
+
+  deck_file_cards_free( &cards );
+
+  return( opened );
 }
 
 /**

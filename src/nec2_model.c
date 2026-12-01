@@ -638,9 +638,6 @@ List_Geometry( void )
         &fv[4], &fv[5], &fv[6]) == DECK_READ_FAIL )
       break;
 
-    /* Ignore in-data (NEC4 style) comments */
-    if( strcmp(ain, "CM") == 0 ) continue;
-
     /* Retrieve expression text preserved during parsing */
     readgm_get_field_exprs(iexprs, fexprs);
     raw_text = readgm_get_raw_text();
@@ -719,9 +716,6 @@ List_Commands( void )
     readmn(
         ain, &iv[0], &iv[1], &iv[2], &iv[3], &fv[0],
         &fv[1], &fv[2], &fv[3], &fv[4], &fv[5] );
-
-    /* Ignore in-data (NEC4 style) comments */
-    if( strcmp(ain, "CM") == 0 ) continue;
 
     /* Retrieve expression text preserved during parsing */
     readmn_get_field_exprs(iexprs, fexprs);

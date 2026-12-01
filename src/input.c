@@ -129,7 +129,9 @@ input_data_free( void )
 
 /* Read_Comments()
  *
- * Reads CM comment cards from input file
+ * Reads CM comment cards from input file through the CE card, which
+ * deck_text_open() inserts when the deck lacks it; each failure lists a
+ * deck error for a stream ending or breaking mid-read
  */
   gboolean
 Read_Comments( void )
@@ -150,7 +152,7 @@ Read_Comments( void )
     /* read a line from input file */
     if( Load_Line(line_buf, input_fp) == EOF )
     {
-      Stop( ERR_OK, _("Error reading Comments\n"
+      deck_report( DECK_ERROR, DECK_FIELD_NONE, _("Error reading Comments\n"
             "Unexpected EOF (End of File)") );
       return( FALSE );
     }
@@ -164,7 +166,7 @@ Read_Comments( void )
     /* Check that comment line is not short */
     if( strlen(line_buf) < 2 )
     {
-      Stop( ERR_OK, _("Error reading Comments\n"
+      deck_report( DECK_ERROR, DECK_FIELD_NONE, _("Error reading Comments\n"
             "Comment mnemonic short or missing") );
       return( FALSE );
     }
@@ -175,7 +177,7 @@ Read_Comments( void )
     /* Check for incorrect mnemonic */
     if( (strcmp(ain, "CM") != 0) && (strcmp(ain, "CE") != 0) )
     {
-      Stop( ERR_OK, _("Read_Comments():\n"
+      deck_report( DECK_ERROR, DECK_FIELD_NONE, _("Read_Comments():\n"
             " Error reading input file\n"
             "Comment mnemonic incorrect") );
       return( FALSE );
@@ -1450,13 +1452,10 @@ Read_Commands( void )
     /* take action according to card id mnemonic */
     switch( ain_num )
     {
-      case CM: /* "cm" card ignored, comments in data cards as in NEC4 */
+      case CM: /* deck_text_open() moves every CM card into the comments */
         pr_warn("ignoring CM card in commands\n");
-
-        /* Warn that the NEC2 editor lists no row for the card, so an
-         * editor save drops it */
-        deck_report( DECK_WARNING, DECK_FIELD_NONE,
-            _("Ignoring CM card in commands") );
+        BUG( "CM card at deck line %d reached the command parser\n",
+            deck_card_current().line );
         continue;
 
       /* CP requests an auxiliary maximum-coupling and isolation report
@@ -2258,13 +2257,6 @@ readmn( char *mn, int *i1, int *i2, int *i3, int *i4,
     return( DECK_READ_OK );
   }
 
-  /* Compatibility with NEC4, comments between data cards */
-  if( strncmp(mn, "CM", 2) == 0 )
-  {
-    mem_free(&startptr);
-    return( DECK_READ_OK );
-  }
-
   /* Validate characters in command card data; the validator logs the
    * spurious character, the card's problem is listed here, and the card
    * text after the mnemonic stays for its NEC2 editor row */
@@ -2498,14 +2490,6 @@ readgm( char *gm, int *i1, int *i2, double *x1,
 
   /* Return if only mnemonic on card */
   if( len == 2 )
-  {
-    mem_free(&startptr);
-    return( DECK_READ_OK );
-  }
-
-  /* Compatibility with NEC4,
-   * comments between data cards */
-  if( strcmp(gm, "CM") == 0 )
   {
     mem_free(&startptr);
     return( DECK_READ_OK );

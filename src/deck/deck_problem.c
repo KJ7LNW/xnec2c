@@ -55,8 +55,7 @@ deck_problems_hold( const deck_problems_t *list, const deck_problem_t *problem )
  * deck_card_label() - name a card by its mnemonic and 1-based editor row
  * @at: card to name
  *
- * Return: "<MN> <row>", "<MN>" for a card the editor lists no row for, or ""
- * when @at names no card; released with g_free()
+ * Return: "<MN> <row>", or "" when @at names no card; released with g_free()
  */
 char *
 deck_card_label( deck_card_t at )
@@ -65,10 +64,8 @@ deck_card_label( deck_card_t at )
 
   if( at.section == DECK_SECTION_NONE )
     label = g_strdup( "" );
-  else if( at.row >= 0 )
-    label = g_strdup_printf( "%s %d", at.mnemonic, at.row + 1 );
   else
-    label = g_strdup( at.mnemonic );
+    label = g_strdup_printf( "%s %d", at.mnemonic, at.row + 1 );
 
   return( label );
 }
@@ -79,8 +76,8 @@ deck_card_label( deck_card_t at )
  * @text: message, possibly holding newlines
  *
  * Return: "<deck path>:<line>: <MN> <row>: <text>", omitting the line of an
- * inserted card and the row of a card the editor lists no row for, or
- * "<deck path>: <text>" when @at names no card; released with g_free()
+ * inserted card, or "<deck path>: <text>" when @at names no card; released
+ * with g_free()
  */
 static gchar *
 deck_problem_line( deck_card_t at, const char *text )

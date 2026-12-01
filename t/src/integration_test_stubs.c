@@ -283,12 +283,15 @@ Close_File(FILE **fp)
   }
 }
 
-/* Stub for line loading */
+/* Stub for line loading: reads one line and strips its CR and LF, as
+ * src/utils.c Load_Line() returns a line */
 int
 Load_Line(char *buff, FILE *pfile)
 {
   if( fgets(buff, 256, pfile) == NULL )
     return EOF;
+
+  buff[strcspn(buff, "\r\n")] = '\0';
   return 0;
 }
 
