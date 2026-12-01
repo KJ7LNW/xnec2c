@@ -1883,6 +1883,7 @@ gboolean arc(int itg, int ns, double rada, double ang1, double ang2, double rad)
 gboolean conect(int ignd);
 void helix(double tsp, double hl, double a1, double b1, double a2, double b2, double rad, int ns, int itg);
 int isegno(int itagi, int mx);
+int segment_of_tag(int tag, int nth);
 gboolean move(double rox, double roy, double roz, double xs, double ys, double zs, int its, int nrpt, int itgi);
 gboolean patch(int nx, int ny, double ax1, double ay1, double az1, double ax2, double ay2, double az2, double ax3, double ay3, double az3, double ax4, double ay4, double az4);
 gboolean reflc(int ix, int iy, int iz, int iti, int nop);

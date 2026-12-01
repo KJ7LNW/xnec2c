@@ -190,8 +190,6 @@ Open_Input_File( gpointer arg )
    * parsed, and a deck whose problem list holds an error is rejected */
   ok = deck_text_open( rc_config.input_file ) &&
     Read_Comments() && Read_Geometry() &&
-    /* parse no command card naming a tag a skipped geometry card held */
-    (deck_problems_count( deck_load_problems(), DECK_ERROR ) == 0) &&
     Read_Commands() &&
     (deck_problems_count( deck_load_problems(), DECK_ERROR ) == 0);
 

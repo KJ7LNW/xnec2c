@@ -747,12 +747,40 @@ helix(
 
 /*-----------------------------------------------------------------------*/
 
+/**
+ * segment_of_tag() - find the segment number of a tag's nth segment
+ * @tag: tag number the segment carries
+ * @nth: position of the segment among the segments carrying tag, from 1
+ *
+ * Return: the segment's number in the structure, from 1, or -1 when fewer
+ * than nth segments carry tag
+ */
+  int
+segment_of_tag( int tag, int nth )
+{
+  int count = 0, segment = -1, idx;
+
+  /* Count the segments carrying tag up to the nth */
+  for( idx = 0; (idx < data.n) && (segment < 0); idx++ )
+  {
+    if( data.segments[idx].itag != tag )
+      continue;
+
+    count++;
+    segment = (count == nth) ? (idx + 1) : -1;
+  }
+
+  return( segment );
+}
+
+/*-----------------------------------------------------------------------*/
+
 /* isegno returns the segment number of the mth segment having the */
 /* tag number itagi.  if itagi=0 segment number m is returned. */
   int
 isegno( int itagi, int mx)
 {
-  int icnt, iseg;
+  int iseg;
 
   if( mx <= 0)
   {
@@ -762,32 +790,15 @@ isegno( int itagi, int mx)
     return( -1 );
   }
 
-  icnt=0;
   if( itagi == 0)
   {
     iseg = mx;
     return( iseg );
   }
 
-  if( data.n > 0)
-  {
-    int i;
-
-    for( i = 0; i < data.n; i++ )
-    {
-      if(data.segments[i].itag != itagi )
-        continue;
-
-      icnt++;
-      if( icnt == mx)
-      {
-        iseg= i+1;
-        return( iseg );
-      }
-
-    } /* for( i = 0; i < data.n; i++ ) */
-
-  } /* if( data.n > 0) */
+  iseg = segment_of_tag( itagi, mx );
+  if( iseg > 0 )
+    return( iseg );
 
   pr_err("no segment has an itag of %d\n", itagi);
 

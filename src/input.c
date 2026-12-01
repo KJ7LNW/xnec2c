@@ -205,28 +205,6 @@ Read_Comments( void )
 
 /*-----------------------------------------------------------------------*/
 
-/* zero_tag_notice()
- *
- * Reports a control card that selects a segment through a zero tag. A zero tag
- * selects no tag at all: the segment field is then an absolute position in the
- * assembled structure, so geometry inserted ahead of it moves the reference
- * onto a different conductor. Tagging the wire and selecting the segment
- * within that tag binds the reference to the intended conductor. The card is
- * accepted either way, since absolute positioning is legal NEC input.
- */
-  static void
-zero_tag_notice( const char *card, int tag, int seg )
-{
-  if( (tag != 0) || (seg <= 0) ) return;
-
-  pr_warn("%s card: tag 0 selects segment %d by absolute position in the"
-      " structure, not within a tagged wire; give the wire a tag number and"
-      " reference the segment within that tag unless absolute positioning is"
-      " intended\n", card, seg);
-}
-
-/*-----------------------------------------------------------------------*/
-
 /* validate_card_characters()
  *
  * Validates characters in NEC2 card data fields
@@ -1374,8 +1352,9 @@ Read_Commands( void )
        * solution, impedance, gain, or radiation pattern. Ignoring it
        * omits that report alone and leaves every solved quantity intact. */
       case CP: /* "cp" card ignored, maximum coupling between antennas */
-        zero_tag_notice( ain, itmp1, itmp2 );
-        zero_tag_notice( ain, itmp3, itmp4 );
+        if( deck_check_tag_refs( deck_load_problems(), deck_card_current(),
+              &fields ) == DECK_CARD_SKIP )
+          continue;
         pr_warn("CP card is ignored: coupling calculation not implemented\n");
         continue; /* continue card input loop */
 
@@ -1390,6 +1369,12 @@ Read_Commands( void )
         break;
 
       case EX: /* "ex" card, excitation parameters */
+        /* Skip a voltage source naming a segment no wire carries, ahead of
+         * the card's first write */
+        if( deck_check_tag_refs( deck_load_problems(), deck_card_current(),
+              &fields ) == DECK_CARD_SKIP )
+          continue;
+
         netcx.masym = itmp4/10;
         fpat.ixtyp  = itmp1;
 
@@ -1409,7 +1394,6 @@ Read_Commands( void )
             {
               int indx = vsorc.nvqd-1;
 
-              zero_tag_notice( "EX", itmp2, itmp3 );
               if( (vsorc.ivqd[indx] = isegno(itmp2, itmp3)) < 0 )
                 return( FALSE ); /* my addition, error */
               vsorc.vqd[indx]= cmplx( tmp1, tmp2);
@@ -1430,7 +1414,6 @@ Read_Commands( void )
             {
               int indx = vsorc.nsant-1;
 
-              zero_tag_notice( "EX", itmp2, itmp3 );
               if( (vsorc.isant[indx] = isegno(itmp2, itmp3)) < 0 )
                   return( FALSE ); /* my addition, error condition */
               vsorc.vsant[indx]= cmplx( tmp1, tmp2);
@@ -1589,6 +1572,12 @@ Read_Commands( void )
           if( deck_check_card( deck_load_problems(), deck_card_current(),
                 &fields ) == DECK_CARD_SKIP )
             continue;
+
+          /* Skip a load naming a segment no wire carries, over the range its
+           * check above leaves */
+          if( deck_check_tag_refs( deck_load_problems(), deck_card_current(),
+                &fields ) == DECK_CARD_SKIP )
+            continue;
           itmp3 = fields.iv[2];
           itmp4 = fields.iv[3];
           if( itmp4 == 0) itmp4= itmp3;
@@ -1633,7 +1622,6 @@ Read_Commands( void )
             }
             else /* Absolute seg num specified */
             {
-              zero_tag_notice( "LD", itmp2, itmp3 );
               nseg = itmp4 - itmp3 + 1;
               if( nseg <= 0 ) nseg = 1;
               int nrec = (nseg + zload.nldseg);
@@ -1718,8 +1706,10 @@ Read_Commands( void )
                 &fields ) == DECK_CARD_SKIP )
             continue;
 
-          zero_tag_notice( ain, itmp1, itmp2 );
-          zero_tag_notice( ain, itmp3, itmp4 );
+          if( deck_check_tag_refs( deck_load_problems(), deck_card_current(),
+                &fields ) == DECK_CARD_SKIP )
+            continue;
+
           if( ((iseg1 = isegno(itmp1, itmp2)) < 0) ||
               ((iseg2 = isegno(itmp3, itmp4)) < 0) )
           {
@@ -1767,7 +1757,9 @@ Read_Commands( void )
         } /* case 12: case 17: */
 
       case PQ: case PT: /* "pq" and "pt" cards ignored, no printing */
-        zero_tag_notice( ain, itmp2, itmp3 );
+        if( deck_check_tag_refs( deck_load_problems(), deck_card_current(),
+              &fields ) == DECK_CARD_SKIP )
+          continue;
         pr_warn("PQ and PT cards are ignored: printing to file not implemented\n");
         continue; /* continue card input loop */
 

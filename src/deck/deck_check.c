@@ -16,6 +16,23 @@ typedef struct
       deck_card_fields_t *card );
 } deck_card_check_t;
 
+/* Fields of a card holding one reference to a tagged segment: the tag, the
+ * segment's position among the segments carrying that tag, and the end of a
+ * range of positions some cards state */
+typedef struct
+{
+  const char *mnemonic;
+
+  /* Whether the card's form holds this reference, NULL when every form does */
+  gboolean (*names_segment)( const deck_card_fields_t *card );
+
+  deck_field_t tag;
+  deck_field_t segment;
+
+  /* DECK_FIELD_NONE when the card states no range end */
+  deck_field_t segment_last;
+} deck_tag_ref_t;
+
 static deck_card_verdict_t Tag_Seg_Error( deck_problems_t *list,
     deck_card_t at, deck_card_fields_t *card );
 static deck_card_verdict_t check_arc( deck_problems_t *list,
@@ -34,6 +51,8 @@ static deck_card_verdict_t check_line_impedance( deck_problems_t *list,
     deck_card_t at, deck_card_fields_t *card );
 static deck_card_verdict_t check_pattern_request( deck_problems_t *list,
     deck_card_t at, deck_card_fields_t *card );
+static gboolean excitation_names_segment( const deck_card_fields_t *card );
+static gboolean load_names_segment( const deck_card_fields_t *card );
 
 /* Checks per card mnemonic, ended by a row naming no mnemonic */
 static const deck_card_check_t deck_card_checks[] =
@@ -48,6 +67,33 @@ static const deck_card_check_t deck_card_checks[] =
   { .mnemonic = "LD", .check = check_load_tag_steps },
   { .mnemonic = "TL", .check = check_line_impedance },
   { .mnemonic = "RP", .check = check_pattern_request },
+  { .mnemonic = NULL }
+};
+
+/* Tag references per card mnemonic, one row per reference, ended by a row
+ * naming no mnemonic */
+static const deck_tag_ref_t tag_ref_fields[] =
+{
+  { .mnemonic = "CP", .tag = DECK_FIELD_I1, .segment = DECK_FIELD_I2,
+    .segment_last = DECK_FIELD_NONE },
+  { .mnemonic = "CP", .tag = DECK_FIELD_I3, .segment = DECK_FIELD_I4,
+    .segment_last = DECK_FIELD_NONE },
+  { .mnemonic = "EX", .names_segment = excitation_names_segment,
+    .tag = DECK_FIELD_I2, .segment = DECK_FIELD_I3, .segment_last = DECK_FIELD_NONE },
+  { .mnemonic = "LD", .names_segment = load_names_segment,
+    .tag = DECK_FIELD_I2, .segment = DECK_FIELD_I3, .segment_last = DECK_FIELD_I4 },
+  { .mnemonic = "NT", .tag = DECK_FIELD_I1, .segment = DECK_FIELD_I2,
+    .segment_last = DECK_FIELD_NONE },
+  { .mnemonic = "NT", .tag = DECK_FIELD_I3, .segment = DECK_FIELD_I4,
+    .segment_last = DECK_FIELD_NONE },
+  { .mnemonic = "PQ", .tag = DECK_FIELD_I2, .segment = DECK_FIELD_I3,
+    .segment_last = DECK_FIELD_I4 },
+  { .mnemonic = "PT", .tag = DECK_FIELD_I2, .segment = DECK_FIELD_I3,
+    .segment_last = DECK_FIELD_I4 },
+  { .mnemonic = "TL", .tag = DECK_FIELD_I1, .segment = DECK_FIELD_I2,
+    .segment_last = DECK_FIELD_NONE },
+  { .mnemonic = "TL", .tag = DECK_FIELD_I3, .segment = DECK_FIELD_I4,
+    .segment_last = DECK_FIELD_NONE },
   { .mnemonic = NULL }
 };
 
@@ -444,4 +490,184 @@ deck_check_card( deck_problems_t *list, deck_card_t at, deck_card_fields_t *card
     verdict = DECK_CARD_ACCEPT;
 
   return( verdict );
+}
+
+/*-----------------------------------------------------------------------*/
+
+/**
+ * card_int_field() - read one integer field of a card
+ * @card: the card's fields
+ * @field: one of DECK_FIELD_I1 to DECK_FIELD_I4
+ *
+ * Return: the field's value
+ */
+  static int
+card_int_field( const deck_card_fields_t *card, deck_field_t field )
+{
+  return( card->iv[field - DECK_FIELD_I1] );
+}
+
+/*-----------------------------------------------------------------------*/
+
+/**
+ * excitation_names_segment() - report whether an EX card's I2 and I3 name a
+ * segment
+ * @card: the EX card's fields, I1 its excitation type
+ *
+ * Return: TRUE for the voltage sources, types 0 and 5; the plane wave and
+ * current source types hold angle counts or nothing in I2 and I3
+ */
+  static gboolean
+excitation_names_segment( const deck_card_fields_t *card )
+{
+  return( (card->iv[0] == 0) || (card->iv[0] == 5) );
+}
+
+/*-----------------------------------------------------------------------*/
+
+/**
+ * load_names_segment() - report whether an LD card's I2 to I4 name segments
+ * @card: the LD card's fields, I1 its load type
+ *
+ * Return: FALSE for type -1, which clears every earlier load and reads no
+ * other field, else TRUE
+ */
+  static gboolean
+load_names_segment( const deck_card_fields_t *card )
+{
+  return( card->iv[0] != -1 );
+}
+
+/*-----------------------------------------------------------------------*/
+
+/**
+ * tag_ref_missing_field() - name the field of a tag reference whose segment
+ * no wire carries
+ * @ref: the reference's fields
+ * @card: the card's fields
+ *
+ * A position below 1 names the tag alone, as a card selecting every segment
+ * of a tag does, and a range end past the first position extends the
+ * reference to that end.
+ *
+ * Return: DECK_FIELD_NONE for a zero tag, which selects segments by absolute
+ * position, or when the tag carries every position named; else the tag's
+ * field when no segment carries the tag, or the field of the first position
+ * past the tag's segments
+ */
+  static deck_field_t
+tag_ref_missing_field( const deck_tag_ref_t *ref, const deck_card_fields_t *card )
+{
+  int tag = card_int_field( card, ref->tag );
+  int first = MAX( card_int_field( card, ref->segment ), 1 );
+  int last;
+  deck_field_t missing;
+
+  /* Extend the reference to a range end past its first position */
+  if( ref->segment_last == DECK_FIELD_NONE )
+    last = first;
+  else
+    last = MAX( card_int_field( card, ref->segment_last ), first );
+
+  /* Name the tag when it carries no segment, else the first position past
+   * its segments */
+  if( tag == 0 )
+    missing = DECK_FIELD_NONE;
+  else if( segment_of_tag( tag, 1 ) < 0 )
+    missing = ref->tag;
+  else if( segment_of_tag( tag, first ) < 0 )
+    missing = ref->segment;
+  else if( segment_of_tag( tag, last ) < 0 )
+    missing = ref->segment_last;
+  else
+    missing = DECK_FIELD_NONE;
+
+  return( missing );
+}
+
+/*-----------------------------------------------------------------------*/
+
+/**
+ * tag_ref_check() - check one tag reference a card holds
+ * @list: problem list taking a failure
+ * @at: the card checked
+ * @ref: the reference's fields
+ * @card: the card's fields
+ *
+ * A zero tag selects its segment by absolute position in the assembled
+ * structure, so geometry inserted ahead of it moves the reference onto
+ * another conductor; tagging the wire and selecting the segment within that
+ * tag binds the reference to the intended conductor. The card is accepted
+ * either way, since absolute positioning is legal NEC input.
+ *
+ * Return: DECK_CARD_SKIP when the reference names a segment no wire carries,
+ * else DECK_CARD_ACCEPT
+ */
+  static deck_card_verdict_t
+tag_ref_check( deck_problems_t *list, deck_card_t at, const deck_tag_ref_t *ref,
+    const deck_card_fields_t *card )
+{
+  int tag = card_int_field( card, ref->tag );
+  int segment = card_int_field( card, ref->segment );
+  deck_field_t missing = tag_ref_missing_field( ref, card );
+  deck_card_verdict_t verdict;
+
+  if( (tag == 0) && (segment > 0) )
+  {
+    /* Note a segment selected by absolute position */
+    pr_warn("%s card: tag 0 selects segment %d by absolute position in the"
+        " structure, not within a tagged wire; give the wire a tag number and"
+        " reference the segment within that tag unless absolute positioning is"
+        " intended\n", at.mnemonic, segment);
+    verdict = DECK_CARD_ACCEPT;
+  }
+  else if( missing == DECK_FIELD_NONE )
+  {
+    /* The reference names segments its tag carries, or none by tag */
+    verdict = DECK_CARD_ACCEPT;
+  }
+  else
+  {
+    /* The reference names a segment no wire carries */
+    deck_problem_add( list, at, DECK_ERROR, missing,
+        _("Segment tag number error: No segment found with tag %d.\n"
+          "You are referencing an unknown tag or segment in a control card.\n"
+          "Valid tags in your geometry are those assigned to GW/GA/GH/SP cards."),
+        tag );
+    verdict = DECK_CARD_SKIP;
+  }
+
+  return( verdict );
+}
+
+/*-----------------------------------------------------------------------*/
+
+/**
+ * deck_check_tag_refs() - check the tagged segments a control card references
+ * @list: problem list taking each failure
+ * @at: the card checked, whose mnemonic selects its tag references
+ * @card: the card's fields
+ *
+ * Return: DECK_CARD_SKIP when a reference names a segment no wire carries,
+ * else DECK_CARD_ACCEPT, as for a mnemonic holding no tag references
+ */
+  deck_card_verdict_t
+deck_check_tag_refs( deck_problems_t *list, deck_card_t at,
+    const deck_card_fields_t *card )
+{
+  const deck_tag_ref_t *ref;
+  gboolean skip = FALSE;
+
+  for( ref = tag_ref_fields; ref->mnemonic != NULL; ref++ )
+  {
+    /* Take the card's own references, in the forms holding them */
+    if( (strcmp( ref->mnemonic, at.mnemonic ) != 0) ||
+        ((ref->names_segment != NULL) && !ref->names_segment( card )) )
+      continue;
+
+    /* Check every reference, so each missing one lists */
+    skip = (tag_ref_check( list, at, ref, card ) == DECK_CARD_SKIP) || skip;
+  }
+
+  return( skip ? DECK_CARD_SKIP : DECK_CARD_ACCEPT );
 }
