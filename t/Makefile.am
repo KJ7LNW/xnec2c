@@ -52,6 +52,7 @@ bin_sy_input_integration_test_SOURCES = src/sy_input_integration_test.c \
 	src/integration_test_stubs.c \
 	$(top_srcdir)/src/sy_expr.c \
 	$(top_srcdir)/src/input.c \
+	$(top_srcdir)/src/deck/deck_mnemonic.c \
 	$(top_srcdir)/src/deck/deck_problem.c \
 	$(top_srcdir)/src/deck/deck_text.c \
 	$(top_srcdir)/src/shared.c \

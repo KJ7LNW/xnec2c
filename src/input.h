@@ -23,55 +23,8 @@
 #include "common.h"
 #include "sy_expr.h"
 #include "expr_edit.h"
+#include "deck/deck_mnemonic.h"
 #include <ctype.h>
-
-/* Command Mnemonics */
-enum CMND_MNM
-{
-  CM = 0, // 0
-  CP, // 1
-  EK, // 2
-  EN, // 3
-  EX, // 4
-  FR, // 5
-  GD, // 6
-  GN, // 7
-  KH, // 8
-  LD, // 9
-  NE, // 10
-  NH, // 11
-  NT, // 12
-  PQ, // 13
-  PT, // 14
-  RP, // 15
-  SY, // 16
-  TL, // 17
-  XQ, // 18
-  Z0, // 19
-  PL, // 20
-  NUM_CMNDS
-};
-
-/* Geometry Mnemonics */
-enum GEOM_MNM
-{
-  GW = 0,
-  GX,
-  GR,
-  GS,
-  GE,
-  GM,
-  SP,
-  SM,
-  GA,
-  SC,
-  GH,
-  GF,
-  CT,
-  SY_GEOM,
-  NUM_GEOMN
-};
-
 
 /*
  * readgm_get_raw_text - return raw card text from most recent readgm() call
@@ -108,22 +61,6 @@ void readgm_get_field_exprs( char iexprs[][EXPR_FIELD_LEN],
  */
 void readmn_get_field_exprs( char iexprs[][EXPR_FIELD_LEN],
     char fexprs[][EXPR_FIELD_LEN] );
-
-/*
- * cmnd_mnemonic_num - resolve a card mnemonic to its enumerator
- *
- * Consults the canonical mnemonic table first and the legacy alias table
- * second, so both the canonical and legacy spellings resolve. Returns
- * NUM_CMNDS when the mnemonic names no command card.
- */
-enum CMND_MNM cmnd_mnemonic_num( const char *mn );
-
-/*
- * cmnd_mnemonic - canonical two-character token for a command enumerator
- *
- * Returns NULL when the enumerator names no command card.
- */
-const char *cmnd_mnemonic( enum CMND_MNM num );
 
 #endif
 
