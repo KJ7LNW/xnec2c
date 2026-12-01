@@ -1208,6 +1208,47 @@ freq_default_card( void )
 
 /*------------------------------------------------------------------------*/
 
+/**
+ * pattern_theta_ground_clamp() - keep the radiation pattern's theta range over
+ * ground at or above the horizon
+ * @rp_card: the RP card whose angles the pattern holds
+ *
+ * Over ground a theta start past the horizon lists an error at @rp_card, and a
+ * range ending past it computes up to the horizon, listing a warning; free
+ * space and a range within the horizon compute as typed.
+ */
+  static void
+pattern_theta_ground_clamp( deck_card_t rp_card )
+{
+  double theta_last = fpat.thets + (double)(fpat.nth - 1) * fpat.dth;
+
+  /* Free space, or a range wholly at or above the horizon, computes as typed */
+  if( (gnd.ksymp != 2) ||
+      (!dl_fgt(fpat.thets, THETA_GROUND_MAX_DEG) &&
+       !dl_fgt(theta_last, THETA_GROUND_MAX_DEG)) )
+    return;
+
+  if( dl_fgt(fpat.thets, THETA_GROUND_MAX_DEG) )
+  {
+    pr_err("theta > 90 deg. with ground specified\n");
+    deck_problem_add( deck_load_problems(), rp_card, DECK_ERROR, DECK_FIELD_F1,
+        _("Theta > 90 deg. with ground specified\n"
+          "Please check RP card data and correct") );
+  }
+  else
+  {
+    /* The start lies at or above the horizon and the range ends past it, so
+     * its increment is positive: keep the angles up to the horizon */
+    fpat.nth = (int)floor( (THETA_GROUND_MAX_DEG + DL_EPS - fpat.thets) / fpat.dth ) + 1;
+    pr_err("Theta > 90 deg. with ground specified: Please check RP card data and correct\n");
+    deck_problem_add( deck_load_problems(), rp_card, DECK_WARNING, DECK_FIELD_I2,
+        _("Theta > 90 deg with ground specified\n"
+          "Please check RP card data and correct") );
+  }
+}
+
+/*------------------------------------------------------------------------*/
+
 /* Read_Commands()
  *
  * Reads commands from input file and stores
@@ -1221,6 +1262,9 @@ Read_Commands( void )
   int
     mpcnt, itmp1, itmp2, itmp3, itmp4,
     ain_num;   /* My addition, ain mnemonic as a number */
+
+  /* RP card whose angles the pattern holds, for the theta check */
+  deck_card_t rp_card = { .section = DECK_SECTION_NONE };
 
   /* Initializations etc from original fortran code */
   mpcnt = 0;
@@ -1497,17 +1541,6 @@ Read_Commands( void )
             continue;
         }
 
-        /* Theta must be less than 90 if ground present */
-        double test = (double)(fpat.nth - 1) * fpat.dth + fpat.thets;
-        if( (gnd.ifar != 1) && (test > 90.0) )
-        {
-          pr_err("theta > 90 deg. with ground specified\n");
-          deck_report( DECK_ERROR, DECK_FIELD_NONE,
-              _("Theta > 90 deg with ground specified\n"
-                "Please check RP card data and correct") );
-          continue;
-        }
-
         /* Skip a card placing radial wires over a Sommerfeld ground */
         if( deck_check_card( deck_load_problems(), deck_card_current(),
               &fields ) == DECK_CARD_SKIP )
@@ -1751,16 +1784,8 @@ Read_Commands( void )
         itmp2 = fields.iv[1];
         itmp3 = fields.iv[2];
 
-        /* Theta must be less than 90 if ground present */
-        double theta_end = (double)(itmp2 - 1) * tmp3 + tmp1;
-        if( (gnd.ksymp == 2) && (itmp1 != 1) && (theta_end > 90.0) )
-        {
-          pr_err("Theta > 90 deg. with ground specified: Please check RP card data and correct\n");
-          deck_report( DECK_ERROR, DECK_FIELD_NONE,
-              _("Theta > 90 deg. with ground specified\n"
-                "Please check RP card data and correct") );
-          continue;
-        }
+        /* Hold the card for the theta check once the whole deck is read */
+        rp_card = deck_card_current();
 
         gnd.ifar = itmp1;
         fpat.nth = itmp2;
@@ -1848,6 +1873,10 @@ Read_Commands( void )
         deck_report(DECK_ERROR, DECK_FIELD_NONE, "%s", notice);
         continue;
     } /* switch( ain_num ) */
+
+    /* Over ground, keep the pattern's theta range at or above the horizon
+     * once every RP and GN card is read, whichever came first */
+    pattern_theta_ground_clamp( rp_card );
 
     /* Match the upstream Fortran, which enters the frequency loop with NFRQ
      * of 1 at FMHZ of CVEL when a deck carries no FR card.  Register that

@@ -107,6 +107,14 @@ typedef struct Segment
 /* Widest angular span in degrees an arc card computes: one full circle */
 #define ARC_SPAN_MAX_DEG  360.0
 
+/* Highest theta in degrees a radiation pattern computes over ground: the
+ * horizon */
+#define THETA_GROUND_MAX_DEG  90.0
+
+/* Theta in degrees a computed angle may pass the horizon by and still count
+ * above the ground */
+#define THETA_GROUND_SLACK_DEG  0.01
+
 #define ETA     376.73
 #define CVEL    299.8
 #define CONST1  (0.0+I*4.771341189)

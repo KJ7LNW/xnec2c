@@ -815,7 +815,7 @@ Viewer_Gain( view_t *v, int fstep )
 
   /* Ground-plane occlusion on the resolved direction */
   if( (gnd.ksymp == 2) &&
-      (theta > 90.01)  &&
+      dl_fgt(theta, THETA_GROUND_MAX_DEG + THETA_GROUND_SLACK_DEG) &&
       (gnd.ifar != 1) )
     return( -999.99 );
 
@@ -1196,7 +1196,7 @@ Viewer_Noise_Value(view_t *v, int fstep)
 
 	/* Ground-plane occlusion on the resolved direction */
 	if ((gnd.ksymp == 2) &&
-		(theta_deg > 90.01) &&
+		dl_fgt(theta_deg, THETA_GROUND_MAX_DEG + THETA_GROUND_SLACK_DEG) &&
 		(gnd.ifar != 1))
 		return 0.0;
 

@@ -905,7 +905,9 @@ rdpat( void )
     {
       thet += fpat.dth;
 
-      if( (gnd.ksymp == 2) && (thet > 90.01) && (gnd.ifar != 1) )
+      if( (gnd.ksymp == 2) &&
+          dl_fgt(thet, THETA_GROUND_MAX_DEG + THETA_GROUND_SLACK_DEG) &&
+          (gnd.ifar != 1) )
       {
         Gtk_Widget_Destroy( &rdpattern_window );
         Stop( ERR_STOP, _("Theta > 90 deg with ground specified\n"
