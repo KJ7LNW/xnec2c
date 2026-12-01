@@ -121,7 +121,7 @@ arc( int itg, int ns, double rada,
     return( FALSE );
   }
 
-  if( fabs( ang2- ang1) < 360.00001)
+  if( !dl_fgt(fabs(ang2 - ang1), ARC_SPAN_MAX_DEG) )
   {
     int i;
     double ang, dang, xs1, xs2, zs1, zs2;
@@ -151,7 +151,7 @@ arc( int itg, int ns, double rada,
 
     } /* for( i = ist; i < data.n; i++ ) */
 
-  } /* if( fabs( ang2- ang1) < 360.00001) */
+  } /* if( !dl_fgt(fabs(ang2 - ang1), ARC_SPAN_MAX_DEG) ) */
   else
   {
     deck_report( DECK_ERROR, DECK_FIELD_NONE,

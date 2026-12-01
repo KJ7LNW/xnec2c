@@ -644,6 +644,7 @@ datagn( void )
         }
 
         if( deck_check_card( deck_load_problems(), card, &fields ) == DECK_CARD_SKIP ) continue;
+        ns = fields.iv[1];
         nwire++;
 
         wire( xw1, yw1, zw1, xw2, yw2, zw2, rad, xs1, ys1, ns, itg);
@@ -945,6 +946,8 @@ datagn( void )
 
       case GA: /* "ga" card, generate segment data for wire arc */
         if( deck_check_card( deck_load_problems(), card, &fields ) == DECK_CARD_SKIP ) continue;
+        ns  = fields.iv[1];
+        zw1 = fields.fv[2];
         nwire++;
         if( !arc(itg, ns, xw1, yw1, zw1, xw2) ) return( FALSE );
         continue;
@@ -1002,6 +1005,7 @@ datagn( void )
 
       case GH: /* "gh" card, generate helix */
         if( deck_check_card( deck_load_problems(), card, &fields ) == DECK_CARD_SKIP ) continue;
+        ns = fields.iv[1];
         nwire++;
         helix( xw1, yw1, zw1, xw2, yw2, zw2, rad, ns, itg);
         continue;

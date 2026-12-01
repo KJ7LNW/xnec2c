@@ -103,6 +103,10 @@ typedef struct Segment
 /* common constants */
 #define TORAD   1.745329252E-02
 #define TODEG   57.29577951
+
+/* Widest angular span in degrees an arc card computes: one full circle */
+#define ARC_SPAN_MAX_DEG  360.0
+
 #define ETA     376.73
 #define CVEL    299.8
 #define CONST1  (0.0+I*4.771341189)
