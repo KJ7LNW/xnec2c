@@ -122,7 +122,7 @@ Insert_Columns(
 typedef struct
 {
   guint vis_col;   /* visible column index (0=Name, 1+=data) */
-  int   raw_col;   /* column index for raw SY card text */
+  int   raw_col;   /* column index for raw card text: SY or unreadable card */
   int   name_col;  /* column index for card mnemonic */
   int   first_i;   /* first integer data column */
   int   last_i;    /* last integer data column */
@@ -134,7 +134,8 @@ typedef struct
 /* expr_cell_data_func()
  *
  * Unified cell-data function for geometry and command treeview columns.
- *   - SY rows (raw_col non-empty): name column shows definition, rest blank.
+ *   - Raw rows (raw_col non-empty, an SY or unreadable card): name column
+ *     shows the raw text, rest blank.
  *   - Shadow expression column non-empty: display expression text.
  *   - Otherwise: render stored numeric value.
  */
@@ -151,7 +152,7 @@ expr_cell_data_func( GtkTreeViewColumn *_col, GtkCellRenderer *renderer,
 
   if( raw != NULL && raw[0] != '\0' )
   {
-    /* SY row: name column shows definition, numeric columns blank */
+    /* Raw row: name column shows the raw text, numeric columns blank */
     if( info->vis_col == 0 )
       g_object_set(renderer, "text", raw, NULL);
     else
@@ -622,7 +623,7 @@ List_Geometry( void )
   /* Expression shadow text arrays for each parsed field */
   char iexprs[2][EXPR_FIELD_LEN];
   char fexprs[7][EXPR_FIELD_LEN];
-  const char *sy_line = NULL;
+  const char *raw_text = NULL;
 
 
   /* Take the store's first row; ret holds whether a row remains to overwrite */
@@ -630,10 +631,11 @@ List_Geometry( void )
       GTK_TREE_MODEL(geom_store), &iter );
   do
   {
-    /* Read a geometry card. Errors are handled in readgm() */
-    if( !readgm( ain, &iv[0], &iv[1],
+    /* Read a geometry card; an unreadable card the load's problem list holds
+     * keeps its row, so the rows stay one per deck card */
+    if( readgm( ain, &iv[0], &iv[1],
         &fv[0], &fv[1], &fv[2], &fv[3],
-        &fv[4], &fv[5], &fv[6]) )
+        &fv[4], &fv[5], &fv[6]) == DECK_READ_FAIL )
       break;
 
     /* Ignore in-data (NEC4 style) comments */
@@ -641,7 +643,7 @@ List_Geometry( void )
 
     /* Retrieve expression text preserved during parsing */
     readgm_get_field_exprs(iexprs, fexprs);
-    sy_line = readgm_get_sy_line();
+    raw_text = readgm_get_raw_text();
 
     /* Append a geometry row if needed */
     if( !ret )
@@ -663,9 +665,10 @@ List_Geometry( void )
     expr_edit_write_exprs(geom_store, &iter,
         GEOM_COL_EF1, fexprs, 7);
 
-    /* Store raw SY card definition text */
+    /* Store the card text its fields cannot hold: an SY definition, or an
+     * unreadable card's text */
     gtk_list_store_set(geom_store, &iter,
-        GEOM_COL_RAW, sy_line != NULL ? sy_line : "", -1);
+        GEOM_COL_RAW, raw_text != NULL ? raw_text : "", -1);
 
     /* Get new row if available */
     ret = gtk_tree_model_iter_next(
@@ -704,7 +707,7 @@ List_Commands( void )
   /* Expression shadow text arrays for each parsed field */
   char iexprs[4][EXPR_FIELD_LEN];
   char fexprs[6][EXPR_FIELD_LEN];
-  const char *sy_line = NULL;
+  const char *raw_text = NULL;
 
 
   /* Take the store's first row; ret holds whether a row remains to overwrite */
@@ -722,7 +725,7 @@ List_Commands( void )
 
     /* Retrieve expression text preserved during parsing */
     readmn_get_field_exprs(iexprs, fexprs);
-    sy_line = readmn_get_sy_line();
+    raw_text = readmn_get_raw_text();
 
     /* Append a command row if needed */
     if( !ret )
@@ -748,9 +751,10 @@ List_Commands( void )
     expr_edit_write_exprs(cmnd_store, &iter,
         CMND_COL_EF1, fexprs, 6);
 
-    /* Store raw SY card definition text */
+    /* Store the card text its fields cannot hold: an SY definition, or an
+     * unreadable card's text */
     gtk_list_store_set(cmnd_store, &iter,
-        CMND_COL_RAW, sy_line != NULL ? sy_line : "", -1);
+        CMND_COL_RAW, raw_text != NULL ? raw_text : "", -1);
 
     /* Get new row if available */
     ret = gtk_tree_model_iter_next(
@@ -967,7 +971,7 @@ Save_Treeview_Data( GtkTreeView *tree_view, int ncols, FILE *nec2_fp )
     gchar *str_data = NULL;
     gchar *raw_data = NULL;
 
-    /* For geometry/command stores, check for SY row first */
+    /* For geometry/command stores, check for a raw row first */
     if( ncols == GEOM_NUM_VIS_COLS )
       gtk_tree_model_get(list_store, &iter, GEOM_COL_RAW, &raw_data, -1);
     else if( ncols == CMND_NUM_VIS_COLS )
@@ -975,8 +979,10 @@ Save_Treeview_Data( GtkTreeView *tree_view, int ncols, FILE *nec2_fp )
 
     if( raw_data != NULL && raw_data[0] != '\0' )
     {
-      /* SY row: emit "SY " + raw definition text verbatim */
-      fprintf(nec2_fp, "SY %s\n", raw_data);
+      /* Raw row: emit the card's mnemonic, then its raw text verbatim */
+      gtk_tree_model_get( list_store, &iter, 0, &str_data, -1 );
+      fprintf(nec2_fp, "%s %s\n", str_data, raw_data);
+      g_free(str_data);
       g_free(raw_data);
       valid = gtk_tree_model_iter_next(list_store, &iter);
       continue;

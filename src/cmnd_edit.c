@@ -148,6 +148,9 @@ Set_Command_Data(
         CMND_COL_EI1, cmnd_edit_iexprs, 4);
     expr_edit_write_exprs(store, iter,
         CMND_COL_EF1, cmnd_edit_fexprs, 6);
+
+    /* The fields now hold the card, replacing an unreadable card's raw text */
+    gtk_list_store_set( store, iter, CMND_COL_RAW, "", -1 );
   }
   else Stop( ERR_OK, _("Set_Command_Data(): Error writing row data\n"
         "Please re-select row") );

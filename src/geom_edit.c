@@ -147,6 +147,9 @@ Set_Geometry_Data(
         GEOM_COL_EI1, geom_edit_iexprs, 2);
     expr_edit_write_exprs(store, iter,
         GEOM_COL_EF1, geom_edit_fexprs, 7);
+
+    /* The fields now hold the card, replacing an unreadable card's raw text */
+    gtk_list_store_set( store, iter, GEOM_COL_RAW, "", -1 );
   }
   else Stop( ERR_OK, _("Error writing row data\n"
         "Please re-select row") );
@@ -177,6 +180,9 @@ Set_Geometry_Int_Data( GtkListStore *store, GtkTreeIter *iter, int *iv )
 
     /* Clear unused float columns */
     Zero_Store(store, iter, GEOM_NUM_COLS, GEOM_COL_F1, GEOM_COL_F7);
+
+    /* The fields now hold the card, replacing an unreadable card's raw text */
+    gtk_list_store_set( store, iter, GEOM_COL_RAW, "", -1 );
   }
   else Stop( ERR_OK, _("Error writing row data\n"
         "Please re-select row") );

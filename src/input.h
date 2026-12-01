@@ -74,20 +74,20 @@ enum GEOM_MNM
 
 
 /*
- * readgm_get_sy_line - return raw SY card text from most recent readgm() call
+ * readgm_get_raw_text - return raw card text from most recent readgm() call
  *
- * Returns the content after the "SY" mnemonic, or NULL when the last card
- * was not an SY card.
+ * Returns the content after the mnemonic of a card whose fields cannot hold
+ * it, an SY definition or an unreadable card, or NULL for any other card.
  */
-const char *readgm_get_sy_line( void );
+const char *readgm_get_raw_text( void );
 
 /*
- * readmn_get_sy_line - return raw SY card text from most recent readmn() call
+ * readmn_get_raw_text - return raw card text from most recent readmn() call
  *
- * Returns the content after the "SY" mnemonic, or NULL when the last card
- * was not an SY card.
+ * Returns the content after the mnemonic of a card whose fields cannot hold
+ * it, an SY definition or an unreadable card, or NULL for any other card.
  */
-const char *readmn_get_sy_line( void );
+const char *readmn_get_raw_text( void );
 
 /*
  * readgm_get_field_exprs - return expression text from most recent readgm() call

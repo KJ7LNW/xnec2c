@@ -6,6 +6,7 @@
  * NEC2 editor row and physical line.
  */
 
+#include <errno.h>
 #include <stdarg.h>
 #include "deck_text.h"
 #include "../shared.h"
@@ -224,6 +225,32 @@ deck_card_current( void )
   int idx = deck_card_current_index();
 
   return( (idx >= 0) ? card_rows[idx].card : none );
+}
+
+/**
+ * deck_card_unread() - return the card the parser read last to the deck stream
+ *
+ * Positions input_fp at the end of the card before it, so the next read reads
+ * the card again and deck_card_current() names the card before it.
+ *
+ * Return: TRUE when input_fp stands at the card; FALSE after a reported defect
+ */
+gboolean
+deck_card_unread( void )
+{
+  int idx = deck_card_current_index();
+  gboolean unread = FALSE;
+
+  /* The geometry parser returns a card it has just read to the stream the
+   * card table indexes, so either failure marks a defect */
+  if( idx < 0 )
+    BUG( "no card read to return to the deck stream\n" );
+  else if( fseek(input_fp, (idx > 0) ? card_rows[idx - 1].end : 0, SEEK_SET) != 0 )
+    BUG( "deck stream seek back to card %d failed: %s\n", idx, strerror(errno) );
+  else
+    unread = TRUE;
+
+  return( unread );
 }
 
 /**

@@ -204,18 +204,20 @@ Read_Comments( void )
 
 /* Tag_Seg_Error()
  *
- * Checks that a geometry card states a usable tag and segment count. A zero
- * tag leaves the wire untagged, which NEC permits: a card referencing an
- * untagged segment selects it by absolute position in the whole structure.
+ * Checks that the geometry card at states a usable tag and segment count,
+ * listing each failure at that card. A zero tag leaves the wire untagged,
+ * which NEC permits: a card referencing an untagged segment selects it by
+ * absolute position in the whole structure.
  */
   static gboolean
-Tag_Seg_Error( int tag, int segs )
+Tag_Seg_Error( deck_card_t at, int tag, int segs )
 {
   gboolean retv = FALSE;
 
   if( tag < 0 )
   {
-    deck_report( DECK_ERROR, DECK_FIELD_NONE,
+    deck_problem_add( deck_load_problems(), at,
+        DECK_ERROR, DECK_FIELD_NONE,
         _("Geometry data error\n"
           "Tag number is negative") );
     retv = TRUE;
@@ -223,7 +225,8 @@ Tag_Seg_Error( int tag, int segs )
 
   if( segs <= 0 )
   {
-    deck_report( DECK_ERROR, DECK_FIELD_NONE,
+    deck_problem_add( deck_load_problems(), at,
+        DECK_ERROR, DECK_FIELD_NONE,
         _("Geometry data error\n"
           "Number of segments is less than 1") );
     retv = TRUE;
@@ -597,6 +600,48 @@ is_command_mnemonic( const char *mn )
 
 /*-----------------------------------------------------------------------*/
 
+/**
+ * geometry_continuation_read() - read the card continuing a geometry card
+ * @continuation: mnemonic of the continuing card, GC or SC
+ * @i1: receives the continuation's I1 field
+ * @i2: receives the continuation's I2 field
+ * @x1: receives the continuation's F1 field
+ * @y1: receives the continuation's F2 field
+ * @z1: receives the continuation's F3 field
+ * @x2: receives the continuation's F4 field
+ * @y2: receives the continuation's F5 field
+ * @z2: receives the continuation's F6 field
+ * @rad: receives the continuation's F7 field
+ *
+ * A tapered GW card continues on a GC card, and an SP or SM card on an SC
+ * card.  A readable card of another mnemonic returns to the deck stream, so it
+ * reads as a card of its own.
+ *
+ * Return: DECK_READ_OK for the continuation read; DECK_READ_SKIP for no
+ * continuation read, the stream holding the next card or the load's problem
+ * list holding the unreadable card read in its place; DECK_READ_FAIL for an
+ * unreadable card the list holds no entry for
+ */
+  static deck_read_t
+geometry_continuation_read( const char *continuation, int *i1, int *i2,
+    double *x1, double *y1, double *z1, double *x2, double *y2, double *z2,
+    double *rad )
+{
+  char gm[3];
+  deck_read_t card_read = readgm( gm, i1, i2, x1, y1, z1, x2, y2, z2, rad );
+  deck_read_t outcome;
+
+  /* Return a readable card that is no continuation for the next read */
+  if( (card_read == DECK_READ_OK) && (strcmp(gm, continuation) != 0) )
+    outcome = deck_card_unread() ? DECK_READ_SKIP : DECK_READ_FAIL;
+  else
+    outcome = card_read;
+
+  return( outcome );
+}
+
+/*-----------------------------------------------------------------------*/
+
 /* datagn is the main routine for input of geometry data. */
   static gboolean
 datagn( void )
@@ -625,8 +670,23 @@ datagn( void )
   /* section for operation requested */
   do
   {
-    if( !readgm(gm, &itg, &ns, &xw1, &yw1, &zw1, &xw2, &yw2, &zw2, &rad) )
-      return( FALSE );
+    /* Skip a card readgm listed as unreadable; end the section at an
+     * unreadable card the load's problem list holds no entry for */
+    switch( readgm(gm, &itg, &ns, &xw1, &yw1, &zw1, &xw2, &yw2, &zw2, &rad) )
+    {
+      case DECK_READ_OK:
+        break;
+
+      case DECK_READ_SKIP:
+        continue;
+
+      case DECK_READ_FAIL:
+        return( FALSE );
+
+      case DECK_READ_COUNT:
+        BUG("readgm returned DECK_READ_COUNT, which names no read outcome\n");
+        return( FALSE );
+    }
 
     /* Name this card before a case reads ahead to its GC or SC card, and mark
      * the structure's size at it, so a check names the card adding an element */
@@ -643,9 +703,6 @@ datagn( void )
     switch( gm_num )
     {
       case GW: /* "gw" card, generate segment data for straight wire. */
-        if( Tag_Seg_Error(itg, ns) ) return( FALSE );
-        nwire++;
-
         if( rad != 0.0)
         {
           xs1=1.0;
@@ -653,29 +710,42 @@ datagn( void )
         }
         else
         {
-          if( !readgm(gm, &ix, &iy, &xs1, &ys1, &zs1,
-              &dummy, &dummy, &dummy, &dummy) )
+          /* Read the tapered wire's GC card ahead of the wire's own checks,
+           * so a skipped wire leaves no GC to read as a card of its own */
+          switch( geometry_continuation_read("GC", &ix, &iy, &xs1, &ys1, &zs1,
+                &dummy, &dummy, &dummy, &dummy) )
+          {
+            case DECK_READ_OK:
+              break;
+
+            case DECK_READ_SKIP:
+              deck_problem_add( deck_load_problems(), card,
+                  DECK_ERROR, DECK_FIELD_NONE,
+                  _("Geometry data error\n"
+                    "No GC card for tapered wire") );
+              continue;
+
+            case DECK_READ_FAIL:
               return( FALSE );
 
-          if( strcmp(gm, "GC" ) != 0 )
-          {
-            deck_problem_add( deck_load_problems(), card,
-                DECK_ERROR, DECK_FIELD_NONE,
-                _("Geometry data error\n"
-                  "No GC card for tapered wire") );
-            return( FALSE );
+            case DECK_READ_COUNT:
+              BUG("GC read returned DECK_READ_COUNT, which names no read outcome\n");
+              return( FALSE );
           }
 
           if( (ys1 == 0.0) || (zs1 == 0.0) )
           {
             deck_report( DECK_ERROR, DECK_FIELD_NONE,
                 _("Geometry GC data card error") );
-            return( FALSE );
+            continue;
           }
 
           rad= ys1;
           ys1= pow( (zs1/ys1), (1.0/(ns-1.0)) );
         }
+
+        if( Tag_Seg_Error(card, itg, ns) ) continue;
+        nwire++;
 
         wire( xw1, yw1, zw1, xw2, yw2, zw2, rad, xs1, ys1, ns, itg);
         continue;
@@ -687,7 +757,7 @@ datagn( void )
         {
           deck_report( DECK_ERROR, DECK_FIELD_NONE,
               _("Geometry GX data card error") );
-          return( FALSE );
+          continue;
         }
 
         iy= ns/10;
@@ -711,7 +781,7 @@ datagn( void )
         {
           deck_report( DECK_ERROR, DECK_FIELD_NONE,
               _("Geometry GR data card error") );
-          return( FALSE );
+          continue;
         }
 
         ix=-1;
@@ -762,10 +832,17 @@ datagn( void )
         continue;
 
       case GE: /* "ge" card, terminate structure geometry input. */
-        if( (data.n == 0) && (data.m == 0) )
+        /* An empty structure ends the geometry section; a listed error that
+         * skipped the deck's geometry cards accounts for the emptiness */
+        if( (data.n == 0) && (data.m == 0) &&
+            (deck_problems_count( deck_load_problems(), DECK_ERROR ) == 0) )
         {
           deck_report( DECK_ERROR, DECK_FIELD_NONE,
               _("No geometry data cards") );
+          return( FALSE );
+        }
+        else if( (data.n == 0) && (data.m == 0) )
+        {
           return( FALSE );
         }
 
@@ -861,7 +938,7 @@ datagn( void )
           {
             deck_report( DECK_ERROR, DECK_FIELD_NONE,
                 _("Move GM data card error") );
-            return( FALSE );
+            continue;
           }
           xw1= xw1* TORAD;
           yw1= yw1* TORAD;
@@ -874,33 +951,34 @@ datagn( void )
       case SP: /* "sp" card, generate single new patch */
         ns++;
 
-        if( itg != 0)
-        {
-          deck_report( DECK_ERROR, DECK_FIELD_NONE, _("Patch data card error") );
-          return( FALSE );
-        }
-
-        if( (ns == 2) || (ns == 4) )
-          isct=1;
-
         if( ns > 1)
         {
-          if( !readgm(gm, &ix, &iy, &x3, &y3,
+          /* Read the patch's SC card ahead of the patch's own checks, so a
+           * skipped patch leaves no SC to read as a card of its own */
+          switch( geometry_continuation_read("SC", &ix, &iy, &x3, &y3,
                 &z3, &x4, &y4, &z4, &dummy) )
-            return( FALSE );
+          {
+            case DECK_READ_OK:
+              break;
+
+            case DECK_READ_SKIP:
+              deck_problem_add( deck_load_problems(), card,
+                  DECK_ERROR, DECK_FIELD_NONE, _("Patch data error") );
+              continue;
+
+            case DECK_READ_FAIL:
+              return( FALSE );
+
+            case DECK_READ_COUNT:
+              BUG("SC read returned DECK_READ_COUNT, which names no read outcome\n");
+              return( FALSE );
+          }
 
           if( (ns == 2) || (itg > 0) )
           {
             x4= xw1+ x3- xw2;
             y4= yw1+ y3- yw2;
             z4= zw1+ z3- zw2;
-          }
-
-          if( strcmp(gm, "SC") != 0 )
-          {
-            deck_problem_add( deck_load_problems(), card,
-                DECK_ERROR, DECK_FIELD_NONE, _("Patch data error") );
-            return( FALSE );
           }
 
         } /* if( ns > 1) */
@@ -910,21 +988,42 @@ datagn( void )
           yw2= yw2* TORAD;
         }
 
+        if( itg != 0)
+        {
+          deck_problem_add( deck_load_problems(), card,
+              DECK_ERROR, DECK_FIELD_NONE, _("Patch data card error") );
+          continue;
+        }
+
+        if( (ns == 2) || (ns == 4) )
+          isct=1;
+
         if( !patch( itg, ns, xw1, yw1, zw1, xw2,
             yw2, zw2, x3, y3, z3, x4, y4, z4) )
             return( FALSE );
         continue;
 
       case SM: /* "sm" card, generate multiple-patch surface */
-        if( (itg < 1) || (ns < 1) )
-        {
-          deck_report( DECK_ERROR, DECK_FIELD_NONE, _("Patch data card error") );
-          return( FALSE );
-        }
-
-        if( !readgm(gm, &ix, &iy, &x3, &y3,
+        /* Read the surface's SC card ahead of the surface's own checks, so a
+         * skipped surface leaves no SC to read as a card of its own */
+        switch( geometry_continuation_read("SC", &ix, &iy, &x3, &y3,
               &z3, &x4, &y4, &z4, &dummy) )
-          return( FALSE );
+        {
+          case DECK_READ_OK:
+            break;
+
+          case DECK_READ_SKIP:
+            deck_problem_add( deck_load_problems(), card,
+                DECK_ERROR, DECK_FIELD_NONE, _("Patch data card error") );
+            continue;
+
+          case DECK_READ_FAIL:
+            return( FALSE );
+
+          case DECK_READ_COUNT:
+            BUG("SC read returned DECK_READ_COUNT, which names no read outcome\n");
+            return( FALSE );
+        }
 
         if( (ns == 2) || (itg > 0) )
         {
@@ -933,11 +1032,11 @@ datagn( void )
           z4= zw1+ z3- zw2;
         }
 
-        if( strcmp(gm, "SC" ) != 0 )
+        if( (itg < 1) || (ns < 1) )
         {
           deck_problem_add( deck_load_problems(), card,
               DECK_ERROR, DECK_FIELD_NONE, _("Patch data card error") );
-          return( FALSE );
+          continue;
         }
 
         if( !patch(itg, ns, xw1, yw1, zw1, xw2,
@@ -946,7 +1045,7 @@ datagn( void )
         continue;
 
       case GA: /* "ga" card, generate segment data for wire arc */
-        if( Tag_Seg_Error(itg, ns) ) return( FALSE );
+        if( Tag_Seg_Error(card, itg, ns) ) continue;
         nwire++;
         if( !arc(itg, ns, xw1, yw1, zw1, xw2) ) return( FALSE );
         continue;
@@ -955,7 +1054,7 @@ datagn( void )
         if( isct == 0)
         {
           deck_report( DECK_ERROR, DECK_FIELD_NONE, _("Patch data card error") );
-          return( FALSE );
+          continue;
         }
 
         ns++;
@@ -963,7 +1062,7 @@ datagn( void )
         if( (itg != 0) || ((ns != 2) && (ns != 4)) )
         {
           deck_report( DECK_ERROR, DECK_FIELD_NONE, _("Patch data card error") );
-          return( FALSE );
+          continue;
         }
 
         xs1= x4;
@@ -1003,7 +1102,7 @@ datagn( void )
         continue;
 
       case GH: /* "gh" card, generate helix */
-        if( Tag_Seg_Error(itg, ns) ) return( FALSE );
+        if( Tag_Seg_Error(card, itg, ns) ) continue;
         nwire++;
         helix( xw1, yw1, zw1, xw2, yw2, zw2, rad, ns, itg);
         continue;
@@ -1012,7 +1111,7 @@ datagn( void )
         deck_report( DECK_ERROR, DECK_FIELD_NONE,
             _("\"GF\" card (NGF solution)\n"
               "is not supported") );
-        return( FALSE );
+        continue;
 
       case CT: /* Ignore in-data comments (NEC4 compatibility) */
         deck_report( DECK_WARNING, DECK_FIELD_NONE, _("Ignoring CM card in geometry") );
@@ -1022,7 +1121,7 @@ datagn( void )
         /* SY card handling requires full line content after mnemonic
          * readgm() preserves this in static buffer for SY cards
          */
-        if( !parse_sy_card(readgm_get_sy_line()) )
+        if( !parse_sy_card(readgm_get_raw_text()) )
           return( FALSE );
         else
           continue;
@@ -1032,15 +1131,20 @@ datagn( void )
         pr_err("%2s %3d %5d %10.5f %10.5f %10.5f %10.5f %10.5f %10.5f %10.5f\n",
 			gm, itg, ns, xw1, yw1, zw1, xw2, yw2, zw2, rad);
 
-        /* separate a command card misplaced in the geometry section from
-         * a mnemonic recognized by neither section */
+        /* End the section at a command card, which marks the geometry
+         * section's missing GE card; skip a card neither section knows */
         if( is_command_mnemonic( gm ) )
+        {
           deck_report( DECK_ERROR, DECK_FIELD_NONE,
               _("Command card in geometry section") );
+          return( FALSE );
+        }
         else
+        {
           deck_report( DECK_ERROR, DECK_FIELD_NONE,
               _("Unrecognized geometry card") );
-        return( FALSE );
+          continue;
+        }
 
     } /* switch( gm_num ) */
 
@@ -1833,7 +1937,7 @@ Read_Commands( void )
         continue; /* continue card input loop */
 
       case SY: /* "sy" card, symbolic variable definition in command section */
-        if( !parse_sy_card(readmn_get_sy_line()) )
+        if( !parse_sy_card(readmn_get_raw_text()) )
           return( FALSE );
         else
           continue;
@@ -1972,23 +2076,25 @@ Read_Commands( void )
 
 /*-----------------------------------------------------------------------*/
 
-/* Static buffer for preserving SY card line content in readmn */
-static char sy_line_buffer_cmnd[LINE_LEN];
+/* Card text after the mnemonic of the most recent readmn() card whose fields
+ * cannot hold it, an SY definition or an unreadable card; "" for any other */
+static char raw_text_buffer_cmnd[LINE_LEN];
 
 /* Per-call expression text for each integer and float field parsed by readmn().
  * Populated by parse_field_with_expression(); "" when field is plain numeric. */
 static char cmnd_iexprs[4][EXPR_FIELD_LEN];
 static char cmnd_fexprs[6][EXPR_FIELD_LEN];
 
-/* readmn_get_sy_line()
+/**
+ * readmn_get_raw_text() - return raw card text from the most recent readmn() call
  *
- * Returns preserved SY card line content (after mnemonic) for command cards
- * Returns NULL if buffer is empty
+ * Return: the content after the mnemonic of a card whose fields cannot hold
+ * it, an SY definition or an unreadable card, or NULL for any other card
  */
 const char *
-readmn_get_sy_line(void)
+readmn_get_raw_text(void)
 {
-  return strlen(sy_line_buffer_cmnd) > 0 ? sy_line_buffer_cmnd : NULL;
+  return strlen(raw_text_buffer_cmnd) > 0 ? raw_text_buffer_cmnd : NULL;
 }
 
 /*-----------------------------------------------------------------------*/
@@ -2038,7 +2144,7 @@ readmn( char *mn, int *i1, int *i2, int *i3, int *i4,
   int eof; /* EOF error flag */
 
 
-  /* Clear return values and expression shadow arrays */
+  /* Clear return values, expression shadow arrays and raw card text */
   *i1 = *i2 = *i3 = *i4 = 0;
   *f1 = *f2 = *f3 = *f4 = *f5 = *f6 = 0.0;
 
@@ -2047,6 +2153,8 @@ readmn( char *mn, int *i1, int *i2, int *i3, int *i4,
 
   for( i = 0; i < 6; i++ )
     cmnd_fexprs[i][0] = '\0';
+
+  raw_text_buffer_cmnd[0] = '\0';
 
   /* read a line from input file */
   mem_alloc(&line_buf, LINE_LEN);
@@ -2105,13 +2213,9 @@ readmn( char *mn, int *i1, int *i2, int *i3, int *i4,
   /* Preserve full line for SY card parsing in command section */
   if( strcmp(mn, "SY") == 0 )
   {
-    Strlcpy(sy_line_buffer_cmnd, line_buf + 2, sizeof(sy_line_buffer_cmnd));
+    Strlcpy(raw_text_buffer_cmnd, line_buf + 2, sizeof(raw_text_buffer_cmnd));
     mem_free(&startptr);
     return( DECK_READ_OK );
-  }
-  else
-  {
-    sy_line_buffer_cmnd[0] = '\0';
   }
 
   /* Return if only mnemonic on card */
@@ -2129,12 +2233,14 @@ readmn( char *mn, int *i1, int *i2, int *i3, int *i4,
   }
 
   /* Validate characters in command card data; the validator logs the
-   * spurious character and the card's problem is listed here */
+   * spurious character, the card's problem is listed here, and the card
+   * text after the mnemonic stays for its NEC2 editor row */
   if( !validate_card_characters(line_buf, 2, len, "command") )
   {
     deck_report( DECK_ERROR, DECK_FIELD_NONE,
         _("Data card error\n"
           "Spurious character in card") );
+    Strlcpy(raw_text_buffer_cmnd, line_buf + 2, sizeof(raw_text_buffer_cmnd));
     mem_free(&startptr);
     return( DECK_READ_SKIP );
   }
@@ -2203,23 +2309,25 @@ readmn( char *mn, int *i1, int *i2, int *i3, int *i4,
 
 /*-----------------------------------------------------------------------*/
 
-/* Static buffer for preserving SY card line content */
-static char sy_line_buffer[LINE_LEN];
+/* Card text after the mnemonic of the most recent readgm() card whose fields
+ * cannot hold it, an SY definition or an unreadable card; "" for any other */
+static char raw_text_buffer[LINE_LEN];
 
 /* Per-call expression text for each integer and float field parsed by readgm().
  * Populated by parse_field_with_expression(); "" when field is plain numeric. */
 static char geom_iexprs[2][EXPR_FIELD_LEN];
 static char geom_fexprs[7][EXPR_FIELD_LEN];
 
-/* readgm_get_sy_line()
+/**
+ * readgm_get_raw_text() - return raw card text from the most recent readgm() call
  *
- * Returns preserved SY card line content (after mnemonic)
- * Returns NULL if buffer is empty
+ * Return: the content after the mnemonic of a card whose fields cannot hold
+ * it, an SY definition or an unreadable card, or NULL for any other card
  */
 const char *
-readgm_get_sy_line(void)
+readgm_get_raw_text(void)
 {
-  return strlen(sy_line_buffer) > 0 ? sy_line_buffer : NULL;
+  return strlen(raw_text_buffer) > 0 ? raw_text_buffer : NULL;
 }
 
 /*-----------------------------------------------------------------------*/
@@ -2246,7 +2354,27 @@ readgm_get_field_exprs( char iexprs[][EXPR_FIELD_LEN],
 
 /*-----------------------------------------------------------------------*/
 
-  gboolean
+/**
+ * readgm() - read one geometry card from the deck stream
+ * @gm: receives the card's two-letter mnemonic
+ * @i1: receives the card's I1 field
+ * @i2: receives the card's I2 field
+ * @x1: receives the card's F1 field
+ * @y1: receives the card's F2 field
+ * @z1: receives the card's F3 field
+ * @x2: receives the card's F4 field
+ * @y2: receives the card's F5 field
+ * @z2: receives the card's F6 field
+ * @rad: receives the card's F7 field
+ *
+ * Reads the end of the file as an appended GE card, which ends the geometry
+ * section.
+ *
+ * Return: DECK_READ_OK for a card read; DECK_READ_SKIP for an unreadable card
+ * the load's problem list holds; DECK_READ_FAIL for an unreadable card the
+ * list holds no entry for, a field expression failing to evaluate among them
+ */
+  deck_read_t
 readgm( char *gm, int *i1, int *i2, double *x1,
     double *y1, double *z1, double *x2,
     double *y2, double *z2, double *rad )
@@ -2262,7 +2390,7 @@ readgm( char *gm, int *i1, int *i2, double *x1,
   int eof; /* EOF error flag */
 
 
-  /* Clear return values and expression shadow arrays */
+  /* Clear return values, expression shadow arrays and raw card text */
   *i1 = *i2 = 0;
   *x1 = *y1 = *z1 = *x2 = *y2 = *z2 = *rad = 0.0;
 
@@ -2272,9 +2400,11 @@ readgm( char *gm, int *i1, int *i2, double *x1,
   for( i = 0; i < 7; i++ )
     geom_fexprs[i][0] = '\0';
 
+  raw_text_buffer[0] = '\0';
+
   /* read a line from input file */
   mem_alloc(&line_buf, LINE_LEN);
-  if( line_buf == NULL ) return( FALSE );
+  if( line_buf == NULL ) return( DECK_READ_FAIL );
   startptr = line_buf;
    eof = Load_Line( line_buf, input_fp );
 
@@ -2297,7 +2427,7 @@ readgm( char *gm, int *i1, int *i2, double *x1,
           "Unexpected EOF while reading input file\n"
           "Appending a default GE card") );
     mem_free(&startptr);
-    return( TRUE );
+    return( DECK_READ_OK );
   }
 
   /* drop inline '!' comment tail before parsing */
@@ -2315,7 +2445,7 @@ readgm( char *gm, int *i1, int *i2, double *x1,
         _("Geometry data card error\n"
           "Card's mnemonic code too short or missing") );
     mem_free(&startptr);
-    return( FALSE );
+    return( DECK_READ_SKIP );
   }
 
   /* extract card's mnemonic code */
@@ -2324,20 +2454,16 @@ readgm( char *gm, int *i1, int *i2, double *x1,
   /* Preserve full line for SY card parsing */
   if( strcmp(gm, "SY") == 0 )
   {
-    Strlcpy(sy_line_buffer, line_buf + 2, sizeof(sy_line_buffer));
+    Strlcpy(raw_text_buffer, line_buf + 2, sizeof(raw_text_buffer));
     mem_free(&startptr);
-    return( TRUE );
-  }
-  else
-  {
-    sy_line_buffer[0] = '\0';
+    return( DECK_READ_OK );
   }
 
   /* Return if only mnemonic on card */
   if( len == 2 )
   {
     mem_free(&startptr);
-    return( TRUE );
+    return( DECK_READ_OK );
   }
 
   /* Compatibility with NEC4,
@@ -2345,17 +2471,19 @@ readgm( char *gm, int *i1, int *i2, double *x1,
   if( strcmp(gm, "CM") == 0 )
   {
     mem_free(&startptr);
-    return( TRUE );
+    return( DECK_READ_OK );
   }
 
-  /* Validate characters in geometry card data */
+  /* Validate characters in geometry card data; an unreadable card's text
+   * after the mnemonic stays for its NEC2 editor row */
   if( !validate_card_characters(line_buf, 2, len, "geometry") )
   {
     deck_report( DECK_ERROR, DECK_FIELD_NONE,
         _("Data card error\n"
           "Spurious character in card") );
+    Strlcpy(raw_text_buffer, line_buf + 2, sizeof(raw_text_buffer));
     mem_free(&startptr);
-    return( FALSE );
+    return( DECK_READ_SKIP );
   }
 
   /* read integers from line with expression support */
@@ -2367,7 +2495,7 @@ readgm( char *gm, int *i1, int *i2, double *x1,
     if( !parse_field_with_expression(&line_ptr, &endptr, &value, _("geometry data"), geom_iexprs[i]) )
     {
       mem_free(&startptr);
-      return( FALSE );
+      return( DECK_READ_FAIL );
     }
     iarr[i] = (int)value;
     line_buf = (char *)line_ptr;
@@ -2387,7 +2515,7 @@ readgm( char *gm, int *i1, int *i2, double *x1,
     *z2 = rarr[5];
     *rad= rarr[6];
     mem_free(&startptr);
-    return( TRUE );
+    return( DECK_READ_OK );
   }
 
   /* read doubles from line, with expression evaluation support */
@@ -2397,7 +2525,7 @@ readgm( char *gm, int *i1, int *i2, double *x1,
     if( !parse_field_with_expression(&line_ptr, &endptr, &rarr[i], _("geometry data"), geom_fexprs[i]) )
     {
       mem_free(&startptr);
-      return( FALSE );
+      return( DECK_READ_FAIL );
     }
     line_buf = (char *)line_ptr;
     if( *endptr == '\0' ) break;
@@ -2415,7 +2543,7 @@ readgm( char *gm, int *i1, int *i2, double *x1,
   *rad = rarr[6];
 
   mem_free(&startptr);
-  return( TRUE );
+  return( DECK_READ_OK );
 } /* readgm() */
 
 /*-----------------------------------------------------------------------*/

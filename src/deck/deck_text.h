@@ -18,6 +18,7 @@ typedef enum
 
 gboolean deck_text_open( char *path );
 deck_card_t deck_card_current( void );
+gboolean deck_card_unread( void );
 void deck_card_elements_mark( int segments, int patches );
 deck_card_t deck_card_of_element( deck_element_t kind, int index );
 void deck_repair_append( deck_section_t section, const char *mnemonic,
