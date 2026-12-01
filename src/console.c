@@ -88,3 +88,18 @@ inline void _xnec2c_printf(int level, const char *file, const char *func, const 
 	va_end(args);
 }
 
+/**
+ * mesg_fold_line() - fold a message onto one line in place
+ * @mesg: message, possibly holding newlines
+ *
+ * Folds each newline into a space and drops trailing whitespace, since a
+ * console line carries one message.
+ *
+ * Return: @mesg
+ */
+char *
+mesg_fold_line( char *mesg )
+{
+  return( g_strchomp(g_strdelimit(mesg, "\n", ' ')) );
+}
+

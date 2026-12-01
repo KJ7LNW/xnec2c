@@ -12,11 +12,16 @@
 #include "../utils.h"
 
 /* One card of the open deck: the offset Load_Line() leaves after reading it,
- * and the card's position in the deck and the NEC2 editor */
+ * the card's position in the deck and the NEC2 editor, and where the
+ * structure stood when the geometry parser read the card */
 typedef struct
 {
   long        end;
   deck_card_t card;
+
+  /* Index of the first segment and patch the card adds; -1 for a card the
+   * geometry parser has not read at its loop */
+  int         first[DECK_ELEMENT_COUNT];
 } deck_card_row_t;
 
 /* A section's closing mnemonic and the section the following card opens */
@@ -69,6 +74,26 @@ deck_section_after( const deck_card_t *card )
 }
 
 /**
+ * deck_card_row_init() - start a card table row no geometry pass has marked
+ * @end: offset Load_Line() leaves after reading the card
+ * @section: section the card belongs to
+ *
+ * Return: the row, its structure element starts unmarked
+ */
+static deck_card_row_t
+deck_card_row_init( long end, deck_section_t section )
+{
+  deck_card_row_t row =
+  {
+    .end          = end,
+    .card.section = section,
+    .first        = { [DECK_ELEMENT_SEGMENT] = -1, [DECK_ELEMENT_PATCH] = -1 },
+  };
+
+  return( row );
+}
+
+/**
  * deck_card_rows_scan() - record each card's end offset, section and row
  * @fp: deck stream positioned at its start
  *
@@ -85,10 +110,10 @@ deck_card_rows_scan( FILE *fp )
 
   mem_array_free( &card_rows );
 
-  /* Each Load_Line() call reads one card; an empty buffer marks the end */
-  for( Load_Line(buff, fp); buff[0] != '\0'; Load_Line(buff, fp) )
+  /* Each Load_Line() call reads one card until it returns EOF */
+  while( Load_Line(buff, fp) != EOF )
   {
-    deck_card_row_t row = { .end = ftell(fp), .card.section = section };
+    deck_card_row_t row = deck_card_row_init( ftell(fp), section );
 
     /* Capitalize the mnemonic, as the section readers compare it */
     row.card.mnemonic[0] = g_ascii_toupper( buff[0] );
@@ -163,6 +188,30 @@ deck_text_open( char *path )
 }
 
 /**
+ * deck_card_current_index() - find the card table row the parser read last
+ *
+ * Return: the index of the row whose end is the last at or before input_fp's
+ * position; -1 when no deck is open or no card is read
+ */
+static int
+deck_card_current_index( void )
+{
+  long pos;
+  int idx;
+
+  /* No deck is open */
+  if( input_fp == NULL )
+    return( -1 );
+
+  pos = ftell( input_fp );
+  idx = mem_array_count( card_rows );
+  while( (idx > 0) && (card_rows[idx - 1].end > pos) )
+    idx--;
+
+  return( idx - 1 );
+}
+
+/**
  * deck_card_current() - name the card the parser read last
  *
  * Return: the card whose end is the last at or before input_fp's position;
@@ -172,16 +221,53 @@ deck_card_t
 deck_card_current( void )
 {
   deck_card_t none = { .section = DECK_SECTION_NONE };
-  long pos;
-  int idx;
+  int idx = deck_card_current_index();
 
-  /* No deck is open */
-  if( input_fp == NULL )
-    return( none );
+  return( (idx >= 0) ? card_rows[idx].card : none );
+}
 
-  pos = ftell( input_fp );
-  idx = mem_array_count( card_rows );
-  while( (idx > 0) && (card_rows[idx - 1].end > pos) )
+/**
+ * deck_card_elements_mark() - record the structure's size at the geometry card read last
+ * @segments: wire segments the structure holds before the card adds its own
+ * @patches: surface patches the structure holds before the card adds its own
+ *
+ * Marks the card the parser read last, so deck_card_of_element() names the
+ * card that added a segment or patch.
+ */
+void
+deck_card_elements_mark( int segments, int patches )
+{
+  int idx = deck_card_current_index();
+
+  /* The geometry parser marks a card it has just read */
+  if( idx < 0 )
+  {
+    BUG( "no card read to mark at segment %d, patch %d\n", segments, patches );
+  }
+  else
+  {
+    card_rows[idx].first[DECK_ELEMENT_SEGMENT] = segments;
+    card_rows[idx].first[DECK_ELEMENT_PATCH] = patches;
+  }
+}
+
+/**
+ * deck_card_of_element() - name the geometry card that added a structure element
+ * @kind: element kind, a wire segment or a surface patch
+ * @index: 0-based index of the element among its kind
+ *
+ * Return: the last marked card whose structure began at or before @index; a
+ * card of section DECK_SECTION_NONE when no marked card added the element
+ */
+deck_card_t
+deck_card_of_element( deck_element_t kind, int index )
+{
+  deck_card_t none = { .section = DECK_SECTION_NONE };
+  int idx = mem_array_count( card_rows );
+
+  /* Skip the cards read after the element's card and the cards no pass marked */
+  while( (idx > 0) && !((card_rows[idx - 1].first[kind] >= 0) &&
+        (card_rows[idx - 1].first[kind] <= index)) )
     idx--;
 
   return( (idx > 0) ? card_rows[idx - 1].card : none );
@@ -224,7 +310,7 @@ void
 deck_repair_append( deck_section_t section, const char *mnemonic,
     const char *fmt, ... )
 {
-  deck_card_row_t row = { .card.section = section };
+  deck_card_row_t row;
   int count = mem_array_count( card_rows );
   va_list args;
   gchar *text;
@@ -239,7 +325,7 @@ deck_repair_append( deck_section_t section, const char *mnemonic,
   if( deck_card_appended_holds(section, mnemonic) )
     return;
 
-  row.end = ftell( input_fp );
+  row = deck_card_row_init( ftell(input_fp), section );
   for( idx = 0; idx < count; idx++ )
     row.card.row = ((card_rows[idx].card.section == section) &&
         (card_rows[idx].card.row >= row.card.row))

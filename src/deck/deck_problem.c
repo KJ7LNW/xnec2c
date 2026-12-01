@@ -235,6 +235,26 @@ deck_problems_count( const deck_problems_t *list, deck_severity_t severity )
 }
 
 /**
+ * deck_problem_add() - record a problem at a named card
+ * @list: problem list receiving the problem
+ * @at: card holding the problem's fault
+ * @severity: problem severity
+ * @field: card field the problem names, DECK_FIELD_NONE for the whole card
+ * @fmt: printf-style message format, translated by the caller
+ * @...: arguments matching @fmt
+ */
+void
+deck_problem_add( deck_problems_t *list, deck_card_t at,
+    deck_severity_t severity, deck_field_t field, const char *fmt, ... )
+{
+  va_list args;
+
+  va_start( args, fmt );
+  deck_problem_vrecord( list, at, severity, field, fmt, args );
+  va_end( args );
+}
+
+/**
  * deck_report() - record a problem at the card the parser read last
  * @severity: problem severity
  * @field: card field the problem names, DECK_FIELD_NONE for the whole card

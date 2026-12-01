@@ -2017,7 +2017,6 @@ int Stop(int err, const char *format, ...) __attribute__((format(printf, 2, 3)))
 int Notice(GtkButtonsType buttons, const char *title, const char *msg_fmt, ...) __attribute__((format(printf, 3, 4)));
 int Notice_Question(GtkButtonsType buttons, const char *title, const char *question, const char *msg_fmt, ...) __attribute__((format(printf, 4, 5)));
 gboolean Nec2_Save_Warn(const gchar *mesg);
-char *mesg_fold_line(char *mesg);
 int Load_Line(char *buff, FILE *pfile);
 int xnec2c_num_procs(void);
 int xnec2c_threads_per_worker(int workers);

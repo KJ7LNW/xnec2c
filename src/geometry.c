@@ -42,6 +42,8 @@
 
  ***********************************************************************/
 
+#include "deck/deck_problem.h"
+#include "deck/deck_text.h"
 #include "geometry.h"
 #include "shared.h"
 
@@ -115,7 +117,7 @@ arc( int itg, int ns, double rada,
 
   if( ns < 1)
   {
-    Stop( ERR_OK, _("Number of segments < 1") );
+    deck_report( DECK_ERROR, DECK_FIELD_NONE, _("Number of segments < 1") );
     return( FALSE );
   }
 
@@ -152,7 +154,8 @@ arc( int itg, int ns, double rada,
   } /* if( fabs( ang2- ang1) < 360.00001) */
   else
   {
-    Stop( ERR_OK, _("Arc angle exceeds 360 degrees") );
+    deck_report( DECK_ERROR, DECK_FIELD_NONE,
+        _("Arc angle exceeds 360 degrees") );
     return( FALSE );
   }
 
@@ -291,7 +294,7 @@ conect( int ignd )
     /*** possibly should be error condition?? **/
     if( data.np > data.n)
     {
-      Stop( ERR_OK, _("Error in conect(): np > n") );
+      deck_report( DECK_ERROR, DECK_FIELD_NONE, _("Error in conect(): np > n") );
       return( FALSE );
     }
 
@@ -323,7 +326,10 @@ conect( int ignd )
         if( zi1 <= -slen)
         {
           pr_err("geometry data error: segment %d extends below ground\n", iz);
-          Stop( ERR_OK, _("Geometry data error\n"
+          deck_problem_add( deck_load_problems(),
+              deck_card_of_element( DECK_ELEMENT_SEGMENT, i ),
+              DECK_ERROR, DECK_FIELD_NONE,
+              _("Geometry data error\n"
                 "Segment extends below ground") );
           return( FALSE );
         }
@@ -371,7 +377,10 @@ conect( int ignd )
         if( zi2 <= -slen)
         {
           pr_err("geometry data error: segment %d extends below ground\n", iz);
-          Stop( ERR_OK, _("Geometry data error\n"
+          deck_problem_add( deck_load_problems(),
+              deck_card_of_element( DECK_ELEMENT_SEGMENT, i ),
+              DECK_ERROR, DECK_FIELD_NONE,
+              _("Geometry data error\n"
                 "Segment extends below ground") );
           return( FALSE );
         }
@@ -381,7 +390,10 @@ conect( int ignd )
           if(data.segments[i].icon1 == iz )
           {
             pr_err("geometry data error: segment %d lies in ground plane\n", iz);
-            Stop( ERR_OK, _("Geometry data error\n"
+            deck_problem_add( deck_load_problems(),
+                deck_card_of_element( DECK_ELEMENT_SEGMENT, i ),
+                DECK_ERROR, DECK_FIELD_NONE,
+                _("Geometry data error\n"
                   "Segment lies in ground plane") );
             return( FALSE );
           }
@@ -472,7 +484,7 @@ conect( int ignd )
     if( data.ipsym == 0 )
     {
       pr_err("ipsym = 0\n");
-      Stop( ERR_OK, _("Error: ipsym = 0") );
+      deck_report( DECK_ERROR, DECK_FIELD_NONE, _("Error: ipsym = 0") );
       return( FALSE );
     }
   } /* if( iseg != 1) */
@@ -527,8 +539,11 @@ conect( int ignd )
             {
               pr_err("Segment connection count exceeds a full mesh, which is unlikely: data.n=%ld segj.maxcon=%lu\n",
                 (long)data.n, (long)segj.maxcon);
-	      Stop(ERR_STOP, _("Segment connection count exceeds a full mesh, which is unlikely!\n"
-		   "Check for overlapping or nearly-connected segments\n"));
+	      deck_problem_add( deck_load_problems(),
+	          deck_card_of_element( DECK_ELEMENT_SEGMENT, j ),
+	          DECK_ERROR, DECK_FIELD_NONE,
+	          _("Segment connection count exceeds a full mesh, which is unlikely!\n"
+	            "Check for overlapping or nearly-connected segments\n") );
 	      return FALSE;
             }
             mem_array_realloc(&segj.jco, segj.maxcon);
@@ -1062,7 +1077,10 @@ patch(
         if( s1x <= 0.9998)
         {
           pr_err("corners of quadrilateral: patch do not lie in a plane\n");
-          Stop( ERR_OK, _("Corners of quadrilateral\n"
+          deck_problem_add( deck_load_problems(),
+              deck_card_of_element( DECK_ELEMENT_PATCH, mi ),
+              DECK_ERROR, DECK_FIELD_NONE,
+              _("Corners of quadrilateral\n"
                 "patch do not lie in a plane") );
           return( FALSE );
         }
@@ -1168,7 +1186,10 @@ reflc( int ix, int iy, int iz, int iti, int nop )
           if( (fabs(e1)+fabs(e2) <= 1.0e-5) || (e1*e2 < -1.0e-6) )
           {
             pr_err("geometry data error: segment %d lies in plane of symmetry\n", i + 1);
-            Stop( ERR_OK, _("Geometry data error\n"
+            deck_problem_add( deck_load_problems(),
+                deck_card_of_element( DECK_ELEMENT_SEGMENT, i ),
+                DECK_ERROR, DECK_FIELD_NONE,
+                _("Geometry data error\n"
                   "Segment lies in plane of symmetry") );
             return( FALSE );
           }
@@ -1205,7 +1226,10 @@ reflc( int ix, int iy, int iz, int iti, int nop )
           if( fabs(data.patches[i].pz) <= 1.0e-10)
           {
             pr_err("geometry data error: patch %d lies in plane of symmetry\n", i + 1);
-            Stop( ERR_OK, _("Geometry data error\n"
+            deck_problem_add( deck_load_problems(),
+                deck_card_of_element( DECK_ELEMENT_PATCH, i ),
+                DECK_ERROR, DECK_FIELD_NONE,
+                _("Geometry data error\n"
                   "Patch lies in plane of symmetry") );
             return( FALSE );
           }
@@ -1245,7 +1269,10 @@ reflc( int ix, int iy, int iz, int iti, int nop )
           if( (fabs(e1)+fabs(e2) <= 1.0e-5) || (e1*e2 < -1.0e-6) )
           {
             pr_err("geometry data error: segment %d lies in plane of symmetry\n", i + 1);
-            Stop( ERR_OK, _("Geometry data error\n"
+            deck_problem_add( deck_load_problems(),
+                deck_card_of_element( DECK_ELEMENT_SEGMENT, i ),
+                DECK_ERROR, DECK_FIELD_NONE,
+                _("Geometry data error\n"
                   "Segment lies in plane of symmetry") );
             return( FALSE );
           }
@@ -1282,7 +1309,10 @@ reflc( int ix, int iy, int iz, int iti, int nop )
           if( fabs(data.patches[i].py) <= 1.0e-10)
           {
             pr_err("geometry data error: patch %d lies in plane of symmetry\n", i + 1);
-            Stop( ERR_OK, _("Geometry data error\n"
+            deck_problem_add( deck_load_problems(),
+                deck_card_of_element( DECK_ELEMENT_PATCH, i ),
+                DECK_ERROR, DECK_FIELD_NONE,
+                _("Geometry data error\n"
                   "Patch lies in plane of symmetry") );
             return( FALSE );
           }
@@ -1323,7 +1353,10 @@ reflc( int ix, int iy, int iz, int iti, int nop )
         if( (fabs(e1)+fabs(e2) <= 1.0e-5) || (e1*e2 < -1.0e-6) )
         {
           pr_err("geometry data error: segment %d lies in plane of symmetry\n", i + 1);
-          Stop( ERR_OK, _("Geometry data error\n"
+          deck_problem_add( deck_load_problems(),
+              deck_card_of_element( DECK_ELEMENT_SEGMENT, i ),
+              DECK_ERROR, DECK_FIELD_NONE,
+              _("Geometry data error\n"
                 "Segment lies in plane of symmetry") );
           return( FALSE );
         }
@@ -1357,7 +1390,10 @@ reflc( int ix, int iy, int iz, int iti, int nop )
       if( fabs(data.patches[i].px) <= 1.0e-10)
       {
         pr_err("geometry data error: patch %d lies in plane of symmetry\n", i + 1);
-        Stop( ERR_OK, _("Geometry data error\n"
+        deck_problem_add( deck_load_problems(),
+            deck_card_of_element( DECK_ELEMENT_PATCH, i ),
+            DECK_ERROR, DECK_FIELD_NONE,
+            _("Geometry data error\n"
               "Patch lies in plane of symmetry") );
         return( FALSE );
       }
@@ -1451,6 +1487,28 @@ reflc( int ix, int iy, int iz, int iti, int nop )
 
 /*-----------------------------------------------------------------------*/
 
+/**
+ * segment_geometry_warn() - list the invalid geometry warning at a segment's card
+ * @segment: 0-based index of the segment a verify check found at fault
+ *
+ * Lists the warning at the geometry card that added @segment; deck_problem_add()
+ * drops a repeat, so a card holding several faulty segments lists one warning.
+ */
+static void
+segment_geometry_warn( int segment )
+{
+  /* Report the title and body as one warning; the marker keeps the body's
+   * c-format translation check */
+  deck_problem_add( deck_load_problems(),
+      deck_card_of_element( DECK_ELEMENT_SEGMENT, segment ),
+      DECK_WARNING, DECK_FIELD_NONE, "%s%s",
+      _("Probable invalid segment geometry.\n"),
+      /* xgettext:c-format */
+      _("Invalid segment geometry.\n"
+        "See warnings in the console for detail.\n"
+        "Trying to continue...") );
+}
+
 /* Check if any segments would connect to themselves */
 static gboolean
 verify_self_connections(void)
@@ -1487,6 +1545,7 @@ verify_self_connections(void)
         msg_count++;
       }
       retval = FALSE;
+      segment_geometry_warn( i );
     }
   }
   return retval;
@@ -1537,6 +1596,8 @@ verify_coincident_segments(void)
         msg_count++;
       }
       retval = FALSE;
+      segment_geometry_warn( i );
+      segment_geometry_warn( j );
     }
   }
   return retval;
@@ -1588,6 +1649,8 @@ verify_near_miss_junctions(void)
         msg_count++;
       }
       retval = FALSE;
+      segment_geometry_warn( i );
+      segment_geometry_warn( j );
     }
   }
   return retval;
@@ -1647,6 +1710,7 @@ verify_relative_lengths(void)
             msg_count++;
           }
           retval = FALSE;
+          segment_geometry_warn( i );
           break;
         }
       }
@@ -1685,6 +1749,7 @@ verify_wavelength_limits(double wavelength)
         msg_count_short++;
       }
       retval = FALSE;
+      segment_geometry_warn( i );
     }
     else if (seg_lambda > 0.1) {
       static int last_tag_long = -1;
@@ -1704,6 +1769,7 @@ verify_wavelength_limits(double wavelength)
         msg_count_long++;
       }
       retval = FALSE;
+      segment_geometry_warn( i );
     }
     else if (seg_lambda > 0.05) {
       static int last_tag_info = -1;
@@ -1759,6 +1825,7 @@ verify_kernel_limits(void)
             msg_count_std_err++;
           }
         retval = FALSE;
+        segment_geometry_warn( i );
       }
       else if (delta_a < 8.0) {
         static int last_tag_std_warn = -1;
@@ -1799,6 +1866,7 @@ verify_kernel_limits(void)
             msg_count_ext_err++;
           }
         retval = FALSE;
+        segment_geometry_warn( i );
       }
       else if (delta_a < 2.0) {
         static int last_tag_ext_warn = -1;

@@ -215,14 +215,16 @@ Tag_Seg_Error( int tag, int segs )
 
   if( tag < 0 )
   {
-    Stop( ERR_OK, _("Geometry data error\n"
+    deck_report( DECK_ERROR, DECK_FIELD_NONE,
+        _("Geometry data error\n"
           "Tag number is negative") );
     retv = TRUE;
   }
 
   if( segs <= 0 )
   {
-    Stop( ERR_OK, _("Geometry data error\n"
+    deck_report( DECK_ERROR, DECK_FIELD_NONE,
+        _("Geometry data error\n"
           "Number of segments is less than 1") );
     retv = TRUE;
   }
@@ -607,6 +609,7 @@ datagn( void )
   double x3=0, y3=0, z3=0, x4=0, y4=0, z4=0;
   double xw1, xw2, yw1, yw2, zw1, zw2;
   double dummy;
+  deck_card_t card;
 
   data.ipsym=0;
   nwire=0;
@@ -624,6 +627,11 @@ datagn( void )
   {
     if( !readgm(gm, &itg, &ns, &xw1, &yw1, &zw1, &xw2, &yw2, &zw2, &rad) )
       return( FALSE );
+
+    /* Name this card before a case reads ahead to its GC or SC card, and mark
+     * the structure's size at it, so a check names the card adding an element */
+    card = deck_card_current();
+    deck_card_elements_mark( data.n, data.m );
 
     /* identify card id mnemonic */
     for( gm_num = 0; geom_mnemonics[gm_num] != NULL; gm_num++ )
@@ -651,14 +659,17 @@ datagn( void )
 
           if( strcmp(gm, "GC" ) != 0 )
           {
-            Stop( ERR_OK, _("Geometry data error\n"
+            deck_problem_add( deck_load_problems(), card,
+                DECK_ERROR, DECK_FIELD_NONE,
+                _("Geometry data error\n"
                   "No GC card for tapered wire") );
             return( FALSE );
           }
 
           if( (ys1 == 0.0) || (zs1 == 0.0) )
           {
-            Stop( ERR_OK, _("Geometry GC data card error") );
+            deck_report( DECK_ERROR, DECK_FIELD_NONE,
+                _("Geometry GC data card error") );
             return( FALSE );
           }
 
@@ -674,7 +685,8 @@ datagn( void )
       case GX: /* "gx" card */
         if( (ns < 0) || (itg < 0) )
         {
-          Stop( ERR_OK, _("Geometry GX data card error") );
+          deck_report( DECK_ERROR, DECK_FIELD_NONE,
+              _("Geometry GX data card error") );
           return( FALSE );
         }
 
@@ -697,7 +709,8 @@ datagn( void )
       case GR: /* "gr" card */
         if( (ns < 0) || (itg < 0) )
         {
-          Stop( ERR_OK, _("Geometry GR data card error") );
+          deck_report( DECK_ERROR, DECK_FIELD_NONE,
+              _("Geometry GR data card error") );
           return( FALSE );
         }
 
@@ -751,7 +764,8 @@ datagn( void )
       case GE: /* "ge" card, terminate structure geometry input. */
         if( (data.n == 0) && (data.m == 0) )
         {
-          Stop( ERR_OK, _("No geometry data cards") );
+          deck_report( DECK_ERROR, DECK_FIELD_NONE,
+              _("No geometry data cards") );
           return( FALSE );
         }
 
@@ -760,17 +774,7 @@ datagn( void )
         {
           if( !verify_segments() )
           {
-            if( !intermediate_redraws_suppressed() )
-            {
-              Notice( GTK_BUTTONS_OK, _("Probable invalid segment geometry.\n"),
-                    _("Invalid segment geometry.\n"
-                    "See warnings in the console for detail.\n"
-                    "Trying to continue...") );
-            }
-            else
-            {
-              pr_warn("Probable invalid segment geometry (see above)\n");
-            }
+            pr_warn("Probable invalid segment geometry (see above)\n");
           }
           else
             pr_info("verify_segments() passed\n");
@@ -812,7 +816,10 @@ datagn( void )
             {
               pr_err("segment data error: tag=%d si=%f, bi=%f\n",
                      i + 1, data.segments[i].si, data.segments[i].bi);
-              Stop( ERR_OK, _("Segment data error, zero-length line?  See console.") );
+              deck_problem_add( deck_load_problems(),
+                  deck_card_of_element( DECK_ELEMENT_SEGMENT, i ),
+                  DECK_ERROR, DECK_FIELD_NONE,
+                  _("Segment data error, zero-length line?  See console.") );
               return( FALSE );
             }
 
@@ -852,7 +859,8 @@ datagn( void )
           int tgf = (int)(rad + 0.5);
           if( (tgf < 0) || (ns < 0) || (rad < 0.0) )
           {
-            Stop( ERR_OK, _("Move GM data card error") );
+            deck_report( DECK_ERROR, DECK_FIELD_NONE,
+                _("Move GM data card error") );
             return( FALSE );
           }
           xw1= xw1* TORAD;
@@ -868,7 +876,7 @@ datagn( void )
 
         if( itg != 0)
         {
-          Stop( ERR_OK, _("Patch data card error") );
+          deck_report( DECK_ERROR, DECK_FIELD_NONE, _("Patch data card error") );
           return( FALSE );
         }
 
@@ -890,7 +898,8 @@ datagn( void )
 
           if( strcmp(gm, "SC") != 0 )
           {
-            Stop( ERR_OK, _("Patch data error") );
+            deck_problem_add( deck_load_problems(), card,
+                DECK_ERROR, DECK_FIELD_NONE, _("Patch data error") );
             return( FALSE );
           }
 
@@ -909,7 +918,7 @@ datagn( void )
       case SM: /* "sm" card, generate multiple-patch surface */
         if( (itg < 1) || (ns < 1) )
         {
-          Stop( ERR_OK, _("Patch data card error") );
+          deck_report( DECK_ERROR, DECK_FIELD_NONE, _("Patch data card error") );
           return( FALSE );
         }
 
@@ -926,7 +935,8 @@ datagn( void )
 
         if( strcmp(gm, "SC" ) != 0 )
         {
-          Stop( ERR_OK, _("Patch data card error") );
+          deck_problem_add( deck_load_problems(), card,
+              DECK_ERROR, DECK_FIELD_NONE, _("Patch data card error") );
           return( FALSE );
         }
 
@@ -944,7 +954,7 @@ datagn( void )
       case SC: /* "sc" card */
         if( isct == 0)
         {
-          Stop( ERR_OK, _("Patch data card error") );
+          deck_report( DECK_ERROR, DECK_FIELD_NONE, _("Patch data card error") );
           return( FALSE );
         }
 
@@ -952,7 +962,7 @@ datagn( void )
 
         if( (itg != 0) || ((ns != 2) && (ns != 4)) )
         {
-          Stop( ERR_OK, _("Patch data card error") );
+          deck_report( DECK_ERROR, DECK_FIELD_NONE, _("Patch data card error") );
           return( FALSE );
         }
 
@@ -999,12 +1009,13 @@ datagn( void )
         continue;
 
       case GF: /* "gf" card, not supported */
-        Stop( ERR_OK, _("\"GF\" card (NGF solution)\n"
+        deck_report( DECK_ERROR, DECK_FIELD_NONE,
+            _("\"GF\" card (NGF solution)\n"
               "is not supported") );
         return( FALSE );
 
       case CT: /* Ignore in-data comments (NEC4 compatibility) */
-        Stop( ERR_OK, _("Ignoring CM card in geometry") );
+        deck_report( DECK_WARNING, DECK_FIELD_NONE, _("Ignoring CM card in geometry") );
         continue;
 
       case SY_GEOM: /* "sy" card, symbolic variable definition */
@@ -1024,9 +1035,11 @@ datagn( void )
         /* separate a command card misplaced in the geometry section from
          * a mnemonic recognized by neither section */
         if( is_command_mnemonic( gm ) )
-          Stop( ERR_OK, _("Command card in geometry section") );
+          deck_report( DECK_ERROR, DECK_FIELD_NONE,
+              _("Command card in geometry section") );
         else
-          Stop( ERR_OK, _("Unrecognized geometry card") );
+          deck_report( DECK_ERROR, DECK_FIELD_NONE,
+              _("Unrecognized geometry card") );
         return( FALSE );
 
     } /* switch( gm_num ) */
@@ -2274,15 +2287,17 @@ readgm( char *gm, int *i1, int *i2, double *x1,
   if( (line_buf[1] > 0x60) && (line_buf[1] < 0x79) )
     line_buf[1] = (char)toupper( (int)line_buf[1] );
 
+  /* Read the end of the file as an appended GE card, so the geometry section ends */
   if( eof == EOF )
   {
     Strlcpy( gm, "GE", 3 );
     pr_err("geometry data card error: Unexpected EOF while reading input file - appending GE card\n");
-    Stop( ERR_OK, _("Geometry data card error\n"
+    deck_repair_append( DECK_SECTION_GEOMETRY, "GE",
+        _("Geometry data card error\n"
           "Unexpected EOF while reading input file\n"
           "Appending a default GE card") );
     mem_free(&startptr);
-    return( FALSE );
+    return( TRUE );
   }
 
   /* drop inline '!' comment tail before parsing */
@@ -2296,7 +2311,8 @@ readgm( char *gm, int *i1, int *i2, double *x1,
   {
     Strlcpy( gm, "XX", 3 );
     pr_err("geometry data card error: card's mnemonic code too short or missing\n");
-    Stop( ERR_OK, _("Geometry data card error\n"
+    deck_report( DECK_ERROR, DECK_FIELD_NONE,
+        _("Geometry data card error\n"
           "Card's mnemonic code too short or missing") );
     mem_free(&startptr);
     return( FALSE );
@@ -2335,7 +2351,8 @@ readgm( char *gm, int *i1, int *i2, double *x1,
   /* Validate characters in geometry card data */
   if( !validate_card_characters(line_buf, 2, len, "geometry") )
   {
-    Stop( ERR_OK, _("Data card error\n"
+    deck_report( DECK_ERROR, DECK_FIELD_NONE,
+        _("Data card error\n"
           "Spurious character in card") );
     mem_free(&startptr);
     return( FALSE );

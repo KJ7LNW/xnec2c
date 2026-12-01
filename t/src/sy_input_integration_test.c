@@ -18,6 +18,7 @@
 #include "common.h"
 #include "shared.h"
 #include "sy_expr.h"
+#include "deck/deck_text.h"
 
 static const double TOLERANCE = 1e-6;
 
@@ -189,8 +190,7 @@ test_fixture(const fixture_expectation_t *exp)
   snprintf(full_path, sizeof(full_path), "%s/%s", fixture_base, exp->filename);
   printf("Testing: %s\n", full_path);
 
-  Open_File(&input_fp, full_path, "r");
-  if( input_fp == NULL )
+  if( !deck_text_open( full_path ) )
   {
     printf("  FAIL: Could not open file: %s\n", full_path);
     test_failures++;
@@ -199,6 +199,7 @@ test_fixture(const fixture_expectation_t *exp)
 
   ok = Read_Comments() && Read_Geometry() && Read_Commands();
   Close_File(&input_fp);
+  deck_card_table_free();
 
   if( ok )
   {

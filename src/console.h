@@ -86,4 +86,5 @@ extern const char *pr_colors[];
 extern rc_config_t rc_config;
 
 void _xnec2c_printf(int level, const char *file, const char *func, const int line, char *format, ...);
+char *mesg_fold_line(char *mesg);
 #endif

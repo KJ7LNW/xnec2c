@@ -389,21 +389,6 @@ int Notice_Question(GtkButtonsType buttons, const char *title,
 /*------------------------------------------------------------------------*/
 
 /**
- * mesg_fold_line() - fold a message onto one line in place
- * @mesg: message, possibly holding newlines
- *
- * Folds each newline into a space and drops trailing whitespace, since a
- * console line carries one message.
- *
- * Return: @mesg
- */
-char *
-mesg_fold_line( char *mesg )
-{
-  return( g_strchomp(g_strdelimit(mesg, "\n", ' ')) );
-}
-
-/**
  * stop_mesg_fold() - copy a message as one log line
  * @line: buffer receiving the line
  * @size: capacity of @line
