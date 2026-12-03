@@ -1906,6 +1906,7 @@ void sflds(double t, complex double *e);
 gboolean Read_Comments(void);
 gboolean Read_Geometry(void);
 gboolean Read_Commands(void);
+double freq_editor_mhz(void);
 deck_read_t readmn(char *mn, int *i1, int *i2, int *i3, int *i4, double *f1, double *f2, double *f3, double *f4, double *f5, double *f6);
 deck_read_t readgm(char *gm, int *i1, int *i2, double *x1, double *y1, double *z1, double *x2, double *y2, double *z2, double *rad);
 /* input_open.c */

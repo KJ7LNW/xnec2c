@@ -59,6 +59,10 @@
 #include "deck/deck_problem.h"
 #include "deck/deck_text.h"
 
+/* Sweep a deck naming no FR card at this frequency in MHz, the upstream
+ * Fortran's initial FMHZ (nec2dx.f) */
+static const double freq_default_mhz = CVEL;
+
 // For use if you need to pr_debug based on line number in readgm()
 static int readgm_line_count = 0;
 
@@ -1176,12 +1180,43 @@ freq_default_card( void )
   freq_loop_data_t *fld = freq_card_append( 1 );
 
   fld->ifreq      = 0;
-  fld->min_freq   = CVEL;
-  fld->max_freq   = CVEL;
+  fld->min_freq   = freq_default_mhz;
+  fld->max_freq   = freq_default_mhz;
   fld->delta_freq = 0.0;
 
   if( !CHILD )
-    pr_notice("No FR card: computing one step at the NEC-2 default %g MHz\n", CVEL);
+    pr_notice("No FR card: computing one step at the NEC-2 default %g MHz\n", freq_default_mhz);
+}
+
+/*------------------------------------------------------------------------*/
+
+/**
+ * freq_editor_mhz() - Give the card editors their reference frequency
+ *
+ * The card editors size segments against the wavelength at this frequency.
+ * While no FR card is registered, eg after File->New or a load that never
+ * reached the command section, they take the frequency a deck naming no FR
+ * card computes at.
+ *
+ * Return: the last FR card's maximum frequency in MHz, or freq_default_mhz
+ * while no FR card is registered.
+ */
+  double
+freq_editor_mhz( void )
+{
+  double mhz;
+
+  if( calc_data.FR_cards >= 1 )
+  {
+    mhz = calc_data.freq_loop_data[calc_data.FR_cards - 1].max_freq;
+  }
+  else
+  {
+    /* Take the frequency a deck naming no FR card computes at */
+    mhz = freq_default_mhz;
+  }
+
+  return( mhz );
 }
 
 /*------------------------------------------------------------------------*/
