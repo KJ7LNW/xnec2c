@@ -24,6 +24,8 @@
 #include "input.h"
 #include "deck/deck_problem_ui.h"
 
+static gboolean command_row_insert_missing( GtkTreeIter *iter, const gchar *name );
+
 /*------------------------------------------------------------------------*/
 
 /* Insert_EN_Card()
@@ -120,13 +122,15 @@ Get_Command_Data(
  * it; the card editor's fields show what the checks found.  Preserves
  * existing shadow expression columns so that expressions loaded from file
  * are not discarded when the card editor writes back unchanged fields.
- * Returns TRUE when the row took the data.
+ * A card holding no row gains a blank row named name first, which a
+ * refused write removes again.  Returns TRUE when the row took the data.
  */
 
   static gboolean
 Set_Command_Data(
     GtkListStore *store,
     GtkTreeIter *iter,
+    const gchar *name,
     int *iv, double *fv )
 {
   deck_card_fields_t fields =
@@ -134,8 +138,11 @@ Set_Command_Data(
     .iv = { iv[0], iv[1], iv[2], iv[3] },
     .fv = { fv[0], fv[1], fv[2], fv[3], fv[4], fv[5] }
   };
-  gboolean written = FALSE;
+  gboolean inserted, written = FALSE;
   gint idc;
+
+  /* Give a card holding no row its blank row before the checks read it */
+  inserted = command_row_insert_missing( iter, name );
 
   /* Check the card the editor writes before it reaches the row */
   if( gtk_list_store_iter_is_valid(store, iter) )
@@ -169,6 +176,11 @@ Set_Command_Data(
     gtk_list_store_set( store, iter, CMND_COL_RAW, "", -1 );
 
     SetFlag( NEC2_EDIT_SAVE );
+  }
+  else if( inserted )
+  {
+    /* A refused card leaves no row of its own behind */
+    Remove_Row( store, iter );
   }
   else
   {
@@ -230,6 +242,40 @@ Insert_Blank_Command_Row(
   gtk_tree_selection_select_iter( selection, iter );
 
 } /* Insert_Blank_Command_Row() */
+
+/*------------------------------------------------------------------------*/
+
+/**
+ * command_row_insert_missing() - give a card holding no row its blank row
+ * @iter: the card's iterator, set to the inserted row
+ * @name: the card's mnemonic
+ *
+ * Inserts a blank command card list row named @name after the selected
+ * row, first inserting the default EN card into an empty list.
+ *
+ * Return: TRUE when it inserted the card's row.
+ */
+
+  static gboolean
+command_row_insert_missing( GtkTreeIter *iter, const gchar *name )
+{
+  GtkTreeIter closing;
+  gboolean inserted = FALSE;
+
+  if( !gtk_list_store_iter_is_valid(cmnd_store, iter) )
+  {
+    Insert_EN_Card( cmnd_store, &closing );
+    Insert_Blank_Command_Row( cmnd_treeview, cmnd_store, iter, name );
+    inserted = gtk_list_store_iter_is_valid( cmnd_store, iter );
+  }
+  else
+  {
+    /* A card holding its row keeps it */
+  }
+
+  return( inserted );
+
+} /* command_row_insert_missing() */
 
 /*------------------------------------------------------------------------*/
 
@@ -352,7 +398,7 @@ Excitation_Command( int action )
       (action == EDITOR_OK) )
   {
     /* A refused card keeps the editor open, its edits unapplied */
-    if( !Set_Command_Data( cmnd_store, &iter_ex, iv, fv ) )
+    if( !Set_Command_Data( cmnd_store, &iter_ex, "EX", iv, fv ) )
     {
       save_data = busy = FALSE;
       return;
@@ -366,13 +412,8 @@ Excitation_Command( int action )
     case EDITOR_NEW: /* New excitation row to create */
       deck_problem_ui_marks_clear( "EX" );
 
-      /* Insert a default EN card if list is empty */
-      Insert_EN_Card( cmnd_store, &iter_ex );
-
-      /* Insert a new blank EX row after a selected row,
-       * if any, otherwise before the last (EN) row */
-      Insert_Blank_Command_Row(
-          cmnd_treeview, cmnd_store, &iter_ex, "EX" );
+      /* The new card gains its row once a write accepts it */
+      card_row_forget( &iter_ex );
 
       /* Scroll tree view to bottom */
       gtk_adjustment_set_value( cmnd_adjustment,
@@ -655,7 +696,7 @@ Frequency_Command( int action )
       (action == EDITOR_OK) )
   {
     /* A refused card keeps the editor open, its edits unapplied */
-    if( !Set_Command_Data( cmnd_store, &iter_fr, iv, fv ) )
+    if( !Set_Command_Data( cmnd_store, &iter_fr, "FR", iv, fv ) )
     {
       save_data = busy = FALSE;
       return;
@@ -691,13 +732,8 @@ Frequency_Command( int action )
     case EDITOR_NEW: /* New frequency row to create */
       deck_problem_ui_marks_clear( "FR" );
 
-      /* Insert a default EN card if list is empty */
-      Insert_EN_Card( cmnd_store, &iter_fr );
-
-      /* Insert a new blank FR row after a selected row,
-       * if any, otherwise before the last (EN) row */
-      Insert_Blank_Command_Row(
-          cmnd_treeview, cmnd_store, &iter_fr, "FR" );
+      /* The new card gains its row once a write accepts it */
+      card_row_forget( &iter_fr );
 
       /* Scroll tree view to bottom */
       gtk_adjustment_set_value( cmnd_adjustment,
@@ -915,21 +951,13 @@ Ground_Command( int action )
 
     /* Write GD only once GN took its data, so a refused GN leaves both
      * cards unapplied */
-    written = Set_Command_Data( cmnd_store, &iter_gn, iv, fv );
+    written = Set_Command_Data( cmnd_store, &iter_gn, "GN", iv, fv );
     if( written && both )
     {
+      /* A GD row the ground lacks lands after its GN row */
+      card_row_select( cmnd_treeview, &iter_gn );
       written = Set_Command_Data(
-          cmnd_store, &iter_gd, &iv[CMND_NUM_ICOLS], &fv[CMND_NUM_FCOLS] );
-
-      /* Overwrite GD shadow columns with GD-specific expressions;
-       * Set_Command_Data wrote GN's cmnd_edit_fexprs which are wrong */
-      expr_edit_write_exprs(cmnd_store, &iter_gd,
-          CMND_COL_EF1, gd_fexprs, 4);
-
-      /* GD integer fields are always zero per NEC2 spec;
-       * clear leaked GN expressions from shadow columns */
-      expr_edit_write_exprs(cmnd_store, &iter_gd,
-          CMND_COL_EI1, gd_iexprs, 4);
+          cmnd_store, &iter_gd, "GD", &iv[CMND_NUM_ICOLS], &fv[CMND_NUM_FCOLS] );
     }
     else
     {
@@ -942,6 +970,24 @@ Ground_Command( int action )
     {
       save_data = busy = FALSE;
       return;
+    }
+
+    if( both )
+    {
+      /* Overwrite GD shadow columns with GD-specific expressions;
+       * Set_Command_Data wrote GN's cmnd_edit_fexprs which are wrong */
+      expr_edit_write_exprs(cmnd_store, &iter_gd,
+          CMND_COL_EF1, gd_fexprs, 4);
+
+      /* GD integer fields are always zero per NEC2 spec;
+       * clear leaked GN expressions from shadow columns */
+      expr_edit_write_exprs(cmnd_store, &iter_gd,
+          CMND_COL_EI1, gd_iexprs, 4);
+    }
+    else
+    {
+      /* A ground lacking radials or a second medium keeps no GD row */
+      Remove_Row( cmnd_store, &iter_gd );
     }
 
     save_data  = FALSE;
@@ -962,13 +1008,9 @@ Ground_Command( int action )
             ground_editor_builder, "ground_perf_radiobutton") );
       gtk_toggle_button_set_active( toggle, TRUE );
 
-      /* Insert a default EN card if list is empty */
-      Insert_EN_Card( cmnd_store, &iter_gn );
-
-      /* Insert a new blank GN row after a selected row,
-       * if any, otherwise before the last (EN) row */
-      Insert_Blank_Command_Row(
-          cmnd_treeview, cmnd_store, &iter_gn, "GN" );
+      /* The new ground gains its rows once a write accepts them */
+      card_row_forget( &iter_gn );
+      card_row_forget( &iter_gd );
 
       /* Scroll tree view to bottom */
       gtk_adjustment_set_value( cmnd_adjustment,
@@ -1089,6 +1131,15 @@ Ground_Command( int action )
 
       } /* if( (fv[SPIN_COL_F3] > 0) && (fv[SPIN_COL_F4] > 0) ) */
 
+      /* A ground whose Edit found no GD card owns no GD row, and the row
+       * Check_Card_Name reached belongs to another card */
+      if( !both )
+        card_row_forget( &iter_gd );
+      else
+      {
+        /* A ground holding radials and a second medium owns its GD row */
+      }
+
       /* Gray out ground type radios and related checkbuttons
        * when I1 carries an expression */
       expr_edit_protect_widgets(ground_editor_builder,
@@ -1107,8 +1158,7 @@ Ground_Command( int action )
     case EDITOR_CANCEL: /* Cancel ground editor */
       /* Remove card(s) */
       Remove_Row( cmnd_store, &iter_gn );
-      if( both )
-        Remove_Row( cmnd_store, &iter_gd );
+      Remove_Row( cmnd_store, &iter_gd );
       save_data = busy = FALSE;
       return;
 
@@ -1123,12 +1173,9 @@ Ground_Command( int action )
       }
       iv[SPIN_COL_I1] = idx-1;
 
-      /* Remove GD card if it exists for perfect or null ground */
+      /* A perfect or null ground holds no radials or second medium */
       if( (iv[SPIN_COL_I1] == 1) || (iv[SPIN_COL_I1] == -1) )
       {
-        if( both )
-          Remove_Row( cmnd_store, &iter_gd );
-
         /* Set toggle buttons as needed */
         toggle = GTK_TOGGLE_BUTTON( Builder_Get_Object(
               ground_editor_builder, "ground_radl_checkbutton") );
@@ -1161,24 +1208,9 @@ Ground_Command( int action )
       else
         scmd = FALSE;
 
-      /* If both radials & 2nd medium, insert gd card */
-      if( radl && scmd )
-      {
-        Insert_Blank_Command_Row(
-            cmnd_treeview, cmnd_store, &iter_gd, "GD" );
-
-        /* Scroll tree view to bottom */
-        gtk_adjustment_set_value( cmnd_adjustment,
-            gtk_adjustment_get_upper(cmnd_adjustment) -
-            gtk_adjustment_get_page_size(cmnd_adjustment) );
-        both = TRUE;
-      }
-      else
-      {
-        if( both )
-          Remove_Row( cmnd_store, &iter_gd );
-        both = FALSE;
-      }
+      /* A ground holding both radials and a second medium writes a GD
+       * card once a save accepts it */
+      both = radl && scmd;
 
       save_data = show = TRUE;
       break;
@@ -1437,7 +1469,7 @@ Ground2_Command( int action )
       (action == EDITOR_OK) )
   {
     /* A refused card keeps the editor open, its edits unapplied */
-    if( !Set_Command_Data( cmnd_store, &iter_gd, iv, fv ) )
+    if( !Set_Command_Data( cmnd_store, &iter_gd, "GD", iv, fv ) )
     {
       save_data = busy = FALSE;
       return;
@@ -1449,13 +1481,8 @@ Ground2_Command( int action )
   switch( action )
   {
     case EDITOR_NEW: /* New rad pattern row to create */
-      /* Insert a default EN card if list is empty */
-      Insert_EN_Card( cmnd_store, &iter_gd );
-
-      /* Insert a new blank GD row after a selected row,
-       * if any, otherwise before the last (EN) row */
-      Insert_Blank_Command_Row(
-          cmnd_treeview, cmnd_store, &iter_gd, "GD" );
+      /* The new card gains its row once a write accepts it */
+      card_row_forget( &iter_gd );
 
       /* Scroll tree view to bottom */
       gtk_adjustment_set_value( cmnd_adjustment,
@@ -1644,7 +1671,7 @@ Radiation_Command( int action )
       (action == EDITOR_OK) )
   {
     /* A refused card keeps the editor open, its edits unapplied */
-    if( !Set_Command_Data( cmnd_store, &iter_rp, iv, fv ) )
+    if( !Set_Command_Data( cmnd_store, &iter_rp, "RP", iv, fv ) )
     {
       save_data = busy = FALSE;
       return;
@@ -1658,13 +1685,8 @@ Radiation_Command( int action )
     case EDITOR_NEW: /* New rad pattern row to create */
       deck_problem_ui_marks_clear( "RP" );
 
-      /* Insert a default EN card if list is empty */
-      Insert_EN_Card( cmnd_store, &iter_rp );
-
-      /* Insert a new blank RP row after a selected row,
-       * if any, otherwise before the last (EN) row */
-      Insert_Blank_Command_Row(
-          cmnd_treeview, cmnd_store, &iter_rp, "RP" );
+      /* The new card gains its row once a write accepts it */
+      card_row_forget( &iter_rp );
 
       /* Scroll tree view to bottom */
       gtk_adjustment_set_value( cmnd_adjustment,
@@ -1986,7 +2008,7 @@ Loading_Command( int action )
       (action == EDITOR_OK) )
   {
     /* A refused card keeps the editor open, its edits unapplied */
-    if( !Set_Command_Data( cmnd_store, &iter_ld, iv, fv ) )
+    if( !Set_Command_Data( cmnd_store, &iter_ld, "LD", iv, fv ) )
     {
       save_data = busy = FALSE;
       return;
@@ -2000,13 +2022,8 @@ Loading_Command( int action )
     case EDITOR_NEW: /* New loading row to create */
       deck_problem_ui_marks_clear( "LD" );
 
-      /* Insert a default EN card if list is empty */
-      Insert_EN_Card( cmnd_store, &iter_ld );
-
-      /* Insert a new blank LD row after a selected row,
-       * if any, otherwise before the last (EN) row */
-      Insert_Blank_Command_Row(
-          cmnd_treeview, cmnd_store, &iter_ld, "LD" );
+      /* The new card gains its row once a write accepts it */
+      card_row_forget( &iter_ld );
 
       /* Scroll tree view to bottom */
       gtk_adjustment_set_value( cmnd_adjustment,
@@ -2289,7 +2306,7 @@ Network_Command( int action )
       (action == EDITOR_OK) )
   {
     /* A refused card keeps the editor open, its edits unapplied */
-    if( !Set_Command_Data( cmnd_store, &iter_nt, iv, fv ) )
+    if( !Set_Command_Data( cmnd_store, &iter_nt, "NT", iv, fv ) )
     {
       save_data = busy = FALSE;
       return;
@@ -2303,13 +2320,8 @@ Network_Command( int action )
     case EDITOR_NEW: /* New network row to create */
       deck_problem_ui_marks_clear( "NT" );
 
-      /* Insert a default EN card if list is empty */
-      Insert_EN_Card( cmnd_store, &iter_nt );
-
-      /* Insert a new blank NT row after a selected row,
-       * if any, otherwise before the last (EN) row */
-      Insert_Blank_Command_Row(
-          cmnd_treeview, cmnd_store, &iter_nt, "NT" );
+      /* The new card gains its row once a write accepts it */
+      card_row_forget( &iter_nt );
 
       /* Scroll tree view to bottom */
       gtk_adjustment_set_value( cmnd_adjustment,
@@ -2456,7 +2468,7 @@ Txline_Command( int action )
       (action == EDITOR_OK) )
   {
     /* A refused card keeps the editor open, its edits unapplied */
-    if( !Set_Command_Data( cmnd_store, &iter_tl, iv, fv ) )
+    if( !Set_Command_Data( cmnd_store, &iter_tl, "TL", iv, fv ) )
     {
       save_data = busy = FALSE;
       return;
@@ -2470,13 +2482,8 @@ Txline_Command( int action )
     case EDITOR_NEW: /* New transmission line row to create */
       deck_problem_ui_marks_clear( "TL" );
 
-      /* Insert a default EN card if list is empty */
-      Insert_EN_Card( cmnd_store, &iter_tl );
-
-      /* Insert a new blank TL row after a selected row,
-       * if any, otherwise before the last (EN) row */
-      Insert_Blank_Command_Row(
-          cmnd_treeview, cmnd_store, &iter_tl, "TL" );
+      /* The new card gains its row once a write accepts it */
+      card_row_forget( &iter_tl );
 
       /* Scroll tree view to bottom */
       gtk_adjustment_set_value( cmnd_adjustment,
@@ -2678,13 +2685,22 @@ Nearfield_Command( int action )
     gboolean written = TRUE;
 
     if( nref )
-      written = Set_Command_Data( cmnd_store, &iter_ne, iv, fv );
+      written = Set_Command_Data( cmnd_store, &iter_ne, "NE", iv, fv );
     else
     {
       /* No electric near field requested */
     }
     if( nrhf )
-      written = Set_Command_Data( cmnd_store, &iter_nh, iv, fv ) && written;
+    {
+      /* An NH row the editor lacks lands after the NE row it holds */
+      if( gtk_list_store_iter_is_valid(cmnd_store, &iter_ne) )
+        card_row_select( cmnd_treeview, &iter_ne );
+      else
+      {
+        /* With no NE row, the NH row lands after the selected row */
+      }
+      written = Set_Command_Data( cmnd_store, &iter_nh, "NH", iv, fv ) && written;
+    }
     else
     {
       /* No magnetic near field requested */
@@ -2697,6 +2713,20 @@ Nearfield_Command( int action )
       return;
     }
 
+    /* A near field the editor no longer requests keeps no row */
+    if( !nref )
+      Remove_Row( cmnd_store, &iter_ne );
+    else
+    {
+      /* A requested electric near field keeps its NE row */
+    }
+    if( !nrhf )
+      Remove_Row( cmnd_store, &iter_nh );
+    else
+    {
+      /* A requested magnetic near field keeps its NH row */
+    }
+
     save_data = FALSE;
   } /* Save on Apply, OK, or New with unapplied edits */
 
@@ -2704,13 +2734,9 @@ Nearfield_Command( int action )
   switch( action )
   {
     case EDITOR_NEW: /* New near field row to create */
-      /* Insert a default EN card if list is empty */
-      Insert_EN_Card( cmnd_store, &iter_ne );
-
-      /* Insert a new blank NE row after a selected row,
-       * if any, otherwise before the last (EN) row */
-      Insert_Blank_Command_Row(
-          cmnd_treeview, cmnd_store, &iter_ne, "NE" );
+      /* The new near field gains its rows once a write accepts them */
+      card_row_forget( &iter_ne );
+      card_row_forget( &iter_nh );
 
       /* Scroll tree view to bottom */
       gtk_adjustment_set_value( cmnd_adjustment,
@@ -2761,6 +2787,9 @@ Nearfield_Command( int action )
       if( strcmp(name, "NE") == 0 )
       {
         nref = TRUE; nrhf = FALSE;
+
+        /* An edited NE card owns no NH row */
+        card_row_forget( &iter_nh );
         toggle = GTK_TOGGLE_BUTTON( Builder_Get_Object(
               nearfield_editor_builder, "nearfield_ne_checkbutton") );
         gtk_toggle_button_set_active( toggle, TRUE );
@@ -2773,6 +2802,9 @@ Nearfield_Command( int action )
       if( strcmp(name, "NH") == 0 )
       {
         nrhf = TRUE; nref = FALSE;
+
+        /* An edited NH card owns no NE row */
+        card_row_forget( &iter_ne );
         toggle = GTK_TOGGLE_BUTTON( Builder_Get_Object(
               nearfield_editor_builder, "nearfield_nh_checkbutton") );
         gtk_toggle_button_set_active( toggle, TRUE );
@@ -2787,56 +2819,24 @@ Nearfield_Command( int action )
 
     case EDITOR_CANCEL: /* Cancel near field editor */
       /* Remove card(s) */
-      if( nref )
-        Remove_Row( cmnd_store, &iter_ne );
-      if( nrhf )
-        Remove_Row( cmnd_store, &iter_nh );
+      Remove_Row( cmnd_store, &iter_ne );
+      Remove_Row( cmnd_store, &iter_nh );
       save_data = busy = FALSE;
       return;
 
     case NEARFIELD_NE_CKBUTTON: /* E-field check button toggled */
-      /* Test E field check button */
+      /* The NE row follows the E field check button once a save accepts it */
       toggle = GTK_TOGGLE_BUTTON( Builder_Get_Object(
             nearfield_editor_builder, "nearfield_ne_checkbutton") );
-      if( gtk_toggle_button_get_active(toggle) )
-      {
-        nref = TRUE;
-        Insert_Blank_Command_Row(
-            cmnd_treeview, cmnd_store, &iter_ne, "NE" );
-      }
-      else
-      {
-        nref = FALSE;
-        Remove_Row( cmnd_store, &iter_ne );
-      }
-
-      /* Scroll tree view to bottom */
-      gtk_adjustment_set_value( cmnd_adjustment,
-          gtk_adjustment_get_upper(cmnd_adjustment) -
-          gtk_adjustment_get_page_size(cmnd_adjustment) );
+      nref = gtk_toggle_button_get_active( toggle );
       save_data = TRUE;
       break;
 
     case NEARFIELD_NH_CKBUTTON: /* H-field check button toggled */
-      /* Test H field check button */
+      /* The NH row follows the H field check button once a save accepts it */
       toggle = GTK_TOGGLE_BUTTON( Builder_Get_Object(
             nearfield_editor_builder, "nearfield_nh_checkbutton") );
-      if( gtk_toggle_button_get_active(toggle) )
-      {
-        nrhf = TRUE;
-        Insert_Blank_Command_Row(
-            cmnd_treeview, cmnd_store, &iter_nh, "NH" );
-      }
-      else
-      {
-        nrhf = FALSE;
-        Remove_Row( cmnd_store, &iter_nh );
-      }
-
-      /* Scroll tree view to bottom */
-      gtk_adjustment_set_value( cmnd_adjustment,
-          gtk_adjustment_get_upper(cmnd_adjustment) -
-          gtk_adjustment_get_page_size(cmnd_adjustment) );
+      nrhf = gtk_toggle_button_get_active( toggle );
       save_data = TRUE;
       break;
 
@@ -2978,7 +2978,8 @@ Kernel_Command( int action )
   if( (action == EDITOR_APPLY) || ((action == EDITOR_NEW) && save_data) ||
       (action == EDITOR_OK) )
   {
-    /* Set EK card data */
+    /* Set EK card data, inserting its row when it holds none */
+    command_row_insert_missing( &iter_ek, "EK" );
     if( gtk_list_store_iter_is_valid(cmnd_store, &iter_ek) )
     {
       /* Clear the row, an unreadable card's raw text included */
@@ -2997,13 +2998,8 @@ Kernel_Command( int action )
   switch( action )
   {
     case EDITOR_NEW: /* New kernel row to create */
-      /* Insert a default EN card if list is empty */
-      Insert_EN_Card( cmnd_store, &iter_ek );
-
-      /* Insert a new blank EK row after a selected row,
-       * if any, otherwise before the last (EN) row */
-      Insert_Blank_Command_Row(
-          cmnd_treeview, cmnd_store, &iter_ek, "EK" );
+      /* The new card gains its row once a write accepts it */
+      card_row_forget( &iter_ek );
 
       /* Scroll tree view to bottom */
       gtk_adjustment_set_value( cmnd_adjustment,
@@ -3119,7 +3115,8 @@ Intrange_Command( int action )
   if( (action == EDITOR_APPLY) || ((action == EDITOR_NEW) && save_data) ||
       (action == EDITOR_OK) )
   {
-    /* Set KH card data */
+    /* Set KH card data, inserting its row when it holds none */
+    command_row_insert_missing( &iter_kh, "KH" );
     if( gtk_list_store_iter_is_valid(cmnd_store, &iter_kh) )
     {
       /* Clear the row, an unreadable card's raw text included */
@@ -3138,13 +3135,8 @@ Intrange_Command( int action )
   switch( action )
   {
     case EDITOR_NEW: /* New inter approx range row to create */
-      /* Insert a default EN card if list is empty */
-      Insert_EN_Card( cmnd_store, &iter_kh );
-
-      /* Insert a new blank KH row after a selected row,
-       * if any, otherwise before the last (EN) row */
-      Insert_Blank_Command_Row(
-          cmnd_treeview, cmnd_store, &iter_kh, "KH" );
+      /* The new card gains its row once a write accepts it */
+      card_row_forget( &iter_kh );
 
       /* Scroll tree view to bottom */
       gtk_adjustment_set_value( cmnd_adjustment,
@@ -3261,7 +3253,8 @@ Execute_Command( int action )
   if( (action == EDITOR_APPLY) || ((action == EDITOR_NEW) && save_data) ||
       (action == EDITOR_OK) )
   {
-    /* Set XQ card data */
+    /* Set XQ card data, inserting its row when it holds none */
+    command_row_insert_missing( &iter_xq, "XQ" );
     if( gtk_list_store_iter_is_valid(cmnd_store, &iter_xq) )
     {
       /* Clear the row, an unreadable card's raw text included */
@@ -3280,13 +3273,8 @@ Execute_Command( int action )
   switch( action )
   {
     case EDITOR_NEW: /* New execute row to create */
-      /* Insert a default EN card if list is empty */
-      Insert_EN_Card( cmnd_store, &iter_xq );
-
-      /* Insert a new blank XQ row after a selected row,
-       * if any, otherwise before the last (EN) row */
-      Insert_Blank_Command_Row(
-          cmnd_treeview, cmnd_store, &iter_xq, "XQ" );
+      /* The new card gains its row once a write accepts it */
+      card_row_forget( &iter_xq );
 
       /* Scroll tree view to bottom */
       gtk_adjustment_set_value( cmnd_adjustment,
@@ -3404,7 +3392,8 @@ Zo_Command( int action )
   if( (action == EDITOR_APPLY) || ((action == EDITOR_NEW) && save_data) ||
       (action == EDITOR_OK) )
   {
-    /* Set Z0 card data */
+    /* Set Z0 card data, inserting its row when it holds none */
+    command_row_insert_missing( &iter_zo, cmnd_mnemonic(Z0) );
     if( gtk_list_store_iter_is_valid(cmnd_store, &iter_zo) )
     {
       /* Clear the row, an unreadable card's raw text included */
@@ -3423,13 +3412,8 @@ Zo_Command( int action )
   switch( action )
   {
     case EDITOR_NEW: /* New Z0 row to create */
-      /* Insert a default EN card if list is empty */
-      Insert_EN_Card( cmnd_store, &iter_zo );
-
-      /* Insert a new blank ZO row after a selected row,
-       * if any, otherwise before the last (EN) row */
-      Insert_Blank_Command_Row(
-          cmnd_treeview, cmnd_store, &iter_zo, cmnd_mnemonic(Z0) );
+      /* The new card gains its row once a write accepts it */
+      card_row_forget( &iter_zo );
 
       /* Scroll tree view to bottom */
       gtk_adjustment_set_value( cmnd_adjustment,

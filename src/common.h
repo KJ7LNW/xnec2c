@@ -1878,6 +1878,8 @@ gboolean Check_Card_Name(GtkListStore *store, GtkTreeIter *iter, gboolean next, 
 gboolean Give_Up(gboolean *busy, GtkWidget *widget);
 gboolean fr_cards_report_unprocessed(void);
 void Remove_Row(GtkListStore *store, GtkTreeIter *iter);
+void card_row_forget(GtkTreeIter *iter);
+void card_row_select(GtkTreeView *view, GtkTreeIter *iter);
 gboolean Get_Selected_Row(GtkTreeView *view, GtkListStore *store, GtkTreeIter *iter, gchar *name);
 /* geometry.c */
 gboolean arc(int itg, int ns, double rada, double ang1, double ang2, double rad);

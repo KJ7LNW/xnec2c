@@ -2666,7 +2666,9 @@ on_patch_arbitrary_radiobutton_toggled(
   if( gtk_toggle_button_get_active(togglebutton) )
     Patch_Editor( PATCH_EDITOR_ARBT );
   else
-    Patch_Editor( PATCH_EDITOR_SCCD );
+  {
+    /* The newly active patch type's own toggle reports the change */
+  }
 }
 
 

@@ -23,6 +23,8 @@
 #include "sy_expr.h"
 #include "deck/deck_problem_ui.h"
 
+static gboolean geometry_row_insert_missing( GtkTreeIter *iter, const gchar *name );
+
 /*------------------------------------------------------------------------*/
 
 /* Insert_GE_Card()
@@ -119,13 +121,15 @@ Get_Geometry_Data(
  * it; the card editor's fields show what the checks found.  Preserves
  * existing shadow expression columns so that expressions loaded from file
  * are not discarded when the card editor writes back unchanged fields.
- * Returns TRUE when the row took the data.
+ * A card holding no row gains a blank row named name first, which a
+ * refused write removes again.  Returns TRUE when the row took the data.
  */
 
   static gboolean
 Set_Geometry_Data(
     GtkListStore *store,
     GtkTreeIter *iter,
+    const gchar *name,
     int *iv, double *fv )
 {
   deck_card_fields_t fields =
@@ -133,8 +137,11 @@ Set_Geometry_Data(
     .iv = { iv[0], iv[1] },
     .fv = { fv[0], fv[1], fv[2], fv[3], fv[4], fv[5], fv[6] }
   };
-  gboolean written = FALSE;
+  gboolean inserted, written = FALSE;
   gint idi, idf;
+
+  /* Give a card holding no row its blank row before the checks read it */
+  inserted = geometry_row_insert_missing( iter, name );
 
   /* Check the card the editor writes before it reaches the row */
   if( iter && gtk_list_store_iter_is_valid(store, iter) )
@@ -169,6 +176,11 @@ Set_Geometry_Data(
 
     SetFlag( NEC2_EDIT_SAVE );
   }
+  else if( inserted )
+  {
+    /* A refused card leaves no row of its own behind */
+    Remove_Row( store, iter );
+  }
   else
   {
     /* An invalid row, or a card holding an error, keeps the row as it was */
@@ -184,17 +196,25 @@ Set_Geometry_Data(
  *
  * Sets integer (I1, I2) data into a geometry row, clearing its float
  * columns, once the card's checks find no error in it; the card editor's
- * fields show what the checks found.  Returns TRUE when the row took the
- * data.
+ * fields show what the checks found.  A card holding no row gains a blank
+ * row named name first, which a refused write removes again.  Returns TRUE
+ * when the row took the data.
  */
 
   static gboolean
-Set_Geometry_Int_Data( GtkListStore *store, GtkTreeIter *iter, int *iv )
+Set_Geometry_Int_Data(
+    GtkListStore *store,
+    GtkTreeIter *iter,
+    const gchar *name,
+    int *iv )
 {
   /* The row's float columns clear, so the checks read them as zero */
   deck_card_fields_t fields = { .iv = { iv[0], iv[1] } };
-  gboolean written = FALSE;
+  gboolean inserted, written = FALSE;
   gint idi;
+
+  /* Give a card holding no row its blank row before the checks read it */
+  inserted = geometry_row_insert_missing( iter, name );
 
   /* Check the card the editor writes before it reaches the row */
   if( gtk_list_store_iter_is_valid(store, iter) )
@@ -218,6 +238,11 @@ Set_Geometry_Int_Data( GtkListStore *store, GtkTreeIter *iter, int *iv )
     gtk_list_store_set( store, iter, GEOM_COL_RAW, "", -1 );
 
     SetFlag( NEC2_EDIT_SAVE );
+  }
+  else if( inserted )
+  {
+    /* A refused card leaves no row of its own behind */
+    Remove_Row( store, iter );
   }
   else
   {
@@ -280,6 +305,40 @@ Insert_Blank_Geometry_Row(
   gtk_tree_selection_select_iter( selection, iter );
 
 } /* Insert_Blank_Geometry_Row() */
+
+/*------------------------------------------------------------------------*/
+
+/**
+ * geometry_row_insert_missing() - give a card holding no row its blank row
+ * @iter: the card's iterator, set to the inserted row
+ * @name: the card's mnemonic
+ *
+ * Inserts a blank geometry card list row named @name after the selected
+ * row, first inserting the default GE card into an empty list.
+ *
+ * Return: TRUE when it inserted the card's row.
+ */
+
+  static gboolean
+geometry_row_insert_missing( GtkTreeIter *iter, const gchar *name )
+{
+  GtkTreeIter closing;
+  gboolean inserted = FALSE;
+
+  if( !gtk_list_store_iter_is_valid(geom_store, iter) )
+  {
+    Insert_GE_Card( geom_store, &closing );
+    Insert_Blank_Geometry_Row( geom_treeview, geom_store, iter, name );
+    inserted = gtk_list_store_iter_is_valid( geom_store, iter );
+  }
+  else
+  {
+    /* A card holding its row keeps it */
+  }
+
+  return( inserted );
+
+} /* geometry_row_insert_missing() */
 
 /*------------------------------------------------------------------------*/
 
@@ -516,16 +575,23 @@ Wire_Editor( int action )
       fv[idx] = 0.0;
 
     /* Set GW data to treeview */
-    written = Set_Geometry_Data( geom_store, &iter_gw, iv, fv );
+    written = Set_Geometry_Data( geom_store, &iter_gw, "GW", iv, fv );
 
-    /* Set GC card data to treeview if taper, checking it even after a
-     * refused GW so that each card's fields show their own marks */
-    if( taper )
-      written = Set_Geometry_Data( geom_store, &iter_gc,
+    /* Set GC card data to treeview if taper, checking an existing GC row
+     * even after a refused GW so that each card's fields show their own
+     * marks; a GC row the wire lacks lands after its GW row once the GW
+     * write is accepted */
+    if( taper && gtk_list_store_iter_is_valid(geom_store, &iter_gw) &&
+        (written || gtk_list_store_iter_is_valid(geom_store, &iter_gc)) )
+    {
+      card_row_select( geom_treeview, &iter_gw );
+      written = Set_Geometry_Data( geom_store, &iter_gc, "GC",
           &iv[SPIN_COL_I3], &fv[WIRE_RLEN] ) && written;
+    }
     else
     {
-      /* An untapered wire holds no GC card */
+      /* An untapered wire holds no GC card, and a refused GW gains no GC
+       * row */
     }
 
     /* A refused card keeps the editor open, its edits unapplied */
@@ -538,6 +604,14 @@ Wire_Editor( int action )
     /* Set wire conductivity (loading card) */
     if( load_wire )
       Set_Wire_Conductivity( iv[SPIN_COL_I1], s, cmnd_store );
+
+    /* An untapered wire keeps no GC row */
+    if( !taper )
+      Remove_Row( geom_store, &iter_gc );
+    else
+    {
+      /* A tapered wire keeps the GC row its write accepted */
+    }
 
     if( action == EDITOR_OK ) taper = FALSE;
     save_data = load_wire = FALSE;
@@ -580,24 +654,20 @@ Wire_Editor( int action )
     case EDITOR_NEW: /* New wire row(s) to create */
       deck_problem_ui_marks_clear( "GW" );
 
-      /* Insert a default GE card if list is empty */
-      Insert_GE_Card( geom_store, &iter_gw );
-
-      /* Insert a new blank GW row after a selected row,
-       * if any, otherwise before the last (GE) row */
-      Insert_Blank_Geometry_Row(
-          geom_treeview, geom_store, &iter_gw, "GW" );
+      /* The new wire gains its rows once a write accepts them */
+      card_row_forget( &iter_gw );
+      card_row_forget( &iter_gc );
 
       /* Some default values */
       iv[SPIN_COL_I1] = ++tag_num;
       iv[SPIN_COL_I3] = iv[SPIN_COL_I4] = 0;
 
+      /* A tapered wire's radius stays zero */
       if( taper )
+        fv[WIRE_DIA] = 0.0;
+      else
       {
-        /* Insert a new blank GC row if tapered wire */
-        Insert_Blank_Geometry_Row(
-            geom_treeview, geom_store, &iter_gc, "GC" );
-        fv[WIRE_DIA]  = 0.0;
+        /* An untapered wire keeps the radius its editor shows */
       }
 
       /* Scroll tree view to bottom */
@@ -658,8 +728,13 @@ Wire_Editor( int action )
                 &iv[SPIN_COL_I3], &fv[WIRE_RLEN] );
             fv[WIRE_RDIA] = fv[WIRE_RLEN];
           }
-          else Stop( ERR_OK, _("No GC card after a GW card\n"
-                "with a zero wire radius") );
+          else
+          {
+            /* The row Check_Card_Name reached belongs to another card */
+            card_row_forget( &iter_gc );
+            Stop( ERR_OK, _("No GC card after a GW card\n"
+                  "with a zero wire radius") );
+          }
 
         } /* if( fv[WIRE_DIA] == 0.0 ) */
         /* If radius != 0, next card should not be GC */
@@ -669,6 +744,9 @@ Wire_Editor( int action )
           if( Check_Card_Name(geom_store, &iter_gc, NEXT, "GC") )
             Stop( ERR_OK, _("GC card follows a GW card\n"
                   "with non-zero wire radius") );
+
+          /* A wire holding a radius owns no GC row */
+          card_row_forget( &iter_gc );
         }
 
       } /* if( strcmp(name, "GC") == 0 ) */
@@ -682,24 +760,17 @@ Wire_Editor( int action )
         /* Read tapered wire checkbutton */
         taper = gtk_toggle_button_get_active( GTK_TOGGLE_BUTTON(
               Builder_Get_Object(wire_editor_builder, "wire_taper_checkbutton")) );
+        /* The wire's GC row follows the taper once a write accepts it */
         if( taper )
         {
           /* Set wire dia to 0 */
           diam = fv[WIRE_DIA];
           fv[WIRE_DIA] = 0.0;
-
-          /* Insert GC card if valid GW iteration */
-          if( gtk_list_store_iter_is_valid(geom_store, &iter_gw) )
-            Insert_Blank_Geometry_Row(
-                geom_treeview, geom_store, &iter_gc, "GC");
         }
         else
         {
           /* Restore wire diam */
           fv[WIRE_DIA] = diam;
-
-          /* Remove GC card if valid */
-          Remove_Row( geom_store, &iter_gc );
         } /* if( taper ) */
       }
       save_data = TRUE;
@@ -708,7 +779,7 @@ Wire_Editor( int action )
     case EDITOR_CANCEL: /* Cancel wire editor */
       /* Remove cards */
       Remove_Row( geom_store, &iter_gw );
-      if( taper ) Remove_Row( geom_store, &iter_gc );
+      Remove_Row( geom_store, &iter_gc );
       save_data = busy = taper = FALSE;
       return;
 
@@ -1017,14 +1088,19 @@ Patch_Editor( int action )
     fv[UNUSED_F1]   = fv[UNUSED_F2]   = 0.0;
 
     /* Set SP data to treeview */
-    written = Set_Geometry_Data( geom_store, &iter_sp, iv, fv );
+    written = Set_Geometry_Data( geom_store, &iter_sp, name, iv, fv );
 
-    /* Set SC card data to treeview if non arbitrary, checking it even after
-     * a refused SP so that each card's fields show their own marks */
-    if( ptype != PATCH_ARBT )
+    /* Set SC card data to treeview if non arbitrary, checking an existing
+     * SC row even after a refused SP so that each card's fields show their
+     * own marks; an SC row the patch lacks lands after its SP or SM row
+     * once the SP write is accepted */
+    if( (ptype != PATCH_ARBT) &&
+        gtk_list_store_iter_is_valid(geom_store, &iter_sp) &&
+        (written || gtk_list_store_iter_is_valid(geom_store, &iter_sc)) )
     {
+      card_row_select( geom_treeview, &iter_sp );
       if( Set_Geometry_Data(geom_store,
-            &iter_sc, &iv[SPIN_COL_I3], &fv[PATCH_X3]) )
+            &iter_sc, "SC", &iv[SPIN_COL_I3], &fv[PATCH_X3]) )
       {
         /* Set_Geometry_Data wrote SP's expression arrays to SC row;
          * overwrite with the correct SC-specific expressions. */
@@ -1037,7 +1113,8 @@ Patch_Editor( int action )
     }
     else
     {
-      /* An arbitrary patch holds no SC card */
+      /* An arbitrary patch holds no SC card, and a refused SP gains no SC
+       * row */
     }
 
     /* A refused card keeps the editor open, its edits unapplied */
@@ -1047,6 +1124,16 @@ Patch_Editor( int action )
       return;
     }
 
+    /* The patch row takes its patch type's card name, and an arbitrary
+     * patch keeps no SC row */
+    gtk_list_store_set( geom_store, &iter_sp, GEOM_COL_NAME, name, -1 );
+    if( ptype == PATCH_ARBT )
+      Remove_Row( geom_store, &iter_sc );
+    else
+    {
+      /* A non-arbitrary patch keeps the SC row its write accepted */
+    }
+
     save_data = FALSE;
   } /* Save on Apply, OK, or New with unapplied edits */
 
@@ -1054,18 +1141,9 @@ Patch_Editor( int action )
   switch( action )
   {
     case EDITOR_NEW: /* New patch to edit, enter some default data */
-      /* Insert a default GE card if list is empty */
-      Insert_GE_Card( geom_store, &iter_sp );
-
-      /* Insert a new blank SP row after a selected row,
-       * if any, otherwise before the last (GE) row */
-      Insert_Blank_Geometry_Row(
-          geom_treeview, geom_store, &iter_sp, name );
-
-      /* Insert an SC card for non-arbitrary patch */
-      if( ptype != PATCH_ARBT )
-        Insert_Blank_Geometry_Row(
-            geom_treeview, geom_store, &iter_sc, "SC" );
+      /* The new patch gains its rows once a write accepts them */
+      card_row_forget( &iter_sp );
+      card_row_forget( &iter_sc );
 
       /* Scroll tree view to bottom */
       gtk_adjustment_set_value( geom_adjustment,
@@ -1149,9 +1227,23 @@ Patch_Editor( int action )
           if( Check_Card_Name(geom_store, &iter_sc, NEXT, "SC") )
             Get_Geometry_Data( geom_store, &iter_sc,
                 &iv[SPIN_COL_I3], &fv[PATCH_X3] );
-          else Stop( ERR_OK, _("No SC card after an SM card") );
+          else
+          {
+            /* The row Check_Card_Name reached belongs to another card */
+            card_row_forget( &iter_sc );
+            Stop( ERR_OK, _("No SC card after an SM card") );
+          }
 
         } /* if( strcmp(name, "SP") == 0 ) */
+
+      /* An arbitrary patch owns no SC row, so the row Check_Card_Name
+       * reached stays another card's */
+      if( ptype == PATCH_ARBT )
+        card_row_forget( &iter_sc );
+      else
+      {
+        /* A non-arbitrary patch keeps the SC row its Edit found, if any */
+      }
 
       /* Re-read expression arrays from correct iters after multiple
        * Get_Geometry_Data calls that overwrite module statics. */
@@ -1159,9 +1251,13 @@ Patch_Editor( int action )
           GEOM_COL_EI1, geom_edit_iexprs, 2);
       expr_edit_read_exprs(geom_store, &iter_sp,
           GEOM_COL_EF1, geom_edit_fexprs, 7);
-      if( ptype != PATCH_ARBT )
+      if( gtk_list_store_iter_is_valid(geom_store, &iter_sc) )
         expr_edit_read_exprs(geom_store, &iter_sc,
             GEOM_COL_EF1, patch_sc_fexprs, 7);
+      else
+      {
+        /* A patch holding no SC row keeps the SC fields its editor shows */
+      }
 
       ptset = TRUE;
       break;
@@ -1169,8 +1265,7 @@ Patch_Editor( int action )
     case EDITOR_CANCEL: /* Cancel patch editor */
       /* Remove cards */
       Remove_Row( geom_store, &iter_sp );
-      if( ptype != PATCH_ARBT )
-        Remove_Row( geom_store, &iter_sc );
+      Remove_Row( geom_store, &iter_sc );
       save_data = busy = FALSE;
       return;
 
@@ -1184,9 +1279,6 @@ Patch_Editor( int action )
       save_data  = TRUE;
       for( idx = PATCH_X3; idx <= UNUSED_F2; idx++ )
         fv[idx] = 0.0;
-
-      /* Remove SC card */
-      Remove_Row( geom_store, &iter_sc );
       break;
 
     case PATCH_EDITOR_RECT: /* Rectangular patch */
@@ -1217,11 +1309,6 @@ Patch_Editor( int action )
       ptset  = FALSE;
       save_data   = TRUE;
       break;
-
-    case PATCH_EDITOR_SCCD: /* Insert SC card (non-arbitrary patch case) */
-      if( gtk_list_store_iter_is_valid( geom_store, &iter_sp) )
-        Insert_Blank_Geometry_Row(
-            geom_treeview, geom_store, &iter_sc, "SC");
 
   } /* switch( action ) */
 
@@ -1308,10 +1395,8 @@ Patch_Editor( int action )
       (const char **)rbutton, 5,
       geom_edit_iexprs[SPIN_COL_I2]);
 
-  /* Set card name */
+  /* Set the card name a save gives the patch row */
   Strlcpy( name, (ptype == PATCH_SURF ? "SM" : "SP"), sizeof(name) );
-  if( gtk_list_store_iter_is_valid(geom_store, &iter_sp) && save_data )
-    gtk_list_store_set( geom_store, &iter_sp, GEOM_COL_NAME, name, -1 );
 
   /* Write int data for SM card; show expression text when present */
   if( ptype == PATCH_SURF )
@@ -1420,7 +1505,7 @@ Arc_Editor( int action )
       (action == EDITOR_OK) )
   {
     /* A refused card keeps the editor open, its edits unapplied */
-    if( !Set_Geometry_Data( geom_store, &iter_ga, iv, fv ) )
+    if( !Set_Geometry_Data( geom_store, &iter_ga, "GA", iv, fv ) )
     {
       save_data = busy = FALSE;
       return;
@@ -1470,13 +1555,8 @@ Arc_Editor( int action )
     case EDITOR_NEW: /* New arc row to create */
       deck_problem_ui_marks_clear( "GA" );
 
-      /* Insert a default GE card if list is empty */
-      Insert_GE_Card( geom_store, &iter_ga );
-
-      /* Insert a new blank GA row after a selected row,
-       * if any, otherwise before the last (GE) row */
-      Insert_Blank_Geometry_Row(
-          geom_treeview, geom_store, &iter_ga, "GA");
+      /* The new card gains its row once a write accepts it */
+      card_row_forget( &iter_ga );
 
       /* Some default values */
       iv[SPIN_COL_I1] = ++tag_num;
@@ -1706,7 +1786,7 @@ Helix_Editor( int action )
 
     /* Save data to NEC2 editor treeview; a refused card keeps the editor
      * open, its edits unapplied */
-    if( !Set_Geometry_Data( geom_store, &iter_gh, iv, fv ) )
+    if( !Set_Geometry_Data( geom_store, &iter_gh, "GH", iv, fv ) )
     {
       save_data = busy = FALSE;
       return;
@@ -1771,13 +1851,8 @@ Helix_Editor( int action )
     case EDITOR_NEW: /* New helix row to create */
       deck_problem_ui_marks_clear( "GH" );
 
-      /* Insert a default GE card if list is empty */
-      Insert_GE_Card( geom_store, &iter_gh );
-
-      /* Insert a new blank GH row after a selected row,
-       * if any, otherwise before the last (GE) row */
-      Insert_Blank_Geometry_Row(
-          geom_treeview, geom_store, &iter_gh, "GH");
+      /* The new card gains its row once a write accepts it */
+      card_row_forget( &iter_gh );
 
       /* Some default values */
       iv[SPIN_COL_I1] = ++tag_num;
@@ -2153,7 +2228,7 @@ Reflect_Editor( int action )
       (action == EDITOR_OK) )
   {
     /* A refused card keeps the editor open, its edits unapplied */
-    if( !Set_Geometry_Int_Data( geom_store, &iter_gx, iv ) )
+    if( !Set_Geometry_Int_Data( geom_store, &iter_gx, "GX", iv ) )
     {
       save_data = busy = FALSE;
       return;
@@ -2170,13 +2245,8 @@ Reflect_Editor( int action )
   switch( action )
   {
     case EDITOR_NEW: /* New reflect row to create */
-      /* Insert a default GE card if list is empty */
-      Insert_GE_Card( geom_store, &iter_gx );
-
-      /* Insert a new blank GX row after a selected row,
-       * if any, otherwise before the last (GE) row */
-      Insert_Blank_Geometry_Row(
-          geom_treeview, geom_store, &iter_gx, "GX");
+      /* The new card gains its row once a write accepts it */
+      card_row_forget( &iter_gx );
 
       /* Scroll tree view to bottom */
       gtk_adjustment_set_value( geom_adjustment,
@@ -2333,7 +2403,7 @@ Scale_Editor( int action )
 
     /* Enter tag from-to data; a refused card keeps the editor open, its
      * edits unapplied */
-    if( !Set_Geometry_Int_Data( geom_store, &iter_gs, iv ) )
+    if( !Set_Geometry_Int_Data( geom_store, &iter_gs, "GS", iv ) )
     {
       save_data = busy = FALSE;
       return;
@@ -2356,13 +2426,8 @@ Scale_Editor( int action )
   switch( action )
   {
     case EDITOR_NEW: /* New scale row to create */
-      /* Insert a default GE card if list is empty */
-      Insert_GE_Card( geom_store, &iter_gs );
-
-      /* Insert a new blank GS row after a selected row,
-       * if any, otherwise before the last (GE) row */
-      Insert_Blank_Geometry_Row(
-          geom_treeview, geom_store, &iter_gs, "GS");
+      /* The new card gains its row once a write accepts it */
+      card_row_forget( &iter_gs );
 
       /* Scroll tree view to bottom */
       gtk_adjustment_set_value( geom_adjustment,
@@ -2504,7 +2569,7 @@ Cylinder_Editor( int action )
       (action == EDITOR_OK) )
   {
     /* A refused card keeps the editor open, its edits unapplied */
-    if( !Set_Geometry_Int_Data( geom_store, &iter_gr, iv ) )
+    if( !Set_Geometry_Int_Data( geom_store, &iter_gr, "GR", iv ) )
     {
       save_data = busy = FALSE;
       return;
@@ -2521,13 +2586,8 @@ Cylinder_Editor( int action )
   switch( action )
   {
     case EDITOR_NEW: /* New cylinder row to create */
-      /* Insert a default GE card if list is empty */
-      Insert_GE_Card( geom_store, &iter_gr );
-
-      /* Insert a new blank GR row after a selected row,
-       * if any, otherwise before the last (GE) row */
-      Insert_Blank_Geometry_Row(
-          geom_treeview, geom_store, &iter_gr, "GR");
+      /* The new card gains its row once a write accepts it */
+      card_row_forget( &iter_gr );
 
       /* Scroll tree view to bottom */
       gtk_adjustment_set_value( geom_adjustment,
@@ -2662,7 +2722,7 @@ Transform_Editor( int action )
       (action == EDITOR_OK) )
   {
     /* A refused card keeps the editor open, its edits unapplied */
-    if( !Set_Geometry_Data( geom_store, &iter_gm, iv, fv ) )
+    if( !Set_Geometry_Data( geom_store, &iter_gm, "GM", iv, fv ) )
     {
       save_data = busy = FALSE;
       return;
@@ -2674,13 +2734,8 @@ Transform_Editor( int action )
   switch( action )
   {
     case EDITOR_NEW: /* New transform row to create */
-      /* Insert a default GE card if list is empty */
-      Insert_GE_Card( geom_store, &iter_gm );
-
-      /* Insert a new blank GM row after a selected row,
-       * if any, otherwise before the last (GE) row */
-      Insert_Blank_Geometry_Row(
-          geom_treeview, geom_store, &iter_gm, "GM");
+      /* The new card gains its row once a write accepts it */
+      card_row_forget( &iter_gm );
 
       /* Scroll tree view to bottom */
       gtk_adjustment_set_value( geom_adjustment,
@@ -3177,7 +3232,7 @@ fr_cards_report_unprocessed( void )
 
 /* Remove_Row()
  *
- * Removes a row and selects previous or next row
+ * Removes a card's row from a card list, leaving its iterator naming no row
  */
 
   void
@@ -3185,8 +3240,46 @@ Remove_Row( GtkListStore *store, GtkTreeIter *iter )
 {
   if( gtk_list_store_iter_is_valid(store, iter) )
     gtk_list_store_remove( store, iter );
+  else
+  {
+    /* A card holding no row has none to remove */
+  }
+
+  /* The store points iter at the next row, a row the card does not own */
+  card_row_forget( iter );
 
 } /* Remove_Row() */
+
+/*------------------------------------------------------------------------*/
+
+/**
+ * card_row_forget() - leave a card's iterator naming no card list row
+ * @iter: the card's iterator
+ */
+
+  void
+card_row_forget( GtkTreeIter *iter )
+{
+  *iter = (GtkTreeIter){ 0 };
+
+} /* card_row_forget() */
+
+/*------------------------------------------------------------------------*/
+
+/**
+ * card_row_select() - select a card's row in its card list
+ * @view: the card list
+ * @iter: the card's row
+ *
+ * A row a card editor inserts next lands after the selected row.
+ */
+
+  void
+card_row_select( GtkTreeView *view, GtkTreeIter *iter )
+{
+  gtk_tree_selection_select_iter( gtk_tree_view_get_selection(view), iter );
+
+} /* card_row_select() */
 
 /*------------------------------------------------------------------------*/
 
