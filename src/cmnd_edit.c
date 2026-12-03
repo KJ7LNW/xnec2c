@@ -2948,6 +2948,13 @@ Kernel_Command( int action )
 
   /* Thin wire kernel status */
   static int ek = 0;
+
+  /* Expression the EK field carries, "" when plain numeric */
+  static gchar ek_expr[1][EXPR_FIELD_LEN];
+
+  /* Check button writing the EK field */
+  static const char *ek_buttons[] = { "kernel_checkbutton" };
+
   /* Card (row) name */
   gchar name[3];
 
@@ -2974,12 +2981,14 @@ Kernel_Command( int action )
     /* Set EK card data */
     if( gtk_list_store_iter_is_valid(cmnd_store, &iter_ek) )
     {
-      /* Set extended kernel data */
+      /* Clear the row, an unreadable card's raw text included */
+      Zero_Store(cmnd_store, &iter_ek, CMND_NUM_COLS, CMND_COL_I1, -1);
+
+      /* Set extended kernel data and the expression it carries */
       gtk_list_store_set(
           cmnd_store, &iter_ek, CMND_COL_I1, ek, -1 );
-
-      /* Clear row to 0 */
-      Zero_Store(cmnd_store, &iter_ek, CMND_NUM_COLS, CMND_COL_I2, CMND_COL_F6);
+      expr_edit_write_exprs( cmnd_store, &iter_ek, CMND_COL_EI1, ek_expr, 1 );
+      SetFlag( NEC2_EDIT_SAVE );
     }
     save_data = FALSE;
   } /* Save on Apply, OK, or New with unapplied edits */
@@ -3000,6 +3009,10 @@ Kernel_Command( int action )
       gtk_adjustment_set_value( cmnd_adjustment,
           gtk_adjustment_get_upper(cmnd_adjustment) -
           gtk_adjustment_get_page_size(cmnd_adjustment) );
+
+      /* A new card starts with a plain field */
+      ek_expr[0][0] = '\0';
+      expr_edit_protect_widgets( kernel_editor_builder, ek_buttons, 1, ek_expr[0] );
       save_data = TRUE;
       break;
 
@@ -3013,6 +3026,7 @@ Kernel_Command( int action )
       {
         gtk_tree_model_get(GTK_TREE_MODEL(cmnd_store), &iter_ek, CMND_COL_I1,
                            &ek, -1);
+        expr_edit_read_exprs( cmnd_store, &iter_ek, CMND_COL_EI1, ek_expr, 1 );
       }
 
       /* Set the kernel check button */
@@ -3024,6 +3038,9 @@ Kernel_Command( int action )
       else
         gtk_toggle_button_set_active(
             GTK_TOGGLE_BUTTON(ckbutton), FALSE );
+
+      /* Gray out the check button while the EK field carries an expression */
+      expr_edit_protect_widgets( kernel_editor_builder, ek_buttons, 1, ek_expr[0] );
 
       break;
 
@@ -3075,7 +3092,9 @@ Intrange_Command( int action )
 
   /* Interaction Approx range */
   static gdouble kh;
-  static gchar skh[13];
+
+  /* Expression the KH range carries, "" when plain numeric */
+  static gchar kh_expr[1][EXPR_FIELD_LEN];
 
   /* Card (row) name */
   gchar name[3];
@@ -3103,11 +3122,14 @@ Intrange_Command( int action )
     /* Set KH card data */
     if( gtk_list_store_iter_is_valid(cmnd_store, &iter_kh) )
     {
+      /* Clear the row, an unreadable card's raw text included */
       Zero_Store(cmnd_store, &iter_kh, CMND_NUM_COLS, CMND_COL_I1, -1);
 
-      /* Set range data */
+      /* Set range data and the expression it carries */
       gtk_list_store_set(
-          cmnd_store, &iter_kh, CMND_COL_F1, skh, -1 );
+          cmnd_store, &iter_kh, CMND_COL_F1, kh, -1 );
+      expr_edit_write_exprs( cmnd_store, &iter_kh, CMND_COL_EF1, kh_expr, 1 );
+      SetFlag( NEC2_EDIT_SAVE );
     }
     save_data = FALSE;
   } /* Save on Apply, OK, or New with unapplied edits */
@@ -3128,6 +3150,11 @@ Intrange_Command( int action )
       gtk_adjustment_set_value( cmnd_adjustment,
           gtk_adjustment_get_upper(cmnd_adjustment) -
           gtk_adjustment_get_page_size(cmnd_adjustment) );
+
+      /* A new card starts with a plain range */
+      spin = GTK_SPIN_BUTTON( Builder_Get_Object(
+            intrange_editor_builder, "intrange_wlen_spinbutton") );
+      expr_edit_write_field( spin, kh, "" );
       break;
 
     case EDITOR_EDIT:  /* Edit a command row (KH) */
@@ -3140,12 +3167,13 @@ Intrange_Command( int action )
         gtk_tree_model_get(
             GTK_TREE_MODEL(cmnd_store),
             &iter_kh, CMND_COL_F1, &kh, -1 );
+        expr_edit_read_exprs( cmnd_store, &iter_kh, CMND_COL_EF1, kh_expr, 1 );
       }
 
-      /* Set range data to command editor */
+      /* Set range data to command editor, showing its expression if any */
       spin = GTK_SPIN_BUTTON( Builder_Get_Object(
             intrange_editor_builder, "intrange_wlen_spinbutton") );
-      gtk_spin_button_set_value( spin, kh );
+      expr_edit_write_field( spin, kh, kh_expr[0] );
 
       break;
 
@@ -3160,11 +3188,12 @@ Intrange_Command( int action )
 
   } /* switch( action ) */
 
-  /* Get range data from editor */
+  /* Get range data and its expression from editor */
   spin = GTK_SPIN_BUTTON( Builder_Get_Object
       (intrange_editor_builder, "intrange_wlen_spinbutton") );
-  kh = gtk_spin_button_get_value( spin );
-  snprintf( skh, sizeof(skh), "%12.5e", kh );
+  sy_errors_begin();
+  expr_edit_save_field( spin, &kh, kh_expr[0], EXPR_FIELD_LEN );
+  sy_errors_end();
 
   busy = FALSE;
 
@@ -3194,6 +3223,9 @@ Execute_Command( int action )
 
   /* Execute command status */
   static int xq = 0;
+
+  /* Expression the XQ field carries, "" when plain numeric */
+  static gchar xq_expr[1][EXPR_FIELD_LEN];
 
   /* Command data radio buttons */
 #define XQ_RDBTN 4
@@ -3232,9 +3264,14 @@ Execute_Command( int action )
     /* Set XQ card data */
     if( gtk_list_store_iter_is_valid(cmnd_store, &iter_xq) )
     {
+      /* Clear the row, an unreadable card's raw text included */
+      Zero_Store(cmnd_store, &iter_xq, CMND_NUM_COLS, CMND_COL_I1, -1);
+
+      /* Set execute data and the expression it carries */
       gtk_list_store_set(
           cmnd_store, &iter_xq, CMND_COL_I1, xq, -1 );
-      Zero_Store(cmnd_store, &iter_xq, CMND_NUM_COLS, CMND_COL_I2, CMND_COL_F6);
+      expr_edit_write_exprs( cmnd_store, &iter_xq, CMND_COL_EI1, xq_expr, 1 );
+      SetFlag( NEC2_EDIT_SAVE );
     }
     save_data = FALSE;
   } /* Save on Apply, OK, or New with unapplied edits */
@@ -3255,6 +3292,11 @@ Execute_Command( int action )
       gtk_adjustment_set_value( cmnd_adjustment,
           gtk_adjustment_get_upper(cmnd_adjustment) -
           gtk_adjustment_get_page_size(cmnd_adjustment) );
+
+      /* A new card starts with a plain field */
+      xq_expr[0][0] = '\0';
+      expr_edit_protect_widgets( execute_editor_builder,
+          (const char **)rdbutton, XQ_RDBTN, xq_expr[0] );
       save_data = TRUE;
       break;
 
@@ -3268,6 +3310,7 @@ Execute_Command( int action )
       {
         gtk_tree_model_get(GTK_TREE_MODEL(cmnd_store), &iter_xq, CMND_COL_I1,
                            &xq, -1);
+        expr_edit_read_exprs( cmnd_store, &iter_xq, CMND_COL_EI1, xq_expr, 1 );
       }
 
       /* Set radio button in command editor */
@@ -3278,6 +3321,10 @@ Execute_Command( int action )
                 Builder_Get_Object(execute_editor_builder, rdbutton[idx])), TRUE );
           break;
         }
+
+      /* Gray out the radio buttons while the XQ field carries an expression */
+      expr_edit_protect_widgets( execute_editor_builder,
+          (const char **)rdbutton, XQ_RDBTN, xq_expr[0] );
       break;
 
     case EDITOR_CANCEL: /* Cancel execute editor */
@@ -3328,6 +3375,12 @@ Zo_Command( int action )
   /* Tx Line Impedance */
   static gint zo;
 
+  /* Expression the Z0 impedance carries, "" when plain numeric */
+  static gchar zo_expr[1][EXPR_FIELD_LEN];
+
+  /* Impedance the spin button holds */
+  gdouble impedance;
+
   /* Card (row) name */
   gchar name[3];
 
@@ -3351,14 +3404,17 @@ Zo_Command( int action )
   if( (action == EDITOR_APPLY) || ((action == EDITOR_NEW) && save_data) ||
       (action == EDITOR_OK) )
   {
-    /* Set KH card data */
+    /* Set Z0 card data */
     if( gtk_list_store_iter_is_valid(cmnd_store, &iter_zo) )
     {
-      Zero_Store(cmnd_store, &iter_zo, CMND_NUM_COLS, CMND_COL_I1, CMND_COL_F6);
+      /* Clear the row, an unreadable card's raw text included */
+      Zero_Store(cmnd_store, &iter_zo, CMND_NUM_COLS, CMND_COL_I1, -1);
 
-      /* Set range data */
+      /* Set impedance data and the expression it carries */
       gtk_list_store_set(
           cmnd_store, &iter_zo, CMND_COL_I1, zo, -1 );
+      expr_edit_write_exprs( cmnd_store, &iter_zo, CMND_COL_EI1, zo_expr, 1 );
+      SetFlag( NEC2_EDIT_SAVE );
     }
     save_data = FALSE;
   } /* Save on Apply, OK, or New with unapplied edits */
@@ -3366,7 +3422,7 @@ Zo_Command( int action )
   /* Respond to user action */
   switch( action )
   {
-    case EDITOR_NEW: /* New inter approx range row to create */
+    case EDITOR_NEW: /* New Z0 row to create */
       /* Insert a default EN card if list is empty */
       Insert_EN_Card( cmnd_store, &iter_zo );
 
@@ -3379,9 +3435,14 @@ Zo_Command( int action )
       gtk_adjustment_set_value( cmnd_adjustment,
           gtk_adjustment_get_upper(cmnd_adjustment) -
           gtk_adjustment_get_page_size(cmnd_adjustment) );
+
+      /* A new card starts with a plain impedance */
+      spin = GTK_SPIN_BUTTON(
+          Builder_Get_Object(zo_editor_builder, "zo_spinbutton") );
+      expr_edit_write_field( spin, (gdouble)zo, "" );
       break;
 
-    case EDITOR_EDIT:  /* Edit a command row (KH) */
+    case EDITOR_EDIT:  /* Edit a command row (Z0) */
       /* Get selected row */
       Get_Selected_Row( cmnd_treeview, cmnd_store, &iter_zo, name );
 
@@ -3389,12 +3450,13 @@ Zo_Command( int action )
       if( gtk_list_store_iter_is_valid(cmnd_store, &iter_zo) )
       {
         gtk_tree_model_get(GTK_TREE_MODEL(cmnd_store), &iter_zo, CMND_COL_I1, &zo, -1);
+        expr_edit_read_exprs( cmnd_store, &iter_zo, CMND_COL_EI1, zo_expr, 1 );
       }
 
-      /* Set range data to command editor */
+      /* Set impedance data to command editor, showing its expression if any */
       spin = GTK_SPIN_BUTTON(
           Builder_Get_Object(zo_editor_builder, "zo_spinbutton") );
-      gtk_spin_button_set_value( spin, (gdouble)zo );
+      expr_edit_write_field( spin, (gdouble)zo, zo_expr[0] );
 
       break;
 
@@ -3409,10 +3471,13 @@ Zo_Command( int action )
 
   } /* switch( action ) */
 
-  /* Get range data from editor */
+  /* Get impedance data and its expression from editor */
   spin = GTK_SPIN_BUTTON(
       Builder_Get_Object(zo_editor_builder, "zo_spinbutton") );
-  zo = gtk_spin_button_get_value_as_int( spin );
+  sy_errors_begin();
+  expr_edit_save_field( spin, &impedance, zo_expr[0], EXPR_FIELD_LEN );
+  sy_errors_end();
+  zo = (gint)impedance;
 
   busy = FALSE;
 

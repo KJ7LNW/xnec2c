@@ -2797,7 +2797,9 @@ Gend_Editor( int action )
 
   /* Card (row) name */
   gchar name[3];
-  static gchar si[12];
+
+  /* Ground flag the editor writes to the GE row */
+  static int si;
 
   int idx;
 
@@ -2824,8 +2826,10 @@ Gend_Editor( int action )
   {
     if( gtk_list_store_iter_is_valid(geom_store, &iter_ge) )
     {
-      gtk_list_store_set(
-          geom_store, &iter_ge, GEOM_COL_I1, si, -1 );
+      /* Set the ground flag, replacing an unreadable card's raw text */
+      gtk_list_store_set( geom_store, &iter_ge,
+          GEOM_COL_I1, si, GEOM_COL_RAW, "", -1 );
+      SetFlag( NEC2_EDIT_SAVE );
       save_data = FALSE;
     }
   } /* Save on Apply, OK, or New with unapplied edits */
@@ -2848,8 +2852,8 @@ Gend_Editor( int action )
       if( gtk_list_store_iter_is_valid(geom_store, &iter_ge) )
       {
         gtk_tree_model_get( GTK_TREE_MODEL(geom_store),
-            &iter_ge, GEOM_COL_I1, &idx, -1 );
-        idx++;
+            &iter_ge, GEOM_COL_I1, &si, -1 );
+        idx = si + 1;
         toggle = GTK_TOGGLE_BUTTON(
             Builder_Get_Object(gend_editor_builder, rdbutton[idx]) );
         gtk_toggle_button_set_active( toggle, TRUE );
@@ -2888,7 +2892,7 @@ Gend_Editor( int action )
         if( gtk_toggle_button_get_active(toggle) )
           break;
       }
-      snprintf( si, sizeof(si), "%5d", idx-1 );
+      si = idx - 1;
       save_data = TRUE;
 
   } /* switch( action ) */
