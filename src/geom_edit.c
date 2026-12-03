@@ -511,18 +511,32 @@ Wire_Editor( int action )
       ( action == EDITOR_OK)    ||
       ((action == EDITOR_NEW) && save_data) )
   {
+    gboolean written;
+
     /* Clear data not used in GC card */
     iv[SPIN_COL_I3] = iv[SPIN_COL_I4] = 0;
     for( idx = WIRE_RDIA; idx <= WIRE_RES; idx++ )
       fv[idx] = 0.0;
 
     /* Set GW data to treeview */
-    Set_Geometry_Data( geom_store, &iter_gw, iv, fv );
+    written = Set_Geometry_Data( geom_store, &iter_gw, iv, fv );
 
-    /* Set GC card data to treeview if taper */
+    /* Set GC card data to treeview if taper, checking it even after a
+     * refused GW so that each card's fields show their own marks */
     if( taper )
-      Set_Geometry_Data( geom_store, &iter_gc,
-          &iv[SPIN_COL_I3], &fv[WIRE_RLEN] );
+      written = Set_Geometry_Data( geom_store, &iter_gc,
+          &iv[SPIN_COL_I3], &fv[WIRE_RLEN] ) && written;
+    else
+    {
+      /* An untapered wire holds no GC card */
+    }
+
+    /* A refused card keeps the editor open, its edits unapplied */
+    if( !written )
+    {
+      save_data = busy = FALSE;
+      return;
+    }
 
     /* Set wire conductivity (loading card) */
     if( load_wire )
@@ -530,7 +544,7 @@ Wire_Editor( int action )
 
     if( action == EDITOR_OK ) taper = FALSE;
     save_data = load_wire = FALSE;
-  } /* if( (action & EDITOR_SAVE) && save_data ) */
+  } /* Save on Apply, OK, or New with unapplied edits */
 
   sy_errors_begin();
 
@@ -862,6 +876,14 @@ Wire_Editor( int action )
 
   busy = FALSE;
 
+  /* Close the editor once OK has written its rows */
+  if( action == EDITOR_OK )
+    Gtk_Widget_Destroy( &wire_editor );
+  else
+  {
+    /* Other actions leave the editor open */
+  }
+
 } /* Wire_Editor() */
 
 /*------------------------------------------------------------------------*/
@@ -988,31 +1010,48 @@ Patch_Editor( int action )
   sy_errors_end();
 
   /* Save data to nec2 editor if appropriate */
-  if( (action == EDITOR_APPLY) || ((action == EDITOR_NEW) && save_data) )
+  if( (action == EDITOR_APPLY) || ((action == EDITOR_NEW) && save_data) ||
+      (action == EDITOR_OK) )
   {
+    gboolean written;
+
     /* Clear data not used in SC card */
     iv[SPIN_COL_I3] = iv[SPIN_COL_I4] = 0;
     fv[UNUSED_F1]   = fv[UNUSED_F2]   = 0.0;
 
     /* Set SP data to treeview */
-    Set_Geometry_Data( geom_store, &iter_sp, iv, fv );
+    written = Set_Geometry_Data( geom_store, &iter_sp, iv, fv );
 
-    /* Set SC card data to treeview if non arbitrary */
+    /* Set SC card data to treeview if non arbitrary, checking it even after
+     * a refused SP so that each card's fields show their own marks */
     if( ptype != PATCH_ARBT )
     {
-      Set_Geometry_Data(geom_store,
-          &iter_sc, &iv[SPIN_COL_I3], &fv[PATCH_X3]);
+      if( Set_Geometry_Data(geom_store,
+            &iter_sc, &iv[SPIN_COL_I3], &fv[PATCH_X3]) )
+      {
+        /* Set_Geometry_Data wrote SP's expression arrays to SC row;
+         * overwrite with the correct SC-specific expressions. */
+        gtk_list_store_set(geom_store, &iter_sc,
+            GEOM_COL_EI1, "", GEOM_COL_EI2, "", -1);
+        expr_edit_write_exprs(geom_store, &iter_sc,
+            GEOM_COL_EF1, patch_sc_fexprs, 7);
+      }
+      else written = FALSE;
+    }
+    else
+    {
+      /* An arbitrary patch holds no SC card */
+    }
 
-      /* Set_Geometry_Data wrote SP's expression arrays to SC row;
-       * overwrite with the correct SC-specific expressions. */
-      gtk_list_store_set(geom_store, &iter_sc,
-          GEOM_COL_EI1, "", GEOM_COL_EI2, "", -1);
-      expr_edit_write_exprs(geom_store, &iter_sc,
-          GEOM_COL_EF1, patch_sc_fexprs, 7);
+    /* A refused card keeps the editor open, its edits unapplied */
+    if( !written )
+    {
+      save_data = busy = FALSE;
+      return;
     }
 
     save_data = FALSE;
-  } /* if( (action & EDITOR_SAVE) && save_data ) */
+  } /* Save on Apply, OK, or New with unapplied edits */
 
   /* Respond to user action */
   switch( action )
@@ -1304,6 +1343,14 @@ Patch_Editor( int action )
 
   busy = FALSE;
 
+  /* Close the editor once OK has written its rows */
+  if( action == EDITOR_OK )
+    Gtk_Widget_Destroy( &patch_editor );
+  else
+  {
+    /* Other actions leave the editor open */
+  }
+
 } /* Patch_Editor() */
 
 /*------------------------------------------------------------------------*/
@@ -1375,16 +1422,22 @@ Arc_Editor( int action )
   }
 
   /* Save data to nec2 editor if appropriate */
-  if( (action == EDITOR_APPLY) || ((action == EDITOR_NEW) && save_data) )
+  if( (action == EDITOR_APPLY) || ((action == EDITOR_NEW) && save_data) ||
+      (action == EDITOR_OK) )
   {
-    Set_Geometry_Data( geom_store, &iter_ga, iv, fv );
+    /* A refused card keeps the editor open, its edits unapplied */
+    if( !Set_Geometry_Data( geom_store, &iter_ga, iv, fv ) )
+    {
+      save_data = busy = FALSE;
+      return;
+    }
 
     /* Set wire conductivity (loading card) */
     if( load_wire )
       Set_Wire_Conductivity( iv[SPIN_COL_I1], s, cmnd_store );
 
     save_data = load_wire = FALSE;
-  } /* if( (action & EDITOR_SAVE) && save_data ) */
+  } /* Save on Apply, OK, or New with unapplied edits */
 
   sy_errors_begin();
 
@@ -1538,6 +1591,14 @@ Arc_Editor( int action )
 
   busy = FALSE;
 
+  /* Close the editor once OK has written its rows */
+  if( action == EDITOR_OK )
+    Gtk_Widget_Destroy( &arc_editor );
+  else
+  {
+    /* Other actions leave the editor open */
+  }
+
 } /* Arc_Editor() */
 
 /*------------------------------------------------------------------------*/
@@ -1631,7 +1692,8 @@ Helix_Editor( int action )
   }
 
   /*** Pass data to nec2 editor if appropriate ***/
-  if( (action == EDITOR_APPLY) || ((action == EDITOR_NEW) && save_data) )
+  if( (action == EDITOR_APPLY) || ((action == EDITOR_NEW) && save_data) ||
+      (action == EDITOR_OK) )
   {
     /* Change seg/turn to total number of segs */
     gdouble n = ceil( (gdouble)seg_turn * fv[HELIX_NTURN] );
@@ -1651,14 +1713,19 @@ Helix_Editor( int action )
         fv[HELIX_TSPACE] = -(gdouble)seg_turn;
     }
 
-    /* Save data to NEC2 editor treeview */
-    Set_Geometry_Data( geom_store, &iter_gh, iv, fv );
+    /* Save data to NEC2 editor treeview; a refused card keeps the editor
+     * open, its edits unapplied */
+    if( !Set_Geometry_Data( geom_store, &iter_gh, iv, fv ) )
+    {
+      save_data = busy = FALSE;
+      return;
+    }
 
     /* Set wire conductivity (loading card) */
     if( load_wire ) Set_Wire_Conductivity( iv[SPIN_COL_I1], s, cmnd_store );
 
     save_data = load_wire = FALSE;
-  } /* if( (action == EDITOR_APPLY) || ((action == EDITOR_NEW) && save_data) */
+  } /* Save on Apply, OK, or New with unapplied edits */
 
   sy_errors_begin();
 
@@ -2005,6 +2072,14 @@ Helix_Editor( int action )
 
   busy = FALSE;
 
+  /* Close the editor once OK has written its rows */
+  if( action == EDITOR_OK )
+    Gtk_Widget_Destroy( &helix_editor );
+  else
+  {
+    /* Other actions leave the editor open */
+  }
+
 } /* Helix_Editor() */
 
 /*------------------------------------------------------------------------*/
@@ -2083,16 +2158,22 @@ Reflect_Editor( int action )
   }
 
   /* Save data to nec2 editor if appropriate */
-  if( (action == EDITOR_APPLY) || ((action == EDITOR_NEW) && save_data) )
+  if( (action == EDITOR_APPLY) || ((action == EDITOR_NEW) && save_data) ||
+      (action == EDITOR_OK) )
   {
-    Set_Geometry_Int_Data( geom_store, &iter_gx, iv );
+    /* A refused card keeps the editor open, its edits unapplied */
+    if( !Set_Geometry_Int_Data( geom_store, &iter_gx, iv ) )
+    {
+      save_data = busy = FALSE;
+      return;
+    }
 
     /* Write shadow expression columns for I1 (I2 from checkbuttons) */
     expr_edit_write_exprs(geom_store, &iter_gx,
         GEOM_COL_EI1, geom_edit_iexprs, 2);
 
     save_data = FALSE;
-  } /* if( (action & EDITOR_SAVE) && save_data ) */
+  } /* Save on Apply, OK, or New with unapplied edits */
 
   /* Respond to user action */
   switch( action )
@@ -2193,6 +2274,14 @@ Reflect_Editor( int action )
 
   busy = FALSE;
 
+  /* Close the editor once OK has written its rows */
+  if( action == EDITOR_OK )
+    Gtk_Widget_Destroy( &reflect_editor );
+  else
+  {
+    /* Other actions leave the editor open */
+  }
+
 } /* Reflection_Editor() */
 
 /*------------------------------------------------------------------------*/
@@ -2246,12 +2335,18 @@ Scale_Editor( int action )
   }
 
   /* Save data to nec2 editor if appropriate */
-  if( (action == EDITOR_APPLY) || ((action == EDITOR_NEW) && save_data) )
+  if( (action == EDITOR_APPLY) || ((action == EDITOR_NEW) && save_data) ||
+      (action == EDITOR_OK) )
   {
     Zero_Store(geom_store, &iter_gs, GEOM_NUM_COLS, GEOM_COL_I1, GEOM_COL_F7);
 
-    /* Enter tag from-to data */
-    Set_Geometry_Int_Data( geom_store, &iter_gs, iv );
+    /* Enter tag from-to data; a refused card keeps the editor open, its
+     * edits unapplied */
+    if( !Set_Geometry_Int_Data( geom_store, &iter_gs, iv ) )
+    {
+      save_data = busy = FALSE;
+      return;
+    }
 
     /* Enter scale factor */
     gtk_list_store_set(
@@ -2264,7 +2359,7 @@ Scale_Editor( int action )
         GEOM_COL_EF1, geom_edit_fexprs, 7);
 
     save_data = FALSE;
-  } /* if( (action & EDITOR_SAVE) && save_data ) */
+  } /* Save on Apply, OK, or New with unapplied edits */
 
   /* Respond to user action */
   switch( action )
@@ -2356,6 +2451,14 @@ Scale_Editor( int action )
 
   busy = FALSE;
 
+  /* Close the editor once OK has written its rows */
+  if( action == EDITOR_OK )
+    Gtk_Widget_Destroy( &scale_editor );
+  else
+  {
+    /* Other actions leave the editor open */
+  }
+
 } /* Scale_Editor() */
 
 /*------------------------------------------------------------------------*/
@@ -2406,16 +2509,22 @@ Cylinder_Editor( int action )
   }
 
   /* Save data to nec2 editor if appropriate */
-  if( (action == EDITOR_APPLY) || ((action == EDITOR_NEW) && save_data) )
+  if( (action == EDITOR_APPLY) || ((action == EDITOR_NEW) && save_data) ||
+      (action == EDITOR_OK) )
   {
-    Set_Geometry_Int_Data( geom_store, &iter_gr, iv );
+    /* A refused card keeps the editor open, its edits unapplied */
+    if( !Set_Geometry_Int_Data( geom_store, &iter_gr, iv ) )
+    {
+      save_data = busy = FALSE;
+      return;
+    }
 
     /* Write shadow expression columns */
     expr_edit_write_exprs(geom_store, &iter_gr,
         GEOM_COL_EI1, geom_edit_iexprs, 2);
 
     save_data = FALSE;
-  } /* if( (action & EDITOR_SAVE) && save_data ) */
+  } /* Save on Apply, OK, or New with unapplied edits */
 
   /* Respond to user action */
   switch( action )
@@ -2485,6 +2594,14 @@ Cylinder_Editor( int action )
 
   busy = FALSE;
 
+  /* Close the editor once OK has written its rows */
+  if( action == EDITOR_OK )
+    Gtk_Widget_Destroy( &cylinder_editor );
+  else
+  {
+    /* Other actions leave the editor open */
+  }
+
 } /* Cylinder_Editor() */
 
 /*------------------------------------------------------------------------*/
@@ -2550,11 +2667,17 @@ Transform_Editor( int action )
   }
 
   /* Save data to nec2 editor if appropriate */
-  if( (action == EDITOR_APPLY) || ((action == EDITOR_NEW) && save_data) )
+  if( (action == EDITOR_APPLY) || ((action == EDITOR_NEW) && save_data) ||
+      (action == EDITOR_OK) )
   {
-    Set_Geometry_Data( geom_store, &iter_gm, iv, fv );
+    /* A refused card keeps the editor open, its edits unapplied */
+    if( !Set_Geometry_Data( geom_store, &iter_gm, iv, fv ) )
+    {
+      save_data = busy = FALSE;
+      return;
+    }
     save_data = FALSE;
-  } /* if( (action & EDITOR_SAVE) && save_data ) */
+  } /* Save on Apply, OK, or New with unapplied edits */
 
   /* Respond to user action */
   switch( action )
@@ -2646,6 +2769,14 @@ Transform_Editor( int action )
 
   busy = FALSE;
 
+  /* Close the editor once OK has written its rows */
+  if( action == EDITOR_OK )
+    Gtk_Widget_Destroy( &transform_editor );
+  else
+  {
+    /* Other actions leave the editor open */
+  }
+
 } /* Transform_Editor() */
 
 /*------------------------------------------------------------------------*/
@@ -2697,7 +2828,8 @@ Gend_Editor( int action )
   }
 
   /* Save data to nec2 editor if appropriate */
-  if( (action == EDITOR_APPLY) || ((action == EDITOR_NEW) && save_data) )
+  if( (action == EDITOR_APPLY) || ((action == EDITOR_NEW) && save_data) ||
+      (action == EDITOR_OK) )
   {
     if( gtk_list_store_iter_is_valid(geom_store, &iter_ge) )
     {
@@ -2705,7 +2837,7 @@ Gend_Editor( int action )
           geom_store, &iter_ge, GEOM_COL_I1, si, -1 );
       save_data = FALSE;
     }
-  } /* if( (action & EDITOR_SAVE) && save_data ) */
+  } /* Save on Apply, OK, or New with unapplied edits */
 
   /* Respond to user action */
   switch( action )
@@ -2771,6 +2903,14 @@ Gend_Editor( int action )
   } /* switch( action ) */
 
   busy = FALSE;
+
+  /* Close the editor on OK */
+  if( action == EDITOR_OK )
+    Gtk_Widget_Destroy( &gend_editor );
+  else
+  {
+    /* Other actions leave the editor open */
+  }
 
 } /* Gend_Editor() */
 

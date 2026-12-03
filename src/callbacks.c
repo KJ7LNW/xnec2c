@@ -2338,7 +2338,6 @@ on_wire_ok_button_clicked(
     gpointer         user_data)
 {
   Wire_Editor( EDITOR_OK );
-  Gtk_Widget_Destroy( &wire_editor );
 }
 
 
@@ -2655,8 +2654,7 @@ on_patch_ok_button_clicked(
     GtkButton       *button,
     gpointer         user_data)
 {
-  Patch_Editor( EDITOR_APPLY );
-  Gtk_Widget_Destroy( &patch_editor );
+  Patch_Editor( EDITOR_OK );
 }
 
 
@@ -2786,8 +2784,7 @@ on_arc_ok_button_clicked(
     GtkButton       *button,
     gpointer         user_data)
 {
-  Arc_Editor( EDITOR_APPLY );
-  Gtk_Widget_Destroy( &arc_editor );
+  Arc_Editor( EDITOR_OK );
 }
 
 
@@ -2905,8 +2902,7 @@ on_helix_ok_button_clicked(
     GtkButton       *button,
     gpointer         user_data)
 {
-  Helix_Editor( EDITOR_APPLY );
-  Gtk_Widget_Destroy( &helix_editor );
+  Helix_Editor( EDITOR_OK );
 }
 
 
@@ -3046,8 +3042,7 @@ on_reflect_ok_button_clicked(
     GtkButton       *button,
     gpointer         user_data)
 {
-  Reflect_Editor( EDITOR_APPLY );
-  Gtk_Widget_Destroy( &reflect_editor );
+  Reflect_Editor( EDITOR_OK );
 }
 
 
@@ -3117,8 +3112,7 @@ on_scale_ok_button_clicked(
     GtkButton       *button,
     gpointer         user_data)
 {
-  Scale_Editor( EDITOR_APPLY );
-  Gtk_Widget_Destroy( &scale_editor );
+  Scale_Editor( EDITOR_OK );
 }
 
 
@@ -3175,8 +3169,7 @@ on_cylinder_ok_button_clicked(
     GtkButton       *button,
     gpointer         user_data)
 {
-  Cylinder_Editor( EDITOR_APPLY );
-  Gtk_Widget_Destroy( &cylinder_editor );
+  Cylinder_Editor( EDITOR_OK );
 }
 
 
@@ -3234,8 +3227,7 @@ on_transform_ok_button_clicked(
     GtkButton       *button,
     gpointer         user_data)
 {
-  Transform_Editor( EDITOR_APPLY );
-  Gtk_Widget_Destroy( &transform_editor );
+  Transform_Editor( EDITOR_OK );
 }
 
 
@@ -3284,8 +3276,7 @@ on_gend_ok_button_clicked(
     GtkButton       *button,
     gpointer         user_data)
 {
-  Gend_Editor( EDITOR_APPLY );
-  Gtk_Widget_Destroy( &gend_editor );
+  Gend_Editor( EDITOR_OK );
 }
 
 
