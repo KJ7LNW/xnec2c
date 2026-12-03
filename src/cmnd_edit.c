@@ -348,11 +348,17 @@ Excitation_Command( int action )
   }
 
   /* Save data to nec2 editor if appropriate */
-  if( (action == EDITOR_APPLY) || ((action == EDITOR_NEW) && save_data) )
+  if( (action == EDITOR_APPLY) || ((action == EDITOR_NEW) && save_data) ||
+      (action == EDITOR_OK) )
   {
-    Set_Command_Data( cmnd_store, &iter_ex, iv, fv );
+    /* A refused card keeps the editor open, its edits unapplied */
+    if( !Set_Command_Data( cmnd_store, &iter_ex, iv, fv ) )
+    {
+      save_data = busy = FALSE;
+      return;
+    }
     save_data  = FALSE;
-  } /* if( (action & EDITOR_SAVE) && save_data ) */
+  } /* Save on Apply, OK, or New with unapplied edits */
 
   /* Respond to user action */
   switch( action )
@@ -580,6 +586,14 @@ Excitation_Command( int action )
 
   busy = FALSE;
 
+  /* Close the editor once OK has written its rows */
+  if( action == EDITOR_OK )
+    Gtk_Widget_Destroy( &excitation_command );
+  else
+  {
+    /* Other actions leave the editor open */
+  }
+
 } /* Excitation_Command() */
 
 /*------------------------------------------------------------------------*/
@@ -637,11 +651,17 @@ Frequency_Command( int action )
   }
 
   /* Save data to nec2 editor if appropriate */
-  if( (action == EDITOR_APPLY) || ((action == EDITOR_NEW) && save_data) )
+  if( (action == EDITOR_APPLY) || ((action == EDITOR_NEW) && save_data) ||
+      (action == EDITOR_OK) )
   {
-    Set_Command_Data( cmnd_store, &iter_fr, iv, fv );
+    /* A refused card keeps the editor open, its edits unapplied */
+    if( !Set_Command_Data( cmnd_store, &iter_fr, iv, fv ) )
+    {
+      save_data = busy = FALSE;
+      return;
+    }
     save_data  = FALSE;
-  } /* if( (action & EDITOR_SAVE) && save_data ) */
+  } /* Save on Apply, OK, or New with unapplied edits */
 
   sy_errors_begin();
 
@@ -803,6 +823,14 @@ Frequency_Command( int action )
 
   busy = FALSE;
 
+  /* Close the editor once OK has written its rows */
+  if( action == EDITOR_OK )
+    Gtk_Widget_Destroy( &frequency_command );
+  else
+  {
+    /* Other actions leave the editor open */
+  }
+
 } /* Frequency_Command() */
 
 /*------------------------------------------------------------------------*/
@@ -880,12 +908,17 @@ Ground_Command( int action )
   }
 
   /* Save data to nec2 editor if appropriate */
-  if( (action == EDITOR_APPLY) || ((action == EDITOR_NEW) && save_data) )
+  if( (action == EDITOR_APPLY) || ((action == EDITOR_NEW) && save_data) ||
+      (action == EDITOR_OK) )
   {
-    Set_Command_Data( cmnd_store, &iter_gn, iv, fv );
-    if( both )
+    gboolean written;
+
+    /* Write GD only once GN took its data, so a refused GN leaves both
+     * cards unapplied */
+    written = Set_Command_Data( cmnd_store, &iter_gn, iv, fv );
+    if( written && both )
     {
-      Set_Command_Data(
+      written = Set_Command_Data(
           cmnd_store, &iter_gd, &iv[CMND_NUM_ICOLS], &fv[CMND_NUM_FCOLS] );
 
       /* Overwrite GD shadow columns with GD-specific expressions;
@@ -898,8 +931,21 @@ Ground_Command( int action )
       expr_edit_write_exprs(cmnd_store, &iter_gd,
           CMND_COL_EI1, gd_iexprs, 4);
     }
+    else
+    {
+      /* A refused GN, or a ground lacking radials or a second medium,
+       * writes no GD card */
+    }
+
+    /* A refused card keeps the editor open, its edits unapplied */
+    if( !written )
+    {
+      save_data = busy = FALSE;
+      return;
+    }
+
     save_data  = FALSE;
-  } /* if( (action & EDITOR_SAVE) && save_data ) */
+  } /* Save on Apply, OK, or New with unapplied edits */
 
   /* Respond to user action */
   switch( action )
@@ -1323,6 +1369,14 @@ Ground_Command( int action )
 
   busy = FALSE;
 
+  /* Close the editor once OK has written its rows */
+  if( action == EDITOR_OK )
+    Gtk_Widget_Destroy( &ground_command );
+  else
+  {
+    /* Other actions leave the editor open */
+  }
+
 } /* Ground_Command() */
 
 /*------------------------------------------------------------------------*/
@@ -1379,11 +1433,17 @@ Ground2_Command( int action )
   }
 
   /* Save data to nec2 editor if appropriate */
-  if( (action == EDITOR_APPLY) || ((action == EDITOR_NEW) && save_data) )
+  if( (action == EDITOR_APPLY) || ((action == EDITOR_NEW) && save_data) ||
+      (action == EDITOR_OK) )
   {
-    Set_Command_Data( cmnd_store, &iter_gd, iv, fv );
+    /* A refused card keeps the editor open, its edits unapplied */
+    if( !Set_Command_Data( cmnd_store, &iter_gd, iv, fv ) )
+    {
+      save_data = busy = FALSE;
+      return;
+    }
     save_data  = FALSE;
-  } /* if( (action & EDITOR_SAVE) && save_data ) */
+  } /* Save on Apply, OK, or New with unapplied edits */
 
   /* Respond to user action */
   switch( action )
@@ -1447,6 +1507,14 @@ Ground2_Command( int action )
   } /* switch( action ) */
 
   busy = FALSE;
+
+  /* Close the editor once OK has written its rows */
+  if( action == EDITOR_OK )
+    Gtk_Widget_Destroy( &ground2_command );
+  else
+  {
+    /* Other actions leave the editor open */
+  }
 
 } /* Ground2_Command() */
 
@@ -1572,11 +1640,17 @@ Radiation_Command( int action )
   }
 
   /* Save data to nec2 editor if appropriate */
-  if( (action == EDITOR_APPLY) || ((action == EDITOR_NEW) && save_data) )
+  if( (action == EDITOR_APPLY) || ((action == EDITOR_NEW) && save_data) ||
+      (action == EDITOR_OK) )
   {
-    Set_Command_Data( cmnd_store, &iter_rp, iv, fv );
+    /* A refused card keeps the editor open, its edits unapplied */
+    if( !Set_Command_Data( cmnd_store, &iter_rp, iv, fv ) )
+    {
+      save_data = busy = FALSE;
+      return;
+    }
     save_data  = FALSE;
-  } /* if( (action & EDITOR_SAVE) && save_data ) */
+  } /* Save on Apply, OK, or New with unapplied edits */
 
   /* Respond to user action */
   switch( action )
@@ -1814,6 +1888,14 @@ Radiation_Command( int action )
 
   busy = FALSE;
 
+  /* Close the editor once OK has written its rows */
+  if( action == EDITOR_OK )
+    Gtk_Widget_Destroy( &radiation_command );
+  else
+  {
+    /* Other actions leave the editor open */
+  }
+
 } /* Radiation_Command() */
 
 /*------------------------------------------------------------------------*/
@@ -1900,11 +1982,17 @@ Loading_Command( int action )
   }
 
   /* Save data to nec2 editor if appropriate */
-  if( (action == EDITOR_APPLY) || ((action == EDITOR_NEW) && save_data) )
+  if( (action == EDITOR_APPLY) || ((action == EDITOR_NEW) && save_data) ||
+      (action == EDITOR_OK) )
   {
-    Set_Command_Data( cmnd_store, &iter_ld, iv, fv );
+    /* A refused card keeps the editor open, its edits unapplied */
+    if( !Set_Command_Data( cmnd_store, &iter_ld, iv, fv ) )
+    {
+      save_data = busy = FALSE;
+      return;
+    }
     save_data  = FALSE;
-  } /* if( (action & EDITOR_SAVE) && save_data ) */
+  } /* Save on Apply, OK, or New with unapplied edits */
 
   /* Respond to user action */
   switch( action )
@@ -2123,6 +2211,14 @@ Loading_Command( int action )
 
   busy = FALSE;
 
+  /* Close the editor once OK has written its rows */
+  if( action == EDITOR_OK )
+    Gtk_Widget_Destroy( &loading_command );
+  else
+  {
+    /* Other actions leave the editor open */
+  }
+
 } /* Loading_Command() */
 
 /*------------------------------------------------------------------------*/
@@ -2189,11 +2285,17 @@ Network_Command( int action )
   }
 
   /* Save data to nec2 editor if appropriate */
-  if( (action == EDITOR_APPLY) || ((action == EDITOR_NEW) && save_data) )
+  if( (action == EDITOR_APPLY) || ((action == EDITOR_NEW) && save_data) ||
+      (action == EDITOR_OK) )
   {
-    Set_Command_Data( cmnd_store, &iter_nt, iv, fv );
+    /* A refused card keeps the editor open, its edits unapplied */
+    if( !Set_Command_Data( cmnd_store, &iter_nt, iv, fv ) )
+    {
+      save_data = busy = FALSE;
+      return;
+    }
     save_data  = FALSE;
-  } /* if( (action & EDITOR_SAVE) && save_data ) */
+  } /* Save on Apply, OK, or New with unapplied edits */
 
   /* Respond to user action */
   switch( action )
@@ -2275,6 +2377,14 @@ Network_Command( int action )
 
   busy = FALSE;
 
+  /* Close the editor once OK has written its rows */
+  if( action == EDITOR_OK )
+    Gtk_Widget_Destroy( &network_command );
+  else
+  {
+    /* Other actions leave the editor open */
+  }
+
 } /* Network_Command() */
 
 /*------------------------------------------------------------------------*/
@@ -2342,11 +2452,17 @@ Txline_Command( int action )
   }
 
   /* Save data to nec2 editor if appropriate */
-  if( (action == EDITOR_APPLY) || ((action == EDITOR_NEW) && save_data) )
+  if( (action == EDITOR_APPLY) || ((action == EDITOR_NEW) && save_data) ||
+      (action == EDITOR_OK) )
   {
-    Set_Command_Data( cmnd_store, &iter_tl, iv, fv );
+    /* A refused card keeps the editor open, its edits unapplied */
+    if( !Set_Command_Data( cmnd_store, &iter_tl, iv, fv ) )
+    {
+      save_data = busy = FALSE;
+      return;
+    }
     save_data = FALSE;
-  } /* if( (action & EDITOR_SAVE) && save_data ) */
+  } /* Save on Apply, OK, or New with unapplied edits */
 
   /* Respond to user action */
   switch( action )
@@ -2462,6 +2578,14 @@ Txline_Command( int action )
 
   busy = FALSE;
 
+  /* Close the editor once OK has written its rows */
+  if( action == EDITOR_OK )
+    Gtk_Widget_Destroy( &txline_command );
+  else
+  {
+    /* Other actions leave the editor open */
+  }
+
 } /* Txline_Command() */
 
 /*------------------------------------------------------------------------*/
@@ -2548,14 +2672,33 @@ Nearfield_Command( int action )
   }
 
   /* Save data to nec2 editor if appropriate */
-  if( (action == EDITOR_APPLY) || ((action == EDITOR_NEW) && save_data) )
+  if( (action == EDITOR_APPLY) || ((action == EDITOR_NEW) && save_data) ||
+      (action == EDITOR_OK) )
   {
+    gboolean written = TRUE;
+
     if( nref )
-      Set_Command_Data( cmnd_store, &iter_ne, iv, fv );
+      written = Set_Command_Data( cmnd_store, &iter_ne, iv, fv );
+    else
+    {
+      /* No electric near field requested */
+    }
     if( nrhf )
-      Set_Command_Data( cmnd_store, &iter_nh, iv, fv );
+      written = Set_Command_Data( cmnd_store, &iter_nh, iv, fv ) && written;
+    else
+    {
+      /* No magnetic near field requested */
+    }
+
+    /* A refused card keeps the editor open, its edits unapplied */
+    if( !written )
+    {
+      save_data = busy = FALSE;
+      return;
+    }
+
     save_data = FALSE;
-  } /* if( (action & EDITOR_SAVE) && save_data ) */
+  } /* Save on Apply, OK, or New with unapplied edits */
 
   /* Respond to user action */
   switch( action )
@@ -2777,6 +2920,14 @@ Nearfield_Command( int action )
 
   busy = FALSE;
 
+  /* Close the editor once OK has written its rows */
+  if( action == EDITOR_OK )
+    Gtk_Widget_Destroy( &nearfield_command );
+  else
+  {
+    /* Other actions leave the editor open */
+  }
+
 } /* Nearfield_Command() */
 
 /*------------------------------------------------------------------------*/
@@ -2817,7 +2968,8 @@ Kernel_Command( int action )
   }
 
   /* Save data to nec2 editor if appropriate */
-  if( (action == EDITOR_APPLY) || ((action == EDITOR_NEW) && save_data) )
+  if( (action == EDITOR_APPLY) || ((action == EDITOR_NEW) && save_data) ||
+      (action == EDITOR_OK) )
   {
     /* Set EK card data */
     if( gtk_list_store_iter_is_valid(cmnd_store, &iter_ek) )
@@ -2830,7 +2982,7 @@ Kernel_Command( int action )
       Zero_Store(cmnd_store, &iter_ek, CMND_NUM_COLS, CMND_COL_I2, CMND_COL_F6);
     }
     save_data = FALSE;
-  } /* if( (action & EDITOR_SAVE) && save_data ) */
+  } /* Save on Apply, OK, or New with unapplied edits */
 
   /* Respond to user action */
   switch( action )
@@ -2895,6 +3047,14 @@ Kernel_Command( int action )
 
   busy = FALSE;
 
+  /* Close the editor once OK has written its rows */
+  if( action == EDITOR_OK )
+    Gtk_Widget_Destroy( &kernel_command );
+  else
+  {
+    /* Other actions leave the editor open */
+  }
+
 } /* Kernel_Command() */
 
 /*------------------------------------------------------------------------*/
@@ -2937,7 +3097,8 @@ Intrange_Command( int action )
   }
 
   /* Save data to nec2 editor if appropriate */
-  if( (action == EDITOR_APPLY) || ((action == EDITOR_NEW) && save_data) )
+  if( (action == EDITOR_APPLY) || ((action == EDITOR_NEW) && save_data) ||
+      (action == EDITOR_OK) )
   {
     /* Set KH card data */
     if( gtk_list_store_iter_is_valid(cmnd_store, &iter_kh) )
@@ -2949,7 +3110,7 @@ Intrange_Command( int action )
           cmnd_store, &iter_kh, CMND_COL_F1, skh, -1 );
     }
     save_data = FALSE;
-  } /* if( (action & EDITOR_SAVE) && save_data ) */
+  } /* Save on Apply, OK, or New with unapplied edits */
 
   /* Respond to user action */
   switch( action )
@@ -3007,6 +3168,14 @@ Intrange_Command( int action )
 
   busy = FALSE;
 
+  /* Close the editor once OK has written its rows */
+  if( action == EDITOR_OK )
+    Gtk_Widget_Destroy( &intrange_command );
+  else
+  {
+    /* Other actions leave the editor open */
+  }
+
 } /* Intrange_Command() */
 
 /*------------------------------------------------------------------------*/
@@ -3057,7 +3226,8 @@ Execute_Command( int action )
   }
 
   /* Save data to nec2 editor if appropriate */
-  if( (action == EDITOR_APPLY) || ((action == EDITOR_NEW) && save_data) )
+  if( (action == EDITOR_APPLY) || ((action == EDITOR_NEW) && save_data) ||
+      (action == EDITOR_OK) )
   {
     /* Set XQ card data */
     if( gtk_list_store_iter_is_valid(cmnd_store, &iter_xq) )
@@ -3067,7 +3237,7 @@ Execute_Command( int action )
       Zero_Store(cmnd_store, &iter_xq, CMND_NUM_COLS, CMND_COL_I2, CMND_COL_F6);
     }
     save_data = FALSE;
-  } /* if( (action & EDITOR_SAVE) && save_data ) */
+  } /* Save on Apply, OK, or New with unapplied edits */
 
   /* Respond to user action */
   switch( action )
@@ -3129,6 +3299,14 @@ Execute_Command( int action )
 
   busy = FALSE;
 
+  /* Close the editor once OK has written its rows */
+  if( action == EDITOR_OK )
+    Gtk_Widget_Destroy( &execute_command );
+  else
+  {
+    /* Other actions leave the editor open */
+  }
+
 } /* Execute_Command() */
 
 /*------------------------------------------------------------------------*/
@@ -3170,7 +3348,8 @@ Zo_Command( int action )
   }
 
   /* Save data to nec2 editor if appropriate */
-  if( (action == EDITOR_APPLY) || ((action == EDITOR_NEW) && save_data) )
+  if( (action == EDITOR_APPLY) || ((action == EDITOR_NEW) && save_data) ||
+      (action == EDITOR_OK) )
   {
     /* Set KH card data */
     if( gtk_list_store_iter_is_valid(cmnd_store, &iter_zo) )
@@ -3182,7 +3361,7 @@ Zo_Command( int action )
           cmnd_store, &iter_zo, CMND_COL_I1, zo, -1 );
     }
     save_data = FALSE;
-  } /* if( (action & EDITOR_SAVE) && save_data ) */
+  } /* Save on Apply, OK, or New with unapplied edits */
 
   /* Respond to user action */
   switch( action )
@@ -3237,6 +3416,14 @@ Zo_Command( int action )
 
   busy = FALSE;
 
-} /* Intrange_Command() */
+  /* Close the editor once OK has written its rows */
+  if( action == EDITOR_OK )
+    Gtk_Widget_Destroy( &zo_command );
+  else
+  {
+    /* Other actions leave the editor open */
+  }
+
+} /* Zo_Command() */
 
 /*------------------------------------------------------------------------*/

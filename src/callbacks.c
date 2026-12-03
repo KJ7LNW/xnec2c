@@ -3344,8 +3344,7 @@ on_kernel_ok_button_clicked(
     GtkButton       *button,
     gpointer         user_data)
 {
-  Kernel_Command( EDITOR_APPLY );
-  Gtk_Widget_Destroy( &kernel_command );
+  Kernel_Command( EDITOR_OK );
 }
 
 
@@ -3402,8 +3401,7 @@ on_execute_ok_button_clicked(
     GtkButton       *button,
     gpointer         user_data)
 {
-  Execute_Command( EDITOR_APPLY );
-  Gtk_Widget_Destroy( &execute_command );
+  Execute_Command( EDITOR_OK );
 }
 
 
@@ -3461,8 +3459,7 @@ on_intrange_ok_button_clicked(
     GtkButton       *button,
     gpointer         user_data)
 {
-  Intrange_Command( EDITOR_APPLY );
-  Gtk_Widget_Destroy( &intrange_command );
+  Intrange_Command( EDITOR_OK );
 }
 
 
@@ -3520,8 +3517,7 @@ on_zo_ok_button_clicked(
     GtkButton       *button,
     gpointer         user_data)
 {
-  Zo_Command( EDITOR_APPLY );
-  Gtk_Widget_Destroy( &zo_command );
+  Zo_Command( EDITOR_OK );
 }
 
 
@@ -3597,8 +3593,7 @@ on_ground_ok_button_clicked(
     GtkButton       *button,
     gpointer         user_data)
 {
-  Ground_Command( EDITOR_APPLY );
-  Gtk_Widget_Destroy( &ground_command );
+  Ground_Command( EDITOR_OK );
 }
 
 
@@ -3684,8 +3679,7 @@ on_nearfield_ok_button_clicked(
     GtkButton       *button,
     gpointer         user_data)
 {
-  Nearfield_Command( EDITOR_APPLY );
-  Gtk_Widget_Destroy( &nearfield_command );
+  Nearfield_Command( EDITOR_OK );
 }
 
 
@@ -3752,8 +3746,7 @@ on_radiation_ok_button_clicked(
     GtkButton       *button,
     gpointer         user_data)
 {
-  Radiation_Command( EDITOR_APPLY );
-  Gtk_Widget_Destroy( &radiation_command );
+  Radiation_Command( EDITOR_OK );
 }
 
 
@@ -3829,8 +3822,7 @@ on_excitation_ok_button_clicked(
     GtkButton       *button,
     gpointer         user_data)
 {
-  Excitation_Command( EDITOR_APPLY );
-  Gtk_Widget_Destroy( &excitation_command );
+  Excitation_Command( EDITOR_OK );
 }
 
 
@@ -3907,8 +3899,7 @@ on_frequency_ok_button_clicked(
     GtkButton       *button,
     gpointer         user_data)
 {
-  Frequency_Command( EDITOR_APPLY );
-  Gtk_Widget_Destroy( &frequency_command );
+  Frequency_Command( EDITOR_OK );
 }
 
 
@@ -3975,8 +3966,7 @@ on_loading_ok_button_clicked(
     GtkButton       *button,
     gpointer         user_data)
 {
-  Loading_Command( EDITOR_APPLY );
-  Gtk_Widget_Destroy( &loading_command );
+  Loading_Command( EDITOR_OK );
 }
 
 
@@ -4034,8 +4024,7 @@ on_network_ok_button_clicked(
     GtkButton       *button,
     gpointer         user_data)
 {
-  Network_Command( EDITOR_APPLY );
-  Gtk_Widget_Destroy( &network_command );
+  Network_Command( EDITOR_OK );
 }
 
 
@@ -4093,8 +4082,7 @@ on_txline_ok_button_clicked(
     GtkButton       *button,
     gpointer         user_data)
 {
-  Txline_Command( EDITOR_APPLY );
-  Gtk_Widget_Destroy( &txline_command );
+  Txline_Command( EDITOR_OK );
 }
 
 
@@ -4161,8 +4149,7 @@ on_ground2_ok_button_clicked(
     GtkButton       *button,
     gpointer         user_data)
 {
-  Ground2_Command( EDITOR_APPLY );
-  Gtk_Widget_Destroy( &ground2_command );
+  Ground2_Command( EDITOR_OK );
 }
 
 
