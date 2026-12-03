@@ -752,6 +752,57 @@ card_lists_redraw( void )
 }
 
 /**
+ * card_of_row() - name the card a NEC2 editor card list row holds
+ * @section: deck section the row's list holds
+ * @model: the list's store
+ * @iter: the row
+ *
+ * Return: the card, by section, row and mnemonic; its line stays 0, since the
+ * editor's rows carry no line of the loaded deck
+ */
+static deck_card_t
+card_of_row( deck_section_t section, GtkTreeModel *model, GtkTreeIter *iter )
+{
+  deck_card_t card = { .section = section };
+  GtkTreePath *path = gtk_tree_model_get_path( model, iter );
+  gchar *mnemonic;
+
+  card.row = gtk_tree_path_get_indices( path )[0];
+  gtk_tree_path_free( path );
+  gtk_tree_model_get( model, iter,
+      section_lists[section].name_column, &mnemonic, -1 );
+  g_strlcpy( card.mnemonic, mnemonic, sizeof(card.mnemonic) );
+  g_free( mnemonic );
+
+  return( card );
+}
+
+/**
+ * card_marks_replace() - replace the marks of the open card editor fields
+ * showing a card's fields with the marks of the problems a list names there
+ * @list: problem list read
+ * @card: the card, by section, row and mnemonic
+ *
+ * Only the fields of the card's own mnemonic change, so a GC card's marks
+ * leave those of the GW card sharing its editor standing.
+ */
+static void
+card_marks_replace( const deck_problems_t *list, deck_card_t card )
+{
+  const card_field_widgets_t *row = card_field_row( card.mnemonic );
+
+  if( (row != NULL) && (*row->window != NULL) )
+  {
+    card_row_marks_clear( row );
+    card_fields_mark( list, card, row );
+  }
+  else
+  {
+    /* No open editor shows the card's fields, eg a GX or a GE card */
+  }
+}
+
+/**
  * deck_problem_ui_mark_selected() - mark the fields of the card editor a card
  * list's selected row opened
  * @view: NEC2 editor card list whose selected row names the card
@@ -764,12 +815,10 @@ void
 deck_problem_ui_mark_selected( GtkTreeView *view )
 {
   deck_section_t section = card_list_section( view );
-  deck_card_t card = { .section = section };
   const card_field_widgets_t *row;
   GtkTreeModel *model;
   GtkTreeIter iter;
-  GtkTreePath *path;
-  gchar *mnemonic;
+  deck_card_t card;
 
   if( section == DECK_SECTION_NONE )
   {
@@ -782,14 +831,7 @@ deck_problem_ui_mark_selected( GtkTreeView *view )
         gtk_tree_view_get_selection(view), &model, &iter) )
     return;
 
-  path = gtk_tree_model_get_path( model, &iter );
-  card.row = gtk_tree_path_get_indices( path )[0];
-  gtk_tree_path_free( path );
-  gtk_tree_model_get( model, &iter,
-      section_lists[section].name_column, &mnemonic, -1 );
-  g_strlcpy( card.mnemonic, mnemonic, sizeof(card.mnemonic) );
-  g_free( mnemonic );
-
+  card = card_of_row( section, model, &iter );
   row = card_field_row( card.mnemonic );
 
   /* Mark only an open editor showing fields of the card's mnemonic */
@@ -802,6 +844,45 @@ deck_problem_ui_mark_selected( GtkTreeView *view )
   {
     /* No field shows the card, eg a GE or an SY card */
   }
+}
+
+/**
+ * deck_problem_ui_check_row() - check the fields a card editor writes to a
+ * NEC2 editor card list row, and show what the checks found in the editor's
+ * fields of the card
+ * @section: deck section the row's list holds
+ * @model: the list's store
+ * @iter: the row, whose mnemonic names the card
+ * @fields: the fields the editor writes; a check's repair stays in this copy,
+ *          so the row keeps the values typed
+ *
+ * The fields the found problems name take their marks, and the card's other
+ * fields lose theirs.  The load's problem list stays as its load left it.
+ *
+ * Return: TRUE when no check finds an error, so the row may take the fields
+ */
+gboolean
+deck_problem_ui_check_row( deck_section_t section, GtkTreeModel *model,
+    GtkTreeIter *iter, deck_card_fields_t fields )
+{
+  deck_problems_t checked = { .items = NULL };
+  gboolean accepted;
+  deck_card_t card;
+
+  if( (section <= DECK_SECTION_NONE) || (section >= DECK_SECTION_COUNT) )
+  {
+    BUG( "card row checked in deck section %d, which no card list holds\n",
+        (int)section );
+    return( FALSE );
+  }
+
+  card = card_of_row( section, model, iter );
+  deck_check_card( &checked, card, &fields );
+  card_marks_replace( &checked, card );
+  accepted = (deck_problems_count( &checked, DECK_ERROR ) == 0);
+  deck_problems_clear( &checked );
+
+  return( accepted );
 }
 
 /**

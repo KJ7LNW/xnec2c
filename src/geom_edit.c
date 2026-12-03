@@ -115,21 +115,36 @@ Get_Geometry_Data(
 
 /* Set_Geometry_Data()
  *
- * Sets data into a geometry row.  Preserves existing shadow expression
- * columns so that expressions loaded from file are not discarded when
- * the card editor writes back unchanged fields.
+ * Sets data into a geometry row once the card's checks find no error in
+ * it; the card editor's fields show what the checks found.  Preserves
+ * existing shadow expression columns so that expressions loaded from file
+ * are not discarded when the card editor writes back unchanged fields.
+ * Returns TRUE when the row took the data.
  */
 
-  static void
+  static gboolean
 Set_Geometry_Data(
     GtkListStore *store,
     GtkTreeIter *iter,
     int *iv, double *fv )
 {
+  deck_card_fields_t fields =
+  {
+    .iv = { iv[0], iv[1] },
+    .fv = { fv[0], fv[1], fv[2], fv[3], fv[4], fv[5], fv[6] }
+  };
+  gboolean written = FALSE;
   gint idi, idf;
 
-  /* Format and set editor data to treeview (I1, I2 & F1-F7) */
+  /* Check the card the editor writes before it reaches the row */
   if( iter && gtk_list_store_iter_is_valid(store, iter) )
+    written = deck_problem_ui_check_row( DECK_SECTION_GEOMETRY,
+        GTK_TREE_MODEL(store), iter, fields );
+  else Stop( ERR_OK, _("Error writing row data\n"
+        "Please re-select row") );
+
+  /* Format and set editor data to treeview (I1, I2 & F1-F7) */
+  if( written )
   {
     for( idi = GEOM_COL_I1; idi <= GEOM_COL_I2; idi++ )
     {
@@ -151,11 +166,15 @@ Set_Geometry_Data(
 
     /* The fields now hold the card, replacing an unreadable card's raw text */
     gtk_list_store_set( store, iter, GEOM_COL_RAW, "", -1 );
-  }
-  else Stop( ERR_OK, _("Error writing row data\n"
-        "Please re-select row") );
 
-  SetFlag( NEC2_EDIT_SAVE );
+    SetFlag( NEC2_EDIT_SAVE );
+  }
+  else
+  {
+    /* An invalid row, or a card holding an error, keeps the row as it was */
+  }
+
+  return( written );
 
 } /* Set_Geometry_Data() */
 
@@ -163,16 +182,29 @@ Set_Geometry_Data(
 
 /* Set_Geometry_Int_Data()
  *
- * Sets integer (I1, I2) data into a geometry row
+ * Sets integer (I1, I2) data into a geometry row, clearing its float
+ * columns, once the card's checks find no error in it; the card editor's
+ * fields show what the checks found.  Returns TRUE when the row took the
+ * data.
  */
 
-  static void
+  static gboolean
 Set_Geometry_Int_Data( GtkListStore *store, GtkTreeIter *iter, int *iv )
 {
+  /* The row's float columns clear, so the checks read them as zero */
+  deck_card_fields_t fields = { .iv = { iv[0], iv[1] } };
+  gboolean written = FALSE;
   gint idi;
 
-  /* Format and set editor data to treeview (I1, I2) */
+  /* Check the card the editor writes before it reaches the row */
   if( gtk_list_store_iter_is_valid(store, iter) )
+    written = deck_problem_ui_check_row( DECK_SECTION_GEOMETRY,
+        GTK_TREE_MODEL(store), iter, fields );
+  else Stop( ERR_OK, _("Error writing row data\n"
+        "Please re-select row") );
+
+  /* Format and set editor data to treeview (I1, I2) */
+  if( written )
   {
     for( idi = GEOM_COL_I1; idi <= GEOM_COL_I2; idi++ )
     {
@@ -184,11 +216,15 @@ Set_Geometry_Int_Data( GtkListStore *store, GtkTreeIter *iter, int *iv )
 
     /* The fields now hold the card, replacing an unreadable card's raw text */
     gtk_list_store_set( store, iter, GEOM_COL_RAW, "", -1 );
-  }
-  else Stop( ERR_OK, _("Error writing row data\n"
-        "Please re-select row") );
 
-  SetFlag( NEC2_EDIT_SAVE );
+    SetFlag( NEC2_EDIT_SAVE );
+  }
+  else
+  {
+    /* An invalid row, or a card holding an error, keeps the row as it was */
+  }
+
+  return( written );
 
 } /* Set_Geometry_Int_Data() */
 

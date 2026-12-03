@@ -7,10 +7,13 @@
 #define __DECK_PROBLEM_UI_H
 
 #include <gtk/gtk.h>
+#include "deck_check.h"
 
 void deck_problem_ui_attach( void );
 void deck_problem_ui_refresh( void );
 void deck_problem_ui_mark_selected( GtkTreeView *view );
+gboolean deck_problem_ui_check_row( deck_section_t section, GtkTreeModel *model,
+    GtkTreeIter *iter, deck_card_fields_t fields );
 void deck_problem_ui_card_row_paint( GtkTreeViewColumn *column,
     GtkCellRenderer *renderer, GtkTreeModel *model, GtkTreeIter *iter,
     gpointer data );
