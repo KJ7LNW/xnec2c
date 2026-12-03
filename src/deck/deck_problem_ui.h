@@ -11,6 +11,9 @@
 void deck_problem_ui_attach( void );
 void deck_problem_ui_refresh( void );
 void deck_problem_ui_mark_selected( GtkTreeView *view );
+void deck_problem_ui_card_row_paint( GtkTreeViewColumn *column,
+    GtkCellRenderer *renderer, GtkTreeModel *model, GtkTreeIter *iter,
+    gpointer data );
 void deck_problem_ui_marks_clear( const char *mnemonic );
 void on_nec2_problem_treeview_row_activated( GtkTreeView *view,
     GtkTreePath *path, GtkTreeViewColumn *column, gpointer data );

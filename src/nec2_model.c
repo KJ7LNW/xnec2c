@@ -21,6 +21,7 @@
 #include "shared.h"
 #include "input.h"
 #include "expr_edit.h"
+#include "deck/deck_problem_ui.h"
 
 /*------------------------------------------------------------------------*/
 
@@ -82,7 +83,8 @@ void Zero_Store(GtkListStore *store, GtkTreeIter *iter, int ncols, int start_idx
 /* Insert_Columns()
  *
  * Inserts columns in a list store using direct text binding (no shadow columns).
- * Used for the comments treeview only.
+ * Used for the comments treeview only.  Each cell takes its row's problem
+ * background.
  */
   static void
 Insert_Columns(
@@ -94,6 +96,7 @@ Insert_Columns(
   int idx;
   GtkTreeModel *model;
   GtkCellRenderer *renderer;
+  gint column_count;
 
   for( idx = 0; idx < ncols; idx++ )
   {
@@ -103,8 +106,13 @@ Insert_Columns(
         (GCallback)cell_edited_callback, view );
     g_object_set_data( G_OBJECT(renderer),
         "column", GUINT_TO_POINTER(idx) );
-    gtk_tree_view_insert_column_with_attributes(
+    column_count = gtk_tree_view_insert_column_with_attributes(
         view, -1, colname[idx], renderer, "text", idx, NULL );
+
+    /* Paint each row's problem background once the text attribute applies */
+    gtk_tree_view_column_set_cell_data_func(
+        gtk_tree_view_get_column(view, column_count - 1), renderer,
+        deck_problem_ui_card_row_paint, NULL, NULL );
   }
   model = GTK_TREE_MODEL(store);
   gtk_tree_view_set_model( view, model );
@@ -138,15 +146,20 @@ typedef struct
  *     shows the raw text, rest blank.
  *   - Shadow expression column non-empty: display expression text.
  *   - Otherwise: render stored numeric value.
+ * Every cell takes its row's problem background first.
  */
 static void
-expr_cell_data_func( GtkTreeViewColumn *_col, GtkCellRenderer *renderer,
+expr_cell_data_func( GtkTreeViewColumn *col, GtkCellRenderer *renderer,
     GtkTreeModel *model, GtkTreeIter *iter, gpointer data )
 {
   ExprCellInfo *info = (ExprCellInfo *)data;
   gchar *raw = NULL;
   gchar *expr = NULL;
   gchar buf[64];
+
+  /* Paint the row's problem background ahead of the branches that return
+   * after filling the cell's text */
+  deck_problem_ui_card_row_paint( col, renderer, model, iter, NULL );
 
   gtk_tree_model_get(model, iter, info->raw_col, &raw, -1);
 

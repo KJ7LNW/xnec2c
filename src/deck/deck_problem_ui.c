@@ -5,6 +5,8 @@
  * Both show the problem list of the current deck load, as an IDE's problems
  * panel and status bar counts show a build's diagnostics; activating a pane
  * row selects its card's row in the card lists and opens its card editor.
+ * Card list rows take the system theme color of their card's most severe
+ * problem as their background.
  */
 
 #include <string.h>
@@ -106,6 +108,14 @@ static const char *const severity_class[DECK_SEVERITY_COUNT] =
 {
   [DECK_WARNING] = "deck-warning",
   [DECK_ERROR]   = "deck-error",
+};
+
+/* System theme color painting a card list row whose most severe problem has
+ * each severity; information paints no row, so its name stays NULL */
+static const char *const severity_row_color[DECK_SEVERITY_COUNT] =
+{
+  [DECK_WARNING] = "warning_color",
+  [DECK_ERROR]   = "error_color",
 };
 
 /* Fields each card editor shows its cards' fields in, NULL-mnemonic
@@ -621,6 +631,106 @@ card_list_section( GtkTreeView *view )
 }
 
 /**
+ * card_row_color() - name the system theme color painting a card list row
+ * @list: problem list read
+ * @section: the row's deck section
+ * @row: 0-based row
+ *
+ * Return: the color name of the row's most severe problem, NULL for a row no
+ * problem names or whose most severe problem paints no row
+ */
+static const char *
+card_row_color( const deck_problems_t *list, deck_section_t section, int row )
+{
+  deck_severity_t severity = DECK_INFO;
+  gboolean named = FALSE;
+  const char *color = NULL;
+  int idx;
+
+  for( idx = 0; idx < mem_array_count(list->items); idx++ )
+  {
+    const deck_problem_t *problem = &list->items[idx];
+
+    if( (problem->card.section != section) || (problem->card.row != row) )
+      continue;
+
+    /* Keep the most severe problem's severity, deck_severity_t running least
+     * severe first */
+    if( named )
+      severity = MAX( severity, problem->severity );
+    else
+      severity = problem->severity;
+    named = TRUE;
+  }
+
+  if( named )
+    color = severity_row_color[severity];
+  else
+  {
+    /* No problem names the row */
+  }
+
+  return( color );
+}
+
+/**
+ * deck_problem_ui_card_row_paint() - paint a NEC2 editor card list cell's
+ * background with the system theme color of its card's most severe problem
+ * @column: the cell's column, whose tree view names the deck section
+ * @renderer: the cell's renderer
+ * @model: the card list's store
+ * @iter: the cell's row
+ * @_data: unused; the column's tree view and the row name the card
+ *
+ * A cell data function of every card list column.  A row no problem names, a
+ * row holding only information and a theme naming no such color paint no
+ * background.
+ */
+void
+deck_problem_ui_card_row_paint( GtkTreeViewColumn *column,
+    GtkCellRenderer *renderer, GtkTreeModel *model, GtkTreeIter *iter,
+    gpointer _data )
+{
+  GtkWidget *view = gtk_tree_view_column_get_tree_view( column );
+  deck_section_t section = card_list_section( GTK_TREE_VIEW(view) );
+  GtkTreePath *path;
+  const char *color;
+  GdkRGBA rgba;
+
+  if( section == DECK_SECTION_NONE )
+  {
+    BUG( "card row painted in a list holding no deck section\n" );
+    return;
+  }
+
+  path = gtk_tree_model_get_path( model, iter );
+  color = card_row_color( deck_load_problems(), section,
+      gtk_tree_path_get_indices(path)[0] );
+  gtk_tree_path_free( path );
+
+  /* Paint the color the theme names, else clear the background a renderer
+   * reused across rows carries from the row it drew before */
+  if( (color != NULL) && gtk_style_context_lookup_color(
+        gtk_widget_get_style_context(view), color, &rgba) )
+    g_object_set( renderer, "cell-background-rgba", &rgba, NULL );
+  else
+    g_object_set( renderer, "cell-background-set", FALSE, NULL );
+}
+
+/**
+ * card_lists_redraw() - redraw the NEC2 editor's card lists, whose row colors
+ * follow the load's problem list
+ */
+static void
+card_lists_redraw( void )
+{
+  int section;
+
+  for( section = 0; section < DECK_SECTION_COUNT; section++ )
+    gtk_widget_queue_draw( GTK_WIDGET(*section_lists[section].view) );
+}
+
+/**
  * deck_problem_ui_mark_selected() - mark the fields of the card editor a card
  * list's selected row opened
  * @view: NEC2 editor card list whose selected row names the card
@@ -697,7 +807,7 @@ deck_problem_ui_marks_clear( const char *mnemonic )
 
 /**
  * deck_problem_ui_refresh() - show the current load's problems in the main
- * window's indicator and the NEC2 editor's pane
+ * window's indicator, the NEC2 editor's pane and its card list row colors
  *
  * The indicator shows from the first load on, so its zero counts report a
  * clean deck.  Open card editors lose their marks, which showed the problems
@@ -714,11 +824,14 @@ deck_problem_ui_refresh( void )
   open_card_editors_marks_clear();
 
   if( nec2_edit_window != NULL )
+  {
     problem_pane_refresh( list );
+    card_lists_redraw();
+  }
   else
   {
-    /* The pane exists only in an open NEC2 editor, and opening the editor
-     * refreshes it */
+    /* The pane and the card lists exist only in an open NEC2 editor, and
+     * opening the editor refreshes the pane and draws the lists */
   }
 }
 
