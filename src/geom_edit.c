@@ -174,12 +174,12 @@ Set_Geometry_Data(
     /* The fields now hold the card, replacing an unreadable card's raw text */
     gtk_list_store_set( store, iter, GEOM_COL_RAW, "", -1 );
 
-    SetFlag( NEC2_EDIT_SAVE );
+    nec2_editor_mark_dirty();
   }
   else if( inserted )
   {
     /* A refused card leaves no row of its own behind */
-    Remove_Row( store, iter );
+    card_row_discard( store, iter );
   }
   else
   {
@@ -237,12 +237,12 @@ Set_Geometry_Int_Data(
     /* The fields now hold the card, replacing an unreadable card's raw text */
     gtk_list_store_set( store, iter, GEOM_COL_RAW, "", -1 );
 
-    SetFlag( NEC2_EDIT_SAVE );
+    nec2_editor_mark_dirty();
   }
   else if( inserted )
   {
     /* A refused card leaves no row of its own behind */
-    Remove_Row( store, iter );
+    card_row_discard( store, iter );
   }
   else
   {
@@ -2884,7 +2884,7 @@ Gend_Editor( int action )
       /* Set the ground flag, replacing an unreadable card's raw text */
       gtk_list_store_set( geom_store, &iter_ge,
           GEOM_COL_I1, si, GEOM_COL_RAW, "", -1 );
-      SetFlag( NEC2_EDIT_SAVE );
+      nec2_editor_mark_dirty();
       save_data = FALSE;
     }
   } /* Save on Apply, OK, or New with unapplied edits */
@@ -3113,7 +3113,7 @@ Sy_Card_Editor( int action )
     const gchar *text = gtk_entry_get_text(GTK_ENTRY(entry));
 
     gtk_list_store_set(store, &iter, raw_col, text, -1);
-    SetFlag( NEC2_EDIT_SAVE );
+    nec2_editor_mark_dirty();
   }
   else if( new_row )
   {
@@ -3230,23 +3230,46 @@ fr_cards_report_unprocessed( void )
 
 /*------------------------------------------------------------------------*/
 
+/**
+ * card_row_discard() - remove a card list row, leaving its iterator naming
+ * no row
+ * @store: the card list holding the row
+ * @iter: the row to remove; names a row of @store
+ *
+ * The deck's unsaved mark stays as it was, as the blank row a refused card
+ * write inserted needs, since the deck never held its card.
+ */
+  void
+card_row_discard( GtkListStore *store, GtkTreeIter *iter )
+{
+  gtk_list_store_remove( store, iter );
+
+  /* The store points iter at the next row, a row the card does not own */
+  card_row_forget( iter );
+
+} /* card_row_discard() */
+
+/*------------------------------------------------------------------------*/
+
 /* Remove_Row()
  *
- * Removes a card's row from a card list, leaving its iterator naming no row
+ * Removes a card's row from a card list, leaving its iterator naming no row,
+ * and marks the deck unsaved once the card lost its row
  */
 
   void
 Remove_Row( GtkListStore *store, GtkTreeIter *iter )
 {
   if( gtk_list_store_iter_is_valid(store, iter) )
-    gtk_list_store_remove( store, iter );
+  {
+    card_row_discard( store, iter );
+    nec2_editor_mark_dirty();
+  }
   else
   {
-    /* A card holding no row has none to remove */
+    /* A card holding no row has none to remove, and its iterator names none */
+    card_row_forget( iter );
   }
-
-  /* The store points iter at the next row, a row the card does not own */
-  card_row_forget( iter );
 
 } /* Remove_Row() */
 

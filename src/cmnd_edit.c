@@ -175,12 +175,12 @@ Set_Command_Data(
     /* The fields now hold the card, replacing an unreadable card's raw text */
     gtk_list_store_set( store, iter, CMND_COL_RAW, "", -1 );
 
-    SetFlag( NEC2_EDIT_SAVE );
+    nec2_editor_mark_dirty();
   }
   else if( inserted )
   {
     /* A refused card leaves no row of its own behind */
-    Remove_Row( store, iter );
+    card_row_discard( store, iter );
   }
   else
   {
@@ -2989,7 +2989,7 @@ Kernel_Command( int action )
       gtk_list_store_set(
           cmnd_store, &iter_ek, CMND_COL_I1, ek, -1 );
       expr_edit_write_exprs( cmnd_store, &iter_ek, CMND_COL_EI1, ek_expr, 1 );
-      SetFlag( NEC2_EDIT_SAVE );
+      nec2_editor_mark_dirty();
     }
     save_data = FALSE;
   } /* Save on Apply, OK, or New with unapplied edits */
@@ -3126,7 +3126,7 @@ Intrange_Command( int action )
       gtk_list_store_set(
           cmnd_store, &iter_kh, CMND_COL_F1, kh, -1 );
       expr_edit_write_exprs( cmnd_store, &iter_kh, CMND_COL_EF1, kh_expr, 1 );
-      SetFlag( NEC2_EDIT_SAVE );
+      nec2_editor_mark_dirty();
     }
     save_data = FALSE;
   } /* Save on Apply, OK, or New with unapplied edits */
@@ -3264,7 +3264,7 @@ Execute_Command( int action )
       gtk_list_store_set(
           cmnd_store, &iter_xq, CMND_COL_I1, xq, -1 );
       expr_edit_write_exprs( cmnd_store, &iter_xq, CMND_COL_EI1, xq_expr, 1 );
-      SetFlag( NEC2_EDIT_SAVE );
+      nec2_editor_mark_dirty();
     }
     save_data = FALSE;
   } /* Save on Apply, OK, or New with unapplied edits */
@@ -3403,7 +3403,7 @@ Zo_Command( int action )
       gtk_list_store_set(
           cmnd_store, &iter_zo, CMND_COL_I1, zo, -1 );
       expr_edit_write_exprs( cmnd_store, &iter_zo, CMND_COL_EI1, zo_expr, 1 );
-      SetFlag( NEC2_EDIT_SAVE );
+      nec2_editor_mark_dirty();
     }
     save_data = FALSE;
   } /* Save on Apply, OK, or New with unapplied edits */

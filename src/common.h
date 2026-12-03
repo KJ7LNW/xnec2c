@@ -1877,6 +1877,7 @@ void Sy_Card_Editor(int action);
 gboolean Check_Card_Name(GtkListStore *store, GtkTreeIter *iter, gboolean next, const gchar *name);
 gboolean Give_Up(gboolean *busy, GtkWidget *widget);
 gboolean fr_cards_report_unprocessed(void);
+void card_row_discard(GtkListStore *store, GtkTreeIter *iter);
 void Remove_Row(GtkListStore *store, GtkTreeIter *iter);
 void card_row_forget(GtkTreeIter *iter);
 void card_row_select(GtkTreeView *view, GtkTreeIter *iter);
