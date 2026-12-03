@@ -635,7 +635,7 @@ void Save_Validation_Tree(void)
 	 * needed; a re-solve here would overwrite the global netcx.zped at stale
 	 * post-loop frequency state and corrupt the impedance dump. */
 
-	char *orig = setlocale(LC_NUMERIC, "C");
+	locale_t prior_locale = numeric_locale_enter(FILE_NUMERIC_LOCALE);
 
 	g_rec_mutex_lock(&freq_data_lock);
 
@@ -654,7 +654,7 @@ void Save_Validation_Tree(void)
 
 	g_rec_mutex_unlock(&freq_data_lock);
 
-	setlocale(LC_NUMERIC, orig);
+	numeric_locale_leave(prior_locale);
 
 	pr_notice("validation tree written to: %s\n", validation_dir);
 }

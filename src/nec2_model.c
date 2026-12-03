@@ -1104,7 +1104,7 @@ Save_Nec2_Input_File( GtkWidget *treeview_window, char *nec2_file )
   if( !Open_File(&nec2_fp, nec2_file, "w") ) return( FALSE );
 
   /* Write numbers with the decimal point the deck format requires */
-  setlocale(LC_NUMERIC, "C");
+  locale_t prior_locale = numeric_locale_enter(FILE_NUMERIC_LOCALE);
 
   /* Save comments to file */
   Save_Treeview_Data( cmnt_treeview, CMNT_NUM_COLS, nec2_fp );
@@ -1118,7 +1118,7 @@ Save_Nec2_Input_File( GtkWidget *treeview_window, char *nec2_file )
   /* Close file to re-open in read mode */
   Close_File( &nec2_fp );
 
-  setlocale(LC_NUMERIC, orig_numeric_locale);
+  numeric_locale_leave(prior_locale);
 
   ClearFlag( NEC2_EDIT_SAVE );
 

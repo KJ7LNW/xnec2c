@@ -1090,7 +1090,7 @@ int parse_var(rc_config_vars_t *v, char *line, char *locale)
 	mem_alloc(&format, mreq);
 	snprintf(format, mreq-1, "%s%%n", v->format);
 
-	setlocale(LC_NUMERIC, locale);
+	locale_t prior_locale = numeric_locale_enter(locale);
 
 	if (strcmp(v->format, "%d") == 0)
 		count = sscanf(line, format, (int *)v->vars[0], &check);
@@ -1112,7 +1112,7 @@ int parse_var(rc_config_vars_t *v, char *line, char *locale)
 	else if (strcmp(v->format, "%lf,%lf") == 0)
 		count = sscanf(line, format, (double *)v->vars[0], (double *)v->vars[1], &check);
 
-	setlocale(LC_NUMERIC, orig_numeric_locale);
+	numeric_locale_leave(prior_locale);
 
 	mem_free(&format);
 
@@ -1143,7 +1143,7 @@ int fprint_var(FILE *fp, rc_config_vars_t *v)
 	if (v->vars[0] == NULL && v->vars[1] == NULL)
 		return 0;
 
-	setlocale(LC_NUMERIC, "C");
+	locale_t prior_locale = numeric_locale_enter(FILE_NUMERIC_LOCALE);
 
 	if (strcmp(v->format, "%d") == 0)
 		count = fprintf(fp, v->format, *(int*)v->vars[0]);
@@ -1160,7 +1160,7 @@ int fprint_var(FILE *fp, rc_config_vars_t *v)
 	else if (strcmp(v->format, "%lf,%lf") == 0)
 		count = fprintf(fp, v->format, *(double*)v->vars[0], *(double*)v->vars[1]);
 
-	setlocale(LC_NUMERIC, orig_numeric_locale);
+	numeric_locale_leave(prior_locale);
 
 	return count;
 }
@@ -1618,11 +1618,11 @@ Read_Config( void )
 
 	  // 1. Skip comments.
 	  // 2. Then try in the "C" locale
-	  // 3. Try in the current locale
+	  // 3. Try in the process locale, the one the environment names
 	  // 4. Then try in a known locale with comma for decimals
 	  if (line[0] != '#' &&
-		  !parse_var(v, line, "C") &&
-		  !parse_var(v, line, NULL) &&
+		  !parse_var(v, line, FILE_NUMERIC_LOCALE) &&
+		  !parse_var(v, line, "") &&
 		  !parse_var(v, line, "en_DK")
 		  )
 		  pr_err("%s:%d: parse error (%s): %s \n", rc_config.config_file, lnum, v->desc, line);

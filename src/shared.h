@@ -57,8 +57,6 @@ static inline int rdpat_ehfield_active(void)
 /* Flag to control verify_segments check */
 extern gboolean skip_verify_segments;
 
-extern char *orig_numeric_locale;
-
 /* Editor windows */
 extern GtkWidget
   *wire_editor,     /* Wire designer window  */

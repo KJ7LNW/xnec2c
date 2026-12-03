@@ -707,8 +707,6 @@ engine_buffers_free( void )
   /* child_procs is inherited across fork(); both processes free their copy. */
   child_procs_free();
 
-  mem_free( &orig_numeric_locale );
-
   /* Emit the report now; an empty registry makes any survivor an ownership bug. */
   if( rc_config.mem_report_enabled )
     mem_report("exit");

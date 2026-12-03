@@ -58,8 +58,6 @@ static gint opt_start_optimizer_thread(void)
 
 /*------------------------------------------------------------------------*/
 
-char *orig_numeric_locale = NULL;
-
   int
 main (int argc, char *argv[])
 {
@@ -77,12 +75,9 @@ main (int argc, char *argv[])
   sigemptyset( &sa_new.sa_mask );
   sa_new.sa_flags = 0;
 
-  // Setup locales so we can switch between C and the system locale.
-  // The pointer returned from setlocale() seems to be stack sensitive
-  // so make a copy of it for later:
+  /* Take the locale the environment names; file writers give their own thread
+   * the number format of FILE_NUMERIC_LOCALE through numeric_locale_enter() */
   setlocale(LC_ALL, "");
-  char *l = setlocale(LC_NUMERIC, NULL);
-  orig_numeric_locale = mem_strdup(l);
 
   // Initialize gettext for internationalization
   const char *localedir = getenv("XNEC2C_LOCALEDIR");

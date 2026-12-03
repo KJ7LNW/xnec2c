@@ -975,6 +975,66 @@ double Strtod( char *nptr, char **endptr )
 
 /*------------------------------------------------------------------*/
 
+/**
+ * numeric_locale_enter() - switch the calling thread's numbers to a locale
+ * @name: locale whose number format the thread takes, eg FILE_NUMERIC_LOCALE
+ *
+ * Gives the calling thread alone a locale whose LC_NUMERIC category is @name
+ * and whose other categories copy the process locale, so translated text keeps
+ * its language and every other thread keeps formatting and parsing numbers in
+ * the process locale.  A @name no installed locale carries leaves the thread's
+ * locale unchanged.  Each call pairs with one numeric_locale_leave(); pairs
+ * nest.
+ *
+ * Return: the thread's locale before the switch, for numeric_locale_leave()
+ */
+locale_t numeric_locale_enter( const char *name )
+{
+  locale_t prior = uselocale( (locale_t)0 );
+  locale_t base = duplocale( LC_GLOBAL_LOCALE );
+
+  if( base == (locale_t)0 )
+  {
+    BUG("numeric_locale_enter: duplocale(LC_GLOBAL_LOCALE) for locale %s failed: %s\n",
+        name, strerror(errno));
+    return( prior );
+  }
+
+  locale_t numeric = newlocale( LC_NUMERIC_MASK, name, base );
+  if( numeric != (locale_t)0 )
+    uselocale( numeric );
+  else
+  {
+    /* No installed locale carries name: newlocale() left base to its caller */
+    freelocale( base );
+  }
+
+  return( prior );
+} /* numeric_locale_enter() */
+
+/*------------------------------------------------------------------*/
+
+/**
+ * numeric_locale_leave() - return the calling thread to its locale before numeric_locale_enter()
+ * @prior: the locale the paired numeric_locale_enter() returned
+ *
+ * Restores @prior as the calling thread's locale and frees the locale the
+ * paired numeric_locale_enter() created.
+ */
+void numeric_locale_leave( locale_t prior )
+{
+  locale_t entered = uselocale( prior );
+
+  if( entered != prior )
+    freelocale( entered );
+  else
+  {
+    /* The paired numeric_locale_enter() found no such locale and switched nothing */
+  }
+} /* numeric_locale_leave() */
+
+/*------------------------------------------------------------------*/
+
 /* str_append()
  *
  * Append a and b, store in dst.

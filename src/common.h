@@ -130,6 +130,9 @@ typedef struct Segment
 /* Max length of a line read from input file */
 #define LINE_LEN    512
 
+/* Locale whose number format the deck, configuration and data files take */
+#define FILE_NUMERIC_LOCALE "C"
+
 /* Max length of strings used for creating file names */
 #define FILENAME_LEN    PATH_MAX
 
@@ -2074,6 +2077,8 @@ gboolean freq_sweep_starts_automatically(void);
 void Strlcpy(char *dest, const char *src, size_t n);
 void Strlcat(char *dest, const char *src, size_t n);
 double Strtod(char *nptr, char **endptr);
+locale_t numeric_locale_enter(const char *name);
+void numeric_locale_leave(locale_t prior);
 char *str_append(char *dst, char *a, char *b, size_t n);
 void Get_Dirname(char *fpath, char *dirname, int *fname_idx);
 #if GLIB_VERSION_CUR_STABLE < G_ENCODE_VERSION(2,74)

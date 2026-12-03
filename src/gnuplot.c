@@ -47,7 +47,7 @@ void Save_FreqPlots_Gnuplot_Data(char *filename)
 	// Open gplot file, abort on error 
 	if (!Open_File(&fp, filename, "w"))
 		return;
-	setlocale(LC_NUMERIC, "C");
+	locale_t prior_locale = numeric_locale_enter(FILE_NUMERIC_LOCALE);
 
 	time( &rawtime );
 	info = localtime( &rawtime );
@@ -67,7 +67,7 @@ void Save_FreqPlots_Gnuplot_Data(char *filename)
 
 	fclose(fp);
 
-	setlocale(LC_NUMERIC, orig_numeric_locale);
+	numeric_locale_leave(prior_locale);
 }
 
 
@@ -110,7 +110,7 @@ static void Save_FreqPlots_Touchstone(char *filename, touchstone_type_t type)
 	// Open gplot file, abort on error
 	if (!Open_File(&fp, filename, "w"))
 		return;
-	setlocale(LC_NUMERIC, "C");
+	locale_t prior_locale = numeric_locale_enter(FILE_NUMERIC_LOCALE);
 
 	time( &rawtime );
 	info = localtime( &rawtime );
@@ -133,7 +133,7 @@ static void Save_FreqPlots_Touchstone(char *filename, touchstone_type_t type)
 
 	fclose(fp);
 
-	setlocale(LC_NUMERIC, orig_numeric_locale);
+	numeric_locale_leave(prior_locale);
 }
 
 void Save_FreqPlots_S1P(char *filename)
@@ -225,7 +225,7 @@ Save_RadPattern_Gnuplot_Data( char *filename )
     if( !Open_File(&fp, filename, "w") )
       return;
 
-    setlocale(LC_NUMERIC, "C");
+    locale_t prior_locale = numeric_locale_enter(FILE_NUMERIC_LOCALE);
 
     /* Reference for scale factor used in
      * normalizing field strength values */
@@ -342,6 +342,8 @@ Save_RadPattern_Gnuplot_Data( char *filename )
       } /* for( idx = 0; idx < npts; idx++ ) */
 
     } /* if( draw_poynting_active() ) */
+
+    numeric_locale_leave(prior_locale);
   } /* if( isFlagSet(ENABLE_NEAREH) && NF_FSTEP_AVAILABLE(fstep) ) */
 
   /* Save radiation pattern data if possible */
@@ -366,7 +368,7 @@ Save_RadPattern_Gnuplot_Data( char *filename )
     if( !Open_File(&fp, filename, "w") )
       return;
 
-    setlocale(LC_NUMERIC, "C");
+    locale_t prior_locale = numeric_locale_enter(FILE_NUMERIC_LOCALE);
 
     fprintf( fp, _("# Radiation Pattern\n") );
 
@@ -406,9 +408,9 @@ Save_RadPattern_Gnuplot_Data( char *filename )
       /* Step phi in rads */
       phi += dph;
     } /* for( nph = 0; nph < fpat.nph; nph++ ) */
-  } /* if( isFlagSet(ENABLE_RDPAT) && (calc_data.freq_step >= 0) ) */
 
-  setlocale(LC_NUMERIC, orig_numeric_locale);
+    numeric_locale_leave(prior_locale);
+  } /* if( isFlagSet(ENABLE_RDPAT) && (calc_data.freq_step >= 0) ) */
 
   if( fp != NULL ) fclose(fp);
 } /* Save_RadPattern_Gnuplot_Data() */
@@ -423,7 +425,7 @@ void Save_RadPattern_CSV(char *filename)
 
 	fprintf(fp, "mhz,phi,theta,gain_total,gain_horiz,gain_vert,gain_rhcp,gain_lhcp\n");
 
-	setlocale(LC_NUMERIC, "C");
+	locale_t prior_locale = numeric_locale_enter(FILE_NUMERIC_LOCALE);
 	// Distance of rdpattern point nearest to xyz origin
 	// Convert radiation pattern values to points in 3 d space in x, y, z axis
 
@@ -476,7 +478,7 @@ void Save_RadPattern_CSV(char *filename)
 	} // if( isFlagSet(ENABLE_RDPAT) && (calc_data.freq_step >= 0) )
 	g_rec_mutex_unlock(&freq_data_lock);
 
-	setlocale(LC_NUMERIC, orig_numeric_locale);
+	numeric_locale_leave(prior_locale);
 
 	fclose(fp);
 }
@@ -495,7 +497,7 @@ Save_Struct_Gnuplot_Data( char *filename )
   /* Open gplot file, abort on error */
   if( !Open_File(&fp, filename, "w") )
     return;
-  setlocale(LC_NUMERIC, "C");
+  locale_t prior_locale = numeric_locale_enter(FILE_NUMERIC_LOCALE);
 
   /* Output if patch segs and the loaded model is ready */
   if( data.m && input_model_ready() )
@@ -565,7 +567,7 @@ Save_Struct_Gnuplot_Data( char *filename )
     } /* for( idx = 1; idx < data.n; idx++ ) */
   } /* if( data.n && input_model_ready() ) */
 
-  setlocale(LC_NUMERIC, orig_numeric_locale);
+  numeric_locale_leave(prior_locale);
   fclose( fp );
 
   pr_notice("View with: gnuplot -e \"set terminal qt; splot '%s' with lines; pause mouse close\"\n", filename);
@@ -591,7 +593,7 @@ void Save_Currents_CSV(char *filename)
 	if (!Open_File(&fp, filename, "w"))
 		return;
 
-	setlocale(LC_NUMERIC, "C");
+	locale_t prior_locale = numeric_locale_enter(FILE_NUMERIC_LOCALE);
 
 	fprintf(fp, "mhz,seg,tag,"
 		"current_real,current_imag,current_mag,"  // Current in Amperes
@@ -628,7 +630,7 @@ void Save_Currents_CSV(char *filename)
 			data.segments[idx].z2);
 	}
 
-	setlocale(LC_NUMERIC, orig_numeric_locale);
+	numeric_locale_leave(prior_locale);
 	fclose(fp);
 }
 
@@ -664,7 +666,7 @@ void Save_Patch_Currents_CSV(char *filename)
 	if (!Open_File(&fp, filename, "w"))
 		return;
 
-	setlocale(LC_NUMERIC, "C");
+	locale_t prior_locale = numeric_locale_enter(FILE_NUMERIC_LOCALE);
 
 	fprintf(fp, "mhz,patch,area,"
 		"px,py,pz,"
@@ -707,6 +709,6 @@ void Save_Patch_Currents_CSV(char *filename)
 			cabs(ct2));
 	}
 
-	setlocale(LC_NUMERIC, orig_numeric_locale);
+	numeric_locale_leave(prior_locale);
 	fclose(fp);
 }

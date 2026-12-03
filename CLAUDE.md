@@ -11,6 +11,7 @@
 	- resources/xnec2c.glade
 - Hint hot-path branches with `likely()` / `unlikely()`.
 - never run `make check` unless you changed a test
+- Translation catalog refreshes, eg `make po-refresh`, lie out of scope; run none.
 - Do not build the program, unless I tell you to do that.
   - If I do authorize you to build, do not pass CPU parallel flags, those are already defined in my profile via MAKEFLAGS. 
 - Do not invoke tests or check commands unless instructed. 

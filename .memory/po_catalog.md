@@ -1,6 +1,6 @@
 # PO catalog tooling
 
-Apply each line when changing xgettext flags or keywords, refreshing catalogs, or running format gates.
+Apply each line when changing xgettext flags or keywords or running format gates.
 
 ## User-given
 
@@ -17,5 +17,4 @@ Apply each line when changing xgettext flags or keywords, refreshing catalogs, o
 - Extract templates with their charset header.
 - Compare template statistics only against a template holding the theme descriptions.
 - One classifier owns po entry state classification, `exempt` included; the po scripts filter its records by state.
-- Refresh catalogs through `make -s po-refresh`.
-- While new source files are untracked, build with `make -s -o potfiles-sync` and refresh with `make -s -o check-potfiles-list po-refresh`, since `potfiles-sync` rewrites `po/POTFILES.in` from tracked files; commit the new files together with `po/POTFILES.in`.
+- While new source files are untracked, build with `make -s -o potfiles-sync`, since `potfiles-sync` rewrites `po/POTFILES.in` from tracked files; commit the new files together with `po/POTFILES.in`.

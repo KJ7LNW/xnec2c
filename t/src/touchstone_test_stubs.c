@@ -15,8 +15,6 @@
 
 #include "touchstone_test_stubs.h"
 
-char *orig_numeric_locale = NULL;
-
 double stub_viewer_gain_dbi = 0.0;
 int stub_pattern_cell_calls = 0;
 
@@ -33,6 +31,21 @@ void
 SetFlag(unsigned long long int flag)
 {
 	stub_flags |= flag;
+}
+
+/* The test process keeps the C locale, whose number format FILE_NUMERIC_LOCALE
+ * names, so the thread switch utils.c makes for file writers changes nothing. */
+locale_t
+numeric_locale_enter(const char *name)
+{
+	(void)name;
+	return uselocale((locale_t)0);
+}
+
+void
+numeric_locale_leave(locale_t prior)
+{
+	(void)prior;
 }
 
 /* The single-cell test pattern samples no rear azimuth, so front-to-back

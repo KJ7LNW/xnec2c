@@ -906,7 +906,7 @@ void meas_format(measurement_t *m, const char *format, char *out, int outlen)
 {
 	char *o;
 	const char *p, *name;
-	setlocale(LC_NUMERIC, "C");
+	locale_t prior_locale = numeric_locale_enter(FILE_NUMERIC_LOCALE);
 
 	o = out;
 	name = NULL;
@@ -945,7 +945,7 @@ void meas_format(measurement_t *m, const char *format, char *out, int outlen)
 		}
 	}
 
-	setlocale(LC_NUMERIC, orig_numeric_locale);
+	numeric_locale_leave(prior_locale);
 }
 
 int meas_write_format(measurement_t *m, const char *format, FILE *fp)
@@ -1007,7 +1007,7 @@ void meas_write_data_enc(FILE *fp, char *delim, char *left, char *right)
 {
 	measurement_t meas;
 	int i, idx;
-	setlocale(LC_NUMERIC, "C");
+	locale_t prior_locale = numeric_locale_enter(FILE_NUMERIC_LOCALE);
 
 	if (left == NULL) left = "";
 	if (right == NULL) right = "";
@@ -1024,7 +1024,7 @@ void meas_write_data_enc(FILE *fp, char *delim, char *left, char *right)
 		fprintf(fp, "\n");
 	}
 
-	setlocale(LC_NUMERIC, orig_numeric_locale);
+	numeric_locale_leave(prior_locale);
 }
 
 void meas_write_data(FILE *fp, char *delim)
