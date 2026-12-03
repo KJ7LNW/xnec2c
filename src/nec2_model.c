@@ -22,6 +22,10 @@
 #include "input.h"
 #include "expr_edit.h"
 #include "deck/deck_problem_ui.h"
+#include "optimizers/opt_session.h"
+
+/* Idle source of the queued save and apply of committed edits; 0 while none waits */
+static guint nec2_editor_apply_source;
 
 /*------------------------------------------------------------------------*/
 
@@ -941,7 +945,7 @@ cell_edited_callback(
     }
   }
 
-  SetFlag( NEC2_EDIT_SAVE );
+  nec2_editor_mark_dirty();
 
 } /* cell_edited_callback() */
 
@@ -1153,5 +1157,65 @@ nec2_editor_save_apply( char *path )
 
   return( saved );
 } /* nec2_editor_save_apply() */
+
+/*------------------------------------------------------------------------*/
+
+/**
+ * nec2_editor_apply_due() - tell whether the NEC2 editor's unsaved edits apply now
+ *
+ * Edits apply from an open editor whose Apply box is checked, to a deck holding
+ * a path, while no load, quit or SY optimizer run owns the deck.
+ *
+ * Return: TRUE when the edits save and reload now
+ */
+  static gboolean
+nec2_editor_apply_due( void )
+{
+  return( (nec2_edit_window != NULL) && isFlagSet(NEC2_EDIT_SAVE) &&
+      Nec2_Apply_Checkbutton() && (strlen(rc_config.input_file) > 0) &&
+      isFlagClear(MAIN_QUIT) && isFlagClear(INPUT_PENDING) &&
+      !opt_is_running() );
+} /* nec2_editor_apply_due() */
+
+/*------------------------------------------------------------------------*/
+
+/**
+ * nec2_editor_apply_idle() - save the NEC2 editor's committed edits and load the
+ * model from the saved deck
+ * @_data: unused; the queued apply carries no data
+ *
+ * A save that fails keeps the edits unsaved, and Open_File() reports the
+ * failure.
+ */
+  static void
+nec2_editor_apply_idle( gpointer _data )
+{
+  nec2_editor_apply_source = 0;
+
+  if( nec2_editor_apply_due() )
+    nec2_editor_save_apply( rc_config.input_file );
+  else
+  {
+    /* The edits wait unsaved for Save, or for an edit queuing the next apply */
+  }
+} /* nec2_editor_apply_idle() */
+
+/*------------------------------------------------------------------------*/
+
+/**
+ * nec2_editor_mark_dirty() - mark the NEC2 editor's deck unsaved after a
+ * committed edit, and queue the save and apply of its edits
+ *
+ * Edits committed before the queued apply runs share one save and reload.
+ */
+  void
+nec2_editor_mark_dirty( void )
+{
+  SetFlag( NEC2_EDIT_SAVE );
+
+  /* Queue the apply after the newest edit, replacing an apply still waiting */
+  g_clear_handle_id( &nec2_editor_apply_source, g_source_remove );
+  nec2_editor_apply_source = g_idle_add_once( nec2_editor_apply_idle, NULL );
+} /* nec2_editor_mark_dirty() */
 
 /*------------------------------------------------------------------------*/

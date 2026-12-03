@@ -500,22 +500,6 @@ card_editor_marks_clear( GtkWidget **window )
 }
 
 /**
- * open_card_editors_marks_clear() - clear the marks of every field each open
- * card editor shows
- */
-static void
-open_card_editors_marks_clear( void )
-{
-  const card_field_widgets_t *row;
-
-  for( row = card_field_widgets; row->mnemonic != NULL; row++ )
-  {
-    if( *row->window == NULL ) continue;
-    card_row_marks_clear( row );
-  }
-}
-
-/**
  * field_problems_hold() - add a problem to those naming its card field
  * @held: the problems already naming the field
  * @problem: problem naming the field
@@ -912,8 +896,8 @@ deck_problem_ui_marks_clear( const char *mnemonic )
  * window's indicator, the NEC2 editor's pane and its card list row colors
  *
  * The indicator shows from the first load on, so its zero counts report a
- * clean deck.  Open card editors lose their marks, which showed the problems
- * of the load this one replaced.
+ * clean deck.  Open card editors keep their marks, which describe the values
+ * each editor shows; an editor's opening, Apply or New marks it anew.
  */
 void
 deck_problem_ui_refresh( void )
@@ -923,7 +907,6 @@ deck_problem_ui_refresh( void )
   problem_count_show( list, DECK_ERROR, "main_problem_error_label" );
   problem_count_show( list, DECK_WARNING, "main_problem_warning_label" );
   gtk_widget_show( Builder_Get_Object(main_window_builder, "main_problem_button") );
-  open_card_editors_marks_clear();
 
   if( nec2_edit_window != NULL )
   {
