@@ -342,6 +342,25 @@ geometry_row_insert_missing( GtkTreeIter *iter, const gchar *name )
 
 /*------------------------------------------------------------------------*/
 
+/**
+ * geometry_exprs_clear() - empty the field expressions a geometry card
+ * editor shows and writes for its card's row
+ *
+ * A card that gains its row on Apply holds no expressions, while the
+ * expression arrays still hold those of the last row Get_Geometry_Data()
+ * read.
+ */
+
+  static void
+geometry_exprs_clear( void )
+{
+  memset( geom_edit_iexprs, 0, sizeof(geom_edit_iexprs) );
+  memset( geom_edit_fexprs, 0, sizeof(geom_edit_fexprs) );
+
+} /* geometry_exprs_clear() */
+
+/*------------------------------------------------------------------------*/
+
 /* Set_Wire_Conductivity()
  *
  * Sets the wire conductivity specified in a geometry editor
@@ -610,7 +629,9 @@ Wire_Editor( int action )
       Remove_Row( geom_store, &iter_gc );
     else
     {
-      /* A tapered wire keeps the GC row its write accepted */
+      /* Keep the GC row the write accepted, with the GW row directly ahead
+       * of it; a GW row inserted after a GC card lacking one moves there */
+      gtk_list_store_move_before( geom_store, &iter_gw, &iter_gc );
     }
 
     if( action == EDITOR_OK ) taper = FALSE;
@@ -703,8 +724,17 @@ Wire_Editor( int action )
             Stop( ERR_OK, _("GC card preceded by GW card\n"
                   "with non-zero wire radius") );
 
-        } /* if( strcmp(name, "GC") == 0 ) */
-        else Stop( ERR_OK, _("No GW card before GC card") );
+        } /* if( Check_Card_Name(geom_store, &iter_gw, PREVIOUS, "GW") ) */
+        else
+        {
+          /* The row Check_Card_Name reached belongs to another card, so the
+           * GC card's tapered wire gains its own GW row on Apply, of zero
+           * radius and holding no expressions */
+          card_row_forget( &iter_gw );
+          geometry_exprs_clear();
+          fv[WIRE_DIA] = 0.0;
+          Stop( ERR_OK, _("No GW card before GC card") );
+        }
       }
       else /*** Editing a GW card ***/
       {
@@ -730,8 +760,10 @@ Wire_Editor( int action )
           }
           else
           {
-            /* The row Check_Card_Name reached belongs to another card */
+            /* The row Check_Card_Name reached belongs to another card, and a
+             * wire owning no GC row shows no taper */
             card_row_forget( &iter_gc );
+            taper = FALSE;
             Stop( ERR_OK, _("No GC card after a GW card\n"
                   "with a zero wire radius") );
           }
@@ -1131,7 +1163,10 @@ Patch_Editor( int action )
       Remove_Row( geom_store, &iter_sc );
     else
     {
-      /* A non-arbitrary patch keeps the SC row its write accepted */
+      /* Keep the SC row the write accepted, with the SP or SM row directly
+       * ahead of it; an SP row inserted after an SC card lacking one moves
+       * there */
+      gtk_list_store_move_before( geom_store, &iter_sp, &iter_sc );
     }
 
     save_data = FALSE;
@@ -1187,7 +1222,15 @@ Patch_Editor( int action )
             Get_Geometry_Data( geom_store, &iter_sp, iv, fv );
             ptype = PATCH_SURF;
           }
-          else Stop( ERR_OK, _("No SP or SM card before SC card") );
+          else
+          {
+            /* The row Check_Card_Name reached belongs to another card, so the
+             * SC card's patch gains its own SP row on Apply, of the first
+             * patch type an SC card continues */
+            card_row_forget( &iter_sp );
+            ptype = PATCH_RECT;
+            Stop( ERR_OK, _("No SP or SM card before SC card") );
+          }
         }
       } /* if( strcmp(name, "SC") == 0 ) */
       else /*** Editing an SP|SM card ***/
@@ -1247,10 +1290,19 @@ Patch_Editor( int action )
 
       /* Re-read expression arrays from correct iters after multiple
        * Get_Geometry_Data calls that overwrite module statics. */
-      expr_edit_read_exprs(geom_store, &iter_sp,
-          GEOM_COL_EI1, geom_edit_iexprs, 2);
-      expr_edit_read_exprs(geom_store, &iter_sp,
-          GEOM_COL_EF1, geom_edit_fexprs, 7);
+      if( gtk_list_store_iter_is_valid(geom_store, &iter_sp) )
+      {
+        expr_edit_read_exprs(geom_store, &iter_sp,
+            GEOM_COL_EI1, geom_edit_iexprs, 2);
+        expr_edit_read_exprs(geom_store, &iter_sp,
+            GEOM_COL_EF1, geom_edit_fexprs, 7);
+      }
+      else
+      {
+        /* The SP row an SC card lacking one gains on Apply holds no
+         * expressions */
+        geometry_exprs_clear();
+      }
       if( gtk_list_store_iter_is_valid(geom_store, &iter_sc) )
         expr_edit_read_exprs(geom_store, &iter_sc,
             GEOM_COL_EF1, patch_sc_fexprs, 7);
