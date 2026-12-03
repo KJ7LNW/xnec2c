@@ -116,21 +116,36 @@ Get_Command_Data(
 
 /* Set_Command_Data()
  *
- * Sets data into a command row.  Preserves existing shadow expression
- * columns so that expressions loaded from file are not discarded when
- * the card editor writes back unchanged fields.
+ * Sets data into a command row once the card's checks find no error in
+ * it; the card editor's fields show what the checks found.  Preserves
+ * existing shadow expression columns so that expressions loaded from file
+ * are not discarded when the card editor writes back unchanged fields.
+ * Returns TRUE when the row took the data.
  */
 
-  static void
+  static gboolean
 Set_Command_Data(
     GtkListStore *store,
     GtkTreeIter *iter,
     int *iv, double *fv )
 {
+  deck_card_fields_t fields =
+  {
+    .iv = { iv[0], iv[1], iv[2], iv[3] },
+    .fv = { fv[0], fv[1], fv[2], fv[3], fv[4], fv[5] }
+  };
+  gboolean written = FALSE;
   gint idc;
 
-  /* Format and set editor data to treeview (I1-I4 & F1-F6) */
+  /* Check the card the editor writes before it reaches the row */
   if( gtk_list_store_iter_is_valid(store, iter) )
+    written = deck_problem_ui_check_row( DECK_SECTION_COMMAND,
+        GTK_TREE_MODEL(store), iter, fields );
+  else Stop( ERR_OK, _("Set_Command_Data(): Error writing row data\n"
+        "Please re-select row") );
+
+  /* Format and set editor data to treeview (I1-I4 & F1-F6) */
+  if( written )
   {
     for( idc = CMND_COL_I1; idc <= CMND_COL_I4; idc++ )
     {
@@ -152,11 +167,15 @@ Set_Command_Data(
 
     /* The fields now hold the card, replacing an unreadable card's raw text */
     gtk_list_store_set( store, iter, CMND_COL_RAW, "", -1 );
-  }
-  else Stop( ERR_OK, _("Set_Command_Data(): Error writing row data\n"
-        "Please re-select row") );
 
-  SetFlag( NEC2_EDIT_SAVE );
+    SetFlag( NEC2_EDIT_SAVE );
+  }
+  else
+  {
+    /* An invalid row, or a card holding an error, keeps the row as it was */
+  }
+
+  return( written );
 
 } /* Set_Command_Data() */
 
