@@ -499,17 +499,10 @@ Filechooser_Response(
       if( (str == NULL) || (str[4] != '\0') )
         Strlcat( filename, ".nec", sizeof(filename) );
 
-      /* Use new file name as input file once the deck is written to it; a
+      /* The deck written to the new file name becomes the input file; a
        * failed save keeps the edits, dropping what awaits the save */
-      if( Save_Nec2_Input_File(nec2_edit_window, filename) )
-      {
-        Strlcpy( rc_config.input_file, filename, sizeof(rc_config.input_file) );
-
-        /* Re-open NEC2 input file */
-        if( Nec2_Apply_Checkbutton() && isFlagClear(MAIN_QUIT) )
-          input_reload_now();
-      }
-      else nec2_save_prompt_drop();
+      if( !nec2_editor_save_apply(filename) )
+        nec2_save_prompt_drop();
     }
     else if( isFlagSet(OPEN_INPUT) )
     {

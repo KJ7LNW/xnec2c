@@ -1874,10 +1874,8 @@ on_nec2_save_clicked(
     return;
   }
 
-  /* Save NEC2 editor data, then reload the model from the deck it wrote */
-  if( Save_Nec2_Input_File(nec2_edit_window, rc_config.input_file) &&
-      Nec2_Apply_Checkbutton() )
-    input_reload_now();
+  /* Save NEC2 editor data and apply the deck it wrote */
+  nec2_editor_save_apply( rc_config.input_file );
 }
 
 
@@ -1952,16 +1950,12 @@ on_nec2_save_dialog_response(
           "*.nec", NULL, "untitled.nec", rc_config.working_dir );
       return;
     }
-    else if( !Save_Nec2_Input_File(nec2_edit_window, rc_config.input_file) )
+    else if( !nec2_editor_save_apply(rc_config.input_file) )
     {
       /* A failed save to the open input file keeps the edits */
       nec2_save_prompt_drop();
       return;
     }
-
-    /* Re-open NEC2 input file */
-    if( Nec2_Apply_Checkbutton() && isFlagClear(MAIN_QUIT) )
-      input_reload_now();
 
     /* Open file chooser if user requested an input file to be opened */
     if( isFlagSet(OPEN_INPUT) )

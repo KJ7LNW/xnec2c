@@ -1976,6 +1976,7 @@ void Zero_Store(GtkListStore *store, GtkTreeIter *iter, int ncols, int start_idx
 void Nec2_Input_File_Treeview(int action);
 void cell_edited_callback(GtkCellRendererText *cell, gchar *path, gchar *new_text, gpointer user_data);
 gboolean Save_Nec2_Input_File(GtkWidget *treeview_window, char *nec2_file);
+gboolean nec2_editor_save_apply(char *path);
 /* network.c */
 void netwk(complex double *cmx, int *ip, complex double *einc);
 void load(int *ldtyp, int *ldtag, int *ldtagf, int *ldtagt, double *zlr, double *zli, double *zlc);

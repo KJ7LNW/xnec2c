@@ -1123,3 +1123,35 @@ Save_Nec2_Input_File( GtkWidget *treeview_window, char *nec2_file )
 } /* Save_Nec2_Input_File() */
 
 /*------------------------------------------------------------------------*/
+
+/**
+ * nec2_editor_save_apply() - save the NEC2 editor's deck and load the model from it
+ * @path: deck file to write; once written it becomes the session's input file
+ *
+ * Reloads the model from the written deck when the NEC2 editor's Apply box is
+ * checked and no quit is pending. A deck that cannot be written leaves the
+ * input file and the loaded model as they were; each caller decides what a
+ * failed save drops.
+ *
+ * Return: TRUE once the deck file is written
+ */
+  gboolean
+nec2_editor_save_apply( char *path )
+{
+  gboolean saved = Save_Nec2_Input_File( nec2_edit_window, path );
+
+  if( saved )
+  {
+    /* Strlcpy copies byte by byte, so a path naming the input file itself
+     * copies onto itself unchanged */
+    Strlcpy( rc_config.input_file, path, sizeof(rc_config.input_file) );
+
+    /* Load the written deck unless Apply is unchecked or a quit is pending */
+    if( Nec2_Apply_Checkbutton() && isFlagClear(MAIN_QUIT) )
+      input_reload_now();
+  }
+
+  return( saved );
+} /* nec2_editor_save_apply() */
+
+/*------------------------------------------------------------------------*/
