@@ -3,10 +3,11 @@
  * problem indicator
  *
  * Both show the problem list of the current deck load, as an IDE's problems
- * panel and status bar counts show a build's diagnostics; activating a pane
- * row selects its card's row in the card lists and opens its card editor.
- * Card list rows take the system theme color of their card's most severe
- * problem as their background.
+ * panel and status bar counts show a build's diagnostics.  A click on a pane
+ * row selects its card's row in the card lists, activating the row opens the
+ * card's editor, and selecting a card row no problem names clears the pane's
+ * selection.  Card list rows take the system theme color of their card's most
+ * severe problem as their background.
  */
 
 #include <string.h>
@@ -631,6 +632,43 @@ card_list_section( GtkTreeView *view )
 }
 
 /**
+ * card_row_most_severe_problem() - find the most severe problem naming a card
+ * list row
+ * @list: problem list read
+ * @section: the row's deck section
+ * @row: 0-based row
+ *
+ * Return: the first of the row's most severe problems, NULL for a row no
+ * problem names
+ */
+static const deck_problem_t *
+card_row_most_severe_problem( const deck_problems_t *list,
+    deck_section_t section, int row )
+{
+  const deck_problem_t *found = NULL;
+  int idx;
+
+  for( idx = 0; idx < mem_array_count(list->items); idx++ )
+  {
+    const deck_problem_t *problem = &list->items[idx];
+
+    if( (problem->card.section != section) || (problem->card.row != row) )
+      continue;
+
+    /* Keep the most severe problem, deck_severity_t running least severe
+     * first */
+    if( (found == NULL) || (problem->severity > found->severity) )
+      found = problem;
+    else
+    {
+      /* An earlier problem of the row is at least as severe */
+    }
+  }
+
+  return( found );
+}
+
+/**
  * card_row_color() - name the system theme color painting a card list row
  * @list: problem list read
  * @section: the row's deck section
@@ -642,29 +680,12 @@ card_list_section( GtkTreeView *view )
 static const char *
 card_row_color( const deck_problems_t *list, deck_section_t section, int row )
 {
-  deck_severity_t severity = DECK_INFO;
-  gboolean named = FALSE;
+  const deck_problem_t *problem =
+    card_row_most_severe_problem( list, section, row );
   const char *color = NULL;
-  int idx;
 
-  for( idx = 0; idx < mem_array_count(list->items); idx++ )
-  {
-    const deck_problem_t *problem = &list->items[idx];
-
-    if( (problem->card.section != section) || (problem->card.row != row) )
-      continue;
-
-    /* Keep the most severe problem's severity, deck_severity_t running least
-     * severe first */
-    if( named )
-      severity = MAX( severity, problem->severity );
-    else
-      severity = problem->severity;
-    named = TRUE;
-  }
-
-  if( named )
-    color = severity_row_color[severity];
+  if( problem != NULL )
+    color = severity_row_color[problem->severity];
   else
   {
     /* No problem names the row */
@@ -836,25 +857,47 @@ deck_problem_ui_refresh( void )
 }
 
 /**
- * problem_card_reveal() - select a card's row, scroll it into view and open
- * its card editor
+ * event_selects_row() - tell whether a tree view's input event can select
+ * another row
+ * @event: event the tree view handled
+ *
+ * A primary button press selects the row it lands on, and a key press can
+ * move the selection, eg an arrow key; no other event selects a row.
+ *
+ * Return: TRUE for a primary button press or a key press, FALSE otherwise
+ */
+static gboolean
+event_selects_row( const GdkEvent *event )
+{
+  return( ((event->type == GDK_BUTTON_PRESS) &&
+        (event->button.button == GDK_BUTTON_PRIMARY)) ||
+      (event->type == GDK_KEY_PRESS) );
+}
+
+/**
+ * problem_card_reveal() - select a card's row, put its card list's cursor on
+ * it and scroll it into view
  * @view: NEC2 editor card list holding the row
  * @row: 0-based row
+ *
+ * Return: TRUE when the card list holds the row, FALSE otherwise
  */
-static void
+static gboolean
 problem_card_reveal( GtkTreeView *view, int row )
 {
   GtkTreePath *path = gtk_tree_path_new_from_indices( row, -1 );
   GtkTreeIter iter;
+  gboolean held =
+    gtk_tree_model_get_iter( gtk_tree_view_get_model(view), &iter, path );
 
   /* Reveal only a row the card list still holds, since removing rows after
-   * the load leaves a problem naming a row the list lacks */
-  if( gtk_tree_model_get_iter(gtk_tree_view_get_model(view), &iter, path) )
+   * the load leaves a problem naming a row the list lacks; the cursor lets
+   * the arrow keys move on from the revealed row */
+  if( held )
   {
-    gtk_tree_selection_select_iter( gtk_tree_view_get_selection(view), &iter );
+    gtk_tree_view_set_cursor( view, path, NULL, FALSE );
     gtk_tree_view_scroll_to_cell( view, path, NULL, FALSE, 0.0f, 0.0f );
     selected_treeview = view;
-    open_card_editor( view );
   }
   else
   {
@@ -862,23 +905,135 @@ problem_card_reveal( GtkTreeView *view, int row )
   }
 
   gtk_tree_path_free( path );
+
+  return( held );
 }
 
 /**
- * on_nec2_problem_treeview_row_activated() - go to the card a problem pane
- * row names
+ * problem_row_reveal() - reveal the card row a problem pane row names
+ * @model: the problem pane's store
+ * @iter: the problem's pane row
+ *
+ * Return: the card list revealing the row, NULL when the problem names no
+ * card or its card list lacks the row
+ */
+static GtkTreeView *
+problem_row_reveal( GtkTreeModel *model, GtkTreeIter *iter )
+{
+  problem_keys_t keys = problem_keys_read( model, iter );
+  GtkTreeView *revealed = NULL;
+
+  /* Reveal the card's row, unless the problem names no card */
+  if( (keys.section != DECK_SECTION_NONE) &&
+      problem_card_reveal(*section_lists[keys.section].view, keys.row) )
+    revealed = *section_lists[keys.section].view;
+  else
+  {
+    /* No card row exists to select */
+  }
+
+  return( revealed );
+}
+
+/**
+ * on_nec2_problem_treeview_event_after() - reveal the card row of the problem
+ * a click or key press selected in the problem pane
+ * @widget: the problem pane
+ * @event: event the pane handled
+ * @_data: unused; the selected pane row names the card
+ *
+ * Revealing opens no card editor, so one click goes to the card's row; a
+ * double click reveals at its first press, and its activation opens the
+ * editor.
+ */
+void
+on_nec2_problem_treeview_event_after( GtkWidget *widget, GdkEvent *event,
+    gpointer _data )
+{
+  GtkTreeModel *model;
+  GtkTreeIter iter;
+
+  /* Most events are pointer motion, which selects no row */
+  if( likely(!event_selects_row(event)) )
+    return;
+
+  if( gtk_tree_selection_get_selected(
+        gtk_tree_view_get_selection(GTK_TREE_VIEW(widget)), &model, &iter) )
+    problem_row_reveal( model, &iter );
+  else
+  {
+    /* The input left no problem selected, eg a key press in an empty pane */
+  }
+}
+
+/**
+ * on_nec2_card_treeview_event_after() - clear the problem pane's selection
+ * once a click or key press selects a card row no listed problem names
+ * @widget: NEC2 editor card list
+ * @event: event the card list handled
+ * @_data: unused; the list's section and selected row name the card
+ *
+ * A card row holding a problem leaves the pane's selection standing.  Rows
+ * the program selects raise no event, so a pane click's reveal clears
+ * nothing.
+ */
+void
+on_nec2_card_treeview_event_after( GtkWidget *widget, GdkEvent *event,
+    gpointer _data )
+{
+  GtkTreeView *view = GTK_TREE_VIEW( widget );
+  deck_section_t section = card_list_section( view );
+  const deck_problem_t *problem;
+  GtkTreeModel *model;
+  GtkTreeIter iter;
+  GtkTreePath *path;
+
+  /* Most events are pointer motion, which selects no row */
+  if( likely(!event_selects_row(event)) )
+    return;
+
+  if( section == DECK_SECTION_NONE )
+  {
+    BUG( "card row selected in a list holding no deck section\n" );
+    return;
+  }
+
+  /* An input leaving no card row selected selects no clean row */
+  if( !gtk_tree_selection_get_selected(
+        gtk_tree_view_get_selection(view), &model, &iter) )
+    return;
+
+  path = gtk_tree_model_get_path( model, &iter );
+  problem = card_row_most_severe_problem( deck_load_problems(), section,
+      gtk_tree_path_get_indices(path)[0] );
+  gtk_tree_path_free( path );
+
+  if( problem == NULL )
+    gtk_tree_selection_unselect_all(
+        gtk_tree_view_get_selection(problem_pane_view()) );
+  else
+  {
+    /* The selected card holds a problem the pane can show */
+  }
+}
+
+/**
+ * on_nec2_problem_treeview_row_activated() - open the card editor of the card
+ * a problem pane row names
  * @view: the problem pane
  * @path: activated row
  * @_column: unused; every column of a row names the same problem
  * @_data: unused; the row holds the card it names
+ *
+ * The card's row is revealed first, as one click reveals it.
  */
 void
 on_nec2_problem_treeview_row_activated( GtkTreeView *view, GtkTreePath *path,
     GtkTreeViewColumn *_column, gpointer _data )
 {
   GtkTreeModel *model = gtk_tree_view_get_model( view );
+  GtkTreeView *card_list;
   GtkTreeIter iter;
-  problem_keys_t keys;
 
   if( !gtk_tree_model_get_iter(model, &iter, path) )
   {
@@ -886,11 +1041,11 @@ on_nec2_problem_treeview_row_activated( GtkTreeView *view, GtkTreePath *path,
     return;
   }
 
-  keys = problem_keys_read( model, &iter );
+  card_list = problem_row_reveal( model, &iter );
 
-  /* Reveal the card's row, unless the problem names no card */
-  if( keys.section != DECK_SECTION_NONE )
-    problem_card_reveal( *section_lists[keys.section].view, keys.row );
+  /* Open the revealed card's editor */
+  if( card_list != NULL )
+    open_card_editor( card_list );
   else
   {
     /* No card row exists to select, so no card editor opens */
