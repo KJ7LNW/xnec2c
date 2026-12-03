@@ -1073,22 +1073,34 @@ Save_Treeview_Data( GtkTreeView *tree_view, int ncols, FILE *nec2_fp )
 
 /*------------------------------------------------------------------------*/
 
-/* Save_Nec2_Input_File()
+/**
+ * Save_Nec2_Input_File() - write the NEC2 editor's card lists to a deck file
+ * @treeview_window: unread; the card lists belong to nec2_edit_window
+ * @nec2_file: path of the deck file to write
  *
- * Saves the data in a NEC2 input treeview to a given filename
+ * Ends the NEC2 save request whether or not the file is written, and marks the
+ * editor saved once it is.
+ *
+ * Return: TRUE once the deck file is written; FALSE when the editor is closed,
+ * the path is empty or the file cannot be opened
  */
-  void
+  gboolean
 Save_Nec2_Input_File( GtkWidget *treeview_window, char *nec2_file )
 {
   FILE *nec2_fp = NULL;
 
-  setlocale(LC_NUMERIC, "C");
+  /* The save request ends here, written or not */
+  ClearFlag( NEC2_SAVE );
+
   /* Abort if editor window is not opened */
-  if( nec2_edit_window == NULL ) return;
+  if( nec2_edit_window == NULL ) return( FALSE );
 
   /* Open NEC2 input file for writing */
-  if( strlen(nec2_file) == 0 ) return;
-  if( !Open_File(&nec2_fp, nec2_file, "w") ) return;
+  if( strlen(nec2_file) == 0 ) return( FALSE );
+  if( !Open_File(&nec2_fp, nec2_file, "w") ) return( FALSE );
+
+  /* Write numbers with the decimal point the deck format requires */
+  setlocale(LC_NUMERIC, "C");
 
   /* Save comments to file */
   Save_Treeview_Data( cmnt_treeview, CMNT_NUM_COLS, nec2_fp );
@@ -1104,10 +1116,10 @@ Save_Nec2_Input_File( GtkWidget *treeview_window, char *nec2_file )
 
   setlocale(LC_NUMERIC, orig_numeric_locale);
 
-  ClearFlag( NEC2_SAVE );
   ClearFlag( NEC2_EDIT_SAVE );
 
   canvas_queue_redraw(CANVAS_STRUCTURE, TRUE);
+  return( TRUE );
 } /* Save_Nec2_Input_File() */
 
 /*------------------------------------------------------------------------*/

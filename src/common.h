@@ -1462,6 +1462,7 @@ GtkWidget *Open_Filechooser(GtkFileChooserAction action, char *pattern, char *pr
 void Filechooser_Response(GtkDialog *dialog, gint response_id, int saveas_width, int saveas_height);
 void Open_Nec2_Editor(int action);
 gboolean Nec2_Apply_Checkbutton(void);
+void nec2_save_prompt_drop(void);
 void Gtk_Quit(void);
 /* Exit-cleanup orchestration: named by-owner teardown invoked once after the
  * event loop stops, before mem_report. */
@@ -1974,7 +1975,7 @@ void solves(complex double *a, int *ip, complex double *b, int neq, int nrh, int
 void Zero_Store(GtkListStore *store, GtkTreeIter *iter, int ncols, int start_idx, int stop_idx);
 void Nec2_Input_File_Treeview(int action);
 void cell_edited_callback(GtkCellRendererText *cell, gchar *path, gchar *new_text, gpointer user_data);
-void Save_Nec2_Input_File(GtkWidget *treeview_window, char *nec2_file);
+gboolean Save_Nec2_Input_File(GtkWidget *treeview_window, char *nec2_file);
 /* network.c */
 void netwk(complex double *cmx, int *ip, complex double *einc);
 void load(int *ldtyp, int *ldtag, int *ldtagf, int *ldtagt, double *zlr, double *zli, double *zlc);

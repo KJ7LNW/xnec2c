@@ -105,6 +105,22 @@ Nec2_Edit_Save( void )
 
 /*-----------------------------------------------------------------------*/
 
+/**
+ * nec2_save_prompt_drop() - drop what awaits a NEC2 editor save that failed
+ *
+ * Clears the file open, new project and quit requests and the window close
+ * that run once a save answering the unsaved-data prompt completes, so a save
+ * that failed leaves the session and the editor's edits as they were.
+ */
+  void
+nec2_save_prompt_drop( void )
+{
+  ClearFlag( OPEN_INPUT | OPEN_NEW_NEC2 | MAIN_QUIT );
+  kill_window = NULL;
+}
+
+/*-----------------------------------------------------------------------*/
+
 /* Delete_Event()
  *
  * Handles user request to delete a window
@@ -483,13 +499,17 @@ Filechooser_Response(
       if( (str == NULL) || (str[4] != '\0') )
         Strlcat( filename, ".nec", sizeof(filename) );
 
-      /* Use new file name as input file */
-      Strlcpy( rc_config.input_file, filename, sizeof(rc_config.input_file) );
-      Save_Nec2_Input_File( nec2_edit_window, rc_config.input_file );
+      /* Use new file name as input file once the deck is written to it; a
+       * failed save keeps the edits, dropping what awaits the save */
+      if( Save_Nec2_Input_File(nec2_edit_window, filename) )
+      {
+        Strlcpy( rc_config.input_file, filename, sizeof(rc_config.input_file) );
 
-      /* Re-open NEC2 input file */
-      if( Nec2_Apply_Checkbutton() && isFlagClear(MAIN_QUIT) )
-        input_reload_now();
+        /* Re-open NEC2 input file */
+        if( Nec2_Apply_Checkbutton() && isFlagClear(MAIN_QUIT) )
+          input_reload_now();
+      }
+      else nec2_save_prompt_drop();
     }
     else if( isFlagSet(OPEN_INPUT) )
     {
