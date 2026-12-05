@@ -1454,6 +1454,9 @@ void Delete_Event(gchar *mesg);
 gboolean Open_Editor(GtkTreeView *view);
 void
 Card_Clicked(GtkWidget **editor, GtkBuilder **editor_builder, GtkWidget *create_fun(GtkBuilder **), void editor_fun(int), int *editor_action);
+void card_open_request_begin(GtkTreeView *view);
+void card_open_request_end(void);
+void card_row_open(GtkTreeView *view, GtkListStore *store, GtkTreeIter *iter, gchar *name);
 void Main_Rdpattern_Activate(gboolean from_menu);
 void Main_Freqplots_Activate(void);
 void rdpattern_mode_apply(void);
@@ -1884,7 +1887,6 @@ void card_row_discard(GtkListStore *store, GtkTreeIter *iter);
 void Remove_Row(GtkListStore *store, GtkTreeIter *iter);
 void card_row_forget(GtkTreeIter *iter);
 void card_row_select(GtkTreeView *view, GtkTreeIter *iter);
-gboolean Get_Selected_Row(GtkTreeView *view, GtkListStore *store, GtkTreeIter *iter, gchar *name);
 /* geometry.c */
 gboolean arc(int itg, int ns, double rada, double ang1, double ang2, double rad);
 gboolean conect(int ignd);

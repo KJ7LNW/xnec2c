@@ -423,7 +423,7 @@ Excitation_Command( int action )
 
     case EDITOR_EDIT: /* Edit a command row (EX card) */
       /* Get selected row */
-      Get_Selected_Row(
+      card_row_open(
           cmnd_treeview, cmnd_store, &iter_ex, name );
 
       /* Get data from command editor */
@@ -743,7 +743,7 @@ Frequency_Command( int action )
 
     case EDITOR_EDIT: /* Edit a command row (FR card) */
       /* Get selected row */
-      Get_Selected_Row( cmnd_treeview, cmnd_store, &iter_fr, name );
+      card_row_open( cmnd_treeview, cmnd_store, &iter_fr, name );
 
       /* Get data from command editor */
       Get_Command_Data( cmnd_store, &iter_fr, iv, fv );
@@ -1031,7 +1031,7 @@ Ground_Command( int action )
       gtk_toggle_button_set_active( toggle, FALSE );
 
       /* Get selected row */
-      Get_Selected_Row( cmnd_treeview, cmnd_store, &iter_gn, name );
+      card_row_open( cmnd_treeview, cmnd_store, &iter_gn, name );
 
       /* Get data from command editor */
       Get_Command_Data( cmnd_store, &iter_gn, iv, fv );
@@ -1492,7 +1492,7 @@ Ground2_Command( int action )
 
     case EDITOR_EDIT:  /* Edit a command row (GD) */
       /* Get selected row */
-      Get_Selected_Row( cmnd_treeview, cmnd_store, &iter_gd, name );
+      card_row_open( cmnd_treeview, cmnd_store, &iter_gd, name );
 
       /* Get data from command editor */
       Get_Command_Data( cmnd_store, &iter_gd, iv, fv );
@@ -1697,7 +1697,7 @@ Radiation_Command( int action )
 
     case EDITOR_EDIT:  /* Edit a command row (RP) */
       /* Get selected row */
-      Get_Selected_Row( cmnd_treeview, cmnd_store, &iter_rp, name );
+      card_row_open( cmnd_treeview, cmnd_store, &iter_rp, name );
 
       /* Get data from command editor */
       Get_Command_Data( cmnd_store, &iter_rp, iv, fv );
@@ -2040,7 +2040,7 @@ Loading_Command( int action )
         fv[idf] = 0.0;
 
       /* Get selected row */
-      Get_Selected_Row( cmnd_treeview, cmnd_store, &iter_ld, name );
+      card_row_open( cmnd_treeview, cmnd_store, &iter_ld, name );
 
       /* Get data from command editor */
       Get_Command_Data( cmnd_store, &iter_ld, iv, fv );
@@ -2331,7 +2331,7 @@ Network_Command( int action )
 
     case EDITOR_EDIT:  /* Edit a command row (NT) selected in treeview */
       /* Get selected row */
-      Get_Selected_Row( cmnd_treeview, cmnd_store, &iter_nt, name );
+      card_row_open( cmnd_treeview, cmnd_store, &iter_nt, name );
 
       /* Get data from command editor */
       Get_Command_Data( cmnd_store, &iter_nt, iv, fv );
@@ -2493,7 +2493,7 @@ Txline_Command( int action )
 
     case EDITOR_EDIT:  /* Edit a command row (TL) selected in treeview */
       /* Get selected row */
-      Get_Selected_Row( cmnd_treeview, cmnd_store, &iter_tl, name );
+      card_row_open( cmnd_treeview, cmnd_store, &iter_tl, name );
 
       /* Get data from command editor */
       Get_Command_Data( cmnd_store, &iter_tl, iv, fv );
@@ -2747,7 +2747,7 @@ Nearfield_Command( int action )
 
     case EDITOR_EDIT:  /* Edit a command row (NE/NH) */
       /* Get selected row */
-      Get_Selected_Row( cmnd_treeview, cmnd_store, &iter_ne, name );
+      card_row_open( cmnd_treeview, cmnd_store, &iter_ne, name );
       iter_nh = iter_ne;
 
       /* Get data from command editor */
@@ -3014,7 +3014,7 @@ Kernel_Command( int action )
 
     case EDITOR_EDIT:  /* Edit a command row (EK) */
       /* Get selected row */
-      Get_Selected_Row(
+      card_row_open(
           cmnd_treeview, cmnd_store, &iter_ek, name );
 
       /* Get data from command editor */
@@ -3151,7 +3151,7 @@ Intrange_Command( int action )
 
     case EDITOR_EDIT:  /* Edit a command row (KH) */
       /* Get selected row */
-      Get_Selected_Row( cmnd_treeview, cmnd_store, &iter_kh, name );
+      card_row_open( cmnd_treeview, cmnd_store, &iter_kh, name );
 
       /* Get data from command editor */
       if( gtk_list_store_iter_is_valid(cmnd_store, &iter_kh) )
@@ -3290,7 +3290,7 @@ Execute_Command( int action )
 
     case EDITOR_EDIT:  /* Edit a command row (XQ) */
       /* Get selected row */
-      Get_Selected_Row(
+      card_row_open(
           cmnd_treeview, cmnd_store, &iter_xq, name );
 
       /* Get data from command editor */
@@ -3428,7 +3428,7 @@ Zo_Command( int action )
 
     case EDITOR_EDIT:  /* Edit a command row (Z0) */
       /* Get selected row */
-      Get_Selected_Row( cmnd_treeview, cmnd_store, &iter_zo, name );
+      card_row_open( cmnd_treeview, cmnd_store, &iter_zo, name );
 
       /* Get data from command editor */
       if( gtk_list_store_iter_is_valid(cmnd_store, &iter_zo) )

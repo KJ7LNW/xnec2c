@@ -773,7 +773,7 @@ Wire_Editor( int action )
 
     case EDITOR_EDIT:  /* Edit a wire row (GW/GC) */
       /* Get selected row */
-      Get_Selected_Row(
+      card_row_open(
           geom_treeview, geom_store, &iter_gw, name );
       iter_gc = iter_gw;
 
@@ -1336,7 +1336,7 @@ Patch_Editor( int action )
 
     case EDITOR_EDIT:  /* Edit a selected geometry row */
       /* Get selected row */
-      Get_Selected_Row(
+      card_row_open(
           geom_treeview, geom_store, &iter_sp, name );
       iter_sc = iter_sp;
 
@@ -1793,7 +1793,7 @@ Arc_Editor( int action )
 
     case EDITOR_EDIT:  /* Edit an arc row (GA) selected in treeview */
       /* Get selected row */
-      Get_Selected_Row(
+      card_row_open(
           geom_treeview, geom_store, &iter_ga, name );
 
       /* Get arc data from tree view */
@@ -2090,7 +2090,7 @@ Helix_Editor( int action )
 
     case EDITOR_EDIT:  /* Edit a helix row (GH) */
       /* Get selected row */
-      Get_Selected_Row( geom_treeview, geom_store, &iter_gh, name );
+      card_row_open( geom_treeview, geom_store, &iter_gh, name );
 
       /* Get helix data from tree view */
       Get_Geometry_Data( geom_store, &iter_gh, iv, fv,
@@ -2479,7 +2479,7 @@ Reflect_Editor( int action )
 
     case EDITOR_EDIT:  /* Edit a reflect row (GX) selected in treeview */
       /* Get selected row */
-      Get_Selected_Row(
+      card_row_open(
           geom_treeview, geom_store, &iter_gx, name );
 
       /* Get reflect data from tree view */
@@ -2661,7 +2661,7 @@ Scale_Editor( int action )
 
     case EDITOR_EDIT:  /* Edit a scale row (GS) selected in treeview */
       /* Get selected row */
-      Get_Selected_Row(
+      card_row_open(
           geom_treeview, geom_store, &iter_gs, name );
 
       /* Get tag from-to data from tree view */
@@ -2821,7 +2821,7 @@ Cylinder_Editor( int action )
 
     case EDITOR_EDIT:  /* Edit a cylinder row (GR) selected in treeview */
       /* Get selected row */
-      Get_Selected_Row(
+      card_row_open(
           geom_treeview, geom_store, &iter_gr, name);
 
       /* Get integer data from cylinder editor */
@@ -2969,7 +2969,7 @@ Transform_Editor( int action )
 
     case EDITOR_EDIT:  /* Edit transform row (GM) selected in treeview */
       /* Get selected row */
-      Get_Selected_Row(geom_treeview, geom_store, &iter_gm, name);
+      card_row_open(geom_treeview, geom_store, &iter_gm, name);
 
       /* Get integer data from transform editor */
       Get_Geometry_Data( geom_store, &iter_gm, iv, fv,
@@ -3126,7 +3126,7 @@ Gend_Editor( int action )
       }
 
       /* Get selected row */
-      Get_Selected_Row( geom_treeview, geom_store, &iter_ge, name );
+      card_row_open( geom_treeview, geom_store, &iter_ge, name );
 
       /* Get integer data from transform editor */
       if( gtk_list_store_iter_is_valid(geom_store, &iter_ge) )
@@ -3528,37 +3528,5 @@ card_row_select( GtkTreeView *view, GtkTreeIter *iter )
   gtk_tree_selection_select_iter( gtk_tree_view_get_selection(view), iter );
 
 } /* card_row_select() */
-
-/*------------------------------------------------------------------------*/
-
-/* Get_Selected_Row()
- *
- * Gets the selected row in a tree view
- */
-
-  gboolean
-Get_Selected_Row(
-    GtkTreeView *view,
-    GtkListStore *store,
-    GtkTreeIter *iter,
-    gchar *name )
-{
-  gchar *str;
-  GtkTreeSelection *selection;
-
-  /* Get selected row, if any */
-  selection = gtk_tree_view_get_selection( view );
-  if( !gtk_tree_selection_get_selected(selection, NULL, iter) )
-    return( FALSE );
-
-  /* Get row name */
-  gtk_tree_model_get(
-      GTK_TREE_MODEL(store), iter, GEOM_COL_NAME, &str, -1);
-  Strlcpy( name, str, 3 );
-  g_free( str );
-
-  return( TRUE );
-
-} /* Get_Selected_Row() */
 
 /*------------------------------------------------------------------------*/

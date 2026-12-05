@@ -50,6 +50,11 @@ static GtkWidget **const card_editor_windows[] =
   NULL
 };
 
+/* The card row an open request names, held from card_open_request_begin()
+ * to card_open_request_end() while the request's editor applies the card it
+ * holds first */
+static GtkTreeRowReference *card_open_row;
+
 /*-----------------------------------------------------------------------*/
 
 /* Save_Pixbuf()
@@ -248,6 +253,105 @@ Card_Clicked(
   *editor_action = EDITOR_NEW;
 
 }/* Card_Clicked() */
+
+/*-----------------------------------------------------------------------*/
+
+/**
+ * card_open_request_begin() - hold the card row an open request names
+ * @view: the card list whose selected row the request opens
+ *
+ * The held row names the card the request's editor edits, while the editor
+ * applies the card it holds first; card_open_request_end() releases it.
+ */
+  void
+card_open_request_begin( GtkTreeView *view )
+{
+  GtkTreeModel *model;
+  GtkTreeIter iter;
+  GtkTreePath *path;
+
+  if( card_open_row != NULL )
+  {
+    BUG( "card_open_request_begin(): an open request already holds a card row\n" );
+    return;
+  }
+
+  if( gtk_tree_selection_get_selected(gtk_tree_view_get_selection(view), &model, &iter) )
+  {
+    path = gtk_tree_model_get_path( model, &iter );
+    card_open_row = gtk_tree_row_reference_new( model, path );
+    gtk_tree_path_free( path );
+  }
+  else
+  {
+    /* A card list selecting no row names no card, and Open_Editor opens none */
+  }
+
+} /* card_open_request_begin() */
+
+/*-----------------------------------------------------------------------*/
+
+/**
+ * card_open_request_end() - release the card row card_open_request_begin() held
+ */
+  void
+card_open_request_end( void )
+{
+  gtk_tree_row_reference_free( card_open_row );
+  card_open_row = NULL;
+
+} /* card_open_request_end() */
+
+/*-----------------------------------------------------------------------*/
+
+/**
+ * card_row_open() - read the card row an open request names into its editor
+ * @view: the card list the editor edits
+ * @store: the card list's store
+ * @iter: the editor's card row, set to the request's row
+ * @name: set to the card's mnemonic, three bytes
+ *
+ * An editor opened on a row while it holds another card applies that card
+ * first, and the apply can select a row it inserts or an owner row, or
+ * remove the request's row.  The row card_open_request_begin() held names
+ * the card the editor edits and becomes the selected row; a request whose
+ * row the apply removed leaves @iter on the card the editor holds.
+ */
+  void
+card_row_open(
+    GtkTreeView *view,
+    GtkListStore *store,
+    GtkTreeIter *iter,
+    gchar *name )
+{
+  GtkTreePath *path;
+  gchar *str;
+
+  if( (card_open_row == NULL) ||
+      (gtk_tree_row_reference_get_model(card_open_row) != GTK_TREE_MODEL(store)) )
+  {
+    BUG( "card_row_open(): no open request names a row of the editor's card list\n" );
+    return;
+  }
+
+  if( gtk_tree_row_reference_valid(card_open_row) )
+  {
+    path = gtk_tree_row_reference_get_path( card_open_row );
+    gtk_tree_model_get_iter( GTK_TREE_MODEL(store), iter, path );
+    gtk_tree_path_free( path );
+    gtk_tree_selection_select_iter( gtk_tree_view_get_selection(view), iter );
+  }
+  else
+  {
+    /* The apply of the editor's card removed the request's row, so the
+     * editor keeps that card */
+  }
+
+  gtk_tree_model_get( GTK_TREE_MODEL(store), iter, GEOM_COL_NAME, &str, -1 );
+  Strlcpy( name, str, 3 );
+  g_free( str );
+
+} /* card_row_open() */
 
 /*-----------------------------------------------------------------------*/
 

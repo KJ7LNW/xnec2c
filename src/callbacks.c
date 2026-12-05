@@ -2096,7 +2096,12 @@ on_nec2_cmnt_treeview_button_press_event(
 open_card_editor( GtkTreeView *view )
 {
   editor_action = EDITOR_EDIT;
+
+  /* Hold the opened row while its editor applies the card it holds first;
+   * card_open_request_end() releases it */
+  card_open_request_begin( view );
   Open_Editor( view );
+  card_open_request_end();
   editor_action = EDITOR_NEW;
   deck_problem_ui_mark_selected( view );
 }
