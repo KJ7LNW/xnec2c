@@ -129,8 +129,7 @@ Get_Command_Data(
       expr = NULL;
     }
   }
-  else Stop( ERR_OK, _("Get_Command_Data(): Error reading\n"
-        "row data: Invalid list iterator") );
+  else BUG( "command card list iterator names no row\n" );
 
 } /* Get_Command_Data() */
 
@@ -168,8 +167,7 @@ Set_Command_Data(
   if( gtk_list_store_iter_is_valid(store, iter) )
     written = deck_problem_ui_check_row( DECK_SECTION_COMMAND,
         GTK_TREE_MODEL(store), iter, fields );
-  else Stop( ERR_OK, _("Set_Command_Data(): Error writing row data\n"
-        "Please re-select row") );
+  else BUG( "command card row missing after its insertion\n" );
 
   /* Format and set editor data to treeview (I1-I4 & F1-F6) */
   if( written )

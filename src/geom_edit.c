@@ -124,8 +124,7 @@ Get_Geometry_Data(
       expr = NULL;
     }
   }
-  else Stop( ERR_OK, _("Error reading row data\n"
-        "Invalid list iterator") );
+  else BUG( "geometry card list iterator names no row\n" );
 
 } /* Get_Geometry_Data() */
 
@@ -166,8 +165,7 @@ Set_Geometry_Data(
   if( iter && gtk_list_store_iter_is_valid(store, iter) )
     written = deck_problem_ui_check_row( DECK_SECTION_GEOMETRY,
         GTK_TREE_MODEL(store), iter, fields );
-  else Stop( ERR_OK, _("Error writing row data\n"
-        "Please re-select row") );
+  else BUG( "geometry card row missing after its insertion\n" );
 
   /* Format and set editor data to treeview (I1, I2 & F1-F7) */
   if( written )
@@ -238,8 +236,7 @@ Set_Geometry_Int_Data(
   if( gtk_list_store_iter_is_valid(store, iter) )
     written = deck_problem_ui_check_row( DECK_SECTION_GEOMETRY,
         GTK_TREE_MODEL(store), iter, fields );
-  else Stop( ERR_OK, _("Error writing row data\n"
-        "Please re-select row") );
+  else BUG( "geometry card row missing after its insertion\n" );
 
   /* Format and set editor data to treeview (I1, I2) */
   if( written )
@@ -2542,8 +2539,7 @@ Get_Geometry_Int_Data( GtkListStore *store, GtkTreeIter *iter, int *iv )
                          &iv[idi - GEOM_COL_I1], -1);
     }
   }
-  else Stop( ERR_OK, _("Error reading row data\n"
-        "Invalid list iterator") );
+  else BUG( "geometry card list iterator names no row\n" );
 
 } /* Get_Geometry_Int_Data() */
 
@@ -2828,8 +2824,7 @@ Scale_Editor( int action )
             &iter_gs, GEOM_COL_F1, &scale, -1);
       }
       else
-        Stop( ERR_OK, _("Error reading row data\n"
-              "Invalid list iterator") );
+        BUG( "GS card list iterator names no row\n" );
 
       /* Read shadow expression columns */
       expr_edit_read_exprs(geom_store, &iter_gs,
@@ -3306,8 +3301,7 @@ Gend_Editor( int action )
         builder_radio_activate( gend_editor_builder, rdbutton, GE_RDBTN,
             ((si > 0) - (si < 0)) + 1 );
       }
-      else Stop( ERR_OK, _("Error reading row data\n"
-            "Invalid list iterator") );
+      else BUG( "GE card list iterator names no row\n" );
 
       /* Gray out ground-end radios when I1 carries an expression.
        * Gend_Editor does not use Get_Geometry_Data (which populates
@@ -3674,36 +3668,6 @@ Give_Up( gboolean *busy, GtkWidget *widget )
   return( FALSE );
 
 } /* Give_Up() */
-
-/*------------------------------------------------------------------------*/
-
-/**
- * fr_cards_report_unprocessed() - Report an editor entry made before FR cards are processed
- *
- * Shows the "FR cards not yet processed" dialog when the NEC2 Editor data has
- * not yet produced any frequency steps.
- *
- * Return: TRUE when the editor entry must abort, FALSE when FR cards exist.
- */
-  gboolean
-fr_cards_report_unprocessed( void )
-{
-  gboolean unprocessed;
-
-  if( calc_data.FR_cards < 1 )
-  {
-    Stop( ERR_OK,
-        _("Frequency (FR) cards not yet processed.\n"
-        "You may need to save the NEC2 Editor data first.") );
-    unprocessed = TRUE;
-  }
-  else
-  {
-    unprocessed = FALSE;
-  }
-
-  return( unprocessed );
-}
 
 /*------------------------------------------------------------------------*/
 

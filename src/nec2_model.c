@@ -990,15 +990,6 @@ Save_Treeview_Data( GtkTreeView *tree_view, int ncols, FILE *nec2_fp )
   gboolean valid;
   int idx;
 
-  /* Abort if no open file to sane to */
-  if( nec2_fp == NULL )
-  {
-    Stop( ERR_STOP, _("Cannot save treeview data\n"
-          "Please use the Save button\n"
-          "to specify a file path") );
-    return;
-  }
-
   /* Get the first iter in the list */
   list_store = GTK_TREE_MODEL( gtk_tree_view_get_model(tree_view) );
   valid = gtk_tree_model_get_iter_first( list_store, &iter );

@@ -45,29 +45,6 @@ void sig_handler( int signal )
       pr_crit("termination request received, exiting\n");
       break;
 
-    case SIGCHLD:
-      {
-        int idx;
-        pid_t pid = getpid();
-
-        if( !FORKED )
-        {
-          pr_crit("not forked, ignoring SIGCHLD from pid %d\n", pid);
-          return;
-        }
-        else
-        {
-          for( idx = 0; idx < calc_data.num_jobs; idx++ )
-            if( child_procs[idx]->pid == pid )
-            {
-              pr_crit("child process pid %d exited\n", pid);
-              if( isFlagSet(MAIN_QUIT) ) return;
-              else break;
-            }
-          return;
-        }
-      }
-
     default:
       pr_debug("default exit with signal: %d\n", signal);
   } /* switch( signal ) */

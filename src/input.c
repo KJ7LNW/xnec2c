@@ -1423,7 +1423,6 @@ Read_Commands( void )
     switch( ain_num )
     {
       case CM: /* deck_text_open() moves every CM card into the comments */
-        pr_warn("ignoring CM card in commands\n");
         BUG( "CM card at deck line %d reached the command parser\n",
             deck_card_current().line );
         continue;
