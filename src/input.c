@@ -888,6 +888,31 @@ datagn( void )
         } /* if( ns > 1) */
         else
         {
+          /* Read the card after the arbitrary patch ahead of the patch's own
+           * checks, so a skipped patch leaves no SC to read as a card of its
+           * own: an arbitrary patch continues on no SC card, whose fields the
+           * read discards */
+          switch( geometry_continuation_read("SC", &ix, &iy, &dummy, &dummy,
+                &dummy, &dummy, &dummy, &dummy, &dummy) )
+          {
+            case DECK_READ_OK:
+              deck_report( DECK_ERROR, DECK_FIELD_NONE,
+                  _("SC card follows an SP card\n"
+                    "with arbitrary patch type") );
+              break;
+
+            case DECK_READ_SKIP:
+              /* No SC card follows the arbitrary patch */
+              break;
+
+            case DECK_READ_FAIL:
+              return( FALSE );
+
+            case DECK_READ_COUNT:
+              BUG("SC read returned DECK_READ_COUNT, which names no read outcome\n");
+              return( FALSE );
+          }
+
           xw2= xw2* TORAD;
           yw2= yw2* TORAD;
         }

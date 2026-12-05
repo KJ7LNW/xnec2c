@@ -1413,9 +1413,10 @@ Patch_Editor( int action )
                   geom_edit_fexprs );
             else
             {
-              ptype = PATCH_ARBT;
-              Stop( ERR_OK, _("No SC card after an SP card\n"
-                    "with non-arbitrary patch type") );
+              /* The row Check_Card_Name reached belongs to another card, so
+               * the patch gains its SC row on Apply, holding the SC fields
+               * its editor shows */
+              card_row_forget( &iter_sc );
             }
 
           } /* if( ptype != PATCH_ARBT ) */
@@ -1438,9 +1439,10 @@ Patch_Editor( int action )
                 geom_edit_fexprs );
           else
           {
-            /* The row Check_Card_Name reached belongs to another card */
+            /* The row Check_Card_Name reached belongs to another card, so
+             * the surface gains its SC row on Apply, holding the SC fields
+             * its editor shows */
             card_row_forget( &iter_sc );
-            Stop( ERR_OK, _("No SC card after an SM card") );
           }
 
         } /* if( strcmp(name, "SP") == 0 ) */
