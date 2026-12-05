@@ -1839,6 +1839,10 @@ on_nec2_editor_destroy(
     GObject       *object,
     gpointer       user_data)
 {
+  /* Card editors hold iterators naming the card lists' rows, which leave
+   * with the NEC2 editor */
+  card_editors_close();
+
   rc_config.nec2_edit_width  = 0;
   rc_config.nec2_edit_height = 0;
   cmnt_store = NULL;
@@ -2048,11 +2052,13 @@ on_nec2_row_remv_clicked(
   if( selected_treeview == NULL )
     return;
 
+  /* A card list selecting no row, as after a clear, holds no row to remove */
   selection = gtk_tree_view_get_selection( selected_treeview );
-  gtk_tree_selection_get_selected( selection, &model, &iter);
-  SetFlag( EDITOR_QUIT );
+  if( !gtk_tree_selection_get_selected(selection, &model, &iter) )
+    return;
+
   nec2_editor_mark_dirty();
-  Open_Editor( selected_treeview );
+  card_editors_close();
   gtk_list_store_remove( GTK_LIST_STORE(model), &iter );
   selected_treeview = NULL;
 }
@@ -2063,13 +2069,13 @@ on_nec2_treeview_clear_clicked(
     GtkButton       *button,
     gpointer         user_data)
 {
-  if( selected_treeview != NULL )
-  {
-    SetFlag( EDITOR_QUIT );
-    Open_Editor( selected_treeview );
-    gtk_list_store_clear( GTK_LIST_STORE(
-          gtk_tree_view_get_model(selected_treeview)) );
-  }
+  if( selected_treeview == NULL )
+    return;
+
+  card_editors_close();
+  gtk_list_store_clear( GTK_LIST_STORE(
+        gtk_tree_view_get_model(selected_treeview)) );
+  nec2_editor_mark_dirty();
 }
 
 

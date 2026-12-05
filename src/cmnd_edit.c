@@ -870,6 +870,25 @@ Frequency_Command( int action )
 
 /*------------------------------------------------------------------------*/
 
+/**
+ * ground_gd_row_remove() - remove the GD row a ground editor's GN card holds
+ * @iter_gd: the ground editor's GD row, naming no row when the card holds none
+ *
+ * The GD editor can hold the same row, so it closes first.
+ */
+  static void
+ground_gd_row_remove( GtkTreeIter *iter_gd )
+{
+  /* Return when the GN card holds no GD row */
+  if( !gtk_list_store_iter_is_valid(cmnd_store, iter_gd) ) return;
+
+  card_editor_quit( ground2_command, Ground2_Command );
+  Remove_Row( cmnd_store, iter_gd );
+
+} /* ground_gd_row_remove() */
+
+/*------------------------------------------------------------------------*/
+
 /* Ground_Command()
  *
  * Edits the Ground command (GN card) parameters
@@ -986,7 +1005,7 @@ Ground_Command( int action )
     else
     {
       /* A ground lacking radials or a second medium keeps no GD row */
-      Remove_Row( cmnd_store, &iter_gd );
+      ground_gd_row_remove( &iter_gd );
     }
 
     /* A free-space ground leaves the GE card no ground plane to state */
@@ -1164,7 +1183,7 @@ Ground_Command( int action )
     case EDITOR_CANCEL: /* Cancel ground editor */
       /* Remove card(s) */
       Remove_Row( cmnd_store, &iter_gn );
-      Remove_Row( cmnd_store, &iter_gd );
+      ground_gd_row_remove( &iter_gd );
       save_data = busy = FALSE;
       return;
 
@@ -1563,8 +1582,10 @@ Ground2_Command( int action )
       }
       break;
 
-    case EDITOR_CANCEL: /* Cancel rad pattern editor */
-      /* Remove card(s) */
+    case EDITOR_CANCEL: /* Cancel GD ground editor */
+      /* Remove card(s); the ground editor of the GD row's GN card holds the
+       * row too, so it closes first */
+      card_editor_quit( ground_command, Ground_Command );
       Remove_Row( cmnd_store, &iter_gd );
       save_data = busy = FALSE;
       return;

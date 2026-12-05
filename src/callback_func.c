@@ -235,12 +235,6 @@ Card_Clicked(
     int *editor_action )
 {
 
-  if( isFlagSet(EDITOR_QUIT) )
-  {
-    card_editor_quit( *editor, editor_fun );
-    return;
-  }
-
   if( *editor == NULL )
   {
     *editor = create_fun( editor_builder );

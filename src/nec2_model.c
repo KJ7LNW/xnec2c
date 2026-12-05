@@ -363,6 +363,24 @@ Create_List_Stores( void )
 
 /*------------------------------------------------------------------------*/
 
+/**
+ * editor_stores_clear() - clear every NEC2 editor card list
+ *
+ * Each card editor edits its card's rows through list store iterators it
+ * stores, so the card editors close before the rows vanish.
+ */
+  static void
+editor_stores_clear( void )
+{
+  card_editors_close();
+  gtk_list_store_clear( cmnt_store );
+  gtk_list_store_clear( geom_store );
+  gtk_list_store_clear( cmnd_store );
+
+} /* editor_stores_clear() */
+
+/*------------------------------------------------------------------------*/
+
 /* Create_Default_File()
  *
  * Creates a default NEC2 file if needed
@@ -378,9 +396,7 @@ Create_Default_File( void )
 
 
   /* Clear all tree views */
-  gtk_list_store_clear( cmnt_store );
-  gtk_list_store_clear( geom_store );
-  gtk_list_store_clear( cmnd_store );
+  editor_stores_clear();
 
   /* Append a default comment row */
   Strlcpy( str, _("--- NEC2 Input File created or edited by "), s );
@@ -795,9 +811,7 @@ Nec2_Input_File_Treeview( int action )
   {
     case NEC2_EDITOR_REVERT: /* Revert editor to file contents */
       /* Clear all tree view list stores */
-      gtk_list_store_clear( cmnt_store );
-      gtk_list_store_clear( geom_store );
-      gtk_list_store_clear( cmnd_store );
+      editor_stores_clear();
       SetFlag( NEC2_EDIT_SAVE );
       break;
 
@@ -814,9 +828,7 @@ Nec2_Input_File_Treeview( int action )
       break;
 
     case NEC2_EDITOR_CLEAR: /* Just clear the tree view */
-      gtk_list_store_clear( cmnt_store );
-      gtk_list_store_clear( geom_store );
-      gtk_list_store_clear( cmnd_store );
+      editor_stores_clear();
       break;
 
   } /* switch( action ) */
