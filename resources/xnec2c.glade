@@ -5866,6 +5866,8 @@ PLEASE read the documentation in the doc/ sub-directory as xnec2c is not fully c
                         <property name="visible">True</property>
                         <property name="can-focus">True</property>
                         <property name="receives-default">False</property>
+                        <property name="tooltip-text" translatable="yes">Save each committed change to the deck file and reload the model from it.
+When unchecked, Save writes the deck file without reloading the model.</property>
                         <property name="use-stock">True</property>
                         <property name="active">True</property>
                         <property name="draw-indicator">True</property>
@@ -11373,6 +11375,8 @@ See the "Validating a Model" section of the manual to read it beside the AGT tra
                   <object class="GtkButton" id="main_problem_button">
                     <property name="can-focus">True</property>
                     <property name="receives-default">False</property>
+                    <property name="tooltip-text" translatable="yes">Errors and warnings found in the NEC2 deck at its last load.
+Click to list them in the NEC2 editor.</property>
                     <signal name="clicked" handler="on_main_problem_button_clicked" swapped="no"/>
                     <child>
                       <object class="GtkBox">
