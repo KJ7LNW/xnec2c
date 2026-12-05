@@ -934,12 +934,6 @@ Wire_Editor( int action )
         {
           Get_Geometry_Data( geom_store, &iter_gw, iv, fv,
               geom_edit_iexprs, geom_edit_fexprs );
-
-          /* Warn user if wire radius not 0 */
-          if( fv[WIRE_DIA] != 0.0 )
-            Stop( ERR_OK, _("GC card preceded by GW card\n"
-                  "with non-zero wire radius") );
-
         } /* if( Check_Card_Name(geom_store, &iter_gw, PREVIOUS, "GW") ) */
         else
         {
@@ -949,7 +943,6 @@ Wire_Editor( int action )
           card_row_forget( &iter_gw );
           geometry_exprs_clear( geom_edit_iexprs, geom_edit_fexprs );
           fv[WIRE_DIA] = 0.0;
-          Stop( ERR_OK, _("No GW card before GC card") );
         }
       }
       else /*** Editing a GW card ***/
@@ -991,9 +984,6 @@ Wire_Editor( int action )
         else /* If radius != 0, next card should not be GC */
         {
           taper = FALSE;
-          if( Check_Card_Name(geom_store, &iter_gc, NEXT, "GC") )
-            Stop( ERR_OK, _("GC card follows a GW card\n"
-                  "with non-zero wire radius") );
 
           /* A wire holding a radius owns no GC row */
           card_row_forget( &iter_gc );
@@ -1500,13 +1490,6 @@ Patch_Editor( int action )
           Get_Geometry_Data( geom_store, &iter_sp, iv, fv,
               geom_edit_iexprs, geom_edit_fexprs );
           ptype = iv[SPIN_COL_I2];
-
-          /* Warn user if SP card with arbitrary
-           * patch is followed by an SC card */
-          if( ptype == PATCH_ARBT )
-            Stop( ERR_OK, _("SC card preceded by SP card\n"
-                  "with arbitrary patch type") );
-
         } /* if( Check_Card_Name(geom_store, &iter_sp, PREVIOUS, "SP") ) */
         else /* Look for a previous SM card */
         {
@@ -1536,7 +1519,6 @@ Patch_Editor( int action )
              * patch type an SC card continues */
             card_row_forget( &iter_sp );
             ptype = PATCH_RECT;
-            Stop( ERR_OK, _("No SP or SM card before SC card") );
           }
         }
       } /* if( strcmp(name, "SC") == 0 ) */
@@ -1565,10 +1547,6 @@ Patch_Editor( int action )
             }
 
           } /* if( ptype != PATCH_ARBT ) */
-          /* If patch type arbitrary, no SC card should follow */
-          else if( Check_Card_Name(geom_store, &iter_sc, NEXT, "SC") )
-            Stop( ERR_OK, _("SC card follows an SP card\n"
-                  "with arbitrary patch type") );
         } /* if( strcmp(name, "SP") == 0 ) */
         else /* SM card */
         {
@@ -1592,8 +1570,8 @@ Patch_Editor( int action )
 
         } /* if( strcmp(name, "SP") == 0 ) */
 
-      /* An arbitrary patch owns no SC row, so the row Check_Card_Name
-       * reached stays another card's */
+      /* An arbitrary patch owns no SC row, so the editor writes no row
+       * through iter_sc */
       if( ptype == PATCH_ARBT )
         card_row_forget( &iter_sc );
       else

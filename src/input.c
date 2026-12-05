@@ -400,7 +400,6 @@ parse_sy_card(const char *line_content)
 
   if( line_content == NULL )
   {
-    pr_err("SY card: no line content available\n");
     deck_report( DECK_ERROR, DECK_FIELD_NONE, _("SY card: no line content available") );
     return;
   }
@@ -418,7 +417,6 @@ parse_sy_card(const char *line_content)
     eq = strchr(p, '=');
     if( eq == NULL )
     {
-      pr_err("SY card: missing '=' in definition\n");
       deck_report( DECK_ERROR, DECK_FIELD_NONE, _("SY card: missing '=' in definition") );
       return;
     }
@@ -1291,7 +1289,6 @@ pattern_theta_ground_clamp( deck_card_t rp_card )
 
   if( dl_fgt(fpat.thets, THETA_GROUND_MAX_DEG) )
   {
-    pr_err("theta > 90 deg. with ground specified\n");
     deck_problem_add( deck_load_problems(), rp_card, DECK_ERROR, DECK_FIELD_F1,
         _("Theta > 90 deg. with ground specified\n"
           "Please check RP card data and correct") );
@@ -1301,7 +1298,6 @@ pattern_theta_ground_clamp( deck_card_t rp_card )
     /* The start lies at or above the horizon and the range ends past it, so
      * its increment is positive: keep the angles up to the horizon */
     fpat.nth = (int)floor( (THETA_GROUND_MAX_DEG + DL_EPS - fpat.thets) / fpat.dth ) + 1;
-    pr_err("Theta > 90 deg. with ground specified: Please check RP card data and correct\n");
     deck_problem_add( deck_load_problems(), rp_card, DECK_WARNING, DECK_FIELD_I2,
         _("Theta > 90 deg with ground specified\n"
           "Please check RP card data and correct") );
@@ -1795,7 +1791,6 @@ Read_Commands( void )
           if( ((iseg1 = isegno(itmp1, itmp2)) < 0) ||
               ((iseg2 = isegno(itmp3, itmp4)) < 0) )
           {
-            pr_err("Segment number error in TL or NT card\n");
             deck_report( DECK_ERROR, DECK_FIELD_NONE,
               _("Segment number\n"
                 "error in NT or TL card") );
@@ -1943,7 +1938,6 @@ Read_Commands( void )
         else
           snprintf(notice, sizeof(notice)-1, "%s: %s (mpcnt=%d)\n",
               _("Unrecognized command card"), ain, mpcnt);
-        pr_err("%s", notice);
         deck_report(DECK_ERROR, DECK_FIELD_NONE, "%s", notice);
         continue;
     } /* switch( ain_num ) */
@@ -2127,7 +2121,6 @@ readmn( char *mn, int *i1, int *i2, int *i3, int *i4,
   if( eof == EOF )
   {
     Strlcpy( mn, "EN", 3 );
-    pr_err("command data card error: Unexpected EOF while reading input file - appending EN card\n");
     deck_repair_append( DECK_SECTION_COMMAND, "EN",
         _("Command data card error\n"
           "Unexpected EOF while reading input file\n"
@@ -2146,7 +2139,6 @@ readmn( char *mn, int *i1, int *i2, int *i3, int *i4,
   if( len < 2 )
   {
     Strlcpy( mn, "XX", 3 );
-    pr_err("command data card error: card's mnemonic code too short or missing\n");
     deck_report( DECK_ERROR, DECK_FIELD_NONE,
         _("Command data card error\n"
           "Mnemonic code too short or missing") );
@@ -2375,7 +2367,6 @@ readgm( char *gm, int *i1, int *i2, double *x1,
   if( eof == EOF )
   {
     Strlcpy( gm, "GE", 3 );
-    pr_err("geometry data card error: Unexpected EOF while reading input file - appending GE card\n");
     deck_repair_append( DECK_SECTION_GEOMETRY, "GE",
         _("Geometry data card error\n"
           "Unexpected EOF while reading input file\n"
@@ -2394,7 +2385,6 @@ readgm( char *gm, int *i1, int *i2, double *x1,
   if( len < 2 )
   {
     Strlcpy( gm, "XX", 3 );
-    pr_err("geometry data card error: card's mnemonic code too short or missing\n");
     deck_report( DECK_ERROR, DECK_FIELD_NONE,
         _("Geometry data card error\n"
           "Card's mnemonic code too short or missing") );
