@@ -2032,7 +2032,7 @@ on_nec2_row_add_clicked(
     Zero_Store(GTK_LIST_STORE(model), &iter, ncols, CMND_COL_NAME, -1);
   }
 
-  SetFlag( NEC2_EDIT_SAVE );
+  nec2_editor_mark_dirty();
 }
 
 
@@ -2051,7 +2051,7 @@ on_nec2_row_remv_clicked(
   selection = gtk_tree_view_get_selection( selected_treeview );
   gtk_tree_selection_get_selected( selection, &model, &iter);
   SetFlag( EDITOR_QUIT );
-  SetFlag( NEC2_EDIT_SAVE );
+  nec2_editor_mark_dirty();
   Open_Editor( selected_treeview );
   gtk_list_store_remove( GTK_LIST_STORE(model), &iter );
   selected_treeview = NULL;

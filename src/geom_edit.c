@@ -23,6 +23,14 @@
 #include "sy_expr.h"
 #include "deck/deck_problem_ui.h"
 
+/* A wire's radius field: its radius and the expression text typing it, ""
+ * for a typed number */
+typedef struct
+{
+  gdouble radius;
+  gchar   expr[EXPR_FIELD_LEN];
+} wire_radius_t;
+
 static gboolean geometry_row_insert_missing( GtkTreeIter *iter, const gchar *name );
 
 /*------------------------------------------------------------------------*/
@@ -501,6 +509,24 @@ diameter_field_radius( double value, const gchar *expr )
 /*------------------------------------------------------------------------*/
 
 /*
+ * wire_radius_make() - record a wire's radius field
+ * @radius: the wire's radius
+ * @expr:   the expression text typing the radius, "" for a typed number
+ *
+ * Returns a record holding a copy of both.
+ */
+  static wire_radius_t
+wire_radius_make( gdouble radius, const gchar *expr )
+{
+  wire_radius_t field = { .radius = radius };
+
+  g_strlcpy( field.expr, expr, sizeof(field.expr) );
+  return( field );
+} /* wire_radius_make() */
+
+/*------------------------------------------------------------------------*/
+
+/*
  * wire_taper_read() - read a tapered wire's GC row into the wire editor
  * @iter_gc:   the GC row
  * @fv:        the wire editor's float fields
@@ -549,6 +575,10 @@ Wire_Editor( int action )
   static gchar
     gc_iexprs[2][EXPR_FIELD_LEN],
     gc_fexprs[7][EXPR_FIELD_LEN];
+
+  /* Radius field the wire holds untapered, which a taper check zeroes and an
+   * uncheck restores */
+  static wire_radius_t untapered;
 
   int idx, idi;
 
@@ -814,29 +844,30 @@ Wire_Editor( int action )
         }
 
       } /* if( strcmp(name, "GC") == 0 ) */
+
+      /* Keep this wire's radius field for a taper uncheck to restore */
+      untapered = wire_radius_make( fv[WIRE_DIA], geom_edit_fexprs[WIRE_DIA] );
       break;
 
     case WIRE_EDITOR_TAPR: /* Show taper wire data if button checked */
+      /* Read tapered wire checkbutton */
+      taper = gtk_toggle_button_get_active( GTK_TOGGLE_BUTTON(
+            Builder_Get_Object(wire_editor_builder, "wire_taper_checkbutton")) );
+      /* The wire's GC row follows the taper once a write accepts it */
+      if( taper )
       {
-        /* Wire diameter */
-        static double diam;
-
-        /* Read tapered wire checkbutton */
-        taper = gtk_toggle_button_get_active( GTK_TOGGLE_BUTTON(
-              Builder_Get_Object(wire_editor_builder, "wire_taper_checkbutton")) );
-        /* The wire's GC row follows the taper once a write accepts it */
-        if( taper )
-        {
-          /* Set wire dia to 0 */
-          diam = fv[WIRE_DIA];
-          fv[WIRE_DIA] = 0.0;
-        }
-        else
-        {
-          /* Restore wire diam */
-          fv[WIRE_DIA] = diam;
-        } /* if( taper ) */
+        /* Zero a tapered wire's radius and its expression, keeping both for
+         * an uncheck */
+        untapered = wire_radius_make( fv[WIRE_DIA], geom_edit_fexprs[WIRE_DIA] );
+        fv[WIRE_DIA] = 0.0;
+        geom_edit_fexprs[WIRE_DIA][0] = '\0';
       }
+      else
+      {
+        /* Restore the radius field the wire held untapered */
+        fv[WIRE_DIA] = untapered.radius;
+        g_strlcpy( geom_edit_fexprs[WIRE_DIA], untapered.expr, EXPR_FIELD_LEN );
+      } /* if( taper ) */
       save_data = TRUE;
       break;
 
