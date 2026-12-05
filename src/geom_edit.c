@@ -438,73 +438,40 @@ Set_Wire_Conductivity( int tag, double s, GtkListStore *store )
 
 /* Get_Wire_Conductivity()
  *
- * Gets the wire conductivity specified in a loading
- * card (LD row) in commands treview for a given tag #
+ * Returns the wire conductivity, S/m, that the commands treeview's
+ * loading card (LD row) of loading type 5 sets for wire tag tag,
+ * or 0.0 when no such card exists
  */
 
-  static gboolean
-Get_Wire_Conductivity( int tag, double *s, GtkListStore *store )
+  static gdouble
+Get_Wire_Conductivity( GtkListStore *store, int tag )
 {
-  int idx, type, nchld;
   GtkTreeIter iter_ld;
-  gchar *str;
-  static int t = -1;
+  gdouble s = 0.0;
+  gboolean found = FALSE;
+  gboolean more;
 
-  /* Find num of rows and first iter, abort if tree empty */
-  nchld = gtk_tree_model_iter_n_children(
-      GTK_TREE_MODEL(store), NULL );
-  if( !gtk_tree_model_get_iter_first(GTK_TREE_MODEL(store), &iter_ld) )
-    return( FALSE );
-
-  /* Look for an LD card with tag number = tag */
-  for( idx = 0; idx < nchld; )
+  /* Look for the LD card of loading type 5, wire conductivity,
+   * whose tag number = tag */
+  more = gtk_tree_model_get_iter_first( GTK_TREE_MODEL(store), &iter_ld );
+  while( more && !found )
   {
-    gtk_tree_model_get( GTK_TREE_MODEL(store),
-        &iter_ld, GEOM_COL_NAME, &str, -1 );
+    gchar *name;
+    gint type, tag_val;
 
-    if( strcmp(str, "LD") == 0 )
-    {
-      g_free( str );
-      gint tag_val;
+    gtk_tree_model_get( GTK_TREE_MODEL(store), &iter_ld, CMND_COL_NAME, &name,
+        CMND_COL_I1, &type, CMND_COL_I2, &tag_val, -1 );
+    found = (g_strcmp0( name, "LD" ) == 0) && (type == 5) && (tag_val == tag);
+    g_free( name );
+
+    if( found )
       gtk_tree_model_get( GTK_TREE_MODEL(store),
-          &iter_ld, GEOM_COL_I2, &tag_val, -1 );
-      if( tag_val == tag )
-      {
-        break;
-      }
-    }
-    else g_free( str );
-
-    idx++;
-    if( !gtk_tree_model_iter_next(
-          GTK_TREE_MODEL(store), &iter_ld) )
-      break;
-
-  } /* for( idx = 0; idx < nchld; idx++ ) */
-
-  /* If not found LD card with tagnum = tag, return s=0 */
-  if( idx >= nchld )
-  {
-    *s = 0.0;
-    t = tag;
-    return( FALSE );
+          &iter_ld, CMND_COL_F1, &s, -1 );
+    else
+      more = gtk_tree_model_iter_next( GTK_TREE_MODEL(store), &iter_ld );
   }
 
-  /* If LD card for given tag is already read, abort */
-  if( t == tag ) return( FALSE );
-  else t = tag;
-
-  /* Get the loading type (we want LDTYP 5) */
-  gtk_tree_model_get( GTK_TREE_MODEL(store),
-      &iter_ld, GEOM_COL_I1, &type, -1 );
-  g_free( str );
-  if( type != 5 ) return( FALSE );
-
-  /* Get the wire conductivity S/m */
-  gtk_tree_model_get( GTK_TREE_MODEL(store),
-      &iter_ld, CMND_COL_F1, s, -1 );
-
-  return( TRUE );
+  return( s );
 } /* Get_Wire_Conductivity() */
 
 /*------------------------------------------------------------------------*/
@@ -809,7 +776,7 @@ Wire_Editor( int action )
             geom_edit_iexprs, geom_edit_fexprs );
 
         /* Get wire conductivity if specified in LD card */
-        Get_Wire_Conductivity(iv[SPIN_COL_I1], &s, cmnd_store);
+        s = Get_Wire_Conductivity( cmnd_store, iv[SPIN_COL_I1] );
         fv[WIRE_RES] = s;
 
         /*** Get tapered wire data if dia = 0 ***/
@@ -1710,7 +1677,7 @@ Arc_Editor( int action )
           geom_store, &iter_ga, iv, fv, geom_edit_iexprs, geom_edit_fexprs );
 
       /* Get wire conductivity if specified in LD card */
-      Get_Wire_Conductivity(iv[SPIN_COL_I1], &s, cmnd_store);
+      s = Get_Wire_Conductivity( cmnd_store, iv[SPIN_COL_I1] );
       break;
 
     case EDITOR_CANCEL: /* Cancel arc editor */
@@ -2006,7 +1973,7 @@ Helix_Editor( int action )
           geom_edit_iexprs, geom_edit_fexprs );
 
       /* Get wire conductivity if specified in LD card */
-      Get_Wire_Conductivity(iv[SPIN_COL_I1], &s, cmnd_store);
+      s = Get_Wire_Conductivity( cmnd_store, iv[SPIN_COL_I1] );
       fv[HELIX_RES] = s;
 
       /* Set Right hand or Left hand helix or spiral */
