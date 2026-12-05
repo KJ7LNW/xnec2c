@@ -237,8 +237,7 @@ Card_Clicked(
 
   if( isFlagSet(EDITOR_QUIT) )
   {
-    if( *editor ) editor_fun( EDITOR_APPLY );
-    ClearFlag( EDITOR_QUIT );
+    card_editor_quit( *editor, editor_fun );
     return;
   }
 
@@ -983,6 +982,31 @@ card_editors_close( void )
     Gtk_Widget_Destroy( card_editor_windows[idx] );
 
 } /* card_editors_close() */
+
+/*------------------------------------------------------------------*/
+
+/**
+ * card_editor_quit() - close a card editor window, discarding its unapplied
+ * edits
+ * @editor: the card editor's window, NULL while it is closed
+ * @editor_fun: the card editor's function, which closes its window, applying
+ *   nothing, when it finds EDITOR_QUIT set
+ */
+  void
+card_editor_quit( GtkWidget *editor, void editor_fun(int) )
+{
+  SetFlag( EDITOR_QUIT );
+  if( editor != NULL )
+    editor_fun( EDITOR_APPLY );
+  else
+  {
+    /* A closed card editor holds no card row */
+  }
+
+  /* A busy card editor returns before reading the flag */
+  ClearFlag( EDITOR_QUIT );
+
+} /* card_editor_quit() */
 
 /*------------------------------------------------------------------*/
 

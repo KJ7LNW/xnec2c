@@ -3091,7 +3091,7 @@ Gend_Editor( int action )
   /* Block callbacks. (Should be a better way to do this) */
   if( Give_Up( &busy, gend_editor) ) return;
 
-  /* Quit if forced quit flag set (treeview row removed) */
+  /* Quit if forced quit flag set (treeview row removed or rewritten) */
   if( isFlagSet(EDITOR_QUIT) )
   {
     ClearFlag( EDITOR_QUIT );
@@ -3111,6 +3111,14 @@ Gend_Editor( int action )
           GEOM_COL_I1, si, GEOM_COL_RAW, "", -1 );
       nec2_editor_mark_dirty();
       save_data = FALSE;
+
+      /* A ground plane leaves no use for a GN card stating free space */
+      if( si != 0 )
+        command_free_space_grounds_remove();
+      else
+      {
+        /* A flag stating no ground plane leaves the GN cards as they are */
+      }
     }
   } /* Save on Apply, OK, or New with unapplied edits */
 
@@ -3189,6 +3197,50 @@ Gend_Editor( int action )
   }
 
 } /* Gend_Editor() */
+
+/*------------------------------------------------------------------------*/
+
+/**
+ * geometry_ground_flag_clear() - clear the GE card's ground flag, as a GN card
+ * stating free space needs
+ *
+ * A ground flag held as an SY expression stays as typed, as the GE editor
+ * keeps it, so the reload lists any disagreement with the GN card.  A GE
+ * editor open on the card closes unapplied first, since it shows the flag the
+ * card loses.
+ */
+  void
+geometry_ground_flag_clear( void )
+{
+  GtkTreeIter iter_ge = { 0 };
+  gchar ge_iexprs[1][EXPR_FIELD_LEN] = { "" };
+  gint iv[2] = { 0, 0 };
+
+  /* Read the ground flag of the GE card ending the geometry cards */
+  if( gtk_tree_model_get_iter_first(GTK_TREE_MODEL(geom_store), &iter_ge) &&
+      card_row_seek(geom_store, &iter_ge, "GE") )
+  {
+    gtk_tree_model_get( GTK_TREE_MODEL(geom_store), &iter_ge,
+        GEOM_COL_I1, &iv[0], GEOM_COL_I2, &iv[1], -1 );
+    expr_edit_read_exprs( geom_store, &iter_ge, GEOM_COL_EI1, ge_iexprs, 1 );
+  }
+  else
+  {
+    /* A geometry card list lacking its GE card holds no ground flag */
+  }
+
+  if( (iv[0] != 0) && !expr_edit_field_protected(ge_iexprs[0]) )
+  {
+    card_editor_quit( gend_editor, Gend_Editor );
+    iv[0] = 0;
+    Set_Geometry_Int_Data( geom_store, &iter_ge, "GE", iv );
+  }
+  else
+  {
+    /* No ground flag to clear, or one held as an expression */
+  }
+
+} /* geometry_ground_flag_clear() */
 
 /*------------------------------------------------------------------------*/
 
@@ -3396,6 +3448,43 @@ Check_Card_Name(
   return( retv );
 
 } /* Check_Card_Name() */
+
+/*------------------------------------------------------------------------*/
+
+/**
+ * card_row_seek() - move a card list iterator to the first row, at or after
+ * the one it names, holding a card
+ * @store: the card list
+ * @iter: a row of @store; left on the row found
+ * @name: the card's mnemonic
+ *
+ * The geometry and command card lists hold a card's mnemonic in the same
+ * column, as Check_Card_Name() reads it.
+ *
+ * Return: TRUE when a row at or after @iter holds the card @name
+ */
+  gboolean
+card_row_seek( GtkListStore *store, GtkTreeIter *iter, const gchar *name )
+{
+  gboolean found = FALSE, more = TRUE;
+  gchar *str;
+
+  while( more && !found )
+  {
+    gtk_tree_model_get( GTK_TREE_MODEL(store), iter, GEOM_COL_NAME, &str, -1 );
+    found = (g_strcmp0( str, name ) == 0);
+    g_free( str );
+    if( !found )
+      more = gtk_tree_model_iter_next( GTK_TREE_MODEL(store), iter );
+    else
+    {
+      /* The iterator stays on the row holding the card */
+    }
+  }
+
+  return( found );
+
+} /* card_row_seek() */
 
 /*------------------------------------------------------------------------*/
 

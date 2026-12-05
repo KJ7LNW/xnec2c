@@ -1497,6 +1497,7 @@ void Draw_Colorcode(cairo_t *cr);
 void draw_colorcode_projected(cairo_t *cr);
 void Gtk_Widget_Destroy(GtkWidget **widget);
 void card_editors_close(void);
+void card_editor_quit(GtkWidget *editor, void editor_fun(int));
 /* callbacks.c */
 gboolean on_window_configure_event(GtkWidget *widget, GdkEventConfigure *event, gpointer user_data);
 void on_main_window_destroy(GObject *object, gpointer user_data);
@@ -1806,6 +1807,7 @@ gboolean on_escape_key_press_event(GtkWidget *widget, GdkEventKey *event, gpoint
 void Excitation_Command(int action);
 void Frequency_Command(int action);
 void Ground_Command(int action);
+void command_free_space_grounds_remove(void);
 void Ground2_Command(int action);
 void Radiation_Command(int action);
 void Loading_Command(int action);
@@ -1879,8 +1881,10 @@ void Scale_Editor(int action);
 void Cylinder_Editor(int action);
 void Transform_Editor(int action);
 void Gend_Editor(int action);
+void geometry_ground_flag_clear(void);
 void Sy_Card_Editor(int action);
 gboolean Check_Card_Name(GtkListStore *store, GtkTreeIter *iter, gboolean next, const gchar *name);
+gboolean card_row_seek(GtkListStore *store, GtkTreeIter *iter, const gchar *name);
 gboolean Give_Up(gboolean *busy, GtkWidget *widget);
 gboolean fr_cards_report_unprocessed(void);
 void card_row_discard(GtkListStore *store, GtkTreeIter *iter);

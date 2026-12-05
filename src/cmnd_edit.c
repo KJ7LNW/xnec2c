@@ -989,6 +989,14 @@ Ground_Command( int action )
       Remove_Row( cmnd_store, &iter_gd );
     }
 
+    /* A free-space ground leaves the GE card no ground plane to state */
+    if( iv[SPIN_COL_I1] == -1 )
+      geometry_ground_flag_clear();
+    else
+    {
+      /* A ground under the antenna keeps the GE card's ground flag */
+    }
+
     save_data  = FALSE;
   } /* Save on Apply, OK, or New with unapplied edits */
 
@@ -1408,6 +1416,53 @@ Ground_Command( int action )
   }
 
 } /* Ground_Command() */
+
+/*------------------------------------------------------------------------*/
+
+/**
+ * command_free_space_grounds_remove() - remove every GN card stating free
+ * space, as a ground plane the GE card states needs
+ *
+ * A GN card whose ground type is held as an SY expression stays as typed, so
+ * the reload lists any disagreement with the GE card.  An open ground editor
+ * closes unapplied before a GN card's row vanishes, since it can hold that
+ * row.
+ */
+  void
+command_free_space_grounds_remove( void )
+{
+  GtkTreeIter iter, iter_gn;
+  gchar gn_iexprs[1][EXPR_FIELD_LEN];
+  gint type;
+  gboolean more;
+
+  more = gtk_tree_model_get_iter_first( GTK_TREE_MODEL(cmnd_store), &iter ) &&
+    card_row_seek( cmnd_store, &iter, "GN" );
+  while( more )
+  {
+    /* Step to the next GN row before this one's removal */
+    iter_gn = iter;
+    more = gtk_tree_model_iter_next( GTK_TREE_MODEL(cmnd_store), &iter ) &&
+      card_row_seek( cmnd_store, &iter, "GN" );
+
+    gtk_tree_model_get( GTK_TREE_MODEL(cmnd_store), &iter_gn,
+        CMND_COL_I1, &type, -1 );
+    expr_edit_read_exprs( cmnd_store, &iter_gn, CMND_COL_EI1, gn_iexprs, 1 );
+
+    /* A free-space type held as a value goes; one held as an SY expression
+     * stays as typed */
+    if( (type == -1) && !expr_edit_field_protected(gn_iexprs[0]) )
+    {
+      card_editor_quit( ground_command, Ground_Command );
+      Remove_Row( cmnd_store, &iter_gn );
+    }
+    else
+    {
+      /* A ground under the antenna, or a type held as an expression, stays */
+    }
+  }
+
+} /* command_free_space_grounds_remove() */
 
 /*------------------------------------------------------------------------*/
 
