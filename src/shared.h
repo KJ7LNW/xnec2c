@@ -239,6 +239,11 @@ extern impedance_data_t *impedance_data;
  * projects it in the parent. */
 extern double *solver_cond;
 
+/* Store each frequency step's computation error, one entry per frequency
+ * step.  A Stop() raised inside New_Frequency() fills it in the process
+ * computing the step; the sweep driver reads it as it collects the step. */
+extern freq_step_fault_t *step_fault;
+
 /* Data for various calculations */
 extern calc_data_t calc_data;
 

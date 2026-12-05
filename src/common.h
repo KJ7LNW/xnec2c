@@ -204,6 +204,16 @@ static inline int dl_feq_eps(double a, double b, double eps) { return fabs(a - b
 #define ERR_OK      FALSE
 #define ERR_STOP    TRUE
 
+/* Capacity of the message Stop() formats and of the line it logs */
+#define STOP_MESG_SIZE 1024
+
+/* One frequency step's computation error, which voids the step's result */
+typedef struct
+{
+  gboolean failed;                /* the step's computation raised an error */
+  char     text[STOP_MESG_SIZE];  /* the first error the step raised */
+} freq_step_fault_t;
+
 /* Text a readout shows while it holds no value */
 #define READOUT_PLACEHOLDER "—"
 
@@ -2103,6 +2113,8 @@ void freq_step_update_ui(int new_step, gboolean force);
 void Near_Field_Pattern(void);
 void Frequency_Scale_Geometry(void);
 void New_Frequency(void);
+gboolean freq_step_computing(void);
+gboolean freq_step_fault_record(const char *mesg);
 
 gboolean Frequency_Loop(gpointer udata);
 void batch_finish_no_steps(void);

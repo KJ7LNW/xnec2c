@@ -36,9 +36,6 @@
 #define NOTICE_WRAP_CHARS 80
 #define NOTICE_SCREEN_FRACTION 0.6
 
-/* Capacity of the message Stop() formats and of the line it logs */
-#define STOP_MESG_SIZE 1024
-
 /* Report of an err value outside ERR_OK and ERR_STOP, with the message it carried */
 #define STOP_ERR_INVALID "invalid err=%d: %s\n"
 
@@ -58,14 +55,18 @@ static void stop_log( int err, const char *mesg );
 static void stop_log_quit( int err, const char *mesg );
 static void stop_log_halt( int err, const char *mesg );
 static void stop_dialog( int err, const char *mesg );
+static void stop_step_fault( int err, const char *mesg );
 
-/* Routes in priority order: a child process has no display, a batch run's
- * load leaves ending the run to the load's failure path, the rest of a batch
- * run has no operator, a running sweep's driver retires at its next step, and
- * an optimizer evaluation would raise one dialog per point, so each of them
- * logs; every other context shows the error dialog. */
+/* Routes in priority order: a frequency step computing on the calling thread
+ * voids its result with the error, which its sweep reports once it collects
+ * the step; a child process has no display, a batch run's load leaves ending
+ * the run to the load's failure path, the rest of a batch run has no operator,
+ * a running sweep's driver retires at its next step, and an optimizer
+ * evaluation would raise one dialog per point, so each of them logs; every
+ * other context shows the error dialog. */
 static const stop_route_t stop_routes[] =
 {
+  { .applies = freq_step_computing, .outcome = stop_step_fault },
   { .applies = isChild,            .outcome = stop_log      },
   { .applies = stop_in_batch_load, .outcome = stop_log      },
   { .applies = stop_in_batch,      .outcome = stop_log_quit },
@@ -458,6 +459,25 @@ stop_log_halt( int err, const char *mesg )
    * main thread joins and frees it, since a failing step on the driver
    * also reaches this call. */
   freq_sweep_stop_request();
+}
+
+/**
+ * stop_step_fault() - void the computing frequency step with an error
+ * @err: log severity of an error the step already holds, as stop_log() takes it
+ * @mesg: message, possibly holding newlines
+ *
+ * The step's first error travels with its result to the sweep driver, which
+ * leaves the step uncomputed, stops the sweep and reports the error; a later
+ * error of the same step logs here.
+ */
+static void
+stop_step_fault( int err, const char *mesg )
+{
+  /* The sweep driver reports the step's first error */
+  if( freq_step_fault_record( mesg ) )
+    return;
+
+  stop_log( err, mesg );
 }
 
 /**

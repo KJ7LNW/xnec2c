@@ -195,6 +195,9 @@ impedance_data_t *impedance_data = NULL;
 /* Interaction-matrix factorization health */
 double *solver_cond = NULL;
 
+/* Frequency step computation errors */
+freq_step_fault_t *step_fault = NULL;
+
 /* Data for various calculations */
 calc_data_t calc_data = { .freq_step = -1 };
 data_t data;

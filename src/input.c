@@ -114,6 +114,7 @@ input_data_free( void )
   Free_Impedance_Buffers();
 
   mem_array_free( &solver_cond );
+  mem_array_free( &step_fault );
 
   mem_array_free( &netcx.zped_port );
   mem_array_free( &netcx.iseg1 );
@@ -1974,6 +1975,10 @@ Read_Commands( void )
     /* Reset one factorization-health record for every frequency result. */
     mem_array_realloc( &solver_cond, calc_data.steps_total + 1 );
     mem_array_zero( solver_cond );
+
+    /* Reset one computation-error record for every frequency result. */
+    mem_array_realloc( &step_fault, calc_data.steps_total + 1 );
+    mem_array_zero( step_fault );
 
     /* Owned by the data model, not the freqplots UI: reset the selected
      * excitation port to the first port so a stale index from a prior model

@@ -668,6 +668,45 @@ Near_Field_Pattern( void )
 
 /*-----------------------------------------------------------------------*/
 
+/* Frequency step whose fault record a Stop() raised on this thread fills;
+ * -1 outside New_Frequency()'s stages */
+static _Thread_local int step_fault_slot = -1;
+
+/**
+ * freq_step_computing() - report whether this thread computes a frequency step
+ *
+ * Return: TRUE inside New_Frequency()'s stages on the calling thread
+ */
+  gboolean
+freq_step_computing( void )
+{
+  return( step_fault_slot >= 0 );
+}
+
+/**
+ * freq_step_fault_record() - void the computing step's result with an error
+ * @mesg: error the step's computation raised
+ *
+ * Keeps the step's first error, which the sweep reports once it collects the
+ * step; the step's result is void from that error on.
+ *
+ * Return: TRUE when @mesg became the step's recorded error, FALSE when the
+ * step already holds one
+ */
+  gboolean
+freq_step_fault_record( const char *mesg )
+{
+  freq_step_fault_t *fault = &step_fault[step_fault_slot];
+
+  /* A later error of a voided step: the caller logs it */
+  if( fault->failed )
+    return( FALSE );
+
+  fault->failed = TRUE;
+  g_strlcpy( fault->text, mesg, sizeof(fault->text) );
+  return( TRUE );
+}
+
 /* New_Frequency()
  *
  * (Re)calculates all frequency-dependent parameters
@@ -692,6 +731,11 @@ New_Frequency( void )
   }
 
   g_rec_mutex_lock(&freq_data_lock);
+
+  /* Route a Stop() the stages below raise on this thread into this step's
+   * fault record, which voids the step's result */
+  step_fault[calc_data.freq_step].failed = FALSE;
+  step_fault_slot = calc_data.freq_step;
 
   // Only show this if you manually change frequencies:
   clock_gettime(CLOCK_MONOTONIC, &start);
@@ -731,9 +775,12 @@ New_Frequency( void )
    * these functions. */
   struct_colors_fill_fstep( calc_data.freq_step );
 
+  step_fault_slot = -1;
+
   if( !CHILD )
   {
-    if( save.fstep != NULL && calc_data.freq_step >= 0 )
+    if( save.fstep != NULL && calc_data.freq_step >= 0 &&
+        !step_fault[calc_data.freq_step].failed )
       save.fstep[calc_data.freq_step] = 1;
   }
 
@@ -1083,6 +1130,37 @@ freq_loop_validate_result( freq_loop_state_t *state, child_proc_t *child )
 }
 
 /*
+ * freq_loop_accept_result - take one collected step result into the sweep
+ * @state: loop state; idle_stack updated
+ * @child: child whose step result was collected
+ *
+ * A raced result returns the child through freq_loop_validate_result and
+ * leaves its step for recalculation.  A result whose computation raised an
+ * error leaves its step uncomputed, stops the sweep so the dispatch scan
+ * never sends the step again, and reports the error through Stop(); every
+ * other result marks its step computed.
+ */
+static void
+freq_loop_accept_result( freq_loop_state_t *state, child_proc_t *child )
+{
+  int fstep = child->assigned_step;
+
+  if( !freq_loop_validate_result( state, child ) )
+    return;
+
+  if( step_fault[fstep].failed )
+  {
+    freq_sweep_stop_request();
+    Stop( ERR_STOP, "%s", step_fault[fstep].text );
+  }
+  else
+    save.fstep[fstep] = 1;
+
+  child->assigned_step = -1;
+  idle_stack_push( state, child );
+}
+
+/*
  * freq_loop_derive_workers - resolve the concurrency of one sweep
  * @max_step: highest dispatchable step index of this sweep
  *
@@ -1221,12 +1299,7 @@ freq_loop_collect_pending( freq_loop_state_t *state )
       if( child_procs[idx]->assigned_step == -1 )
         continue;
 
-      if( !freq_loop_validate_result( state, child_procs[idx] ) )
-        continue;
-
-      save.fstep[child_procs[idx]->assigned_step] = 1;
-      child_procs[idx]->assigned_step = -1;
-      idle_stack_push( state, child_procs[idx] );
+      freq_loop_accept_result( state, child_procs[idx] );
     }
     return TRUE;
   }
@@ -1261,12 +1334,7 @@ freq_loop_collect_pending( freq_loop_state_t *state )
       return FALSE;
     }
 
-    if( !freq_loop_validate_result( state, child_procs[idx] ) )
-      continue;
-
-    save.fstep[child_fstep] = 1;
-    child_procs[idx]->assigned_step = -1;
-    idle_stack_push( state, child_procs[idx] );
+    freq_loop_accept_result( state, child_procs[idx] );
   }
   g_rec_mutex_unlock(&freq_data_lock);
 
