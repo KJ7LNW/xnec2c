@@ -1067,6 +1067,61 @@ Wire_Editor( int action )
 
 /*------------------------------------------------------------------------*/
 
+/**
+ * patch_sc_chained - test whether an SC row continues a chain of SC cards
+ * @iter_sc: the patch editor's SC row
+ *
+ * An SC card following another SC card adds a patch of its own, continuing
+ * the patch ahead of it, and holds that patch's shape in its I2 field.
+ *
+ * Return: TRUE when the row directly ahead of @iter_sc is an SC card
+ */
+  static gboolean
+patch_sc_chained( const GtkTreeIter *iter_sc )
+{
+  /* Check_Card_Name moves the iterator it checks onto the row it reaches */
+  GtkTreeIter previous = *iter_sc;
+
+  return( Check_Card_Name(geom_store, &previous, PREVIOUS, "SC") );
+}
+
+/*------------------------------------------------------------------------*/
+
+/**
+ * patch_sc_row_write - write the patch editor's SC card fields to its SC row
+ * @iter_sc: the SC row, inserted after the selected row when it holds none
+ * @iv: the patch editor's integer fields, the SC card's from SPIN_COL_I3
+ * @fv: the patch editor's float fields, the SC card's from PATCH_X3
+ *
+ * Return: TRUE once the SC row holds the fields and the SC card's own field
+ * expressions, FALSE when the card check refuses them
+ */
+  static gboolean
+patch_sc_row_write( GtkTreeIter *iter_sc, gint *iv, gdouble *fv )
+{
+  gboolean written;
+
+  written = Set_Geometry_Data( geom_store, iter_sc, "SC",
+      &iv[SPIN_COL_I3], &fv[PATCH_X3], geom_edit_iexprs, geom_edit_fexprs );
+  if( written )
+  {
+    /* Set_Geometry_Data wrote SP's expression arrays to SC row;
+     * overwrite with the correct SC-specific expressions. */
+    gtk_list_store_set(geom_store, iter_sc,
+        GEOM_COL_EI1, "", GEOM_COL_EI2, "", -1);
+    expr_edit_write_exprs(geom_store, iter_sc,
+        GEOM_COL_EF1, patch_sc_fexprs, 7);
+  }
+  else
+  {
+    /* A refused SC row keeps its fields, its marks naming the fault */
+  }
+
+  return( written );
+}
+
+/*------------------------------------------------------------------------*/
+
 /* Patch_Editor()
  *
  * Handles all actions of the patch editor window
@@ -1194,40 +1249,64 @@ Patch_Editor( int action )
   {
     gboolean written;
 
-    /* Clear data not used in SC card */
-    iv[SPIN_COL_I3] = iv[SPIN_COL_I4] = 0;
-    fv[UNUSED_F1]   = fv[UNUSED_F2]   = 0.0;
-
-    /* Set SP data to treeview */
-    written = Set_Geometry_Data( geom_store, &iter_sp, name, iv, fv,
-        geom_edit_iexprs, geom_edit_fexprs );
-
-    /* Set SC card data to treeview if non arbitrary, checking an existing
-     * SC row even after a refused SP so that each card's fields show their
-     * own marks; an SC row the patch lacks lands after its SP or SM row
-     * once the SP write is accepted */
-    if( (ptype != PATCH_ARBT) &&
-        gtk_list_store_iter_is_valid(geom_store, &iter_sp) &&
-        (written || gtk_list_store_iter_is_valid(geom_store, &iter_sc)) )
+    /* An SC card following another SC card continues the patch ahead of
+     * it, so its own row alone takes the edit, holding its patch shape in
+     * I2 */
+    if( patch_sc_chained(&iter_sc) )
     {
-      card_row_select( geom_treeview, &iter_sp );
-      if( Set_Geometry_Data(geom_store,
-            &iter_sc, "SC", &iv[SPIN_COL_I3], &fv[PATCH_X3],
-            geom_edit_iexprs, geom_edit_fexprs) )
-      {
-        /* Set_Geometry_Data wrote SP's expression arrays to SC row;
-         * overwrite with the correct SC-specific expressions. */
-        gtk_list_store_set(geom_store, &iter_sc,
-            GEOM_COL_EI1, "", GEOM_COL_EI2, "", -1);
-        expr_edit_write_exprs(geom_store, &iter_sc,
-            GEOM_COL_EF1, patch_sc_fexprs, 7);
-      }
-      else written = FALSE;
+      iv[SPIN_COL_I3] = 0;
+      iv[SPIN_COL_I4] = ptype;
+      fv[UNUSED_F2]   = 0.0;
+      written = patch_sc_row_write( &iter_sc, iv, fv );
     }
     else
     {
-      /* An arbitrary patch holds no SC card, and a refused SP gains no SC
-       * row */
+      /* Clear data not used in SC card */
+      iv[SPIN_COL_I3] = iv[SPIN_COL_I4] = 0;
+      fv[UNUSED_F1]   = fv[UNUSED_F2]   = 0.0;
+
+      /* Set SP data to treeview */
+      written = Set_Geometry_Data( geom_store, &iter_sp, name, iv, fv,
+          geom_edit_iexprs, geom_edit_fexprs );
+
+      /* Set SC card data to treeview if non arbitrary, checking an existing
+       * SC row even after a refused SP so that each card's fields show their
+       * own marks; an SC row the patch lacks lands after its SP or SM row
+       * once the SP write is accepted */
+      if( (ptype != PATCH_ARBT) &&
+          gtk_list_store_iter_is_valid(geom_store, &iter_sp) &&
+          (written || gtk_list_store_iter_is_valid(geom_store, &iter_sc)) )
+      {
+        card_row_select( geom_treeview, &iter_sp );
+
+        /* The SC write runs ahead of the SP write's verdict */
+        written = patch_sc_row_write( &iter_sc, iv, fv ) && written;
+      }
+      else
+      {
+        /* An arbitrary patch holds no SC card, and a refused SP gains no SC
+         * row */
+      }
+
+      /* The patch row takes its patch type's card name, and an arbitrary
+       * patch keeps no SC row, once both writes are accepted */
+      if( written )
+      {
+        gtk_list_store_set( geom_store, &iter_sp, GEOM_COL_NAME, name, -1 );
+        if( ptype == PATCH_ARBT )
+          Remove_Row( geom_store, &iter_sc );
+        else
+        {
+          /* Keep the SC row the write accepted, with the SP or SM row
+           * directly ahead of it; an SP row inserted after an SC card
+           * lacking one moves there */
+          gtk_list_store_move_before( geom_store, &iter_sp, &iter_sc );
+        }
+      }
+      else
+      {
+        /* A refused card changes no card name or row order */
+      }
     }
 
     /* A refused card keeps the editor open, its edits unapplied */
@@ -1235,19 +1314,6 @@ Patch_Editor( int action )
     {
       save_data = busy = FALSE;
       return;
-    }
-
-    /* The patch row takes its patch type's card name, and an arbitrary
-     * patch keeps no SC row */
-    gtk_list_store_set( geom_store, &iter_sp, GEOM_COL_NAME, name, -1 );
-    if( ptype == PATCH_ARBT )
-      Remove_Row( geom_store, &iter_sc );
-    else
-    {
-      /* Keep the SC row the write accepted, with the SP or SM row directly
-       * ahead of it; an SP row inserted after an SC card lacking one moves
-       * there */
-      gtk_list_store_move_before( geom_store, &iter_sp, &iter_sc );
     }
 
     save_data = FALSE;
@@ -1305,6 +1371,18 @@ Patch_Editor( int action )
             Get_Geometry_Data( geom_store, &iter_sp, iv, fv,
                 geom_edit_iexprs, geom_edit_fexprs );
             ptype = PATCH_SURF;
+          }
+          else if( patch_sc_chained(&iter_sc) )
+          {
+            /* An SC card following another SC card adds a patch of its own
+             * and claims no SP or SM row; the editor shows the patch type its
+             * I2 names, rectangular when I2 names no type an SC card holds */
+            card_row_forget( &iter_sp );
+            if( (iv[SPIN_COL_I4] >= PATCH_RECT) &&
+                (iv[SPIN_COL_I4] <= PATCH_SURF) )
+              ptype = iv[SPIN_COL_I4];
+            else
+              ptype = PATCH_RECT;
           }
           else
           {
