@@ -612,6 +612,10 @@ List_Comments( void )
     /* Separate card's id mnemonic */
     Strlcpy( ain, line_buf, sizeof(ain) );
 
+    /* Capitalize the mnemonic, as the deck reader compares it */
+    ain[0] = g_ascii_toupper( ain[0] );
+    ain[1] = g_ascii_toupper( ain[1] );
+
     /* Append a comment row and fill in text if opening call */
     if( !ret ) gtk_list_store_append( cmnt_store, &iter );
     gtk_list_store_set(
