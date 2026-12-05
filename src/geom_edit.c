@@ -1606,8 +1606,8 @@ Patch_Editor( int action )
   if( ptset )
   {
     ptset = FALSE;
-    gtk_toggle_button_set_active( GTK_TOGGLE_BUTTON(
-          Builder_Get_Object(patch_editor_builder, rbutton[ptype])), TRUE );
+    builder_radio_activate( patch_editor_builder, rbutton,
+        (int)G_N_ELEMENTS(rbutton), ptype );
   }
 
   /* Gray out patch type radio buttons when I2 carries an expression */
@@ -3133,10 +3133,11 @@ Gend_Editor( int action )
       {
         gtk_tree_model_get( GTK_TREE_MODEL(geom_store),
             &iter_ge, GEOM_COL_I1, &si, -1 );
-        idx = si + 1;
-        toggle = GTK_TOGGLE_BUTTON(
-            Builder_Get_Object(gend_editor_builder, rdbutton[idx]) );
-        gtk_toggle_button_set_active( toggle, TRUE );
+
+        /* Check the button of the ground conect() computes, which takes
+         * every negative flag as -1 and every positive flag as 1 */
+        builder_radio_activate( gend_editor_builder, rdbutton, GE_RDBTN,
+            ((si > 0) - (si < 0)) + 1 );
       }
       else Stop( ERR_OK, _("Error reading row data\n"
             "Invalid list iterator") );

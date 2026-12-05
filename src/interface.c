@@ -177,6 +177,27 @@ Builder_Get_Object( GtkBuilder *builder, const gchar *name )
 
 /*------------------------------------------------------------------*/
 
+/**
+ * builder_radio_activate() - check the radio button an index names
+ * @builder: builder holding the radio buttons
+ * @names: radio button widget ids in index order
+ * @count: number of ids @names holds
+ * @index: position in @names of the radio button to check
+ *
+ * Checks the radio button names[index] identifies. An index outside
+ * @names names no button, and the button group keeps its checked button.
+ */
+  void
+builder_radio_activate( GtkBuilder *builder, gchar *const *names, int count, int index )
+{
+  if( (index < 0) || (index >= count) ) return;
+
+  gtk_toggle_button_set_active(
+      GTK_TOGGLE_BUTTON(Builder_Get_Object(builder, names[index])), TRUE );
+} /* builder_radio_activate() */
+
+/*------------------------------------------------------------------*/
+
 /* Gtk_Builder()
  *
  * Returns a GtkBuilder with required objects from file

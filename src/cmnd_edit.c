@@ -446,9 +446,8 @@ Excitation_Command( int action )
       }
 
       /* Set radio buttons */
-      toggle = GTK_TOGGLE_BUTTON( Builder_Get_Object(
-            excitation_editor_builder, typrdbtn[iv[SPIN_COL_I1]]) );
-      gtk_toggle_button_set_active( toggle, TRUE );
+      builder_radio_activate( excitation_editor_builder, typrdbtn,
+          EX_TYPRDBTN, iv[SPIN_COL_I1] );
 
       /* Set check buttons */
       toggle = GTK_TOGGLE_BUTTON( Builder_Get_Object(
@@ -1044,9 +1043,8 @@ Ground_Command( int action )
       memcpy(gn_fexprs, cmnd_edit_fexprs, sizeof(gn_fexprs));
 
       /* Set ground type radio buttons */
-      toggle = GTK_TOGGLE_BUTTON(
-          Builder_Get_Object(ground_editor_builder, rdbutton[iv[SPIN_COL_I1]+1]) );
-      gtk_toggle_button_set_active( toggle, TRUE );
+      builder_radio_activate( ground_editor_builder, rdbutton, GN_RDBTN,
+          iv[SPIN_COL_I1] + 1 );
 
       /* Write 1st ground data to the command editor; show expressions */
       if( (iv[SPIN_COL_I1] != 1) && (iv[SPIN_COL_I1] != -1) )
@@ -1703,37 +1701,29 @@ Radiation_Command( int action )
       Get_Command_Data( cmnd_store, &iter_rp, iv, fv );
 
       /* Set wave type radio buttons */
-      toggle = GTK_TOGGLE_BUTTON(
-          Builder_Get_Object(radiation_editor_builder, wrdbtn[iv[SPIN_COL_I1]]) );
-      gtk_toggle_button_set_active( toggle, TRUE );
+      builder_radio_activate( radiation_editor_builder, wrdbtn, RP_WRDBTN,
+          iv[SPIN_COL_I1] );
 
-      /* Set X radio buttons */
+      /* Set X radio buttons, the parser reading any nonzero X digit as 1 */
       xnda = iv[SPIN_COL_I4];
       idx = xnda/1000;
-      toggle = GTK_TOGGLE_BUTTON(
-          Builder_Get_Object(radiation_editor_builder, xrdbtn[idx]) );
-      gtk_toggle_button_set_active( toggle, TRUE );
+      builder_radio_activate( radiation_editor_builder, xrdbtn, RP_XRDBTN,
+          (idx != 0) );
 
       /* Set N type radio buttons */
       xnda -= idx*1000;
       idx = xnda/100;
-      toggle = GTK_TOGGLE_BUTTON(
-          Builder_Get_Object(radiation_editor_builder, nrdbtn[idx]) );
-      gtk_toggle_button_set_active( toggle, TRUE );
+      builder_radio_activate( radiation_editor_builder, nrdbtn, RP_NRDBTN, idx );
 
-      /* Set D type radio buttons */
+      /* Set D type radio buttons, the parser reading any nonzero D digit as 1 */
       xnda -= idx*100;
       idx = xnda/10;
-      toggle = GTK_TOGGLE_BUTTON(
-          Builder_Get_Object(radiation_editor_builder, drdbtn[idx]) );
-      gtk_toggle_button_set_active( toggle, TRUE );
+      builder_radio_activate( radiation_editor_builder, drdbtn, RP_DRDBTN,
+          (idx != 0) );
 
       /* Set A type radio buttons */
       xnda -= idx*10;
-      idx = xnda;
-      toggle = GTK_TOGGLE_BUTTON(
-          Builder_Get_Object(radiation_editor_builder, ardbtn[idx]) );
-      gtk_toggle_button_set_active( toggle, TRUE );
+      builder_radio_activate( radiation_editor_builder, ardbtn, RP_ARDBTN, xnda );
 
       /* Write int data to the command editor (I2 & I3); show expressions */
       for( idi = SPIN_COL_I2; idi <= SPIN_COL_I3; idi++ )
@@ -2069,9 +2059,8 @@ Loading_Command( int action )
       }
 
       /* Set active radio button */
-      toggle = GTK_TOGGLE_BUTTON(
-          Builder_Get_Object(loading_editor_builder, rdbutton[iv[SPIN_COL_I1]+1]) );
-      gtk_toggle_button_set_active( toggle, TRUE );
+      builder_radio_activate( loading_editor_builder, rdbutton, LD_RDBTN,
+          iv[SPIN_COL_I1] + 1 );
 
       /* Gray out loading type radios when I1 carries an expression */
       expr_edit_protect_widgets(loading_editor_builder,

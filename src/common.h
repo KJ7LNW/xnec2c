@@ -1931,6 +1931,7 @@ void input_reload_now(void);
 void input_reload_queue(void);
 /* interface.c */
 GtkWidget *Builder_Get_Object(GtkBuilder *builder, const gchar *name);
+void builder_radio_activate(GtkBuilder *builder, gchar *const *names, int count, int index);
 GtkWidget *create_main_window(GtkBuilder **builder);
 GtkWidget *create_filechooserdialog(GtkBuilder **builder);
 GtkWidget *create_freqplots_window(GtkBuilder **builder);
