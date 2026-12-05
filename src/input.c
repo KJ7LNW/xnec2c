@@ -843,6 +843,7 @@ datagn( void )
                 _("Move GM data card error") );
             continue;
           }
+          if( deck_check_card( deck_load_problems(), card, &fields ) == DECK_CARD_SKIP ) continue;
           xw1= xw1* TORAD;
           yw1= yw1* TORAD;
           zw1= zw1* TORAD;
@@ -1715,7 +1716,7 @@ Read_Commands( void )
           } /* if( itmp2 == 0 ) */
           else /* Tag num specified */
           {
-            if( (itmp3 == 0) && (itmp4 == 0) ) /* All segs of tag loaded */
+            if( itmp3 == 0 ) /* All segs of tag loaded */
             {
               for( idx = 0; idx < data.n; idx++ )
                 if(data.segments[idx].itag == itmp2 )

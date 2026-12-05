@@ -2,6 +2,7 @@
  * deck_check.c - per-card checks the deck parser runs on the cards it reads
  */
 
+#include <limits.h>
 #include <math.h>
 #include <string.h>
 #include "deck_check.h"
@@ -31,6 +32,11 @@ typedef struct
 
   /* DECK_FIELD_NONE when the card states no range end */
   deck_field_t segment_last;
+
+  /* Lowest value the segment field accepts: 1 where the card names one
+   * segment, 0 where a zero selects every segment of the tag, and INT_MIN
+   * where the card is read and ignored */
+  int position_min;
 } deck_tag_ref_t;
 
 static deck_card_verdict_t Tag_Seg_Error( deck_problems_t *list,
@@ -41,6 +47,8 @@ static deck_card_verdict_t check_taper_radii( deck_problems_t *list,
     deck_card_t at, deck_card_fields_t *card );
 static deck_card_verdict_t check_ngf_card( deck_problems_t *list,
     deck_card_t at, deck_card_fields_t *_card );
+static deck_card_verdict_t check_move( deck_problems_t *list,
+    deck_card_t at, deck_card_fields_t *card );
 static deck_card_verdict_t check_frequency_range( deck_problems_t *list,
     deck_card_t at, deck_card_fields_t *card );
 static deck_card_verdict_t check_ground_radials( deck_problems_t *list,
@@ -62,6 +70,7 @@ static const deck_card_check_t deck_card_checks[] =
   { .mnemonic = "GH", .check = Tag_Seg_Error },
   { .mnemonic = "GC", .check = check_taper_radii },
   { .mnemonic = "GF", .check = check_ngf_card },
+  { .mnemonic = "GM", .check = check_move },
   { .mnemonic = "FR", .check = check_frequency_range },
   { .mnemonic = "GN", .check = check_ground_radials },
   { .mnemonic = "LD", .check = check_load_tag_steps },
@@ -75,25 +84,27 @@ static const deck_card_check_t deck_card_checks[] =
 static const deck_tag_ref_t tag_ref_fields[] =
 {
   { .mnemonic = "CP", .tag = DECK_FIELD_I1, .segment = DECK_FIELD_I2,
-    .segment_last = DECK_FIELD_NONE },
+    .segment_last = DECK_FIELD_NONE, .position_min = INT_MIN },
   { .mnemonic = "CP", .tag = DECK_FIELD_I3, .segment = DECK_FIELD_I4,
-    .segment_last = DECK_FIELD_NONE },
+    .segment_last = DECK_FIELD_NONE, .position_min = INT_MIN },
   { .mnemonic = "EX", .names_segment = excitation_names_segment,
-    .tag = DECK_FIELD_I2, .segment = DECK_FIELD_I3, .segment_last = DECK_FIELD_NONE },
+    .tag = DECK_FIELD_I2, .segment = DECK_FIELD_I3, .segment_last = DECK_FIELD_NONE,
+    .position_min = 1 },
   { .mnemonic = "LD", .names_segment = load_names_segment,
-    .tag = DECK_FIELD_I2, .segment = DECK_FIELD_I3, .segment_last = DECK_FIELD_I4 },
+    .tag = DECK_FIELD_I2, .segment = DECK_FIELD_I3, .segment_last = DECK_FIELD_I4,
+    .position_min = 0 },
   { .mnemonic = "NT", .tag = DECK_FIELD_I1, .segment = DECK_FIELD_I2,
-    .segment_last = DECK_FIELD_NONE },
+    .segment_last = DECK_FIELD_NONE, .position_min = 1 },
   { .mnemonic = "NT", .tag = DECK_FIELD_I3, .segment = DECK_FIELD_I4,
-    .segment_last = DECK_FIELD_NONE },
+    .segment_last = DECK_FIELD_NONE, .position_min = 1 },
   { .mnemonic = "PQ", .tag = DECK_FIELD_I2, .segment = DECK_FIELD_I3,
-    .segment_last = DECK_FIELD_I4 },
+    .segment_last = DECK_FIELD_I4, .position_min = INT_MIN },
   { .mnemonic = "PT", .tag = DECK_FIELD_I2, .segment = DECK_FIELD_I3,
-    .segment_last = DECK_FIELD_I4 },
+    .segment_last = DECK_FIELD_I4, .position_min = INT_MIN },
   { .mnemonic = "TL", .tag = DECK_FIELD_I1, .segment = DECK_FIELD_I2,
-    .segment_last = DECK_FIELD_NONE },
+    .segment_last = DECK_FIELD_NONE, .position_min = 1 },
   { .mnemonic = "TL", .tag = DECK_FIELD_I3, .segment = DECK_FIELD_I4,
-    .segment_last = DECK_FIELD_NONE },
+    .segment_last = DECK_FIELD_NONE, .position_min = 1 },
   { .mnemonic = NULL }
 };
 
@@ -222,6 +233,42 @@ check_ngf_card( deck_problems_t *list, deck_card_t at, deck_card_fields_t *_card
       _("\"GF\" card (NGF solution)\n"
         "is not supported") );
   return( DECK_CARD_SKIP );
+}
+
+/*-----------------------------------------------------------------------*/
+
+/**
+ * check_move() - check that a GM card starts the structure it moves at a tag a
+ * segment carries
+ * @list: problem list taking the failure
+ * @at: the card checked
+ * @card: the card's fields, F7 its ITS, the tag whose first segment starts the
+ *        structure moved; an ITS of 0 moves the whole structure
+ *
+ * Return: DECK_CARD_SKIP when the structure holds segments and none carries
+ * ITS, else DECK_CARD_ACCEPT
+ */
+  static deck_card_verdict_t
+check_move( deck_problems_t *list, deck_card_t at, deck_card_fields_t *card )
+{
+  /* Round ITS to the tag number move() searches for */
+  int its = (int)( card->fv[6] + 0.5 );
+  deck_card_verdict_t verdict;
+
+  if( (its > 0) && (data.n > 0) && (segment_of_tag( its, 1 ) < 0) )
+  {
+    /* The card starts its move at a tag no segment carries */
+    deck_problem_add( list, at, DECK_ERROR, DECK_FIELD_F7,
+        _("Move GM data card error") );
+    verdict = DECK_CARD_SKIP;
+  }
+  else
+  {
+    /* ITS names a carried tag or the whole structure, or no segment exists */
+    verdict = DECK_CARD_ACCEPT;
+  }
+
+  return( verdict );
 }
 
 /*-----------------------------------------------------------------------*/
@@ -580,9 +627,9 @@ load_names_segment( const deck_card_fields_t *card )
  * @ref: the reference's fields
  * @card: the card's fields
  *
- * A position below 1 names the tag alone, as a card selecting every segment
- * of a tag does, and a range end past the first position extends the
- * reference to that end.
+ * A position below 1 that the row accepts names the tag alone, as a card
+ * selecting every segment of a tag does, and a range end past the first
+ * position extends the reference to that end.
  *
  * Return: DECK_FIELD_NONE for a zero tag, which selects segments by absolute
  * position, or when the tag carries every position named; else the tag's
@@ -634,8 +681,8 @@ tag_ref_missing_field( const deck_tag_ref_t *ref, const deck_card_fields_t *card
  * tag binds the reference to the intended conductor. The card is accepted
  * either way, since absolute positioning is legal NEC input.
  *
- * Return: DECK_CARD_SKIP when the reference names a segment no wire carries,
- * else DECK_CARD_ACCEPT
+ * Return: DECK_CARD_SKIP when the reference names a position below the lowest
+ * its card accepts or a segment no wire carries, else DECK_CARD_ACCEPT
  */
   static deck_card_verdict_t
 tag_ref_check( deck_problems_t *list, deck_card_t at, const deck_tag_ref_t *ref,
@@ -654,6 +701,14 @@ tag_ref_check( deck_problems_t *list, deck_card_t at, const deck_tag_ref_t *ref,
         " reference the segment within that tag unless absolute positioning is"
         " intended\n", at.mnemonic, segment);
     verdict = DECK_CARD_ACCEPT;
+  }
+  else if( segment < ref->position_min )
+  {
+    /* The reference's position lies below every position its card names */
+    deck_problem_add( list, at, DECK_ERROR, ref->segment,
+        _("Parameter specifying segment\n"
+          "position in a group of equal tags is zero") );
+    verdict = DECK_CARD_SKIP;
   }
   else if( missing == DECK_FIELD_NONE )
   {
