@@ -50,6 +50,9 @@ static GtkWidget **const card_editor_windows[] =
   NULL
 };
 
+/* Object data key of a card editor window's glade title */
+static const gchar card_editor_title_key[] = "card-editor-title";
+
 /* The card row an open request names, held from card_open_request_begin()
  * to card_open_request_end() while the request's editor applies the card it
  * holds first */
@@ -298,7 +301,111 @@ card_open_request_end( void )
 /*-----------------------------------------------------------------------*/
 
 /**
+ * card_editor_title_base() - give a card editor window's glade title
+ * @editor: the card editor window
+ *
+ * Keeps the title the window shows when first asked, its glade title, as
+ * object data of the window for every later title.
+ *
+ * Return: the glade title, owned by @editor
+ */
+  static const gchar *
+card_editor_title_base( GtkWidget *editor )
+{
+  gchar *base = g_object_get_data( G_OBJECT(editor), card_editor_title_key );
+
+  if( base != NULL ) return( base );
+
+  base = g_strdup( gtk_window_get_title(GTK_WINDOW(editor)) );
+  g_object_set_data_full( G_OBJECT(editor), card_editor_title_key, base, g_free );
+
+  return( base );
+} /* card_editor_title_base() */
+
+/*-----------------------------------------------------------------------*/
+
+/**
+ * card_editor_title_set() - title a card editor window with the card a row holds
+ * @editor: the card editor window
+ * @store: the card list holding the row
+ * @iter: the card's row
+ *
+ * Titles the window with its glade title, then the card's deck file and line,
+ * its mnemonic and its row as the problem pane numbers them, and the tag a
+ * wire card gives.  A row added since the deck was listed holds no deck line
+ * and shows no file and line.
+ */
+  void
+card_editor_title_set( GtkWidget *editor, GtkListStore *store, GtkTreeIter *iter )
+{
+  deck_card_t card = { .section = (store == geom_store)
+    ? DECK_SECTION_GEOMETRY : DECK_SECTION_COMMAND };
+  GtkTreePath *path;
+  GString *title;
+  gchar *mnemonic, *deck_name, *label;
+  gint tag;
+
+  gtk_tree_model_get( GTK_TREE_MODEL(store), iter, GEOM_COL_NAME, &mnemonic,
+      (card.section == DECK_SECTION_GEOMETRY) ? GEOM_COL_LINE : CMND_COL_LINE,
+      &card.line, -1 );
+  g_strlcpy( card.mnemonic, mnemonic, sizeof(card.mnemonic) );
+  g_free( mnemonic );
+  path = gtk_tree_model_get_path( GTK_TREE_MODEL(store), iter );
+  card.row = gtk_tree_path_get_indices( path )[0];
+  gtk_tree_path_free( path );
+  title = g_string_new( card_editor_title_base(editor) );
+
+  /* Deck file name and line, in the problem log lines' file:line form */
+  g_string_append( title, " — " );
+  if( card.line > 0 )
+  {
+    deck_name = g_path_get_basename( rc_config.input_file );
+    g_string_append_printf( title, "%s:%d: ", deck_name, card.line );
+    g_free( deck_name );
+  }
+  else
+  {
+    /* A row added since the deck was listed has no deck line */
+  }
+
+  /* Card and row, as the problem pane names them, then a wire's tag */
+  label = deck_card_label( card );
+  g_string_append( title, label );
+  g_free( label );
+  if( wire_card_named(card.mnemonic) )
+  {
+    gtk_tree_model_get( GTK_TREE_MODEL(store), iter, GEOM_COL_I1, &tag, -1 );
+    g_string_append_printf( title, ", %s %d", _("Tag Number"), tag );
+  }
+  else
+  {
+    /* Other cards give no wire a tag */
+  }
+
+  gtk_window_set_title( GTK_WINDOW(editor), title->str );
+  g_string_free( title, TRUE );
+} /* card_editor_title_set() */
+
+/*-----------------------------------------------------------------------*/
+
+/**
+ * card_editor_title_clear() - title a card editor window with its glade title
+ * @editor: the card editor window
+ *
+ * A card editor starting a New card edits no card row, so its title names no
+ * card.
+ */
+  void
+card_editor_title_clear( GtkWidget *editor )
+{
+  gtk_window_set_title( GTK_WINDOW(editor), card_editor_title_base(editor) );
+} /* card_editor_title_clear() */
+
+/*-----------------------------------------------------------------------*/
+
+/**
  * card_row_open() - read the card row an open request names into its editor
+ * @editor: the card editor window, titled with the card it edits
  * @view: the card list the editor edits
  * @store: the card list's store
  * @iter: the editor's card row, set to the request's row
@@ -308,10 +415,12 @@ card_open_request_end( void )
  * first, and the apply can select a row it inserts or an owner row, or
  * remove the request's row.  The row card_open_request_begin() held names
  * the card the editor edits and becomes the selected row; a request whose
- * row the apply removed leaves @iter on the card the editor holds.
+ * row the apply removed leaves @iter on the card the editor holds.  The
+ * editor's title names the card @iter holds.
  */
   void
 card_row_open(
+    GtkWidget *editor,
     GtkTreeView *view,
     GtkListStore *store,
     GtkTreeIter *iter,
@@ -343,6 +452,8 @@ card_row_open(
   gtk_tree_model_get( GTK_TREE_MODEL(store), iter, GEOM_COL_NAME, &str, -1 );
   Strlcpy( name, str, 3 );
   g_free( str );
+
+  card_editor_title_set( editor, store, iter );
 
 } /* card_row_open() */
 

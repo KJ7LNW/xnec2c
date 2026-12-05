@@ -146,6 +146,10 @@ enum GEOM_CARD
   /* Raw SY card definition text, e.g. "FREQ=146, C=299.792458" */
   GEOM_COL_RAW,
 
+  /* Deck line the card was listed from (int, not displayed); 0 for a row
+   * added since the listing */
+  GEOM_COL_LINE,
+
   GEOM_NUM_COLS
 };
 
@@ -184,6 +188,10 @@ enum CMND_CARD
 
   /* Raw SY card definition text */
   CMND_COL_RAW,
+
+  /* Deck line the card was listed from (int, not displayed); 0 for a row
+   * added since the listing */
+  CMND_COL_LINE,
 
   CMND_NUM_COLS
 };

@@ -1466,7 +1466,9 @@ void
 Card_Clicked(GtkWidget **editor, GtkBuilder **editor_builder, GtkWidget *create_fun(GtkBuilder **), void editor_fun(int), int *editor_action);
 void card_open_request_begin(GtkTreeView *view);
 void card_open_request_end(void);
-void card_row_open(GtkTreeView *view, GtkListStore *store, GtkTreeIter *iter, gchar *name);
+void card_editor_title_set(GtkWidget *editor, GtkListStore *store, GtkTreeIter *iter);
+void card_editor_title_clear(GtkWidget *editor);
+void card_row_open(GtkWidget *editor, GtkTreeView *view, GtkListStore *store, GtkTreeIter *iter, gchar *name);
 void Main_Rdpattern_Activate(gboolean from_menu);
 void Main_Freqplots_Activate(void);
 void rdpattern_mode_apply(void);
@@ -1893,6 +1895,7 @@ void Cylinder_Editor(int action);
 void Transform_Editor(int action);
 void Gend_Editor(int action);
 void geometry_ground_flag_clear(void);
+gboolean wire_card_named(const gchar *name);
 void Sy_Card_Editor(int action);
 gboolean Check_Card_Name(GtkListStore *store, GtkTreeIter *iter, gboolean next, const gchar *name);
 gboolean card_row_seek(GtkListStore *store, GtkTreeIter *iter, const gchar *name);

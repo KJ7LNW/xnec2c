@@ -280,7 +280,7 @@ Set_Geometry_Int_Data(
  *
  * Return: TRUE for GW, GA and GH
  */
-  static gboolean
+  gboolean
 wire_card_named( const gchar *name )
 {
   gboolean named = FALSE;
@@ -892,6 +892,7 @@ Wire_Editor( int action )
   switch( action )
   {
     case EDITOR_NEW: /* New wire row(s) to create */
+      card_editor_title_clear( wire_editor );
       deck_problem_ui_marks_clear( "GW" );
 
       /* The new wire gains its rows once a write accepts them */
@@ -919,7 +920,7 @@ Wire_Editor( int action )
     case EDITOR_EDIT:  /* Edit a wire row (GW/GC) */
       /* Get selected row */
       card_row_open(
-          geom_treeview, geom_store, &iter_gw, name );
+          wire_editor, geom_treeview, geom_store, &iter_gw, name );
       iter_gc = iter_gw;
 
       /*** Editing a GC card ***/
@@ -1468,6 +1469,8 @@ Patch_Editor( int action )
   switch( action )
   {
     case EDITOR_NEW: /* New patch to edit, enter some default data */
+      card_editor_title_clear( patch_editor );
+
       /* The new patch gains its rows once a write accepts them */
       card_row_forget( &iter_sp );
       card_row_forget( &iter_sc );
@@ -1482,7 +1485,7 @@ Patch_Editor( int action )
     case EDITOR_EDIT:  /* Edit a selected geometry row */
       /* Get selected row */
       card_row_open(
-          geom_treeview, geom_store, &iter_sp, name );
+          patch_editor, geom_treeview, geom_store, &iter_sp, name );
       iter_sc = iter_sp;
 
       /*** Editing an SC card ***/
@@ -1919,6 +1922,7 @@ Arc_Editor( int action )
   switch( action )
   {
     case EDITOR_NEW: /* New arc row to create */
+      card_editor_title_clear( arc_editor );
       deck_problem_ui_marks_clear( "GA" );
 
       /* The new card gains its row once a write accepts it */
@@ -1939,7 +1943,7 @@ Arc_Editor( int action )
     case EDITOR_EDIT:  /* Edit an arc row (GA) selected in treeview */
       /* Get selected row */
       card_row_open(
-          geom_treeview, geom_store, &iter_ga, name );
+          arc_editor, geom_treeview, geom_store, &iter_ga, name );
 
       /* Get arc data from tree view */
       Get_Geometry_Data(
@@ -2216,6 +2220,7 @@ Helix_Editor( int action )
   switch( action )
   {
     case EDITOR_NEW: /* New helix row to create */
+      card_editor_title_clear( helix_editor );
       deck_problem_ui_marks_clear( "GH" );
 
       /* The new card gains its row once a write accepts it */
@@ -2235,7 +2240,7 @@ Helix_Editor( int action )
 
     case EDITOR_EDIT:  /* Edit a helix row (GH) */
       /* Get selected row */
-      card_row_open( geom_treeview, geom_store, &iter_gh, name );
+      card_row_open( helix_editor, geom_treeview, geom_store, &iter_gh, name );
 
       /* Get helix data from tree view */
       Get_Geometry_Data( geom_store, &iter_gh, iv, fv,
@@ -2613,6 +2618,8 @@ Reflect_Editor( int action )
   switch( action )
   {
     case EDITOR_NEW: /* New reflect row to create */
+      card_editor_title_clear( reflect_editor );
+
       /* The new card gains its row once a write accepts it */
       card_row_forget( &iter_gx );
 
@@ -2625,7 +2632,7 @@ Reflect_Editor( int action )
     case EDITOR_EDIT:  /* Edit a reflect row (GX) selected in treeview */
       /* Get selected row */
       card_row_open(
-          geom_treeview, geom_store, &iter_gx, name );
+          reflect_editor, geom_treeview, geom_store, &iter_gx, name );
 
       /* Get reflect data from tree view */
       Get_Geometry_Int_Data( geom_store, &iter_gx, iv );
@@ -2794,6 +2801,8 @@ Scale_Editor( int action )
   switch( action )
   {
     case EDITOR_NEW: /* New scale row to create */
+      card_editor_title_clear( scale_editor );
+
       /* The new card gains its row once a write accepts it */
       card_row_forget( &iter_gs );
 
@@ -2807,7 +2816,7 @@ Scale_Editor( int action )
     case EDITOR_EDIT:  /* Edit a scale row (GS) selected in treeview */
       /* Get selected row */
       card_row_open(
-          geom_treeview, geom_store, &iter_gs, name );
+          scale_editor, geom_treeview, geom_store, &iter_gs, name );
 
       /* Get tag from-to data from tree view */
       Get_Geometry_Int_Data( geom_store, &iter_gs, iv );
@@ -2954,6 +2963,8 @@ Cylinder_Editor( int action )
   switch( action )
   {
     case EDITOR_NEW: /* New cylinder row to create */
+      card_editor_title_clear( cylinder_editor );
+
       /* The new card gains its row once a write accepts it */
       card_row_forget( &iter_gr );
 
@@ -2967,7 +2978,7 @@ Cylinder_Editor( int action )
     case EDITOR_EDIT:  /* Edit a cylinder row (GR) selected in treeview */
       /* Get selected row */
       card_row_open(
-          geom_treeview, geom_store, &iter_gr, name);
+          cylinder_editor, geom_treeview, geom_store, &iter_gr, name);
 
       /* Get integer data from cylinder editor */
       Get_Geometry_Int_Data( geom_store, &iter_gr, iv );
@@ -3103,6 +3114,8 @@ Transform_Editor( int action )
   switch( action )
   {
     case EDITOR_NEW: /* New transform row to create */
+      card_editor_title_clear( transform_editor );
+
       /* The new card gains its row once a write accepts it */
       card_row_forget( &iter_gm );
 
@@ -3114,7 +3127,8 @@ Transform_Editor( int action )
 
     case EDITOR_EDIT:  /* Edit transform row (GM) selected in treeview */
       /* Get selected row */
-      card_row_open(geom_treeview, geom_store, &iter_gm, name);
+      card_row_open(transform_editor, geom_treeview, geom_store, &iter_gm,
+                    name);
 
       /* Get integer data from transform editor */
       Get_Geometry_Data( geom_store, &iter_gm, iv, fv,
@@ -3279,7 +3293,7 @@ Gend_Editor( int action )
       }
 
       /* Get selected row */
-      card_row_open( geom_treeview, geom_store, &iter_ge, name );
+      card_row_open( gend_editor, geom_treeview, geom_store, &iter_ge, name );
 
       /* Get integer data from transform editor */
       if( gtk_list_store_iter_is_valid(geom_store, &iter_ge) )
@@ -3509,6 +3523,9 @@ Sy_Card_Editor( int action )
       _("_Cancel"), GTK_RESPONSE_CANCEL,
       _("_Apply"), GTK_RESPONSE_ACCEPT,
       NULL);
+
+  /* Name the SY card the dialog edits in its title */
+  card_editor_title_set( dialog, store, &iter );
 
   GtkWidget *content = gtk_dialog_get_content_area(GTK_DIALOG(dialog));
   GtkWidget *label = gtk_label_new(

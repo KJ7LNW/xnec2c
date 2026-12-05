@@ -430,6 +430,7 @@ Excitation_Command( int action )
   switch( action )
   {
     case EDITOR_NEW: /* New excitation row to create */
+      card_editor_title_clear( excitation_command );
       deck_problem_ui_marks_clear( "EX" );
 
       /* The new card gains its row once a write accepts it */
@@ -444,7 +445,7 @@ Excitation_Command( int action )
     case EDITOR_EDIT: /* Edit a command row (EX card) */
       /* Get selected row */
       card_row_open(
-          cmnd_treeview, cmnd_store, &iter_ex, name );
+          excitation_command, cmnd_treeview, cmnd_store, &iter_ex, name );
 
       /* Get data from command editor */
       Get_Command_Data( cmnd_store, &iter_ex, iv, fv );
@@ -749,6 +750,7 @@ Frequency_Command( int action )
   switch( action )
   {
     case EDITOR_NEW: /* New frequency row to create */
+      card_editor_title_clear( frequency_command );
       deck_problem_ui_marks_clear( "FR" );
 
       /* The new card gains its row once a write accepts it */
@@ -762,7 +764,8 @@ Frequency_Command( int action )
 
     case EDITOR_EDIT: /* Edit a command row (FR card) */
       /* Get selected row */
-      card_row_open( cmnd_treeview, cmnd_store, &iter_fr, name );
+      card_row_open( frequency_command, cmnd_treeview, cmnd_store, &iter_fr,
+                    name );
 
       /* Get data from command editor */
       Get_Command_Data( cmnd_store, &iter_fr, iv, fv );
@@ -1043,6 +1046,7 @@ Ground_Command( int action )
   switch( action )
   {
     case EDITOR_NEW: /* New ground row to create */
+      card_editor_title_clear( ground_command );
       deck_problem_ui_marks_clear( "GN" );
 
       /* Reset to perfect ground */
@@ -1077,7 +1081,8 @@ Ground_Command( int action )
       gtk_toggle_button_set_active( toggle, FALSE );
 
       /* Get selected row */
-      card_row_open( cmnd_treeview, cmnd_store, &iter_gn, name );
+      card_row_open( ground_command, cmnd_treeview, cmnd_store, &iter_gn,
+                    name );
 
       /* Get data from command editor */
       Get_Command_Data( cmnd_store, &iter_gn, iv, fv );
@@ -1705,7 +1710,9 @@ Ground2_Command( int action )
   /* Respond to user action */
   switch( action )
   {
-    case EDITOR_NEW: /* New rad pattern row to create */
+    case EDITOR_NEW: /* New GD row to create */
+      card_editor_title_clear( ground2_command );
+
       /* The new card gains its row once a write accepts it */
       card_row_forget( &iter_gd );
 
@@ -1717,7 +1724,8 @@ Ground2_Command( int action )
 
     case EDITOR_EDIT:  /* Edit a command row (GD) */
       /* Get selected row */
-      card_row_open( cmnd_treeview, cmnd_store, &iter_gd, name );
+      card_row_open( ground2_command, cmnd_treeview, cmnd_store, &iter_gd,
+                    name );
 
       /* Get data from command editor */
       Get_Command_Data( cmnd_store, &iter_gd, iv, fv );
@@ -1910,6 +1918,7 @@ Radiation_Command( int action )
   switch( action )
   {
     case EDITOR_NEW: /* New rad pattern row to create */
+      card_editor_title_clear( radiation_command );
       deck_problem_ui_marks_clear( "RP" );
 
       /* The new card gains its row once a write accepts it */
@@ -1924,7 +1933,8 @@ Radiation_Command( int action )
 
     case EDITOR_EDIT:  /* Edit a command row (RP) */
       /* Get selected row */
-      card_row_open( cmnd_treeview, cmnd_store, &iter_rp, name );
+      card_row_open( radiation_command, cmnd_treeview, cmnd_store, &iter_rp,
+                    name );
 
       /* Get data from command editor */
       Get_Command_Data( cmnd_store, &iter_rp, iv, fv );
@@ -2239,6 +2249,7 @@ Loading_Command( int action )
   switch( action )
   {
     case EDITOR_NEW: /* New loading row to create */
+      card_editor_title_clear( loading_command );
       deck_problem_ui_marks_clear( "LD" );
 
       /* The new card gains its row once a write accepts it */
@@ -2259,7 +2270,8 @@ Loading_Command( int action )
         fv[idf] = 0.0;
 
       /* Get selected row */
-      card_row_open( cmnd_treeview, cmnd_store, &iter_ld, name );
+      card_row_open( loading_command, cmnd_treeview, cmnd_store, &iter_ld,
+                    name );
 
       /* Get data from command editor */
       Get_Command_Data( cmnd_store, &iter_ld, iv, fv );
@@ -2536,6 +2548,7 @@ Network_Command( int action )
   switch( action )
   {
     case EDITOR_NEW: /* New network row to create */
+      card_editor_title_clear( network_command );
       deck_problem_ui_marks_clear( "NT" );
 
       /* The new card gains its row once a write accepts it */
@@ -2549,7 +2562,8 @@ Network_Command( int action )
 
     case EDITOR_EDIT:  /* Edit a command row (NT) selected in treeview */
       /* Get selected row */
-      card_row_open( cmnd_treeview, cmnd_store, &iter_nt, name );
+      card_row_open( network_command, cmnd_treeview, cmnd_store, &iter_nt,
+                    name );
 
       /* Get data from command editor */
       Get_Command_Data( cmnd_store, &iter_nt, iv, fv );
@@ -2698,6 +2712,7 @@ Txline_Command( int action )
   switch( action )
   {
     case EDITOR_NEW: /* New transmission line row to create */
+      card_editor_title_clear( txline_command );
       deck_problem_ui_marks_clear( "TL" );
 
       /* The new card gains its row once a write accepts it */
@@ -2711,7 +2726,8 @@ Txline_Command( int action )
 
     case EDITOR_EDIT:  /* Edit a command row (TL) selected in treeview */
       /* Get selected row */
-      card_row_open( cmnd_treeview, cmnd_store, &iter_tl, name );
+      card_row_open( txline_command, cmnd_treeview, cmnd_store, &iter_tl,
+                    name );
 
       /* Get data from command editor */
       Get_Command_Data( cmnd_store, &iter_tl, iv, fv );
@@ -2952,6 +2968,8 @@ Nearfield_Command( int action )
   switch( action )
   {
     case EDITOR_NEW: /* New near field row to create */
+      card_editor_title_clear( nearfield_command );
+
       /* The new near field gains its rows once a write accepts them */
       card_row_forget( &iter_ne );
       card_row_forget( &iter_nh );
@@ -2965,7 +2983,8 @@ Nearfield_Command( int action )
 
     case EDITOR_EDIT:  /* Edit a command row (NE/NH) */
       /* Get selected row */
-      card_row_open( cmnd_treeview, cmnd_store, &iter_ne, name );
+      card_row_open( nearfield_command, cmnd_treeview, cmnd_store, &iter_ne,
+                    name );
       iter_nh = iter_ne;
 
       /* Get data from command editor */
@@ -3216,6 +3235,8 @@ Kernel_Command( int action )
   switch( action )
   {
     case EDITOR_NEW: /* New kernel row to create */
+      card_editor_title_clear( kernel_command );
+
       /* The new card gains its row once a write accepts it */
       card_row_forget( &iter_ek );
 
@@ -3233,7 +3254,7 @@ Kernel_Command( int action )
     case EDITOR_EDIT:  /* Edit a command row (EK) */
       /* Get selected row */
       card_row_open(
-          cmnd_treeview, cmnd_store, &iter_ek, name );
+          kernel_command, cmnd_treeview, cmnd_store, &iter_ek, name );
 
       /* Get data from command editor */
       if( gtk_list_store_iter_is_valid(cmnd_store, &iter_ek) )
@@ -3353,6 +3374,8 @@ Intrange_Command( int action )
   switch( action )
   {
     case EDITOR_NEW: /* New inter approx range row to create */
+      card_editor_title_clear( intrange_command );
+
       /* The new card gains its row once a write accepts it */
       card_row_forget( &iter_kh );
 
@@ -3369,7 +3392,8 @@ Intrange_Command( int action )
 
     case EDITOR_EDIT:  /* Edit a command row (KH) */
       /* Get selected row */
-      card_row_open( cmnd_treeview, cmnd_store, &iter_kh, name );
+      card_row_open( intrange_command, cmnd_treeview, cmnd_store, &iter_kh,
+                    name );
 
       /* Get data from command editor */
       if( gtk_list_store_iter_is_valid(cmnd_store, &iter_kh) )
@@ -3491,6 +3515,8 @@ Execute_Command( int action )
   switch( action )
   {
     case EDITOR_NEW: /* New execute row to create */
+      card_editor_title_clear( execute_command );
+
       /* The new card gains its row once a write accepts it */
       card_row_forget( &iter_xq );
 
@@ -3509,7 +3535,7 @@ Execute_Command( int action )
     case EDITOR_EDIT:  /* Edit a command row (XQ) */
       /* Get selected row */
       card_row_open(
-          cmnd_treeview, cmnd_store, &iter_xq, name );
+          execute_command, cmnd_treeview, cmnd_store, &iter_xq, name );
 
       /* Get data from command editor */
       if( gtk_list_store_iter_is_valid(cmnd_store, &iter_xq) )
@@ -3630,6 +3656,8 @@ Zo_Command( int action )
   switch( action )
   {
     case EDITOR_NEW: /* New Z0 row to create */
+      card_editor_title_clear( zo_command );
+
       /* The new card gains its row once a write accepts it */
       card_row_forget( &iter_zo );
 
@@ -3646,7 +3674,7 @@ Zo_Command( int action )
 
     case EDITOR_EDIT:  /* Edit a command row (Z0) */
       /* Get selected row */
-      card_row_open( cmnd_treeview, cmnd_store, &iter_zo, name );
+      card_row_open( zo_command, cmnd_treeview, cmnd_store, &iter_zo, name );
 
       /* Get data from command editor */
       if( gtk_list_store_iter_is_valid(cmnd_store, &iter_zo) )

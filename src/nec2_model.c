@@ -22,6 +22,7 @@
 #include "input.h"
 #include "expr_edit.h"
 #include "deck/deck_problem_ui.h"
+#include "deck/deck_text.h"
 #include "optimizers/opt_session.h"
 
 /* Idle source of the queued save and apply of committed edits; 0 while none waits */
@@ -313,7 +314,7 @@ Create_List_Stores( void )
 
   /* Create geometry data list store
    * Visible: Name(str), I1-I2(int), F1-F7(double)
-   * Shadow:  EI1-EI2(str), EF1-EF7(str), RAW(str) */
+   * Shadow:  EI1-EI2(str), EF1-EF7(str), RAW(str), LINE(int) */
   geom_store = gtk_list_store_new(
       GEOM_NUM_COLS, G_TYPE_STRING,
       G_TYPE_INT, G_TYPE_INT,
@@ -326,11 +327,12 @@ Create_List_Stores( void )
       G_TYPE_STRING, G_TYPE_STRING,
       G_TYPE_STRING, G_TYPE_STRING,
       G_TYPE_STRING,
-      G_TYPE_STRING );
+      G_TYPE_STRING,
+      G_TYPE_INT );
 
   /* Create control commands data list store
    * Visible: Name(str), I1-I4(int), F1-F6(double)
-   * Shadow:  EI1-EI4(str), EF1-EF6(str), RAW(str) */
+   * Shadow:  EI1-EI4(str), EF1-EF6(str), RAW(str), LINE(int) */
   cmnd_store = gtk_list_store_new(
       CMND_NUM_COLS, G_TYPE_STRING,
       G_TYPE_INT, G_TYPE_INT,
@@ -343,7 +345,8 @@ Create_List_Stores( void )
       G_TYPE_STRING, G_TYPE_STRING,
       G_TYPE_STRING, G_TYPE_STRING,
       G_TYPE_STRING, G_TYPE_STRING,
-      G_TYPE_STRING );
+      G_TYPE_STRING,
+      G_TYPE_INT );
 
   /* Insert comment columns (plain text binding; no shadow columns) */
   Insert_Columns(
@@ -700,6 +703,10 @@ List_Geometry( void )
     gtk_list_store_set(geom_store, &iter,
         GEOM_COL_RAW, raw_text != NULL ? raw_text : "", -1);
 
+    /* Store the deck line the card was read from */
+    gtk_list_store_set( geom_store, &iter,
+        GEOM_COL_LINE, deck_card_current().line, -1 );
+
     /* Get new row if available */
     ret = gtk_tree_model_iter_next(
         GTK_TREE_MODEL(geom_store), &iter);
@@ -782,6 +789,10 @@ List_Commands( void )
      * unreadable card's text */
     gtk_list_store_set(cmnd_store, &iter,
         CMND_COL_RAW, raw_text != NULL ? raw_text : "", -1);
+
+    /* Store the deck line the card was read from */
+    gtk_list_store_set( cmnd_store, &iter,
+        CMND_COL_LINE, deck_card_current().line, -1 );
 
     /* Get new row if available */
     ret = gtk_tree_model_iter_next(
