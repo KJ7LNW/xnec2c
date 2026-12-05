@@ -36,7 +36,7 @@ const char *const geom_mnemonics[] =
 {
   [GW] = "GW", [GX] = "GX", [GR] = "GR", [GS] = "GS", [GE] = "GE",
   [GM] = "GM", [SP] = "SP", [SM] = "SM", [GA] = "GA", [SC] = "SC",
-  [GH] = "GH", [GF] = "GF", [CT] = "CT", [SY_GEOM] = "SY",
+  [GH] = "GH", [GF] = "GF", [CT] = "CT", [SY_GEOM] = "SY", [GC] = "GC",
   [NUM_GEOMN] = NULL,
 };
 

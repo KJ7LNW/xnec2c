@@ -358,18 +358,19 @@ geometry_row_insert_missing( GtkTreeIter *iter, const gchar *name )
 
 /**
  * geometry_exprs_clear() - empty the field expressions a geometry card
- * editor shows and writes for its card's row
+ * editor shows and writes for a card's row
+ * @iexprs: the card's I1 and I2 field expressions
+ * @fexprs: the card's F1-F7 field expressions
  *
- * A card that gains its row on Apply holds no expressions, while
- * geom_edit_iexprs and geom_edit_fexprs still hold those of the last row
- * Get_Geometry_Data() read into them.
+ * A card that gains its row on Apply holds no expressions, while an editor's
+ * expression buffers still hold those of the last row read into them.
  */
 
   static void
-geometry_exprs_clear( void )
+geometry_exprs_clear( gchar iexprs[][EXPR_FIELD_LEN], gchar fexprs[][EXPR_FIELD_LEN] )
 {
-  memset( geom_edit_iexprs, 0, sizeof(geom_edit_iexprs) );
-  memset( geom_edit_fexprs, 0, sizeof(geom_edit_fexprs) );
+  memset( iexprs, 0, 2 * sizeof(*iexprs) );
+  memset( fexprs, 0, 7 * sizeof(*fexprs) );
 
 } /* geometry_exprs_clear() */
 
@@ -647,6 +648,15 @@ Wire_Editor( int action )
   {
     gboolean written;
 
+    /* A wire of zero radius continues on a GC card, which this write lands
+     * after its GW row */
+    if( fv[WIRE_DIA] == 0.0 )
+      taper = TRUE;
+    else
+    {
+      /* A wire holding a radius writes the GC row its taper box shows */
+    }
+
     /* Clear data not used in GC card */
     iv[SPIN_COL_I3] = iv[SPIN_COL_I4] = 0;
     for( idx = WIRE_RDIA; idx <= WIRE_RES; idx++ )
@@ -794,7 +804,7 @@ Wire_Editor( int action )
            * GC card's tapered wire gains its own GW row on Apply, of zero
            * radius and holding no expressions */
           card_row_forget( &iter_gw );
-          geometry_exprs_clear();
+          geometry_exprs_clear( geom_edit_iexprs, geom_edit_fexprs );
           fv[WIRE_DIA] = 0.0;
           Stop( ERR_OK, _("No GW card before GC card") );
         }
@@ -809,25 +819,28 @@ Wire_Editor( int action )
         s = Get_Wire_Conductivity( cmnd_store, iv[SPIN_COL_I1] );
         fv[WIRE_RES] = s;
 
+        /* A wire shows its GC card's expressions once its GC row is read, so
+         * a GC row an Apply inserts holds none */
+        geometry_exprs_clear( gc_iexprs, gc_fexprs );
+
         /*** Get tapered wire data if dia = 0 ***/
         if( fv[WIRE_DIA] == 0.0 )
         {
+          /* A wire of zero radius is tapered by its GC card */
+          taper = TRUE;
+
           /* If next card is GC, get data */
           if( Check_Card_Name(geom_store, &iter_gc, NEXT, "GC") )
           {
-            taper = TRUE;
-
             /* Get wire taper data from tree view */
             wire_taper_read( &iter_gc, fv, gc_iexprs, gc_fexprs );
           }
           else
           {
-            /* The row Check_Card_Name reached belongs to another card, and a
-             * wire owning no GC row shows no taper */
+            /* The row Check_Card_Name reached belongs to another card, so the
+             * wire gains its GC row on Apply, holding the taper fields'
+             * values */
             card_row_forget( &iter_gc );
-            taper = FALSE;
-            Stop( ERR_OK, _("No GC card after a GW card\n"
-                  "with a zero wire radius") );
           }
 
         } /* if( fv[WIRE_DIA] == 0.0 ) */
@@ -1376,7 +1389,7 @@ Patch_Editor( int action )
       {
         /* The SP row an SC card lacking one gains on Apply holds no
          * expressions */
-        geometry_exprs_clear();
+        geometry_exprs_clear( geom_edit_iexprs, geom_edit_fexprs );
       }
       if( gtk_list_store_iter_is_valid(geom_store, &iter_sc) )
         expr_edit_read_exprs(geom_store, &iter_sc,

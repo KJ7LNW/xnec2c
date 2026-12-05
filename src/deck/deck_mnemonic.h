@@ -51,6 +51,7 @@ enum GEOM_MNM
   GF,
   CT,
   SY_GEOM,
+  GC,
   NUM_GEOMN
 };
 

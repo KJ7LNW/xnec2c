@@ -525,6 +525,7 @@ datagn( void )
   double xw1, xw2, yw1, yw2, zw1, zw2;
   double dummy;
   deck_card_t card;
+  deck_read_t gc_read;
 
   data.ipsym=0;
   nwire=0;
@@ -580,36 +581,51 @@ datagn( void )
     switch( gm_num )
     {
       case GW: /* "gw" card, generate segment data for straight wire. */
+        /* Read the card after the wire ahead of the wire's own checks, so a
+         * skipped wire leaves no GC to read as a card of its own: a wire of
+         * zero radius continues on its GC card, and one holding a radius
+         * takes none */
+        gc_read = geometry_continuation_read( "GC", &ix, &iy, &xs1, &ys1, &zs1,
+            &dummy, &dummy, &dummy, &dummy );
+        switch( gc_read )
+        {
+          case DECK_READ_OK:
+          case DECK_READ_SKIP:
+            break;
+
+          case DECK_READ_FAIL:
+            return( FALSE );
+
+          case DECK_READ_COUNT:
+            BUG("GC read returned DECK_READ_COUNT, which names no read outcome\n");
+            return( FALSE );
+        }
+
         if( rad != 0.0)
         {
+          /* List a GC card no taper continues, which the read skipped */
+          if( gc_read == DECK_READ_OK )
+            deck_report( DECK_ERROR, DECK_FIELD_NONE,
+                _("GC card follows a GW card\n"
+                  "with non-zero wire radius") );
+          else
+          {
+            /* No GC card follows the wire */
+          }
+
           xs1=1.0;
           ys1=1.0;
         }
+        else if( gc_read == DECK_READ_SKIP )
+        {
+          deck_problem_add( deck_load_problems(), card,
+              DECK_ERROR, DECK_FIELD_NONE,
+              _("Geometry data error\n"
+                "No GC card for tapered wire") );
+          continue;
+        }
         else
         {
-          /* Read the tapered wire's GC card ahead of the wire's own checks,
-           * so a skipped wire leaves no GC to read as a card of its own */
-          switch( geometry_continuation_read("GC", &ix, &iy, &xs1, &ys1, &zs1,
-                &dummy, &dummy, &dummy, &dummy) )
-          {
-            case DECK_READ_OK:
-              break;
-
-            case DECK_READ_SKIP:
-              deck_problem_add( deck_load_problems(), card,
-                  DECK_ERROR, DECK_FIELD_NONE,
-                  _("Geometry data error\n"
-                    "No GC card for tapered wire") );
-              continue;
-
-            case DECK_READ_FAIL:
-              return( FALSE );
-
-            case DECK_READ_COUNT:
-              BUG("GC read returned DECK_READ_COUNT, which names no read outcome\n");
-              return( FALSE );
-          }
-
           /* Check the GC card's fields; the look-ahead reads its fields past
            * F3 into dummy */
           deck_card_fields_t taper =
@@ -630,6 +646,12 @@ datagn( void )
         nwire++;
 
         wire( xw1, yw1, zw1, xw2, yw2, zw2, rad, xs1, ys1, ns, itg);
+        continue;
+
+      /* A GC card reaching its own case followed no wire reading it ahead */
+      case GC:
+        deck_report( DECK_ERROR, DECK_FIELD_NONE,
+            _("No GW card before GC card") );
         continue;
 
         /* reflect structure along x,y, or z */
