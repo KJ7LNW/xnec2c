@@ -362,6 +362,10 @@ Create_List_Stores( void )
       cmnd_treeview, cmnd_store, CMND_NUM_VIS_COLS, cmnd_col_name,
       CMND_COL_RAW, CMND_COL_NAME, CMND_COL_I1, CMND_COL_I4, CMND_COL_EI1 );
 
+  /* Open card editors' titles follow their cards through each card list change */
+  card_editor_titles_follow( geom_store );
+  card_editor_titles_follow( cmnd_store );
+
 } /* Create_List_Stores() */
 
 /*------------------------------------------------------------------------*/

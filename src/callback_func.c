@@ -53,6 +53,9 @@ static GtkWidget **const card_editor_windows[] =
 /* Object data key of a card editor window's glade title */
 static const gchar card_editor_title_key[] = "card-editor-title";
 
+/* Object data key of the card row a card editor window's title names */
+static const gchar card_editor_row_key[] = "card-editor-row";
+
 /* The card row an open request names, held from card_open_request_begin()
  * to card_open_request_end() while the request's editor applies the card it
  * holds first */
@@ -392,14 +395,215 @@ card_editor_title_set( GtkWidget *editor, GtkListStore *store, GtkTreeIter *iter
  * card_editor_title_clear() - title a card editor window with its glade title
  * @editor: the card editor window
  *
- * A card editor starting a New card edits no card row, so its title names no
- * card.
+ * A card editor starting a New card edits no card row, and an editor whose
+ * card row a change removed holds none, so its title names no card and
+ * follows no row.
  */
   void
 card_editor_title_clear( GtkWidget *editor )
 {
+  g_object_set_data( G_OBJECT(editor), card_editor_row_key, NULL );
   gtk_window_set_title( GTK_WINDOW(editor), card_editor_title_base(editor) );
 } /* card_editor_title_clear() */
+
+/*-----------------------------------------------------------------------*/
+
+/**
+ * card_editor_row_hold() - title a card editor window with a card row's card
+ * and follow the row
+ * @editor: the card editor window
+ * @store: the card list holding the row
+ * @iter: the card's row
+ *
+ * The window keeps a reference to the row, which follows the row as rows
+ * ahead of it come, go or move, until the editor names another row, starts
+ * a New card or closes.
+ */
+  static void
+card_editor_row_hold( GtkWidget *editor, GtkListStore *store, GtkTreeIter *iter )
+{
+  GtkTreePath *path = gtk_tree_model_get_path( GTK_TREE_MODEL(store), iter );
+
+  g_object_set_data_full( G_OBJECT(editor), card_editor_row_key,
+      gtk_tree_row_reference_new(GTK_TREE_MODEL(store), path),
+      (GDestroyNotify)gtk_tree_row_reference_free );
+  gtk_tree_path_free( path );
+  card_editor_title_set( editor, store, iter );
+
+} /* card_editor_row_hold() */
+
+/*-----------------------------------------------------------------------*/
+
+/**
+ * card_editor_title_follow() - retitle a card editor window whose card row a
+ * card list change moved or rewrote
+ * @editor: the card editor window
+ * @model: the card list's store
+ * @row: the card row the window's title names, a row of @model
+ * @first: first 0-based row the change moved or rewrote
+ * @last: last 0-based row the change moved or rewrote
+ *
+ * A row outside @first to @last keeps its card, place and deck line, and so
+ * the title naming it.
+ */
+  static void
+card_editor_title_follow(
+    GtkWidget *editor,
+    GtkTreeModel *model,
+    GtkTreeRowReference *row,
+    gint first,
+    gint last )
+{
+  GtkTreePath *path;
+  GtkTreeIter iter;
+  gint row_index;
+
+  /* A change removing the card's row leaves the editor naming no card */
+  if( !gtk_tree_row_reference_valid(row) )
+  {
+    card_editor_title_clear( editor );
+    return;
+  }
+
+  path = gtk_tree_row_reference_get_path( row );
+  row_index = gtk_tree_path_get_indices( path )[0];
+  if( (row_index >= first) && (row_index <= last) )
+  {
+    gtk_tree_model_get_iter( model, &iter, path );
+    card_editor_title_set( editor, GTK_LIST_STORE(model), &iter );
+  }
+  else
+  {
+    /* The change left the card's row where it was, holding what it held */
+  }
+  gtk_tree_path_free( path );
+
+} /* card_editor_title_follow() */
+
+/*-----------------------------------------------------------------------*/
+
+/**
+ * card_editor_titles_follow_rows() - retitle the open card editors whose card
+ * rows a card list change moved or rewrote
+ * @model: the card list's store
+ * @first: first 0-based row the change moved or rewrote
+ * @last: last 0-based row the change moved or rewrote
+ */
+  static void
+card_editor_titles_follow_rows( GtkTreeModel *model, gint first, gint last )
+{
+  GtkTreeRowReference *row;
+
+  for( size_t idx = 0; card_editor_windows[idx] != NULL; idx++ )
+  {
+    GtkWidget *editor = *card_editor_windows[idx];
+
+    /* Only an open editor whose title names a row of this card list follows it */
+    if( editor == NULL ) continue;
+    row = g_object_get_data( G_OBJECT(editor), card_editor_row_key );
+    if( (row == NULL) || (gtk_tree_row_reference_get_model(row) != model) ) continue;
+
+    card_editor_title_follow( editor, model, row, first, last );
+  }
+
+} /* card_editor_titles_follow_rows() */
+
+/*-----------------------------------------------------------------------*/
+
+/**
+ * card_row_changed() - retitle the card editors naming a card list row a write
+ * rewrote, eg the tag an Apply gave it or the deck line a reload gave it
+ * @model: the card list's store
+ * @path: the rewritten row
+ * @_iter: unused; @path names the row
+ * @_data: unused; the handler is connected with no data
+ */
+  static void
+card_row_changed( GtkTreeModel *model, GtkTreePath *path, GtkTreeIter *_iter, gpointer _data )
+{
+  gint row_index = gtk_tree_path_get_indices( path )[0];
+
+  card_editor_titles_follow_rows( model, row_index, row_index );
+
+} /* card_row_changed() */
+
+/*-----------------------------------------------------------------------*/
+
+/**
+ * card_row_inserted() - retitle the card editors naming card list rows that a
+ * row inserted ahead of them moved down
+ * @model: the card list's store
+ * @path: the inserted row, which holds no card until its write
+ * @_iter: unused; @path names the row
+ * @_data: unused; the handler is connected with no data
+ */
+  static void
+card_row_inserted( GtkTreeModel *model, GtkTreePath *path, GtkTreeIter *_iter, gpointer _data )
+{
+  card_editor_titles_follow_rows( model, gtk_tree_path_get_indices(path)[0] + 1, G_MAXINT );
+
+} /* card_row_inserted() */
+
+/*-----------------------------------------------------------------------*/
+
+/**
+ * card_row_deleted() - retitle the card editors naming card list rows that a
+ * row removed ahead of them moved up, and clear those naming the removed row
+ * @model: the card list's store
+ * @path: the removed row's place
+ * @_data: unused; the handler is connected with no data
+ */
+  static void
+card_row_deleted( GtkTreeModel *model, GtkTreePath *path, gpointer _data )
+{
+  card_editor_titles_follow_rows( model, gtk_tree_path_get_indices(path)[0], G_MAXINT );
+
+} /* card_row_deleted() */
+
+/*-----------------------------------------------------------------------*/
+
+/**
+ * card_rows_reordered() - retitle the card editors naming rows of a card list
+ * whose rows moved, eg a card moved behind the owner row an Apply landed
+ * @model: the card list's store
+ * @_path: unused; a list store reorders its only level
+ * @_iter: unused; as @_path
+ * @_new_order: unused; each editor's row reference gives its card's new row
+ * @_data: unused; the handler is connected with no data
+ */
+  static void
+card_rows_reordered(
+    GtkTreeModel *model,
+    GtkTreePath *_path,
+    GtkTreeIter *_iter,
+    gpointer _new_order,
+    gpointer _data )
+{
+  card_editor_titles_follow_rows( model, 0, G_MAXINT );
+
+} /* card_rows_reordered() */
+
+/*-----------------------------------------------------------------------*/
+
+/**
+ * card_editor_titles_follow() - keep the titles of card editors naming rows of
+ * a card list naming their cards as the list changes
+ * @store: the card list's store
+ *
+ * A write rewriting a card's row, eg the tag an Apply gives it or the deck
+ * line a reload gives it, retitles the editors naming that row; rows
+ * inserted, removed or moved ahead of a card retitle the editors naming the
+ * rows they move.
+ */
+  void
+card_editor_titles_follow( GtkListStore *store )
+{
+  g_signal_connect( store, "row-changed", G_CALLBACK(card_row_changed), NULL );
+  g_signal_connect( store, "row-inserted", G_CALLBACK(card_row_inserted), NULL );
+  g_signal_connect( store, "row-deleted", G_CALLBACK(card_row_deleted), NULL );
+  g_signal_connect( store, "rows-reordered", G_CALLBACK(card_rows_reordered), NULL );
+
+} /* card_editor_titles_follow() */
 
 /*-----------------------------------------------------------------------*/
 
@@ -416,7 +620,7 @@ card_editor_title_clear( GtkWidget *editor )
  * remove the request's row.  The row card_open_request_begin() held names
  * the card the editor edits and becomes the selected row; a request whose
  * row the apply removed leaves @iter on the card the editor holds.  The
- * editor's title names the card @iter holds.
+ * editor's title names the card @iter holds and follows its row.
  */
   void
 card_row_open(
@@ -453,7 +657,7 @@ card_row_open(
   Strlcpy( name, str, 3 );
   g_free( str );
 
-  card_editor_title_set( editor, store, iter );
+  card_editor_row_hold( editor, store, iter );
 
 } /* card_row_open() */
 

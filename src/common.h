@@ -1468,6 +1468,7 @@ void card_open_request_begin(GtkTreeView *view);
 void card_open_request_end(void);
 void card_editor_title_set(GtkWidget *editor, GtkListStore *store, GtkTreeIter *iter);
 void card_editor_title_clear(GtkWidget *editor);
+void card_editor_titles_follow(GtkListStore *store);
 void card_row_open(GtkWidget *editor, GtkTreeView *view, GtkListStore *store, GtkTreeIter *iter, gchar *name);
 void Main_Rdpattern_Activate(gboolean from_menu);
 void Main_Freqplots_Activate(void);
