@@ -1808,6 +1808,7 @@ void Excitation_Command(int action);
 void Frequency_Command(int action);
 void Ground_Command(int action);
 void command_free_space_grounds_remove(void);
+void command_tags_rename(int old_tag, int new_tag);
 void Ground2_Command(int action);
 void Radiation_Command(int action);
 void Loading_Command(int action);

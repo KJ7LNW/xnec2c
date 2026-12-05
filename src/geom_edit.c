@@ -31,6 +31,10 @@ typedef struct
   gchar   expr[EXPR_FIELD_LEN];
 } wire_radius_t;
 
+/* Mnemonics of the geometry cards whose I1 gives a wire its tag, ended by
+ * NULL */
+static const char *const wire_card_mnemonics[] = { "GW", "GA", "GH", NULL };
+
 static gboolean geometry_row_insert_missing( GtkTreeIter *iter, const gchar *name );
 
 /*------------------------------------------------------------------------*/
@@ -266,6 +270,147 @@ Set_Geometry_Int_Data(
   return( written );
 
 } /* Set_Geometry_Int_Data() */
+
+/*------------------------------------------------------------------------*/
+
+/**
+ * wire_card_named() - report whether a mnemonic names a geometry card giving
+ * a wire its tag
+ * @name: the card's mnemonic
+ *
+ * Return: TRUE for GW, GA and GH
+ */
+  static gboolean
+wire_card_named( const gchar *name )
+{
+  gboolean named = FALSE;
+  gint idx;
+
+  for( idx = 0; (wire_card_mnemonics[idx] != NULL) && !named; idx++ )
+    named = (g_strcmp0( name, wire_card_mnemonics[idx] ) == 0);
+
+  return( named );
+
+} /* wire_card_named() */
+
+/*------------------------------------------------------------------------*/
+
+/**
+ * wire_rows_tag_count() - count the wire cards of a geometry card list
+ * holding a tag
+ * @store: the geometry card list
+ * @tag: the tag counted
+ *
+ * Return: the GW, GA and GH rows whose I1 holds @tag
+ */
+  static int
+wire_rows_tag_count( GtkListStore *store, int tag )
+{
+  GtkTreeIter iter;
+  gboolean more;
+  gchar *name;
+  gint row_tag;
+  int count = 0;
+
+  more = gtk_tree_model_get_iter_first( GTK_TREE_MODEL(store), &iter );
+  while( more )
+  {
+    gtk_tree_model_get( GTK_TREE_MODEL(store), &iter,
+        GEOM_COL_NAME, &name, GEOM_COL_I1, &row_tag, -1 );
+
+    if( (row_tag == tag) && wire_card_named( name ) )
+      count++;
+    else
+    {
+      /* Another tag, or a card giving no wire a tag */
+    }
+
+    g_free( name );
+    more = gtk_tree_model_iter_next( GTK_TREE_MODEL(store), &iter );
+  }
+
+  return( count );
+
+} /* wire_rows_tag_count() */
+
+/*------------------------------------------------------------------------*/
+
+/**
+ * wire_tag_rename_free() - report whether a renumbered wire takes the
+ * references to its old tag along to its new one
+ * @store: the geometry card list, holding the renumbered wire's row
+ * @old_tag: the tag the wire held
+ * @new_tag: the tag the wire holds
+ *
+ * The loaded structure's segments carry the tags GX, GR and GM cards give
+ * copies of a wire, which no card list row holds.
+ *
+ * Return: TRUE when both tags are nonzero, no wire row keeps @old_tag, the
+ * renumbered wire alone holds @new_tag, and no segment of the loaded
+ * structure carries @new_tag
+ */
+  static gboolean
+wire_tag_rename_free( GtkListStore *store, int old_tag, int new_tag )
+{
+  return( (old_tag != 0) && (new_tag != 0) &&
+      (wire_rows_tag_count( store, old_tag ) == 0) &&
+      (wire_rows_tag_count( store, new_tag ) == 1) &&
+      (segment_of_tag( new_tag, 1 ) < 0) );
+
+} /* wire_tag_rename_free() */
+
+/*------------------------------------------------------------------------*/
+
+/**
+ * wire_row_set() - write a GW, GA or GH card's row, carrying the command cards
+ * naming the wire's tag to a free tag it is renumbered to
+ * @store: the geometry card list
+ * @iter: the wire's row, unset for a wire holding no row yet
+ * @name: the card's mnemonic
+ * @iv: the card's I1 and I2, I1 its tag
+ * @fv: the card's F1 to F7
+ * @iexprs: the card's I1 and I2 expression texts
+ * @fexprs: the card's F1 to F7 expression texts
+ *
+ * While another wire keeps the old tag or carries the new one, the command
+ * cards keep their tags, and the reload lists the references left unresolved.
+ *
+ * Return: TRUE when the row took the data, as Set_Geometry_Data() returns
+ */
+  static gboolean
+wire_row_set(
+    GtkListStore *store,
+    GtkTreeIter *iter,
+    const gchar *name,
+    int *iv, double *fv,
+    gchar iexprs[][EXPR_FIELD_LEN],
+    gchar fexprs[][EXPR_FIELD_LEN] )
+{
+  gint old_tag = 0;
+  gboolean written;
+
+  /* Read the tag the wire held before the write replaces it */
+  if( gtk_list_store_iter_is_valid(store, iter) )
+    gtk_tree_model_get( GTK_TREE_MODEL(store), iter, GEOM_COL_I1, &old_tag, -1 );
+  else
+  {
+    /* A wire holding no row yet held no tag */
+  }
+
+  written = Set_Geometry_Data( store, iter, name, iv, fv, iexprs, fexprs );
+
+  /* Carry the references to the free tag the renumbered wire holds alone */
+  if( written && wire_tag_rename_free( store, old_tag, iv[SPIN_COL_I1] ) )
+    command_tags_rename( old_tag, iv[SPIN_COL_I1] );
+  else
+  {
+    /* A refused write, an unchanged tag, or a tag another wire shares keeps
+     * the references as typed */
+  }
+
+  return( written );
+
+} /* wire_row_set() */
 
 /*------------------------------------------------------------------------*/
 
@@ -663,7 +808,7 @@ Wire_Editor( int action )
       fv[idx] = 0.0;
 
     /* Set GW data to treeview */
-    written = Set_Geometry_Data( geom_store, &iter_gw, "GW", iv, fv,
+    written = wire_row_set( geom_store, &iter_gw, "GW", iv, fv,
         geom_edit_iexprs, geom_edit_fexprs );
 
     /* Set GC card data to treeview if taper, checking an existing GC row
@@ -1725,7 +1870,7 @@ Arc_Editor( int action )
       (action == EDITOR_OK) )
   {
     /* A refused card keeps the editor open, its edits unapplied */
-    if( !Set_Geometry_Data( geom_store, &iter_ga, "GA", iv, fv,
+    if( !wire_row_set( geom_store, &iter_ga, "GA", iv, fv,
         geom_edit_iexprs, geom_edit_fexprs ) )
     {
       save_data = busy = FALSE;
@@ -2007,7 +2152,7 @@ Helix_Editor( int action )
 
     /* Save data to NEC2 editor treeview; a refused card keeps the editor
      * open, its edits unapplied */
-    if( !Set_Geometry_Data( geom_store, &iter_gh, "GH", iv, fv,
+    if( !wire_row_set( geom_store, &iter_gh, "GH", iv, fv,
         geom_edit_iexprs, geom_edit_fexprs ) )
     {
       save_data = busy = FALSE;

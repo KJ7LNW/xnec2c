@@ -24,6 +24,26 @@
 #include "input.h"
 #include "deck/deck_problem_ui.h"
 
+/* Card editor of a command card: the card's mnemonic, the editor's window,
+ * NULL while it is closed, and the editor's function */
+typedef struct
+{
+  const char *mnemonic;
+  GtkWidget **window;
+  void (*editor)( int action );
+} command_card_editor_t;
+
+/* Editors of the command cards whose fields can name a tag, ended by a row
+ * naming no mnemonic; CP, PQ and PT cards have no card editor */
+static const command_card_editor_t tag_card_editors[] =
+{
+  { .mnemonic = "EX", .window = &excitation_command, .editor = Excitation_Command },
+  { .mnemonic = "LD", .window = &loading_command, .editor = Loading_Command },
+  { .mnemonic = "NT", .window = &network_command, .editor = Network_Command },
+  { .mnemonic = "TL", .window = &txline_command, .editor = Txline_Command },
+  { .mnemonic = NULL }
+};
+
 static gboolean command_row_insert_missing( GtkTreeIter *iter, const gchar *name );
 
 /*------------------------------------------------------------------------*/
@@ -1482,6 +1502,139 @@ command_free_space_grounds_remove( void )
   }
 
 } /* command_free_space_grounds_remove() */
+
+/*------------------------------------------------------------------------*/
+
+/**
+ * command_card_editor_quit() - close the card editor of a command card whose
+ * fields can name a tag, discarding its unapplied edits
+ * @mnemonic: the card's mnemonic
+ *
+ * A card holding no card editor closes nothing.
+ */
+  static void
+command_card_editor_quit( const gchar *mnemonic )
+{
+  const command_card_editor_t *row;
+
+  for( row = tag_card_editors; row->mnemonic != NULL; row++ )
+  {
+    if( g_strcmp0( row->mnemonic, mnemonic ) == 0 )
+      card_editor_quit( *row->window, row->editor );
+    else
+    {
+      /* Another card's editor stays open */
+    }
+  }
+
+} /* command_card_editor_quit() */
+
+/*------------------------------------------------------------------------*/
+
+/**
+ * command_row_tags_rename() - carry the tag fields of one command card row
+ * from one tag to another
+ * @iter: a row of cmnd_store
+ * @old_tag: the tag the fields name
+ * @new_tag: the tag they name instead
+ *
+ * A field naming @old_tag through an SY expression stays as typed.  The card's
+ * open editor closes unapplied once a field changes, since it shows the tag
+ * the row lost.
+ *
+ * Return: TRUE when a field of the row changed
+ */
+  static gboolean
+command_row_tags_rename( GtkTreeIter *iter, int old_tag, int new_tag )
+{
+  deck_card_fields_t fields = { 0 };
+  gchar iexprs[4][EXPR_FIELD_LEN];
+  gchar *name, *raw;
+  deck_field_t field;
+  gboolean renamed = FALSE;
+  gint idx;
+
+  gtk_tree_model_get( GTK_TREE_MODEL(cmnd_store), iter,
+      CMND_COL_NAME, &name, CMND_COL_RAW, &raw,
+      CMND_COL_I1, &fields.iv[0], CMND_COL_I2, &fields.iv[1],
+      CMND_COL_I3, &fields.iv[2], CMND_COL_I4, &fields.iv[3], -1 );
+  expr_edit_read_exprs( cmnd_store, iter, CMND_COL_EI1, iexprs, 4 );
+
+  /* A row holding an unreadable card's raw text, which a save writes as
+   * typed, holds no fields */
+  if( (raw == NULL) || (raw[0] == '\0') )
+  {
+    for( field = DECK_FIELD_I1; field <= DECK_FIELD_I4; field++ )
+    {
+      idx = field - DECK_FIELD_I1;
+
+      /* Carry a field the card's references name as the old tag's value */
+      if( deck_field_names_tag( name, &fields, field ) &&
+          (fields.iv[idx] == old_tag) && !expr_edit_field_protected( iexprs[idx] ) )
+      {
+        gtk_list_store_set( cmnd_store, iter, CMND_COL_I1 + idx, new_tag, -1 );
+        renamed = TRUE;
+      }
+      else
+      {
+        /* A field naming no tag, naming another tag, or holding its tag as
+         * an SY expression stays as typed */
+      }
+    }
+  }
+  else
+  {
+    /* An unreadable card keeps its raw text as typed */
+  }
+
+  /* Close the card's editor, which shows the tag the row lost */
+  if( renamed )
+    command_card_editor_quit( name );
+  else
+  {
+    /* An unchanged card's editor stays open */
+  }
+
+  g_free( name );
+  g_free( raw );
+
+  return( renamed );
+
+} /* command_row_tags_rename() */
+
+/*------------------------------------------------------------------------*/
+
+/**
+ * command_tags_rename() - carry every command card field naming a tag to
+ * another tag
+ * @old_tag: the tag a renumbered wire held
+ * @new_tag: the tag the wire holds instead, which no other wire carries
+ *
+ * The fields renamed are those the deck checks read as tag references, so the
+ * reload finds each reference the wire held on its new tag.
+ */
+  void
+command_tags_rename( int old_tag, int new_tag )
+{
+  GtkTreeIter iter;
+  gboolean more, renamed = FALSE;
+
+  more = gtk_tree_model_get_iter_first( GTK_TREE_MODEL(cmnd_store), &iter );
+  while( more )
+  {
+    renamed = command_row_tags_rename( &iter, old_tag, new_tag ) || renamed;
+    more = gtk_tree_model_iter_next( GTK_TREE_MODEL(cmnd_store), &iter );
+  }
+
+  /* Queue the save and apply of the rewritten command cards */
+  if( renamed )
+    nec2_editor_mark_dirty();
+  else
+  {
+    /* No command card named the old tag */
+  }
+
+} /* command_tags_rename() */
 
 /*------------------------------------------------------------------------*/
 

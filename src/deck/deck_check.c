@@ -654,6 +654,25 @@ tag_ref_check( deck_problems_t *list, deck_card_t at, const deck_tag_ref_t *ref,
 /*-----------------------------------------------------------------------*/
 
 /**
+ * tag_ref_held() - report whether a card holds a tag reference
+ * @ref: the reference's fields
+ * @mnemonic: the card's mnemonic
+ * @card: the card's fields, whose form decides whether it holds @ref
+ *
+ * Return: TRUE when @ref is a reference of the card @mnemonic names, in a form
+ * of that card holding it
+ */
+  static gboolean
+tag_ref_held( const deck_tag_ref_t *ref, const char *mnemonic,
+    const deck_card_fields_t *card )
+{
+  return( (strcmp( ref->mnemonic, mnemonic ) == 0) &&
+      ((ref->names_segment == NULL) || ref->names_segment( card )) );
+}
+
+/*-----------------------------------------------------------------------*/
+
+/**
  * deck_check_tag_refs() - check the tagged segments a control card references
  * @list: problem list taking each failure
  * @at: the card checked, whose mnemonic selects its tag references
@@ -672,8 +691,7 @@ deck_check_tag_refs( deck_problems_t *list, deck_card_t at,
   for( ref = tag_ref_fields; ref->mnemonic != NULL; ref++ )
   {
     /* Take the card's own references, in the forms holding them */
-    if( (strcmp( ref->mnemonic, at.mnemonic ) != 0) ||
-        ((ref->names_segment != NULL) && !ref->names_segment( card )) )
+    if( !tag_ref_held( ref, at.mnemonic, card ) )
       continue;
 
     /* Check every reference, so each missing one lists */
@@ -681,4 +699,28 @@ deck_check_tag_refs( deck_problems_t *list, deck_card_t at,
   }
 
   return( skip ? DECK_CARD_SKIP : DECK_CARD_ACCEPT );
+}
+
+/*-----------------------------------------------------------------------*/
+
+/**
+ * deck_field_names_tag() - report whether a card field names a tag
+ * @mnemonic: the card's mnemonic
+ * @card: the card's fields, whose form selects the references it holds
+ * @field: one of DECK_FIELD_I1 to DECK_FIELD_I4
+ *
+ * Return: TRUE when @field holds the tag of a reference to a tagged segment
+ * the card holds, else FALSE, as for a mnemonic holding no tag references
+ */
+  gboolean
+deck_field_names_tag( const char *mnemonic, const deck_card_fields_t *card,
+    deck_field_t field )
+{
+  const deck_tag_ref_t *ref;
+  gboolean names = FALSE;
+
+  for( ref = tag_ref_fields; (ref->mnemonic != NULL) && !names; ref++ )
+    names = tag_ref_held( ref, mnemonic, card ) && (ref->tag == field);
+
+  return( names );
 }
