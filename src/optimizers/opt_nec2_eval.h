@@ -52,9 +52,11 @@ void nec2_eval_signal(void);
  * main loop, blocks until the sweep of the load it triggered completes,
  * then fills meas_out with measurement_t for each frequency step of that
  * sweep.  A load another source dispatches first replaces the model, and
- * the evaluation reloads again.
+ * the evaluation reloads again.  A load it triggered that the deck load
+ * rejects, or whose sweep stops before completing, fills nothing.
  *
- * Returns the number of frequency steps evaluated, or -1 on error.
+ * Returns the number of frequency steps evaluated, or -1 on error, on a
+ * rejected load and on a stopped sweep.
  */
 int nec2_eval_run(const simple_var_t *vars, int num_vars,
 	measurement_t *meas_out, int max_steps);

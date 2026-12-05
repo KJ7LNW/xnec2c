@@ -209,7 +209,9 @@ static gboolean eval_load_current(const eval_apply_ctx_t *ctx)
  * @ctx: evaluation context its reload filled
  *
  * Returns at once when the evaluation's own load never ran or no longer
- * holds the model, so the caller reloads again.
+ * holds the model, so the caller reloads again, and once neither a load nor
+ * a sweep is left to complete the result set: a rejected load leaves the
+ * sweep idle and a stop request leaves it paused.
  */
 static void eval_wait_own_sweep(const eval_apply_ctx_t *ctx)
 {
@@ -219,8 +221,10 @@ static void eval_wait_own_sweep(const eval_apply_ctx_t *ctx)
 	 * wait */
 	g_mutex_lock(&eval_mutex);
 
-	/* Wait for the completion signal of the evaluation's own sweep */
-	while (eval_load_current(ctx) && !freq_sweep_complete())
+	/* Wait for the completion signal of the evaluation's own sweep while a
+	 * load or a sweep can still deliver it */
+	while (eval_load_current(ctx) && !freq_sweep_complete()
+		&& is_calculation_busy())
 	{
 		/* Timed wait: 100ms to allow periodic flag checks */
 		gint64 end_time = g_get_monotonic_time() + 100 * G_TIME_SPAN_MILLISECOND;
@@ -261,8 +265,9 @@ static int eval_collect(const eval_apply_ctx_t *ctx, measurement_t *meas_out,
 	}
 	else
 	{
-		/* Another load replaced the evaluation's own, or its sweep holds no
-		 * full result set; the caller reloads */
+		/* Another load replaced the evaluation's own, which the caller
+		 * reloads, or its sweep holds no full result set, which the caller
+		 * scores infeasible */
 		count = -1;
 	}
 
@@ -297,9 +302,10 @@ int nec2_eval_run(const simple_var_t *vars, int num_vars,
 	 * after the freq loop completes but before the next eval cycle. */
 	SetFlag( SY_OPTIMIZER_ACTIVE );
 
-	/* Reload until a sweep of the evaluation's own load is collected: a load
-	 * the GTK main loop dispatches first replaces the model the evaluation's
-	 * overrides produced */
+	/* Reload until the evaluation's own load holds the model it collects
+	 * from: a load the GTK main loop dispatches first replaces the model the
+	 * evaluation's overrides produced.  An own load the deck load rejects, or
+	 * whose sweep stops before completing, collects -1, an infeasible point */
 	do
 	{
 		/* Apply overrides, save .sy, reload via GTK main loop.
@@ -315,7 +321,7 @@ int nec2_eval_run(const simple_var_t *vars, int num_vars,
 		g_idle_add_once_sync(gtk_drain_pending, NULL);
 
 		count = eval_collect(&ctx, meas_out, max_steps);
-	} while (count < 0);
+	} while ((count < 0) && !eval_load_current(&ctx));
 
 	ClearFlag( SY_OPTIMIZER_ACTIVE );
 
