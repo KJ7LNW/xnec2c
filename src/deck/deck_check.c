@@ -300,7 +300,6 @@ deck_fr_stepping( const deck_card_fields_t *card )
   static void
 frequency_range_report( deck_problems_t *list, deck_card_t at, deck_severity_t severity )
 {
-  pr_err("Max frequency <= Min frequency in FR card\n");
   deck_problem_add( list, at, severity, DECK_FIELD_F2,
       _("Max frequency <= Min frequency in FR card\n"
         "Please check FR card data and correct") );
@@ -367,7 +366,6 @@ check_ground_radials( deck_problems_t *list, deck_card_t at, deck_card_fields_t 
 
   if( (card->iv[1] > 0) && (card->iv[0] == 2) )
   {
-    pr_err("radial wire g.s. approximation: may not be used with Sommerfeld ground option\n");
     deck_problem_add( list, at, DECK_ERROR, DECK_FIELD_I2,
         _("radial wire g.s. approximation\n"
           "may not be used with Sommerfeld ground option") );
@@ -425,7 +423,6 @@ check_line_impedance( deck_problems_t *list, deck_card_t at, deck_card_fields_t 
 
   if( card->fv[0] == 0.0 )
   {
-    pr_err("Transmission Line impedance = 0: is not valid. Please correct NT or TL card\n");
     deck_problem_add( list, at, DECK_ERROR, DECK_FIELD_F1,
         _("Transmission Line impedance = 0\n"
           "is not valid. Please correct NT or TL card") );
@@ -440,11 +437,36 @@ check_line_impedance( deck_problems_t *list, deck_card_t at, deck_card_fields_t 
 /*-----------------------------------------------------------------------*/
 
 /**
+ * pattern_count_default() - give an RP card's angle count below 1 the one
+ * angle NEC2 computes, listed as information
+ * @list: problem list taking the information
+ * @at: the card checked
+ * @card: the card's fields
+ * @field: DECK_FIELD_I2, the theta angle count, or DECK_FIELD_I3, the phi count
+ * @text: translated information naming the count
+ */
+  static void
+pattern_count_default( deck_problems_t *list, deck_card_t at,
+    deck_card_fields_t *card, deck_field_t field, const char *text )
+{
+  int *count = &card->iv[field - DECK_FIELD_I1];
+
+  /* A count of one angle or more computes as given */
+  if( *count >= 1 ) return;
+
+  *count = 1;
+  deck_problem_add( list, at, DECK_INFO, field, "%s", text );
+}
+
+/*-----------------------------------------------------------------------*/
+
+/**
  * check_pattern_request() - check an RP card's option and angle counts
  * @list: problem list taking the failure
  * @at: the card checked
  * @card: the card's fields, I1 its option, I2 its theta and I3 its phi angle
- *        count; a count below 1 is raised to one angle in place
+ *        count; a count below 1 is raised to one angle in place and listed as
+ *        information
  *
  * Return: DECK_CARD_SKIP for the surface wave option, I1 = 1, which xnec2c
  * does not implement and the load ignores with a warning, else
@@ -457,7 +479,6 @@ check_pattern_request( deck_problems_t *list, deck_card_t at, deck_card_fields_t
 
   if( card->iv[0] == 1 )
   {
-    pr_warn("Surface wave option (I1=1): of RP command not implemented\n");
     deck_problem_add( list, at, DECK_WARNING, DECK_FIELD_I1,
         _("Surface wave option (I1=1)\n"
           "of RP command not implemented") );
@@ -465,8 +486,10 @@ check_pattern_request( deck_problems_t *list, deck_card_t at, deck_card_fields_t
   }
   else
   {
-    if( card->iv[1] <= 0 ) card->iv[1] = 1;
-    if( card->iv[2] <= 0 ) card->iv[2] = 1;
+    pattern_count_default( list, at, card, DECK_FIELD_I2,
+        _("NTH below 1; computing one theta angle") );
+    pattern_count_default( list, at, card, DECK_FIELD_I3,
+        _("NPH below 1; computing one phi angle") );
     verdict = DECK_CARD_ACCEPT;
   }
 

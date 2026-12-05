@@ -1467,6 +1467,7 @@ Card_Clicked(GtkWidget **editor, GtkBuilder **editor_builder, GtkWidget *create_
 void card_open_request_begin(GtkTreeView *view);
 void card_open_request_end(void);
 void card_editor_title_set(GtkWidget *editor, GtkListStore *store, GtkTreeIter *iter);
+void card_radio_activate(GtkBuilder *builder, gchar *const *names, int count, int first, const char *field, int value);
 void card_editor_title_clear(GtkWidget *editor);
 void card_editor_titles_follow(GtkListStore *store);
 void card_row_open(GtkWidget *editor, GtkTreeView *view, GtkListStore *store, GtkTreeIter *iter, gchar *name);
@@ -1949,7 +1950,7 @@ void input_reload_now(void);
 void input_reload_queue(void);
 /* interface.c */
 GtkWidget *Builder_Get_Object(GtkBuilder *builder, const gchar *name);
-void builder_radio_activate(GtkBuilder *builder, gchar *const *names, int count, int index);
+gboolean builder_radio_activate(GtkBuilder *builder, gchar *const *names, int count, int index);
 GtkWidget *create_main_window(GtkBuilder **builder);
 GtkWidget *create_filechooserdialog(GtkBuilder **builder);
 GtkWidget *create_freqplots_window(GtkBuilder **builder);

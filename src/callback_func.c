@@ -344,8 +344,7 @@ card_editor_title_set( GtkWidget *editor, GtkListStore *store, GtkTreeIter *iter
   deck_card_t card = { .section = (store == geom_store)
     ? DECK_SECTION_GEOMETRY : DECK_SECTION_COMMAND };
   GtkTreePath *path;
-  GString *title;
-  gchar *mnemonic, *deck_name, *label;
+  gchar *mnemonic, *deck_name, *location, *label, *title;
   gint tag;
 
   gtk_tree_model_get( GTK_TREE_MODEL(store), iter, GEOM_COL_NAME, &mnemonic,
@@ -356,38 +355,68 @@ card_editor_title_set( GtkWidget *editor, GtkListStore *store, GtkTreeIter *iter
   path = gtk_tree_model_get_path( GTK_TREE_MODEL(store), iter );
   card.row = gtk_tree_path_get_indices( path )[0];
   gtk_tree_path_free( path );
-  title = g_string_new( card_editor_title_base(editor) );
 
   /* Deck file name and line, in the problem log lines' file:line form */
-  g_string_append( title, " — " );
   if( card.line > 0 )
   {
     deck_name = g_path_get_basename( rc_config.input_file );
-    g_string_append_printf( title, "%s:%d: ", deck_name, card.line );
+    location = g_strdup_printf( "%s:%d: ", deck_name, card.line );
     g_free( deck_name );
   }
   else
   {
     /* A row added since the deck was listed has no deck line */
+    location = g_strdup( "" );
   }
 
-  /* Card and row, as the problem pane names them, then a wire's tag */
+  /* Glade title, then the card and row as the problem pane names them, then a
+   * wire's tag, each title shape one translatable layout */
   label = deck_card_label( card );
-  g_string_append( title, label );
-  g_free( label );
   if( wire_card_named(card.mnemonic) )
   {
     gtk_tree_model_get( GTK_TREE_MODEL(store), iter, GEOM_COL_I1, &tag, -1 );
-    g_string_append_printf( title, ", %s %d", _("Tag Number"), tag );
+    title = g_strdup_printf( _("%s — %s%s, Tag Number %d"),
+        card_editor_title_base(editor), location, label, tag );
   }
   else
   {
     /* Other cards give no wire a tag */
+    title = g_strdup_printf( _("%s — %s%s"),
+        card_editor_title_base(editor), location, label );
   }
+  g_free( label );
+  g_free( location );
 
-  gtk_window_set_title( GTK_WINDOW(editor), title->str );
-  g_string_free( title, TRUE );
+  gtk_window_set_title( GTK_WINDOW(editor), title );
+  g_free( title );
 } /* card_editor_title_set() */
+
+/*-----------------------------------------------------------------------*/
+
+/**
+ * card_radio_activate() - check the radio button a card field's value names
+ * @builder: the card editor's builder holding the radio buttons
+ * @names: radio button widget ids in value order
+ * @count: number of ids @names holds
+ * @first: the field value names[0] stands for
+ * @field: the card mnemonic and field the buttons show, eg "GN I1"
+ * @value: the field's value
+ *
+ * Checks the button standing for @value, and logs a value no button stands
+ * for, which leaves the group's checked button unchanged.
+ */
+  void
+card_radio_activate( GtkBuilder *builder, gchar *const *names, int count,
+    int first, const char *field, int value )
+{
+  if( !builder_radio_activate(builder, names, count, value - first) )
+    pr_warn( _("Card field %s holds %d, which none of its radio buttons shows\n"),
+        field, value );
+  else
+  {
+    /* The button standing for the value is checked */
+  }
+} /* card_radio_activate() */
 
 /*-----------------------------------------------------------------------*/
 

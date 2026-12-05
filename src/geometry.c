@@ -483,7 +483,6 @@ conect( int ignd )
     /*** may be error condition?? ***/
     if( data.ipsym == 0 )
     {
-      pr_err("ipsym = 0\n");
       deck_report( DECK_ERROR, DECK_FIELD_NONE, _("Error: ipsym = 0") );
       return( FALSE );
     }
@@ -1078,7 +1077,6 @@ patch(
 
         if( s1x <= 0.9998)
         {
-          pr_err("corners of quadrilateral: patch do not lie in a plane\n");
           deck_problem_add( deck_load_problems(),
               deck_card_of_element( DECK_ELEMENT_PATCH, mi ),
               DECK_ERROR, DECK_FIELD_NONE,

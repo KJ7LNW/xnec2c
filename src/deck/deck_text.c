@@ -286,11 +286,11 @@ deck_comment_move_log( deck_card_t moved, deck_section_t left )
   switch( left )
   {
     case DECK_SECTION_GEOMETRY:
-      deck_repair_log( moved, _("Ignoring CM card in geometry") );
+      deck_repair_log( moved, _("Moved CM card from the geometry into the comments") );
       break;
 
     case DECK_SECTION_COMMAND:
-      deck_repair_log( moved, _("Ignoring CM card in commands") );
+      deck_repair_log( moved, _("Moved CM card from the commands into the comments") );
       break;
 
     case DECK_SECTION_NONE:
@@ -375,15 +375,9 @@ deck_comments_repair( FILE *stream, const deck_file_card_t *cards )
    * ahead of the first data card, or at the end of a deck holding none */
   if( closed )
     deck_card_row_append( stream, &cards[end] );
-  else if( end < count )
-    deck_repair_log( deck_card_row_append(stream, &inserted),
-        _("Read_Comments():\n"
-          " Error reading input file\n"
-          "Comment mnemonic incorrect") );
   else
     deck_repair_log( deck_card_row_append(stream, &inserted),
-        _("Error reading Comments\n"
-          "Unexpected EOF (End of File)") );
+        _("Comments lacked their CE card; inserted one") );
 
   return( first );
 }

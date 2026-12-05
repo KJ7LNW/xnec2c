@@ -1729,8 +1729,8 @@ Patch_Editor( int action )
   if( ptset )
   {
     ptset = FALSE;
-    builder_radio_activate( patch_editor_builder, rbutton,
-        (int)G_N_ELEMENTS(rbutton), ptype );
+    card_radio_activate( patch_editor_builder, rbutton,
+        (int)G_N_ELEMENTS(rbutton), 0, "SP I2", ptype );
   }
 
   /* Gray out patch type radio buttons when I2 carries an expression */

@@ -465,8 +465,8 @@ Excitation_Command( int action )
       }
 
       /* Set radio buttons */
-      builder_radio_activate( excitation_editor_builder, typrdbtn,
-          EX_TYPRDBTN, iv[SPIN_COL_I1] );
+      card_radio_activate( excitation_editor_builder, typrdbtn,
+          EX_TYPRDBTN, 0, "EX I1", iv[SPIN_COL_I1] );
 
       /* Set check buttons */
       toggle = GTK_TOGGLE_BUTTON( Builder_Get_Object(
@@ -1093,8 +1093,8 @@ Ground_Command( int action )
       memcpy(gn_fexprs, cmnd_edit_fexprs, sizeof(gn_fexprs));
 
       /* Set ground type radio buttons */
-      builder_radio_activate( ground_editor_builder, rdbutton, GN_RDBTN,
-          iv[SPIN_COL_I1] + 1 );
+      card_radio_activate( ground_editor_builder, rdbutton, GN_RDBTN, -1,
+          "GN I1", iv[SPIN_COL_I1] );
 
       /* Write 1st ground data to the command editor; show expressions */
       if( (iv[SPIN_COL_I1] != 1) && (iv[SPIN_COL_I1] != -1) )
@@ -1938,8 +1938,8 @@ Radiation_Command( int action )
       Get_Command_Data( cmnd_store, &iter_rp, iv, fv );
 
       /* Set wave type radio buttons */
-      builder_radio_activate( radiation_editor_builder, wrdbtn, RP_WRDBTN,
-          iv[SPIN_COL_I1] );
+      card_radio_activate( radiation_editor_builder, wrdbtn, RP_WRDBTN, 0,
+          "RP I1", iv[SPIN_COL_I1] );
 
       /* Set X radio buttons, the parser reading any nonzero X digit as 1 */
       xnda = iv[SPIN_COL_I4];
@@ -1950,7 +1950,8 @@ Radiation_Command( int action )
       /* Set N type radio buttons */
       xnda -= idx*1000;
       idx = xnda/100;
-      builder_radio_activate( radiation_editor_builder, nrdbtn, RP_NRDBTN, idx );
+      card_radio_activate( radiation_editor_builder, nrdbtn, RP_NRDBTN, 0,
+          "RP XNDA N", idx );
 
       /* Set D type radio buttons, the parser reading any nonzero D digit as 1 */
       xnda -= idx*100;
@@ -1960,7 +1961,8 @@ Radiation_Command( int action )
 
       /* Set A type radio buttons */
       xnda -= idx*10;
-      builder_radio_activate( radiation_editor_builder, ardbtn, RP_ARDBTN, xnda );
+      card_radio_activate( radiation_editor_builder, ardbtn, RP_ARDBTN, 0,
+          "RP XNDA A", xnda );
 
       /* Write int data to the command editor (I2 & I3); show expressions */
       for( idi = SPIN_COL_I2; idi <= SPIN_COL_I3; idi++ )
@@ -2298,8 +2300,8 @@ Loading_Command( int action )
       }
 
       /* Set active radio button */
-      builder_radio_activate( loading_editor_builder, rdbutton, LD_RDBTN,
-          iv[SPIN_COL_I1] + 1 );
+      card_radio_activate( loading_editor_builder, rdbutton, LD_RDBTN, -1,
+          "LD I1", iv[SPIN_COL_I1] );
 
       /* Gray out loading type radios when I1 carries an expression */
       expr_edit_protect_widgets(loading_editor_builder,
@@ -3544,13 +3546,8 @@ Execute_Command( int action )
       }
 
       /* Set radio button in command editor */
-      for( idx = 0; idx < XQ_RDBTN; idx++ )
-        if( xq == idx )
-        {
-          gtk_toggle_button_set_active( GTK_TOGGLE_BUTTON(
-                Builder_Get_Object(execute_editor_builder, rdbutton[idx])), TRUE );
-          break;
-        }
+      card_radio_activate( execute_editor_builder, rdbutton, XQ_RDBTN, 0,
+          "XQ I1", xq );
 
       /* Gray out the radio buttons while the XQ field carries an expression */
       expr_edit_protect_widgets( execute_editor_builder,
