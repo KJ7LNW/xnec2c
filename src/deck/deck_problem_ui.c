@@ -490,21 +490,23 @@ card_row_marks_clear( const card_field_widgets_t *row )
 }
 
 /**
- * card_editor_marks_clear() - clear the marks of every field an open card
- * editor shows
- * @window: the editor's window global
+ * card_companion_marks_clear() - clear the marks of every field the other
+ * cards sharing a card's open editor name
+ * @row: the card_field_widgets[] row of the card's mnemonic, whose editor is
+ *       open
  *
- * Cards sharing the editor, eg GW and GC, each name some of its fields.
+ * Cards sharing the editor, eg GW and GC, each name some of its fields; the
+ * fields of the row's own mnemonic keep their marks.
  */
 static void
-card_editor_marks_clear( GtkWidget **window )
+card_companion_marks_clear( const card_field_widgets_t *row )
 {
-  const card_field_widgets_t *row;
+  const card_field_widgets_t *other;
 
-  for( row = card_field_widgets; row->mnemonic != NULL; row++ )
+  for( other = card_field_widgets; other->mnemonic != NULL; other++ )
   {
-    if( row->window != window ) continue;
-    card_row_marks_clear( row );
+    if( (other->window != row->window) || (other == row) ) continue;
+    card_row_marks_clear( other );
   }
 }
 
@@ -815,28 +817,38 @@ card_of_selected_row( GtkTreeView *view )
 }
 
 /**
- * card_marks_replace() - replace the marks of the open card editor fields
- * showing a card's fields with the marks of the problems a list names there
+ * card_field_row_shown() - find the open card editor fields showing a
+ * mnemonic's cards
+ * @mnemonic: card mnemonic
+ *
+ * Return: the mnemonic's card_field_widgets[] row, NULL when no row names the
+ * mnemonic or its card editor is closed
+ */
+static const card_field_widgets_t *
+card_field_row_shown( const char *mnemonic )
+{
+  const card_field_widgets_t *row = card_field_row( mnemonic );
+
+  return( ((row != NULL) && (*row->window != NULL)) ? row : NULL );
+}
+
+/**
+ * card_marks_replace() - replace the marks of a card's fields in its open card
+ * editor with the marks of the problems a list names there
  * @list: problem list read
  * @card: the card, by section, row and mnemonic
+ * @row: the card_field_widgets[] row of the card's mnemonic, whose editor is
+ *       open
  *
  * Only the fields of the card's own mnemonic change, so a GC card's marks
  * leave those of the GW card sharing its editor standing.
  */
 static void
-card_marks_replace( const deck_problems_t *list, deck_card_t card )
+card_marks_replace( const deck_problems_t *list, deck_card_t card,
+    const card_field_widgets_t *row )
 {
-  const card_field_widgets_t *row = card_field_row( card.mnemonic );
-
-  if( (row != NULL) && (*row->window != NULL) )
-  {
-    card_row_marks_clear( row );
-    card_fields_mark( list, card, row );
-  }
-  else
-  {
-    /* No open editor shows the card's fields, eg a GX or a GE card */
-  }
+  card_row_marks_clear( row );
+  card_fields_mark( list, card, row );
 }
 
 /**
@@ -858,13 +870,13 @@ deck_problem_ui_mark_selected( GtkTreeView *view )
   if( card.section == DECK_SECTION_NONE )
     return;
 
-  row = card_field_row( card.mnemonic );
+  row = card_field_row_shown( card.mnemonic );
 
   /* Mark only an open editor showing fields of the card's mnemonic */
-  if( (row != NULL) && (*row->window != NULL) )
+  if( row != NULL )
   {
-    card_editor_marks_clear( row->window );
-    card_fields_mark( deck_load_problems(), card, row );
+    card_companion_marks_clear( row );
+    card_marks_replace( deck_load_problems(), card, row );
   }
   else
   {
@@ -892,6 +904,7 @@ deck_problem_ui_check_row( GtkTreeModel *model, GtkTreeIter *iter,
 {
   deck_card_t card = card_of_row( model, iter );
   deck_problems_t checked = { .items = NULL };
+  const card_field_widgets_t *row;
   gboolean accepted;
 
   /* A row of no card list names no card to check */
@@ -899,7 +912,17 @@ deck_problem_ui_check_row( GtkTreeModel *model, GtkTreeIter *iter,
     return( FALSE );
 
   deck_check_card( &checked, card, &fields );
-  card_marks_replace( &checked, card );
+  row = card_field_row_shown( card.mnemonic );
+
+  /* Mark only an open editor showing fields of the card's mnemonic */
+  if( row != NULL )
+  {
+    card_marks_replace( &checked, card, row );
+  }
+  else
+  {
+    /* No open editor shows the card's fields, eg a GX or a GE card */
+  }
   accepted = deck_problems_error_free( &checked );
   deck_problems_clear( &checked );
 
@@ -917,15 +940,16 @@ deck_problem_ui_check_row( GtkTreeModel *model, GtkTreeIter *iter,
 void
 deck_problem_ui_marks_clear( const char *mnemonic )
 {
-  const card_field_widgets_t *row = card_field_row( mnemonic );
+  const card_field_widgets_t *row = card_field_row_shown( mnemonic );
 
-  if( (row == NULL) || (*row->window == NULL) )
+  if( row == NULL )
   {
     BUG( "no open card editor shows the fields of %s cards\n", mnemonic );
     return;
   }
 
-  card_editor_marks_clear( row->window );
+  card_companion_marks_clear( row );
+  card_row_marks_clear( row );
 }
 
 /**
