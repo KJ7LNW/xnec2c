@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xnec2c 4.4.18\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 16:04-0800\n"
+"POT-Creation-Date: 2026-12-07 10:57-0800\n"
 "PO-Revision-Date: 2026-07-11 10:31-0700\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 # xnec2c-exempt: name
-#: files/xnec2c.desktop.in:3 resources/xnec2c.glade:1784
+#: files/xnec2c.desktop.in:3 resources/xnec2c.glade:1746
 msgid "xnec2c"
 msgstr ""
 
@@ -59,16 +59,16 @@ msgstr "இடது கை"
 msgid "Animated"
 msgstr "அசைவூட்டப்பட்டது"
 
-#: resources/animate.glade:114 resources/xnec2c.glade:11119
+#: resources/animate.glade:114 resources/xnec2c.glade:11114
 msgid "_Reference Phase"
 msgstr "குறிப்புக் கட்டம் (_R)"
 
-#: resources/animate.glade:125 resources/xnec2c.glade:11130
+#: resources/animate.glade:125 resources/xnec2c.glade:11125
 msgid "_LIC Texture"
 msgstr "LIC அமைப்பு (_L)"
 
-#: resources/animate.glade:136 resources/xnec2c.glade:11141
-#: resources/xnec2c.glade:12333
+#: resources/animate.glade:136 resources/xnec2c.glade:11136
+#: resources/xnec2c.glade:12395
 msgid "_Wireframe"
 msgstr "கம்பி வலை வடிவம் (_W)"
 
@@ -77,11 +77,11 @@ msgstr "கம்பி வலை வடிவம் (_W)"
 msgid "Static"
 msgstr "நிலையான"
 
-#: resources/animate.glade:161 resources/xnec2c.glade:11166
+#: resources/animate.glade:161 resources/xnec2c.glade:11161
 msgid "Polarization _Axis"
 msgstr "முனைவு அச்சு (_A)"
 
-#: resources/animate.glade:172 resources/xnec2c.glade:11177
+#: resources/animate.glade:172 resources/xnec2c.glade:11172
 msgid "Peak _Magnitude"
 msgstr "உச்ச அளவு (_M)"
 
@@ -145,7 +145,7 @@ msgstr "ஏதுமில்லை (வடிவியல்)"
 msgid "Show the bare structure geometry with no quantity coloring."
 msgstr "அளவு நிறமூட்டல் இல்லாமல் வெறும் கட்டமைப்பு வடிவியலைக் காட்டுகிறது."
 
-#: resources/animate.glade:498 resources/xnec2c.glade:11284
+#: resources/animate.glade:498 resources/xnec2c.glade:11279
 msgid "Currents"
 msgstr "மின்னோட்டங்கள்"
 
@@ -153,7 +153,7 @@ msgstr "மின்னோட்டங்கள்"
 msgid "Animate current magnitude and direction along the wires."
 msgstr "கம்பிகள் வழியே மின்னோட்ட அளவையும் திசையையும் அசைவூட்டவும்."
 
-#: resources/animate.glade:515 resources/xnec2c.glade:11299
+#: resources/animate.glade:515 resources/xnec2c.glade:11294
 msgid "Charges"
 msgstr "மின்னூட்டங்கள்"
 
@@ -302,7 +302,7 @@ msgid "Off"
 msgstr "அணை"
 
 # xnec2c-exempt: symbol
-#: resources/settings/cairo_settings.glade:84 resources/xnec2c.glade:3690
+#: resources/settings/cairo_settings.glade:84 resources/xnec2c.glade:3652
 msgid "8"
 msgstr ""
 
@@ -532,8 +532,8 @@ msgstr ""
 "வண்ணத்திற்கு கிளிப் ஆகும்."
 
 # xnec2c-exempt: notation
-#: resources/settings/color_settings.glade:285 resources/xnec2c.glade:11757
-#: resources/xnec2c.glade:13114
+#: resources/settings/color_settings.glade:285 resources/xnec2c.glade:11819
+#: resources/xnec2c.glade:13176
 msgid "dB"
 msgstr ""
 
@@ -829,7 +829,7 @@ msgid "Radiation Pattern"
 msgstr "கதிர்வீச்சு வடிவம்"
 
 #: resources/settings/opengl_settings.glade:289
-#: resources/settings/opengl_settings.glade:363 resources/xnec2c.glade:7384
+#: resources/settings/opengl_settings.glade:363 resources/xnec2c.glade:7379
 msgid "Surface"
 msgstr "மேற்பரப்பு"
 
@@ -899,7 +899,7 @@ msgid "Rendering Settings"
 msgstr "வரைதல் அமைவுகள்"
 
 #: resources/settings/render_settings.glade:282
-#: resources/sy_overrides.glade:744 src/opt_ui_formula.c:747
+#: resources/sy_overrides.glade:744 src/opt_ui_formula.c:796
 msgid "_Close"
 msgstr "மூடு (_O)"
 
@@ -907,8 +907,8 @@ msgstr "மூடு (_O)"
 msgid "Symbol Overrides"
 msgstr "குறியீடு மேலெழுதல்கள்"
 
-#: resources/sy_overrides.glade:82 src/opt_ui_session.c:132
-#: src/opt_ui_session.c:165 src/opt_ui_session.c:195 src/opt_ui_session.c:296
+#: resources/sy_overrides.glade:82 src/opt_ui_session.c:137
+#: src/opt_ui_session.c:170 src/opt_ui_session.c:200 src/opt_ui_session.c:301
 msgid "Optimization"
 msgstr "மேம்படுத்தல்"
 
@@ -1007,11 +1007,11 @@ msgid "Automatically apply changes and reload model after 300ms delay"
 msgstr ""
 "300ms தாமதத்திற்குப் பிறகு மாற்றங்களைத் தானாகச் செயல்படுத்தி மாதிரியை மீளேற்றுகிறது"
 
-#: resources/sy_overrides.glade:714 src/geom_edit.c:2848
+#: resources/sy_overrides.glade:714 src/geom_edit.c:3496
 msgid "_Apply"
 msgstr "செயல்படுத்து (_P)"
 
-#: resources/sy_overrides.glade:729 src/geom_edit.c:2847
+#: resources/sy_overrides.glade:729 src/geom_edit.c:3495
 msgid "_Cancel"
 msgstr "ரத்துசெய் (_C)"
 
@@ -1061,22 +1061,22 @@ msgstr "தமிழ் மொழிபெயர்ப்பு: xnec2c தி�
 msgid "Arc Element (GA card)"
 msgstr "வளைவு உறுப்பு (GA அட்டை)"
 
-#: resources/xnec2c.glade:134 resources/xnec2c.glade:1169
-#: resources/xnec2c.glade:3596 resources/xnec2c.glade:14831 src/cmnd_edit.c:489
+#: resources/xnec2c.glade:134 resources/xnec2c.glade:1131
+#: resources/xnec2c.glade:3558 resources/xnec2c.glade:14893 src/cmnd_edit.c:579
 msgid "Tag Number"
 msgstr "குறிச்சொல் எண்"
 
-#: resources/xnec2c.glade:147 resources/xnec2c.glade:14926
+#: resources/xnec2c.glade:147 resources/xnec2c.glade:14988
 msgid "No. Segments"
 msgstr "பிரிவு எண்ணிக்கை"
 
-#: resources/xnec2c.glade:160 resources/xnec2c.glade:3622
-#: resources/xnec2c.glade:15022
+#: resources/xnec2c.glade:160 resources/xnec2c.glade:3584
+#: resources/xnec2c.glade:15084
 msgid "Segs % lambda"
 msgstr "பிரிவு % லாம்டா"
 
-#: resources/xnec2c.glade:173 resources/xnec2c.glade:3635
-#: resources/xnec2c.glade:15118
+#: resources/xnec2c.glade:173 resources/xnec2c.glade:3597
+#: resources/xnec2c.glade:15180
 msgid "Wire Diameter"
 msgstr "கம்பி விட்டம்"
 
@@ -1092,8 +1092,8 @@ msgstr "முனை 1 கோணம்"
 msgid "End 2 Angle"
 msgstr "முனை 2 கோணம்"
 
-#: resources/xnec2c.glade:300 resources/xnec2c.glade:3832
-#: resources/xnec2c.glade:15183 src/cmnd_edit.c:2025
+#: resources/xnec2c.glade:300 resources/xnec2c.glade:3794
+#: resources/xnec2c.glade:15245 src/cmnd_edit.c:2393
 msgid "Conductivity S/m"
 msgstr "கடத்துத்திறன் S/m"
 
@@ -1102,16 +1102,16 @@ msgid "Wire Arc Data"
 msgstr "கம்பி வளைவு தரவு"
 
 #: resources/xnec2c.glade:460 resources/xnec2c.glade:696
-#: resources/xnec2c.glade:1496 resources/xnec2c.glade:1719
-#: resources/xnec2c.glade:2177 resources/xnec2c.glade:2369
-#: resources/xnec2c.glade:2680 resources/xnec2c.glade:3366
-#: resources/xnec2c.glade:4166 resources/xnec2c.glade:4365
-#: resources/xnec2c.glade:4526 resources/xnec2c.glade:5058
-#: resources/xnec2c.glade:5694 resources/xnec2c.glade:7138
-#: resources/xnec2c.glade:8045 resources/xnec2c.glade:9051
-#: resources/xnec2c.glade:9331 resources/xnec2c.glade:13524
-#: resources/xnec2c.glade:14037 resources/xnec2c.glade:14636
-#: resources/xnec2c.glade:15472 resources/xnec2c.glade:15672
+#: resources/xnec2c.glade:1458 resources/xnec2c.glade:1681
+#: resources/xnec2c.glade:2139 resources/xnec2c.glade:2331
+#: resources/xnec2c.glade:2642 resources/xnec2c.glade:3328
+#: resources/xnec2c.glade:4128 resources/xnec2c.glade:4327
+#: resources/xnec2c.glade:4488 resources/xnec2c.glade:5020
+#: resources/xnec2c.glade:5656 resources/xnec2c.glade:7133
+#: resources/xnec2c.glade:8040 resources/xnec2c.glade:9046
+#: resources/xnec2c.glade:9326 resources/xnec2c.glade:13586
+#: resources/xnec2c.glade:14099 resources/xnec2c.glade:14698
+#: resources/xnec2c.glade:15534 resources/xnec2c.glade:15734
 msgid "Delete Card"
 msgstr "அட்டையை நீக்கு"
 
@@ -1119,7 +1119,7 @@ msgstr "அட்டையை நீக்கு"
 msgid "Cylindrical Structure (GR card)"
 msgstr "உருளை கட்டமைப்பு (GR அட்டை)"
 
-#: resources/xnec2c.glade:568 resources/xnec2c.glade:9231
+#: resources/xnec2c.glade:568 resources/xnec2c.glade:9226
 msgid "Tag Number Increment"
 msgstr "குறிச்சொல் எண் அதிகரிப்பு"
 
@@ -1135,630 +1135,639 @@ msgstr "உருளை கட்டமைப்பு"
 msgid "Xnec2c Error"
 msgstr "Xnec2c பிழை"
 
-#: resources/xnec2c.glade:869
+#: resources/xnec2c.glade:833
 msgid "Error"
 msgstr "பிழை"
 
-#: resources/xnec2c.glade:948
+#: resources/xnec2c.glade:910
 msgid "Excitation Command (EX Card)"
 msgstr "தூண்டல் கட்டளை (EX அட்டை)"
 
-#: resources/xnec2c.glade:974
+#: resources/xnec2c.glade:936
 msgid "Incident LH Wave"
 msgstr "படும் இடதுகை அலை"
 
-#: resources/xnec2c.glade:990
+#: resources/xnec2c.glade:952
 msgid "Incident Linear Wave "
 msgstr "படும் நேரியல் அலை "
 
-#: resources/xnec2c.glade:1006
+#: resources/xnec2c.glade:968
 msgid "Current Source"
 msgstr "மின்னோட்ட மூலம்"
 
-#: resources/xnec2c.glade:1022
+#: resources/xnec2c.glade:984
 msgid "Incident RH Wave"
 msgstr "படும் வலதுகை அலை"
 
-#: resources/xnec2c.glade:1038
+#: resources/xnec2c.glade:1000
 msgid "Current Slope Discontinuity"
 msgstr "மின்னோட்ட சரிவு முறிவு"
 
-#: resources/xnec2c.glade:1054
+#: resources/xnec2c.glade:1016
 msgid "Voltage Source"
 msgstr "மின்னழுத்த மூலம்"
 
-#: resources/xnec2c.glade:1076
+#: resources/xnec2c.glade:1038
 msgid "Excitation Type"
 msgstr "தூண்டல் வகை"
 
-#: resources/xnec2c.glade:1101
+#: resources/xnec2c.glade:1063
 msgid "Maximum Admittance Matrix Asymmetry"
 msgstr "அதிகபட்ச அட்மிட்டன்ஸ் அணி சமச்சீரின்மை"
 
-#: resources/xnec2c.glade:1117
+#: resources/xnec2c.glade:1079
 msgid "Impedance of Source Segment"
 msgstr "மூலப் பிரிவின் இம்பீடன்ஸ்"
 
-#: resources/xnec2c.glade:1139
+#: resources/xnec2c.glade:1101
 msgid "Print Control"
 msgstr "அச்சிடல் கட்டுப்பாடு"
 
-#: resources/xnec2c.glade:1182 src/cmnd_edit.c:490
+#: resources/xnec2c.glade:1144 src/cmnd_edit.c:580
 msgid "Segment Number"
 msgstr "பிரிவு எண்"
 
-#: resources/xnec2c.glade:1231
+#: resources/xnec2c.glade:1193
 msgid "Voltage - Real Part"
 msgstr "மின்னழுத்தம் - மெய் பகுதி"
 
-#: resources/xnec2c.glade:1244
+#: resources/xnec2c.glade:1206
 msgid "Voltage - Imaginary Part"
 msgstr "மின்னழுத்தம் - கற்பனை பகுதி"
 
-#: resources/xnec2c.glade:1257
+#: resources/xnec2c.glade:1219
 msgid "Eta"
 msgstr "ஈட்டா"
 
-#: resources/xnec2c.glade:1327
+#: resources/xnec2c.glade:1289
 msgid "Theta"
 msgstr "தீட்டா"
 
-#: resources/xnec2c.glade:1340
+#: resources/xnec2c.glade:1302
 msgid "Phi"
 msgstr "ஃபை"
 
-#: resources/xnec2c.glade:1353
+#: resources/xnec2c.glade:1315
 msgid "Ratio"
 msgstr "விகிதம்"
 
-#: resources/xnec2c.glade:1434
+#: resources/xnec2c.glade:1396
 msgid "Excitation Parameters"
 msgstr "தூண்டல் அளவுருக்கள்"
 
-#: resources/xnec2c.glade:1561
+#: resources/xnec2c.glade:1523
 msgid "Execute Command (XQ Card)"
 msgstr "இயக்கு கட்டளை (XQ அட்டை)"
 
-#: resources/xnec2c.glade:1588
+#: resources/xnec2c.glade:1550
 msgid "No Pattern Cuts"
 msgstr "வடிவ வெட்டுகள் இல்லை"
 
-#: resources/xnec2c.glade:1604
+#: resources/xnec2c.glade:1566
 msgid "Pattern in XZ Plane"
 msgstr "XZ தளத்தில் வடிவம்"
 
-#: resources/xnec2c.glade:1620
+#: resources/xnec2c.glade:1582
 msgid "Pattern in YZ Plane"
 msgstr "YZ தளத்தில் வடிவம்"
 
-#: resources/xnec2c.glade:1636
+#: resources/xnec2c.glade:1598
 msgid "Both XZ/YZ Patterns"
 msgstr "XZ/YZ இரு வடிவங்களும்"
 
-#: resources/xnec2c.glade:1658
+#: resources/xnec2c.glade:1620
 msgid "Execute Command"
 msgstr "கட்டளையை இயக்கு"
 
-#: resources/xnec2c.glade:1889
+#: resources/xnec2c.glade:1851
 msgid "Frequency Command (FR Card)"
 msgstr "அதிர்வெண் கட்டளை (FR அட்டை)"
 
-#: resources/xnec2c.glade:1914
+#: resources/xnec2c.glade:1876
 msgid "Additive Stepping"
 msgstr "கூட்டல் படிநிலை"
 
-#: resources/xnec2c.glade:1931
+#: resources/xnec2c.glade:1893
 msgid "Multiplicative Stepping"
 msgstr "பெருக்கல் படிநிலை"
 
-#: resources/xnec2c.glade:1954
+#: resources/xnec2c.glade:1916
 msgid "Frequency Stepping"
 msgstr "அதிர்வெண் படிநிலை"
 
-#: resources/xnec2c.glade:1984
+#: resources/xnec2c.glade:1946
 msgid "No. Frequency Points"
 msgstr "அதிர்வெண் புள்ளிகள் எண்ணிக்கை"
 
-#: resources/xnec2c.glade:2015
+#: resources/xnec2c.glade:1977
 msgid "Start Frequency (MHz)"
 msgstr "தொடக்க அதிர்வெண் (MHz)"
 
-#: resources/xnec2c.glade:2047
+#: resources/xnec2c.glade:2009
 msgid "Frequency Step (MHz)"
 msgstr "அதிர்வெண் படி (MHz)"
 
-#: resources/xnec2c.glade:2080
+#: resources/xnec2c.glade:2042
 msgid "End Frequency (MHz)"
 msgstr "இறுதி அதிர்வெண் (MHz)"
 
-#: resources/xnec2c.glade:2116
+#: resources/xnec2c.glade:2078
 msgid "Frequency Stepping Parameters"
 msgstr "அதிர்வெண் படிநிலை அளவுருக்கள்"
 
-#: resources/xnec2c.glade:2242
+#: resources/xnec2c.glade:2204
 msgid "Geometry End (GE Card)"
 msgstr "வடிவியல் முடிவு (GE அட்டை)"
 
-#: resources/xnec2c.glade:2267
+#: resources/xnec2c.glade:2229
 msgid "No Ground, Free Space condition"
 msgstr "தரை இல்லை, தடையற்ற வெளி நிலை"
 
-#: resources/xnec2c.glade:2284
+#: resources/xnec2c.glade:2246
 msgid "Ground present, Structure reflection"
 msgstr "தரை உள்ளது, கட்டமைப்பு பிரதிபலிப்பு"
 
-#: resources/xnec2c.glade:2301
+#: resources/xnec2c.glade:2263
 msgid "Ground present, no Structure reflection"
 msgstr "தரை உள்ளது, கட்டமைப்பு பிரதிபலிப்பு இல்லை"
 
-#: resources/xnec2c.glade:2324
+#: resources/xnec2c.glade:2286
 msgid "Ground Plane type"
 msgstr "தரை-தள வகை"
 
-#: resources/xnec2c.glade:2458
+#: resources/xnec2c.glade:2420
 msgid "Ground Parameters (GD Card)"
 msgstr "தரை அளவுருக்கள் (GD அட்டை)"
 
-#: resources/xnec2c.glade:2487 resources/xnec2c.glade:2956
-#: resources/xnec2c.glade:3042
+#: resources/xnec2c.glade:2449 resources/xnec2c.glade:2918
+#: resources/xnec2c.glade:3004
 msgid "Relative Dielectric Const."
 msgstr "சார்பு டையிலெக்ட்ரிக் மாறிலி"
 
-#: resources/xnec2c.glade:2519 resources/xnec2c.glade:3075
+#: resources/xnec2c.glade:2481 resources/xnec2c.glade:3037
 msgid "Distance to 2nd Medium"
 msgstr "2வது ஊடகத்திற்கான தூரம்"
 
-#: resources/xnec2c.glade:2551 resources/xnec2c.glade:2988
-#: resources/xnec2c.glade:3107
+#: resources/xnec2c.glade:2513 resources/xnec2c.glade:2950
+#: resources/xnec2c.glade:3069
 msgid "Ground Conductivity S/m"
 msgstr "தரை கடத்துத்திறன் S/m"
 
-#: resources/xnec2c.glade:2583 resources/xnec2c.glade:3139
+#: resources/xnec2c.glade:2545 resources/xnec2c.glade:3101
 msgid "Dist. below 1st Medium"
 msgstr "1வது ஊடகத்திற்குக் கீழ் தூரம்"
 
-#: resources/xnec2c.glade:2619 resources/xnec2c.glade:3175
+#: resources/xnec2c.glade:2581 resources/xnec2c.glade:3137
 msgid "2nd Medium Parameters"
 msgstr "2வது ஊடக அளவுருக்கள்"
 
-#: resources/xnec2c.glade:2800
+#: resources/xnec2c.glade:2762
 msgid "Ground Parameters (GN & GD Cards)"
 msgstr "தரை அளவுருக்கள் (GN & GD அட்டைகள்)"
 
-#: resources/xnec2c.glade:2827
+#: resources/xnec2c.glade:2789
 msgid "Perfect Ground"
 msgstr "முழுமையான தரை"
 
 # xnec2c-exempt: name
-#: resources/xnec2c.glade:2843
+#: resources/xnec2c.glade:2805
 msgid "Sommerfeld/Norton"
 msgstr ""
 
-#: resources/xnec2c.glade:2859
+#: resources/xnec2c.glade:2821
 msgid "Radial Ground Screen"
 msgstr "ஆரக்கம்பி தரைத் திரை"
 
-#: resources/xnec2c.glade:2874
+#: resources/xnec2c.glade:2836
 msgid "Reflection Coeff. Approx"
 msgstr "பிரதிபலிப்பு குணக தோராயம்"
 
-#: resources/xnec2c.glade:2890
+#: resources/xnec2c.glade:2852
 msgid "Nullify Previous Params"
 msgstr "முந்தைய அளவுருக்களை செல்லாதாக்கு"
 
-#: resources/xnec2c.glade:2906
+#: resources/xnec2c.glade:2868
 msgid "Second Medium (Cliff)"
 msgstr "இரண்டாம் ஊடகம் (செங்குத்துப் பாறை)"
 
-#: resources/xnec2c.glade:2927
+#: resources/xnec2c.glade:2889
 msgid "Ground Type"
 msgstr "தரை வகை"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:3055
+#: resources/xnec2c.glade:3017
 msgid "0.00000"
 msgstr ""
 
-#: resources/xnec2c.glade:3206
+#: resources/xnec2c.glade:3168
 msgid "Number of Radials"
 msgstr "ஆரக்கம்பிகளின் எண்ணிக்கை"
 
-#: resources/xnec2c.glade:3219
+#: resources/xnec2c.glade:3181
 msgid "Radial Screen Radius"
 msgstr "ஆரத் திரையின் ஆரம்"
 
-#: resources/xnec2c.glade:3269
+#: resources/xnec2c.glade:3231
 msgid "Radial Wire Diameter"
 msgstr "ஆரக்கம்பி விட்டம்"
 
-#: resources/xnec2c.glade:3305
+#: resources/xnec2c.glade:3267
 msgid "Radial Screen Parameters"
 msgstr "ஆரத் திரை அளவுருக்கள்"
 
-#: resources/xnec2c.glade:3505
+#: resources/xnec2c.glade:3467
 msgid "Helical Element (GA card)"
 msgstr "சுருள் உறுப்பு (GA அட்டை)"
 
-#: resources/xnec2c.glade:3530
+#: resources/xnec2c.glade:3492
 msgid "Right Hand Helix"
 msgstr "வலது கை சுருள்"
 
-#: resources/xnec2c.glade:3546
+#: resources/xnec2c.glade:3508
 msgid "Left Hand Helix"
 msgstr "இடது கை சுருள்"
 
-#: resources/xnec2c.glade:3562
+#: resources/xnec2c.glade:3524
 msgid "Right Hand Spiral"
 msgstr "வலது கை சுழல்"
 
-#: resources/xnec2c.glade:3578
+#: resources/xnec2c.glade:3540
 msgid "Left Hand Spiral"
 msgstr "இடது கை சுழல்"
 
-#: resources/xnec2c.glade:3609
+#: resources/xnec2c.glade:3571
 msgid "Segments/Turn"
 msgstr "பிரிவுகள்/சுற்று"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:3648
+#: resources/xnec2c.glade:3610
 msgid "0.0100"
 msgstr ""
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:3669
+#: resources/xnec2c.glade:3631
 msgid "5.00"
 msgstr ""
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:3710 resources/xnec2c.glade:11790
-#: resources/xnec2c.glade:12990
+#: resources/xnec2c.glade:3672 resources/xnec2c.glade:11852
+#: resources/xnec2c.glade:13052
 msgid "1"
 msgstr ""
 
-#: resources/xnec2c.glade:3730
+#: resources/xnec2c.glade:3692
 msgid "Number of Turns"
 msgstr "சுற்றுகளின் எண்ணிக்கை"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:3743
+#: resources/xnec2c.glade:3705
 msgid "8.0000"
 msgstr ""
 
-#: resources/xnec2c.glade:3764
+#: resources/xnec2c.glade:3726
 msgid "Helix Length (HL)"
 msgstr "சுருள் நீளம் (HL)"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:3777
+#: resources/xnec2c.glade:3739
 msgid "5.0000"
 msgstr ""
 
-#: resources/xnec2c.glade:3798
+#: resources/xnec2c.glade:3760
 msgid "Turns Spacing"
 msgstr "சுற்று இடைவெளி"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:3811 resources/xnec2c.glade:3923
-#: resources/xnec2c.glade:3976 resources/xnec2c.glade:4029
-#: resources/xnec2c.glade:4077
+#: resources/xnec2c.glade:3773 resources/xnec2c.glade:3885
+#: resources/xnec2c.glade:3938 resources/xnec2c.glade:3991
+#: resources/xnec2c.glade:4039
 msgid "1.0000"
 msgstr ""
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:3845
+#: resources/xnec2c.glade:3807
 msgid "0.0000"
 msgstr ""
 
-#: resources/xnec2c.glade:3865
+#: resources/xnec2c.glade:3827
 msgid "Radius in X (A1)"
 msgstr "X இல் ஆரம் (A1)"
 
-#: resources/xnec2c.glade:3878
+#: resources/xnec2c.glade:3840
 msgid "Radius in Y (B1)"
 msgstr "Y இல் ஆரம் (B1)"
 
-#: resources/xnec2c.glade:3891
+#: resources/xnec2c.glade:3853
 msgid "Radius in X (A2)"
 msgstr "X இல் ஆரம் (A2)"
 
-#: resources/xnec2c.glade:3904
+#: resources/xnec2c.glade:3866
 msgid "Radius in Y (B2)"
 msgstr "Y இல் ஆரம் (B2)"
 
-#: resources/xnec2c.glade:4102
+#: resources/xnec2c.glade:4064
 msgid "GH Card"
 msgstr "GH அட்டை"
 
-#: resources/xnec2c.glade:4239 resources/xnec2c.glade:15546
+#: resources/xnec2c.glade:4201 resources/xnec2c.glade:15608
 msgid "Interaction Approx Range (KH Card)"
 msgstr "இடைவினை தோராய வீச்சு (KH அட்டை)"
 
-#: resources/xnec2c.glade:4266
+#: resources/xnec2c.glade:4228
 msgid "Approximation Range (W/lengths)"
 msgstr "தோராய வீச்சு (அலைநீளங்களில்)"
 
-#: resources/xnec2c.glade:4304
+#: resources/xnec2c.glade:4266
 msgid "Interaction Approximation Range"
 msgstr "இடைவினை தோராய வீச்சு"
 
-#: resources/xnec2c.glade:4430
+#: resources/xnec2c.glade:4392
 msgid "Thin Wire Kernel (EK Card)"
 msgstr "மெல்லிய கம்பி கர்னல் (EK அட்டை)"
 
-#: resources/xnec2c.glade:4448
+#: resources/xnec2c.glade:4410
 msgid "Extended Thin Wire Kernel"
 msgstr "விரிவாக்கப்பட்ட மெல்லிய கம்பி கர்னல்"
 
-#: resources/xnec2c.glade:4465
+#: resources/xnec2c.glade:4427
 msgid "Thin Wire Kernel"
 msgstr "மெல்லிய கம்பி கர்னல்"
 
-#: resources/xnec2c.glade:4628
+#: resources/xnec2c.glade:4590
 msgid "Loading Command (LD Card)"
 msgstr "சுமை கட்டளை (LD அட்டை)"
 
-#: resources/xnec2c.glade:4654
+#: resources/xnec2c.glade:4616
 msgid "Short all Loads (Nulls previous Loading Cards)"
 msgstr "அனைத்து சுமைகளையும் குறுக்கு (முந்தைய சுமை அட்டைகளைச் செல்லாதாக்கும்)"
 
-#: resources/xnec2c.glade:4671
+#: resources/xnec2c.glade:4633
 msgid "Series, Lumped"
 msgstr "தொடர், குவிந்த"
 
-#: resources/xnec2c.glade:4687
+#: resources/xnec2c.glade:4649
 msgid "Parallel, Distributed"
 msgstr "இணை, பரவிய"
 
-#: resources/xnec2c.glade:4703
+#: resources/xnec2c.glade:4665
 msgid "Parallel, Lumped"
 msgstr "இணை, குவிந்த"
 
-#: resources/xnec2c.glade:4719
+#: resources/xnec2c.glade:4681
 msgid "Resistance & Reactance"
 msgstr "மின்தடை & ரியாக்டன்ஸ்"
 
-#: resources/xnec2c.glade:4735
+#: resources/xnec2c.glade:4697
 msgid "Series, Distributed"
 msgstr "தொடர், பரவிய"
 
-#: resources/xnec2c.glade:4751
+#: resources/xnec2c.glade:4713
 msgid "Wire Conductivity"
 msgstr "கம்பி கடத்துத்திறன்"
 
-#: resources/xnec2c.glade:4773
+#: resources/xnec2c.glade:4735
 msgid "Loading Type"
 msgstr "சுமை வகை"
 
-#: resources/xnec2c.glade:4803
+#: resources/xnec2c.glade:4765
 msgid "Load Tag Number"
 msgstr "சுமை குறிச்சொல் எண்"
 
-#: resources/xnec2c.glade:4834
+#: resources/xnec2c.glade:4796
 msgid "Resistance"
 msgstr "மின்தடை"
 
-#: resources/xnec2c.glade:4866
+#: resources/xnec2c.glade:4828
 msgid "From Segment #"
 msgstr "பிரிவு # இலிருந்து"
 
-#: resources/xnec2c.glade:4897
+#: resources/xnec2c.glade:4859
 msgid "Inductance"
 msgstr "இண்டக்டன்ஸ்"
 
-#: resources/xnec2c.glade:4929
+#: resources/xnec2c.glade:4891
 msgid "To Segment #"
 msgstr "பிரிவு # வரை"
 
-#: resources/xnec2c.glade:4960
+#: resources/xnec2c.glade:4922
 msgid "Capacitance"
 msgstr "கெப்பாசிட்டன்ஸ்"
 
-#: resources/xnec2c.glade:4996
+#: resources/xnec2c.glade:4958
 msgid "Loading Parameters"
 msgstr "சுமை அளவுருக்கள்"
 
-#: resources/xnec2c.glade:5211
+#: resources/xnec2c.glade:5173
 msgid "Near Fields Command (NE/NH Cards)"
 msgstr "அண்மைப் புலக் கட்டளை (NE/NH அட்டைகள்)"
 
-#: resources/xnec2c.glade:5238
+#: resources/xnec2c.glade:5200
 msgid "Near Electric Field"
 msgstr "அண்மை மின்புலம்"
 
-#: resources/xnec2c.glade:5254
+#: resources/xnec2c.glade:5216
 msgid "Rectangular Co-ordinates"
 msgstr "செவ்வக ஆயத்தொலைவுகள்"
 
-#: resources/xnec2c.glade:5270
+#: resources/xnec2c.glade:5232
 msgid "Near Magnetic Field"
 msgstr "அண்மை காந்தப்புலம்"
 
-#: resources/xnec2c.glade:5285
+#: resources/xnec2c.glade:5247
 msgid "Spherical Co-ordinates"
 msgstr "கோள ஆயத்தொலைவுகள்"
 
-#: resources/xnec2c.glade:5313
+#: resources/xnec2c.glade:5275
 msgid "Field Type & Co-ordinates"
 msgstr "புல வகை & ஆயத்தொலைவுகள்"
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:5343
+#: resources/xnec2c.glade:5305
 msgid "NX"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:5374 resources/xnec2c.glade:11314
-#: resources/xnec2c.glade:12525
+#: resources/xnec2c.glade:5336 resources/xnec2c.glade:11309
+#: resources/xnec2c.glade:12587
 msgid "X"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:5406
+#: resources/xnec2c.glade:5368
 msgid "DX"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:5438
+#: resources/xnec2c.glade:5400
 msgid "NY"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:5469 resources/xnec2c.glade:11329
-#: resources/xnec2c.glade:12540
+#: resources/xnec2c.glade:5431 resources/xnec2c.glade:11324
+#: resources/xnec2c.glade:12602
 msgid "Y"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:5501
+#: resources/xnec2c.glade:5463
 msgid "DY"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:5533
+#: resources/xnec2c.glade:5495
 msgid "NZ"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:5564 resources/xnec2c.glade:11344
-#: resources/xnec2c.glade:12555
+#: resources/xnec2c.glade:5526 resources/xnec2c.glade:11339
+#: resources/xnec2c.glade:12617
 msgid "Z"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:5596
+#: resources/xnec2c.glade:5558
 msgid "DZ"
 msgstr ""
 
-#: resources/xnec2c.glade:5632
+#: resources/xnec2c.glade:5594
 msgid "Field Pattern Parameters"
 msgstr "புல வடிவ அளவுருக்கள்"
 
-#: resources/xnec2c.glade:5759
+#: resources/xnec2c.glade:5721
 msgid "Xnec2c: NEC2 Input File Editor"
 msgstr "Xnec2c: NEC2 உள்ளீட்டுக் கோப்பு திருத்தி"
 
-#: resources/xnec2c.glade:5846
+#: resources/xnec2c.glade:5808
 msgid "Manage Cards"
 msgstr "அட்டைகளை நிர்வகி"
 
-#: resources/xnec2c.glade:5943
+#: resources/xnec2c.glade:5869
+msgid ""
+"Save each committed change to the deck file and reload the model from it.\n"
+"When unchecked, Save writes the deck file without reloading the model."
+msgstr ""
+"உறுதிசெய்யப்பட்ட ஒவ்வொரு மாற்றத்தையும் டெக் கோப்பில் சேமித்து, அதிலிருந்து மாதிரியை "
+"மீண்டும் ஏற்றுகிறது.\n"
+"தேர்வுநீக்கப்பட்டால், சேமி செயல் மாதிரியை மீண்டும் ஏற்றாமல் டெக் கோப்பை எழுதுகிறது."
+
+#: resources/xnec2c.glade:5907
 msgid "File Save"
 msgstr "கோப்பைச் சேமி"
 
-#: resources/xnec2c.glade:6003 src/nec2_model.c:278
+#: resources/xnec2c.glade:5968 src/nec2_model.c:297
 msgid "Comments"
 msgstr "குறிப்புகள்"
 
-#: resources/xnec2c.glade:6030
+#: resources/xnec2c.glade:5995
 msgid "Wire"
 msgstr "கம்பி"
 
-#: resources/xnec2c.glade:6044
+#: resources/xnec2c.glade:6009
 msgid "Arc"
 msgstr "வளைவு"
 
-#: resources/xnec2c.glade:6058
+#: resources/xnec2c.glade:6023
 msgid "Helix"
 msgstr "சுருள்"
 
-#: resources/xnec2c.glade:6072
+#: resources/xnec2c.glade:6037
 msgid "Patch"
 msgstr "தொகுதி"
 
-#: resources/xnec2c.glade:6086
+#: resources/xnec2c.glade:6051
 msgid "Cylinder"
 msgstr "உருளை"
 
-#: resources/xnec2c.glade:6100
+#: resources/xnec2c.glade:6065
 msgid "Move"
 msgstr "நகர்த்து"
 
-#: resources/xnec2c.glade:6114
+#: resources/xnec2c.glade:6079
 msgid "Reflect"
 msgstr "பிரதிபலி"
 
-#: resources/xnec2c.glade:6128
+#: resources/xnec2c.glade:6093
 msgid "Scale"
 msgstr "அளவை மாற்று"
 
-#: resources/xnec2c.glade:6142 resources/xnec2c.glade:6426
+#: resources/xnec2c.glade:6107 resources/xnec2c.glade:6392
 msgid "Add Var (SY)"
 msgstr "மாறியைச் சேர் (SY)"
 
-#: resources/xnec2c.glade:6162
+#: resources/xnec2c.glade:6127
 msgid "Edit Geometry Data"
 msgstr "வடிவியல் தரவைத் திருத்து"
 
-#: resources/xnec2c.glade:6216
+#: resources/xnec2c.glade:6182
 msgid "Geometry"
 msgstr "வடிவியல்"
 
-#: resources/xnec2c.glade:6243
+#: resources/xnec2c.glade:6209
 msgid "Excitation"
 msgstr "தூண்டல்"
 
-#: resources/xnec2c.glade:6257
+#: resources/xnec2c.glade:6223
 msgid "Radiation"
 msgstr "கதிர்வீச்சு"
 
-#: resources/xnec2c.glade:6271
+#: resources/xnec2c.glade:6237
 msgid "Frequency"
 msgstr "அதிர்வெண்"
 
-#: resources/xnec2c.glade:6285
+#: resources/xnec2c.glade:6251
 msgid "Near Fields"
 msgstr "அண்மைப் புலங்கள்"
 
-#: resources/xnec2c.glade:6299
+#: resources/xnec2c.glade:6265
 msgid "Ground (GN)"
 msgstr "தரை (GN)"
 
-#: resources/xnec2c.glade:6313
+#: resources/xnec2c.glade:6279
 msgid "Ground (GD)"
 msgstr "தரை (GD)"
 
-#: resources/xnec2c.glade:6327
+#: resources/xnec2c.glade:6293
 msgid "Loading"
 msgstr "சுமை"
 
-#: resources/xnec2c.glade:6341
+#: resources/xnec2c.glade:6307
 msgid "Kernel"
 msgstr "கர்னல்"
 
-#: resources/xnec2c.glade:6355
+#: resources/xnec2c.glade:6321
 msgid "Network"
 msgstr "பிணையம்"
 
-#: resources/xnec2c.glade:6369
+#: resources/xnec2c.glade:6335
 msgid "Interaction"
 msgstr "இடைவினை"
 
-#: resources/xnec2c.glade:6383
+#: resources/xnec2c.glade:6349
 msgid "Transm. Line"
 msgstr "பரப்புக் கோடு"
 
-#: resources/xnec2c.glade:6398
+#: resources/xnec2c.glade:6364
 msgid "Execute"
 msgstr "இயக்கு"
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:6412
+#: resources/xnec2c.glade:6378
 msgid "Z₀"
 msgstr ""
 
-#: resources/xnec2c.glade:6446
+#: resources/xnec2c.glade:6412
 msgid "Edit Control Commands"
 msgstr "கட்டுப்பாட்டுக் கட்டளைகளைத் திருத்து"
 
-#: resources/xnec2c.glade:6500
+#: resources/xnec2c.glade:6467
 msgid "Commands"
 msgstr "கட்டளைகள்"
 
-#: resources/xnec2c.glade:6519
+#: resources/xnec2c.glade:6514
 msgid "Unsaved Data"
 msgstr "சேமிக்கப்படாத தரவு"
 
-#: resources/xnec2c.glade:6595
+#: resources/xnec2c.glade:6590
 msgid ""
 "Unsaved data in NEC2 Editor.\n"
 "Save NEC2 Editor data first?\n"
@@ -1766,384 +1775,384 @@ msgstr ""
 "NEC2 திருத்தியில் சேமிக்கப்படாத தரவு உள்ளது.\n"
 "முதலில் NEC2 திருத்தியின் தரவைச் சேமிக்கவா?\n"
 
-#: resources/xnec2c.glade:6694
+#: resources/xnec2c.glade:6689
 msgid "Network Command (NT Card)"
 msgstr "பிணையக் கட்டளை (NT அட்டை)"
 
-#: resources/xnec2c.glade:6723
+#: resources/xnec2c.glade:6718
 msgid "Tag Number, Port 1  "
 msgstr "குறிச்சொல் எண், போர்ட் 1  "
 
-#: resources/xnec2c.glade:6754
+#: resources/xnec2c.glade:6749
 msgid "Tag Number, Port 2  "
 msgstr "குறிச்சொல் எண், போர்ட் 2  "
 
-#: resources/xnec2c.glade:6785
+#: resources/xnec2c.glade:6780
 msgid "Segment Num, Port 1"
 msgstr "பிரிவு எண், போர்ட் 1"
 
-#: resources/xnec2c.glade:6816
+#: resources/xnec2c.glade:6811
 msgid "Segment Num, Port 2"
 msgstr "பிரிவு எண், போர்ட் 2"
 
-#: resources/xnec2c.glade:6851 resources/xnec2c.glade:14332
+#: resources/xnec2c.glade:6846 resources/xnec2c.glade:14394
 msgid "Segment Identity"
 msgstr "பிரிவு அடையாளம்"
 
-#: resources/xnec2c.glade:6881
+#: resources/xnec2c.glade:6876
 msgid "Element 1,1 Real Part"
 msgstr "உறுப்பு 1,1 மெய் பகுதி"
 
-#: resources/xnec2c.glade:6913
+#: resources/xnec2c.glade:6908
 msgid "Element 1,2 Real Part"
 msgstr "உறுப்பு 1,2 மெய் பகுதி"
 
-#: resources/xnec2c.glade:6945
+#: resources/xnec2c.glade:6940
 msgid "Element 2,2 Real Part"
 msgstr "உறுப்பு 2,2 மெய் பகுதி"
 
-#: resources/xnec2c.glade:6977
+#: resources/xnec2c.glade:6972
 msgid "Element 1,1 Imag Part"
 msgstr "உறுப்பு 1,1 கற்பனை பகுதி"
 
-#: resources/xnec2c.glade:7009
+#: resources/xnec2c.glade:7004
 msgid "Element 1,2 Imag Part"
 msgstr "உறுப்பு 1,2 கற்பனை பகுதி"
 
-#: resources/xnec2c.glade:7041
+#: resources/xnec2c.glade:7036
 msgid "Element 2,2 Imag Part"
 msgstr "உறுப்பு 2,2 கற்பனை பகுதி"
 
-#: resources/xnec2c.glade:7077
+#: resources/xnec2c.glade:7072
 msgid "Admittance Matrix Elements"
 msgstr "அட்மிட்டன்ஸ் அணி உறுப்புகள்"
 
-#: resources/xnec2c.glade:7292
+#: resources/xnec2c.glade:7287
 msgid "Patch Element (SP & SC Cards)"
 msgstr "தொகுதி உறுப்பு (SP & SC அட்டைகள்)"
 
-#: resources/xnec2c.glade:7316
+#: resources/xnec2c.glade:7311
 msgid "Arbitrary"
 msgstr "தன்னிச்சையான"
 
-#: resources/xnec2c.glade:7333
+#: resources/xnec2c.glade:7328
 msgid "Rectangle"
 msgstr "செவ்வகம்"
 
-#: resources/xnec2c.glade:7350
+#: resources/xnec2c.glade:7345
 msgid "Triangle"
 msgstr "முக்கோணம்"
 
-#: resources/xnec2c.glade:7367
+#: resources/xnec2c.glade:7362
 msgid "Quadrilateral"
 msgstr "நாற்கரம்"
 
-#: resources/xnec2c.glade:7407
+#: resources/xnec2c.glade:7402
 msgid "Patch Type"
 msgstr "தொகுதி வகை"
 
-#: resources/xnec2c.glade:7437
+#: resources/xnec2c.glade:7432
 msgid "Corners 1-2 sub-division (NX)"
 msgstr "மூலைகள் 1-2 உட்பிரிவு (NX)"
 
-#: resources/xnec2c.glade:7468
+#: resources/xnec2c.glade:7463
 msgid "Corners 2-3 sub-division (NY)"
 msgstr "மூலைகள் 2-3 உட்பிரிவு (NY)"
 
-#: resources/xnec2c.glade:7503
+#: resources/xnec2c.glade:7498
 msgid "Surface Sub-division"
 msgstr "மேற்பரப்பு உட்பிரிவு"
 
-#: resources/xnec2c.glade:7533 src/geom_edit.c:1151
+#: resources/xnec2c.glade:7528 src/geom_edit.c:1662
 msgid "Center - X"
 msgstr "மையம் - X"
 
-#: resources/xnec2c.glade:7565 src/geom_edit.c:1157
+#: resources/xnec2c.glade:7560 src/geom_edit.c:1668
 msgid "Normal - Elev."
 msgstr "நார்மல் - உயர்வு"
 
-#: resources/xnec2c.glade:7597 src/geom_edit.c:1153
+#: resources/xnec2c.glade:7592 src/geom_edit.c:1664
 msgid "Center - Y"
 msgstr "மையம் - Y"
 
-#: resources/xnec2c.glade:7629 src/geom_edit.c:1159
+#: resources/xnec2c.glade:7624 src/geom_edit.c:1670
 msgid "Normal - Azim."
 msgstr "நார்மல் - திசைக்கோணம்"
 
-#: resources/xnec2c.glade:7661 src/geom_edit.c:1155
+#: resources/xnec2c.glade:7656 src/geom_edit.c:1666
 msgid "Center - Z"
 msgstr "மையம் - Z"
 
-#: resources/xnec2c.glade:7693 src/geom_edit.c:1161
+#: resources/xnec2c.glade:7688 src/geom_edit.c:1672
 msgid "Patch Area"
 msgstr "தொகுதி பரப்பளவு"
 
-#: resources/xnec2c.glade:7729
+#: resources/xnec2c.glade:7724
 msgid "SP/SM Cards"
 msgstr "SP/SM அட்டைகள்"
 
-#: resources/xnec2c.glade:7765
+#: resources/xnec2c.glade:7760
 msgid "Corner 3 - X"
 msgstr "மூலை 3 - X"
 
-#: resources/xnec2c.glade:7797
+#: resources/xnec2c.glade:7792
 msgid "Corner 3 - Y"
 msgstr "மூலை 3 - Y"
 
-#: resources/xnec2c.glade:7829
+#: resources/xnec2c.glade:7824
 msgid "Corner 3 - Z"
 msgstr "மூலை 3 - Z"
 
-#: resources/xnec2c.glade:7877
+#: resources/xnec2c.glade:7872
 msgid "Corner 4 - X"
 msgstr "மூலை 4 - X"
 
-#: resources/xnec2c.glade:7909
+#: resources/xnec2c.glade:7904
 msgid "Corner 4 - Y"
 msgstr "மூலை 4 - Y"
 
-#: resources/xnec2c.glade:7941
+#: resources/xnec2c.glade:7936
 msgid "Corner 4 - Z"
 msgstr "மூலை 4 - Z"
 
-#: resources/xnec2c.glade:7984
+#: resources/xnec2c.glade:7979
 msgid "SC Card"
 msgstr "SC அட்டை"
 
-#: resources/xnec2c.glade:8200
+#: resources/xnec2c.glade:8195
 msgid "Quit xnec2c?"
 msgstr "xnec2c-ஐ வெளியேறவா?"
 
-#: resources/xnec2c.glade:8279
+#: resources/xnec2c.glade:8274
 msgid "Radiation Pattern (RP Card)"
 msgstr "கதிர்வீச்சு வடிவம் (RP அட்டை)"
 
-#: resources/xnec2c.glade:8306
+#: resources/xnec2c.glade:8301
 msgid "Normal (Space) Wave"
 msgstr "இயல்பான (வெளி) அலை"
 
-#: resources/xnec2c.glade:8322
+#: resources/xnec2c.glade:8317
 msgid "Space + Ground Wave"
 msgstr "வெளி + தரை அலை"
 
-#: resources/xnec2c.glade:8338
+#: resources/xnec2c.glade:8333
 msgid "Linear Cliff"
 msgstr "நேரியல் பாறை"
 
-#: resources/xnec2c.glade:8354
+#: resources/xnec2c.glade:8349
 msgid "Radial wire screen"
 msgstr "ஆரக்கம்பி திரை"
 
-#: resources/xnec2c.glade:8370
+#: resources/xnec2c.glade:8365
 msgid "Circular Cliff + Radials"
 msgstr "வட்ட பாறை + ஆரக்கம்பிகள்"
 
-#: resources/xnec2c.glade:8386
+#: resources/xnec2c.glade:8381
 msgid "Circular Cliff"
 msgstr "வட்ட பாறை"
 
-#: resources/xnec2c.glade:8402
+#: resources/xnec2c.glade:8397
 msgid "Linear Cliff + Radials"
 msgstr "நேரியல் பாறை + ஆரக்கம்பிகள்"
 
-#: resources/xnec2c.glade:8420
+#: resources/xnec2c.glade:8415
 msgid "<b>See GN/GD Card Documentation</b>"
 msgstr "<b>GN/GD அட்டை ஆவணத்தைப் பார்க்கவும்</b>"
 
-#: resources/xnec2c.glade:8438
+#: resources/xnec2c.glade:8433
 msgid "Wave Type and Ground (I1)"
 msgstr "அலை வகை மற்றும் தரை (I1)"
 
-#: resources/xnec2c.glade:8466
+#: resources/xnec2c.glade:8461
 msgid "Major & Minor Axis & Total Gain"
 msgstr "பெரு & சிறு அச்சு & மொத்த ஆதாயம்"
 
-#: resources/xnec2c.glade:8482
+#: resources/xnec2c.glade:8477
 msgid "Vertical, Horizontal & Total Gain"
 msgstr "செங்குத்து, கிடைமட்டம் & மொத்த ஆதாயம்"
 
-#: resources/xnec2c.glade:8498
+#: resources/xnec2c.glade:8493
 msgid "Major Axis Gain Normalized"
 msgstr "பெரு அச்சு ஆதாயம் இயல்நிலைப்படுத்தப்பட்டது"
 
-#: resources/xnec2c.glade:8514
+#: resources/xnec2c.glade:8509
 msgid "Vertical Axis Gain Normalized"
 msgstr "செங்குத்து அச்சு ஆதாயம் இயல்நிலைப்படுத்தப்பட்டது"
 
-#: resources/xnec2c.glade:8530
+#: resources/xnec2c.glade:8525
 msgid "Total Gain Normalized"
 msgstr "மொத்த ஆதாயம் இயல்நிலைப்படுத்தப்பட்டது"
 
-#: resources/xnec2c.glade:8546
+#: resources/xnec2c.glade:8541
 msgid "Print/Normalize Directive Gain"
 msgstr "டைரக்டிவ் ஆதாயத்தை அச்சிடு/இயல்நிலைப்படுத்து"
 
-#: resources/xnec2c.glade:8562
+#: resources/xnec2c.glade:8557
 msgid "No Normalized Gain"
 msgstr "இயல்நிலைப்படுத்தப்பட்ட ஆதாயம் இல்லை"
 
-#: resources/xnec2c.glade:8578
+#: resources/xnec2c.glade:8573
 msgid "Minor Axis Gain Normalized"
 msgstr "சிறு அச்சு ஆதாயம் இயல்நிலைப்படுத்தப்பட்டது"
 
-#: resources/xnec2c.glade:8594
+#: resources/xnec2c.glade:8589
 msgid "Horizontal Axis Gain Normalized"
 msgstr "கிடைமட்ட அச்சு ஆதாயம் இயல்நிலைப்படுத்தப்பட்டது"
 
-#: resources/xnec2c.glade:8610
+#: resources/xnec2c.glade:8605
 msgid "Print/Normalize Power Gain"
 msgstr "திறன் ஆதாயத்தை அச்சிடு/இயல்நிலைப்படுத்து"
 
-#: resources/xnec2c.glade:8626
+#: resources/xnec2c.glade:8621
 msgid "No Gain Averaging"
 msgstr "ஆதாயம் சராசரியிடல் இல்லை"
 
-#: resources/xnec2c.glade:8642
+#: resources/xnec2c.glade:8637
 msgid "Points in Average Not Printed"
 msgstr "சராசரியில் உள்ள புள்ளிகள் அச்சிடப்படவில்லை"
 
-#: resources/xnec2c.glade:8658
+#: resources/xnec2c.glade:8653
 msgid "Average Gain Computed"
 msgstr "சராசரி ஆதாயம் கணக்கிடப்பட்டது"
 
-#: resources/xnec2c.glade:8676
+#: resources/xnec2c.glade:8671
 msgid "<b>See RP Card Documentation</b>"
 msgstr "<b>RP அட்டை ஆவணத்தைப் பார்க்கவும்</b>"
 
-#: resources/xnec2c.glade:8694
+#: resources/xnec2c.glade:8689
 msgid "Data Output Control (XNDA)"
 msgstr "தரவு வெளியீட்டுக் கட்டுப்பாடு (XNDA)"
 
-#: resources/xnec2c.glade:8724
+#: resources/xnec2c.glade:8719
 msgid "Points in Theta"
 msgstr "தீட்டாவில் புள்ளிகள்"
 
-#: resources/xnec2c.glade:8738 src/cmnd_edit.c:1764
+#: resources/xnec2c.glade:8733 src/cmnd_edit.c:2120
 msgid "Initial Theta (deg)"
 msgstr "ஆரம்ப தீட்டா (deg)"
 
-#: resources/xnec2c.glade:8751 src/cmnd_edit.c:1765 src/cmnd_edit.c:2710
+#: resources/xnec2c.glade:8746 src/cmnd_edit.c:2121 src/cmnd_edit.c:3127
 msgid "Increment in Theta"
 msgstr "தீட்டாவில் அதிகரிப்பு"
 
-#: resources/xnec2c.glade:8820 src/cmnd_edit.c:1763
+#: resources/xnec2c.glade:8815 src/cmnd_edit.c:2119
 msgid "Points in Phi"
 msgstr "ஃபையில் புள்ளிகள்"
 
-#: resources/xnec2c.glade:8833
+#: resources/xnec2c.glade:8828
 msgid "Initial Phi (deg)"
 msgstr "ஆரம்ப ஃபை (deg)"
 
-#: resources/xnec2c.glade:8846 src/cmnd_edit.c:2709
+#: resources/xnec2c.glade:8841 src/cmnd_edit.c:3126
 msgid "Increment in Phi"
 msgstr "ஃபையில் அதிகரிப்பு"
 
-#: resources/xnec2c.glade:8915
+#: resources/xnec2c.glade:8910
 msgid "Field Point Distance"
 msgstr "புள்ளித் தூரம்"
 
-#: resources/xnec2c.glade:8947
+#: resources/xnec2c.glade:8942
 msgid "Gain Normalization"
 msgstr "ஆதாய இயல்நிலைப்படுத்தல்"
 
-#: resources/xnec2c.glade:8989
+#: resources/xnec2c.glade:8984
 msgid "Radiation Pattern Parameters"
 msgstr "கதிர்வீச்சு வடிவ அளவுருக்கள்"
 
-#: resources/xnec2c.glade:9156
+#: resources/xnec2c.glade:9151
 msgid "Reflect Structure (GX card)"
 msgstr "கட்டமைப்பைப் பிரதிபலி (GX அட்டை)"
 
-#: resources/xnec2c.glade:9184
+#: resources/xnec2c.glade:9179
 msgid "Reflect in YZ plane"
 msgstr "YZ தளத்தில் பிரதிபலி"
 
-#: resources/xnec2c.glade:9199
+#: resources/xnec2c.glade:9194
 msgid "Reflect in XY plane"
 msgstr "XY தளத்தில் பிரதிபலி"
 
-#: resources/xnec2c.glade:9214
+#: resources/xnec2c.glade:9209
 msgid "Reflect in XZ plane"
 msgstr "XZ தளத்தில் பிரதிபலி"
 
-#: resources/xnec2c.glade:9270
+#: resources/xnec2c.glade:9265
 msgid "Reflect Options"
 msgstr "பிரதிபலிப்பு விருப்பங்கள்"
 
-#: resources/xnec2c.glade:9406
+#: resources/xnec2c.glade:9401
 msgid "Xnec2c: Frequency Data Plots"
 msgstr "Xnec2c: அதிர்வெண் தரவு வரைபடங்கள்"
 
-#: resources/xnec2c.glade:9432 resources/xnec2c.glade:10460
-#: resources/xnec2c.glade:12014
+#: resources/xnec2c.glade:9427 resources/xnec2c.glade:10455
+#: resources/xnec2c.glade:12076
 msgid "_File"
 msgstr "கோப்பு (_F)"
 
-#: resources/xnec2c.glade:9494 resources/xnec2c.glade:10522
-#: resources/xnec2c.glade:12076
+#: resources/xnec2c.glade:9489 resources/xnec2c.glade:10517
+#: resources/xnec2c.glade:12138
 msgid "Save as _gnuplot"
 msgstr "gnuplot ஆக சேமி (_G)"
 
-#: resources/xnec2c.glade:9505 resources/xnec2c.glade:12086
+#: resources/xnec2c.glade:9500 resources/xnec2c.glade:12148
 msgid "Save as _CSV"
 msgstr "CSV ஆக சேமி (_C)"
 
-#: resources/xnec2c.glade:9517
+#: resources/xnec2c.glade:9512
 msgid "Save as _Touchstone (.SnP)"
 msgstr "Touchstone ஆக சேமி (.SnP) (_T)"
 
-#: resources/xnec2c.glade:9524
+#: resources/xnec2c.glade:9519
 msgid "Save as S_1P: Reflection Only"
 msgstr "S1P ஆக சேமி: பிரதிபலிப்பு மட்டும் (_1)"
 
-#: resources/xnec2c.glade:9534
+#: resources/xnec2c.glade:9529
 msgid "Save as S2P: _Max Gain (S21)"
 msgstr "S2P ஆக சேமி: அதிகபட்ச ஆதாயம் (S21) (_M)"
 
-#: resources/xnec2c.glade:9544
+#: resources/xnec2c.glade:9539
 msgid "Save as S2P: _Viewer Gain (S21)"
 msgstr "S2P ஆக சேமி: பார்வையாளர் ஆதாயம் (S21) (_V)"
 
-#: resources/xnec2c.glade:9581 resources/xnec2c.glade:10897
-#: resources/xnec2c.glade:12120
+#: resources/xnec2c.glade:9576 resources/xnec2c.glade:10892
+#: resources/xnec2c.glade:12182
 msgid "_View"
 msgstr "காட்சி (_V)"
 
-#: resources/xnec2c.glade:9590 resources/xnec2c.glade:10925
-#: resources/xnec2c.glade:12128
+#: resources/xnec2c.glade:9585 resources/xnec2c.glade:10920
+#: resources/xnec2c.glade:12190
 msgid "_Polarization"
 msgstr "முனைவு (_P)"
 
-#: resources/xnec2c.glade:9604 resources/xnec2c.glade:10939
-#: resources/xnec2c.glade:12142
+#: resources/xnec2c.glade:9599 resources/xnec2c.glade:10934
+#: resources/xnec2c.glade:12204
 msgid "_Total"
 msgstr "மொத்தம் (_T)"
 
-#: resources/xnec2c.glade:9615 resources/xnec2c.glade:10950
-#: resources/xnec2c.glade:12153
+#: resources/xnec2c.glade:9610 resources/xnec2c.glade:10945
+#: resources/xnec2c.glade:12215
 msgid "_Horizontal"
 msgstr "கிடைமட்டம் (_H)"
 
-#: resources/xnec2c.glade:9626 resources/xnec2c.glade:10961
-#: resources/xnec2c.glade:12164
+#: resources/xnec2c.glade:9621 resources/xnec2c.glade:10956
+#: resources/xnec2c.glade:12226
 msgid "_Vertical"
 msgstr "செங்குத்து (_V)"
 
-#: resources/xnec2c.glade:9637 resources/xnec2c.glade:10972
-#: resources/xnec2c.glade:12175
+#: resources/xnec2c.glade:9632 resources/xnec2c.glade:10967
+#: resources/xnec2c.glade:12237
 msgid "_Right Hand"
 msgstr "வலது கை (_R)"
 
-#: resources/xnec2c.glade:9648 resources/xnec2c.glade:10983
-#: resources/xnec2c.glade:12186
+#: resources/xnec2c.glade:9643 resources/xnec2c.glade:10978
+#: resources/xnec2c.glade:12248
 msgid "_Left Hand"
 msgstr "இடது கை (_L)"
 
-#: resources/xnec2c.glade:9663
+#: resources/xnec2c.glade:9658
 msgid "Max Gain _Second Trace"
 msgstr "அதிகபட்ச ஆதாயம் இரண்டாம் வரைவு (_I)"
 
-#: resources/xnec2c.glade:9672
+#: resources/xnec2c.glade:9667
 msgid ""
 "Plot the front-to-back ratio beside Max Gain: peak gain over the gain in the "
 "opposite direction."
@@ -2151,11 +2160,11 @@ msgstr ""
 "அதிகபட்ச ஆதாயத்துடன் சேர்த்து F/B விகிதத்தை வரைகிறது: உச்ச ஆதாயத்திற்கும் எதிர்த் "
 "திசையிலுள்ள ஆதாயத்திற்கும் இடையிலான விகிதம்."
 
-#: resources/xnec2c.glade:9673
+#: resources/xnec2c.glade:9668
 msgid "F/_B Ratio"
 msgstr "F/B விகிதம் (_V)"
 
-#: resources/xnec2c.glade:9683
+#: resources/xnec2c.glade:9678
 msgid ""
 "Plot the front-to-rear ratio beside Max Gain: peak gain over the strongest "
 "gain at the same elevation more than 90° away in azimuth."
@@ -2164,82 +2173,82 @@ msgstr ""
 "உயரக்கோணத்தில் அசிமுத்தில் 90° க்கு மேல் விலகியுள்ள வலிமையான ஆதாயத்திற்கும் இடையிலான "
 "விகிதம்."
 
-#: resources/xnec2c.glade:9684
+#: resources/xnec2c.glade:9679
 msgid "F/_R Ratio"
 msgstr "F/R விகிதம் (_V)"
 
-#: resources/xnec2c.glade:9695
+#: resources/xnec2c.glade:9690
 msgid "_Net Gain"
 msgstr "நிகர ஆதாயம் (_N)"
 
-#: resources/xnec2c.glade:9710
+#: resources/xnec2c.glade:9705
 msgid "Show _Min/Max Values"
 msgstr "குறைந்த/அதிக மதிப்புகளைக் காட்டு (_M)"
 
-#: resources/xnec2c.glade:9719
+#: resources/xnec2c.glade:9714
 msgid "Show _S11 (dB) Values"
 msgstr "S11 (dB) மதிப்புகளைக் காட்டு (_S)"
 
-#: resources/xnec2c.glade:9728
+#: resources/xnec2c.glade:9723
 msgid "Clamp _VSWR Graph to 10"
 msgstr "VSWR வரைபடத்தை 10 ஆக கட்டுப்படுத்து (_V)"
 
-#: resources/xnec2c.glade:9737
+#: resources/xnec2c.glade:9732
 msgid "Show Ta instead of TA"
 msgstr "TA க்குப் பதிலாக Ta ஐக் காட்டு"
 
-#: resources/xnec2c.glade:9746
+#: resources/xnec2c.glade:9741
 msgid "Round _X Axis Frequency Values"
 msgstr "X அச்சு அதிர்வெண் மதிப்புகளை வட்டமாக்கு (_X)"
 
-#: resources/xnec2c.glade:9755
+#: resources/xnec2c.glade:9750
 msgid "S_wap Left/Right Click Frequency Selection"
 msgstr "இடது/வலது கிளிக் அதிர்வெண் தேர்வை மாற்று (_W)"
 
-#: resources/xnec2c.glade:9779 resources/xnec2c.glade:9981
+#: resources/xnec2c.glade:9774 resources/xnec2c.glade:9976
 #: src/measurements.c:490
 msgid "Max Gain"
 msgstr "அதிகபட்ச ஆதாயம்"
 
-#: resources/xnec2c.glade:9794
+#: resources/xnec2c.glade:9789
 msgid "Direction"
 msgstr "திசை"
 
-#: resources/xnec2c.glade:9809
+#: resources/xnec2c.glade:9804
 msgid "Viewer"
 msgstr "பார்வையாளர்"
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:9824 resources/xnec2c.glade:10086
+#: resources/xnec2c.glade:9819 resources/xnec2c.glade:10081
 #: src/freqplots/freqplots_core.c:65 src/freqplots/graphs/vswr_graph.c:55
 msgid "VSWR"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:9839
+#: resources/xnec2c.glade:9834
 msgid "Zr/Zi"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:9854
+#: resources/xnec2c.glade:9849
 msgid "Zm/Zph"
 msgstr ""
 
-#: resources/xnec2c.glade:9869
+#: resources/xnec2c.glade:9864
 msgid "Smith"
 msgstr "ஸ்மித்"
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:9884
+#: resources/xnec2c.glade:9879
 msgid "G/Ta"
 msgstr ""
 
 # xnec2c-exempt: name
-#: resources/xnec2c.glade:9898
+#: resources/xnec2c.glade:9893
 msgid "AGT"
 msgstr ""
 
-#: resources/xnec2c.glade:9902
+#: resources/xnec2c.glade:9897
 msgid ""
 "Plots the average power gain over the directions the radiation pattern "
 "samples, at each frequency.\n"
@@ -2269,11 +2278,11 @@ msgstr ""
 "இச்சோதனையை இயக்கி வாசிக்கும் முறைக்கு, கையேட்டின் \"மாதிரியின் செல்லுபடித்தன்மை "
 "சரிபார்ப்பு\" பகுதியைப் பார்க்கவும்."
 
-#: resources/xnec2c.glade:9917
+#: resources/xnec2c.glade:9912
 msgid "Cond"
 msgstr "கண்டிஷன்"
 
-#: resources/xnec2c.glade:9921
+#: resources/xnec2c.glade:9916
 msgid ""
 "Plots the precision lost solving the antenna at each frequency, in decimal "
 "digits.\n"
@@ -2302,186 +2311,186 @@ msgstr ""
 "பகுதியைப் பார்க்கவும்."
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:9965 resources/xnec2c.glade:10000
-#: resources/xnec2c.glade:10035 resources/xnec2c.glade:10070
-#: resources/xnec2c.glade:10292 resources/xnec2c.glade:10327
-#: resources/xnec2c.glade:10362 resources/xnec2c.glade:13249
+#: resources/xnec2c.glade:9960 resources/xnec2c.glade:9995
+#: resources/xnec2c.glade:10030 resources/xnec2c.glade:10065
+#: resources/xnec2c.glade:10287 resources/xnec2c.glade:10322
+#: resources/xnec2c.glade:10357 resources/xnec2c.glade:13311
 msgid " - - -"
 msgstr ""
 
-#: resources/xnec2c.glade:10016 src/freqplots/graphs/impedance_graph.c:76
+#: resources/xnec2c.glade:10011 src/freqplots/graphs/impedance_graph.c:76
 msgid "Z-imag"
 msgstr "Z-கற்பனை"
 
-#: resources/xnec2c.glade:10051 src/freqplots/graphs/impedance_graph.c:74
+#: resources/xnec2c.glade:10046 src/freqplots/graphs/impedance_graph.c:74
 msgid "Z-real"
 msgstr "Z-மெய்"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:10106
+#: resources/xnec2c.glade:10101
 msgid " - - - - "
 msgstr ""
 
-#: resources/xnec2c.glade:10122
+#: resources/xnec2c.glade:10117
 msgid "Freq MHz"
 msgstr "அதிர்வெண் MHz"
 
-#: resources/xnec2c.glade:10161 resources/xnec2c.glade:10174
+#: resources/xnec2c.glade:10156 resources/xnec2c.glade:10169
 msgid "Port"
 msgstr "போர்ட்"
 
-#: resources/xnec2c.glade:10186
+#: resources/xnec2c.glade:10181
 msgid "Tx Line Z<sub>0</sub>"
 msgstr "Tx கோடு Z<sub>0</sub>"
 
-#: resources/xnec2c.glade:10201 resources/xnec2c.glade:11805
-#: resources/xnec2c.glade:13021
+#: resources/xnec2c.glade:10196 resources/xnec2c.glade:11867
+#: resources/xnec2c.glade:13083
 msgid "Freq Loop"
 msgstr "அதிர்வெண் சுழற்சி"
 
-#: resources/xnec2c.glade:10273 resources/xnec2c.glade:13127
+#: resources/xnec2c.glade:10268 resources/xnec2c.glade:13189
 msgid "T<sub>A</sub>(Elev.°)"
 msgstr "T<sub>A</sub>(உயர்வு°)"
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:10308
+#: resources/xnec2c.glade:10303
 msgid "T<sub>a</sub>"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:10343
+#: resources/xnec2c.glade:10338
 msgid "G/T<sub>a</sub>"
 msgstr ""
 
-#: resources/xnec2c.glade:10415
+#: resources/xnec2c.glade:10410
 msgid "Frequency Data Plots"
 msgstr "அதிர்வெண் தரவு வரைபடங்கள்"
 
-#: resources/xnec2c.glade:10533
+#: resources/xnec2c.glade:10528
 msgid "Save _Currents/Charges as CSV"
 msgstr "மின்னோட்டங்கள்/மின்னூட்டங்களை CSV ஆக சேமி (_C)"
 
-#: resources/xnec2c.glade:10552
+#: resources/xnec2c.glade:10547
 msgid "Optimization Settings"
 msgstr "உகப்பாக்க அமைவுகள்"
 
-#: resources/xnec2c.glade:10567
+#: resources/xnec2c.glade:10562
 msgid "Reload and write data on .NEC file changes"
 msgstr ".NEC கோப்பு மாற்றங்களின்போது தரவை மீளேற்றி எழுது"
 
-#: resources/xnec2c.glade:10574
+#: resources/xnec2c.glade:10569
 msgid "_Write files selected below, now."
 msgstr "கீழே தேர்ந்தெடுக்கப்பட்ட கோப்புகளை இப்போது எழுது (_W)."
 
-#: resources/xnec2c.glade:10589
+#: resources/xnec2c.glade:10584
 msgid "After calculation, write <file>.csv"
 msgstr "கணக்கீட்டிற்குப் பிறகு, <file>.csv ஐ எழுது"
 
-#: resources/xnec2c.glade:10598
+#: resources/xnec2c.glade:10593
 msgid "After calculation, write <file>.s_1p"
 msgstr "கணக்கீட்டிற்குப் பிறகு, <file>.s_1p ஐ எழுது"
 
-#: resources/xnec2c.glade:10607
+#: resources/xnec2c.glade:10602
 msgid "After calculation, write <file>-_maxgain.s2p"
 msgstr "கணக்கீட்டிற்குப் பிறகு, <file>-_maxgain.s2p ஐ எழுது"
 
-#: resources/xnec2c.glade:10616
+#: resources/xnec2c.glade:10611
 msgid "After calculation, write <file>-_viewergain.s2p"
 msgstr "கணக்கீட்டிற்குப் பிறகு, <file>-_viewergain.s2p ஐ எழுது"
 
-#: resources/xnec2c.glade:10625
+#: resources/xnec2c.glade:10620
 msgid "After calculation, write <file>-_radpattern.csv"
 msgstr "கணக்கீட்டிற்குப் பிறகு, <file>-_radpattern.csv ஐ எழுது"
 
-#: resources/xnec2c.glade:10634
+#: resources/xnec2c.glade:10629
 msgid "After calculation, write <file>-_currents.csv"
 msgstr "கணக்கீட்டிற்குப் பிறகு, <file>-_currents.csv ஐ எழுது"
 
-#: resources/xnec2c.glade:10643
+#: resources/xnec2c.glade:10638
 msgid "After calculation, write <file>-_structure.gplot"
 msgstr "கணக்கீட்டிற்குப் பிறகு, <file>-_structure.gplot ஐ எழுது"
 
-#: resources/xnec2c.glade:10652
+#: resources/xnec2c.glade:10647
 msgid "After calculation, write <file>-_patch-currents.csv"
 msgstr "கணக்கீட்டிற்குப் பிறகு, <file>-_patch-currents.csv ஐ எழுது"
 
-#: resources/xnec2c.glade:10667
+#: resources/xnec2c.glade:10662
 msgid "_Math Libraries"
 msgstr "கணித நூலகங்கள் (_M)"
 
-#: resources/xnec2c.glade:10676
+#: resources/xnec2c.glade:10671
 msgid "_Interactive"
 msgstr "ஊடாடும் (_I)"
 
-#: resources/xnec2c.glade:10696
+#: resources/xnec2c.glade:10691
 msgid "_Batch"
 msgstr "தொகுதி (_B)"
 
-#: resources/xnec2c.glade:10722
+#: resources/xnec2c.glade:10717
 msgid "Mathlib _Help"
 msgstr "Mathlib உதவி (_H)"
 
-#: resources/xnec2c.glade:10735
+#: resources/xnec2c.glade:10730
 msgid "Mathlib _Benchmarks"
 msgstr "Mathlib பெஞ்ச்மார்க்குகள் (_B)"
 
-#: resources/xnec2c.glade:10746
+#: resources/xnec2c.glade:10741
 msgid "_Selected Mathlibs"
 msgstr "தேர்ந்தெடுத்த Mathlib-கள் (_S)"
 
-#: resources/xnec2c.glade:10760
+#: resources/xnec2c.glade:10755
 msgid "Select All/None"
 msgstr "அனைத்தையும்/ஒன்றுமில்லை தேர்ந்தெடு"
 
-#: resources/xnec2c.glade:10785
+#: resources/xnec2c.glade:10780
 msgid "_Parallel (-j N):\t\tO(N/J)"
 msgstr "இணை (-j N):\t\tO(N/J) (_P)"
 
-#: resources/xnec2c.glade:10794
+#: resources/xnec2c.glade:10789
 msgid "_Single Job (-j 1):\tO(N)"
 msgstr "ஒற்றை பணி (-j 1):\tO(N) (_S)"
 
-#: resources/xnec2c.glade:10803
+#: resources/xnec2c.glade:10798
 msgid "_Iterate -j N/=2:\tO(N*log2(J))"
 msgstr "படிப்படியாகப் பாதியாக்கு -j N/=2:\tO(N*log2(J)) (_H)"
 
-#: resources/xnec2c.glade:10812
+#: resources/xnec2c.glade:10807
 msgid "_Iterate -j N-=1:\tO(N*J)"
 msgstr "படிப்படியாகக் குறை -j N-=1:\tO(N*J) (_D)"
 
-#: resources/xnec2c.glade:10821
+#: resources/xnec2c.glade:10816
 msgid "_Threads (-j 1, --threads N/=2):\tO(N*log2(T))"
 msgstr "த்ரெட்கள் (-j 1, --threads N/=2):\\\tO(N*log2(T))"
 
-#: resources/xnec2c.glade:10836
+#: resources/xnec2c.glade:10831
 msgid "Benchmark _Help"
 msgstr "பெஞ்ச்மார்க் உதவி (_B)"
 
-#: resources/xnec2c.glade:10855
+#: resources/xnec2c.glade:10850
 msgid "Begin Frequency Loop at Startup"
 msgstr "தொடக்கத்தில் அதிர்வெண் சுழற்சியைத் தொடங்கு"
 
-#: resources/xnec2c.glade:10866
+#: resources/xnec2c.glade:10861
 msgid "Confirm Quit"
 msgstr "வெளியேறலை உறுதிப்படுத்து"
 
-#: resources/xnec2c.glade:10905
+#: resources/xnec2c.glade:10900
 msgid "_Radiation Pattern"
 msgstr "கதிர்வீச்சு வடிவம் (_R)"
 
-#: resources/xnec2c.glade:10915
+#: resources/xnec2c.glade:10910
 msgid "_Frequency Plots"
 msgstr "அதிர்வெண் வரைபடங்கள் (_F)"
 
-#: resources/xnec2c.glade:10998
+#: resources/xnec2c.glade:10993
 msgid "_Visualization"
 msgstr "காட்சிப்படுத்தல் (_V)"
 
-#: resources/xnec2c.glade:11014
+#: resources/xnec2c.glade:11009
 msgid "Color Scale"
 msgstr "நிற அளவீடு"
 
-#: resources/xnec2c.glade:11021
+#: resources/xnec2c.glade:11016
 msgid ""
 "Power transfer n^γ relative to this frequency step's peak.\n"
 "γ = 0.5 expands weak regions, γ = 1 is linear amplitude, γ = 2 shows the "
@@ -2497,11 +2506,11 @@ msgstr ""
 "ஆற்றலுக்கு விகிதாசாரமாகும்.\n"
 "அசைவூட்டல் உரையாடலில் γ ஐ சரிசெய்யவும்."
 
-#: resources/xnec2c.glade:11022
+#: resources/xnec2c.glade:11017
 msgid "_Power"
 msgstr "திறன் (_P)"
 
-#: resources/xnec2c.glade:11033
+#: resources/xnec2c.glade:11028
 msgid ""
 "Logarithmic scale over a user-set range R below the peak.\n"
 "Reveals weak detail that linear display hides; adjust R in the animate "
@@ -2511,11 +2520,11 @@ msgstr ""
 "நேரியல் காட்சி மறைக்கும் பலவீனமான விவரங்களை வெளிப்படுத்தும்; அசைவூட்டல் உரையாடலில் R ஐ "
 "சரிசெய்யவும்."
 
-#: resources/xnec2c.glade:11034
+#: resources/xnec2c.glade:11029
 msgid "_dB"
 msgstr "dB (_D)"
 
-#: resources/xnec2c.glade:11045
+#: resources/xnec2c.glade:11040
 msgid ""
 "Inverse hyperbolic sine transfer: linear below the softening knee k, "
 "logarithmic above.\n"
@@ -2525,11 +2534,11 @@ msgstr ""
 "மேலே மடக்கை.\n"
 "அசைவூட்டல் உரையாடலில் k ஐ சரிசெய்யவும்."
 
-#: resources/xnec2c.glade:11046
+#: resources/xnec2c.glade:11041
 msgid "_Asinh"
 msgstr "Asinh (_A)"
 
-#: resources/xnec2c.glade:11057
+#: resources/xnec2c.glade:11052
 msgid ""
 "μ-law companding transfer: lifts weak detail with bounded compression.\n"
 "Adjust the compression in the animate dialog."
@@ -2537,11 +2546,11 @@ msgstr ""
 "μ-law காம்பாண்டிங் மாற்றம்: வரம்புக்குட்பட்ட சுருக்கத்துடன் பலவீனமான விவரங்களை உயர்த்தும்.\n"
 "அசைவூட்டல் உரையாடலில் சுருக்கத்தை சரிசெய்யவும்."
 
-#: resources/xnec2c.glade:11058
+#: resources/xnec2c.glade:11053
 msgid "μ-_law"
 msgstr "μ-law (_L)"
 
-#: resources/xnec2c.glade:11069
+#: resources/xnec2c.glade:11064
 msgid ""
 "Reinhard rational soft-compressor with knee k.\n"
 "Adjust k in the animate dialog."
@@ -2549,11 +2558,11 @@ msgstr ""
 "வளைவுப் புள்ளி k உடன் Reinhard விகிதமுறு மென்-சுருக்கி.\n"
 "அசைவூட்டல் உரையாடலில் k ஐ சரிசெய்யவும்."
 
-#: resources/xnec2c.glade:11070
+#: resources/xnec2c.glade:11065
 msgid "_Reinhard"
 msgstr "Reinhard (_R)"
 
-#: resources/xnec2c.glade:11081
+#: resources/xnec2c.glade:11076
 msgid ""
 "Hyperbolic tangent transfer with contrast steepness a.\n"
 "Adjust a in the animate dialog."
@@ -2561,417 +2570,425 @@ msgstr ""
 "மாறுபாட்டு செங்குத்துத்தன்மை a உடன் அதிபரவளைய தான்ஜென்ட் மாற்றம்.\n"
 "அசைவூட்டல் உரையாடலில் a ஐ சரிசெய்யவும்."
 
-#: resources/xnec2c.glade:11082
+#: resources/xnec2c.glade:11077
 msgid "_Sigmoid"
 msgstr "Sigmoid (_S)"
 
-#: resources/xnec2c.glade:11093
+#: resources/xnec2c.glade:11088
 msgid ""
 "Full brightness for every magnitude; the color projection alone sets the "
 "rendering."
 msgstr "ஒவ்வொரு அளவுக்கும் முழு ஒளிர்வு; நிற ப்ரொஜெக்ஷன் மட்டுமே வரைதலை அமைக்கிறது."
 
-#: resources/xnec2c.glade:11094
+#: resources/xnec2c.glade:11089
 msgid "_None"
 msgstr "ஏதுமில்லை (_N)"
 
-#: resources/xnec2c.glade:11112
+#: resources/xnec2c.glade:11107
 msgid "Patch Flow — Animated"
 msgstr "தொகுதி ஓட்டம் — அசைவூட்டப்பட்டது"
 
-#: resources/xnec2c.glade:11159
+#: resources/xnec2c.glade:11154
 msgid "Patch Flow — Static"
 msgstr "தொகுதி ஓட்டம் — நிலையான"
 
-#: resources/xnec2c.glade:11192
+#: resources/xnec2c.glade:11187
 msgid "A_nimate"
 msgstr "அசைவூட்டு (_N)"
 
-#: resources/xnec2c.glade:11201 resources/xnec2c.glade:12450
+#: resources/xnec2c.glade:11196 resources/xnec2c.glade:12512
 msgid "Common _Projection"
 msgstr "பொதுவான ப்ரொஜெக்ஷன் (_P)"
 
-#: resources/xnec2c.glade:11211 resources/xnec2c.glade:12460
+#: resources/xnec2c.glade:11206 resources/xnec2c.glade:12522
 msgid "Common _Pan"
 msgstr "பொது _பான்"
 
-#: resources/xnec2c.glade:11228
+#: resources/xnec2c.glade:11223
 msgid "_Symbol Overrides"
 msgstr "குறியீடு மேலெழுதல்கள் (_S)"
 
-#: resources/xnec2c.glade:11237
+#: resources/xnec2c.glade:11232
 msgid "Rendering _Settings..."
 msgstr "வரைதல் அமைவுகள்... (_R)"
 
-#: resources/xnec2c.glade:11248
+#: resources/xnec2c.glade:11243
 msgid "_Help"
 msgstr "உதவி (_H)"
 
-#: resources/xnec2c.glade:11257
+#: resources/xnec2c.glade:11252
 msgid "_About"
 msgstr "பற்றி (_A)"
 
-#: resources/xnec2c.glade:11480
+#: resources/xnec2c.glade:11378
+msgid ""
+"Errors and warnings found in the NEC2 deck at its last load.\n"
+"Click to list them in the NEC2 editor."
+msgstr ""
+"NEC2 டெக்கின் கடைசி ஏற்றத்தில் கண்டறியப்பட்ட பிழைகளும் எச்சரிக்கைகளும்.\n"
+"அவற்றை NEC2 திருத்தியில் பட்டியலிட சொடுக்கவும்."
+
+#: resources/xnec2c.glade:11542
 msgid " Zoom"
 msgstr " பெரிதாக்கு"
 
-#: resources/xnec2c.glade:11647 resources/xnec2c.glade:11708
-#: resources/xnec2c.glade:11756
+#: resources/xnec2c.glade:11709 resources/xnec2c.glade:11770
+#: resources/xnec2c.glade:11818
 msgid ""
 "Gain in the direction of the structure viewer, for the current view angles."
 msgstr "தற்போதைய பார்வைக் கோணங்களுக்கு, கட்டமைப்புப் பார்வையாளர் திசையிலான ஆதாயம்."
 
-#: resources/xnec2c.glade:11648 resources/xnec2c.glade:12957
+#: resources/xnec2c.glade:11710 resources/xnec2c.glade:13019
 #: src/freqplots/freqplots_core.c:62 src/rdpattern_ui.c:534
 msgid "Gain"
 msgstr "ஆதாயம்"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:11663 resources/xnec2c.glade:11679
-#: resources/xnec2c.glade:12970 resources/xnec2c.glade:13231
+#: resources/xnec2c.glade:11725 resources/xnec2c.glade:11741
+#: resources/xnec2c.glade:13032 resources/xnec2c.glade:13293
 msgid "0.0"
 msgstr ""
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:11714
+#: resources/xnec2c.glade:11776
 msgid "- - - "
 msgstr ""
 
-#: resources/xnec2c.glade:11771 resources/xnec2c.glade:13006
+#: resources/xnec2c.glade:11833 resources/xnec2c.glade:13068
 msgid "Step"
 msgstr "படி"
 
-#: resources/xnec2c.glade:11895 resources/xnec2c.glade:13054
+#: resources/xnec2c.glade:11957 resources/xnec2c.glade:13116
 msgid "Apply Freq"
 msgstr "அதிர்வெண்ணைப் பயன்படுத்து"
 
-#: resources/xnec2c.glade:11915
+#: resources/xnec2c.glade:11977
 msgid "Frequency Mhz"
 msgstr "அதிர்வெண் Mhz"
 
-#: resources/xnec2c.glade:11968
+#: resources/xnec2c.glade:12030
 msgid "Structure Geometry"
 msgstr "கட்டமைப்பு வடிவியல்"
 
-#: resources/xnec2c.glade:11987
+#: resources/xnec2c.glade:12049
 msgid "Xnec2c: Radiation Patterns"
 msgstr "Xnec2c: கதிர்வீச்சு வடிவங்கள்"
 
-#: resources/xnec2c.glade:12201
+#: resources/xnec2c.glade:12263
 msgid "_Gain Scaling"
 msgstr "ஆதாய அளவீடு (_G)"
 
-#: resources/xnec2c.glade:12216
+#: resources/xnec2c.glade:12278
 msgid "Linear _Power"
 msgstr "நேரியல் திறன் (_P)"
 
-#: resources/xnec2c.glade:12227
+#: resources/xnec2c.glade:12289
 msgid "Linear _Voltage"
 msgstr "நேரியல் மின்னழுத்தம் (_V)"
 
-#: resources/xnec2c.glade:12238
+#: resources/xnec2c.glade:12300
 msgid "_ARRL Style"
 msgstr "ARRL பாணி (_A)"
 
-#: resources/xnec2c.glade:12249
+#: resources/xnec2c.glade:12311
 msgid "_Logarithmic"
 msgstr "மடக்கை (_L)"
 
-#: resources/xnec2c.glade:12260
+#: resources/xnec2c.glade:12322
 msgid "_Noise Temperature"
 msgstr "இரைச்சல் வெப்பநிலை (_N)"
 
-#: resources/xnec2c.glade:12271
+#: resources/xnec2c.glade:12333
 msgid "Noise Temp (_log scale)"
 msgstr "இரைச்சல் வெப்பநிலை (மடக்கை அளவீடு) (_C)"
 
-#: resources/xnec2c.glade:12286
+#: resources/xnec2c.glade:12348
 msgid "Noise _Models"
 msgstr "இரைச்சல் மாதிரிகள் (_M)"
 
-#: resources/xnec2c.glade:12305
+#: resources/xnec2c.glade:12367
 msgid "_Gradient Key"
 msgstr "சாய்வு விளக்கக்குறி (_G)"
 
-#: resources/xnec2c.glade:12315
+#: resources/xnec2c.glade:12377
 msgid "Draw St_yle"
 msgstr "வரைதல் பாணி (_Y)"
 
-#: resources/xnec2c.glade:12324
+#: resources/xnec2c.glade:12386
 msgid "S_urface"
 msgstr "மேற்பரப்பு (_S)"
 
-#: resources/xnec2c.glade:12343
+#: resources/xnec2c.glade:12405
 msgid "_Both"
 msgstr "இரண்டும் (_B)"
 
-#: resources/xnec2c.glade:12358
+#: resources/xnec2c.glade:12420
 msgid "_Near Field"
 msgstr "அண்மைப் புலம் (_N)"
 
-#: resources/xnec2c.glade:12373
+#: resources/xnec2c.glade:12435
 msgid "Near _E Field"
 msgstr "அண்மை மின்புலம் (_E)"
 
-#: resources/xnec2c.glade:12383
+#: resources/xnec2c.glade:12445
 msgid "Near _H Field"
 msgstr "அண்மை காந்தப்புலம் (_H)"
 
-#: resources/xnec2c.glade:12393
+#: resources/xnec2c.glade:12455
 msgid "_Poynting Vector"
 msgstr "பாய்ண்டிங் வெக்டர் (_P)"
 
-#: resources/xnec2c.glade:12402
+#: resources/xnec2c.glade:12464
 msgid "_Animate Dialog"
 msgstr "அசைவூட்டல் உரையாடல் (_A)"
 
-#: resources/xnec2c.glade:12411
+#: resources/xnec2c.glade:12473
 msgid "_Total Field"
 msgstr "மொத்தப் புலம் (_T)"
 
-#: resources/xnec2c.glade:12420
+#: resources/xnec2c.glade:12482
 msgid "_Peak Value"
 msgstr "உச்ச மதிப்பு (_V)"
 
-#: resources/xnec2c.glade:12431
+#: resources/xnec2c.glade:12493
 msgid "_Instantaneous (φ=0)"
 msgstr "உடனடி (φ=0) (_I)"
 
-#: resources/xnec2c.glade:12471
+#: resources/xnec2c.glade:12533
 msgid "_Overlay Structure"
 msgstr "கட்டமைப்பு மேலொட்டு (_O)"
 
-#: resources/xnec2c.glade:12495
+#: resources/xnec2c.glade:12557
 msgid "Gain Pattern"
 msgstr "ஆதாய வடிவம்"
 
-#: resources/xnec2c.glade:12510
+#: resources/xnec2c.glade:12572
 msgid "E/H Fields"
 msgstr "E/H புலங்கள்"
 
-#: resources/xnec2c.glade:12693
+#: resources/xnec2c.glade:12755
 msgid "Zoom % "
 msgstr "பெரிதாக்கல் % "
 
-#: resources/xnec2c.glade:12732
+#: resources/xnec2c.glade:12794
 msgid "Elev.°"
 msgstr "உயர்வு°"
 
-#: resources/xnec2c.glade:13074
+#: resources/xnec2c.glade:13136
 msgid "Frequency MHz"
 msgstr "அதிர்வெண் MHz"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:13091
+#: resources/xnec2c.glade:13153
 msgid "0.010"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:13145 resources/xnec2c.glade:13178
-#: resources/xnec2c.glade:13213
+#: resources/xnec2c.glade:13207 resources/xnec2c.glade:13240
+#: resources/xnec2c.glade:13275
 msgid "— K"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:13160
+#: resources/xnec2c.glade:13222
 msgid "T<sub>earth</sub>"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:13195
+#: resources/xnec2c.glade:13257
 msgid "T<sub>sky</sub>"
 msgstr ""
 
-#: resources/xnec2c.glade:13315 src/rdpattern_ui.c:939
+#: resources/xnec2c.glade:13377 src/rdpattern_ui.c:939
 msgid "Radiation Patterns"
 msgstr "கதிர்வீச்சு வடிவங்கள்"
 
-#: resources/xnec2c.glade:13350
+#: resources/xnec2c.glade:13412
 msgid "Scale Structure (GS card)"
 msgstr "கட்டமைப்பை அளவை மாற்று (GS அட்டை)"
 
-#: resources/xnec2c.glade:13381
+#: resources/xnec2c.glade:13443
 msgid "Structure Scale Factor"
 msgstr "கட்டமைப்பு அளவு காரணி"
 
-#: resources/xnec2c.glade:13394
+#: resources/xnec2c.glade:13456
 msgid "From Tag No."
 msgstr "குறிச்சொல் எண்ணிலிருந்து"
 
-#: resources/xnec2c.glade:13444
+#: resources/xnec2c.glade:13506
 msgid "To Tag No."
 msgstr "குறிச்சொல் எண் வரை"
 
-#: resources/xnec2c.glade:13479
+#: resources/xnec2c.glade:13541
 msgid "Scale Structure"
 msgstr "கட்டமைப்பை அளவை மாற்று"
 
-#: resources/xnec2c.glade:13656
+#: resources/xnec2c.glade:13718
 msgid "Co-ordinate Transformation (GM card)"
 msgstr "ஆயத்தொலைவு உருமாற்றம் (GM அட்டை)"
 
-#: resources/xnec2c.glade:13686
+#: resources/xnec2c.glade:13748
 msgid "Tag Increment"
 msgstr "குறிச்சொல் அதிகரிப்பு"
 
-#: resources/xnec2c.glade:13717
+#: resources/xnec2c.glade:13779
 msgid "Rotate about X"
 msgstr "X ஐச் சுற்றி சுழற்று"
 
-#: resources/xnec2c.glade:13749
+#: resources/xnec2c.glade:13811
 msgid "Move along X"
 msgstr "X வழியே நகர்த்து"
 
-#: resources/xnec2c.glade:13781
+#: resources/xnec2c.glade:13843
 msgid "New Structures"
 msgstr "புதிய கட்டமைப்புகள்"
 
-#: resources/xnec2c.glade:13812
+#: resources/xnec2c.glade:13874
 msgid "Rotate about Y"
 msgstr "Y ஐச் சுற்றி சுழற்று"
 
-#: resources/xnec2c.glade:13844
+#: resources/xnec2c.glade:13906
 msgid "Move along Y"
 msgstr "Y வழியே நகர்த்து"
 
-#: resources/xnec2c.glade:13876
+#: resources/xnec2c.glade:13938
 msgid "Start From Tag"
 msgstr "குறிச்சொல்லிலிருந்து தொடங்கு"
 
-#: resources/xnec2c.glade:13908
+#: resources/xnec2c.glade:13970
 msgid "Rotate about Z"
 msgstr "Z ஐச் சுற்றி சுழற்று"
 
-#: resources/xnec2c.glade:13940
+#: resources/xnec2c.glade:14002
 msgid "Move along Z"
 msgstr "Z வழியே நகர்த்து"
 
-#: resources/xnec2c.glade:13976
+#: resources/xnec2c.glade:14038
 msgid "Co-ordinate Transformation Data"
 msgstr "ஆயத்தொலைவு உருமாற்றத் தரவு"
 
-#: resources/xnec2c.glade:14172
+#: resources/xnec2c.glade:14234
 msgid "Trans. Line Command (TL Card)"
 msgstr "பரப்புக் கோடு கட்டளை (TL அட்டை)"
 
-#: resources/xnec2c.glade:14202
+#: resources/xnec2c.glade:14264
 msgid "Tag Number, End 1  "
 msgstr "குறிச்சொல் எண், முனை 1  "
 
-#: resources/xnec2c.glade:14234
+#: resources/xnec2c.glade:14296
 msgid "Tag Number, End 2  "
 msgstr "குறிச்சொல் எண், முனை 2  "
 
-#: resources/xnec2c.glade:14265
+#: resources/xnec2c.glade:14327
 msgid "Segment Num, End 1"
 msgstr "பிரிவு எண், முனை 1"
 
-#: resources/xnec2c.glade:14297
+#: resources/xnec2c.glade:14359
 msgid "Segment Num, End 2"
 msgstr "பிரிவு எண், முனை 2"
 
-#: resources/xnec2c.glade:14361
+#: resources/xnec2c.glade:14423
 msgid "Crossed Transmission Line"
 msgstr "குறுக்கிடப்பட்ட பரப்புக் கோடு"
 
-#: resources/xnec2c.glade:14379
+#: resources/xnec2c.glade:14441
 msgid "Characteristic Impedance"
 msgstr "சிறப்பியல்பு இம்பீடன்ஸ்"
 
-#: resources/xnec2c.glade:14411
+#: resources/xnec2c.glade:14473
 msgid "End 1 Y Real Part (S)"
 msgstr "முனை 1 Y மெய் பகுதி (S)"
 
-#: resources/xnec2c.glade:14443
+#: resources/xnec2c.glade:14505
 msgid "End 2 Y Real Part (S)"
 msgstr "முனை 2 Y மெய் பகுதி (S)"
 
-#: resources/xnec2c.glade:14475
+#: resources/xnec2c.glade:14537
 msgid "Length of Tx Line (m)"
 msgstr "Tx கோட்டின் நீளம் (m)"
 
-#: resources/xnec2c.glade:14507
+#: resources/xnec2c.glade:14569
 msgid "End 1 Y Imag Part (S)"
 msgstr "முனை 1 Y கற்பனை பகுதி (S)"
 
-#: resources/xnec2c.glade:14539
+#: resources/xnec2c.glade:14601
 msgid "End 2 Y Imag Part (S)"
 msgstr "முனை 2 Y கற்பனை பகுதி (S)"
 
-#: resources/xnec2c.glade:14575
+#: resources/xnec2c.glade:14637
 msgid "Transmission Line"
 msgstr "பரப்புக் கோடு"
 
-#: resources/xnec2c.glade:14802
+#: resources/xnec2c.glade:14864
 msgid "Wire Element (GW & GC cards)"
 msgstr "கம்பி உறுப்பு (GW & GC அட்டைகள்)"
 
-#: resources/xnec2c.glade:14862
+#: resources/xnec2c.glade:14924
 msgid "Wire X1"
 msgstr "கம்பி X1"
 
-#: resources/xnec2c.glade:14894
+#: resources/xnec2c.glade:14956
 msgid "Wire X2"
 msgstr "கம்பி X2"
 
-#: resources/xnec2c.glade:14957
+#: resources/xnec2c.glade:15019
 msgid "Wire Y1"
 msgstr "கம்பி Y1"
 
-#: resources/xnec2c.glade:14990
+#: resources/xnec2c.glade:15052
 msgid "Wire Y2"
 msgstr "கம்பி Y2"
 
-#: resources/xnec2c.glade:15054
+#: resources/xnec2c.glade:15116
 msgid "Wire Z1"
 msgstr "கம்பி Z1"
 
-#: resources/xnec2c.glade:15086
+#: resources/xnec2c.glade:15148
 msgid "Wire Z2"
 msgstr "கம்பி Z2"
 
-#: resources/xnec2c.glade:15151
+#: resources/xnec2c.glade:15213
 msgid "Wire Length"
 msgstr "கம்பி நீளம்"
 
-#: resources/xnec2c.glade:15222
+#: resources/xnec2c.glade:15284
 msgid "Wire Data"
 msgstr "கம்பி தரவு"
 
-#: resources/xnec2c.glade:15234
+#: resources/xnec2c.glade:15296
 msgid "Tapered Wire"
 msgstr "விட்டம் மாறும் கம்பி"
 
-#: resources/xnec2c.glade:15276
+#: resources/xnec2c.glade:15338
 msgid "Length Taper"
 msgstr "நீள மாறுபாடு"
 
-#: resources/xnec2c.glade:15308
+#: resources/xnec2c.glade:15370
 msgid "Diameter Seg 1"
 msgstr "விட்டம் பிரிவு 1"
 
-#: resources/xnec2c.glade:15340
+#: resources/xnec2c.glade:15402
 msgid "Diameter Seg N"
 msgstr "விட்டம் பிரிவு N"
 
-#: resources/xnec2c.glade:15372
+#: resources/xnec2c.glade:15434
 msgid "Diam. Taper"
 msgstr "விட்ட மாறுபாடு"
 
-#: resources/xnec2c.glade:15408
+#: resources/xnec2c.glade:15470
 msgid "Wire Taper Data"
 msgstr "கம்பி மாறுபாடு தரவு"
 
-#: resources/xnec2c.glade:15573
+#: resources/xnec2c.glade:15635
 msgid "Impedance (Zo) Ohm"
 msgstr "இம்பீடன்ஸ் (Zo) Ohm"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:15588
+#: resources/xnec2c.glade:15650
 msgid "50.00"
 msgstr ""
 
-#: resources/xnec2c.glade:15611
+#: resources/xnec2c.glade:15673
 msgid "Transmission Line Impedance (Zo)"
 msgstr "பரப்புக் கோடு இம்பீடன்ஸ் (Zo)"
 
@@ -3348,10 +3365,9 @@ msgid "config file does not exist or is not readable: %s\n"
 msgstr "கட்டமைப்புக் கோப்பு இல்லை அல்லது படிக்க முடியாதது: %s\n"
 
 # xnec2c-exempt: symbol
-#: src/args.c:898 src/geometry.c:792 src/input.c:1836 src/input.c:1837
-#: src/mathlib.c:844 src/mathlib.c:1149 src/rdpattern_ui.c:404
-#: src/rdpattern_ui.c:412 src/rdpattern_ui.c:419 src/sy_expr.c:142
-#: src/sy_expr.c:172 src/utils.c:680
+#: src/args.c:898 src/geometry.c:809 src/mathlib.c:844 src/mathlib.c:1149
+#: src/rdpattern_ui.c:404 src/rdpattern_ui.c:412 src/rdpattern_ui.c:419
+#: src/sy_expr.c:142 src/sy_expr.c:172 src/utils.c:785 src/xnec2c.c:1154
 #, c-format
 msgid "%s"
 msgstr ""
@@ -3426,17 +3442,17 @@ msgstr "sbf() இல் பிரிவு இணைப்புப் பிழ
 msgid "Segment connection error in trio()"
 msgstr "trio() இல் பிரிவு இணைப்புப் பிழை"
 
-#: src/callback_func.c:53
+#: src/callback_func.c:80
 #, c-format
 msgid "failed to capture image for %s\n"
 msgstr "%s க்கு படத்தைப் பிடிக்க முடியவில்லை\n"
 
-#: src/callback_func.c:59
+#: src/callback_func.c:86
 #, c-format
 msgid "failed to save image %s: %s\n"
 msgstr "படம் %s ஐ சேமிக்க முடியவில்லை: %s\n"
 
-#: src/callback_func.c:107
+#: src/callback_func.c:150
 msgid ""
 "The frequency loop is running\n"
 "Are you sure you wish to end the calculation?"
@@ -3444,7 +3460,7 @@ msgstr ""
 "அதிர்வெண் சுழற்சி இயங்கிக் கொண்டிருக்கிறது\n"
 "கணக்கீட்டை முடிக்க விரும்புகிறீர்களா?"
 
-#: src/callback_func.c:111
+#: src/callback_func.c:154
 msgid ""
 "The frequency loop is running\n"
 "Are you sure you wish to close this window?"
@@ -3452,54 +3468,70 @@ msgstr ""
 "அதிர்வெண் சுழற்சி இயங்கிக் கொண்டிருக்கிறது\n"
 "இந்தச் சாளரத்தை மூட விரும்புகிறீர்களா?"
 
-#: src/callback_func.c:269
+#: src/callback_func.c:378
+#, c-format
+msgid "%s — %s%s, Tag Number %d"
+msgstr "%s — %s%s, குறிச்சொல் எண் %d"
+
+# xnec2c-exempt: symbol
+#: src/callback_func.c:384
+#, c-format
+msgid "%s — %s%s"
+msgstr ""
+
+#: src/callback_func.c:413
+#, c-format
+msgid "Card field %s holds %d, which none of its radio buttons shows\n"
+msgstr "அட்டைப் புலம் %s இல் %d உள்ளது; அதன் ரேடியோ பொத்தான்கள் எதுவும் அதைக் காட்டவில்லை\n"
+
+#: src/callback_func.c:742
 #, c-format
 msgid ""
 "Excitation type %d has no feedpoint: VSWR and impedance plots are hidden.\n"
 msgstr ""
 "தூண்டல் வகை %d க்கு உணவு-புள்ளி இல்லை: VSWR மற்றும் இம்பீடன்ஸ் வரைபடங்கள் மறைக்கப்பட்டுள்ளன.\n"
 
-#: src/callback_func.c:333
+#: src/callback_func.c:806
 msgid "View Currents"
 msgstr "மின்னோட்டக் காட்சி"
 
-#: src/callback_func.c:335
+#: src/callback_func.c:808
 msgid "View Charges"
 msgstr "மின்னூட்டக் காட்சி"
 
-#: src/callback_func.c:337
+#: src/callback_func.c:810
 msgid "View Geometry"
 msgstr "வடிவியல் காட்சி"
 
-#: src/callback_func.c:395
+#: src/callback_func.c:868
 msgid "PNG images (*.png)"
 msgstr "PNG படங்கள் (*.png)"
 
-#: src/callback_func.c:397
+#: src/callback_func.c:870
 msgid "GNUplot files (*.gplot)"
 msgstr "GNUplot கோப்புகள் (*.gplot)"
 
-#: src/callback_func.c:399
+#: src/callback_func.c:872
 msgid "NEC2 files (*.nec)"
 msgstr "NEC2 கோப்புகள் (*.nec)"
 
-#: src/callback_func.c:401
+#: src/callback_func.c:874
 msgid "Touchstone 1-port files (*.s1p)"
 msgstr "Touchstone 1-போர்ட் கோப்புகள் (*.s1p)"
 
-#: src/callback_func.c:403
+#: src/callback_func.c:876
 msgid "Touchstone 2-port files (*.s2p)"
 msgstr "Touchstone 2-போர்ட் கோப்புகள் (*.s2p)"
 
-#: src/callback_func.c:405
+#: src/callback_func.c:878
 msgid "Comma-separated CSV files (*.csv)"
 msgstr "கமா-பிரிக்கப்பட்ட CSV கோப்புகள் (*.csv)"
 
-#: src/callbacks.c:81 src/callbacks.c:97 src/freqplots/freqplots_core.c:69
+#: src/callbacks.c:83 src/callbacks.c:99 src/freqplots/freqplots_core.c:69
 msgid "Antenna Temperature"
 msgstr "ஆண்டெனா வெப்பநிலை"
 
-#: src/callbacks.c:82
+#: src/callbacks.c:84
 #, c-format
 msgid ""
 "Ground plane detected in model. Ta results will overcount ground effects. "
@@ -3508,7 +3540,7 @@ msgstr ""
 "மாதிரியில் தரை-தளம் கண்டறியப்பட்டது. Ta முடிவுகள் தரை விளைவுகளை அதிகமாக எண்ணும். "
 "ஆண்டெனா வெப்பநிலை மதிப்பீட்டிற்கு தடையற்ற-வெளி மாதிரிகள் தரமானவை."
 
-#: src/callbacks.c:98
+#: src/callbacks.c:100
 #, c-format
 msgid ""
 "Max gain at θ=%.0f° (%.0f° from XY plane). Convention assumes beam in XY "
@@ -3517,12 +3549,12 @@ msgstr ""
 "அதிகபட்ச ஆதாயம் θ=%.0f° இல் (XY தளத்திலிருந்து %.0f°). கதிர் XY தளத்தில் உள்ளது என "
 "வழக்கம் கருதுகிறது; கண்காணிப்பு உயர்வு ஸ்பின்பட்டனால் அமைக்கப்படுகிறது."
 
-#: src/callbacks.c:184 src/callbacks.c:518 src/callbacks.c:1652
-#: src/callbacks.c:1822
+#: src/callbacks.c:186 src/callbacks.c:503 src/callbacks.c:1637
+#: src/callbacks.c:1806
 msgid "Are you sure you wish to quit xnec2c?"
 msgstr "xnec2c-ஐ வெளியேற விரும்புகிறீர்களா?"
 
-#: src/callbacks.c:288
+#: src/callbacks.c:290
 msgid ""
 "A new NEC2 input file may not be created\n"
 "while the Frequency Loop is running"
@@ -3530,7 +3562,7 @@ msgstr ""
 "அதிர்வெண் சுழற்சி இயங்கும்போது\n"
 "புதிய NEC2 உள்ளீட்டுக் கோப்பை உருவாக்க முடியாது"
 
-#: src/callbacks.c:325
+#: src/callbacks.c:327
 msgid ""
 "A new NEC2 input file may not be opened\n"
 "while the Frequency Loop is running"
@@ -3538,21 +3570,21 @@ msgstr ""
 "அதிர்வெண் சுழற்சி இயங்கும்போது\n"
 "புதிய NEC2 உள்ளீட்டுக் கோப்பைத் திறக்க முடியாது"
 
-#: src/callbacks.c:444
+#: src/callbacks.c:446
 msgid "xnec2c geometry optimizer"
 msgstr "xnec2c வடிவியல் உகப்பாக்கி"
 
-#: src/callbacks.c:445
+#: src/callbacks.c:447
 #, c-format
 msgid ""
 "xnec2c was built without inotify support: the optimizer cannot be enabled."
 msgstr "xnec2c inotify ஆதரவு இல்லாமல் கட்டமைக்கப்பட்டது: உகப்பாக்கியை இயக்க முடியாது."
 
-#: src/callbacks.c:466
+#: src/callbacks.c:467
 msgid "Xnec2c Optimizer"
 msgstr "Xnec2c உகப்பாக்கி"
 
-#: src/callbacks.c:466
+#: src/callbacks.c:467
 #, c-format
 msgid ""
 "No files are selected for writing. However, xnec2c will still reload and "
@@ -3563,21 +3595,21 @@ msgstr ""
 "உள்ளீட்டுக் கோப்பை மீளேற்றி மறுகணக்கிடும். \"File->Optimization Settings\" இல் எழுத "
 "வேண்டிய கோப்புகளைத் தேர்ந்தெடுக்கவும்."
 
-#: src/callbacks.c:949 src/callbacks.c:1266 src/callbacks.c:1848
+#: src/callbacks.c:934 src/callbacks.c:1251 src/callbacks.c:1832
 msgid "Are you sure you wish to close this window?"
 msgstr "இந்தச் சாளரத்தை மூட விரும்புகிறீர்களா?"
 
-#: src/callbacks.c:1480
+#: src/callbacks.c:1465
 #, c-format
 msgid "OpenGL is not available on this display; cannot enable renderer.\n"
 msgstr "இந்தக் காட்சியில் OpenGL கிடைக்கவில்லை; வரைவியை இயக்க முடியாது.\n"
 
-#: src/callbacks.c:1788
+#: src/callbacks.c:1772
 #, c-format
 msgid "No open NEC2 input file"
 msgstr "திறந்த NEC2 உள்ளீட்டுக் கோப்பு இல்லை"
 
-#: src/callbacks.c:1879 src/callbacks.c:1909
+#: src/callbacks.c:1865 src/callbacks.c:1893
 msgid ""
 "NEC2 Editor's data may not be saved\n"
 "while the Frequency Loop is running"
@@ -3585,7 +3617,7 @@ msgstr ""
 "அதிர்வெண் சுழற்சி இயங்கும்போது\n"
 "NEC2 திருத்தியின் தரவைச் சேமிக்க முடியாது"
 
-#: src/callbacks.c:1891 src/callbacks.c:1917
+#: src/callbacks.c:1877 src/callbacks.c:1901
 msgid "untitled.nec"
 msgstr "தலைப்பிடப்படாத.nec"
 
@@ -3604,211 +3636,193 @@ msgstr "செல்லுபடியாகாத பிரிவு அளவ�
 msgid "far-field contribution needs radiation pattern data\n"
 msgstr "தொலைப்புலப் பங்களிப்புக்கு கதிர்வீச்சு வடிவத் தரவு தேவை\n"
 
-#: src/cmnd_edit.c:109
-#, c-format
-msgid ""
-"Get_Command_Data(): Error reading\n"
-"row data: Invalid list iterator"
-msgstr ""
-"Get_Command_Data(): படிப்பதில் பிழை\n"
-"வரிசைத் தரவு: தவறான பட்டியல் இடமாற்றி"
-
-#: src/cmnd_edit.c:152
-#, c-format
-msgid ""
-"Set_Command_Data(): Error writing row data\n"
-"Please re-select row"
-msgstr ""
-"Set_Command_Data(): வரிசைத் தரவை எழுதுவதில் பிழை\n"
-"தயவுசெய்து வரிசையை மீண்டும் தேர்ந்தெடுக்கவும்"
-
-#: src/cmnd_edit.c:491
+#: src/cmnd_edit.c:581
 msgid "Voltage Real Part"
 msgstr "மின்னழுத்த மெய் பகுதி"
 
-#: src/cmnd_edit.c:492
+#: src/cmnd_edit.c:582
 msgid "Voltage Imaginary Part"
 msgstr "மின்னழுத்த கற்பனை பகுதி"
 
-#: src/cmnd_edit.c:493 src/cmnd_edit.c:1775
+#: src/cmnd_edit.c:583 src/cmnd_edit.c:2131
 msgid "Normalization Factor"
 msgstr "இயல்நிலைப்படுத்தல் காரணி"
 
-#: src/cmnd_edit.c:494 src/cmnd_edit.c:495 src/cmnd_edit.c:496
-#: src/cmnd_edit.c:532 src/cmnd_edit.c:533 src/cmnd_edit.c:2015
-#: src/cmnd_edit.c:2026 src/cmnd_edit.c:2027
+#: src/cmnd_edit.c:584 src/cmnd_edit.c:585 src/cmnd_edit.c:586
+#: src/cmnd_edit.c:622 src/cmnd_edit.c:623 src/cmnd_edit.c:2383
+#: src/cmnd_edit.c:2394 src/cmnd_edit.c:2395
 msgid "  ** NOT USED **"
 msgstr "  ** பயன்படுத்தப்படவில்லை **"
 
-#: src/cmnd_edit.c:514
+#: src/cmnd_edit.c:604
 msgid "Num of Theta Angles"
 msgstr "தீட்டா கோணங்களின் எண்ணிக்கை"
 
-#: src/cmnd_edit.c:515
+#: src/cmnd_edit.c:605
 msgid "Num of Phi Angles"
 msgstr "ஃபை கோணங்களின் எண்ணிக்கை"
 
-#: src/cmnd_edit.c:516
+#: src/cmnd_edit.c:606
 msgid "Theta Angle (deg)"
 msgstr "தீட்டா கோணம் (deg)"
 
-#: src/cmnd_edit.c:517
+#: src/cmnd_edit.c:607
 msgid "Phi Angle (deg)"
 msgstr "ஃபை கோணம் (deg)"
 
-#: src/cmnd_edit.c:518
+#: src/cmnd_edit.c:608
 msgid "Eta Angle (deg)"
 msgstr "ஈட்டா கோணம் (deg)"
 
-#: src/cmnd_edit.c:519
+#: src/cmnd_edit.c:609
 msgid "Theta Increment (deg)"
 msgstr "தீட்டா அதிகரிப்பு (deg)"
 
-#: src/cmnd_edit.c:520
+#: src/cmnd_edit.c:610
 msgid "Phi Increment (deg)"
 msgstr "ஃபை அதிகரிப்பு (deg)"
 
-#: src/cmnd_edit.c:521
+#: src/cmnd_edit.c:611
 msgid "Minor/Major Axis"
 msgstr "சிறு/பெரு அச்சு"
 
-#: src/cmnd_edit.c:534
+#: src/cmnd_edit.c:624
 msgid "X Position (m)"
 msgstr "X நிலை (m)"
 
-#: src/cmnd_edit.c:535
+#: src/cmnd_edit.c:625
 msgid "Y Position (m)"
 msgstr "Y நிலை (m)"
 
-#: src/cmnd_edit.c:536
+#: src/cmnd_edit.c:626
 msgid "Z Position (m)"
 msgstr "Z நிலை (m)"
 
-#: src/cmnd_edit.c:537
+#: src/cmnd_edit.c:627
 msgid "alpha Angle (deg)"
 msgstr "ஆல்பா கோணம் (deg)"
 
-#: src/cmnd_edit.c:538
+#: src/cmnd_edit.c:628
 msgid "beta Angle (deg)"
 msgstr "பீட்டா கோணம் (deg)"
 
-#: src/cmnd_edit.c:539
+#: src/cmnd_edit.c:629
 msgid "Current Moment (A.m)"
 msgstr "மின்னோட்ட திருப்புத்தாக்கு (A.m)"
 
-#: src/cmnd_edit.c:1752
+#: src/cmnd_edit.c:2108
 msgid "Points in Z"
 msgstr "Z இல் புள்ளிகள்"
 
-#: src/cmnd_edit.c:1753
+#: src/cmnd_edit.c:2109
 msgid "Initial Z (m)"
 msgstr "ஆரம்ப Z (m)"
 
-#: src/cmnd_edit.c:1754
+#: src/cmnd_edit.c:2110
 msgid "Increment in Z"
 msgstr "Z இல் அதிகரிப்பு"
 
-#: src/cmnd_edit.c:1755
+#: src/cmnd_edit.c:2111
 msgid "Field Point R (m)"
 msgstr "புலப் புள்ளி R (m)"
 
-#: src/cmnd_edit.c:1766
+#: src/cmnd_edit.c:2122
 msgid "R (m) (Optional)"
 msgstr "R (m) (விருப்பத்தேர்வு)"
 
-#: src/cmnd_edit.c:1779
+#: src/cmnd_edit.c:2135
 msgid "** NOT USED **"
 msgstr "** பயன்படுத்தப்படவில்லை **"
 
-#: src/cmnd_edit.c:1989 src/cmnd_edit.c:2013
+#: src/cmnd_edit.c:2357 src/cmnd_edit.c:2381
 msgid "Resistance Ohm"
 msgstr "மின்தடை Ohm"
 
-#: src/cmnd_edit.c:1990
+#: src/cmnd_edit.c:2358
 msgid "Inductance uH"
 msgstr "இண்டக்டன்ஸ் uH"
 
-#: src/cmnd_edit.c:1991
+#: src/cmnd_edit.c:2359
 msgid "Capacitance pF"
 msgstr "கெப்பாசிட்டன்ஸ் pF"
 
-#: src/cmnd_edit.c:2001
+#: src/cmnd_edit.c:2369
 msgid "Resistance Ohm/m"
 msgstr "மின்தடை Ohm/m"
 
-#: src/cmnd_edit.c:2002
+#: src/cmnd_edit.c:2370
 msgid "Inductance uH/m"
 msgstr "இண்டக்டன்ஸ் uH/m"
 
-#: src/cmnd_edit.c:2003
+#: src/cmnd_edit.c:2371
 msgid "Capacitance pF/m"
 msgstr "கெப்பாசிட்டன்ஸ் pF/m"
 
-#: src/cmnd_edit.c:2014
+#: src/cmnd_edit.c:2382
 msgid "Reactance Ohm"
 msgstr "ரியாக்டன்ஸ் Ohm"
 
-#: src/cmnd_edit.c:2686
+#: src/cmnd_edit.c:3103
 msgid "Points in X-axis"
 msgstr "X-அச்சில் புள்ளிகள்"
 
-#: src/cmnd_edit.c:2687
+#: src/cmnd_edit.c:3104
 msgid "Points in Y-axis"
 msgstr "Y-அச்சில் புள்ளிகள்"
 
-#: src/cmnd_edit.c:2688
+#: src/cmnd_edit.c:3105
 msgid "Points in Z-axis"
 msgstr "Z-அச்சில் புள்ளிகள்"
 
-#: src/cmnd_edit.c:2689
+#: src/cmnd_edit.c:3106
 msgid "First Point X (m)"
 msgstr "முதல் புள்ளி X (m)"
 
-#: src/cmnd_edit.c:2690
+#: src/cmnd_edit.c:3107
 msgid "First Point Y (m)"
 msgstr "முதல் புள்ளி Y (m)"
 
-#: src/cmnd_edit.c:2691
+#: src/cmnd_edit.c:3108
 msgid "First Point Z (m)"
 msgstr "முதல் புள்ளி Z (m)"
 
-#: src/cmnd_edit.c:2692
+#: src/cmnd_edit.c:3109
 msgid "Increment in X (m)"
 msgstr "X இல் அதிகரிப்பு (m)"
 
-#: src/cmnd_edit.c:2693
+#: src/cmnd_edit.c:3110
 msgid "Increment in Y (m)"
 msgstr "Y இல் அதிகரிப்பு (m)"
 
-#: src/cmnd_edit.c:2694
+#: src/cmnd_edit.c:3111
 msgid "Increment in Z (m)"
 msgstr "Z இல் அதிகரிப்பு (m)"
 
-#: src/cmnd_edit.c:2702
+#: src/cmnd_edit.c:3119
 msgid "Points along R"
 msgstr "R வழியே புள்ளிகள்"
 
-#: src/cmnd_edit.c:2703
+#: src/cmnd_edit.c:3120
 msgid "Points along Phi"
 msgstr "ஃபை வழியே புள்ளிகள்"
 
-#: src/cmnd_edit.c:2704
+#: src/cmnd_edit.c:3121
 msgid "Points along Theta"
 msgstr "தீட்டா வழியே புள்ளிகள்"
 
-#: src/cmnd_edit.c:2705
+#: src/cmnd_edit.c:3122
 msgid "First Point R (m)"
 msgstr "முதல் புள்ளி R (m)"
 
-#: src/cmnd_edit.c:2706
+#: src/cmnd_edit.c:3123
 msgid "First Point Phi"
 msgstr "முதல் புள்ளி ஃபை"
 
-#: src/cmnd_edit.c:2707
+#: src/cmnd_edit.c:3124
 msgid "First Point Theta"
 msgstr "முதல் புள்ளி தீட்டா"
 
-#: src/cmnd_edit.c:2708
+#: src/cmnd_edit.c:3125
 msgid "Increment in R (m)"
 msgstr "R இல் அதிகரிப்பு (m)"
 
@@ -3841,6 +3855,192 @@ msgstr ""
 msgid "invalid color tone %d, using power\n"
 msgstr "தவறான நிற தொனி %d, திறனைப் பயன்படுத்துகிறது\n"
 
+#: src/deck/deck_check.c:135
+#, c-format
+msgid ""
+"Geometry data error\n"
+"Tag number is negative"
+msgstr ""
+"வடிவியல் தரவுப் பிழை\n"
+"குறிச்சொல் எண் எதிர்மறையாக உள்ளது"
+
+#: src/deck/deck_check.c:143
+#, c-format
+msgid ""
+"Geometry data error\n"
+"Number of segments is less than 1"
+msgstr ""
+"வடிவியல் தரவுப் பிழை\n"
+"பிரிவுகளின் எண்ணிக்கை 1 ஐ விட குறைவு"
+
+#: src/deck/deck_check.c:149
+#, c-format
+msgid "warning - number of segments is greater than 1000000\n"
+msgstr "எச்சரிக்கை - பிரிவுகளின் எண்ணிக்கை 1000000 ஐ விட அதிகம்\n"
+
+#: src/deck/deck_check.c:175 src/geometry.c:158
+#, c-format
+msgid "Arc angle exceeds 360 degrees"
+msgstr "வளைவுக் கோணம் 360 டிகிரிகளை மீறுகிறது"
+
+#: src/deck/deck_check.c:209
+#, c-format
+msgid "Geometry GC data card error"
+msgstr "வடிவியல் GC தரவு அட்டைப் பிழை"
+
+#: src/deck/deck_check.c:233
+#, c-format
+msgid ""
+"\"GF\" card (NGF solution)\n"
+"is not supported"
+msgstr ""
+"\"GF\" அட்டை (NGF தீர்வு)\n"
+"ஆதரிக்கப்படவில்லை"
+
+#: src/deck/deck_check.c:262 src/input.c:843
+#, c-format
+msgid "Move GM data card error"
+msgstr "நகர்த்து GM தரவு அட்டைப் பிழை"
+
+#: src/deck/deck_check.c:351
+#, c-format
+msgid ""
+"Max frequency <= Min frequency in FR card\n"
+"Please check FR card data and correct"
+msgstr ""
+"FR அட்டையில் அதிகபட்ச அதிர்வெண் <= குறைந்தபட்ச அதிர்வெண்\n"
+"தயவுசெய்து FR அட்டைத் தரவைச் சரிபார்த்துச் சரிசெய்யவும்"
+
+#: src/deck/deck_check.c:417
+#, c-format
+msgid ""
+"radial wire g.s. approximation\n"
+"may not be used with Sommerfeld ground option"
+msgstr ""
+"ஆரக்கம்பி g.s. தோராயம்\n"
+"Sommerfeld தரை விருப்பத்துடன் பயன்படுத்த முடியாது"
+
+#: src/deck/deck_check.c:447
+#, c-format
+msgid ""
+"Data fault on loading card\n"
+"itag step1 is greater than itag step2"
+msgstr ""
+"சுமை அட்டையில் தரவுப் பிழை\n"
+"itag step1, itag step2 ஐ விட அதிகம்"
+
+#: src/deck/deck_check.c:474
+#, c-format
+msgid ""
+"Transmission Line impedance = 0\n"
+"is not valid. Please correct NT or TL card"
+msgstr ""
+"பரப்புக் கோடு இம்பீடன்ஸ் = 0\n"
+"செல்லுபடியாகாது. NT அல்லது TL அட்டையைச் சரிசெய்யவும்"
+
+#: src/deck/deck_check.c:530
+#, c-format
+msgid ""
+"Surface wave option (I1=1)\n"
+"of RP command not implemented"
+msgstr ""
+"மேற்பரப்பு அலை விருப்பம் (I1=1)\n"
+"RP கட்டளையின் இது செயல்படுத்தப்படவில்லை"
+
+#: src/deck/deck_check.c:537
+msgid "NTH below 1; computing one theta angle"
+msgstr "NTH 1-ஐ விடக் குறைவு; ஒரு தீட்டா கோணம் கணக்கிடப்படுகிறது"
+
+#: src/deck/deck_check.c:539
+msgid "NPH below 1; computing one phi angle"
+msgstr "NPH 1-ஐ விடக் குறைவு; ஒரு ஃபை கோணம் கணக்கிடப்படுகிறது"
+
+#: src/deck/deck_check.c:699
+#, c-format
+msgid ""
+"%s card: tag 0 selects segment %d by absolute position in the structure, not "
+"within a tagged wire; give the wire a tag number and reference the segment "
+"within that tag unless absolute positioning is intended\n"
+msgstr ""
+"%s அட்டை: குறிச்சொல் 0, குறியிடப்பட்ட கம்பிக்குள் அல்லாமல், கட்டமைப்பில் முழுநிலை இடத்தால் "
+"பிரிவு %d-ஐத் தேர்ந்தெடுக்கிறது; முழுநிலை இடமிடல் நோக்கமாக இல்லையெனில் கம்பிக்கு ஒரு "
+"குறிச்சொல் எண்ணைக் கொடுத்து, அந்தக் குறிச்சொல்லுக்குள் பிரிவைக் குறிப்பிடவும்\n"
+
+#: src/deck/deck_check.c:709 src/geometry.c:787
+#, c-format
+msgid ""
+"Parameter specifying segment\n"
+"position in a group of equal tags is zero"
+msgstr ""
+"பிரிவைக் குறிப்பிடும் அளவுரு\n"
+"சம குறிச்சொற்கள் கொண்ட குழுவில் நிலை பூஜ்ஜியமாக உள்ளது"
+
+#: src/deck/deck_check.c:722 src/geometry.c:806
+#, c-format
+msgid ""
+"Segment tag number error: No segment found with tag %d.\n"
+"You are referencing an unknown tag or segment in a control card.\n"
+"Valid tags in your geometry are those assigned to GW/GA/GH/SP cards."
+msgstr ""
+"பிரிவு குறிச்சொல் எண் பிழை: குறிச்சொல் %d உடன் பிரிவு எதுவும் காணப்படவில்லை.\n"
+"ஒரு கட்டுப்பாட்டு அட்டையில் தெரியாத குறிச்சொல் அல்லது பிரிவைக் குறிப்பிடுகிறீர்கள்.\n"
+"உங்கள் வடிவியலில் செல்லுபடியாகும் குறிச்சொற்கள் GW/GA/GH/SP அட்டைகளுக்கு ஒதுக்கப்பட்டவை."
+
+# xnec2c-exempt: symbol
+#: src/deck/deck_problem.c:122 src/deck/deck_problem.c:126
+#: src/deck/deck_problem.c:130 src/deck/deck_problem.c:292 src/interface.c:227
+#: src/opt_file.c:342 src/opt_file.c:658 src/utils.c:417 src/utils.c:419
+#, c-format
+msgid "%s\n"
+msgstr ""
+
+#: src/deck/deck_text.c:289
+#, c-format
+msgid "Moved CM card from the geometry into the comments"
+msgstr "CM அட்டை வடிவியலிலிருந்து குறிப்புரைகளுக்கு நகர்த்தப்பட்டது"
+
+#: src/deck/deck_text.c:293
+#, c-format
+msgid "Moved CM card from the commands into the comments"
+msgstr "CM அட்டை கட்டளைகளிலிருந்து குறிப்புரைகளுக்கு நகர்த்தப்பட்டது"
+
+#: src/deck/deck_text.c:380
+#, c-format
+msgid "Comments lacked their CE card; inserted one"
+msgstr "குறிப்புரைகளில் CE அட்டை இல்லை; ஒன்று செருகப்பட்டது"
+
+#: src/deck/deck_text.c:406 src/input.c:1069
+#, c-format
+msgid "Command card in geometry section"
+msgstr "வடிவியல் பிரிவில் கட்டளை அட்டை"
+
+#: src/deck/deck_text.c:439 src/input.c:2372
+#, c-format
+msgid ""
+"Geometry data card error\n"
+"Unexpected EOF while reading input file\n"
+"Appending a default GE card"
+msgstr ""
+"வடிவியல் தரவு அட்டைப் பிழை\n"
+"உள்ளீட்டுக் கோப்பைப் படிக்கும்போது எதிர்பாராத EOF\n"
+"இயல்பிருப்பு GE அட்டையைச் சேர்க்கிறது"
+
+#: src/deck/deck_text.c:446 src/input.c:2126
+#, c-format
+msgid ""
+"Command data card error\n"
+"Unexpected EOF while reading input file\n"
+"Appending a default EN card"
+msgstr ""
+"கட்டளை தரவு அட்டைப் பிழை\n"
+"உள்ளீட்டுக் கோப்பைப் படிக்கும்போது எதிர்பாராத EOF\n"
+"இயல்பிருப்பு EN அட்டையைச் சேர்க்கிறது"
+
+#: src/deck/deck_text.c:552 src/utils.c:784
+#, c-format
+msgid "xnec2c[%d]: %s: Failed to open file: %s\n"
+msgstr "xnec2c[%d]: %s: கோப்பைத் திறக்க முடியவில்லை: %s\n"
+
 #: src/expr_edit.h:34
 msgid ""
 "Value is controlled by an SY expression.\n"
@@ -3854,12 +4054,12 @@ msgstr ""
 msgid "step size limited at z= %10.5f"
 msgstr "z= %10.5f இல் படி அளவு வரம்பிடப்பட்டது"
 
-#: src/fork.c:334 src/fork.c:593
+#: src/fork.c:337 src/fork.c:598
 #, c-format
 msgid "child %d  length %d  return %d\n"
 msgstr "சேய் %d  நீளம் %d  திரும்பல் %d\n"
 
-#: src/fork.c:599
+#: src/fork.c:604
 #, c-format
 msgid "early EOF?, child %d  length %d  return %d\n"
 msgstr "முன்கூட்டிய EOF?, சேய் %d  நீளம் %d  திரும்பல் %d\n"
@@ -4176,161 +4376,59 @@ msgstr ""
 msgid "VSWR vs Frequency"
 msgstr "VSWR vs அதிர்வெண்"
 
-#: src/geom_edit.c:108 src/geom_edit.c:1982 src/geom_edit.c:2254
-#: src/geom_edit.c:2685
-#, c-format
-msgid ""
-"Error reading row data\n"
-"Invalid list iterator"
-msgstr ""
-"வரிசைத் தரவைப் படிப்பதில் பிழை\n"
-"தவறான பட்டியல் இடமாற்றி"
-
-#: src/geom_edit.c:151 src/geom_edit.c:181
-#, c-format
-msgid ""
-"Error writing row data\n"
-"Please re-select row"
-msgstr ""
-"வரிசைத் தரவை எழுதுவதில் பிழை\n"
-"தயவுசெய்து வரிசையை மீண்டும் தேர்ந்தெடுக்கவும்"
-
-#: src/geom_edit.c:577
-#, c-format
-msgid ""
-"GC card preceded by GW card\n"
-"with non-zero wire radius"
-msgstr ""
-"GC அட்டைக்கு முன் பூஜ்ஜியமற்ற கம்பி ஆரம் கொண்ட\n"
-"GW அட்டை உள்ளது"
-
-#: src/geom_edit.c:581
-#, c-format
-msgid "No GW card before GC card"
-msgstr "GC அட்டைக்கு முன் GW அட்டை இல்லை"
-
-#: src/geom_edit.c:605
-#, c-format
-msgid ""
-"No GC card after a GW card\n"
-"with a zero wire radius"
-msgstr ""
-"பூஜ்ஜிய கம்பி ஆரம் கொண்ட GW அட்டைக்குப் பின்\n"
-"GC அட்டை இல்லை"
-
-#: src/geom_edit.c:614
-#, c-format
-msgid ""
-"GC card follows a GW card\n"
-"with non-zero wire radius"
-msgstr ""
-"பூஜ்ஜியமற்ற கம்பி ஆரம் கொண்ட GW அட்டையை\n"
-"GC அட்டை பின்தொடர்கிறது"
-
-#: src/geom_edit.c:1019
-#, c-format
-msgid ""
-"SC card preceded by SP card\n"
-"with arbitrary patch type"
-msgstr ""
-"SC அட்டைக்கு முன் தன்னிச்சையான தொகுதி வகை கொண்ட\n"
-"SP அட்டை உள்ளது"
-
-#: src/geom_edit.c:1031
-#, c-format
-msgid "No SP or SM card before SC card"
-msgstr "SC அட்டைக்கு முன் SP அல்லது SM அட்டை இல்லை"
-
-#: src/geom_edit.c:1051
-#, c-format
-msgid ""
-"No SC card after an SP card\n"
-"with non-arbitrary patch type"
-msgstr ""
-"தன்னிச்சையற்ற தொகுதி வகை கொண்ட SP அட்டைக்குப் பின்\n"
-"SC அட்டை இல்லை"
-
-#: src/geom_edit.c:1058
-#, c-format
-msgid ""
-"SC card follows an SP card\n"
-"with arbitrary patch type"
-msgstr ""
-"தன்னிச்சையான தொகுதி வகை கொண்ட SP அட்டையை\n"
-"SC அட்டை பின்தொடர்கிறது"
-
-#: src/geom_edit.c:1071
-#, c-format
-msgid "No SC card after an SM card"
-msgstr "SM அட்டைக்குப் பின் SC அட்டை இல்லை"
-
-#: src/geom_edit.c:1166
+#: src/geom_edit.c:1677
 msgid "Corner 1 - X"
 msgstr "மூலை 1 - X"
 
-#: src/geom_edit.c:1168
+#: src/geom_edit.c:1679
 msgid "Corner 1 - Y"
 msgstr "மூலை 1 - Y"
 
-#: src/geom_edit.c:1170
+#: src/geom_edit.c:1681
 msgid "Corner 1 - Z"
 msgstr "மூலை 1 - Z"
 
-#: src/geom_edit.c:1172
+#: src/geom_edit.c:1683
 msgid "Corner 2 - X"
 msgstr "மூலை 2 - X"
 
-#: src/geom_edit.c:1174
+#: src/geom_edit.c:1685
 msgid "Corner 2 - Y"
 msgstr "மூலை 2 - Y"
 
-#: src/geom_edit.c:1176
+#: src/geom_edit.c:1687
 msgid "Corner 2 - Z"
 msgstr "மூலை 2 - Z"
 
-#: src/geom_edit.c:2843
+#: src/geom_edit.c:3491
 msgid "SY Card Editor"
 msgstr "SY அட்டைத் திருத்தி"
 
-#: src/geom_edit.c:2853
+#: src/geom_edit.c:3504
 msgid "SY definition (e.g. FREQ=146, LAMBDA=300/FREQ):"
 msgstr "SY வரையறை (எ.கா. FREQ=146, LAMBDA=300/FREQ):"
 
-#: src/geom_edit.c:2952
+#: src/geom_edit.c:3640
 #, c-format
 msgid "NEC2 editor window not open"
 msgstr "NEC2 திருத்திச் சாளரம் திறக்கப்படவில்லை"
 
-#: src/geom_edit.c:2980
-#, c-format
-msgid ""
-"Frequency (FR) cards not yet processed.\n"
-"You may need to save the NEC2 Editor data first."
-msgstr ""
-"அதிர்வெண் (FR) அட்டைகள் இன்னும் செயலாக்கப்படவில்லை.\n"
-"முதலில் NEC2 திருத்தியின் தரவைச் சேமிக்க வேண்டியிருக்கலாம்."
-
-#: src/geometry.c:118
+#: src/geometry.c:120
 #, c-format
 msgid "Number of segments < 1"
 msgstr "பிரிவுகளின் எண்ணிக்கை < 1"
 
-#: src/geometry.c:155
-#, c-format
-msgid "Arc angle exceeds 360 degrees"
-msgstr "வளைவுக் கோணம் 360 டிகிரிகளை மீறுகிறது"
-
-#: src/geometry.c:294
+#: src/geometry.c:297
 #, c-format
 msgid "Error in conect(): np > n"
 msgstr "conect() இல் பிழை: np > n"
 
-#: src/geometry.c:325 src/geometry.c:373
+#: src/geometry.c:328 src/geometry.c:379
 #, c-format
 msgid "geometry data error: segment %d extends below ground\n"
 msgstr "வடிவியல் தரவுப் பிழை: பிரிவு %d தரைக்குக் கீழே நீள்கிறது\n"
 
-#: src/geometry.c:326 src/geometry.c:374
+#: src/geometry.c:332 src/geometry.c:383
 #, c-format
 msgid ""
 "Geometry data error\n"
@@ -4339,12 +4437,12 @@ msgstr ""
 "வடிவியல் தரவுப் பிழை\n"
 "பிரிவு தரைக்குக் கீழே நீள்கிறது"
 
-#: src/geometry.c:383
+#: src/geometry.c:392
 #, c-format
 msgid "geometry data error: segment %d lies in ground plane\n"
 msgstr "வடிவியல் தரவுப் பிழை: பிரிவு %d தரை-தளத்தில் உள்ளது\n"
 
-#: src/geometry.c:384
+#: src/geometry.c:396
 #, c-format
 msgid ""
 "Geometry data error\n"
@@ -4353,18 +4451,12 @@ msgstr ""
 "வடிவியல் தரவுப் பிழை\n"
 "பிரிவு தரை-தளத்தில் உள்ளது"
 
-# xnec2c-exempt: name
-#: src/geometry.c:474
-#, c-format
-msgid "ipsym = 0\n"
-msgstr ""
-
-#: src/geometry.c:475
+#: src/geometry.c:486
 #, c-format
 msgid "Error: ipsym = 0"
 msgstr "பிழை: ipsym = 0"
 
-#: src/geometry.c:528
+#: src/geometry.c:539
 #, c-format
 msgid ""
 "Segment connection count exceeds a full mesh, which is unlikely: data.n=%ld "
@@ -4373,7 +4465,7 @@ msgstr ""
 "பிரிவு இணைப்பு எண்ணிக்கை முழு வலையமைப்பை மீறுகிறது, இது சாத்தியமற்றது: data.n=%ld "
 "segj.maxcon=%lu\n"
 
-#: src/geometry.c:530
+#: src/geometry.c:544
 #, c-format
 msgid ""
 "Segment connection count exceeds a full mesh, which is unlikely!\n"
@@ -4382,7 +4474,7 @@ msgstr ""
 "பிரிவு இணைப்பு எண்ணிக்கை முழு வலையமைப்பை மீறுகிறது, இது சாத்தியமற்றது!\n"
 "மேலெழுதப்பட்ட அல்லது கிட்டத்தட்ட இணைக்கப்பட்ட பிரிவுகளை சரிபார்க்கவும்\n"
 
-#: src/geometry.c:744
+#: src/geometry.c:786
 #, c-format
 msgid ""
 "check data, parameter specifying segment: position in a group of equal tags "
@@ -4391,51 +4483,12 @@ msgstr ""
 "தரவைச் சரிபார்க்கவும், பிரிவைக் குறிப்பிடும் அளவுரு: சம குறிச்சொற்கள் கொண்ட குழுவில் "
 "நிலை பூஜ்ஜியமாக இருக்கக்கூடாது\n"
 
-#: src/geometry.c:745
-#, c-format
-msgid ""
-"Parameter specifying segment\n"
-"position in a group of equal tags is zero"
-msgstr ""
-"பிரிவைக் குறிப்பிடும் அளவுரு\n"
-"சம குறிச்சொற்கள் கொண்ட குழுவில் நிலை பூஜ்ஜியமாக உள்ளது"
-
-#: src/geometry.c:777
+#: src/geometry.c:802
 #, c-format
 msgid "no segment has an itag of %d\n"
 msgstr "எந்த பிரிவிற்கும் itag %d இல்லை\n"
 
-#: src/geometry.c:781
-#, c-format
-msgid ""
-"Segment tag number error: Tag 0 is reserved and cannot be used.\n"
-"Check your geometry cards (especially GM cards) to ensure tag values are "
-"valid.\n"
-"For GM cards: verify 'start from tag' and 'tag increment' don't create tag 0."
-msgstr ""
-"பிரிவு குறிச்சொல் எண் பிழை: குறிச்சொல் 0 ஒதுக்கப்பட்டுள்ளது, பயன்படுத்த முடியாது.\n"
-"குறிச்சொல் மதிப்புகள் செல்லுபடியாகுமாறு உறுதிசெய்ய உங்கள் வடிவியல் அட்டைகளை (குறிப்பாக "
-"GM அட்டைகளை) சரிபார்க்கவும்.\n"
-"GM அட்டைகளுக்கு: 'குறிச்சொல்லிலிருந்து தொடங்கு' மற்றும் 'குறிச்சொல் அதிகரிப்பு' "
-"குறிச்சொல் 0 ஐ உருவாக்காமல் இருப்பதைச் சரிபார்க்கவும்."
-
-#: src/geometry.c:789
-#, c-format
-msgid ""
-"Segment tag number error: No segment found with tag %d.\n"
-"You are referencing an unknown tag or segment in a control card.\n"
-"Valid tags in your geometry are those assigned to GW/GA/GH/SP cards."
-msgstr ""
-"பிரிவு குறிச்சொல் எண் பிழை: குறிச்சொல் %d உடன் பிரிவு எதுவும் காணப்படவில்லை.\n"
-"ஒரு கட்டுப்பாட்டு அட்டையில் தெரியாத குறிச்சொல் அல்லது பிரிவைக் குறிப்பிடுகிறீர்கள்.\n"
-"உங்கள் வடிவியலில் செல்லுபடியாகும் குறிச்சொற்கள் GW/GA/GH/SP அட்டைகளுக்கு ஒதுக்கப்பட்டவை."
-
-#: src/geometry.c:1064
-#, c-format
-msgid "corners of quadrilateral: patch do not lie in a plane\n"
-msgstr "நாற்கரத்தின் மூலைகள்: தொகுதி ஒரு தளத்தில் இல்லை\n"
-
-#: src/geometry.c:1065
+#: src/geometry.c:1083
 #, c-format
 msgid ""
 "Corners of quadrilateral\n"
@@ -4444,12 +4497,12 @@ msgstr ""
 "நாற்கரத்தின் மூலைகள்\n"
 "தொகுதி ஒரு தளத்தில் இல்லை"
 
-#: src/geometry.c:1170 src/geometry.c:1247 src/geometry.c:1325
+#: src/geometry.c:1188 src/geometry.c:1271 src/geometry.c:1355
 #, c-format
 msgid "geometry data error: segment %d lies in plane of symmetry\n"
 msgstr "வடிவியல் தரவுப் பிழை: பிரிவு %d சமச்சீர் தளத்தில் உள்ளது\n"
 
-#: src/geometry.c:1171 src/geometry.c:1248 src/geometry.c:1326
+#: src/geometry.c:1192 src/geometry.c:1275 src/geometry.c:1359
 #, c-format
 msgid ""
 "Geometry data error\n"
@@ -4458,12 +4511,12 @@ msgstr ""
 "வடிவியல் தரவுப் பிழை\n"
 "பிரிவு சமச்சீர் தளத்தில் உள்ளது"
 
-#: src/geometry.c:1207 src/geometry.c:1284 src/geometry.c:1359
+#: src/geometry.c:1228 src/geometry.c:1311 src/geometry.c:1392
 #, c-format
 msgid "geometry data error: patch %d lies in plane of symmetry\n"
 msgstr "வடிவியல் தரவுப் பிழை: தொகுதி %d சமச்சீர் தளத்தில் உள்ளது\n"
 
-#: src/geometry.c:1208 src/geometry.c:1285 src/geometry.c:1360
+#: src/geometry.c:1232 src/geometry.c:1315 src/geometry.c:1396
 #, c-format
 msgid ""
 "Geometry data error\n"
@@ -4472,7 +4525,22 @@ msgstr ""
 "வடிவியல் தரவுப் பிழை\n"
 "தொகுதி சமச்சீர் தளத்தில் உள்ளது"
 
-#: src/geometry.c:1480
+#: src/geometry.c:1505
+msgid "Probable invalid segment geometry.\n"
+msgstr "பிரிவு வடிவியல் தவறாக இருக்கக்கூடும்.\n"
+
+#: src/geometry.c:1507
+#, c-format
+msgid ""
+"Invalid segment geometry.\n"
+"See warnings in the console for detail.\n"
+"Trying to continue..."
+msgstr ""
+"தவறான பிரிவு வடிவியல்.\n"
+"விவரங்களுக்கு பணியகத்தில் உள்ள எச்சரிக்கைகளைப் பார்க்கவும்.\n"
+"தொடர முயற்சிக்கிறது..."
+
+#: src/geometry.c:1538
 #, c-format
 msgid ""
 "tag=%d/seg=%d: endpoint distance=%.3e is too close (below connection "
@@ -4481,12 +4549,12 @@ msgstr ""
 "tag=%d/seg=%d: முனைப்புள்ளித் தூரம்=%.3e மிக அருகில் உள்ளது (இணைப்பு வரம்பு=%.3e "
 "க்குக் கீழே); பிரிவு தன்னுடன் தானே இணையும்\n"
 
-#: src/geometry.c:1485
+#: src/geometry.c:1543
 #, c-format
 msgid "tag=%d: suppressing additional self-connection warnings\n"
 msgstr "tag=%d: கூடுதல் சுய-இணைப்பு எச்சரிக்கைகளை அடக்குகிறது\n"
 
-#: src/geometry.c:1530
+#: src/geometry.c:1589
 #, c-format
 msgid ""
 "tag=%d/seg=%d: coincides with tag=%d/seg=%d; NEC2 cannot separate the "
@@ -4495,12 +4563,12 @@ msgstr ""
 "tag=%d/seg=%d: tag=%d/seg=%d உடன் பொருந்துகிறது; பொருந்தும் பிரிவுகளின் "
 "மின்னோட்டங்களை NEC2 பிரிக்க இயலாது\n"
 
-#: src/geometry.c:1535
+#: src/geometry.c:1594
 #, c-format
 msgid "tag=%d: suppressing additional coincident segment warnings\n"
 msgstr "tag=%d: கூடுதல் பொருந்தும் பிரிவு எச்சரிக்கைகள் அடக்கப்படுகின்றன\n"
 
-#: src/geometry.c:1580
+#: src/geometry.c:1641
 #, c-format
 msgid ""
 "tag=%d/seg=%d: end gap=%.3e to tag=%d/seg=%d lies beyond connection "
@@ -4510,12 +4578,12 @@ msgstr ""
 "தாண்டுகிறது; ஆனாலும் அதன் %gx அளவுக்குள் உள்ளது; இந்த முனைகளை NEC2 இணைக்காமல் "
 "விடுகிறது\n"
 
-#: src/geometry.c:1586
+#: src/geometry.c:1647
 #, c-format
 msgid "tag=%d: suppressing additional near-miss junction warnings\n"
 msgstr "tag=%d: கூடுதல் நெருங்கித் தவறிய சந்திப்பு எச்சரிக்கைகள் அடக்கப்படுகின்றன\n"
 
-#: src/geometry.c:1639
+#: src/geometry.c:1702
 #, c-format
 msgid ""
 "tag=%d/seg=%d: length=%.3e is too short (and close enough) to tag=%d/seg=%d "
@@ -4524,7 +4592,7 @@ msgstr ""
 "tag=%d/seg=%d: நீளம்=%.3e மிகக் குறுகியது (மற்றும் tag=%d/seg=%d நீளம்=%.3e க்கு "
 "போதுமான அளவு அருகில்) உள்ளதால் இணைப்புக் கண்டறிதல் தோல்வியடையலாம் அல்லது குறுக்கலாம்\n"
 
-#: src/geometry.c:1645
+#: src/geometry.c:1708
 #, c-format
 msgid ""
 "tag=%d: suppressing additional connection detection may fail or short "
@@ -4533,7 +4601,7 @@ msgstr ""
 "tag=%d: இணைப்புக் கண்டறிதல் தோல்வி அல்லது குறுக்கல் தொடர்பான கூடுதல் எச்சரிக்கைகளை "
 "அடக்குகிறது\n"
 
-#: src/geometry.c:1678
+#: src/geometry.c:1742
 #, c-format
 msgid ""
 "tag=%d/seg=%d: length/wavelength ratio of %.3f < 0.001; similarity of "
@@ -4543,12 +4611,12 @@ msgstr ""
 "tag=%d/seg=%d: நீளம்/அலைநீள விகிதம் %.3f < 0.001; மின்னோட்ட கூறுகளின் ஒற்றுமை எண் "
 "துல்லியமின்மைக்கு வழிவகுக்கும் (min=0.001, fine=0.05, recommended <= 0.1)\n"
 
-#: src/geometry.c:1683
+#: src/geometry.c:1747
 #, c-format
 msgid "tag=%d: suppressing additional short wavelength ratio errors\n"
 msgstr "tag=%d: குறு அலைநீள விகிதப் பிழைகளின் கூடுதல் எச்சரிக்கைகளை அடக்குகிறது\n"
 
-#: src/geometry.c:1697
+#: src/geometry.c:1762
 #, c-format
 msgid ""
 "tag=%d/seg=%d: length/wavelength ratio of %.3f > 0.1; current sampling "
@@ -4558,12 +4626,12 @@ msgstr ""
 "tag=%d/seg=%d: நீளம்/அலைநீள விகிதம் %.3f > 0.1; மின்னோட்ட மாதிரி தீர்மானம் பிரிவு "
 "இடைவெளியால் வரம்பிடப்பட்டுள்ளது (min=0.001, fine=0.05, recommended <= 0.1)\n"
 
-#: src/geometry.c:1702
+#: src/geometry.c:1767
 #, c-format
 msgid "tag=%d: suppressing additional long wavelength ratio warnings\n"
 msgstr "tag=%d: நீள அலைநீள விகிதத்தின் கூடுதல் எச்சரிக்கைகளை அடக்குகிறது\n"
 
-#: src/geometry.c:1716
+#: src/geometry.c:1782
 #, c-format
 msgid ""
 "tag=%d/seg=%d: length/wavelength ratio of %.3f > 0.05; shorter segments "
@@ -4574,12 +4642,12 @@ msgstr ""
 "குறுகிய பிரிவுகள் துல்லியத்தை அதிகரிக்கும் (min=0.001, fine=0.05, recommended "
 "<=0.1)\n"
 
-#: src/geometry.c:1721
+#: src/geometry.c:1787
 #, c-format
 msgid "tag=%d: suppressing additional accuracy improvement suggestions\n"
 msgstr "tag=%d: துல்லியம் மேம்பாட்டு பரிந்துரைகளின் கூடுதல் எச்சரிக்கைகளை அடக்குகிறது\n"
 
-#: src/geometry.c:1752
+#: src/geometry.c:1818
 #, c-format
 msgid ""
 "tag=%d/seg=%d: length/radius ratio of %.1f < 2.0; standard thin-wire kernel "
@@ -4588,12 +4656,12 @@ msgstr ""
 "tag=%d/seg=%d: நீளம்/ஆரம் விகிதம் %.1f < 2.0; நிலையான மெல்லிய-கம்பி கர்னல் புலப் பிழை "
 "1%% ஐ பெரிய அளவில் மீறுகிறது (min=2.0, 1%%accurate=8.0)\n"
 
-#: src/geometry.c:1757
+#: src/geometry.c:1823
 #, c-format
 msgid "tag=%d: suppressing additional standard kernel ratio errors\n"
 msgstr "tag=%d: நிலையான கர்னல் விகிதப் பிழைகளின் கூடுதல் எச்சரிக்கைகளை அடக்குகிறது\n"
 
-#: src/geometry.c:1771
+#: src/geometry.c:1838
 #, c-format
 msgid ""
 "tag=%d/seg=%d: length/radius ratio of %.1f < 8.0; standard thin-wire kernel "
@@ -4602,12 +4670,12 @@ msgstr ""
 "tag=%d/seg=%d: நீளம்/ஆரம் விகிதம் %.1f < 8.0; நிலையான மெல்லிய-கம்பி கர்னல் புலப் பிழை "
 "1%% ஐ மீறுகிறது (min=2.0, 1%%accurate=8.0)\n"
 
-#: src/geometry.c:1776
+#: src/geometry.c:1843
 #, c-format
 msgid "tag=%d: suppressing additional standard kernel ratio warnings\n"
 msgstr "tag=%d: நிலையான கர்னல் விகிதத்தின் கூடுதல் எச்சரிக்கைகளை அடக்குகிறது\n"
 
-#: src/geometry.c:1792
+#: src/geometry.c:1859
 #, c-format
 msgid ""
 "tag=%d/seg=%d: length/radius ratio of %.1f < 0.5; extended thin-wire kernel "
@@ -4616,13 +4684,13 @@ msgstr ""
 "tag=%d/seg=%d: நீளம்/ஆரம் விகிதம் %.1f < 0.5; விரிவாக்கப்பட்ட மெல்லிய-கம்பி கர்னல் புலப் "
 "பிழை 1%% ஐ பெரிய அளவில் மீறுகிறது (min=0.5, 1%%accurate=2.0)\n"
 
-#: src/geometry.c:1797
+#: src/geometry.c:1864
 #, c-format
 msgid "tag=%d: suppressing additional extended kernel ratio errors\n"
 msgstr ""
 "tag=%d: விரிவாக்கப்பட்ட கர்னல் விகிதப் பிழைகளின் கூடுதல் எச்சரிக்கைகளை அடக்குகிறது\n"
 
-#: src/geometry.c:1811
+#: src/geometry.c:1879
 #, c-format
 msgid ""
 "tag=%d/seg=%d: length/radius ratio of %.1f < 2.0; extended thin-wire kernel "
@@ -4631,24 +4699,24 @@ msgstr ""
 "tag=%d/seg=%d: நீளம்/ஆரம் விகிதம் %.1f < 2.0; விரிவாக்கப்பட்ட மெல்லிய-கம்பி கர்னல் புலப் "
 "பிழை 1%% ஐ மீறுகிறது (min=0.5, 1%%accurate=2.0)\n"
 
-#: src/geometry.c:1816
+#: src/geometry.c:1884
 #, c-format
 msgid "tag=%d: suppressing additional extended kernel ratio warnings\n"
 msgstr "tag=%d: விரிவாக்கப்பட்ட கர்னல் விகிதத்தின் கூடுதல் எச்சரிக்கைகளை அடக்குகிறது\n"
 
-#: src/geometry.c:1833
+#: src/geometry.c:1901
 #, c-format
 msgid "Skipping overlap check for %d segments (use --force-verify to enable)\n"
 msgstr ""
 "%d பிரிவுகளுக்கான மேலெழுதல் சரிபார்ப்பு தவிர்க்கப்படுகிறது (இயக்க --force-verify ஐப் "
 "பயன்படுத்தவும்)\n"
 
-#: src/geometry.c:1837
+#: src/geometry.c:1905
 #, c-format
 msgid "Forcing overlap check for %d segments\n"
 msgstr "%d பிரிவுகளுக்கு மேலெழுதல் சரிபார்ப்பை கட்டாயப்படுத்துகிறது\n"
 
-#: src/geometry.c:1849
+#: src/geometry.c:1917
 #, c-format
 msgid "skipping frequency-dependent checks - no frequency data\n"
 msgstr "அதிர்வெண்-சார்ந்த சரிபார்ப்புகளைத் தவிர்க்கிறது - அதிர்வெண் தரவு இல்லை\n"
@@ -4721,22 +4789,22 @@ msgstr "# அண்மை காந்தப்புலம்\n"
 msgid "# Poynting Vector\n"
 msgstr "# பாய்ண்டிங் வெக்டர்\n"
 
-#: src/gnuplot.c:371
+#: src/gnuplot.c:373
 #, c-format
 msgid "# Radiation Pattern\n"
 msgstr "# கதிர்வீச்சு வடிவம்\n"
 
-#: src/gnuplot.c:506
+#: src/gnuplot.c:508
 #, c-format
 msgid "# structure patch segments\n"
 msgstr "# கட்டமைப்பு தொகுதி பிரிவுகள்\n"
 
-#: src/gnuplot.c:541
+#: src/gnuplot.c:543
 #, c-format
 msgid "# structure wire segments\n"
 msgstr "# கட்டமைப்பு கம்பி பிரிவுகள்\n"
 
-#: src/gnuplot.c:571
+#: src/gnuplot.c:573
 #, c-format
 msgid ""
 "View with: gnuplot -e \"set terminal qt; splot '%s' with lines; pause mouse "
@@ -4745,11 +4813,11 @@ msgstr ""
 "இதனுடன் காண்க: gnuplot -e \"set terminal qt; splot '%s' with lines; pause "
 "mouse close\"\n"
 
-#: src/gnuplot.c:583
+#: src/gnuplot.c:585
 msgid "Save Currents and Charges to CSV"
 msgstr "மின்னோட்டங்கள் மற்றும் மின்னூட்டங்களை CSV ஆக சேமி"
 
-#: src/gnuplot.c:584
+#: src/gnuplot.c:586
 #, c-format
 msgid ""
 "You must enable current data by clicking \"Currents\" or \"Charges\"in the "
@@ -4758,11 +4826,11 @@ msgstr ""
 "முதன்மை xnec2c சாளரத்தில் \"மின்னோட்டங்கள்\" அல்லது \"மின்னூட்டங்கள்\" என்பதைக் கிளிக் "
 "செய்து மின்னோட்டத் தரவை இயக்க வேண்டும்."
 
-#: src/gnuplot.c:649 src/gnuplot.c:659
+#: src/gnuplot.c:651 src/gnuplot.c:661
 msgid "Save Patch Currents to CSV"
 msgstr "தொகுதி மின்னோட்டங்களை CSV ஆக சேமி"
 
-#: src/gnuplot.c:650
+#: src/gnuplot.c:652
 #, c-format
 msgid ""
 "You must enable current data by clicking \"Currents\" or \"Charges\" in the "
@@ -4771,7 +4839,7 @@ msgstr ""
 "முதன்மை xnec2c சாளரத்தில் \"மின்னோட்டங்கள்\" அல்லது \"மின்னூட்டங்கள்\" என்பதைக் கிளிக் "
 "செய்து மின்னோட்டத் தரவை இயக்க வேண்டும்."
 
-#: src/gnuplot.c:660
+#: src/gnuplot.c:662
 #, c-format
 msgid "No surface patches in this model."
 msgstr "இந்த மாதிரியில் மேற்பரப்புத் தொகுதிகள் இல்லை."
@@ -4786,7 +4854,7 @@ msgstr "b, a ஐ விட குறைவு"
 msgid "step size limited at z = %12.5E\n"
 msgstr "z = %12.5E இல் படி அளவு வரம்பிடப்பட்டது\n"
 
-#: src/input.c:151
+#: src/input.c:161
 #, c-format
 msgid ""
 "Error reading Comments\n"
@@ -4795,7 +4863,7 @@ msgstr ""
 "குறிப்புகளைப் படிப்பதில் பிழை\n"
 "எதிர்பாராத EOF (கோப்பின் முடிவு)"
 
-#: src/input.c:165
+#: src/input.c:175
 #, c-format
 msgid ""
 "Error reading Comments\n"
@@ -4804,7 +4872,7 @@ msgstr ""
 "குறிப்புகளைப் படிப்பதில் பிழை\n"
 "குறிப்பு மினிமானிக் குறுகியது அல்லது காணவில்லை"
 
-#: src/input.c:176
+#: src/input.c:186
 #, c-format
 msgid ""
 "Read_Comments():\n"
@@ -4815,85 +4883,41 @@ msgstr ""
 " உள்ளீட்டுக் கோப்பைப் படிப்பதில் பிழை\n"
 "குறிப்பு மினிமானிக் தவறானது"
 
-#: src/input.c:216
-#, c-format
-msgid ""
-"Geometry data error\n"
-"Tag number is negative"
-msgstr ""
-"வடிவியல் தரவுப் பிழை\n"
-"குறிச்சொல் எண் எதிர்மறையாக உள்ளது"
-
-#: src/input.c:223
-#, c-format
-msgid ""
-"Geometry data error\n"
-"Number of segments is less than 1"
-msgstr ""
-"வடிவியல் தரவுப் பிழை\n"
-"பிரிவுகளின் எண்ணிக்கை 1 ஐ விட குறைவு"
-
-#: src/input.c:230
-#, c-format
-msgid "warning - number of segments is greater than 1000000\n"
-msgstr "எச்சரிக்கை - பிரிவுகளின் எண்ணிக்கை 1000000 ஐ விட அதிகம்\n"
-
 #: src/input.c:253
-#, c-format
-msgid ""
-"%s card: tag 0 selects segment %d by absolute position in the structure, not "
-"within a tagged wire; give the wire a tag number and reference the segment "
-"within that tag unless absolute positioning is intended\n"
-msgstr ""
-"%s அட்டை: குறிச்சொல் 0, குறியிடப்பட்ட கம்பிக்குள் அல்லாமல், கட்டமைப்பில் முழுநிலை இடத்தால் "
-"பிரிவு %d-ஐத் தேர்ந்தெடுக்கிறது; முழுநிலை இடமிடல் நோக்கமாக இல்லையெனில் கம்பிக்கு ஒரு "
-"குறிச்சொல் எண்ணைக் கொடுத்து, அந்தக் குறிச்சொல்லுக்குள் பிரிவைக் குறிப்பிடவும்\n"
-
-#: src/input.c:300
 #, c-format
 msgid "%s data card error: Spurious character '%c' at column %d\n"
 msgstr "%1$s தரவு அட்டைப் பிழை: நெடுவரிசை %3$d இல் தவறான எழுத்து '%2$c'\n"
 
-#: src/input.c:302
-#, c-format
-msgid ""
-"Data card error\n"
-"Spurious character in card"
-msgstr ""
-"தரவு அட்டைப் பிழை\n"
-"அட்டையில் தவறான எழுத்து"
-
-#: src/input.c:373
+#: src/input.c:359
 #, c-format
 msgid "%s: expression evaluation failed for \"%s\"\n"
 msgstr "%s: \"%s\" க்கான கோவை மதிப்பீடு தோல்வியடைந்தது\n"
 
-#: src/input.c:414
-#, c-format
-msgid "SY card: no line content available\n"
-msgstr "SY அட்டை: வரி உள்ளடக்கம் கிடைக்கவில்லை\n"
-
-#: src/input.c:415
+#: src/input.c:403
 #, c-format
 msgid "SY card: no line content available"
 msgstr "SY அட்டை: வரி உள்ளடக்கம் கிடைக்கவில்லை"
 
-#: src/input.c:432
-#, c-format
-msgid "SY card: missing '=' in definition\n"
-msgstr "SY அட்டை: வரையறையில் '=' காணவில்லை\n"
-
-#: src/input.c:433
+#: src/input.c:420
 #, c-format
 msgid "SY card: missing '=' in definition"
 msgstr "SY அட்டை: வரையறையில் '=' காணவில்லை"
 
-#: src/input.c:466
+#: src/input.c:459
 #, c-format
 msgid "SY card: symbol definition failed for %s=%s\n"
 msgstr "SY அட்டை: %s=%s க்கான குறியீட்டு வரையறை தோல்வியடைந்தது\n"
 
-#: src/input.c:653
+#: src/input.c:608
+#, c-format
+msgid ""
+"GC card follows a GW card\n"
+"with non-zero wire radius"
+msgstr ""
+"பூஜ்ஜியமற்ற கம்பி ஆரம் கொண்ட GW அட்டையை\n"
+"GC அட்டை பின்தொடர்கிறது"
+
+#: src/input.c:622
 #, c-format
 msgid ""
 "Geometry data error\n"
@@ -4902,162 +4926,131 @@ msgstr ""
 "வடிவியல் தரவுப் பிழை\n"
 "விட்டம் மாறும் கம்பிக்கு GC அட்டை இல்லை"
 
-#: src/input.c:660
+#: src/input.c:653
 #, c-format
-msgid "Geometry GC data card error"
-msgstr "வடிவியல் GC தரவு அட்டைப் பிழை"
+msgid "No GW card before GC card"
+msgstr "GC அட்டைக்கு முன் GW அட்டை இல்லை"
 
-#: src/input.c:676
+#: src/input.c:662
 #, c-format
 msgid "Geometry GX data card error"
 msgstr "வடிவியல் GX தரவு அட்டைப் பிழை"
 
-#: src/input.c:699
+#: src/input.c:686
 #, c-format
 msgid "Geometry GR data card error"
 msgstr "வடிவியல் GR தரவு அட்டைப் பிழை"
 
-#: src/input.c:753
+#: src/input.c:744
 #, c-format
 msgid "No geometry data cards"
 msgstr "வடிவியல் தரவு அட்டைகள் இல்லை"
 
-#: src/input.c:764
-msgid "Probable invalid segment geometry.\n"
-msgstr "பிரிவு வடிவியல் தவறாக இருக்கக்கூடும்.\n"
-
-#: src/input.c:765
-#, c-format
-msgid ""
-"Invalid segment geometry.\n"
-"See warnings in the console for detail.\n"
-"Trying to continue..."
-msgstr ""
-"தவறான பிரிவு வடிவியல்.\n"
-"விவரங்களுக்கு பணியகத்தில் உள்ள எச்சரிக்கைகளைப் பார்க்கவும்.\n"
-"தொடர முயற்சிக்கிறது..."
-
-#: src/input.c:771
+#: src/input.c:757
 #, c-format
 msgid "Probable invalid segment geometry (see above)\n"
 msgstr "பிரிவு வடிவியல் தவறாக இருக்கக்கூடும் (மேலே பார்க்கவும்)\n"
 
-#: src/input.c:775
+#: src/input.c:760
 #, c-format
 msgid "verify_segments() passed\n"
 msgstr "verify_segments() தேர்ச்சியடைந்தது\n"
 
-#: src/input.c:812
+#: src/input.c:797
 #, c-format
 msgid "segment data error: tag=%d si=%f, bi=%f\n"
 msgstr "பிரிவுத் தரவுப் பிழை: tag=%d si=%f, bi=%f\n"
 
-#: src/input.c:814
+#: src/input.c:802
 #, c-format
 msgid "Segment data error, zero-length line?  See console."
 msgstr "பிரிவுத் தரவுப் பிழை, பூஜ்ஜிய-நீள வரியா?  பணியகத்தைப் பார்க்கவும்."
 
-#: src/input.c:854
-#, c-format
-msgid "Move GM data card error"
-msgstr "நகர்த்து GM தரவு அட்டைப் பிழை"
-
-#: src/input.c:870 src/input.c:911 src/input.c:928 src/input.c:946
-#: src/input.c:954
-#, c-format
-msgid "Patch data card error"
-msgstr "தொகுதி தரவு அட்டைப் பிழை"
-
-#: src/input.c:892
+#: src/input.c:870
 #, c-format
 msgid "Patch data error"
 msgstr "தொகுதி தரவுப் பிழை"
 
-#: src/input.c:1001
+#: src/input.c:900
 #, c-format
 msgid ""
-"\"GF\" card (NGF solution)\n"
-"is not supported"
+"SC card follows an SP card\n"
+"with arbitrary patch type"
 msgstr ""
-"\"GF\" அட்டை (NGF தீர்வு)\n"
-"ஆதரிக்கப்படவில்லை"
+"தன்னிச்சையான தொகுதி வகை கொண்ட SP அட்டையை\n"
+"SC அட்டை பின்தொடர்கிறது"
 
-#: src/input.c:1006
+#: src/input.c:923 src/input.c:946 src/input.c:967 src/input.c:987
+#: src/input.c:995
+#, c-format
+msgid "Patch data card error"
+msgstr "தொகுதி தரவு அட்டைப் பிழை"
+
+#: src/input.c:1047
 #, c-format
 msgid "Ignoring CM card in geometry"
 msgstr "வடிவியலில் CM அட்டையைப் புறக்கணிக்கிறது"
 
-#: src/input.c:1019
+#: src/input.c:1059
 #, c-format
 msgid "geometry data card error (nwire=%d)\n"
 msgstr "வடிவியல் தரவு அட்டைப் பிழை (nwire=%d)\n"
 
 # xnec2c-exempt: symbol
-#: src/input.c:1020
+#: src/input.c:1060
 #, c-format
 msgid "%2s %3d %5d %10.5f %10.5f %10.5f %10.5f %10.5f %10.5f %10.5f\n"
 msgstr ""
 
-#: src/input.c:1026
-#, c-format
-msgid "Command card in geometry section"
-msgstr "வடிவியல் பிரிவில் கட்டளை அட்டை"
-
-#: src/input.c:1028
+#: src/input.c:1075
 #, c-format
 msgid "Unrecognized geometry card"
 msgstr "அடையாளம் தெரியாத வடிவியல் அட்டை"
 
-#: src/input.c:1052
+#: src/input.c:1100
 #, c-format
 msgid "Failed to initialize symbol table\n"
 msgstr "குறியீட்டு அட்டவணையைத் துவக்குவதில் தோல்வி\n"
 
-#: src/input.c:1053
+#: src/input.c:1101
 #, c-format
 msgid "Failed to initialize symbol table"
 msgstr "குறியீட்டு அட்டவணையைத் துவக்குவதில் தோல்வி"
 
-#: src/input.c:1193
+#: src/input.c:1235
 #, c-format
 msgid "No FR card: computing one step at the NEC-2 default %g MHz\n"
 msgstr "FR அட்டை இல்லை: NEC-2 இயல்புநிலை %g MHz இல் ஒரு படி கணக்கிடப்படுகிறது\n"
 
-#: src/input.c:1284
+#: src/input.c:1294
 #, c-format
-msgid "ignoring CM card in commands\n"
-msgstr "கட்டளைகளில் CM அட்டையைப் புறக்கணிக்கிறது\n"
+msgid ""
+"Theta > 90 deg. with ground specified\n"
+"Please check RP card data and correct"
+msgstr ""
+"தரை குறிப்பிடப்பட்டதுடன் Theta > 90 deg.\n"
+"தயவுசெய்து RP அட்டைத் தரவைச் சரிபார்த்துச் சரிசெய்யவும்"
 
-#: src/input.c:1285
+#: src/input.c:1303 src/radiation.c:912
 #, c-format
-msgid "Ignoring CM card in commands"
-msgstr "கட்டளைகளில் CM அட்டையைப் புறக்கணிக்கிறது"
+msgid ""
+"Theta > 90 deg with ground specified\n"
+"Please check RP card data and correct"
+msgstr ""
+"தரை குறிப்பிடப்பட்டதுடன் Theta > 90 deg\n"
+"தயவுசெய்து RP அட்டைத் தரவைச் சரிபார்த்துச் சரிசெய்யவும்"
 
-#: src/input.c:1297
+#: src/input.c:1437
 #, c-format
 msgid "CP card is ignored: coupling calculation not implemented\n"
 msgstr "CP அட்டை புறக்கணிக்கப்படுகிறது: இணைப்பு கணக்கீடு செயல்படுத்தப்படவில்லை\n"
 
-#: src/input.c:1393
+#: src/input.c:1537
 #, c-format
 msgid "Skipping duplicate FR card at %g MHz\n"
 msgstr "%g MHz இல் நகல் FR அட்டையைத் தவிர்க்கிறது\n"
 
-#: src/input.c:1458
-#, c-format
-msgid "Max frequency <= Min frequency in FR card\n"
-msgstr "FR அட்டையில் அதிகபட்ச அதிர்வெண் <= குறைந்தபட்ச அதிர்வெண்\n"
-
-#: src/input.c:1459
-#, c-format
-msgid ""
-"Max frequency <= Min frequency in FR card\n"
-"Please check FR card data and correct"
-msgstr ""
-"FR அட்டையில் அதிகபட்ச அதிர்வெண் <= குறைந்தபட்ச அதிர்வெண்\n"
-"தயவுசெய்து FR அட்டைத் தரவைச் சரிபார்த்துச் சரிசெய்யவும்"
-
-#: src/input.c:1482
+#: src/input.c:1602
 #, c-format
 msgid ""
 "Fix the GE/GN cards:\n"
@@ -5067,37 +5060,7 @@ msgstr ""
 "GE/GN அட்டைகளைச் சரிசெய்யவும்:\n"
 "GE அட்டை தரை உள்ளது எனக் குறிப்பிடுகிறது, ஆனால் GN வேறுவிதமாகக் குறிப்பிடுகிறது."
 
-#: src/input.c:1496
-#, c-format
-msgid "theta > 90 deg. with ground specified\n"
-msgstr "தரை குறிப்பிடப்பட்டதுடன் theta > 90 deg.\n"
-
-#: src/input.c:1497 src/radiation.c:911
-#, c-format
-msgid ""
-"Theta > 90 deg with ground specified\n"
-"Please check RP card data and correct"
-msgstr ""
-"தரை குறிப்பிடப்பட்டதுடன் Theta > 90 deg\n"
-"தயவுசெய்து RP அட்டைத் தரவைச் சரிபார்த்துச் சரிசெய்யவும்"
-
-#: src/input.c:1506
-#, c-format
-msgid ""
-"radial wire g.s. approximation: may not be used with Sommerfeld ground "
-"option\n"
-msgstr "ஆரக்கம்பி g.s. தோராயம்: Sommerfeld தரை விருப்பத்துடன் பயன்படுத்த முடியாது\n"
-
-#: src/input.c:1507
-#, c-format
-msgid ""
-"radial wire g.s. approximation\n"
-"may not be used with Sommerfeld ground option"
-msgstr ""
-"ஆரக்கம்பி g.s. தோராயம்\n"
-"Sommerfeld தரை விருப்பத்துடன் பயன்படுத்த முடியாது"
-
-#: src/input.c:1555
+#: src/input.c:1646
 #, c-format
 msgid ""
 "data fault on loading card no %d: itag step1 %d is greater than itag step2 "
@@ -5105,37 +5068,7 @@ msgid ""
 msgstr ""
 "சுமை அட்டை எண் %d இல் தரவுப் பிழை: itag step1 %d, itag step2 %d ஐ விட அதிகம்\n"
 
-#: src/input.c:1557
-#, c-format
-msgid ""
-"Data fault on loading card\n"
-"itag step1 is greater than itag step2"
-msgstr ""
-"சுமை அட்டையில் தரவுப் பிழை\n"
-"itag step1, itag step2 ஐ விட அதிகம்"
-
-#: src/input.c:1686
-#, c-format
-msgid ""
-"Transmission Line impedance = 0: is not valid. Please correct NT or TL card\n"
-msgstr ""
-"பரப்புக் கோடு இம்பீடன்ஸ் = 0: செல்லுபடியாகாது. NT அல்லது TL அட்டையைச் சரிசெய்யவும்\n"
-
-#: src/input.c:1687
-#, c-format
-msgid ""
-"Transmission Line impedance = 0\n"
-"is not valid. Please correct NT or TL card"
-msgstr ""
-"பரப்புக் கோடு இம்பீடன்ஸ் = 0\n"
-"செல்லுபடியாகாது. NT அல்லது TL அட்டையைச் சரிசெய்யவும்"
-
-#: src/input.c:1698
-#, c-format
-msgid "Segment number error in TL or NT card\n"
-msgstr "TL அல்லது NT அட்டையில் பிரிவு எண் பிழை\n"
-
-#: src/input.c:1699
+#: src/input.c:1796
 #, c-format
 msgid ""
 "Segment number\n"
@@ -5144,58 +5077,26 @@ msgstr ""
 "பிரிவு எண்\n"
 "NT அல்லது TL அட்டையில் பிழை"
 
-#: src/input.c:1721
+#: src/input.c:1841
 #, c-format
 msgid "PQ and PT cards are ignored: printing to file not implemented\n"
 msgstr ""
 "PQ மற்றும் PT அட்டைகள் புறக்கணிக்கப்படுகின்றன: கோப்பில் அச்சிடுதல் செயல்படுத்தப்படவில்லை\n"
 
-#: src/input.c:1725
+#: src/input.c:1845
 #, c-format
 msgid "PL card is ignored: plotting to file not supported\n"
 msgstr "PL அட்டை புறக்கணிக்கப்படுகிறது: கோப்பில் வரைதல் ஆதரிக்கப்படவில்லை\n"
 
-#: src/input.c:1731
-#, c-format
-msgid "Surface wave option (I1=1): of RP command not implemented\n"
-msgstr "மேற்பரப்பு அலை விருப்பம் (I1=1): RP கட்டளையின் இது செயல்படுத்தப்படவில்லை\n"
-
-#: src/input.c:1732
-#, c-format
-msgid ""
-"Surface wave option (I1=1)\n"
-"of RP command not implemented"
-msgstr ""
-"மேற்பரப்பு அலை விருப்பம் (I1=1)\n"
-"RP கட்டளையின் இது செயல்படுத்தப்படவில்லை"
-
-#: src/input.c:1764
-#, c-format
-msgid ""
-"Theta > 90 deg. with ground specified: Please check RP card data and "
-"correct\n"
-msgstr ""
-"தரை குறிப்பிடப்பட்டதுடன் Theta > 90 deg.: தயவுசெய்து RP அட்டைத் தரவைச் சரிபார்த்துச் "
-"சரிசெய்யவும்\n"
-
-#: src/input.c:1765
-#, c-format
-msgid ""
-"Theta > 90 deg. with ground specified\n"
-"Please check RP card data and correct"
-msgstr ""
-"தரை குறிப்பிடப்பட்டதுடன் Theta > 90 deg.\n"
-"தயவுசெய்து RP அட்டைத் தரவைச் சரிபார்த்துச் சரிசெய்யவும்"
-
-#: src/input.c:1832
+#: src/input.c:1938
 msgid "Geometry card in command section"
 msgstr "கட்டளைப் பிரிவில் வடிவியல் அட்டை"
 
-#: src/input.c:1835
+#: src/input.c:1941
 msgid "Unrecognized command card"
 msgstr "அடையாளம் தெரியாத கட்டளை அட்டை"
 
-#: src/input.c:1880
+#: src/input.c:1993
 #, c-format
 msgid ""
 "Missing or surface-wave RP card: Radiation pattern and gain calculations "
@@ -5204,39 +5105,12 @@ msgstr ""
 "காணாமல் போன அல்லது மேற்பரப்பு-அலை RP அட்டை: கதிர்வீச்சு வடிவம் மற்றும் ஆதாயக் கணக்கீடுகள் "
 "முடக்கப்பட்டன\n"
 
-#: src/input.c:1907
+#: src/input.c:2020
 #, c-format
 msgid "Unexpected exit from while loop"
 msgstr "while சுழற்சியிலிருந்து எதிர்பாராத வெளியேற்றம்"
 
-#: src/input.c:1998
-#, c-format
-msgid ""
-"command data card error: Unexpected EOF while reading input file - appending "
-"EN card\n"
-msgstr ""
-"கட்டளை தரவு அட்டைப் பிழை: உள்ளீட்டுக் கோப்பைப் படிக்கும்போது எதிர்பாராத EOF - EN அட்டையைச் "
-"சேர்க்கிறது\n"
-
-#: src/input.c:1999
-#, c-format
-msgid ""
-"Command data card error\n"
-"Unexpected EOF while reading input file\n"
-"Appending a default EN card"
-msgstr ""
-"கட்டளை தரவு அட்டைப் பிழை\n"
-"உள்ளீட்டுக் கோப்பைப் படிக்கும்போது எதிர்பாராத EOF\n"
-"இயல்பிருப்பு EN அட்டையைச் சேர்க்கிறது"
-
-#: src/input.c:2016
-#, c-format
-msgid "command data card error: card's mnemonic code too short or missing\n"
-msgstr ""
-"கட்டளை தரவு அட்டைப் பிழை: அட்டையின் மினிமானிக் குறியீடு மிகக் குறுகியது அல்லது "
-"காணவில்லை\n"
-
-#: src/input.c:2017
+#: src/input.c:2144
 #, c-format
 msgid ""
 "Command data card error\n"
@@ -5245,38 +5119,20 @@ msgstr ""
 "கட்டளை தரவு அட்டைப் பிழை\n"
 "மினிமானிக் குறியீடு மிகக் குறுகியது அல்லது காணவில்லை"
 
-#: src/input.c:2073 src/input.c:2104
+#: src/input.c:2182 src/input.c:2419
+#, c-format
+msgid ""
+"Data card error\n"
+"Spurious character in card"
+msgstr ""
+"தரவு அட்டைப் பிழை\n"
+"அட்டையில் தவறான எழுத்து"
+
+#: src/input.c:2195 src/input.c:2228
 msgid "command data"
 msgstr "கட்டளைத் தரவு"
 
-#: src/input.c:2218
-#, c-format
-msgid ""
-"geometry data card error: Unexpected EOF while reading input file - "
-"appending GE card\n"
-msgstr ""
-"வடிவியல் தரவு அட்டைப் பிழை: உள்ளீட்டுக் கோப்பைப் படிக்கும்போது எதிர்பாராத EOF - GE "
-"அட்டையைச் சேர்க்கிறது\n"
-
-#: src/input.c:2219
-#, c-format
-msgid ""
-"Geometry data card error\n"
-"Unexpected EOF while reading input file\n"
-"Appending a default GE card"
-msgstr ""
-"வடிவியல் தரவு அட்டைப் பிழை\n"
-"உள்ளீட்டுக் கோப்பைப் படிக்கும்போது எதிர்பாராத EOF\n"
-"இயல்பிருப்பு GE அட்டையைச் சேர்க்கிறது"
-
-#: src/input.c:2236
-#, c-format
-msgid "geometry data card error: card's mnemonic code too short or missing\n"
-msgstr ""
-"வடிவியல் தரவு அட்டைப் பிழை: அட்டையின் மினிமானிக் குறியீடு மிகக் குறுகியது அல்லது "
-"காணவில்லை\n"
-
-#: src/input.c:2237
+#: src/input.c:2390
 #, c-format
 msgid ""
 "Geometry data card error\n"
@@ -5285,7 +5141,7 @@ msgstr ""
 "வடிவியல் தரவு அட்டைப் பிழை\n"
 "அட்டையின் மினிமானிக் குறியீடு மிகக் குறுகியது அல்லது காணவில்லை"
 
-#: src/input.c:2286 src/input.c:2316
+#: src/input.c:2432 src/input.c:2464
 msgid "geometry data"
 msgstr "வடிவியல் தரவு"
 
@@ -5314,24 +5170,17 @@ msgstr "xnec2c கதிர்வீச்சு வடிவம்: %s"
 msgid "Fatal Error: builder could not find object '%s'"
 msgstr "பேரழிவுப் பிழை: builder பொருள் '%s' ஐக் கண்டறிய முடியவில்லை"
 
-#: src/interface.c:196
+#: src/interface.c:221
 #, c-format
 msgid "failed to add objects to builder: %s\n"
 msgstr "builder இல் பொருட்களைச் சேர்ப்பதில் தோல்வி: %s\n"
 
-#: src/interface.c:198
+#: src/interface.c:223
 #, c-format
 msgid "Listing Object Ids:\n"
 msgstr "பொருள் ஐடிகளைப் பட்டியலிடுகிறது:\n"
 
-# xnec2c-exempt: symbol
-#: src/interface.c:202 src/opt_file.c:342 src/opt_file.c:658 src/utils.c:372
-#: src/utils.c:379 src/utils.c:383 src/utils.c:393 src/utils.c:395
-#, c-format
-msgid "%s\n"
-msgstr ""
-
-#: src/interface.c:213 src/interface.c:216
+#: src/interface.c:238 src/interface.c:241
 #, c-format
 msgid ""
 "libgmodule not supported: xnec2c may not function properly on this "
@@ -5340,66 +5189,66 @@ msgstr ""
 "libgmodule ஆதரிக்கப்படவில்லை: இந்த தளத்தில் xnec2c சரியாக செயல்படாமல் போகலாம்.\n"
 
 # xnec2c-exempt: name
-#: src/interface.c:277
+#: src/interface.c:302
 #, c-format
 msgid "xnec2c %s: %s"
 msgstr ""
 
-#: src/interface.c:370
+#: src/interface.c:395
 #, c-format
 msgid "failed to load animate.glade: %s\n"
 msgstr "animate.glade ஐ ஏற்ற முடியவில்லை: %s\n"
 
-#: src/main.c:113
+#: src/main.c:116
 msgid "none (no display)"
 msgstr "எதுவுமில்லை (காட்சி இல்லை)"
 
-#: src/main.c:116
+#: src/main.c:119
 #, c-format
 msgid "Detected %s windowing backend\n"
 msgstr "%s விண்டோயிங் பின்தளம் கண்டறியப்பட்டது\n"
 
-#: src/main.c:124
+#: src/main.c:127
 #, c-format
 msgid "--batch and --optimize are mutual exclusive.\n"
 msgstr "--batch மற்றும் --optimize ஒன்றையொன்று விலக்குபவை.\n"
 
-#: src/main.c:144
+#: src/main.c:147
 #, c-format
 msgid "input file path name too long ( > %d char )\n"
 msgstr "உள்ளீட்டுக் கோப்புப் பாதைப் பெயர் மிக நீளமானது ( > %d char )\n"
 
-#: src/main.c:151
+#: src/main.c:154
 #, c-format
 msgid "unexpected argument '%s' does not appear to be a .nec file\n"
 msgstr "எதிர்பாராத argument '%s' .nec கோப்பாகத் தெரியவில்லை\n"
 
-#: src/main.c:158
+#: src/main.c:161
 #, c-format
 msgid "unexpected argument: %s\n"
 msgstr "எதிர்பாராத argument: %s\n"
 
-#: src/main.c:164
+#: src/main.c:167
 #, c-format
 msgid "batch mode requires an input file\n"
 msgstr "தொகுதி பயன்முறைக்கு உள்ளீட்டுக் கோப்பு தேவை\n"
 
-#: src/main.c:174
+#: src/main.c:177
 #, c-format
 msgid "cannot open display: a running X11 or Wayland session is required\n"
 msgstr "காட்சியைத் திறக்க முடியவில்லை: இயங்கும் X11 அல்லது Wayland அமர்வு தேவை\n"
 
-#: src/main.c:197
+#: src/main.c:200
 #, c-format
 msgid "Forking %d jobs across %d processors.\n"
 msgstr "%d செயலிகளில் %d பணிகள் fork செய்யப்படுகின்றன.\n"
 
-#: src/main.c:210 src/main.c:218
+#: src/main.c:213 src/main.c:221
 #, c-format
 msgid "exiting after fatal error: pipe() failed"
 msgstr "பேரழிவுப் பிழைக்குப் பின் வெளியேறுகிறது: pipe() தோல்வியடைந்தது"
 
-#: src/main.c:227
+#: src/main.c:230
 #, c-format
 msgid "exiting after fatal error: fork() failed"
 msgstr "பேரழிவுப் பிழைக்குப் பின் வெளியேறுகிறது: fork() தோல்வியடைந்தது"
@@ -5413,7 +5262,7 @@ msgstr ""
 "MKL த்ரெடிங் நூலகத்தை மாற்ற மறுதொடக்கம் செய்யவும்."
 
 # xnec2c-exempt: symbol
-#: src/mathlib.c:367 src/utils.c:684
+#: src/mathlib.c:367 src/utils.c:789
 #, c-format
 msgid "%s: %s\n"
 msgstr ""
@@ -6242,19 +6091,19 @@ msgstr "mem-report %s: வரிசை எண்=%llu இடம்=%s அளவ�
 msgid "mem-report %s:   frame %d %s\n"
 msgstr "mem-report %s:   ஃபிரேம் %d %s\n"
 
-#: src/nec2_model.c:278 src/nec2_model.c:282 src/nec2_model.c:286
+#: src/nec2_model.c:297 src/nec2_model.c:301 src/nec2_model.c:305
 msgid "Card"
 msgstr "அட்டை"
 
-#: src/nec2_model.c:368
+#: src/nec2_model.c:409
 msgid "--- NEC2 Input File created or edited by "
 msgstr "--- NEC2 உள்ளீட்டுக் கோப்பினை உருவாக்கியவர்/திருத்தியவர் "
 
-#: src/nec2_model.c:385
+#: src/nec2_model.c:426
 msgid "--- End Comments ---"
 msgstr "--- கருத்துகள் முடிவு ---"
 
-#: src/nec2_model.c:524
+#: src/nec2_model.c:592
 #, c-format
 msgid ""
 "List_Comments():\n"
@@ -6265,7 +6114,7 @@ msgstr ""
 "உள்ளீட்டுக் கோப்பைப் படிப்பதில் பிழை\n"
 "எதிர்பாராத EOF (கோப்பு முடிவு)"
 
-#: src/nec2_model.c:531
+#: src/nec2_model.c:602
 #, c-format
 msgid ""
 "List_Comments():\n"
@@ -6276,37 +6125,26 @@ msgstr ""
 "உள்ளீட்டுக் கோப்பைப் படிப்பதில் பிழை\n"
 "கருத்துக் குறியீடு குறைவாக உள்ளது அல்லது இல்லை"
 
-#: src/nec2_model.c:817
+#: src/nec2_model.c:902
 msgid "End Comments"
 msgstr "கருத்துகள் முடிவு"
 
-#: src/nec2_model.c:915
-#, c-format
-msgid ""
-"Cannot save treeview data\n"
-"Please use the Save button\n"
-"to specify a file path"
-msgstr ""
-"மரக்காட்சி தரவைச் சேமிக்க முடியவில்லை\n"
-"கோப்புப் பாதையைக் குறிப்பிட\n"
-"சேமி பொத்தானைப் பயன்படுத்தவும்"
-
-#: src/network.c:652
+#: src/network.c:653
 #, c-format
 msgid "improper load type chosen, requested type is %d\n"
 msgstr "தவறான சுமை வகை தேர்ந்தெடுக்கப்பட்டது, கோரப்பட்ட வகை %d\n"
 
-#: src/network.c:653
+#: src/network.c:654
 #, c-format
 msgid "Improper load type chose"
 msgstr "தவறான சுமை வகை தேர்ந்தெடுக்கப்பட்டது"
 
-#: src/network.c:741
+#: src/network.c:742
 #, c-format
 msgid "loading data card error, no segment has an itag = %d\n"
 msgstr "தரவு அட்டையை ஏற்றுவதில் பிழை, itag = %d கொண்ட பிரிவு இல்லை\n"
 
-#: src/network.c:742
+#: src/network.c:743
 #, c-format
 msgid ""
 "Loading data card\n"
@@ -6476,7 +6314,7 @@ msgstr ""
 msgid "Loaded %d optimizer goals\n"
 msgstr "%d மேம்படுத்தி இலக்குகள் ஏற்றப்பட்டன\n"
 
-#: src/opt_ui_formula.c:46
+#: src/opt_ui_formula.c:54
 #, c-format
 msgid ""
 "<b>minimize</b>: penalizes <i>%s</i> above <b>%s</b>\n"
@@ -6497,7 +6335,7 @@ msgstr ""
 "τ = (10<sup>−4</sup>)<sup><b>%s</b></sup>  (இறுக்கம்: இலக்குக்கு அப்பால் எஞ்சும் "
 "சாய்வு)"
 
-#: src/opt_ui_formula.c:53
+#: src/opt_ui_formula.c:61
 #, c-format
 msgid ""
 "<b>maximize</b>: penalizes <i>%s</i> below <b>%s</b>\n"
@@ -6519,7 +6357,7 @@ msgstr ""
 "τ = (10<sup>−4</sup>)<sup><b>%s</b></sup>  (இறுக்கம்: இலக்குக்கு அப்பால் எஞ்சும் "
 "சாய்வு)"
 
-#: src/opt_ui_formula.c:60
+#: src/opt_ui_formula.c:68
 #, c-format
 msgid ""
 "<b>deviate</b>: penalizes <i>%s</i> away from <b>%s</b>\n"
@@ -6535,11 +6373,11 @@ msgstr ""
 "\n"
 "இயல்பாக்கமோ இறுக்க உறுப்போ இல்லை."
 
-#: src/opt_ui_formula.c:146
+#: src/opt_ui_formula.c:155
 msgid "<i>No goals enabled</i>"
 msgstr "<i>இலக்குகள் எதுவும் செயல்படுத்தப்படவில்லை</i>"
 
-#: src/opt_ui_formula.c:154
+#: src/opt_ui_formula.c:163
 msgid ""
 "<b>F = Σ(scores) =</b>\n"
 "<small><i>Optimizer minimizes F</i></small>"
@@ -6547,7 +6385,7 @@ msgstr ""
 "<b>F = Σ(scores) =</b>\n"
 "<small><i>உகப்பாக்கி F மதிப்பைக் குறைக்கிறது</i></small>"
 
-#: src/opt_ui_formula.c:705
+#: src/opt_ui_formula.c:754
 msgid ""
 "<span size='large' weight='bold'>Transform Directions</span>\n"
 "\n"
@@ -6660,7 +6498,7 @@ msgstr ""
 "    gain_dev_pz: +Z அச்சிலிருந்து விலகல் (நேர்மேல்)\n"
 "    gain_dev_nz: -Z அச்சிலிருந்து விலகல் (நேர்கீழ்)\n"
 
-#: src/opt_ui_formula.c:744
+#: src/opt_ui_formula.c:793
 msgid "Fitness Formula Help"
 msgstr "தகுதிச் சூத்திர உதவி"
 
@@ -6700,69 +6538,69 @@ msgstr "கணக்கீடு: weight × reduce(transform(value, target, exp)
 msgid "Remove this objective"
 msgstr "இந்த இலக்கை அகற்றவும்"
 
-#: src/opt_ui_goals.c:322
+#: src/opt_ui_goals.c:321
 msgid "Measurement"
 msgstr "அளவீடு"
 
-#: src/opt_ui_goals.c:323 src/sy_overrides.c:772
+#: src/opt_ui_goals.c:322 src/sy_overrides.c:819
 msgid "Value"
 msgstr "மதிப்பு"
 
-#: src/opt_ui_goals.c:324
+#: src/opt_ui_goals.c:323
 msgid "Transform →"
 msgstr "உருமாற்றம் →"
 
-#: src/opt_ui_goals.c:325
+#: src/opt_ui_goals.c:324
 msgid "Target"
 msgstr "இலக்கு"
 
-#: src/opt_ui_goals.c:326
+#: src/opt_ui_goals.c:325
 msgid "Exp →"
 msgstr "அடுக்கு →"
 
-#: src/opt_ui_goals.c:327
+#: src/opt_ui_goals.c:326
 msgid "Reduce →"
 msgstr "தொகுப்பு →"
 
-#: src/opt_ui_goals.c:328
+#: src/opt_ui_goals.c:327
 msgid "Weight"
 msgstr "எடை"
 
-#: src/opt_ui_goals.c:329
+#: src/opt_ui_goals.c:328
 msgid "MHz lo"
 msgstr "கீழ் எல்லை MHz"
 
-#: src/opt_ui_goals.c:330
+#: src/opt_ui_goals.c:329
 msgid "MHz hi →"
 msgstr "மேல் எல்லை MHz →"
 
-#: src/opt_ui_goals.c:331
+#: src/opt_ui_goals.c:330
 msgid "Formula →"
 msgstr "சூத்திரம் →"
 
-#: src/opt_ui_goals.c:332
+#: src/opt_ui_goals.c:331
 msgid "Score"
 msgstr "மதிப்பெண்"
 
-#: src/opt_ui_goals.c:361
+#: src/opt_ui_goals.c:360
 msgid "Optimizer minimizes this value"
 msgstr "உகப்பாக்கி இந்த மதிப்பைக் குறைக்கிறது"
 
-#: src/opt_ui_goals.c:368
+#: src/opt_ui_goals.c:367
 msgid "+ Add Metric"
 msgstr "+ அளவீட்டைச் சேர்க்கவும்"
 
-#: src/opt_ui_session.c:94
+#: src/opt_ui_session.c:95
 #, c-format
 msgid "%s  [Complete]"
 msgstr "%s  [நிறைவடைந்தது]"
 
-#: src/opt_ui_session.c:98
+#: src/opt_ui_session.c:99
 #, c-format
 msgid "opt_ui: optimization finished, best fitness: %.6g\n"
 msgstr "opt_ui: மேம்படுத்தல் முடிந்தது, சிறந்த தகுதி: %.6g\n"
 
-#: src/opt_ui_session.c:133
+#: src/opt_ui_session.c:138
 #, c-format
 msgid ""
 "No variables are flagged for optimization.\n"
@@ -6771,7 +6609,7 @@ msgstr ""
 "உகப்பாக்கத்துக்கு எந்த மாறியும் குறிக்கப்படவில்லை.\n"
 "உகப்பாக்க வேண்டிய மாறிகளை உகப்பாக்கம் நெடுவரிசையில் குறிக்கவும்."
 
-#: src/opt_ui_session.c:166
+#: src/opt_ui_session.c:171
 #, c-format
 msgid ""
 "%d variable(s) have min >= max: %s\n"
@@ -6780,7 +6618,7 @@ msgstr ""
 "%d மாறிகளில் min >= max: %s\n"
 "உகப்பாக்கப்படும் ஒவ்வொரு மாறிக்கும் வேறுபட்ட குறைந்தபட்ச, அதிகபட்ச மதிப்புகளை அமைக்கவும்."
 
-#: src/opt_ui_session.c:196
+#: src/opt_ui_session.c:201
 #, c-format
 msgid ""
 "No fitness goals are enabled.\n"
@@ -6789,11 +6627,11 @@ msgstr ""
 "தகுதி இலக்குகள் எதுவும் செயல்படுத்தப்படவில்லை.\n"
 "தகுதி இலக்குகள் அட்டவணையில் குறைந்தது ஓர் அளவீட்டைக் குறிக்கவும்."
 
-#: src/opt_ui_session.c:287
+#: src/opt_ui_session.c:292
 msgid "Starting..."
 msgstr "தொடங்குகிறது..."
 
-#: src/opt_ui_session.c:297
+#: src/opt_ui_session.c:302
 #, c-format
 msgid ""
 "Optimization failed to start.\n"
@@ -6802,7 +6640,7 @@ msgstr ""
 "உகப்பாக்கத்தைத் தொடங்க முடியவில்லை.\n"
 "விவரங்களை முனையத்தில் பார்க்கவும்."
 
-#: src/opt_ui_session.c:345
+#: src/opt_ui_session.c:349
 #, c-format
 msgid ""
 "Pass %d/%d  Iter %d  Evals %d  Fitness %.6g  Best %.6g  Stagnant %d  Cache "
@@ -6811,66 +6649,66 @@ msgstr ""
 "சுற்று %d/%d  மறு செய்கை %d  மதிப்பீடுகள் %d  தகுதி %.6g  சிறந்தது %.6g  "
 "முன்னேற்றமில்லை %d  இடைநினைவகம் %d/%d"
 
-#: src/optimize.c:83
+#: src/optimize.c:101
 #, c-format
 msgid "saving %s: %s\n"
 msgstr "%s ஐச் சேமிக்கிறது: %s\n"
 
-#: src/optimize.c:100
+#: src/optimize.c:154
 #, c-format
 msgid "xnec2c was built without inotify.\n"
 msgstr "xnec2c inotify இல்லாமல் கட்டமைக்கப்பட்டது.\n"
 
-#: src/optimize.c:188
+#: src/optimize.c:255
 #, c-format
 msgid "inotify: matched companion file: %s\n"
 msgstr "inotify: பொருந்திய துணைக் கோப்பு: %s\n"
 
-#: src/optimize.c:229
+#: src/optimize.c:296
 #, c-format
 msgid "Unable to configure file modification detection to %s: %s\n"
 msgstr "%s க்கான கோப்பு மாற்றக் கண்டறிதலை அமைக்க முடியவில்லை: %s\n"
 
-#: src/optimize.c:234
+#: src/optimize.c:301
 #, c-format
 msgid "Monitoring directory for %s: %s\n"
 msgstr "%s க்கான அடைவைக் கண்காணிக்கிறது: %s\n"
 
-#: src/optimize.c:256
+#: src/optimize.c:323
 #, c-format
 msgid "inotify: file stat failed or zero bytes (errno=%s), retrying\n"
 msgstr ""
 "inotify: கோப்பு stat தோல்வியடைந்தது அல்லது பூஜ்ஜியம் பைட்டுகள் (errno=%s), மீண்டும் "
 "முயற்சிக்கிறது\n"
 
-#: src/optimize.c:360
+#: src/optimize.c:427
 #, c-format
 msgid "Exited optimizer thread.\n"
 msgstr "மேம்படுத்தி த்ரெட் வெளியேறியது.\n"
 
-#: src/optimize.c:366
+#: src/optimize.c:433
 #, c-format
 msgid "optimize.c: exit because this is a child process.\n"
 msgstr "optimize.c: இது ஒரு சேய் செயல்முறை என்பதால் வெளியேறுகிறது.\n"
 
-#: src/optimize.c:402
+#: src/optimize.c:469
 #, c-format
 msgid "inotify: read %zd bytes from inotify fd\n"
 msgstr "inotify: inotify fd இலிருந்து %zd பைட்டுகள் படிக்கப்பட்டன\n"
 
-#: src/optimize.c:406
+#: src/optimize.c:475
 #, c-format
 msgid "inotify: SKIP all events (flags) - INPUT_PENDING=%d sweep_state=%s\n"
 msgstr ""
 "inotify: அனைத்து நிகழ்வுகளும் தவிர்க்கப்படுகின்றன (கொடிகள்) - INPUT_PENDING=%d "
 "sweep_state=%s\n"
 
-#: src/optimize.c:422
+#: src/optimize.c:490
 #, c-format
 msgid "inotify: EVENT @offset=%ld: mask=0x%08x cookie=%u len=%u name='%s'\n"
 msgstr "inotify: நிகழ்வு @offset=%ld: mask=0x%08x cookie=%u len=%u name='%s'\n"
 
-#: src/optimize.c:426
+#: src/optimize.c:494
 #, c-format
 msgid ""
 "inotify: EVENT flags: IN_CLOSE_WRITE=%d IN_MOVED_TO=%d IN_MOVED_FROM=%d "
@@ -6879,29 +6717,29 @@ msgstr ""
 "inotify: நிகழ்வுக் கொடிகள்: IN_CLOSE_WRITE=%d IN_MOVED_TO=%d IN_MOVED_FROM=%d "
 "IN_CREATE=%d IN_DELETE=%d IN_MODIFY=%d\n"
 
-#: src/optimize.c:434
+#: src/optimize.c:502
 #, c-format
 msgid "inotify: FILTER: target='%s' event_name='%s' match=%d\n"
 msgstr "inotify: வடிகட்டி: target='%s' event_name='%s' match=%d\n"
 
-#: src/optimize.c:441
+#: src/optimize.c:509
 #, c-format
 msgid "inotify: SKIP event (filename mismatch)\n"
 msgstr "inotify: நிகழ்வு தவிர்க்கப்படுகிறது (கோப்புப் பெயர் பொருந்தவில்லை)\n"
 
-#: src/optimize.c:448
+#: src/optimize.c:516
 #, c-format
 msgid "inotify: IN_MODIFY on target, setting modify_seen=TRUE\n"
 msgstr "inotify: இலக்கில் IN_MODIFY, modify_seen=TRUE எனக் குறிக்கிறது\n"
 
-#: src/optimize.c:456
+#: src/optimize.c:524
 #, c-format
 msgid ""
 "inotify: IN_MOVED_TO on target (atomic write complete), triggering reload\n"
 msgstr ""
 "inotify: இலக்கில் IN_MOVED_TO (atomic எழுதல் முடிந்தது), மறுஏற்றத்தைத் தூண்டுகிறது\n"
 
-#: src/optimize.c:473
+#: src/optimize.c:540
 #, c-format
 msgid ""
 "inotify: IN_CLOSE_WRITE after modify_seen=TRUE (direct write complete), "
@@ -6910,7 +6748,7 @@ msgstr ""
 "inotify: modify_seen=TRUE க்குப் பின் IN_CLOSE_WRITE (நேரடி எழுதல் முடிந்தது), "
 "மறுஏற்றத்தைத் தூண்டுகிறது\n"
 
-#: src/optimize.c:485
+#: src/optimize.c:551
 #, c-format
 msgid ""
 "inotify: IN_CLOSE_WRITE without modify_seen (spurious close, old inode), "
@@ -6919,19 +6757,19 @@ msgstr ""
 "inotify: modify_seen இல்லாமல் IN_CLOSE_WRITE (தவறான மூடல், பழைய inode), "
 "தவிர்க்கிறது\n"
 
-#: src/optimize.c:492
+#: src/optimize.c:558
 #, c-format
 msgid "inotify: SKIP event (not MODIFY/CLOSE_WRITE/MOVED_TO, mask=0x%08x)\n"
 msgstr ""
 "inotify: நிகழ்வு தவிர்க்கப்படுகிறது (MODIFY/CLOSE_WRITE/MOVED_TO அல்ல, mask=0x"
 "%08x)\n"
 
-#: src/optimize.c:525
+#: src/optimize.c:589
 #, c-format
 msgid "failed to create optimizer wake eventfd\n"
 msgstr "மேம்படுத்தி எழுப்பும் eventfd ஐ உருவாக்க முடியவில்லை\n"
 
-#: src/optimize.c:536
+#: src/optimize.c:600
 #, c-format
 msgid "failed to create Optimizer Output thread\n"
 msgstr "மேம்படுத்தி வெளியீடு த்ரெட்டை உருவாக்க முடியவில்லை\n"
@@ -7014,17 +6852,17 @@ msgstr "தெரியாத திசை %d\n"
 msgid "unknown reduction method %d\n"
 msgstr "தெரியாத குறைப்பு முறை %d\n"
 
-#: src/optimizers/opt_nec2_eval.c:80
+#: src/optimizers/opt_nec2_eval.c:83
 #, c-format
 msgid "eval_mutex contention, blocking (thr=%lu)\n"
 msgstr "eval_mutex போட்டி, தடுக்கிறது (thr=%lu)\n"
 
-#: src/optimizers/opt_nec2_eval.c:194
+#: src/optimizers/opt_nec2_eval.c:292
 #, c-format
 msgid "not initialized\n"
 msgstr "தொடங்கப்படவில்லை\n"
 
-#: src/optimizers/opt_session.c:96
+#: src/optimizers/opt_session.c:98
 #, c-format
 msgid ""
 "opt: pass %d/%d iter %d fitness %.6g best %.6g ssize %.4g stagnant %d cache "
@@ -7033,22 +6871,22 @@ msgstr ""
 "opt: சுற்று %d/%d மறுசெயல் %d தகுதி %.6g சிறந்தது %.6g ssize %.4g தேங்கியது %d "
 "தேக்ககம் %d/%d\n"
 
-#: src/optimizers/opt_session.c:120
+#: src/optimizers/opt_session.c:146
 #, c-format
 msgid "opt: optimization complete, best fitness: %.6g\n"
 msgstr "opt: மேம்படுத்தல் முடிந்தது, சிறந்த தகுதி: %.6g\n"
 
-#: src/optimizers/opt_session.c:194
+#: src/optimizers/opt_session.c:214
 #, c-format
 msgid "optimizer already running\n"
 msgstr "மேம்படுத்தி ஏற்கனவே இயங்குகிறது\n"
 
-#: src/optimizers/opt_session.c:258
+#: src/optimizers/opt_session.c:276
 #, c-format
 msgid "simple_new failed\n"
 msgstr "simple_new தோல்வியடைந்தது\n"
 
-#: src/optimizers/opt_session.c:267
+#: src/optimizers/opt_session.c:285
 #, c-format
 msgid "pthread_create failed: %d\n"
 msgstr "pthread_create தோல்வியடைந்தது: %d\n"
@@ -7131,7 +6969,7 @@ msgstr "var '%s' round_result அளவு பொருந்தவில்ல�
 msgid "var '%s' round_result has element <= 0\n"
 msgstr "var '%s' round_result இல் <= 0 உறுப்பு உள்ளது\n"
 
-#: src/radiation.c:1094
+#: src/radiation.c:1095
 #, c-format
 msgid ""
 "Average gain %.4f exceeds expected %.4f; check RP theta/phi ranges or model "
@@ -7140,24 +6978,24 @@ msgstr ""
 "சராசரி ஆதாயம் %.4f எதிர்பார்த்த %.4f ஐ விஞ்சுகிறது; RP theta/phi வரம்புகளை அல்லது "
 "மாதிரி வடிவியலைச் சரிபார்க்கவும்\n"
 
-#: src/radiation.c:1098
+#: src/radiation.c:1099
 #, c-format
 msgid ""
 "Average gain: %.4f (%.2f dBi), efficiency: %.1f%%, solid angle: %.4f * pi "
 "sr\n"
 msgstr "சராசரி ஆதாயம்: %.4f (%.2f dBi), திறன்: %.1f%%, திண்ம கோணம்: %.4f * pi sr\n"
 
-#: src/rc_config.c:999
+#: src/rc_config.c:1032
 #, c-format
 msgid "unable to getcwd(): %s\n"
 msgstr "getcwd() ஐ செயல்படுத்த முடியவில்லை: %s\n"
 
-#: src/rc_config.c:1003
+#: src/rc_config.c:1036
 #, c-format
 msgid "environment variable HOME is undefined, using %s\n"
 msgstr "சூழல் மாறி HOME வரையறுக்கப்படவில்லை, %s ஐப் பயன்படுத்துகிறது\n"
 
-#: src/rc_config.c:1088
+#: src/rc_config.c:1121
 #, c-format
 msgid ""
 "%s (locale=%s): only matchd %d of %lu chars, trying another locale: %s\n"
@@ -7165,22 +7003,22 @@ msgstr ""
 "%s (locale=%s): %d எழுத்துகள் மட்டுமே பொருந்தின, மொத்தம் %lu இல், மற்றொரு locale ஐ "
 "முயற்சிக்கிறது: %s\n"
 
-#: src/rc_config.c:1307
+#: src/rc_config.c:1340
 #, c-format
 msgid "window: x=%-5d y=%-5d w=%-5d h=%-5d  title: \"%s\"\n"
 msgstr "சாளரம்: x=%-5d y=%-5d w=%-5d h=%-5d  தலைப்பு: \"%s\"\n"
 
-#: src/rc_config.c:1341
+#: src/rc_config.c:1374
 #, c-format
 msgid "%s: EOF reading application version.\n"
 msgstr "%s: பயன்பாட்டு பதிப்பைப் படிக்கும்போது EOF.\n"
 
-#: src/rc_config.c:1347
+#: src/rc_config.c:1380
 #, c-format
 msgid "existing config file version differs: %s != %s\n"
 msgstr "இருக்கும் கட்டமைப்புக் கோப்பு பதிப்பு வேறுபடுகிறது: %s != %s\n"
 
-#: src/rc_config.c:1394
+#: src/rc_config.c:1427
 #, c-format
 msgid ""
 "gain readouts are scaled to %s, restored from the previous session; select "
@@ -7189,12 +7027,12 @@ msgstr ""
 "ஆதாய அளவீடுகள் %s-க்கு அளவிடப்பட்டுள்ளன, முந்தைய அமர்விலிருந்து மீட்டமைக்கப்பட்டது; மொத்த "
 "ஆதாயத்தைப் படிக்க Total Gain-ஐத் தேர்ந்தெடுக்கவும்\n"
 
-#: src/rc_config.c:1517
+#: src/rc_config.c:1558
 #, c-format
 msgid "stat failed for %s: %s\n"
 msgstr "%s க்கான stat தோல்வியடைந்தது: %s\n"
 
-#: src/rc_config.c:1523
+#: src/rc_config.c:1564
 #, c-format
 msgid ""
 "Fixed %s directory permissions from 0%o to 0%o from bug introduced in "
@@ -7203,49 +7041,49 @@ msgstr ""
 "4e62893b இல் அறிமுகப்படுத்தப்பட்ட பிழையிலிருந்து %s அடைவு அனுமதிகள் 0%o இலிருந்து "
 "0%o ஆக சரிசெய்யப்பட்டன.\n"
 
-#: src/rc_config.c:1556
+#: src/rc_config.c:1597
 #, c-format
 msgid "%s:%d: Line not parsed: %s\n"
 msgstr "%s:%d: வரி பாகுபடுத்தப்படவில்லை: %s\n"
 
-#: src/rc_config.c:1562
+#: src/rc_config.c:1603
 #, c-format
 msgid "%s:%d: Early end of file for %s: %s \n"
 msgstr "%s:%d: %s க்கான கோப்பு முன்கூட்டியே முடிந்தது: %s \n"
 
-#: src/rc_config.c:1587
+#: src/rc_config.c:1628
 #, c-format
 msgid "%s:%d: parse error (%s): %s \n"
 msgstr "%s:%d: பாகுபடுத்தல் பிழை (%s): %s \n"
 
-#: src/rc_config.c:1601
+#: src/rc_config.c:1642
 #, c-format
 msgid "Invalid sky model index %d in config, resetting to default\n"
 msgstr "கட்டமைப்பில் தவறான வான் மாதிரி குறியீடு %d, இயல்புநிலைக்கு மீட்டமைக்கிறது\n"
 
-#: src/rc_config.c:1607
+#: src/rc_config.c:1648
 #, c-format
 msgid "Invalid earth model index %d in config, resetting to default\n"
 msgstr "கட்டமைப்பில் தவறான பூமி மாதிரி குறியீடு %d, இயல்புநிலைக்கு மீட்டமைக்கிறது\n"
 
-#: src/rc_config.c:1613
+#: src/rc_config.c:1654
 #, c-format
 msgid "Invalid interp method %d in config, resetting to default\n"
 msgstr "கட்டமைப்பில் தவறான இடைச்செருகல் முறை %d, இயல்புநிலைக்கு மீட்டமைக்கிறது\n"
 
-#: src/rc_config.c:1621
+#: src/rc_config.c:1662
 #, c-format
 msgid "Invalid flow visualization mode %d in config, resetting to default\n"
 msgstr ""
 "கட்டமைப்பில் செல்லுபடியாகாத ஓட்டக் காட்சிப்பாட்டு முறை %d, இயல்புநிலைக்கு "
 "மீட்டமைக்கப்படுகிறது\n"
 
-#: src/rc_config.c:1786
+#: src/rc_config.c:1827
 #, c-format
 msgid "batch mode: skipping configuration save\n"
 msgstr "தொகுதி பயன்முறை: கட்டமைப்பு சேமிப்பைத் தவிர்க்கிறது\n"
 
-#: src/rc_config.c:1808
+#: src/rc_config.c:1849
 #, c-format
 msgid "cannot open xnec2c's config file %s: %s\n"
 msgstr "xnec2c இன் கட்டமைப்புக் கோப்பு %s ஐத் திறக்க முடியவில்லை: %s\n"
@@ -7546,7 +7384,7 @@ msgstr "பொது"
 msgid "Color"
 msgstr "நிறம்"
 
-#: src/settings/render_settings_common.c:142 src/sy_overrides.c:1093
+#: src/settings/render_settings_common.c:142 src/sy_overrides.c:1140
 #, c-format
 msgid "failed to load glade: %s\n"
 msgstr "glade ஐ ஏற்ற முடியவில்லை: %s\n"
@@ -7591,17 +7429,7 @@ msgstr "abort சிக்னல் பெறப்பட்டது, வெள
 msgid "termination request received, exiting\n"
 msgstr "நிறுத்தக் கோரிக்கை பெறப்பட்டது, வெளியேறுகிறது\n"
 
-#: src/signal_handler.c:55
-#, c-format
-msgid "not forked, ignoring SIGCHLD from pid %d\n"
-msgstr "fork செய்யப்படவில்லை, pid %d இலிருந்து SIGCHLD ஐப் புறக்கணிக்கிறது\n"
-
-#: src/signal_handler.c:63
-#, c-format
-msgid "child process pid %d exited\n"
-msgstr "சேய் செயல்முறை pid %d வெளியேறியது\n"
-
-#: src/signal_handler.c:72
+#: src/signal_handler.c:49
 #, c-format
 msgid "default exit with signal: %d\n"
 msgstr "சிக்னலுடன் இயல்பிருப்பு வெளியேற்றம்: %d\n"
@@ -7620,118 +7448,118 @@ msgstr "ஒருங்கிணைவு இல்லை"
 msgid "(further errors suppressed)\n"
 msgstr "(மேலும் பிழைகள் அடக்கப்பட்டுள்ளன)\n"
 
-#: src/sy_expr.c:583
+#: src/sy_expr.c:601
 msgid "Expression syntax error: unexpected character"
 msgstr "வெளிப்பாட்டு தொடரியல் பிழை: எதிர்பாராத எழுத்து"
 
-#: src/sy_expr.c:720
+#: src/sy_expr.c:738
 msgid "Expression parsing error: unexpected token"
 msgstr "வெளிப்பாட்டு பாகுபடுத்தல் பிழை: எதிர்பாராத டோக்கன்"
 
-#: src/sy_expr.c:732
+#: src/sy_expr.c:750
 msgid "Expression error: mismatched parentheses"
 msgstr "வெளிப்பாட்டுப் பிழை: பொருந்தாத அடைப்புக்குறிகள்"
 
-#: src/sy_expr.c:814
+#: src/sy_expr.c:832
 #, c-format
 msgid "Undefined symbol: %s"
 msgstr "வரையறுக்கப்படாத குறியீடு: %s"
 
-#: src/sy_expr.c:839 src/sy_expr.c:849
+#: src/sy_expr.c:857 src/sy_expr.c:867
 msgid "Expression error: missing operand"
 msgstr "வெளிப்பாட்டுப் பிழை: ஆபரண்ட் காணவில்லை"
 
-#: src/sy_expr.c:861
+#: src/sy_expr.c:879
 msgid "Unknown operator"
 msgstr "தெரியாத ஆபரேட்டர்"
 
-#: src/sy_expr.c:873
+#: src/sy_expr.c:891
 msgid "Division by zero"
 msgstr "பூஜ்ஜியத்தால் வகுத்தல்"
 
-#: src/sy_expr.c:896
+#: src/sy_expr.c:914
 #, c-format
 msgid "Unknown function: %s"
 msgstr "தெரியாத செயல்பாடு: %s"
 
-#: src/sy_expr.c:908 src/sy_expr.c:926 src/sy_expr.c:936
+#: src/sy_expr.c:926 src/sy_expr.c:944 src/sy_expr.c:954
 msgid "Function error: missing argument"
 msgstr "செயல்பாட்டுப் பிழை: மதிப்புரு காணவில்லை"
 
-#: src/sy_expr.c:953
+#: src/sy_expr.c:971
 msgid "Function error: invalid arity"
 msgstr "செயல்பாட்டுப் பிழை: தவறான ஆரிட்டி"
 
-#: src/sy_expr.c:967
+#: src/sy_expr.c:985
 msgid "Expression error: unexpected token type in RPN"
 msgstr "வெளிப்பாட்டுப் பிழை: RPN இல் எதிர்பாராத டோக்கன் வகை"
 
-#: src/sy_expr.c:975
+#: src/sy_expr.c:993
 msgid "Expression error: invalid result"
 msgstr "வெளிப்பாட்டுப் பிழை: தவறான முடிவு"
 
-#: src/sy_expr.c:1123
+#: src/sy_expr.c:1141
 msgid "Invalid arguments to sy_evaluate"
 msgstr "sy_evaluate க்கு தவறான மதிப்புருக்கள்"
 
-#: src/sy_expr.c:1246
+#: src/sy_expr.c:1264
 #, c-format
 msgid "malformed line (no colon): %s"
 msgstr "சிதைந்த வரி (முக்காற்புள்ளி இல்லை): %s"
 
-#: src/sy_expr.c:1336
+#: src/sy_expr.c:1354
 #, c-format
 msgid "Loaded %d symbol overrides from %s\n"
 msgstr "%d குறியீடு மேலெழுதல்கள் %s இலிருந்து ஏற்றப்பட்டன\n"
 
-#: src/sy_expr.c:1453
+#: src/sy_expr.c:1471
 #, c-format
 msgid "cannot open %s for writing: %s\n"
 msgstr "எழுதுவதற்கு %s ஐத் திறக்க முடியவில்லை: %s\n"
 
-#: src/sy_expr.c:1475
+#: src/sy_expr.c:1493
 #, c-format
 msgid "Saved %d symbol overrides to %s\n"
 msgstr "%d குறியீடு மேலெழுதல்கள் %s க்கு சேமிக்கப்பட்டன\n"
 
-#: src/sy_overrides.c:772
+#: src/sy_overrides.c:819
 msgid "Symbol"
 msgstr "குறியீடு"
 
-#: src/sy_overrides.c:772
+#: src/sy_overrides.c:819
 msgid "Override"
 msgstr "மேலெழுதல்"
 
-#: src/sy_overrides.c:772
+#: src/sy_overrides.c:819
 msgid "Opt"
 msgstr "உகப்பாக்கம்"
 
-#: src/sy_overrides.c:772
+#: src/sy_overrides.c:819
 msgid "Min"
 msgstr "குறைந்தபட்சம்"
 
-#: src/sy_overrides.c:772
+#: src/sy_overrides.c:819
 msgid "Max"
 msgstr "அதிகபட்சம்"
 
-#: src/sy_overrides.c:772
+#: src/sy_overrides.c:819
 msgid "Expression"
 msgstr "கோவை"
 
-#: src/sy_overrides.c:1107
+#: src/sy_overrides.c:1154
 #, c-format
 msgid "failed to get widgets from glade\n"
 msgstr "glade இலிருந்து விட்ஜெட்டுகளைப் பெற முடியவில்லை\n"
 
-#: src/sy_overrides.c:1223
+#: src/sy_overrides.c:1272
 msgid "Input Symbols"
 msgstr "உள்ளீட்டுக் குறியீடுகள்"
 
-#: src/sy_overrides.c:1240
+#: src/sy_overrides.c:1289
 msgid "Calculated Symbols"
 msgstr "கணக்கிடப்பட்ட குறியீடுகள்"
 
-#: src/sy_overrides.c:1486
+#: src/sy_overrides.c:1534
 msgid ""
 "Controls whether this parameter overrides the NEC model value.\n"
 "Uncheck Opt to control independently."
@@ -7775,7 +7603,7 @@ msgstr "theme '%s' கிடைக்கவில்லை, பழையதை�
 msgid "width '%s' invalid, keeping current value\n"
 msgstr "width '%s' தவறானது, தற்போதைய மதிப்பைத் தக்கவைக்கிறது\n"
 
-#: src/utils.c:261 src/utils.c:266
+#: src/utils.c:300 src/utils.c:305
 #, c-format
 msgid ""
 "\n"
@@ -7788,39 +7616,34 @@ msgstr ""
 "%s\n"
 "\n"
 
-#: src/utils.c:411 src/utils.c:413
+#: src/utils.c:452 src/utils.c:454
 #, c-format
 msgid "Stop during freq loop, deadlock prevented: %s\n"
 msgstr "அதிர்வெண் சுழற்சியின் போது நிறுத்தம், டெட்லாக் தடுக்கப்பட்டது: %s\n"
 
-#: src/utils.c:639
+#: src/utils.c:744
 #, c-format
 msgid "applying an OpenMP budget of %d threads\n"
 msgstr "%d த்ரெட்களின் OpenMP வரம்பு பயன்படுத்தப்படுகிறது\n"
 
-#: src/utils.c:654
+#: src/utils.c:759
 #, c-format
 msgid "%s[%d]: %f seconds\n"
 msgstr "%s[%d]: %f விநாடிகள்\n"
 
-#: src/utils.c:679
-#, c-format
-msgid "xnec2c[%d]: %s: Failed to open file: %s\n"
-msgstr "xnec2c[%d]: %s: கோப்பைத் திறக்க முடியவில்லை: %s\n"
-
-#: src/utils.c:1045
+#: src/utils.c:1224
 #, c-format
 msgid "  Backtrace:\n"
 msgstr "  பின்தடம்:\n"
 
 # xnec2c-exempt: symbol
-#: src/utils.c:1047
+#: src/utils.c:1226
 #, c-format
 msgid "    %d. %s\n"
 msgstr ""
 
 # xnec2c-exempt: symbol
-#: src/utils.c:1074
+#: src/utils.c:1253
 #, c-format
 msgid "%s:\n"
 msgstr ""
@@ -7895,117 +7718,117 @@ msgstr ""
 msgid "Ground_Parameters():Error in ground parameters"
 msgstr "Ground_Parameters(): தரை அளவுருக்களில் பிழை"
 
-#: src/xnec2c.c:746
+#: src/xnec2c.c:793
 #, c-format
 msgid "%.6f MHz: %f seconds. (%s)\n"
 msgstr "%.6f MHz: %f விநாடிகள். (%s)\n"
 
-#: src/xnec2c.c:1077
+#: src/xnec2c.c:1124
 #, c-format
 msgid ""
 "step %d raced: dispatched %.6f MHz, current %.6f MHz; will recalculate\n"
 msgstr ""
 "படி %d பந்தயமிட்டது: %.6f MHz அனுப்பப்பட்டது, தற்போதைய %.6f MHz; மீண்டும் கணக்கிடும்\n"
 
-#: src/xnec2c.c:1205
+#: src/xnec2c.c:1283
 #, c-format
 msgid "child %d has invalid pipe fd during forked collect\n"
 msgstr "சேய் %d க்கு fork செய்யப்பட்ட சேகரிப்பின் போது தவறான pipe fd உள்ளது\n"
 
-#: src/xnec2c.c:1258
+#: src/xnec2c.c:1331
 #, c-format
 msgid "Failed to read data from forked child\n"
 msgstr "fork செய்யப்பட்ட சேயிடமிருந்து தரவைப் படிக்க முடியவில்லை\n"
 
-#: src/xnec2c.c:1532
+#: src/xnec2c.c:1600
 #, c-format
 msgid "nearest step %g MHz differs from requested %g MHz\n"
 msgstr "அருகிலுள்ள படி %g MHz கோரப்பட்ட %g MHz இலிருந்து வேறுபடுகிறது\n"
 
-#: src/xnec2c.c:1536
+#: src/xnec2c.c:1604
 #, c-format
 msgid "post-sweep frequency set to %.4f MHz (VSWR %.2f)\n"
 msgstr "சுழற்சிக்குப் பிந்தைய அதிர்வெண் %.4f MHz ஆக அமைக்கப்பட்டது (VSWR %.2f)\n"
 
-#: src/xnec2c.c:1574
+#: src/xnec2c.c:1642
 #, c-format
 msgid "Frequency loop elapsed time: %f seconds. (%s)\n"
 msgstr "அதிர்வெண் சுழற்சி கடந்த நேரம்: %f விநாடிகள். (%s)\n"
 
-#: src/xnec2c.c:1619
+#: src/xnec2c.c:1687
 #, c-format
 msgid "batch canvas %d drew no frame at %dx%d\n"
 msgstr "தொகுதி பயன்முறை கேன்வாஸ் %d %dx%d இல் எந்தப் பிரேமையும் வரையவில்லை\n"
 
-#: src/xnec2c.c:1748
+#: src/xnec2c.c:1816
 #, c-format
 msgid "radiation pattern PNG capture: no computed step for %s\n"
 msgstr "கதிர்வீச்சு வடிவம் PNG பிடிப்பு: %s க்கு கணக்கிடப்பட்ட படி இல்லை\n"
 
-#: src/xnec2c.c:1819
+#: src/xnec2c.c:1887
 #, c-format
 msgid "radiation pattern PNG capture failed for %s\n"
 msgstr "%s க்கு கதிர்வீச்சு வடிவம் PNG பிடிப்பு தோல்வியடைந்தது\n"
 
-#: src/xnec2c.c:1825
+#: src/xnec2c.c:1893
 #, c-format
 msgid "radiation pattern PNG save failed for %s: %s\n"
 msgstr "கதிர்வீச்சு வடிவம் PNG சேமிப்பு %s க்குத் தோல்வியடைந்தது: %s\n"
 
-#: src/xnec2c.c:1830
+#: src/xnec2c.c:1898
 #, c-format
 msgid "wrote radiation pattern PNG: %s\n"
 msgstr "கதிர்வீச்சு வடிவம் PNG எழுதப்பட்டது: %s\n"
 
-#: src/xnec2c.c:1867
+#: src/xnec2c.c:1935
 #, c-format
 msgid "multiple radiation pattern PNG formats require a .png filename: %s\n"
 msgstr "பல கதிர்வீச்சு வடிவம் PNG வடிவூட்டங்களுக்கு .png கோப்புப்பெயர் தேவை: %s\n"
 
-#: src/xnec2c.c:1924
+#: src/xnec2c.c:1992
 #, c-format
 msgid "--%s capture failed for %s\n"
 msgstr "--%s %s க்கான பிடிப்பு தோல்வியடைந்தது\n"
 
-#: src/xnec2c.c:1928
+#: src/xnec2c.c:1996
 #, c-format
 msgid "--%s save failed for %s: %s\n"
 msgstr "--%s %s க்கான சேமிப்பு தோல்வியடைந்தது: %s\n"
 
-#: src/xnec2c.c:1933
+#: src/xnec2c.c:2001
 #, c-format
 msgid "--%s wrote %s\n"
 msgstr "--%s %s எழுதப்பட்டது\n"
 
-#: src/xnec2c.c:1974
+#: src/xnec2c.c:2042
 #, c-format
 msgid "--write-rdpat-png requires --batch\n"
 msgstr "--write-rdpat-png க்கு --batch தேவை\n"
 
-#: src/xnec2c.c:1983
+#: src/xnec2c.c:2051
 #, c-format
 msgid "--%s requires --batch\n"
 msgstr "--%s க்கு --batch தேவை\n"
 
-#: src/xnec2c.c:2063
+#: src/xnec2c.c:2131
 #, c-format
 msgid "sweep runs %d workers of %d threads each\n"
 msgstr "ஸ்வீப் தலா %d த்ரெட்களுடன் %d பணியாளர்களை இயக்குகிறது\n"
 
-#: src/xnec2c.c:2355
+#: src/xnec2c.c:2425
 #, c-format
 msgid "failed to start Frequency_Loop_Thread\n"
 msgstr "Frequency_Loop_Thread ஐத் தொடங்க முடியவில்லை\n"
 
-#: src/xnec2c.c:2534
+#: src/xnec2c.c:2605
 msgid "Frequency Sweep"
 msgstr "அதிர்வெண் ஸ்வீப்"
 
-#: src/xnec2c.c:2535
+#: src/xnec2c.c:2606
 msgid "Recalculate the frequency sweep?"
 msgstr "அதிர்வெண் ஸ்வீப்பை மீண்டும் கணிக்க விரும்புகிறீர்களா?"
 
-#: src/xnec2c.c:2536
+#: src/xnec2c.c:2607
 #, c-format
 msgid ""
 "The sweep is calculated in full.  Running it again discards every calculated "

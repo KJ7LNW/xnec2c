@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xnec2c 4.4.18\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 13:19-0800\n"
+"POT-Creation-Date: 2026-12-07 10:57-0800\n"
 "PO-Revision-Date: 2025-12-28 20:37-0800\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 # xnec2c-exempt: name
-#: files/xnec2c.desktop.in:3 resources/xnec2c.glade:1784
+#: files/xnec2c.desktop.in:3 resources/xnec2c.glade:1746
 msgid "xnec2c"
 msgstr ""
 
@@ -59,16 +59,16 @@ msgstr "Vasenkätinen"
 msgid "Animated"
 msgstr "Animoitu"
 
-#: resources/animate.glade:114 resources/xnec2c.glade:11119
+#: resources/animate.glade:114 resources/xnec2c.glade:11114
 msgid "_Reference Phase"
 msgstr "R_eferenssivaihe"
 
-#: resources/animate.glade:125 resources/xnec2c.glade:11130
+#: resources/animate.glade:125 resources/xnec2c.glade:11125
 msgid "_LIC Texture"
 msgstr "_LIC-tekstuuri"
 
-#: resources/animate.glade:136 resources/xnec2c.glade:11141
-#: resources/xnec2c.glade:12333
+#: resources/animate.glade:136 resources/xnec2c.glade:11136
+#: resources/xnec2c.glade:12395
 msgid "_Wireframe"
 msgstr "_Rautalankamalli"
 
@@ -77,11 +77,11 @@ msgstr "_Rautalankamalli"
 msgid "Static"
 msgstr "Staattinen"
 
-#: resources/animate.glade:161 resources/xnec2c.glade:11166
+#: resources/animate.glade:161 resources/xnec2c.glade:11161
 msgid "Polarization _Axis"
 msgstr "Polarisaatio_akseli"
 
-#: resources/animate.glade:172 resources/xnec2c.glade:11177
+#: resources/animate.glade:172 resources/xnec2c.glade:11172
 msgid "Peak _Magnitude"
 msgstr "_Huippusuuruus"
 
@@ -145,7 +145,7 @@ msgstr "Ei mitään (geometria)"
 msgid "Show the bare structure geometry with no quantity coloring."
 msgstr "Näytä pelkkä rakenteen geometria ilman suureväritystä."
 
-#: resources/animate.glade:498 resources/xnec2c.glade:11284
+#: resources/animate.glade:498 resources/xnec2c.glade:11279
 msgid "Currents"
 msgstr "Virrat"
 
@@ -153,7 +153,7 @@ msgstr "Virrat"
 msgid "Animate current magnitude and direction along the wires."
 msgstr "Animoi virran suuruus ja suunta johtimia pitkin."
 
-#: resources/animate.glade:515 resources/xnec2c.glade:11299
+#: resources/animate.glade:515 resources/xnec2c.glade:11294
 msgid "Charges"
 msgstr "Varaukset"
 
@@ -303,7 +303,7 @@ msgid "Off"
 msgstr "Pois"
 
 # xnec2c-exempt: symbol
-#: resources/settings/cairo_settings.glade:84 resources/xnec2c.glade:3690
+#: resources/settings/cairo_settings.glade:84 resources/xnec2c.glade:3652
 msgid "8"
 msgstr ""
 
@@ -540,8 +540,8 @@ msgstr ""
 "yksityiskohta leikkautuu alimpaan väriin."
 
 # xnec2c-exempt: notation
-#: resources/settings/color_settings.glade:285 resources/xnec2c.glade:11757
-#: resources/xnec2c.glade:13114
+#: resources/settings/color_settings.glade:285 resources/xnec2c.glade:11819
+#: resources/xnec2c.glade:13176
 msgid "dB"
 msgstr ""
 
@@ -842,7 +842,7 @@ msgid "Radiation Pattern"
 msgstr "Säteilykuvio"
 
 #: resources/settings/opengl_settings.glade:289
-#: resources/settings/opengl_settings.glade:363 resources/xnec2c.glade:7384
+#: resources/settings/opengl_settings.glade:363 resources/xnec2c.glade:7379
 msgid "Surface"
 msgstr "Pinta"
 
@@ -912,7 +912,7 @@ msgid "Rendering Settings"
 msgstr "Renderöintiasetukset"
 
 #: resources/settings/render_settings.glade:282
-#: resources/sy_overrides.glade:744 src/opt_ui_formula.c:747
+#: resources/sy_overrides.glade:744 src/opt_ui_formula.c:796
 msgid "_Close"
 msgstr "_Sulje"
 
@@ -920,8 +920,8 @@ msgstr "_Sulje"
 msgid "Symbol Overrides"
 msgstr "Symbolien ohitukset"
 
-#: resources/sy_overrides.glade:82 src/opt_ui_session.c:132
-#: src/opt_ui_session.c:165 src/opt_ui_session.c:195 src/opt_ui_session.c:296
+#: resources/sy_overrides.glade:82 src/opt_ui_session.c:137
+#: src/opt_ui_session.c:170 src/opt_ui_session.c:200 src/opt_ui_session.c:301
 msgid "Optimization"
 msgstr "Optimointi"
 
@@ -1019,11 +1019,11 @@ msgstr ""
 "Käytä muutokset automaattisesti ja lataa malli uudelleen 300 ms:n viiveen "
 "jälkeen"
 
-#: resources/sy_overrides.glade:714 src/geom_edit.c:2848
+#: resources/sy_overrides.glade:714 src/geom_edit.c:3496
 msgid "_Apply"
 msgstr "_Käytä"
 
-#: resources/sy_overrides.glade:729 src/geom_edit.c:2847
+#: resources/sy_overrides.glade:729 src/geom_edit.c:3495
 msgid "_Cancel"
 msgstr "_Peruuta"
 
@@ -1074,22 +1074,22 @@ msgstr "Suomennos: xnec2c-käännöstiimi"
 msgid "Arc Element (GA card)"
 msgstr "Kaarielementti (GA-kortti)"
 
-#: resources/xnec2c.glade:134 resources/xnec2c.glade:1169
-#: resources/xnec2c.glade:3596 resources/xnec2c.glade:14831 src/cmnd_edit.c:489
+#: resources/xnec2c.glade:134 resources/xnec2c.glade:1131
+#: resources/xnec2c.glade:3558 resources/xnec2c.glade:14893 src/cmnd_edit.c:579
 msgid "Tag Number"
 msgstr "Tunnistenumero"
 
-#: resources/xnec2c.glade:147 resources/xnec2c.glade:14926
+#: resources/xnec2c.glade:147 resources/xnec2c.glade:14988
 msgid "No. Segments"
 msgstr "Segmenttien lkm"
 
-#: resources/xnec2c.glade:160 resources/xnec2c.glade:3622
-#: resources/xnec2c.glade:15022
+#: resources/xnec2c.glade:160 resources/xnec2c.glade:3584
+#: resources/xnec2c.glade:15084
 msgid "Segs % lambda"
 msgstr "Segm. % lambda"
 
-#: resources/xnec2c.glade:173 resources/xnec2c.glade:3635
-#: resources/xnec2c.glade:15118
+#: resources/xnec2c.glade:173 resources/xnec2c.glade:3597
+#: resources/xnec2c.glade:15180
 msgid "Wire Diameter"
 msgstr "Langan halkaisija"
 
@@ -1105,8 +1105,8 @@ msgstr "Pään 1 kulma"
 msgid "End 2 Angle"
 msgstr "Pään 2 kulma"
 
-#: resources/xnec2c.glade:300 resources/xnec2c.glade:3832
-#: resources/xnec2c.glade:15183 src/cmnd_edit.c:2025
+#: resources/xnec2c.glade:300 resources/xnec2c.glade:3794
+#: resources/xnec2c.glade:15245 src/cmnd_edit.c:2393
 msgid "Conductivity S/m"
 msgstr "Johtavuus S/m"
 
@@ -1115,16 +1115,16 @@ msgid "Wire Arc Data"
 msgstr "Johdinkaaren tiedot"
 
 #: resources/xnec2c.glade:460 resources/xnec2c.glade:696
-#: resources/xnec2c.glade:1496 resources/xnec2c.glade:1719
-#: resources/xnec2c.glade:2177 resources/xnec2c.glade:2369
-#: resources/xnec2c.glade:2680 resources/xnec2c.glade:3366
-#: resources/xnec2c.glade:4166 resources/xnec2c.glade:4365
-#: resources/xnec2c.glade:4526 resources/xnec2c.glade:5058
-#: resources/xnec2c.glade:5694 resources/xnec2c.glade:7138
-#: resources/xnec2c.glade:8045 resources/xnec2c.glade:9051
-#: resources/xnec2c.glade:9331 resources/xnec2c.glade:13524
-#: resources/xnec2c.glade:14037 resources/xnec2c.glade:14636
-#: resources/xnec2c.glade:15472 resources/xnec2c.glade:15672
+#: resources/xnec2c.glade:1458 resources/xnec2c.glade:1681
+#: resources/xnec2c.glade:2139 resources/xnec2c.glade:2331
+#: resources/xnec2c.glade:2642 resources/xnec2c.glade:3328
+#: resources/xnec2c.glade:4128 resources/xnec2c.glade:4327
+#: resources/xnec2c.glade:4488 resources/xnec2c.glade:5020
+#: resources/xnec2c.glade:5656 resources/xnec2c.glade:7133
+#: resources/xnec2c.glade:8040 resources/xnec2c.glade:9046
+#: resources/xnec2c.glade:9326 resources/xnec2c.glade:13586
+#: resources/xnec2c.glade:14099 resources/xnec2c.glade:14698
+#: resources/xnec2c.glade:15534 resources/xnec2c.glade:15734
 msgid "Delete Card"
 msgstr "Poista kortti"
 
@@ -1132,7 +1132,7 @@ msgstr "Poista kortti"
 msgid "Cylindrical Structure (GR card)"
 msgstr "Sylinterirakenne (GR-kortti)"
 
-#: resources/xnec2c.glade:568 resources/xnec2c.glade:9231
+#: resources/xnec2c.glade:568 resources/xnec2c.glade:9226
 msgid "Tag Number Increment"
 msgstr "Tunnistenumeron lisäys"
 
@@ -1148,634 +1148,644 @@ msgstr "Lieriörakenne"
 msgid "Xnec2c Error"
 msgstr "Xnec2c-virhe"
 
-#: resources/xnec2c.glade:869
+#: resources/xnec2c.glade:833
 msgid "Error"
 msgstr "Virhe"
 
-#: resources/xnec2c.glade:948
+#: resources/xnec2c.glade:910
 msgid "Excitation Command (EX Card)"
 msgstr "Herätekäsky (EX-kortti)"
 
-#: resources/xnec2c.glade:974
+#: resources/xnec2c.glade:936
 msgid "Incident LH Wave"
 msgstr "Saapuva vasenkätinen aalto"
 
-#: resources/xnec2c.glade:990
+#: resources/xnec2c.glade:952
 msgid "Incident Linear Wave "
 msgstr "Saapuva lineaarinen aalto "
 
-#: resources/xnec2c.glade:1006
+#: resources/xnec2c.glade:968
 msgid "Current Source"
 msgstr "Virtalähde"
 
-#: resources/xnec2c.glade:1022
+#: resources/xnec2c.glade:984
 msgid "Incident RH Wave"
 msgstr "Saapuva oikeakätinen aalto"
 
-#: resources/xnec2c.glade:1038
+#: resources/xnec2c.glade:1000
 msgid "Current Slope Discontinuity"
 msgstr "Virran kaltevuuden epäjatkuvuus"
 
-#: resources/xnec2c.glade:1054
+#: resources/xnec2c.glade:1016
 msgid "Voltage Source"
 msgstr "Jännitelähde"
 
-#: resources/xnec2c.glade:1076
+#: resources/xnec2c.glade:1038
 msgid "Excitation Type"
 msgstr "Herätteen tyyppi"
 
-#: resources/xnec2c.glade:1101
+#: resources/xnec2c.glade:1063
 msgid "Maximum Admittance Matrix Asymmetry"
 msgstr "Admittanssimatriisin suurin epäsymmetria"
 
-#: resources/xnec2c.glade:1117
+#: resources/xnec2c.glade:1079
 msgid "Impedance of Source Segment"
 msgstr "Lähdesegmentin impedanssi"
 
-#: resources/xnec2c.glade:1139
+#: resources/xnec2c.glade:1101
 msgid "Print Control"
 msgstr "Tulostuksen hallinta"
 
-#: resources/xnec2c.glade:1182 src/cmnd_edit.c:490
+#: resources/xnec2c.glade:1144 src/cmnd_edit.c:580
 msgid "Segment Number"
 msgstr "Segmenttinumero"
 
-#: resources/xnec2c.glade:1231
+#: resources/xnec2c.glade:1193
 msgid "Voltage - Real Part"
 msgstr "Jännite - Reaaliosa"
 
-#: resources/xnec2c.glade:1244
+#: resources/xnec2c.glade:1206
 msgid "Voltage - Imaginary Part"
 msgstr "Jännite - Imaginaariosa"
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:1257
+#: resources/xnec2c.glade:1219
 msgid "Eta"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:1327
+#: resources/xnec2c.glade:1289
 msgid "Theta"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:1340
+#: resources/xnec2c.glade:1302
 msgid "Phi"
 msgstr ""
 
-#: resources/xnec2c.glade:1353
+#: resources/xnec2c.glade:1315
 msgid "Ratio"
 msgstr "Suhde"
 
-#: resources/xnec2c.glade:1434
+#: resources/xnec2c.glade:1396
 msgid "Excitation Parameters"
 msgstr "Heräteparametrit"
 
-#: resources/xnec2c.glade:1561
+#: resources/xnec2c.glade:1523
 msgid "Execute Command (XQ Card)"
 msgstr "Suorituskäsky (XQ-kortti)"
 
-#: resources/xnec2c.glade:1588
+#: resources/xnec2c.glade:1550
 msgid "No Pattern Cuts"
 msgstr "Ei kuvioleikkauksia"
 
-#: resources/xnec2c.glade:1604
+#: resources/xnec2c.glade:1566
 msgid "Pattern in XZ Plane"
 msgstr "Kuvio XZ-tasossa"
 
-#: resources/xnec2c.glade:1620
+#: resources/xnec2c.glade:1582
 msgid "Pattern in YZ Plane"
 msgstr "Kuvio YZ-tasossa"
 
-#: resources/xnec2c.glade:1636
+#: resources/xnec2c.glade:1598
 msgid "Both XZ/YZ Patterns"
 msgstr "Molemmat XZ/YZ-kuviot"
 
-#: resources/xnec2c.glade:1658
+#: resources/xnec2c.glade:1620
 msgid "Execute Command"
 msgstr "Suorituskäsky"
 
-#: resources/xnec2c.glade:1889
+#: resources/xnec2c.glade:1851
 msgid "Frequency Command (FR Card)"
 msgstr "Taajuuskäsky (FR-kortti)"
 
-#: resources/xnec2c.glade:1914
+#: resources/xnec2c.glade:1876
 msgid "Additive Stepping"
 msgstr "Additiivinen askelnus"
 
-#: resources/xnec2c.glade:1931
+#: resources/xnec2c.glade:1893
 msgid "Multiplicative Stepping"
 msgstr "Multiplikatiivinen askelnus"
 
-#: resources/xnec2c.glade:1954
+#: resources/xnec2c.glade:1916
 msgid "Frequency Stepping"
 msgstr "Taajuusaskelnus"
 
-#: resources/xnec2c.glade:1984
+#: resources/xnec2c.glade:1946
 msgid "No. Frequency Points"
 msgstr "Taajuuspisteiden lkm."
 
-#: resources/xnec2c.glade:2015
+#: resources/xnec2c.glade:1977
 msgid "Start Frequency (MHz)"
 msgstr "Alkutaajuus (MHz)"
 
-#: resources/xnec2c.glade:2047
+#: resources/xnec2c.glade:2009
 msgid "Frequency Step (MHz)"
 msgstr "Taajuusaskel (MHz)"
 
-#: resources/xnec2c.glade:2080
+#: resources/xnec2c.glade:2042
 msgid "End Frequency (MHz)"
 msgstr "Lopputaajuus (MHz)"
 
-#: resources/xnec2c.glade:2116
+#: resources/xnec2c.glade:2078
 msgid "Frequency Stepping Parameters"
 msgstr "Taajuusaskelluksen parametrit"
 
-#: resources/xnec2c.glade:2242
+#: resources/xnec2c.glade:2204
 msgid "Geometry End (GE Card)"
 msgstr "Geometrian loppu (GE-kortti)"
 
-#: resources/xnec2c.glade:2267
+#: resources/xnec2c.glade:2229
 msgid "No Ground, Free Space condition"
 msgstr "Ei maatasoa, vapaan tilan ehto"
 
-#: resources/xnec2c.glade:2284
+#: resources/xnec2c.glade:2246
 msgid "Ground present, Structure reflection"
 msgstr "Maataso, rakenteen heijastus"
 
-#: resources/xnec2c.glade:2301
+#: resources/xnec2c.glade:2263
 msgid "Ground present, no Structure reflection"
 msgstr "Maataso, ei rakenteen heijastusta"
 
-#: resources/xnec2c.glade:2324
+#: resources/xnec2c.glade:2286
 msgid "Ground Plane type"
 msgstr "Maatason tyyppi"
 
-#: resources/xnec2c.glade:2458
+#: resources/xnec2c.glade:2420
 msgid "Ground Parameters (GD Card)"
 msgstr "Maaparametrit (GD-kortti)"
 
-#: resources/xnec2c.glade:2487 resources/xnec2c.glade:2956
-#: resources/xnec2c.glade:3042
+#: resources/xnec2c.glade:2449 resources/xnec2c.glade:2918
+#: resources/xnec2c.glade:3004
 msgid "Relative Dielectric Const."
 msgstr "Suhteellinen permittiivisyys"
 
-#: resources/xnec2c.glade:2519 resources/xnec2c.glade:3075
+#: resources/xnec2c.glade:2481 resources/xnec2c.glade:3037
 msgid "Distance to 2nd Medium"
 msgstr "Etäisyys 2. väliaineeseen"
 
-#: resources/xnec2c.glade:2551 resources/xnec2c.glade:2988
-#: resources/xnec2c.glade:3107
+#: resources/xnec2c.glade:2513 resources/xnec2c.glade:2950
+#: resources/xnec2c.glade:3069
 msgid "Ground Conductivity S/m"
 msgstr "Maan johtavuus S/m"
 
-#: resources/xnec2c.glade:2583 resources/xnec2c.glade:3139
+#: resources/xnec2c.glade:2545 resources/xnec2c.glade:3101
 msgid "Dist. below 1st Medium"
 msgstr "Etäisyys 1. väliaineen alapuolella"
 
-#: resources/xnec2c.glade:2619 resources/xnec2c.glade:3175
+#: resources/xnec2c.glade:2581 resources/xnec2c.glade:3137
 msgid "2nd Medium Parameters"
 msgstr "2. väliaineen parametrit"
 
-#: resources/xnec2c.glade:2800
+#: resources/xnec2c.glade:2762
 msgid "Ground Parameters (GN & GD Cards)"
 msgstr "Maaparametrit (GN- ja GD-kortit)"
 
-#: resources/xnec2c.glade:2827
+#: resources/xnec2c.glade:2789
 msgid "Perfect Ground"
 msgstr "Ideaalinen maataso"
 
 # xnec2c-exempt: name
-#: resources/xnec2c.glade:2843
+#: resources/xnec2c.glade:2805
 msgid "Sommerfeld/Norton"
 msgstr ""
 
-#: resources/xnec2c.glade:2859
+#: resources/xnec2c.glade:2821
 msgid "Radial Ground Screen"
 msgstr "Säteittäinen maaverkko"
 
-#: resources/xnec2c.glade:2874
+#: resources/xnec2c.glade:2836
 msgid "Reflection Coeff. Approx"
 msgstr "Heijastuskertoimen approksimaatio"
 
-#: resources/xnec2c.glade:2890
+#: resources/xnec2c.glade:2852
 msgid "Nullify Previous Params"
 msgstr "Nollaa aiemmat parametrit"
 
-#: resources/xnec2c.glade:2906
+#: resources/xnec2c.glade:2868
 msgid "Second Medium (Cliff)"
 msgstr "Toinen väliaine (jyrkänne)"
 
-#: resources/xnec2c.glade:2927
+#: resources/xnec2c.glade:2889
 msgid "Ground Type"
 msgstr "Maatason tyyppi"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:3055
+#: resources/xnec2c.glade:3017
 msgid "0.00000"
 msgstr ""
 
-#: resources/xnec2c.glade:3206
+#: resources/xnec2c.glade:3168
 msgid "Number of Radials"
 msgstr "Radiaalien lukumäärä"
 
-#: resources/xnec2c.glade:3219
+#: resources/xnec2c.glade:3181
 msgid "Radial Screen Radius"
 msgstr "Säteittäisverkon säde"
 
-#: resources/xnec2c.glade:3269
+#: resources/xnec2c.glade:3231
 msgid "Radial Wire Diameter"
 msgstr "Radiaalijohdon halkaisija"
 
-#: resources/xnec2c.glade:3305
+#: resources/xnec2c.glade:3267
 msgid "Radial Screen Parameters"
 msgstr "Säteittäisverkon parametrit"
 
-#: resources/xnec2c.glade:3505
+#: resources/xnec2c.glade:3467
 msgid "Helical Element (GA card)"
 msgstr "Kierukkaelementti (GA-kortti)"
 
-#: resources/xnec2c.glade:3530
+#: resources/xnec2c.glade:3492
 msgid "Right Hand Helix"
 msgstr "Oikeakätinen kierukka"
 
-#: resources/xnec2c.glade:3546
+#: resources/xnec2c.glade:3508
 msgid "Left Hand Helix"
 msgstr "Vasenkätinen kierukka"
 
-#: resources/xnec2c.glade:3562
+#: resources/xnec2c.glade:3524
 msgid "Right Hand Spiral"
 msgstr "Oikeakätinen spiraali"
 
-#: resources/xnec2c.glade:3578
+#: resources/xnec2c.glade:3540
 msgid "Left Hand Spiral"
 msgstr "Vasenkätinen spiraali"
 
-#: resources/xnec2c.glade:3609
+#: resources/xnec2c.glade:3571
 msgid "Segments/Turn"
 msgstr "Segmenttiä/kierros"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:3648
+#: resources/xnec2c.glade:3610
 msgid "0.0100"
 msgstr ""
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:3669
+#: resources/xnec2c.glade:3631
 msgid "5.00"
 msgstr ""
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:3710 resources/xnec2c.glade:11790
-#: resources/xnec2c.glade:12990
+#: resources/xnec2c.glade:3672 resources/xnec2c.glade:11852
+#: resources/xnec2c.glade:13052
 msgid "1"
 msgstr ""
 
-#: resources/xnec2c.glade:3730
+#: resources/xnec2c.glade:3692
 msgid "Number of Turns"
 msgstr "Kierrosten lukumäärä"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:3743
+#: resources/xnec2c.glade:3705
 msgid "8.0000"
 msgstr ""
 
-#: resources/xnec2c.glade:3764
+#: resources/xnec2c.glade:3726
 msgid "Helix Length (HL)"
 msgstr "Kierukan pituus (HL)"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:3777
+#: resources/xnec2c.glade:3739
 msgid "5.0000"
 msgstr ""
 
-#: resources/xnec2c.glade:3798
+#: resources/xnec2c.glade:3760
 msgid "Turns Spacing"
 msgstr "Kierrosväli"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:3811 resources/xnec2c.glade:3923
-#: resources/xnec2c.glade:3976 resources/xnec2c.glade:4029
-#: resources/xnec2c.glade:4077
+#: resources/xnec2c.glade:3773 resources/xnec2c.glade:3885
+#: resources/xnec2c.glade:3938 resources/xnec2c.glade:3991
+#: resources/xnec2c.glade:4039
 msgid "1.0000"
 msgstr ""
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:3845
+#: resources/xnec2c.glade:3807
 msgid "0.0000"
 msgstr ""
 
-#: resources/xnec2c.glade:3865
+#: resources/xnec2c.glade:3827
 msgid "Radius in X (A1)"
 msgstr "Säde X-suunnassa (A1)"
 
-#: resources/xnec2c.glade:3878
+#: resources/xnec2c.glade:3840
 msgid "Radius in Y (B1)"
 msgstr "Säde Y-suunnassa (B1)"
 
-#: resources/xnec2c.glade:3891
+#: resources/xnec2c.glade:3853
 msgid "Radius in X (A2)"
 msgstr "Säde X-suunnassa (A2)"
 
-#: resources/xnec2c.glade:3904
+#: resources/xnec2c.glade:3866
 msgid "Radius in Y (B2)"
 msgstr "Säde Y-suunnassa (B2)"
 
-#: resources/xnec2c.glade:4102
+#: resources/xnec2c.glade:4064
 msgid "GH Card"
 msgstr "GH-kortti"
 
-#: resources/xnec2c.glade:4239 resources/xnec2c.glade:15546
+#: resources/xnec2c.glade:4201 resources/xnec2c.glade:15608
 msgid "Interaction Approx Range (KH Card)"
 msgstr "Vuorovaikutuksen approksimaatioalue (KH-kortti)"
 
-#: resources/xnec2c.glade:4266
+#: resources/xnec2c.glade:4228
 msgid "Approximation Range (W/lengths)"
 msgstr "Approksimaatioalue (aallonpituudet)"
 
-#: resources/xnec2c.glade:4304
+#: resources/xnec2c.glade:4266
 msgid "Interaction Approximation Range"
 msgstr "Vuorovaikutuksen approksimaatioalue"
 
-#: resources/xnec2c.glade:4430
+#: resources/xnec2c.glade:4392
 msgid "Thin Wire Kernel (EK Card)"
 msgstr "Ohuen johdon ydin (EK-kortti)"
 
-#: resources/xnec2c.glade:4448
+#: resources/xnec2c.glade:4410
 msgid "Extended Thin Wire Kernel"
 msgstr "Laajennettu ohuen johdon ydin"
 
-#: resources/xnec2c.glade:4465
+#: resources/xnec2c.glade:4427
 msgid "Thin Wire Kernel"
 msgstr "Ohuen johdon ydin"
 
-#: resources/xnec2c.glade:4628
+#: resources/xnec2c.glade:4590
 msgid "Loading Command (LD Card)"
 msgstr "Kuormituskäsky (LD-kortti)"
 
-#: resources/xnec2c.glade:4654
+#: resources/xnec2c.glade:4616
 msgid "Short all Loads (Nulls previous Loading Cards)"
 msgstr "Oikosulje kaikki kuormat (nollaa aiemmat kuormituskortit)"
 
-#: resources/xnec2c.glade:4671
+#: resources/xnec2c.glade:4633
 msgid "Series, Lumped"
 msgstr "Sarja, keskitetty"
 
-#: resources/xnec2c.glade:4687
+#: resources/xnec2c.glade:4649
 msgid "Parallel, Distributed"
 msgstr "Rinnan, hajautettu"
 
-#: resources/xnec2c.glade:4703
+#: resources/xnec2c.glade:4665
 msgid "Parallel, Lumped"
 msgstr "Rinnan, keskitetty"
 
-#: resources/xnec2c.glade:4719
+#: resources/xnec2c.glade:4681
 msgid "Resistance & Reactance"
 msgstr "Resistanssi ja reaktanssi"
 
-#: resources/xnec2c.glade:4735
+#: resources/xnec2c.glade:4697
 msgid "Series, Distributed"
 msgstr "Sarja, hajautettu"
 
-#: resources/xnec2c.glade:4751
+#: resources/xnec2c.glade:4713
 msgid "Wire Conductivity"
 msgstr "Johdinmateriaalin johtavuus"
 
-#: resources/xnec2c.glade:4773
+#: resources/xnec2c.glade:4735
 msgid "Loading Type"
 msgstr "Kuormitustyyppi"
 
-#: resources/xnec2c.glade:4803
+#: resources/xnec2c.glade:4765
 msgid "Load Tag Number"
 msgstr "Kuorman tunnistenumero"
 
-#: resources/xnec2c.glade:4834
+#: resources/xnec2c.glade:4796
 msgid "Resistance"
 msgstr "Resistanssi"
 
-#: resources/xnec2c.glade:4866
+#: resources/xnec2c.glade:4828
 msgid "From Segment #"
 msgstr "Segmentistä #"
 
-#: resources/xnec2c.glade:4897
+#: resources/xnec2c.glade:4859
 msgid "Inductance"
 msgstr "Induktanssi"
 
-#: resources/xnec2c.glade:4929
+#: resources/xnec2c.glade:4891
 msgid "To Segment #"
 msgstr "Segmenttiin #"
 
-#: resources/xnec2c.glade:4960
+#: resources/xnec2c.glade:4922
 msgid "Capacitance"
 msgstr "Kapasitanssi"
 
-#: resources/xnec2c.glade:4996
+#: resources/xnec2c.glade:4958
 msgid "Loading Parameters"
 msgstr "Kuormitusparametrit"
 
-#: resources/xnec2c.glade:5211
+#: resources/xnec2c.glade:5173
 msgid "Near Fields Command (NE/NH Cards)"
 msgstr "Lähikenttäkomento (NE/NH-kortit)"
 
-#: resources/xnec2c.glade:5238
+#: resources/xnec2c.glade:5200
 msgid "Near Electric Field"
 msgstr "Lähisähkökenttä"
 
-#: resources/xnec2c.glade:5254
+#: resources/xnec2c.glade:5216
 msgid "Rectangular Co-ordinates"
 msgstr "Suorakulmaiset koordinaatit"
 
-#: resources/xnec2c.glade:5270
+#: resources/xnec2c.glade:5232
 msgid "Near Magnetic Field"
 msgstr "Lähimagnettikenttä"
 
-#: resources/xnec2c.glade:5285
+#: resources/xnec2c.glade:5247
 msgid "Spherical Co-ordinates"
 msgstr "Pallokoordinaatit"
 
-#: resources/xnec2c.glade:5313
+#: resources/xnec2c.glade:5275
 msgid "Field Type & Co-ordinates"
 msgstr "Kentän tyyppi ja koordinaatit"
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:5343
+#: resources/xnec2c.glade:5305
 msgid "NX"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:5374 resources/xnec2c.glade:11314
-#: resources/xnec2c.glade:12525
+#: resources/xnec2c.glade:5336 resources/xnec2c.glade:11309
+#: resources/xnec2c.glade:12587
 msgid "X"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:5406
+#: resources/xnec2c.glade:5368
 msgid "DX"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:5438
+#: resources/xnec2c.glade:5400
 msgid "NY"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:5469 resources/xnec2c.glade:11329
-#: resources/xnec2c.glade:12540
+#: resources/xnec2c.glade:5431 resources/xnec2c.glade:11324
+#: resources/xnec2c.glade:12602
 msgid "Y"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:5501
+#: resources/xnec2c.glade:5463
 msgid "DY"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:5533
+#: resources/xnec2c.glade:5495
 msgid "NZ"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:5564 resources/xnec2c.glade:11344
-#: resources/xnec2c.glade:12555
+#: resources/xnec2c.glade:5526 resources/xnec2c.glade:11339
+#: resources/xnec2c.glade:12617
 msgid "Z"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:5596
+#: resources/xnec2c.glade:5558
 msgid "DZ"
 msgstr ""
 
-#: resources/xnec2c.glade:5632
+#: resources/xnec2c.glade:5594
 msgid "Field Pattern Parameters"
 msgstr "Kenttäkuvion parametrit"
 
-#: resources/xnec2c.glade:5759
+#: resources/xnec2c.glade:5721
 msgid "Xnec2c: NEC2 Input File Editor"
 msgstr "Xnec2c: NEC2-syötetiedoston muokkain"
 
-#: resources/xnec2c.glade:5846
+#: resources/xnec2c.glade:5808
 msgid "Manage Cards"
 msgstr "Hallitse kortteja"
 
-#: resources/xnec2c.glade:5943
+#: resources/xnec2c.glade:5869
+msgid ""
+"Save each committed change to the deck file and reload the model from it.\n"
+"When unchecked, Save writes the deck file without reloading the model."
+msgstr ""
+"Tallentaa jokaisen vahvistetun muutoksen korttipakkatiedostoon ja lataa "
+"mallin siitä uudelleen.\n"
+"Kun valinta ei ole käytössä, Tallenna kirjoittaa korttipakkatiedoston "
+"lataamatta mallia uudelleen."
+
+#: resources/xnec2c.glade:5907
 msgid "File Save"
 msgstr "Tallenna tiedosto"
 
-#: resources/xnec2c.glade:6003 src/nec2_model.c:278
+#: resources/xnec2c.glade:5968 src/nec2_model.c:297
 msgid "Comments"
 msgstr "Kommentit"
 
-#: resources/xnec2c.glade:6030
+#: resources/xnec2c.glade:5995
 msgid "Wire"
 msgstr "Lanka"
 
-#: resources/xnec2c.glade:6044
+#: resources/xnec2c.glade:6009
 msgid "Arc"
 msgstr "Kaari"
 
-#: resources/xnec2c.glade:6058
+#: resources/xnec2c.glade:6023
 msgid "Helix"
 msgstr "Kierre"
 
 # xnec2c-exempt: loanword
-#: resources/xnec2c.glade:6072
+#: resources/xnec2c.glade:6037
 msgid "Patch"
 msgstr ""
 
-#: resources/xnec2c.glade:6086
+#: resources/xnec2c.glade:6051
 msgid "Cylinder"
 msgstr "Sylinteri"
 
-#: resources/xnec2c.glade:6100
+#: resources/xnec2c.glade:6065
 msgid "Move"
 msgstr "Siirrä"
 
-#: resources/xnec2c.glade:6114
+#: resources/xnec2c.glade:6079
 msgid "Reflect"
 msgstr "Peilaa"
 
-#: resources/xnec2c.glade:6128
+#: resources/xnec2c.glade:6093
 msgid "Scale"
 msgstr "Skaalaa"
 
-#: resources/xnec2c.glade:6142 resources/xnec2c.glade:6426
+#: resources/xnec2c.glade:6107 resources/xnec2c.glade:6392
 msgid "Add Var (SY)"
 msgstr "Lisää muuttuja (SY)"
 
-#: resources/xnec2c.glade:6162
+#: resources/xnec2c.glade:6127
 msgid "Edit Geometry Data"
 msgstr "Muokkaa geometriatietoja"
 
-#: resources/xnec2c.glade:6216
+#: resources/xnec2c.glade:6182
 msgid "Geometry"
 msgstr "Geometria"
 
-#: resources/xnec2c.glade:6243
+#: resources/xnec2c.glade:6209
 msgid "Excitation"
 msgstr "Herätys"
 
-#: resources/xnec2c.glade:6257
+#: resources/xnec2c.glade:6223
 msgid "Radiation"
 msgstr "Säteily"
 
-#: resources/xnec2c.glade:6271
+#: resources/xnec2c.glade:6237
 msgid "Frequency"
 msgstr "Taajuus"
 
-#: resources/xnec2c.glade:6285
+#: resources/xnec2c.glade:6251
 msgid "Near Fields"
 msgstr "Lähikentät"
 
-#: resources/xnec2c.glade:6299
+#: resources/xnec2c.glade:6265
 msgid "Ground (GN)"
 msgstr "Maa (GN)"
 
-#: resources/xnec2c.glade:6313
+#: resources/xnec2c.glade:6279
 msgid "Ground (GD)"
 msgstr "Maa (GD)"
 
-#: resources/xnec2c.glade:6327
+#: resources/xnec2c.glade:6293
 msgid "Loading"
 msgstr "Kuormitus"
 
-#: resources/xnec2c.glade:6341
+#: resources/xnec2c.glade:6307
 msgid "Kernel"
 msgstr "Ydin"
 
-#: resources/xnec2c.glade:6355
+#: resources/xnec2c.glade:6321
 msgid "Network"
 msgstr "Verkko"
 
-#: resources/xnec2c.glade:6369
+#: resources/xnec2c.glade:6335
 msgid "Interaction"
 msgstr "Vuorovaikutus"
 
-#: resources/xnec2c.glade:6383
+#: resources/xnec2c.glade:6349
 msgid "Transm. Line"
 msgstr "Siirtolinja"
 
-#: resources/xnec2c.glade:6398
+#: resources/xnec2c.glade:6364
 msgid "Execute"
 msgstr "Suorita"
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:6412
+#: resources/xnec2c.glade:6378
 msgid "Z₀"
 msgstr ""
 
-#: resources/xnec2c.glade:6446
+#: resources/xnec2c.glade:6412
 msgid "Edit Control Commands"
 msgstr "Muokkaa ohjauskomentoja"
 
-#: resources/xnec2c.glade:6500
+#: resources/xnec2c.glade:6467
 msgid "Commands"
 msgstr "Komennot"
 
-#: resources/xnec2c.glade:6519
+#: resources/xnec2c.glade:6514
 msgid "Unsaved Data"
 msgstr "Tallentamaton data"
 
-#: resources/xnec2c.glade:6595
+#: resources/xnec2c.glade:6590
 msgid ""
 "Unsaved data in NEC2 Editor.\n"
 "Save NEC2 Editor data first?\n"
@@ -1783,384 +1793,384 @@ msgstr ""
 "Tallentamatonta dataa NEC2-editorissa.\n"
 "Tallennetaanko NEC2-editorin data ensin?\n"
 
-#: resources/xnec2c.glade:6694
+#: resources/xnec2c.glade:6689
 msgid "Network Command (NT Card)"
 msgstr "Verkkokomento (NT-kortti)"
 
-#: resources/xnec2c.glade:6723
+#: resources/xnec2c.glade:6718
 msgid "Tag Number, Port 1  "
 msgstr "Tunnistenumero, portti 1  "
 
-#: resources/xnec2c.glade:6754
+#: resources/xnec2c.glade:6749
 msgid "Tag Number, Port 2  "
 msgstr "Tunnistenumero, portti 2  "
 
-#: resources/xnec2c.glade:6785
+#: resources/xnec2c.glade:6780
 msgid "Segment Num, Port 1"
 msgstr "Segmentin nro, portti 1"
 
-#: resources/xnec2c.glade:6816
+#: resources/xnec2c.glade:6811
 msgid "Segment Num, Port 2"
 msgstr "Segmentin nro, portti 2"
 
-#: resources/xnec2c.glade:6851 resources/xnec2c.glade:14332
+#: resources/xnec2c.glade:6846 resources/xnec2c.glade:14394
 msgid "Segment Identity"
 msgstr "Segmentin tunniste"
 
-#: resources/xnec2c.glade:6881
+#: resources/xnec2c.glade:6876
 msgid "Element 1,1 Real Part"
 msgstr "Elementti 1,1 reaaliosa"
 
-#: resources/xnec2c.glade:6913
+#: resources/xnec2c.glade:6908
 msgid "Element 1,2 Real Part"
 msgstr "Elementti 1,2 reaaliosa"
 
-#: resources/xnec2c.glade:6945
+#: resources/xnec2c.glade:6940
 msgid "Element 2,2 Real Part"
 msgstr "Elementti 2,2 reaaliosa"
 
-#: resources/xnec2c.glade:6977
+#: resources/xnec2c.glade:6972
 msgid "Element 1,1 Imag Part"
 msgstr "Elementti 1,1 imaginaariosa"
 
-#: resources/xnec2c.glade:7009
+#: resources/xnec2c.glade:7004
 msgid "Element 1,2 Imag Part"
 msgstr "Elementti 1,2 imaginaariosa"
 
-#: resources/xnec2c.glade:7041
+#: resources/xnec2c.glade:7036
 msgid "Element 2,2 Imag Part"
 msgstr "Elementti 2,2 imaginaariosa"
 
-#: resources/xnec2c.glade:7077
+#: resources/xnec2c.glade:7072
 msgid "Admittance Matrix Elements"
 msgstr "Admittanssimatriisin elementit"
 
-#: resources/xnec2c.glade:7292
+#: resources/xnec2c.glade:7287
 msgid "Patch Element (SP & SC Cards)"
 msgstr "Patch-elementti (SP- ja SC-kortit)"
 
-#: resources/xnec2c.glade:7316
+#: resources/xnec2c.glade:7311
 msgid "Arbitrary"
 msgstr "Vapaamuotoinen"
 
-#: resources/xnec2c.glade:7333
+#: resources/xnec2c.glade:7328
 msgid "Rectangle"
 msgstr "Suorakaide"
 
-#: resources/xnec2c.glade:7350
+#: resources/xnec2c.glade:7345
 msgid "Triangle"
 msgstr "Kolmio"
 
-#: resources/xnec2c.glade:7367
+#: resources/xnec2c.glade:7362
 msgid "Quadrilateral"
 msgstr "Nelikulmio"
 
-#: resources/xnec2c.glade:7407
+#: resources/xnec2c.glade:7402
 msgid "Patch Type"
 msgstr "Patch-tyyppi"
 
-#: resources/xnec2c.glade:7437
+#: resources/xnec2c.glade:7432
 msgid "Corners 1-2 sub-division (NX)"
 msgstr "Kulmien 1-2 jako (NX)"
 
-#: resources/xnec2c.glade:7468
+#: resources/xnec2c.glade:7463
 msgid "Corners 2-3 sub-division (NY)"
 msgstr "Kulmien 2-3 jako (NY)"
 
-#: resources/xnec2c.glade:7503
+#: resources/xnec2c.glade:7498
 msgid "Surface Sub-division"
 msgstr "Pinnan jako"
 
-#: resources/xnec2c.glade:7533 src/geom_edit.c:1151
+#: resources/xnec2c.glade:7528 src/geom_edit.c:1662
 msgid "Center - X"
 msgstr "Keskipiste - X"
 
-#: resources/xnec2c.glade:7565 src/geom_edit.c:1157
+#: resources/xnec2c.glade:7560 src/geom_edit.c:1668
 msgid "Normal - Elev."
 msgstr "Normaali - Korkeuskulma"
 
-#: resources/xnec2c.glade:7597 src/geom_edit.c:1153
+#: resources/xnec2c.glade:7592 src/geom_edit.c:1664
 msgid "Center - Y"
 msgstr "Keskipiste - Y"
 
-#: resources/xnec2c.glade:7629 src/geom_edit.c:1159
+#: resources/xnec2c.glade:7624 src/geom_edit.c:1670
 msgid "Normal - Azim."
 msgstr "Normaali - Atsimuutti"
 
-#: resources/xnec2c.glade:7661 src/geom_edit.c:1155
+#: resources/xnec2c.glade:7656 src/geom_edit.c:1666
 msgid "Center - Z"
 msgstr "Keskipiste - Z"
 
-#: resources/xnec2c.glade:7693 src/geom_edit.c:1161
+#: resources/xnec2c.glade:7688 src/geom_edit.c:1672
 msgid "Patch Area"
 msgstr "Pinta-ala"
 
-#: resources/xnec2c.glade:7729
+#: resources/xnec2c.glade:7724
 msgid "SP/SM Cards"
 msgstr "SP/SM-kortit"
 
-#: resources/xnec2c.glade:7765
+#: resources/xnec2c.glade:7760
 msgid "Corner 3 - X"
 msgstr "Kulma 3 - X"
 
-#: resources/xnec2c.glade:7797
+#: resources/xnec2c.glade:7792
 msgid "Corner 3 - Y"
 msgstr "Kulma 3 - Y"
 
-#: resources/xnec2c.glade:7829
+#: resources/xnec2c.glade:7824
 msgid "Corner 3 - Z"
 msgstr "Kulma 3 - Z"
 
-#: resources/xnec2c.glade:7877
+#: resources/xnec2c.glade:7872
 msgid "Corner 4 - X"
 msgstr "Kulma 4 - X"
 
-#: resources/xnec2c.glade:7909
+#: resources/xnec2c.glade:7904
 msgid "Corner 4 - Y"
 msgstr "Kulma 4 - Y"
 
-#: resources/xnec2c.glade:7941
+#: resources/xnec2c.glade:7936
 msgid "Corner 4 - Z"
 msgstr "Kulma 4 - Z"
 
-#: resources/xnec2c.glade:7984
+#: resources/xnec2c.glade:7979
 msgid "SC Card"
 msgstr "SC-kortti"
 
-#: resources/xnec2c.glade:8200
+#: resources/xnec2c.glade:8195
 msgid "Quit xnec2c?"
 msgstr "Lopetetaanko xnec2c?"
 
-#: resources/xnec2c.glade:8279
+#: resources/xnec2c.glade:8274
 msgid "Radiation Pattern (RP Card)"
 msgstr "Säteilykuvio (RP-kortti)"
 
-#: resources/xnec2c.glade:8306
+#: resources/xnec2c.glade:8301
 msgid "Normal (Space) Wave"
 msgstr "Normaali (avaruus)aalto"
 
-#: resources/xnec2c.glade:8322
+#: resources/xnec2c.glade:8317
 msgid "Space + Ground Wave"
 msgstr "Avaruus- ja maa-aalto"
 
-#: resources/xnec2c.glade:8338
+#: resources/xnec2c.glade:8333
 msgid "Linear Cliff"
 msgstr "Lineaarinen jyrkänne"
 
-#: resources/xnec2c.glade:8354
+#: resources/xnec2c.glade:8349
 msgid "Radial wire screen"
 msgstr "Säteittäinen lankaverkko"
 
-#: resources/xnec2c.glade:8370
+#: resources/xnec2c.glade:8365
 msgid "Circular Cliff + Radials"
 msgstr "Ympyrämäinen jyrkänne + säteet"
 
-#: resources/xnec2c.glade:8386
+#: resources/xnec2c.glade:8381
 msgid "Circular Cliff"
 msgstr "Ympyrämäinen jyrkänne"
 
-#: resources/xnec2c.glade:8402
+#: resources/xnec2c.glade:8397
 msgid "Linear Cliff + Radials"
 msgstr "Lineaarinen jyrkänne + säteet"
 
-#: resources/xnec2c.glade:8420
+#: resources/xnec2c.glade:8415
 msgid "<b>See GN/GD Card Documentation</b>"
 msgstr "<b>Katso GN/GD-kortin dokumentaatio</b>"
 
-#: resources/xnec2c.glade:8438
+#: resources/xnec2c.glade:8433
 msgid "Wave Type and Ground (I1)"
 msgstr "Aaltotyyppi ja maa (I1)"
 
-#: resources/xnec2c.glade:8466
+#: resources/xnec2c.glade:8461
 msgid "Major & Minor Axis & Total Gain"
 msgstr "Pää- ja sivuakseli ja kokonaisvahvistus"
 
-#: resources/xnec2c.glade:8482
+#: resources/xnec2c.glade:8477
 msgid "Vertical, Horizontal & Total Gain"
 msgstr "Pysty-, vaaka- ja kokonaisvahvistus"
 
-#: resources/xnec2c.glade:8498
+#: resources/xnec2c.glade:8493
 msgid "Major Axis Gain Normalized"
 msgstr "Pääakselin vahvistus normalisoitu"
 
-#: resources/xnec2c.glade:8514
+#: resources/xnec2c.glade:8509
 msgid "Vertical Axis Gain Normalized"
 msgstr "Pystyakselin vahvistus normalisoitu"
 
-#: resources/xnec2c.glade:8530
+#: resources/xnec2c.glade:8525
 msgid "Total Gain Normalized"
 msgstr "Kokonaisvahvistus normalisoitu"
 
-#: resources/xnec2c.glade:8546
+#: resources/xnec2c.glade:8541
 msgid "Print/Normalize Directive Gain"
 msgstr "Tulosta/normalisoi suuntavahvistus"
 
-#: resources/xnec2c.glade:8562
+#: resources/xnec2c.glade:8557
 msgid "No Normalized Gain"
 msgstr "Ei normalisoitua vahvistusta"
 
-#: resources/xnec2c.glade:8578
+#: resources/xnec2c.glade:8573
 msgid "Minor Axis Gain Normalized"
 msgstr "Pienakselin vahvistus normalisoitu"
 
-#: resources/xnec2c.glade:8594
+#: resources/xnec2c.glade:8589
 msgid "Horizontal Axis Gain Normalized"
 msgstr "Vaakaakselin vahvistus normalisoitu"
 
-#: resources/xnec2c.glade:8610
+#: resources/xnec2c.glade:8605
 msgid "Print/Normalize Power Gain"
 msgstr "Tulosta/Normalisoi tehovahvistus"
 
-#: resources/xnec2c.glade:8626
+#: resources/xnec2c.glade:8621
 msgid "No Gain Averaging"
 msgstr "Ei vahvistuksen keskiarvoa"
 
-#: resources/xnec2c.glade:8642
+#: resources/xnec2c.glade:8637
 msgid "Points in Average Not Printed"
 msgstr "Keskiarvon pisteitä ei tulosteta"
 
-#: resources/xnec2c.glade:8658
+#: resources/xnec2c.glade:8653
 msgid "Average Gain Computed"
 msgstr "Keskimääräinen vahvistus laskettu"
 
-#: resources/xnec2c.glade:8676
+#: resources/xnec2c.glade:8671
 msgid "<b>See RP Card Documentation</b>"
 msgstr "<b>Katso RP-kortin dokumentaatio</b>"
 
-#: resources/xnec2c.glade:8694
+#: resources/xnec2c.glade:8689
 msgid "Data Output Control (XNDA)"
 msgstr "Tiedon tulostuksen hallinta (XNDA)"
 
-#: resources/xnec2c.glade:8724
+#: resources/xnec2c.glade:8719
 msgid "Points in Theta"
 msgstr "Pisteitä Theta-kulmassa"
 
-#: resources/xnec2c.glade:8738 src/cmnd_edit.c:1764
+#: resources/xnec2c.glade:8733 src/cmnd_edit.c:2120
 msgid "Initial Theta (deg)"
 msgstr "Alku-Theta (deg)"
 
-#: resources/xnec2c.glade:8751 src/cmnd_edit.c:1765 src/cmnd_edit.c:2710
+#: resources/xnec2c.glade:8746 src/cmnd_edit.c:2121 src/cmnd_edit.c:3127
 msgid "Increment in Theta"
 msgstr "Theta-lisäys"
 
-#: resources/xnec2c.glade:8820 src/cmnd_edit.c:1763
+#: resources/xnec2c.glade:8815 src/cmnd_edit.c:2119
 msgid "Points in Phi"
 msgstr "Pisteitä Phi:ssä"
 
-#: resources/xnec2c.glade:8833
+#: resources/xnec2c.glade:8828
 msgid "Initial Phi (deg)"
 msgstr "Alkukulma Phi (deg)"
 
-#: resources/xnec2c.glade:8846 src/cmnd_edit.c:2709
+#: resources/xnec2c.glade:8841 src/cmnd_edit.c:3126
 msgid "Increment in Phi"
 msgstr "Phi-lisäys"
 
-#: resources/xnec2c.glade:8915
+#: resources/xnec2c.glade:8910
 msgid "Field Point Distance"
 msgstr "Kenttäpisteen etäisyys"
 
-#: resources/xnec2c.glade:8947
+#: resources/xnec2c.glade:8942
 msgid "Gain Normalization"
 msgstr "Vahvistuksen normalisointi"
 
-#: resources/xnec2c.glade:8989
+#: resources/xnec2c.glade:8984
 msgid "Radiation Pattern Parameters"
 msgstr "Säteilykuvion parametrit"
 
-#: resources/xnec2c.glade:9156
+#: resources/xnec2c.glade:9151
 msgid "Reflect Structure (GX card)"
 msgstr "Peilaa rakenne (GX-kortti)"
 
-#: resources/xnec2c.glade:9184
+#: resources/xnec2c.glade:9179
 msgid "Reflect in YZ plane"
 msgstr "Peilaa YZ-tasossa"
 
-#: resources/xnec2c.glade:9199
+#: resources/xnec2c.glade:9194
 msgid "Reflect in XY plane"
 msgstr "Peilaa XY-tasossa"
 
-#: resources/xnec2c.glade:9214
+#: resources/xnec2c.glade:9209
 msgid "Reflect in XZ plane"
 msgstr "Peilaa XZ-tasossa"
 
-#: resources/xnec2c.glade:9270
+#: resources/xnec2c.glade:9265
 msgid "Reflect Options"
 msgstr "Peilausasetukset"
 
-#: resources/xnec2c.glade:9406
+#: resources/xnec2c.glade:9401
 msgid "Xnec2c: Frequency Data Plots"
 msgstr "Xnec2c: Taajuustietokuvaajat"
 
-#: resources/xnec2c.glade:9432 resources/xnec2c.glade:10460
-#: resources/xnec2c.glade:12014
+#: resources/xnec2c.glade:9427 resources/xnec2c.glade:10455
+#: resources/xnec2c.glade:12076
 msgid "_File"
 msgstr "_Tiedosto"
 
-#: resources/xnec2c.glade:9494 resources/xnec2c.glade:10522
-#: resources/xnec2c.glade:12076
+#: resources/xnec2c.glade:9489 resources/xnec2c.glade:10517
+#: resources/xnec2c.glade:12138
 msgid "Save as _gnuplot"
 msgstr "Tallenna _gnuplot-muodossa"
 
-#: resources/xnec2c.glade:9505 resources/xnec2c.glade:12086
+#: resources/xnec2c.glade:9500 resources/xnec2c.glade:12148
 msgid "Save as _CSV"
 msgstr "Tallenna _CSV-muodossa"
 
-#: resources/xnec2c.glade:9517
+#: resources/xnec2c.glade:9512
 msgid "Save as _Touchstone (.SnP)"
 msgstr "Tallenna _Touchstone-muodossa (.SnP)"
 
-#: resources/xnec2c.glade:9524
+#: resources/xnec2c.glade:9519
 msgid "Save as S_1P: Reflection Only"
 msgstr "Tallenna S_1P: Vain heijastus"
 
-#: resources/xnec2c.glade:9534
+#: resources/xnec2c.glade:9529
 msgid "Save as S2P: _Max Gain (S21)"
 msgstr "Tallenna S2P: _Maksimivahvistus (S21)"
 
-#: resources/xnec2c.glade:9544
+#: resources/xnec2c.glade:9539
 msgid "Save as S2P: _Viewer Gain (S21)"
 msgstr "Tallenna S2P: _Katselusuunnan vahvistus (S21)"
 
-#: resources/xnec2c.glade:9581 resources/xnec2c.glade:10897
-#: resources/xnec2c.glade:12120
+#: resources/xnec2c.glade:9576 resources/xnec2c.glade:10892
+#: resources/xnec2c.glade:12182
 msgid "_View"
 msgstr "_Näytä"
 
-#: resources/xnec2c.glade:9590 resources/xnec2c.glade:10925
-#: resources/xnec2c.glade:12128
+#: resources/xnec2c.glade:9585 resources/xnec2c.glade:10920
+#: resources/xnec2c.glade:12190
 msgid "_Polarization"
 msgstr "_Polarisaatio"
 
-#: resources/xnec2c.glade:9604 resources/xnec2c.glade:10939
-#: resources/xnec2c.glade:12142
+#: resources/xnec2c.glade:9599 resources/xnec2c.glade:10934
+#: resources/xnec2c.glade:12204
 msgid "_Total"
 msgstr "_Kokonais"
 
-#: resources/xnec2c.glade:9615 resources/xnec2c.glade:10950
-#: resources/xnec2c.glade:12153
+#: resources/xnec2c.glade:9610 resources/xnec2c.glade:10945
+#: resources/xnec2c.glade:12215
 msgid "_Horizontal"
 msgstr "_Vaakasuora"
 
-#: resources/xnec2c.glade:9626 resources/xnec2c.glade:10961
-#: resources/xnec2c.glade:12164
+#: resources/xnec2c.glade:9621 resources/xnec2c.glade:10956
+#: resources/xnec2c.glade:12226
 msgid "_Vertical"
 msgstr "_Pystysuora"
 
-#: resources/xnec2c.glade:9637 resources/xnec2c.glade:10972
-#: resources/xnec2c.glade:12175
+#: resources/xnec2c.glade:9632 resources/xnec2c.glade:10967
+#: resources/xnec2c.glade:12237
 msgid "_Right Hand"
 msgstr "_Oikeakätinen"
 
-#: resources/xnec2c.glade:9648 resources/xnec2c.glade:10983
-#: resources/xnec2c.glade:12186
+#: resources/xnec2c.glade:9643 resources/xnec2c.glade:10978
+#: resources/xnec2c.glade:12248
 msgid "_Left Hand"
 msgstr "Va_senkätinen"
 
-#: resources/xnec2c.glade:9663
+#: resources/xnec2c.glade:9658
 msgid "Max Gain _Second Trace"
 msgstr "Maksimivahvistus _toinen käyrä"
 
-#: resources/xnec2c.glade:9672
+#: resources/xnec2c.glade:9667
 msgid ""
 "Plot the front-to-back ratio beside Max Gain: peak gain over the gain in the "
 "opposite direction."
@@ -2168,11 +2178,11 @@ msgstr ""
 "Piirtää etu-takasuhteen maksimivahvistuksen rinnalle: huippuvahvistus "
 "suhteessa vahvistukseen vastakkaisessa suunnassa."
 
-#: resources/xnec2c.glade:9673
+#: resources/xnec2c.glade:9668
 msgid "F/_B Ratio"
 msgstr "F/_B-suhde"
 
-#: resources/xnec2c.glade:9683
+#: resources/xnec2c.glade:9678
 msgid ""
 "Plot the front-to-rear ratio beside Max Gain: peak gain over the strongest "
 "gain at the same elevation more than 90° away in azimuth."
@@ -2181,83 +2191,83 @@ msgstr ""
 "suhteessa voimakkaimpaan vahvistukseen samalla korkeuskulmalla yli 90° "
 "päässä atsimuutissa."
 
-#: resources/xnec2c.glade:9684
+#: resources/xnec2c.glade:9679
 msgid "F/_R Ratio"
 msgstr "F/_R-suhde"
 
-#: resources/xnec2c.glade:9695
+#: resources/xnec2c.glade:9690
 msgid "_Net Gain"
 msgstr "_Nettovahvistus"
 
-#: resources/xnec2c.glade:9710
+#: resources/xnec2c.glade:9705
 msgid "Show _Min/Max Values"
 msgstr "Näytä _min/max-arvot"
 
-#: resources/xnec2c.glade:9719
+#: resources/xnec2c.glade:9714
 msgid "Show _S11 (dB) Values"
 msgstr "Näytä _S11 (dB) -arvot"
 
-#: resources/xnec2c.glade:9728
+#: resources/xnec2c.glade:9723
 msgid "Clamp _VSWR Graph to 10"
 msgstr "Rajoita _VSWR-kuvaaja arvoon 10"
 
-#: resources/xnec2c.glade:9737
+#: resources/xnec2c.glade:9732
 msgid "Show Ta instead of TA"
 msgstr "Näytä Ta T_A:n sijaan"
 
-#: resources/xnec2c.glade:9746
+#: resources/xnec2c.glade:9741
 msgid "Round _X Axis Frequency Values"
 msgstr "Pyöristä _X-akselin taajuusarvot"
 
-#: resources/xnec2c.glade:9755
+#: resources/xnec2c.glade:9750
 msgid "S_wap Left/Right Click Frequency Selection"
 msgstr "Vaihda vasemman/oikean napsautuksen _taajuusvalinta"
 
-#: resources/xnec2c.glade:9779 resources/xnec2c.glade:9981
+#: resources/xnec2c.glade:9774 resources/xnec2c.glade:9976
 #: src/measurements.c:490
 msgid "Max Gain"
 msgstr "Maksimivahvistus"
 
-#: resources/xnec2c.glade:9794
+#: resources/xnec2c.glade:9789
 msgid "Direction"
 msgstr "Suunta"
 
-#: resources/xnec2c.glade:9809
+#: resources/xnec2c.glade:9804
 msgid "Viewer"
 msgstr "Katselija"
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:9824 resources/xnec2c.glade:10086
+#: resources/xnec2c.glade:9819 resources/xnec2c.glade:10081
 #: src/freqplots/freqplots_core.c:65 src/freqplots/graphs/vswr_graph.c:55
 msgid "VSWR"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:9839
+#: resources/xnec2c.glade:9834
 msgid "Zr/Zi"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:9854
+#: resources/xnec2c.glade:9849
 msgid "Zm/Zph"
 msgstr ""
 
 # xnec2c-exempt: name
-#: resources/xnec2c.glade:9869
+#: resources/xnec2c.glade:9864
 msgid "Smith"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:9884
+#: resources/xnec2c.glade:9879
 msgid "G/Ta"
 msgstr ""
 
 # xnec2c-exempt: name
-#: resources/xnec2c.glade:9898
+#: resources/xnec2c.glade:9893
 msgid "AGT"
 msgstr ""
 
-#: resources/xnec2c.glade:9902
+#: resources/xnec2c.glade:9897
 msgid ""
 "Plots the average power gain over the directions the radiation pattern "
 "samples, at each frequency.\n"
@@ -2287,11 +2297,11 @@ msgstr ""
 "Katso testin ajaminen ja lukeminen käsikirjan kohdasta \"Validating a Model"
 "\"."
 
-#: resources/xnec2c.glade:9917
+#: resources/xnec2c.glade:9912
 msgid "Cond"
 msgstr "Kond"
 
-#: resources/xnec2c.glade:9921
+#: resources/xnec2c.glade:9916
 msgid ""
 "Plots the precision lost solving the antenna at each frequency, in decimal "
 "digits.\n"
@@ -2321,188 +2331,188 @@ msgstr ""
 "käyrän rinnalla."
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:9965 resources/xnec2c.glade:10000
-#: resources/xnec2c.glade:10035 resources/xnec2c.glade:10070
-#: resources/xnec2c.glade:10292 resources/xnec2c.glade:10327
-#: resources/xnec2c.glade:10362 resources/xnec2c.glade:13249
+#: resources/xnec2c.glade:9960 resources/xnec2c.glade:9995
+#: resources/xnec2c.glade:10030 resources/xnec2c.glade:10065
+#: resources/xnec2c.glade:10287 resources/xnec2c.glade:10322
+#: resources/xnec2c.glade:10357 resources/xnec2c.glade:13311
 msgid " - - -"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:10016 src/freqplots/graphs/impedance_graph.c:76
+#: resources/xnec2c.glade:10011 src/freqplots/graphs/impedance_graph.c:76
 msgid "Z-imag"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:10051 src/freqplots/graphs/impedance_graph.c:74
+#: resources/xnec2c.glade:10046 src/freqplots/graphs/impedance_graph.c:74
 msgid "Z-real"
 msgstr ""
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:10106
+#: resources/xnec2c.glade:10101
 msgid " - - - - "
 msgstr ""
 
-#: resources/xnec2c.glade:10122
+#: resources/xnec2c.glade:10117
 msgid "Freq MHz"
 msgstr "Taajuus MHz"
 
-#: resources/xnec2c.glade:10161 resources/xnec2c.glade:10174
+#: resources/xnec2c.glade:10156 resources/xnec2c.glade:10169
 msgid "Port"
 msgstr "Portti"
 
-#: resources/xnec2c.glade:10186
+#: resources/xnec2c.glade:10181
 msgid "Tx Line Z<sub>0</sub>"
 msgstr "Siirtolinjan Z<sub>0</sub>"
 
-#: resources/xnec2c.glade:10201 resources/xnec2c.glade:11805
-#: resources/xnec2c.glade:13021
+#: resources/xnec2c.glade:10196 resources/xnec2c.glade:11867
+#: resources/xnec2c.glade:13083
 msgid "Freq Loop"
 msgstr "Taajuussilmukka"
 
-#: resources/xnec2c.glade:10273 resources/xnec2c.glade:13127
+#: resources/xnec2c.glade:10268 resources/xnec2c.glade:13189
 msgid "T<sub>A</sub>(Elev.°)"
 msgstr "T<sub>A</sub>(Kork.°)"
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:10308
+#: resources/xnec2c.glade:10303
 msgid "T<sub>a</sub>"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:10343
+#: resources/xnec2c.glade:10338
 msgid "G/T<sub>a</sub>"
 msgstr ""
 
-#: resources/xnec2c.glade:10415
+#: resources/xnec2c.glade:10410
 msgid "Frequency Data Plots"
 msgstr "Taajuustietokuvaajat"
 
-#: resources/xnec2c.glade:10533
+#: resources/xnec2c.glade:10528
 msgid "Save _Currents/Charges as CSV"
 msgstr "Tallenna _virrat/varaukset CSV-muodossa"
 
-#: resources/xnec2c.glade:10552
+#: resources/xnec2c.glade:10547
 msgid "Optimization Settings"
 msgstr "Optimointiasetukset"
 
-#: resources/xnec2c.glade:10567
+#: resources/xnec2c.glade:10562
 msgid "Reload and write data on .NEC file changes"
 msgstr "Lataa uudelleen ja kirjoita tiedot .NEC-tiedoston muuttuessa"
 
-#: resources/xnec2c.glade:10574
+#: resources/xnec2c.glade:10569
 msgid "_Write files selected below, now."
 msgstr "_Kirjoita alla valitut tiedostot nyt."
 
-#: resources/xnec2c.glade:10589
+#: resources/xnec2c.glade:10584
 msgid "After calculation, write <file>.csv"
 msgstr "Laskennan jälkeen kirjoita <file>.csv"
 
-#: resources/xnec2c.glade:10598
+#: resources/xnec2c.glade:10593
 msgid "After calculation, write <file>.s_1p"
 msgstr "Laskennan jälkeen kirjoita <file>.s_1p"
 
-#: resources/xnec2c.glade:10607
+#: resources/xnec2c.glade:10602
 msgid "After calculation, write <file>-_maxgain.s2p"
 msgstr "Laskennan jälkeen kirjoita <file>-_maxgain.s2p"
 
-#: resources/xnec2c.glade:10616
+#: resources/xnec2c.glade:10611
 msgid "After calculation, write <file>-_viewergain.s2p"
 msgstr "Laskennan jälkeen kirjoita <file>-_viewergain.s2p"
 
-#: resources/xnec2c.glade:10625
+#: resources/xnec2c.glade:10620
 msgid "After calculation, write <file>-_radpattern.csv"
 msgstr "Laskennan jälkeen kirjoita <file>-_radpattern.csv"
 
-#: resources/xnec2c.glade:10634
+#: resources/xnec2c.glade:10629
 msgid "After calculation, write <file>-_currents.csv"
 msgstr "Laskennan jälkeen kirjoita <file>-_currents.csv"
 
-#: resources/xnec2c.glade:10643
+#: resources/xnec2c.glade:10638
 msgid "After calculation, write <file>-_structure.gplot"
 msgstr "Laskennan jälkeen kirjoita <file>-_structure.gplot"
 
-#: resources/xnec2c.glade:10652
+#: resources/xnec2c.glade:10647
 msgid "After calculation, write <file>-_patch-currents.csv"
 msgstr "Laskennan jälkeen kirjoita <file>-_patch-currents.csv"
 
-#: resources/xnec2c.glade:10667
+#: resources/xnec2c.glade:10662
 msgid "_Math Libraries"
 msgstr "_Matematiikkakirjastot"
 
-#: resources/xnec2c.glade:10676
+#: resources/xnec2c.glade:10671
 msgid "_Interactive"
 msgstr "_Vuorovaikutteinen"
 
-#: resources/xnec2c.glade:10696
+#: resources/xnec2c.glade:10691
 msgid "_Batch"
 msgstr "_Eräajo"
 
-#: resources/xnec2c.glade:10722
+#: resources/xnec2c.glade:10717
 msgid "Mathlib _Help"
 msgstr "Matematiikkakirjaston _ohje"
 
-#: resources/xnec2c.glade:10735
+#: resources/xnec2c.glade:10730
 msgid "Mathlib _Benchmarks"
 msgstr "Matematiikkakirjaston _suorituskykytestit"
 
-#: resources/xnec2c.glade:10746
+#: resources/xnec2c.glade:10741
 msgid "_Selected Mathlibs"
 msgstr "_Valitut matematiikkakirjastot"
 
-#: resources/xnec2c.glade:10760
+#: resources/xnec2c.glade:10755
 msgid "Select All/None"
 msgstr "Valitse kaikki/ei mitään"
 
-#: resources/xnec2c.glade:10785
+#: resources/xnec2c.glade:10780
 msgid "_Parallel (-j N):\t\tO(N/J)"
 msgstr "_Rinnakkainen (-j N):\t\tO(N/J)"
 
-#: resources/xnec2c.glade:10794
+#: resources/xnec2c.glade:10789
 msgid "_Single Job (-j 1):\tO(N)"
 msgstr "_Yksittäinen työ (-j 1):\tO(N)"
 
-#: resources/xnec2c.glade:10803
+#: resources/xnec2c.glade:10798
 msgid "_Iterate -j N/=2:\tO(N*log2(J))"
 msgstr "_Iteroi -j N/=2:\tO(N*log2(J))"
 
-#: resources/xnec2c.glade:10812
+#: resources/xnec2c.glade:10807
 msgid "_Iterate -j N-=1:\tO(N*J)"
 msgstr "_Iteroi -j N-=1:\tO(N*J)"
 
-#: resources/xnec2c.glade:10821
+#: resources/xnec2c.glade:10816
 msgid "_Threads (-j 1, --threads N/=2):\tO(N*log2(T))"
 msgstr "_Säikeet (-j 1, --threads N/=2):\\\tO(N*log2(T))"
 
-#: resources/xnec2c.glade:10836
+#: resources/xnec2c.glade:10831
 msgid "Benchmark _Help"
 msgstr "Suorituskykytestin _ohje"
 
-#: resources/xnec2c.glade:10855
+#: resources/xnec2c.glade:10850
 msgid "Begin Frequency Loop at Startup"
 msgstr "Aloita taajuussilmukka käynnistyksessä"
 
-#: resources/xnec2c.glade:10866
+#: resources/xnec2c.glade:10861
 msgid "Confirm Quit"
 msgstr "Vahvista lopetus"
 
-#: resources/xnec2c.glade:10905
+#: resources/xnec2c.glade:10900
 msgid "_Radiation Pattern"
 msgstr "_Säteilykuvio"
 
-#: resources/xnec2c.glade:10915
+#: resources/xnec2c.glade:10910
 msgid "_Frequency Plots"
 msgstr "_Taajuuskuvaajat"
 
-#: resources/xnec2c.glade:10998
+#: resources/xnec2c.glade:10993
 msgid "_Visualization"
 msgstr "_Visualisointi"
 
-#: resources/xnec2c.glade:11014
+#: resources/xnec2c.glade:11009
 msgid "Color Scale"
 msgstr "Väriskaala"
 
-#: resources/xnec2c.glade:11021
+#: resources/xnec2c.glade:11016
 msgid ""
 "Power transfer n^γ relative to this frequency step's peak.\n"
 "γ = 0.5 expands weak regions, γ = 1 is linear amplitude, γ = 2 shows the "
@@ -2518,11 +2528,11 @@ msgstr ""
 "varastoituneeseen sähköstaattiseen energiaan.\n"
 "Säädä γ animaatioikkunassa."
 
-#: resources/xnec2c.glade:11022
+#: resources/xnec2c.glade:11017
 msgid "_Power"
 msgstr "_Potenssi"
 
-#: resources/xnec2c.glade:11033
+#: resources/xnec2c.glade:11028
 msgid ""
 "Logarithmic scale over a user-set range R below the peak.\n"
 "Reveals weak detail that linear display hides; adjust R in the animate "
@@ -2533,11 +2543,11 @@ msgstr ""
 "R animaatioikkunassa."
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:11034
+#: resources/xnec2c.glade:11029
 msgid "_dB"
 msgstr ""
 
-#: resources/xnec2c.glade:11045
+#: resources/xnec2c.glade:11040
 msgid ""
 "Inverse hyperbolic sine transfer: linear below the softening knee k, "
 "logarithmic above.\n"
@@ -2548,11 +2558,11 @@ msgstr ""
 "Säädä k animaatioikkunassa."
 
 # xnec2c-exempt: name
-#: resources/xnec2c.glade:11046
+#: resources/xnec2c.glade:11041
 msgid "_Asinh"
 msgstr ""
 
-#: resources/xnec2c.glade:11057
+#: resources/xnec2c.glade:11052
 msgid ""
 "μ-law companding transfer: lifts weak detail with bounded compression.\n"
 "Adjust the compression in the animate dialog."
@@ -2562,11 +2572,11 @@ msgstr ""
 "Säädä kompressiota animaatioikkunassa."
 
 # xnec2c-exempt: name
-#: resources/xnec2c.glade:11058
+#: resources/xnec2c.glade:11053
 msgid "μ-_law"
 msgstr ""
 
-#: resources/xnec2c.glade:11069
+#: resources/xnec2c.glade:11064
 msgid ""
 "Reinhard rational soft-compressor with knee k.\n"
 "Adjust k in the animate dialog."
@@ -2575,11 +2585,11 @@ msgstr ""
 "Säädä k animaatioikkunassa."
 
 # xnec2c-exempt: name
-#: resources/xnec2c.glade:11070
+#: resources/xnec2c.glade:11065
 msgid "_Reinhard"
 msgstr ""
 
-#: resources/xnec2c.glade:11081
+#: resources/xnec2c.glade:11076
 msgid ""
 "Hyperbolic tangent transfer with contrast steepness a.\n"
 "Adjust a in the animate dialog."
@@ -2587,11 +2597,11 @@ msgstr ""
 "Hyperbolisen tangentin muunnos kontrastin jyrkkyydellä a.\n"
 "Säädä a animaatioikkunassa."
 
-#: resources/xnec2c.glade:11082
+#: resources/xnec2c.glade:11077
 msgid "_Sigmoid"
 msgstr "_Sigmoidi"
 
-#: resources/xnec2c.glade:11093
+#: resources/xnec2c.glade:11088
 msgid ""
 "Full brightness for every magnitude; the color projection alone sets the "
 "rendering."
@@ -2599,407 +2609,416 @@ msgstr ""
 "Täysi kirkkaus jokaiselle suuruudelle; väriprojektio yksin määrittää "
 "renderöinnin."
 
-#: resources/xnec2c.glade:11094
+#: resources/xnec2c.glade:11089
 msgid "_None"
 msgstr "_Ei mitään"
 
-#: resources/xnec2c.glade:11112
+#: resources/xnec2c.glade:11107
 msgid "Patch Flow — Animated"
 msgstr "Patch-virtaus — animoitu"
 
-#: resources/xnec2c.glade:11159
+#: resources/xnec2c.glade:11154
 msgid "Patch Flow — Static"
 msgstr "Patch-virtaus — staattinen"
 
-#: resources/xnec2c.glade:11192
+#: resources/xnec2c.glade:11187
 msgid "A_nimate"
 msgstr "_Animoi"
 
-#: resources/xnec2c.glade:11201 resources/xnec2c.glade:12450
+#: resources/xnec2c.glade:11196 resources/xnec2c.glade:12512
 msgid "Common _Projection"
 msgstr "Yhteinen _projektio"
 
-#: resources/xnec2c.glade:11211 resources/xnec2c.glade:12460
+#: resources/xnec2c.glade:11206 resources/xnec2c.glade:12522
 msgid "Common _Pan"
 msgstr "Yhteinen _panorointi"
 
-#: resources/xnec2c.glade:11228
+#: resources/xnec2c.glade:11223
 msgid "_Symbol Overrides"
 msgstr "_Symbolien ohitukset"
 
-#: resources/xnec2c.glade:11237
+#: resources/xnec2c.glade:11232
 msgid "Rendering _Settings..."
 msgstr "Renderöinti-_asetukset..."
 
-#: resources/xnec2c.glade:11248
+#: resources/xnec2c.glade:11243
 msgid "_Help"
 msgstr "_Ohje"
 
-#: resources/xnec2c.glade:11257
+#: resources/xnec2c.glade:11252
 msgid "_About"
 msgstr "_Tietoja"
 
-#: resources/xnec2c.glade:11480
+#: resources/xnec2c.glade:11378
+msgid ""
+"Errors and warnings found in the NEC2 deck at its last load.\n"
+"Click to list them in the NEC2 editor."
+msgstr ""
+"NEC2-korttipakasta sen viimeisimmässä latauksessa löydetyt virheet ja "
+"varoitukset.\n"
+"Napsautus luettelee ne NEC2-editorissa."
+
+#: resources/xnec2c.glade:11542
 msgid " Zoom"
 msgstr " Zoomaus"
 
-#: resources/xnec2c.glade:11647 resources/xnec2c.glade:11708
-#: resources/xnec2c.glade:11756
+#: resources/xnec2c.glade:11709 resources/xnec2c.glade:11770
+#: resources/xnec2c.glade:11818
 msgid ""
 "Gain in the direction of the structure viewer, for the current view angles."
 msgstr "Vahvistus rakenteen katselusuuntaan, nykyisillä katselukulmilla."
 
-#: resources/xnec2c.glade:11648 resources/xnec2c.glade:12957
+#: resources/xnec2c.glade:11710 resources/xnec2c.glade:13019
 #: src/freqplots/freqplots_core.c:62 src/rdpattern_ui.c:534
 msgid "Gain"
 msgstr "Vahvistus"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:11663 resources/xnec2c.glade:11679
-#: resources/xnec2c.glade:12970 resources/xnec2c.glade:13231
+#: resources/xnec2c.glade:11725 resources/xnec2c.glade:11741
+#: resources/xnec2c.glade:13032 resources/xnec2c.glade:13293
 msgid "0.0"
 msgstr ""
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:11714
+#: resources/xnec2c.glade:11776
 msgid "- - - "
 msgstr ""
 
-#: resources/xnec2c.glade:11771 resources/xnec2c.glade:13006
+#: resources/xnec2c.glade:11833 resources/xnec2c.glade:13068
 msgid "Step"
 msgstr "Askel"
 
-#: resources/xnec2c.glade:11895 resources/xnec2c.glade:13054
+#: resources/xnec2c.glade:11957 resources/xnec2c.glade:13116
 msgid "Apply Freq"
 msgstr "Käytä taajuutta"
 
-#: resources/xnec2c.glade:11915
+#: resources/xnec2c.glade:11977
 msgid "Frequency Mhz"
 msgstr "Taajuus MHz"
 
-#: resources/xnec2c.glade:11968
+#: resources/xnec2c.glade:12030
 msgid "Structure Geometry"
 msgstr "Rakenteen geometria"
 
-#: resources/xnec2c.glade:11987
+#: resources/xnec2c.glade:12049
 msgid "Xnec2c: Radiation Patterns"
 msgstr "Xnec2c: Säteilykuviot"
 
-#: resources/xnec2c.glade:12201
+#: resources/xnec2c.glade:12263
 msgid "_Gain Scaling"
 msgstr "_Vahvistuksen skaalaus"
 
-#: resources/xnec2c.glade:12216
+#: resources/xnec2c.glade:12278
 msgid "Linear _Power"
 msgstr "Lineaarinen _teho"
 
-#: resources/xnec2c.glade:12227
+#: resources/xnec2c.glade:12289
 msgid "Linear _Voltage"
 msgstr "Lineaarinen _jännite"
 
-#: resources/xnec2c.glade:12238
+#: resources/xnec2c.glade:12300
 msgid "_ARRL Style"
 msgstr "_ARRL-tyyli"
 
-#: resources/xnec2c.glade:12249
+#: resources/xnec2c.glade:12311
 msgid "_Logarithmic"
 msgstr "_Logaritminen"
 
-#: resources/xnec2c.glade:12260
+#: resources/xnec2c.glade:12322
 msgid "_Noise Temperature"
 msgstr "_Kohinalämpötila"
 
-#: resources/xnec2c.glade:12271
+#: resources/xnec2c.glade:12333
 msgid "Noise Temp (_log scale)"
 msgstr "Kohinalämpötila (_log-asteikko)"
 
-#: resources/xnec2c.glade:12286
+#: resources/xnec2c.glade:12348
 msgid "Noise _Models"
 msgstr "Kohina_mallit"
 
-#: resources/xnec2c.glade:12305
+#: resources/xnec2c.glade:12367
 msgid "_Gradient Key"
 msgstr "_Gradienttiavain"
 
-#: resources/xnec2c.glade:12315
+#: resources/xnec2c.glade:12377
 msgid "Draw St_yle"
 msgstr "Piirto_tyyli"
 
-#: resources/xnec2c.glade:12324
+#: resources/xnec2c.glade:12386
 msgid "S_urface"
 msgstr "_Pinta"
 
-#: resources/xnec2c.glade:12343
+#: resources/xnec2c.glade:12405
 msgid "_Both"
 msgstr "_Molemmat"
 
-#: resources/xnec2c.glade:12358
+#: resources/xnec2c.glade:12420
 msgid "_Near Field"
 msgstr "_Lähikenttä"
 
-#: resources/xnec2c.glade:12373
+#: resources/xnec2c.glade:12435
 msgid "Near _E Field"
 msgstr "Lähi-_E-kenttä"
 
-#: resources/xnec2c.glade:12383
+#: resources/xnec2c.glade:12445
 msgid "Near _H Field"
 msgstr "Lähi-_H-kenttä"
 
-#: resources/xnec2c.glade:12393
+#: resources/xnec2c.glade:12455
 msgid "_Poynting Vector"
 msgstr "_Poyntingin vektori"
 
-#: resources/xnec2c.glade:12402
+#: resources/xnec2c.glade:12464
 msgid "_Animate Dialog"
 msgstr "_Animaatiovalintaikkuna"
 
-#: resources/xnec2c.glade:12411
+#: resources/xnec2c.glade:12473
 msgid "_Total Field"
 msgstr "_Kokonaiskenttä"
 
-#: resources/xnec2c.glade:12420
+#: resources/xnec2c.glade:12482
 msgid "_Peak Value"
 msgstr "_Huippuarvo"
 
-#: resources/xnec2c.glade:12431
+#: resources/xnec2c.glade:12493
 msgid "_Instantaneous (φ=0)"
 msgstr "_Hetkellinen (φ=0)"
 
-#: resources/xnec2c.glade:12471
+#: resources/xnec2c.glade:12533
 msgid "_Overlay Structure"
 msgstr "_Näytä rakenne päällä"
 
-#: resources/xnec2c.glade:12495
+#: resources/xnec2c.glade:12557
 msgid "Gain Pattern"
 msgstr "Vahvistuskuvio"
 
-#: resources/xnec2c.glade:12510
+#: resources/xnec2c.glade:12572
 msgid "E/H Fields"
 msgstr "E/H-kentät"
 
-#: resources/xnec2c.glade:12693
+#: resources/xnec2c.glade:12755
 msgid "Zoom % "
 msgstr "Zoomaus % "
 
-#: resources/xnec2c.glade:12732
+#: resources/xnec2c.glade:12794
 msgid "Elev.°"
 msgstr "Kork.°"
 
-#: resources/xnec2c.glade:13074
+#: resources/xnec2c.glade:13136
 msgid "Frequency MHz"
 msgstr "Taajuus MHz"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:13091
+#: resources/xnec2c.glade:13153
 msgid "0.010"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:13145 resources/xnec2c.glade:13178
-#: resources/xnec2c.glade:13213
+#: resources/xnec2c.glade:13207 resources/xnec2c.glade:13240
+#: resources/xnec2c.glade:13275
 msgid "— K"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:13160
+#: resources/xnec2c.glade:13222
 msgid "T<sub>earth</sub>"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:13195
+#: resources/xnec2c.glade:13257
 msgid "T<sub>sky</sub>"
 msgstr ""
 
-#: resources/xnec2c.glade:13315 src/rdpattern_ui.c:939
+#: resources/xnec2c.glade:13377 src/rdpattern_ui.c:939
 msgid "Radiation Patterns"
 msgstr "Säteilykuviot"
 
-#: resources/xnec2c.glade:13350
+#: resources/xnec2c.glade:13412
 msgid "Scale Structure (GS card)"
 msgstr "Skaalaa rakenne (GS-kortti)"
 
-#: resources/xnec2c.glade:13381
+#: resources/xnec2c.glade:13443
 msgid "Structure Scale Factor"
 msgstr "Rakenteen skaalauskerroin"
 
-#: resources/xnec2c.glade:13394
+#: resources/xnec2c.glade:13456
 msgid "From Tag No."
 msgstr "Tunnistenumerosta"
 
-#: resources/xnec2c.glade:13444
+#: resources/xnec2c.glade:13506
 msgid "To Tag No."
 msgstr "Tunnistenumeroon"
 
-#: resources/xnec2c.glade:13479
+#: resources/xnec2c.glade:13541
 msgid "Scale Structure"
 msgstr "Skaalaa rakenne"
 
-#: resources/xnec2c.glade:13656
+#: resources/xnec2c.glade:13718
 msgid "Co-ordinate Transformation (GM card)"
 msgstr "Koordinaattimuunnos (GM-kortti)"
 
-#: resources/xnec2c.glade:13686
+#: resources/xnec2c.glade:13748
 msgid "Tag Increment"
 msgstr "Tunnisteen lisäys"
 
-#: resources/xnec2c.glade:13717
+#: resources/xnec2c.glade:13779
 msgid "Rotate about X"
 msgstr "Kierrä X:n ympäri"
 
-#: resources/xnec2c.glade:13749
+#: resources/xnec2c.glade:13811
 msgid "Move along X"
 msgstr "Siirrä X-suunnassa"
 
-#: resources/xnec2c.glade:13781
+#: resources/xnec2c.glade:13843
 msgid "New Structures"
 msgstr "Uudet rakenteet"
 
-#: resources/xnec2c.glade:13812
+#: resources/xnec2c.glade:13874
 msgid "Rotate about Y"
 msgstr "Kierrä Y:n ympäri"
 
-#: resources/xnec2c.glade:13844
+#: resources/xnec2c.glade:13906
 msgid "Move along Y"
 msgstr "Siirrä Y-suunnassa"
 
-#: resources/xnec2c.glade:13876
+#: resources/xnec2c.glade:13938
 msgid "Start From Tag"
 msgstr "Aloita tunnisteesta"
 
-#: resources/xnec2c.glade:13908
+#: resources/xnec2c.glade:13970
 msgid "Rotate about Z"
 msgstr "Kierrä Z:n ympäri"
 
-#: resources/xnec2c.glade:13940
+#: resources/xnec2c.glade:14002
 msgid "Move along Z"
 msgstr "Siirrä Z-suunnassa"
 
-#: resources/xnec2c.glade:13976
+#: resources/xnec2c.glade:14038
 msgid "Co-ordinate Transformation Data"
 msgstr "Koordinaattimuunnostiedot"
 
-#: resources/xnec2c.glade:14172
+#: resources/xnec2c.glade:14234
 msgid "Trans. Line Command (TL Card)"
 msgstr "Siirtojohtokomento (TL-kortti)"
 
-#: resources/xnec2c.glade:14202
+#: resources/xnec2c.glade:14264
 msgid "Tag Number, End 1  "
 msgstr "Tunnistenumero, pää 1  "
 
-#: resources/xnec2c.glade:14234
+#: resources/xnec2c.glade:14296
 msgid "Tag Number, End 2  "
 msgstr "Tunnistenumero, pää 2  "
 
-#: resources/xnec2c.glade:14265
+#: resources/xnec2c.glade:14327
 msgid "Segment Num, End 1"
 msgstr "Segmenttinumero, pää 1"
 
-#: resources/xnec2c.glade:14297
+#: resources/xnec2c.glade:14359
 msgid "Segment Num, End 2"
 msgstr "Segmenttinumero, pää 2"
 
-#: resources/xnec2c.glade:14361
+#: resources/xnec2c.glade:14423
 msgid "Crossed Transmission Line"
 msgstr "Ristikkäinen siirtojohto"
 
-#: resources/xnec2c.glade:14379
+#: resources/xnec2c.glade:14441
 msgid "Characteristic Impedance"
 msgstr "Ominaisimpedanssi"
 
-#: resources/xnec2c.glade:14411
+#: resources/xnec2c.glade:14473
 msgid "End 1 Y Real Part (S)"
 msgstr "Pää 1 Y reaaliosa (S)"
 
-#: resources/xnec2c.glade:14443
+#: resources/xnec2c.glade:14505
 msgid "End 2 Y Real Part (S)"
 msgstr "Pää 2 Y reaaliosa (S)"
 
-#: resources/xnec2c.glade:14475
+#: resources/xnec2c.glade:14537
 msgid "Length of Tx Line (m)"
 msgstr "Siirtojohtopituus (m)"
 
-#: resources/xnec2c.glade:14507
+#: resources/xnec2c.glade:14569
 msgid "End 1 Y Imag Part (S)"
 msgstr "Pää 1 Y imaginaariosa (S)"
 
-#: resources/xnec2c.glade:14539
+#: resources/xnec2c.glade:14601
 msgid "End 2 Y Imag Part (S)"
 msgstr "Pää 2 Y imaginaariosa (S)"
 
-#: resources/xnec2c.glade:14575
+#: resources/xnec2c.glade:14637
 msgid "Transmission Line"
 msgstr "Siirtojohto"
 
-#: resources/xnec2c.glade:14802
+#: resources/xnec2c.glade:14864
 msgid "Wire Element (GW & GC cards)"
 msgstr "Johdinelementti (GW- ja GC-kortit)"
 
-#: resources/xnec2c.glade:14862
+#: resources/xnec2c.glade:14924
 msgid "Wire X1"
 msgstr "Johdin X1"
 
-#: resources/xnec2c.glade:14894
+#: resources/xnec2c.glade:14956
 msgid "Wire X2"
 msgstr "Johdin X2"
 
-#: resources/xnec2c.glade:14957
+#: resources/xnec2c.glade:15019
 msgid "Wire Y1"
 msgstr "Johdin Y1"
 
-#: resources/xnec2c.glade:14990
+#: resources/xnec2c.glade:15052
 msgid "Wire Y2"
 msgstr "Johdin Y2"
 
-#: resources/xnec2c.glade:15054
+#: resources/xnec2c.glade:15116
 msgid "Wire Z1"
 msgstr "Johdin Z1"
 
-#: resources/xnec2c.glade:15086
+#: resources/xnec2c.glade:15148
 msgid "Wire Z2"
 msgstr "Johdin Z2"
 
-#: resources/xnec2c.glade:15151
+#: resources/xnec2c.glade:15213
 msgid "Wire Length"
 msgstr "Johtimen pituus"
 
-#: resources/xnec2c.glade:15222
+#: resources/xnec2c.glade:15284
 msgid "Wire Data"
 msgstr "Johdintiedot"
 
-#: resources/xnec2c.glade:15234
+#: resources/xnec2c.glade:15296
 msgid "Tapered Wire"
 msgstr "Kapeneva johdin"
 
-#: resources/xnec2c.glade:15276
+#: resources/xnec2c.glade:15338
 msgid "Length Taper"
 msgstr "Pituuden kapeneminen"
 
-#: resources/xnec2c.glade:15308
+#: resources/xnec2c.glade:15370
 msgid "Diameter Seg 1"
 msgstr "Halkaisija Seg 1"
 
-#: resources/xnec2c.glade:15340
+#: resources/xnec2c.glade:15402
 msgid "Diameter Seg N"
 msgstr "Halkaisija Seg N"
 
-#: resources/xnec2c.glade:15372
+#: resources/xnec2c.glade:15434
 msgid "Diam. Taper"
 msgstr "Halkaisijan kapeneminen"
 
-#: resources/xnec2c.glade:15408
+#: resources/xnec2c.glade:15470
 msgid "Wire Taper Data"
 msgstr "Johtimen kapenemistiedot"
 
-#: resources/xnec2c.glade:15573
+#: resources/xnec2c.glade:15635
 msgid "Impedance (Zo) Ohm"
 msgstr "Impedanssi (Zo) Ohm"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:15588
+#: resources/xnec2c.glade:15650
 msgid "50.00"
 msgstr ""
 
-#: resources/xnec2c.glade:15611
+#: resources/xnec2c.glade:15673
 msgid "Transmission Line Impedance (Zo)"
 msgstr "Siirtojohtoimpedanssi (Zo)"
 
@@ -3373,10 +3392,9 @@ msgid "config file does not exist or is not readable: %s\n"
 msgstr "asetustiedostoa ei ole tai se ei ole luettavissa: %s\n"
 
 # xnec2c-exempt: symbol
-#: src/args.c:898 src/geometry.c:792 src/input.c:1836 src/input.c:1837
-#: src/mathlib.c:830 src/mathlib.c:1135 src/rdpattern_ui.c:404
-#: src/rdpattern_ui.c:412 src/rdpattern_ui.c:419 src/sy_expr.c:142
-#: src/sy_expr.c:172 src/utils.c:680
+#: src/args.c:898 src/geometry.c:809 src/mathlib.c:844 src/mathlib.c:1149
+#: src/rdpattern_ui.c:404 src/rdpattern_ui.c:412 src/rdpattern_ui.c:419
+#: src/sy_expr.c:142 src/sy_expr.c:172 src/utils.c:785 src/xnec2c.c:1154
 #, c-format
 msgid "%s"
 msgstr ""
@@ -3450,17 +3468,17 @@ msgstr "Segmentin liitäntävirhe funktiossa sbf()"
 msgid "Segment connection error in trio()"
 msgstr "Segmentin liitäntävirhe funktiossa trio()"
 
-#: src/callback_func.c:53
+#: src/callback_func.c:80
 #, c-format
 msgid "failed to capture image for %s\n"
 msgstr "kuvan kaappaus epäonnistui kohteelle %s\n"
 
-#: src/callback_func.c:59
+#: src/callback_func.c:86
 #, c-format
 msgid "failed to save image %s: %s\n"
 msgstr "kuvan %s tallennus epäonnistui: %s\n"
 
-#: src/callback_func.c:107
+#: src/callback_func.c:150
 msgid ""
 "The frequency loop is running\n"
 "Are you sure you wish to end the calculation?"
@@ -3468,7 +3486,7 @@ msgstr ""
 "Taajuussilmukka on käynnissä\n"
 "Haluatko varmasti lopettaa laskennan?"
 
-#: src/callback_func.c:111
+#: src/callback_func.c:154
 msgid ""
 "The frequency loop is running\n"
 "Are you sure you wish to close this window?"
@@ -3476,7 +3494,24 @@ msgstr ""
 "Taajuussilmukka on käynnissä\n"
 "Haluatko varmasti sulkea tämän ikkunan?"
 
-#: src/callback_func.c:269
+#: src/callback_func.c:378
+#, c-format
+msgid "%s — %s%s, Tag Number %d"
+msgstr "%s — %s%s, tunnistenumero %d"
+
+# xnec2c-exempt: symbol
+#: src/callback_func.c:384
+#, c-format
+msgid "%s — %s%s"
+msgstr ""
+
+#: src/callback_func.c:413
+#, c-format
+msgid "Card field %s holds %d, which none of its radio buttons shows\n"
+msgstr ""
+"Korttikenttä %s sisältää arvon %d, jota mikään sen valintanapeista ei näytä\n"
+
+#: src/callback_func.c:742
 #, c-format
 msgid ""
 "Excitation type %d has no feedpoint: VSWR and impedance plots are hidden.\n"
@@ -3484,47 +3519,47 @@ msgstr ""
 "Herätetyypillä %d ei ole herätepistettä: VSWR- ja impedanssikuvaajat on "
 "piilotettu.\n"
 
-#: src/callback_func.c:333
+#: src/callback_func.c:806
 msgid "View Currents"
 msgstr "Näytä virrat"
 
-#: src/callback_func.c:335
+#: src/callback_func.c:808
 msgid "View Charges"
 msgstr "Näytä varaukset"
 
-#: src/callback_func.c:337
+#: src/callback_func.c:810
 msgid "View Geometry"
 msgstr "Näytä geometria"
 
-#: src/callback_func.c:395
+#: src/callback_func.c:868
 msgid "PNG images (*.png)"
 msgstr "PNG-kuvat (*.png)"
 
-#: src/callback_func.c:397
+#: src/callback_func.c:870
 msgid "GNUplot files (*.gplot)"
 msgstr "GNUplot-tiedostot (*.gplot)"
 
-#: src/callback_func.c:399
+#: src/callback_func.c:872
 msgid "NEC2 files (*.nec)"
 msgstr "NEC2-tiedostot (*.nec)"
 
-#: src/callback_func.c:401
+#: src/callback_func.c:874
 msgid "Touchstone 1-port files (*.s1p)"
 msgstr "Touchstone 1-porttitiedostot (*.s1p)"
 
-#: src/callback_func.c:403
+#: src/callback_func.c:876
 msgid "Touchstone 2-port files (*.s2p)"
 msgstr "Touchstone 2-porttitiedostot (*.s2p)"
 
-#: src/callback_func.c:405
+#: src/callback_func.c:878
 msgid "Comma-separated CSV files (*.csv)"
 msgstr "Pilkuilla erotetut CSV-tiedostot (*.csv)"
 
-#: src/callbacks.c:81 src/callbacks.c:97 src/freqplots/freqplots_core.c:69
+#: src/callbacks.c:83 src/callbacks.c:99 src/freqplots/freqplots_core.c:69
 msgid "Antenna Temperature"
 msgstr "Antennin lämpötila"
 
-#: src/callbacks.c:82
+#: src/callbacks.c:84
 #, c-format
 msgid ""
 "Ground plane detected in model. Ta results will overcount ground effects. "
@@ -3533,7 +3568,7 @@ msgstr ""
 "Maataso havaittu mallissa. Ta-tulokset yliarvioivat maavaikutuksia. "
 "Vapaatila-mallit ovat vakiomenetelmä antennin lämpötilan arviointiin."
 
-#: src/callbacks.c:98
+#: src/callbacks.c:100
 #, c-format
 msgid ""
 "Max gain at θ=%.0f° (%.0f° from XY plane). Convention assumes beam in XY "
@@ -3542,12 +3577,12 @@ msgstr ""
 "Maksimivahvistus kohdassa θ=%.0f° (%.0f° XY-tasosta). Käytäntö olettaa "
 "keilan XY-tasossa havaintoelevaatiokulman asettamiseksi valintapyörällä."
 
-#: src/callbacks.c:184 src/callbacks.c:518 src/callbacks.c:1652
-#: src/callbacks.c:1822
+#: src/callbacks.c:186 src/callbacks.c:503 src/callbacks.c:1637
+#: src/callbacks.c:1806
 msgid "Are you sure you wish to quit xnec2c?"
 msgstr "Haluatko varmasti lopettaa xnec2c:n?"
 
-#: src/callbacks.c:288
+#: src/callbacks.c:290
 msgid ""
 "A new NEC2 input file may not be created\n"
 "while the Frequency Loop is running"
@@ -3555,7 +3590,7 @@ msgstr ""
 "Uutta NEC2-syötetiedostoa ei voi luoda\n"
 "taajuussilmukan ollessa käynnissä"
 
-#: src/callbacks.c:325
+#: src/callbacks.c:327
 msgid ""
 "A new NEC2 input file may not be opened\n"
 "while the Frequency Loop is running"
@@ -3563,22 +3598,22 @@ msgstr ""
 "Uutta NEC2-syötetiedostoa ei voi avata\n"
 "taajuussilmukan ollessa käynnissä"
 
-#: src/callbacks.c:444
+#: src/callbacks.c:446
 msgid "xnec2c geometry optimizer"
 msgstr "xnec2c-geometriaoptimoija"
 
-#: src/callbacks.c:445
+#: src/callbacks.c:447
 #, c-format
 msgid ""
 "xnec2c was built without inotify support: the optimizer cannot be enabled."
 msgstr ""
 "xnec2c käännettiin ilman inotify-tukea: optimoijaa ei voi ottaa käyttöön."
 
-#: src/callbacks.c:466
+#: src/callbacks.c:467
 msgid "Xnec2c Optimizer"
 msgstr "Xnec2c-optimoija"
 
-#: src/callbacks.c:466
+#: src/callbacks.c:467
 #, c-format
 msgid ""
 "No files are selected for writing. However, xnec2c will still reload and "
@@ -3589,22 +3624,22 @@ msgstr ""
 "syötetiedoston uudelleen muutoksesta, kun inotify käynnistää sen. Valitse "
 "kirjoitettavat tiedostot kohdasta \"Tiedosto->Optimointiasetukset\"."
 
-#: src/callbacks.c:949 src/callbacks.c:1266 src/callbacks.c:1848
+#: src/callbacks.c:934 src/callbacks.c:1251 src/callbacks.c:1832
 msgid "Are you sure you wish to close this window?"
 msgstr "Haluatko varmasti sulkea tämän ikkunan?"
 
-#: src/callbacks.c:1480
+#: src/callbacks.c:1465
 #, c-format
 msgid "OpenGL is not available on this display; cannot enable renderer.\n"
 msgstr ""
 "OpenGL ei ole saatavilla tällä näytöllä; renderöijää ei voi ottaa käyttöön.\n"
 
-#: src/callbacks.c:1788
+#: src/callbacks.c:1772
 #, c-format
 msgid "No open NEC2 input file"
 msgstr "Ei avointa NEC2-syötetiedostoa"
 
-#: src/callbacks.c:1879 src/callbacks.c:1909
+#: src/callbacks.c:1865 src/callbacks.c:1893
 msgid ""
 "NEC2 Editor's data may not be saved\n"
 "while the Frequency Loop is running"
@@ -3612,7 +3647,7 @@ msgstr ""
 "NEC2-editorin tietoja ei voi tallentaa\n"
 "taajuussilmukan ollessa käynnissä"
 
-#: src/callbacks.c:1891 src/callbacks.c:1917
+#: src/callbacks.c:1877 src/callbacks.c:1901
 msgid "untitled.nec"
 msgstr "nimetön.nec"
 
@@ -3631,211 +3666,193 @@ msgstr "virheellinen segmenttiskaalan koodaus %d, käytetään mallisädettä\n"
 msgid "far-field contribution needs radiation pattern data\n"
 msgstr "kaukokentän osuus vaatii säteilykuviotietoja\n"
 
-#: src/cmnd_edit.c:109
-#, c-format
-msgid ""
-"Get_Command_Data(): Error reading\n"
-"row data: Invalid list iterator"
-msgstr ""
-"Get_Command_Data(): Virhe luettaessa\n"
-"rivitietoja: Virheellinen luetteloiteraattori"
-
-#: src/cmnd_edit.c:152
-#, c-format
-msgid ""
-"Set_Command_Data(): Error writing row data\n"
-"Please re-select row"
-msgstr ""
-"Set_Command_Data(): Virhe kirjoitettaessa rivitietoja\n"
-"Valitse rivi uudelleen"
-
-#: src/cmnd_edit.c:491
+#: src/cmnd_edit.c:581
 msgid "Voltage Real Part"
 msgstr "Jännitteen reaaliosa"
 
-#: src/cmnd_edit.c:492
+#: src/cmnd_edit.c:582
 msgid "Voltage Imaginary Part"
 msgstr "Jännitteen imaginaariosa"
 
-#: src/cmnd_edit.c:493 src/cmnd_edit.c:1775
+#: src/cmnd_edit.c:583 src/cmnd_edit.c:2131
 msgid "Normalization Factor"
 msgstr "Normalisointikerroin"
 
-#: src/cmnd_edit.c:494 src/cmnd_edit.c:495 src/cmnd_edit.c:496
-#: src/cmnd_edit.c:532 src/cmnd_edit.c:533 src/cmnd_edit.c:2015
-#: src/cmnd_edit.c:2026 src/cmnd_edit.c:2027
+#: src/cmnd_edit.c:584 src/cmnd_edit.c:585 src/cmnd_edit.c:586
+#: src/cmnd_edit.c:622 src/cmnd_edit.c:623 src/cmnd_edit.c:2383
+#: src/cmnd_edit.c:2394 src/cmnd_edit.c:2395
 msgid "  ** NOT USED **"
 msgstr "  ** EI KÄYTÖSSÄ **"
 
-#: src/cmnd_edit.c:514
+#: src/cmnd_edit.c:604
 msgid "Num of Theta Angles"
 msgstr "Theta-kulmien lukumäärä"
 
-#: src/cmnd_edit.c:515
+#: src/cmnd_edit.c:605
 msgid "Num of Phi Angles"
 msgstr "Phi-kulmien lukumäärä"
 
-#: src/cmnd_edit.c:516
+#: src/cmnd_edit.c:606
 msgid "Theta Angle (deg)"
 msgstr "Theta-kulma (deg)"
 
-#: src/cmnd_edit.c:517
+#: src/cmnd_edit.c:607
 msgid "Phi Angle (deg)"
 msgstr "Phi-kulma (deg)"
 
-#: src/cmnd_edit.c:518
+#: src/cmnd_edit.c:608
 msgid "Eta Angle (deg)"
 msgstr "Eta-kulma (deg)"
 
-#: src/cmnd_edit.c:519
+#: src/cmnd_edit.c:609
 msgid "Theta Increment (deg)"
 msgstr "Theta-lisäys (deg)"
 
-#: src/cmnd_edit.c:520
+#: src/cmnd_edit.c:610
 msgid "Phi Increment (deg)"
 msgstr "Phi-lisäys (deg)"
 
-#: src/cmnd_edit.c:521
+#: src/cmnd_edit.c:611
 msgid "Minor/Major Axis"
 msgstr "Pieni/suuri akseli"
 
-#: src/cmnd_edit.c:534
+#: src/cmnd_edit.c:624
 msgid "X Position (m)"
 msgstr "X-sijainti (m)"
 
-#: src/cmnd_edit.c:535
+#: src/cmnd_edit.c:625
 msgid "Y Position (m)"
 msgstr "Y-sijainti (m)"
 
-#: src/cmnd_edit.c:536
+#: src/cmnd_edit.c:626
 msgid "Z Position (m)"
 msgstr "Z-sijainti (m)"
 
-#: src/cmnd_edit.c:537
+#: src/cmnd_edit.c:627
 msgid "alpha Angle (deg)"
 msgstr "alfa-kulma (deg)"
 
-#: src/cmnd_edit.c:538
+#: src/cmnd_edit.c:628
 msgid "beta Angle (deg)"
 msgstr "beeta-kulma (deg)"
 
-#: src/cmnd_edit.c:539
+#: src/cmnd_edit.c:629
 msgid "Current Moment (A.m)"
 msgstr "Virtamomentti (A.m)"
 
-#: src/cmnd_edit.c:1752
+#: src/cmnd_edit.c:2108
 msgid "Points in Z"
 msgstr "Pisteitä Z:ssä"
 
-#: src/cmnd_edit.c:1753
+#: src/cmnd_edit.c:2109
 msgid "Initial Z (m)"
 msgstr "Alku-Z (m)"
 
-#: src/cmnd_edit.c:1754
+#: src/cmnd_edit.c:2110
 msgid "Increment in Z"
 msgstr "Z-lisäys"
 
-#: src/cmnd_edit.c:1755
+#: src/cmnd_edit.c:2111
 msgid "Field Point R (m)"
 msgstr "Kenttäpiste R (m)"
 
-#: src/cmnd_edit.c:1766
+#: src/cmnd_edit.c:2122
 msgid "R (m) (Optional)"
 msgstr "R (m) (valinnainen)"
 
-#: src/cmnd_edit.c:1779
+#: src/cmnd_edit.c:2135
 msgid "** NOT USED **"
 msgstr "** EI KÄYTÖSSÄ **"
 
-#: src/cmnd_edit.c:1989 src/cmnd_edit.c:2013
+#: src/cmnd_edit.c:2357 src/cmnd_edit.c:2381
 msgid "Resistance Ohm"
 msgstr "Resistanssi Ohm"
 
-#: src/cmnd_edit.c:1990
+#: src/cmnd_edit.c:2358
 msgid "Inductance uH"
 msgstr "Induktanssi uH"
 
-#: src/cmnd_edit.c:1991
+#: src/cmnd_edit.c:2359
 msgid "Capacitance pF"
 msgstr "Kapasitanssi pF"
 
-#: src/cmnd_edit.c:2001
+#: src/cmnd_edit.c:2369
 msgid "Resistance Ohm/m"
 msgstr "Resistanssi Ohm/m"
 
-#: src/cmnd_edit.c:2002
+#: src/cmnd_edit.c:2370
 msgid "Inductance uH/m"
 msgstr "Induktanssi uH/m"
 
-#: src/cmnd_edit.c:2003
+#: src/cmnd_edit.c:2371
 msgid "Capacitance pF/m"
 msgstr "Kapasitanssi pF/m"
 
-#: src/cmnd_edit.c:2014
+#: src/cmnd_edit.c:2382
 msgid "Reactance Ohm"
 msgstr "Reaktanssi Ohm"
 
-#: src/cmnd_edit.c:2686
+#: src/cmnd_edit.c:3103
 msgid "Points in X-axis"
 msgstr "Pisteitä X-akselilla"
 
-#: src/cmnd_edit.c:2687
+#: src/cmnd_edit.c:3104
 msgid "Points in Y-axis"
 msgstr "Pisteitä Y-akselilla"
 
-#: src/cmnd_edit.c:2688
+#: src/cmnd_edit.c:3105
 msgid "Points in Z-axis"
 msgstr "Pisteitä Z-akselilla"
 
-#: src/cmnd_edit.c:2689
+#: src/cmnd_edit.c:3106
 msgid "First Point X (m)"
 msgstr "Ensimmäinen piste X (m)"
 
-#: src/cmnd_edit.c:2690
+#: src/cmnd_edit.c:3107
 msgid "First Point Y (m)"
 msgstr "Ensimmäinen piste Y (m)"
 
-#: src/cmnd_edit.c:2691
+#: src/cmnd_edit.c:3108
 msgid "First Point Z (m)"
 msgstr "Ensimmäinen piste Z (m)"
 
-#: src/cmnd_edit.c:2692
+#: src/cmnd_edit.c:3109
 msgid "Increment in X (m)"
 msgstr "X-lisäys (m)"
 
-#: src/cmnd_edit.c:2693
+#: src/cmnd_edit.c:3110
 msgid "Increment in Y (m)"
 msgstr "Y-lisäys (m)"
 
-#: src/cmnd_edit.c:2694
+#: src/cmnd_edit.c:3111
 msgid "Increment in Z (m)"
 msgstr "Z-lisäys (m)"
 
-#: src/cmnd_edit.c:2702
+#: src/cmnd_edit.c:3119
 msgid "Points along R"
 msgstr "Pisteitä R:n suunnassa"
 
-#: src/cmnd_edit.c:2703
+#: src/cmnd_edit.c:3120
 msgid "Points along Phi"
 msgstr "Pisteitä Phi:n suunnassa"
 
-#: src/cmnd_edit.c:2704
+#: src/cmnd_edit.c:3121
 msgid "Points along Theta"
 msgstr "Pisteitä Theta:n suunnassa"
 
-#: src/cmnd_edit.c:2705
+#: src/cmnd_edit.c:3122
 msgid "First Point R (m)"
 msgstr "Ensimmäinen piste R (m)"
 
-#: src/cmnd_edit.c:2706
+#: src/cmnd_edit.c:3123
 msgid "First Point Phi"
 msgstr "Ensimmäinen piste Phi"
 
-#: src/cmnd_edit.c:2707
+#: src/cmnd_edit.c:3124
 msgid "First Point Theta"
 msgstr "Ensimmäinen piste Theta"
 
-#: src/cmnd_edit.c:2708
+#: src/cmnd_edit.c:3125
 msgid "Increment in R (m)"
 msgstr "R-lisäys (m)"
 
@@ -3867,6 +3884,193 @@ msgstr ""
 msgid "invalid color tone %d, using power\n"
 msgstr "virheellinen skaalaperhe %d, käytetään potenssia\n"
 
+#: src/deck/deck_check.c:135
+#, c-format
+msgid ""
+"Geometry data error\n"
+"Tag number is negative"
+msgstr ""
+"Geometriatietovirhe\n"
+"Tunnistenumero on negatiivinen"
+
+#: src/deck/deck_check.c:143
+#, c-format
+msgid ""
+"Geometry data error\n"
+"Number of segments is less than 1"
+msgstr ""
+"Geometriatietojen virhe\n"
+"Segmenttien määrä on pienempi kuin 1"
+
+#: src/deck/deck_check.c:149
+#, c-format
+msgid "warning - number of segments is greater than 1000000\n"
+msgstr "varoitus - segmenttien määrä on suurempi kuin 1000000\n"
+
+#: src/deck/deck_check.c:175 src/geometry.c:158
+#, c-format
+msgid "Arc angle exceeds 360 degrees"
+msgstr "Kaaren kulma ylittää 360 astetta"
+
+#: src/deck/deck_check.c:209
+#, c-format
+msgid "Geometry GC data card error"
+msgstr "Geometrian GC-tietokortin virhe"
+
+#: src/deck/deck_check.c:233
+#, c-format
+msgid ""
+"\"GF\" card (NGF solution)\n"
+"is not supported"
+msgstr ""
+"\"GF\"-korttia (NGF-ratkaisu)\n"
+"ei tueta"
+
+#: src/deck/deck_check.c:262 src/input.c:843
+#, c-format
+msgid "Move GM data card error"
+msgstr "Siirron GM-tietokortin virhe"
+
+#: src/deck/deck_check.c:351
+#, c-format
+msgid ""
+"Max frequency <= Min frequency in FR card\n"
+"Please check FR card data and correct"
+msgstr ""
+"Maksimitaajuus <= minimitaajuus FR-kortissa\n"
+"Tarkista FR-kortin tiedot ja korjaa"
+
+#: src/deck/deck_check.c:417
+#, c-format
+msgid ""
+"radial wire g.s. approximation\n"
+"may not be used with Sommerfeld ground option"
+msgstr ""
+"säteittäislangan maajärjestelmäapproksimaatio\n"
+"ei voi käyttää Sommerfeld-maavaihtoehdon kanssa"
+
+#: src/deck/deck_check.c:447
+#, c-format
+msgid ""
+"Data fault on loading card\n"
+"itag step1 is greater than itag step2"
+msgstr ""
+"Tietovirhe kuormituskortissa\n"
+"itag step1 on suurempi kuin itag step2"
+
+#: src/deck/deck_check.c:474
+#, c-format
+msgid ""
+"Transmission Line impedance = 0\n"
+"is not valid. Please correct NT or TL card"
+msgstr ""
+"Siirtolinjan impedanssi = 0\n"
+"ei kelpaa. Korjaa NT- tai TL-kortti"
+
+#: src/deck/deck_check.c:530
+#, c-format
+msgid ""
+"Surface wave option (I1=1)\n"
+"of RP command not implemented"
+msgstr ""
+"Pinta-aaltovaihtoehto (I1=1)\n"
+"RP-komennossa ei toteutettu"
+
+#: src/deck/deck_check.c:537
+msgid "NTH below 1; computing one theta angle"
+msgstr "NTH alle 1; lasketaan yksi theta-kulma"
+
+#: src/deck/deck_check.c:539
+msgid "NPH below 1; computing one phi angle"
+msgstr "NPH alle 1; lasketaan yksi phi-kulma"
+
+#: src/deck/deck_check.c:699
+#, c-format
+msgid ""
+"%s card: tag 0 selects segment %d by absolute position in the structure, not "
+"within a tagged wire; give the wire a tag number and reference the segment "
+"within that tag unless absolute positioning is intended\n"
+msgstr ""
+"%s-kortti: tunniste 0 valitsee segmentin %d rakenteen absoluuttisen "
+"sijainnin perusteella, ei tunnisteella merkityn langan sisältä; anna "
+"langalle tunnistenumero ja viittaa segmenttiin kyseisen tunnisteen sisällä, "
+"ellei absoluuttista sijoitusta tarkoiteta\n"
+
+#: src/deck/deck_check.c:709 src/geometry.c:787
+#, c-format
+msgid ""
+"Parameter specifying segment\n"
+"position in a group of equal tags is zero"
+msgstr ""
+"Segmentin sijaintia määrittävä\n"
+"parametri samantunnuksisten ryhmässä on nolla"
+
+#: src/deck/deck_check.c:722 src/geometry.c:806
+#, c-format
+msgid ""
+"Segment tag number error: No segment found with tag %d.\n"
+"You are referencing an unknown tag or segment in a control card.\n"
+"Valid tags in your geometry are those assigned to GW/GA/GH/SP cards."
+msgstr ""
+"Segmentin tunnusnumerovirhe: Segmenttiä tunnisteella %d ei löytynyt.\n"
+"Viittaat tuntemattomaan tunnisteeseen tai segmenttiin ohjauskortissa.\n"
+"Kelvolliset tunnisteet geometriassasi ovat GW/GA/GH/SP-korteille määritetyt."
+
+# xnec2c-exempt: symbol
+#: src/deck/deck_problem.c:122 src/deck/deck_problem.c:126
+#: src/deck/deck_problem.c:130 src/deck/deck_problem.c:292 src/interface.c:227
+#: src/opt_file.c:342 src/opt_file.c:658 src/utils.c:417 src/utils.c:419
+#, c-format
+msgid "%s\n"
+msgstr ""
+
+#: src/deck/deck_text.c:289
+#, c-format
+msgid "Moved CM card from the geometry into the comments"
+msgstr "CM-kortti siirretty geometriasta kommentteihin"
+
+#: src/deck/deck_text.c:293
+#, c-format
+msgid "Moved CM card from the commands into the comments"
+msgstr "CM-kortti siirretty komennoista kommentteihin"
+
+#: src/deck/deck_text.c:380
+#, c-format
+msgid "Comments lacked their CE card; inserted one"
+msgstr "Kommenteista puuttui CE-kortti; lisättiin yksi"
+
+#: src/deck/deck_text.c:406 src/input.c:1069
+#, c-format
+msgid "Command card in geometry section"
+msgstr "Komentokortti geometriaosiossa"
+
+#: src/deck/deck_text.c:439 src/input.c:2372
+#, c-format
+msgid ""
+"Geometry data card error\n"
+"Unexpected EOF while reading input file\n"
+"Appending a default GE card"
+msgstr ""
+"Geometriatietokortin virhe\n"
+"Odottamaton EOF luettaessa syötetiedostoa\n"
+"Lisätään oletus-GE-kortti"
+
+#: src/deck/deck_text.c:446 src/input.c:2126
+#, c-format
+msgid ""
+"Command data card error\n"
+"Unexpected EOF while reading input file\n"
+"Appending a default EN card"
+msgstr ""
+"Komentotietokortin virhe\n"
+"Odottamaton EOF luettaessa syötetiedostoa\n"
+"Lisätään oletus-EN-kortti"
+
+#: src/deck/deck_text.c:552 src/utils.c:784
+#, c-format
+msgid "xnec2c[%d]: %s: Failed to open file: %s\n"
+msgstr "xnec2c[%d]: %s: Tiedoston avaus epäonnistui: %s\n"
+
 #: src/expr_edit.h:34
 msgid ""
 "Value is controlled by an SY expression.\n"
@@ -3880,12 +4084,12 @@ msgstr ""
 msgid "step size limited at z= %10.5f"
 msgstr "askelkoko rajoitettu kohdassa Z= %10.5f"
 
-#: src/fork.c:334 src/fork.c:593
+#: src/fork.c:337 src/fork.c:598
 #, c-format
 msgid "child %d  length %d  return %d\n"
 msgstr "lapsi %d  pituus %d  paluu %d\n"
 
-#: src/fork.c:599
+#: src/fork.c:604
 #, c-format
 msgid "early EOF?, child %d  length %d  return %d\n"
 msgstr "varhainen EOF?, lapsi %d  pituus %d  paluu %d\n"
@@ -4207,161 +4411,59 @@ msgstr ""
 msgid "VSWR vs Frequency"
 msgstr "VSWR vs taajuus"
 
-#: src/geom_edit.c:108 src/geom_edit.c:1982 src/geom_edit.c:2254
-#: src/geom_edit.c:2685
-#, c-format
-msgid ""
-"Error reading row data\n"
-"Invalid list iterator"
-msgstr ""
-"Virhe rivitietojen lukemisessa\n"
-"Virheellinen lista-iteraattori"
-
-#: src/geom_edit.c:151 src/geom_edit.c:181
-#, c-format
-msgid ""
-"Error writing row data\n"
-"Please re-select row"
-msgstr ""
-"Virhe rivitietojen kirjoittamisessa\n"
-"Valitse rivi uudelleen"
-
-#: src/geom_edit.c:577
-#, c-format
-msgid ""
-"GC card preceded by GW card\n"
-"with non-zero wire radius"
-msgstr ""
-"GC-korttia edeltää GW-kortti\n"
-"jolla on nollasta poikkeava lankasäde"
-
-#: src/geom_edit.c:581
-#, c-format
-msgid "No GW card before GC card"
-msgstr "Ei GW-korttia ennen GC-korttia"
-
-#: src/geom_edit.c:605
-#, c-format
-msgid ""
-"No GC card after a GW card\n"
-"with a zero wire radius"
-msgstr ""
-"Ei GC-korttia GW-kortin jälkeen\n"
-"jolla on nolla lankasäde"
-
-#: src/geom_edit.c:614
-#, c-format
-msgid ""
-"GC card follows a GW card\n"
-"with non-zero wire radius"
-msgstr ""
-"GC-kortti seuraa GW-korttia\n"
-"jolla on nollasta poikkeava lankasäde"
-
-#: src/geom_edit.c:1019
-#, c-format
-msgid ""
-"SC card preceded by SP card\n"
-"with arbitrary patch type"
-msgstr ""
-"SC-korttia edeltää SP-kortti\n"
-"mielivaltaisella patch-tyypillä"
-
-#: src/geom_edit.c:1031
-#, c-format
-msgid "No SP or SM card before SC card"
-msgstr "Ei SP- tai SM-korttia ennen SC-korttia"
-
-#: src/geom_edit.c:1051
-#, c-format
-msgid ""
-"No SC card after an SP card\n"
-"with non-arbitrary patch type"
-msgstr ""
-"Ei SC-korttia SP-kortin jälkeen\n"
-"ei-mielivaltaisella patch-tyypillä"
-
-#: src/geom_edit.c:1058
-#, c-format
-msgid ""
-"SC card follows an SP card\n"
-"with arbitrary patch type"
-msgstr ""
-"SC-kortti seuraa SP-korttia\n"
-"mielivaltaisella patch-tyypillä"
-
-#: src/geom_edit.c:1071
-#, c-format
-msgid "No SC card after an SM card"
-msgstr "Ei SC-korttia SM-kortin jälkeen"
-
-#: src/geom_edit.c:1166
+#: src/geom_edit.c:1677
 msgid "Corner 1 - X"
 msgstr "Kulma 1 - X"
 
-#: src/geom_edit.c:1168
+#: src/geom_edit.c:1679
 msgid "Corner 1 - Y"
 msgstr "Kulma 1 - Y"
 
-#: src/geom_edit.c:1170
+#: src/geom_edit.c:1681
 msgid "Corner 1 - Z"
 msgstr "Kulma 1 - Z"
 
-#: src/geom_edit.c:1172
+#: src/geom_edit.c:1683
 msgid "Corner 2 - X"
 msgstr "Kulma 2 - X"
 
-#: src/geom_edit.c:1174
+#: src/geom_edit.c:1685
 msgid "Corner 2 - Y"
 msgstr "Kulma 2 - Y"
 
-#: src/geom_edit.c:1176
+#: src/geom_edit.c:1687
 msgid "Corner 2 - Z"
 msgstr "Kulma 2 - Z"
 
-#: src/geom_edit.c:2843
+#: src/geom_edit.c:3491
 msgid "SY Card Editor"
 msgstr "SY-korttieditori"
 
-#: src/geom_edit.c:2853
+#: src/geom_edit.c:3504
 msgid "SY definition (e.g. FREQ=146, LAMBDA=300/FREQ):"
 msgstr "SY-määrittely (esim. FREQ=146, LAMBDA=300/FREQ):"
 
-#: src/geom_edit.c:2952
+#: src/geom_edit.c:3640
 #, c-format
 msgid "NEC2 editor window not open"
 msgstr "NEC2-editori-ikkuna ei ole auki"
 
-#: src/geom_edit.c:2980
-#, c-format
-msgid ""
-"Frequency (FR) cards not yet processed.\n"
-"You may need to save the NEC2 Editor data first."
-msgstr ""
-"Taajuuskortteja (FR) ei ole vielä käsitelty.\n"
-"NEC2-editorin tiedot on ehkä tallennettava ensin."
-
-#: src/geometry.c:118
+#: src/geometry.c:120
 #, c-format
 msgid "Number of segments < 1"
 msgstr "Segmenttien määrä < 1"
 
-#: src/geometry.c:155
-#, c-format
-msgid "Arc angle exceeds 360 degrees"
-msgstr "Kaaren kulma ylittää 360 astetta"
-
-#: src/geometry.c:294
+#: src/geometry.c:297
 #, c-format
 msgid "Error in conect(): np > n"
 msgstr "Virhe funktiossa conect(): np > n"
 
-#: src/geometry.c:325 src/geometry.c:373
+#: src/geometry.c:328 src/geometry.c:379
 #, c-format
 msgid "geometry data error: segment %d extends below ground\n"
 msgstr "geometriatietovirhe: segmentti %d ulottuu maatason alapuolelle\n"
 
-#: src/geometry.c:326 src/geometry.c:374
+#: src/geometry.c:332 src/geometry.c:383
 #, c-format
 msgid ""
 "Geometry data error\n"
@@ -4370,12 +4472,12 @@ msgstr ""
 "Geometriatietovirhe\n"
 "Segmentti ulottuu maatason alapuolelle"
 
-#: src/geometry.c:383
+#: src/geometry.c:392
 #, c-format
 msgid "geometry data error: segment %d lies in ground plane\n"
 msgstr "geometriatietovirhe: segmentti %d sijaitsee maatasossa\n"
 
-#: src/geometry.c:384
+#: src/geometry.c:396
 #, c-format
 msgid ""
 "Geometry data error\n"
@@ -4384,18 +4486,12 @@ msgstr ""
 "Geometriatietovirhe\n"
 "Segmentti sijaitsee maatasossa"
 
-# xnec2c-exempt: name
-#: src/geometry.c:474
-#, c-format
-msgid "ipsym = 0\n"
-msgstr ""
-
-#: src/geometry.c:475
+#: src/geometry.c:486
 #, c-format
 msgid "Error: ipsym = 0"
 msgstr "Virhe: ipsym = 0"
 
-#: src/geometry.c:528
+#: src/geometry.c:539
 #, c-format
 msgid ""
 "Segment connection count exceeds a full mesh, which is unlikely: data.n=%ld "
@@ -4404,7 +4500,7 @@ msgstr ""
 "Segmenttiliitäntöjen määrä ylittää täyden verkon, mikä on epätodennäköistä: "
 "data.n=%ld segj.maxcon=%lu\n"
 
-#: src/geometry.c:530
+#: src/geometry.c:544
 #, c-format
 msgid ""
 "Segment connection count exceeds a full mesh, which is unlikely!\n"
@@ -4413,7 +4509,7 @@ msgstr ""
 "Segmenttiliitäntöjen määrä ylittää täyden verkon, mikä on epätodennäköistä!\n"
 "Tarkista päällekkäiset tai lähes yhdistetyt segmentit\n"
 
-#: src/geometry.c:744
+#: src/geometry.c:786
 #, c-format
 msgid ""
 "check data, parameter specifying segment: position in a group of equal tags "
@@ -4422,51 +4518,12 @@ msgstr ""
 "tarkista tiedot, segmentin sijaintia määrittävä parametri: sijainti "
 "samantunnuksisten ryhmässä ei saa olla nolla\n"
 
-#: src/geometry.c:745
-#, c-format
-msgid ""
-"Parameter specifying segment\n"
-"position in a group of equal tags is zero"
-msgstr ""
-"Segmentin sijaintia määrittävä\n"
-"parametri samantunnuksisten ryhmässä on nolla"
-
-#: src/geometry.c:777
+#: src/geometry.c:802
 #, c-format
 msgid "no segment has an itag of %d\n"
 msgstr "millään segmentillä ei ole itag-arvoa %d\n"
 
-#: src/geometry.c:781
-#, c-format
-msgid ""
-"Segment tag number error: Tag 0 is reserved and cannot be used.\n"
-"Check your geometry cards (especially GM cards) to ensure tag values are "
-"valid.\n"
-"For GM cards: verify 'start from tag' and 'tag increment' don't create tag 0."
-msgstr ""
-"Segmentin tunnusnumerovirhe: Tunniste 0 on varattu eikä sitä voi käyttää.\n"
-"Tarkista geometriakortit (erityisesti GM-kortit) varmistaaksesi "
-"tunnusarvojen kelvollisuuden.\n"
-"GM-korteille: varmista etteivät 'aloitustunniste' ja 'tunnuslisäys' luo "
-"tunnistetta 0."
-
-#: src/geometry.c:789
-#, c-format
-msgid ""
-"Segment tag number error: No segment found with tag %d.\n"
-"You are referencing an unknown tag or segment in a control card.\n"
-"Valid tags in your geometry are those assigned to GW/GA/GH/SP cards."
-msgstr ""
-"Segmentin tunnusnumerovirhe: Segmenttiä tunnisteella %d ei löytynyt.\n"
-"Viittaat tuntemattomaan tunnisteeseen tai segmenttiin ohjauskortissa.\n"
-"Kelvolliset tunnisteet geometriassasi ovat GW/GA/GH/SP-korteille määritetyt."
-
-#: src/geometry.c:1064
-#, c-format
-msgid "corners of quadrilateral: patch do not lie in a plane\n"
-msgstr "nelikulmion kulmat: patch ei sijaitse tasossa\n"
-
-#: src/geometry.c:1065
+#: src/geometry.c:1083
 #, c-format
 msgid ""
 "Corners of quadrilateral\n"
@@ -4475,12 +4532,12 @@ msgstr ""
 "Nelikulmaisen patchin\n"
 "kulmat eivät sijaitse tasossa"
 
-#: src/geometry.c:1170 src/geometry.c:1247 src/geometry.c:1325
+#: src/geometry.c:1188 src/geometry.c:1271 src/geometry.c:1355
 #, c-format
 msgid "geometry data error: segment %d lies in plane of symmetry\n"
 msgstr "geometriatietovirhe: segmentti %d sijaitsee symmetriatasossa\n"
 
-#: src/geometry.c:1171 src/geometry.c:1248 src/geometry.c:1326
+#: src/geometry.c:1192 src/geometry.c:1275 src/geometry.c:1359
 #, c-format
 msgid ""
 "Geometry data error\n"
@@ -4489,12 +4546,12 @@ msgstr ""
 "Geometriatietovirhe\n"
 "Segmentti sijaitsee symmetriatasossa"
 
-#: src/geometry.c:1207 src/geometry.c:1284 src/geometry.c:1359
+#: src/geometry.c:1228 src/geometry.c:1311 src/geometry.c:1392
 #, c-format
 msgid "geometry data error: patch %d lies in plane of symmetry\n"
 msgstr "geometriatietovirhe: patch %d sijaitsee symmetriatasossa\n"
 
-#: src/geometry.c:1208 src/geometry.c:1285 src/geometry.c:1360
+#: src/geometry.c:1232 src/geometry.c:1315 src/geometry.c:1396
 #, c-format
 msgid ""
 "Geometry data error\n"
@@ -4503,7 +4560,22 @@ msgstr ""
 "Geometriatietovirhe\n"
 "patch sijaitsee symmetriatasossa"
 
-#: src/geometry.c:1480
+#: src/geometry.c:1505
+msgid "Probable invalid segment geometry.\n"
+msgstr "Todennäköisesti virheellinen segmenttigeometria.\n"
+
+#: src/geometry.c:1507
+#, c-format
+msgid ""
+"Invalid segment geometry.\n"
+"See warnings in the console for detail.\n"
+"Trying to continue..."
+msgstr ""
+"Virheellinen segmenttigeometria.\n"
+"Katso varoitukset konsolista lisätietoja varten.\n"
+"Yritetään jatkaa..."
+
+#: src/geometry.c:1538
 #, c-format
 msgid ""
 "tag=%d/seg=%d: endpoint distance=%.3e is too close (below connection "
@@ -4512,12 +4584,12 @@ msgstr ""
 "tag=%d/seg=%d: päätepisteen etäisyys=%.3e on liian lähellä (alle "
 "liitäntäkynnyksen=%.3e); segmentti yhdistyy itseensä\n"
 
-#: src/geometry.c:1485
+#: src/geometry.c:1543
 #, c-format
 msgid "tag=%d: suppressing additional self-connection warnings\n"
 msgstr "tag=%d: estetään lisää itseyhdistämisvaroituksia\n"
 
-#: src/geometry.c:1530
+#: src/geometry.c:1589
 #, c-format
 msgid ""
 "tag=%d/seg=%d: coincides with tag=%d/seg=%d; NEC2 cannot separate the "
@@ -4526,12 +4598,12 @@ msgstr ""
 "tag=%d/seg=%d: yhtyy kohteeseen tag=%d/seg=%d; NEC2 ei pysty erottamaan "
 "yhtyvien segmenttien virtoja toisistaan\n"
 
-#: src/geometry.c:1535
+#: src/geometry.c:1594
 #, c-format
 msgid "tag=%d: suppressing additional coincident segment warnings\n"
 msgstr "tag=%d: lisävaroitukset yhtyvistä segmenteistä vaimennetaan\n"
 
-#: src/geometry.c:1580
+#: src/geometry.c:1641
 #, c-format
 msgid ""
 "tag=%d/seg=%d: end gap=%.3e to tag=%d/seg=%d lies beyond connection "
@@ -4541,12 +4613,12 @@ msgstr ""
 "threshold=%.3e, mutta on enintään %gx sen arvosta; NEC2 jättää nämä päät "
 "liittämättä\n"
 
-#: src/geometry.c:1586
+#: src/geometry.c:1647
 #, c-format
 msgid "tag=%d: suppressing additional near-miss junction warnings\n"
 msgstr "tag=%d: lisävaroitukset lähes osuvista liitoksista vaimennetaan\n"
 
-#: src/geometry.c:1639
+#: src/geometry.c:1702
 #, c-format
 msgid ""
 "tag=%d/seg=%d: length=%.3e is too short (and close enough) to tag=%d/seg=%d "
@@ -4556,7 +4628,7 @@ msgstr ""
 "tag=%d/seg=%d pituus=%.3e, liitännän tunnistus voi epäonnistua tai "
 "oikosulkea\n"
 
-#: src/geometry.c:1645
+#: src/geometry.c:1708
 #, c-format
 msgid ""
 "tag=%d: suppressing additional connection detection may fail or short "
@@ -4565,7 +4637,7 @@ msgstr ""
 "tag=%d: estetään lisää liitännän tunnistus voi epäonnistua tai oikosulkea -"
 "varoituksia\n"
 
-#: src/geometry.c:1678
+#: src/geometry.c:1742
 #, c-format
 msgid ""
 "tag=%d/seg=%d: length/wavelength ratio of %.3f < 0.001; similarity of "
@@ -4576,12 +4648,12 @@ msgstr ""
 "samankaltaisuus johtaa numeerisiin epätarkkuuksiin (min=0.001, hyvä=0.05, "
 "suositeltu <= 0.1)\n"
 
-#: src/geometry.c:1683
+#: src/geometry.c:1747
 #, c-format
 msgid "tag=%d: suppressing additional short wavelength ratio errors\n"
 msgstr "tag=%d: estetään lisää lyhyen aallonpituussuhteen virheitä\n"
 
-#: src/geometry.c:1697
+#: src/geometry.c:1762
 #, c-format
 msgid ""
 "tag=%d/seg=%d: length/wavelength ratio of %.3f > 0.1; current sampling "
@@ -4592,12 +4664,12 @@ msgstr ""
 "näytteenottotarkkuus rajoitettu segmenttivälistyksen mukaan (min=0.001, "
 "hyvä=0.05, suositeltu <= 0.1)\n"
 
-#: src/geometry.c:1702
+#: src/geometry.c:1767
 #, c-format
 msgid "tag=%d: suppressing additional long wavelength ratio warnings\n"
 msgstr "tag=%d: estetään lisää pitkän aallonpituussuhteen varoituksia\n"
 
-#: src/geometry.c:1716
+#: src/geometry.c:1782
 #, c-format
 msgid ""
 "tag=%d/seg=%d: length/wavelength ratio of %.3f > 0.05; shorter segments "
@@ -4608,12 +4680,12 @@ msgstr ""
 "lisäävät tarkkuutta nopean virranmuutoksen alueilla (min=0.001, hyvä=0.05, "
 "suositeltu <=0.1)\n"
 
-#: src/geometry.c:1721
+#: src/geometry.c:1787
 #, c-format
 msgid "tag=%d: suppressing additional accuracy improvement suggestions\n"
 msgstr "tag=%d: estetään lisää tarkkuuden parannusehdotuksia\n"
 
-#: src/geometry.c:1752
+#: src/geometry.c:1818
 #, c-format
 msgid ""
 "tag=%d/seg=%d: length/radius ratio of %.1f < 2.0; standard thin-wire kernel "
@@ -4622,12 +4694,12 @@ msgstr ""
 "tag=%d/seg=%d: pituus/säde-suhde %.1f < 2.0; standardin ohutlankaytimen "
 "kenttävirhe ylittää 1%% huomattavasti (min=2.0, 1%%-tarkka=8.0)\n"
 
-#: src/geometry.c:1757
+#: src/geometry.c:1823
 #, c-format
 msgid "tag=%d: suppressing additional standard kernel ratio errors\n"
 msgstr "tag=%d: estetään lisää standardiytimen suhdevirheitä\n"
 
-#: src/geometry.c:1771
+#: src/geometry.c:1838
 #, c-format
 msgid ""
 "tag=%d/seg=%d: length/radius ratio of %.1f < 8.0; standard thin-wire kernel "
@@ -4636,12 +4708,12 @@ msgstr ""
 "tag=%d/seg=%d: pituus/säde-suhde %.1f < 8.0; standardin ohutlankaytimen "
 "kenttävirhe ylittää 1%% (min=2.0, 1%%-tarkka=8.0)\n"
 
-#: src/geometry.c:1776
+#: src/geometry.c:1843
 #, c-format
 msgid "tag=%d: suppressing additional standard kernel ratio warnings\n"
 msgstr "tag=%d: estetään lisää standardiytimen suhdevaroituksia\n"
 
-#: src/geometry.c:1792
+#: src/geometry.c:1859
 #, c-format
 msgid ""
 "tag=%d/seg=%d: length/radius ratio of %.1f < 0.5; extended thin-wire kernel "
@@ -4650,12 +4722,12 @@ msgstr ""
 "tag=%d/seg=%d: pituus/säde-suhde %.1f < 0.5; laajennetun ohutlankaytimen "
 "kenttävirhe ylittää 1%% huomattavasti (min=0.5, 1%%-tarkka=2.0)\n"
 
-#: src/geometry.c:1797
+#: src/geometry.c:1864
 #, c-format
 msgid "tag=%d: suppressing additional extended kernel ratio errors\n"
 msgstr "tag=%d: estetään lisää laajennetun ytimen suhdevirheitä\n"
 
-#: src/geometry.c:1811
+#: src/geometry.c:1879
 #, c-format
 msgid ""
 "tag=%d/seg=%d: length/radius ratio of %.1f < 2.0; extended thin-wire kernel "
@@ -4664,24 +4736,24 @@ msgstr ""
 "tag=%d/seg=%d: pituus/säde-suhde %.1f < 2.0; laajennetun ohutlankaytimen "
 "kenttävirhe ylittää 1%% (min=0.5, 1%%-tarkka=2.0)\n"
 
-#: src/geometry.c:1816
+#: src/geometry.c:1884
 #, c-format
 msgid "tag=%d: suppressing additional extended kernel ratio warnings\n"
 msgstr "tag=%d: estetään lisää laajennetun ytimen suhdevaroituksia\n"
 
-#: src/geometry.c:1833
+#: src/geometry.c:1901
 #, c-format
 msgid "Skipping overlap check for %d segments (use --force-verify to enable)\n"
 msgstr ""
 "Ohitetaan päällekkäisyystarkistus %d segmentille (käytä --force-verify "
 "ottaaksesi käyttöön)\n"
 
-#: src/geometry.c:1837
+#: src/geometry.c:1905
 #, c-format
 msgid "Forcing overlap check for %d segments\n"
 msgstr "Pakotetaan päällekkäisyystarkistus %d segmentille\n"
 
-#: src/geometry.c:1849
+#: src/geometry.c:1917
 #, c-format
 msgid "skipping frequency-dependent checks - no frequency data\n"
 msgstr "taajuusriippuvaiset tarkistukset ohitetaan - ei taajuustietoja\n"
@@ -4755,22 +4827,22 @@ msgstr "# Lähi-H-kenttä\n"
 msgid "# Poynting Vector\n"
 msgstr "# Poyntingin vektori\n"
 
-#: src/gnuplot.c:371
+#: src/gnuplot.c:373
 #, c-format
 msgid "# Radiation Pattern\n"
 msgstr "# Säteilykuvio\n"
 
-#: src/gnuplot.c:506
+#: src/gnuplot.c:508
 #, c-format
 msgid "# structure patch segments\n"
 msgstr "# rakenteen patch-segmentit\n"
 
-#: src/gnuplot.c:541
+#: src/gnuplot.c:543
 #, c-format
 msgid "# structure wire segments\n"
 msgstr "# rakenteen lankasegmentit\n"
 
-#: src/gnuplot.c:571
+#: src/gnuplot.c:573
 #, c-format
 msgid ""
 "View with: gnuplot -e \"set terminal qt; splot '%s' with lines; pause mouse "
@@ -4779,11 +4851,11 @@ msgstr ""
 "Katso komennolla: gnuplot -e \"set terminal qt; splot '%s' with lines; pause "
 "mouse close\"\n"
 
-#: src/gnuplot.c:583
+#: src/gnuplot.c:585
 msgid "Save Currents and Charges to CSV"
 msgstr "Tallenna virrat ja varaukset CSV-tiedostoon"
 
-#: src/gnuplot.c:584
+#: src/gnuplot.c:586
 #, c-format
 msgid ""
 "You must enable current data by clicking \"Currents\" or \"Charges\"in the "
@@ -4792,11 +4864,11 @@ msgstr ""
 "Sinun on otettava virtatiedot käyttöön napsauttamalla \"Virrat\" tai "
 "\"Varaukset\" xnec2c:n pääikkunassa."
 
-#: src/gnuplot.c:649 src/gnuplot.c:659
+#: src/gnuplot.c:651 src/gnuplot.c:661
 msgid "Save Patch Currents to CSV"
 msgstr "Tallenna pintavirrat CSV-tiedostoon"
 
-#: src/gnuplot.c:650
+#: src/gnuplot.c:652
 #, c-format
 msgid ""
 "You must enable current data by clicking \"Currents\" or \"Charges\" in the "
@@ -4805,7 +4877,7 @@ msgstr ""
 "Sinun on otettava virtatiedot käyttöön napsauttamalla \"Virrat\" tai "
 "\"Varaukset\" xnec2c:n pääikkunassa."
 
-#: src/gnuplot.c:660
+#: src/gnuplot.c:662
 #, c-format
 msgid "No surface patches in this model."
 msgstr "Tässä mallissa ei ole pinta-alkioita."
@@ -4820,7 +4892,7 @@ msgstr "b pienempi kuin a"
 msgid "step size limited at z = %12.5E\n"
 msgstr "askelpituus rajoitettu kohdassa Z = %12.5E\n"
 
-#: src/input.c:151
+#: src/input.c:161
 #, c-format
 msgid ""
 "Error reading Comments\n"
@@ -4829,7 +4901,7 @@ msgstr ""
 "Virhe kommenttien lukemisessa\n"
 "Odottamaton EOF (tiedoston loppu)"
 
-#: src/input.c:165
+#: src/input.c:175
 #, c-format
 msgid ""
 "Error reading Comments\n"
@@ -4838,7 +4910,7 @@ msgstr ""
 "Virhe kommenttien lukemisessa\n"
 "Kommenttitunniste lyhyt tai puuttuu"
 
-#: src/input.c:176
+#: src/input.c:186
 #, c-format
 msgid ""
 "Read_Comments():\n"
@@ -4849,86 +4921,41 @@ msgstr ""
 " Virhe syötetiedoston lukemisessa\n"
 "Kommenttitunniste virheellinen"
 
-#: src/input.c:216
-#, c-format
-msgid ""
-"Geometry data error\n"
-"Tag number is negative"
-msgstr ""
-"Geometriatietovirhe\n"
-"Tunnistenumero on negatiivinen"
-
-#: src/input.c:223
-#, c-format
-msgid ""
-"Geometry data error\n"
-"Number of segments is less than 1"
-msgstr ""
-"Geometriatietojen virhe\n"
-"Segmenttien määrä on pienempi kuin 1"
-
-#: src/input.c:230
-#, c-format
-msgid "warning - number of segments is greater than 1000000\n"
-msgstr "varoitus - segmenttien määrä on suurempi kuin 1000000\n"
-
 #: src/input.c:253
-#, c-format
-msgid ""
-"%s card: tag 0 selects segment %d by absolute position in the structure, not "
-"within a tagged wire; give the wire a tag number and reference the segment "
-"within that tag unless absolute positioning is intended\n"
-msgstr ""
-"%s-kortti: tunniste 0 valitsee segmentin %d rakenteen absoluuttisen "
-"sijainnin perusteella, ei tunnisteella merkityn langan sisältä; anna "
-"langalle tunnistenumero ja viittaa segmenttiin kyseisen tunnisteen sisällä, "
-"ellei absoluuttista sijoitusta tarkoiteta\n"
-
-#: src/input.c:300
 #, c-format
 msgid "%s data card error: Spurious character '%c' at column %d\n"
 msgstr "%s-tietokortin virhe: Ylimääräinen merkki '%c' sarakkeessa %d\n"
 
-#: src/input.c:302
-#, c-format
-msgid ""
-"Data card error\n"
-"Spurious character in card"
-msgstr ""
-"Tietokortin virhe\n"
-"Ylimääräinen merkki kortissa"
-
-#: src/input.c:373
+#: src/input.c:359
 #, c-format
 msgid "%s: expression evaluation failed for \"%s\"\n"
 msgstr "%s: lausekkeen evaluointi epäonnistui: \"%s\"\n"
 
-#: src/input.c:414
-#, c-format
-msgid "SY card: no line content available\n"
-msgstr "SY-kortti: rivisisältöä ei saatavilla\n"
-
-#: src/input.c:415
+#: src/input.c:403
 #, c-format
 msgid "SY card: no line content available"
 msgstr "SY-kortti: rivisisältöä ei saatavilla"
 
-#: src/input.c:432
-#, c-format
-msgid "SY card: missing '=' in definition\n"
-msgstr "SY-kortti: '=' puuttuu määrittelystä\n"
-
-#: src/input.c:433
+#: src/input.c:420
 #, c-format
 msgid "SY card: missing '=' in definition"
 msgstr "SY-kortti: '=' puuttuu määrittelystä"
 
-#: src/input.c:466
+#: src/input.c:459
 #, c-format
 msgid "SY card: symbol definition failed for %s=%s\n"
 msgstr "SY-kortti: symbolin määrittely epäonnistui: %s=%s\n"
 
-#: src/input.c:653
+#: src/input.c:608
+#, c-format
+msgid ""
+"GC card follows a GW card\n"
+"with non-zero wire radius"
+msgstr ""
+"GC-kortti seuraa GW-korttia\n"
+"jolla on nollasta poikkeava lankasäde"
+
+#: src/input.c:622
 #, c-format
 msgid ""
 "Geometry data error\n"
@@ -4937,162 +4964,131 @@ msgstr ""
 "Geometriatietojen virhe\n"
 "GC-kortti puuttuu kavennetulle langalle"
 
-#: src/input.c:660
+#: src/input.c:653
 #, c-format
-msgid "Geometry GC data card error"
-msgstr "Geometrian GC-tietokortin virhe"
+msgid "No GW card before GC card"
+msgstr "Ei GW-korttia ennen GC-korttia"
 
-#: src/input.c:676
+#: src/input.c:662
 #, c-format
 msgid "Geometry GX data card error"
 msgstr "Geometrian GX-tietokortin virhe"
 
-#: src/input.c:699
+#: src/input.c:686
 #, c-format
 msgid "Geometry GR data card error"
 msgstr "Geometrian GR-tietokortin virhe"
 
-#: src/input.c:753
+#: src/input.c:744
 #, c-format
 msgid "No geometry data cards"
 msgstr "Ei geometriatietokortteja"
 
-#: src/input.c:764
-msgid "Probable invalid segment geometry.\n"
-msgstr "Todennäköisesti virheellinen segmenttigeometria.\n"
-
-#: src/input.c:765
-#, c-format
-msgid ""
-"Invalid segment geometry.\n"
-"See warnings in the console for detail.\n"
-"Trying to continue..."
-msgstr ""
-"Virheellinen segmenttigeometria.\n"
-"Katso varoitukset konsolista lisätietoja varten.\n"
-"Yritetään jatkaa..."
-
-#: src/input.c:771
+#: src/input.c:757
 #, c-format
 msgid "Probable invalid segment geometry (see above)\n"
 msgstr "Todennäköisesti virheellinen segmenttigeometria (katso yllä)\n"
 
-#: src/input.c:775
+#: src/input.c:760
 #, c-format
 msgid "verify_segments() passed\n"
 msgstr "verify_segments() läpäisty\n"
 
-#: src/input.c:812
+#: src/input.c:797
 #, c-format
 msgid "segment data error: tag=%d si=%f, bi=%f\n"
 msgstr "segmenttitietojen virhe: tag=%d si=%f, bi=%f\n"
 
-#: src/input.c:814
+#: src/input.c:802
 #, c-format
 msgid "Segment data error, zero-length line?  See console."
 msgstr "Segmenttitietojen virhe, nollapituinen viiva? Katso konsoli."
 
-#: src/input.c:854
-#, c-format
-msgid "Move GM data card error"
-msgstr "Siirron GM-tietokortin virhe"
-
-#: src/input.c:870 src/input.c:911 src/input.c:928 src/input.c:946
-#: src/input.c:954
-#, c-format
-msgid "Patch data card error"
-msgstr "patch-tietokortin virhe"
-
-#: src/input.c:892
+#: src/input.c:870
 #, c-format
 msgid "Patch data error"
 msgstr "patch-tietojen virhe"
 
-#: src/input.c:1001
+#: src/input.c:900
 #, c-format
 msgid ""
-"\"GF\" card (NGF solution)\n"
-"is not supported"
+"SC card follows an SP card\n"
+"with arbitrary patch type"
 msgstr ""
-"\"GF\"-korttia (NGF-ratkaisu)\n"
-"ei tueta"
+"SC-kortti seuraa SP-korttia\n"
+"mielivaltaisella patch-tyypillä"
 
-#: src/input.c:1006
+#: src/input.c:923 src/input.c:946 src/input.c:967 src/input.c:987
+#: src/input.c:995
+#, c-format
+msgid "Patch data card error"
+msgstr "patch-tietokortin virhe"
+
+#: src/input.c:1047
 #, c-format
 msgid "Ignoring CM card in geometry"
 msgstr "Ohitetaan CM-kortti geometriassa"
 
-#: src/input.c:1019
+#: src/input.c:1059
 #, c-format
 msgid "geometry data card error (nwire=%d)\n"
 msgstr "geometriatietokortin virhe (nwire=%d)\n"
 
 # xnec2c-exempt: symbol
-#: src/input.c:1020
+#: src/input.c:1060
 #, c-format
 msgid "%2s %3d %5d %10.5f %10.5f %10.5f %10.5f %10.5f %10.5f %10.5f\n"
 msgstr ""
 
-#: src/input.c:1026
-#, c-format
-msgid "Command card in geometry section"
-msgstr "Komentokortti geometriaosiossa"
-
-#: src/input.c:1028
+#: src/input.c:1075
 #, c-format
 msgid "Unrecognized geometry card"
 msgstr "Tunnistamaton geometriakortti"
 
-#: src/input.c:1052
+#: src/input.c:1100
 #, c-format
 msgid "Failed to initialize symbol table\n"
 msgstr "Symbolitaulun alustus epäonnistui\n"
 
-#: src/input.c:1053
+#: src/input.c:1101
 #, c-format
 msgid "Failed to initialize symbol table"
 msgstr "Symbolitaulun alustus epäonnistui"
 
-#: src/input.c:1193
+#: src/input.c:1235
 #, c-format
 msgid "No FR card: computing one step at the NEC-2 default %g MHz\n"
 msgstr "Ei FR-korttia: lasketaan yksi askel NEC-2:n oletustaajuudella %g MHz\n"
 
-#: src/input.c:1284
+#: src/input.c:1294
 #, c-format
-msgid "ignoring CM card in commands\n"
-msgstr "ohitetaan CM-kortti komennoissa\n"
+msgid ""
+"Theta > 90 deg. with ground specified\n"
+"Please check RP card data and correct"
+msgstr ""
+"Theta > 90 astetta maatason kanssa\n"
+"Tarkista RP-kortin tiedot ja korjaa"
 
-#: src/input.c:1285
+#: src/input.c:1303 src/radiation.c:912
 #, c-format
-msgid "Ignoring CM card in commands"
-msgstr "Ohitetaan CM-kortti komennoissa"
+msgid ""
+"Theta > 90 deg with ground specified\n"
+"Please check RP card data and correct"
+msgstr ""
+"Theta > 90 astetta maatason kanssa\n"
+"Tarkista RP-kortin tiedot ja korjaa"
 
-#: src/input.c:1297
+#: src/input.c:1437
 #, c-format
 msgid "CP card is ignored: coupling calculation not implemented\n"
 msgstr "CP-kortti ohitetaan: kytkentälaskentaa ei ole toteutettu\n"
 
-#: src/input.c:1393
+#: src/input.c:1537
 #, c-format
 msgid "Skipping duplicate FR card at %g MHz\n"
 msgstr "Ohitetaan päällekkäinen FR-kortti taajuudella %g MHz\n"
 
-#: src/input.c:1458
-#, c-format
-msgid "Max frequency <= Min frequency in FR card\n"
-msgstr "Maksimitaajuus <= minimitaajuus FR-kortissa\n"
-
-#: src/input.c:1459
-#, c-format
-msgid ""
-"Max frequency <= Min frequency in FR card\n"
-"Please check FR card data and correct"
-msgstr ""
-"Maksimitaajuus <= minimitaajuus FR-kortissa\n"
-"Tarkista FR-kortin tiedot ja korjaa"
-
-#: src/input.c:1482
+#: src/input.c:1602
 #, c-format
 msgid ""
 "Fix the GE/GN cards:\n"
@@ -5102,39 +5098,7 @@ msgstr ""
 "Korjaa GE/GN-kortit:\n"
 "GE-kortti määrittää maatason olevan läsnä, mutta GN osoittaa toisin."
 
-#: src/input.c:1496
-#, c-format
-msgid "theta > 90 deg. with ground specified\n"
-msgstr "theta > 90 astetta maatason kanssa\n"
-
-#: src/input.c:1497 src/radiation.c:911
-#, c-format
-msgid ""
-"Theta > 90 deg with ground specified\n"
-"Please check RP card data and correct"
-msgstr ""
-"Theta > 90 astetta maatason kanssa\n"
-"Tarkista RP-kortin tiedot ja korjaa"
-
-#: src/input.c:1506
-#, c-format
-msgid ""
-"radial wire g.s. approximation: may not be used with Sommerfeld ground "
-"option\n"
-msgstr ""
-"säteittäislangan maajärjestelmäapproksimaatio: ei voi käyttää Sommerfeld-"
-"maavaihtoehdon kanssa\n"
-
-#: src/input.c:1507
-#, c-format
-msgid ""
-"radial wire g.s. approximation\n"
-"may not be used with Sommerfeld ground option"
-msgstr ""
-"säteittäislangan maajärjestelmäapproksimaatio\n"
-"ei voi käyttää Sommerfeld-maavaihtoehdon kanssa"
-
-#: src/input.c:1555
+#: src/input.c:1646
 #, c-format
 msgid ""
 "data fault on loading card no %d: itag step1 %d is greater than itag step2 "
@@ -5143,36 +5107,7 @@ msgstr ""
 "tietovirhe kuormituskortissa nro %d: itag step1 %d on suurempi kuin itag "
 "step2 %d\n"
 
-#: src/input.c:1557
-#, c-format
-msgid ""
-"Data fault on loading card\n"
-"itag step1 is greater than itag step2"
-msgstr ""
-"Tietovirhe kuormituskortissa\n"
-"itag step1 on suurempi kuin itag step2"
-
-#: src/input.c:1686
-#, c-format
-msgid ""
-"Transmission Line impedance = 0: is not valid. Please correct NT or TL card\n"
-msgstr "Siirtolinjan impedanssi = 0: ei kelpaa. Korjaa NT- tai TL-kortti\n"
-
-#: src/input.c:1687
-#, c-format
-msgid ""
-"Transmission Line impedance = 0\n"
-"is not valid. Please correct NT or TL card"
-msgstr ""
-"Siirtolinjan impedanssi = 0\n"
-"ei kelpaa. Korjaa NT- tai TL-kortti"
-
-#: src/input.c:1698
-#, c-format
-msgid "Segment number error in TL or NT card\n"
-msgstr "Segmenttinumerovirhe TL- tai NT-kortissa\n"
-
-#: src/input.c:1699
+#: src/input.c:1796
 #, c-format
 msgid ""
 "Segment number\n"
@@ -5181,56 +5116,25 @@ msgstr ""
 "Segmenttinumero-\n"
 "virhe NT- tai TL-kortissa"
 
-#: src/input.c:1721
+#: src/input.c:1841
 #, c-format
 msgid "PQ and PT cards are ignored: printing to file not implemented\n"
 msgstr "PQ- ja PT-kortit ohitetaan: tulostusta tiedostoon ei ole toteutettu\n"
 
-#: src/input.c:1725
+#: src/input.c:1845
 #, c-format
 msgid "PL card is ignored: plotting to file not supported\n"
 msgstr "PL-kortti ohitetaan: kuvaajan piirtämistä tiedostoon ei tueta\n"
 
-#: src/input.c:1731
-#, c-format
-msgid "Surface wave option (I1=1): of RP command not implemented\n"
-msgstr "Pinta-aaltovaihtoehto (I1=1): RP-komennossa ei toteutettu\n"
-
-#: src/input.c:1732
-#, c-format
-msgid ""
-"Surface wave option (I1=1)\n"
-"of RP command not implemented"
-msgstr ""
-"Pinta-aaltovaihtoehto (I1=1)\n"
-"RP-komennossa ei toteutettu"
-
-#: src/input.c:1764
-#, c-format
-msgid ""
-"Theta > 90 deg. with ground specified: Please check RP card data and "
-"correct\n"
-msgstr ""
-"Theta > 90 astetta maatason kanssa: Tarkista RP-kortin tiedot ja korjaa\n"
-
-#: src/input.c:1765
-#, c-format
-msgid ""
-"Theta > 90 deg. with ground specified\n"
-"Please check RP card data and correct"
-msgstr ""
-"Theta > 90 astetta maatason kanssa\n"
-"Tarkista RP-kortin tiedot ja korjaa"
-
-#: src/input.c:1832
+#: src/input.c:1938
 msgid "Geometry card in command section"
 msgstr "Geometriakortti komento-osiossa"
 
-#: src/input.c:1835
+#: src/input.c:1941
 msgid "Unrecognized command card"
 msgstr "Tunnistamaton komentokortti"
 
-#: src/input.c:1880
+#: src/input.c:1993
 #, c-format
 msgid ""
 "Missing or surface-wave RP card: Radiation pattern and gain calculations "
@@ -5239,37 +5143,12 @@ msgstr ""
 "Puuttuva tai pinta-aalto-RP-kortti: Säteilykuvio- ja vahvistuslaskennat "
 "poistettu käytöstä\n"
 
-#: src/input.c:1907
+#: src/input.c:2020
 #, c-format
 msgid "Unexpected exit from while loop"
 msgstr "Odottamaton poistuminen while-silmukasta"
 
-#: src/input.c:1998
-#, c-format
-msgid ""
-"command data card error: Unexpected EOF while reading input file - appending "
-"EN card\n"
-msgstr ""
-"komentotietokortin virhe: Odottamaton EOF luettaessa syötetiedostoa - "
-"lisätään EN-kortti\n"
-
-#: src/input.c:1999
-#, c-format
-msgid ""
-"Command data card error\n"
-"Unexpected EOF while reading input file\n"
-"Appending a default EN card"
-msgstr ""
-"Komentotietokortin virhe\n"
-"Odottamaton EOF luettaessa syötetiedostoa\n"
-"Lisätään oletus-EN-kortti"
-
-#: src/input.c:2016
-#, c-format
-msgid "command data card error: card's mnemonic code too short or missing\n"
-msgstr "komentotietokortin virhe: kortin muistikoodi liian lyhyt tai puuttuu\n"
-
-#: src/input.c:2017
+#: src/input.c:2144
 #, c-format
 msgid ""
 "Command data card error\n"
@@ -5278,37 +5157,20 @@ msgstr ""
 "Komentotietokortin virhe\n"
 "Muistikoodi liian lyhyt tai puuttuu"
 
-#: src/input.c:2073 src/input.c:2104
+#: src/input.c:2182 src/input.c:2419
+#, c-format
+msgid ""
+"Data card error\n"
+"Spurious character in card"
+msgstr ""
+"Tietokortin virhe\n"
+"Ylimääräinen merkki kortissa"
+
+#: src/input.c:2195 src/input.c:2228
 msgid "command data"
 msgstr "komentotiedot"
 
-#: src/input.c:2218
-#, c-format
-msgid ""
-"geometry data card error: Unexpected EOF while reading input file - "
-"appending GE card\n"
-msgstr ""
-"geometriatietokortin virhe: Odottamaton EOF luettaessa syötetiedostoa - "
-"lisätään GE-kortti\n"
-
-#: src/input.c:2219
-#, c-format
-msgid ""
-"Geometry data card error\n"
-"Unexpected EOF while reading input file\n"
-"Appending a default GE card"
-msgstr ""
-"Geometriatietokortin virhe\n"
-"Odottamaton EOF luettaessa syötetiedostoa\n"
-"Lisätään oletus-GE-kortti"
-
-#: src/input.c:2236
-#, c-format
-msgid "geometry data card error: card's mnemonic code too short or missing\n"
-msgstr ""
-"geometriatietokortin virhe: kortin muistikoodi liian lyhyt tai puuttuu\n"
-
-#: src/input.c:2237
+#: src/input.c:2390
 #, c-format
 msgid ""
 "Geometry data card error\n"
@@ -5317,7 +5179,7 @@ msgstr ""
 "Geometriatietokortin virhe\n"
 "Kortin muistikoodi liian lyhyt tai puuttuu"
 
-#: src/input.c:2286 src/input.c:2316
+#: src/input.c:2432 src/input.c:2464
 msgid "geometry data"
 msgstr "geometriatiedot"
 
@@ -5346,24 +5208,17 @@ msgstr "xnec2c Säteilykuvio: %s"
 msgid "Fatal Error: builder could not find object '%s'"
 msgstr "Vakava virhe: builder ei löydä objektia '%s'"
 
-#: src/interface.c:196
+#: src/interface.c:221
 #, c-format
 msgid "failed to add objects to builder: %s\n"
 msgstr "objektien lisääminen builderiin epäonnistui: %s\n"
 
-#: src/interface.c:198
+#: src/interface.c:223
 #, c-format
 msgid "Listing Object Ids:\n"
 msgstr "Luetellaan objektien tunnisteet:\n"
 
-# xnec2c-exempt: symbol
-#: src/interface.c:202 src/opt_file.c:342 src/opt_file.c:658 src/utils.c:372
-#: src/utils.c:379 src/utils.c:383 src/utils.c:393 src/utils.c:395
-#, c-format
-msgid "%s\n"
-msgstr ""
-
-#: src/interface.c:213 src/interface.c:216
+#: src/interface.c:238 src/interface.c:241
 #, c-format
 msgid ""
 "libgmodule not supported: xnec2c may not function properly on this "
@@ -5372,66 +5227,66 @@ msgstr ""
 "libgmodule ei tueta: xnec2c ei välttämättä toimi oikein tällä alustalla.\n"
 
 # xnec2c-exempt: name
-#: src/interface.c:277
+#: src/interface.c:302
 #, c-format
 msgid "xnec2c %s: %s"
 msgstr ""
 
-#: src/interface.c:370
+#: src/interface.c:395
 #, c-format
 msgid "failed to load animate.glade: %s\n"
 msgstr "animate.gladen lataus epäonnistui: %s\n"
 
-#: src/main.c:113
+#: src/main.c:116
 msgid "none (no display)"
 msgstr "ei mitään (ei näyttöä)"
 
-#: src/main.c:116
+#: src/main.c:119
 #, c-format
 msgid "Detected %s windowing backend\n"
 msgstr "Havaittu %s-ikkunointitausta\n"
 
-#: src/main.c:124
+#: src/main.c:127
 #, c-format
 msgid "--batch and --optimize are mutual exclusive.\n"
 msgstr "--batch ja --optimize ovat toisensa poissulkevia.\n"
 
-#: src/main.c:144
+#: src/main.c:147
 #, c-format
 msgid "input file path name too long ( > %d char )\n"
 msgstr "syötetiedoston polun nimi liian pitkä ( > %d merkkiä )\n"
 
-#: src/main.c:151
+#: src/main.c:154
 #, c-format
 msgid "unexpected argument '%s' does not appear to be a .nec file\n"
 msgstr "odottamaton argumentti '%s' ei vaikuta olevan .nec-tiedosto\n"
 
-#: src/main.c:158
+#: src/main.c:161
 #, c-format
 msgid "unexpected argument: %s\n"
 msgstr "odottamaton argumentti: %s\n"
 
-#: src/main.c:164
+#: src/main.c:167
 #, c-format
 msgid "batch mode requires an input file\n"
 msgstr "erätila vaatii syötetiedoston\n"
 
-#: src/main.c:174
+#: src/main.c:177
 #, c-format
 msgid "cannot open display: a running X11 or Wayland session is required\n"
 msgstr "Ei voida avata näyttöä: vaaditaan toimiva X11- tai Wayland-istunto\n"
 
-#: src/main.c:197
+#: src/main.c:200
 #, c-format
 msgid "Forking %d jobs across %d processors.\n"
 msgstr "Forkataan %d työtä %d suorittimelle.\n"
 
-#: src/main.c:210 src/main.c:218
+#: src/main.c:213 src/main.c:221
 #, c-format
 msgid "exiting after fatal error: pipe() failed"
 msgstr "poistutaan vakavan virheen jälkeen: pipe() epäonnistui"
 
-#: src/main.c:227
+#: src/main.c:230
 #, c-format
 msgid "exiting after fatal error: fork() failed"
 msgstr "poistutaan vakavan virheen jälkeen: fork() epäonnistui"
@@ -5445,27 +5300,27 @@ msgstr ""
 "Käynnistä uudelleen muuttaaksesi MKL-säiekirjastoa."
 
 # xnec2c-exempt: symbol
-#: src/mathlib.c:368 src/utils.c:684
+#: src/mathlib.c:367 src/utils.c:789
 #, c-format
 msgid "%s: %s\n"
 msgstr ""
 
-#: src/mathlib.c:373
+#: src/mathlib.c:372
 #, c-format
 msgid "%s: opened %s\n"
 msgstr "%s: avattu %s\n"
 
-#: src/mathlib.c:381
+#: src/mathlib.c:380
 #, c-format
 msgid "%s: library not found or nonfunctional, skipping: %s\n"
 msgstr "%s: kirjastoa ei löydy tai se ei toimi, ohitetaan: %s\n"
 
-#: src/mathlib.c:406
+#: src/mathlib.c:405
 #, c-format
 msgid "  %s: unable to bind %s: %s\n"
 msgstr "  %s: ei voi sitoa %s: %s\n"
 
-#: src/mathlib.c:434
+#: src/mathlib.c:433
 #, c-format
 msgid ""
 "%s=%s is set, so thread counts are not chosen per job, which affects "
@@ -5474,17 +5329,17 @@ msgstr ""
 "%s=%s on asetettu, joten säiemääriä ei valita työtä kohti, mikä vaikuttaa "
 "suorituskykyyn\n"
 
-#: src/mathlib.c:454
+#: src/mathlib.c:453
 #, c-format
 msgid "%s: loaded\n"
 msgstr "%s: ladattu\n"
 
-#: src/mathlib.c:524
+#: src/mathlib.c:523
 #, c-format
 msgid "Migrated legacy mathlib index %d to ID '%s'\n"
 msgstr "Siirretty vanha mathlib-indeksi %d tunnisteeseen '%s'\n"
 
-#: src/mathlib.c:529
+#: src/mathlib.c:528
 #, c-format
 msgid ""
 "Legacy mathlib index %d out of range [0-%d], triggering first-run scan\n"
@@ -5492,31 +5347,31 @@ msgstr ""
 "Vanha mathlib-indeksi %d arvoalueen ulkopuolella [0-%d], käynnistetään "
 "ensimmäisen käynnistyksen tarkistus\n"
 
-#: src/mathlib.c:558
+#: src/mathlib.c:576
 #, c-format
 msgid "Mathlib ID '%s' not found in available libraries.\n"
 msgstr "Mathlib-tunniste '%s' ei löydy saatavilla olevista kirjastoista.\n"
 
-#: src/mathlib.c:560
+#: src/mathlib.c:578
 #, c-format
 msgid "Mathlib '%s' is not available.\n"
 msgstr "Mathlib '%s' ei ole saatavilla.\n"
 
-#: src/mathlib.c:565
+#: src/mathlib.c:583
 #, c-format
 msgid "Selected first available mathlib: %s\n"
 msgstr "Valittiin ensimmäinen saatavilla oleva mathlib: %s\n"
 
-#: src/mathlib.c:669
+#: src/mathlib.c:683
 #, c-format
 msgid "[%d]: mathlib.available=0, skipping: %s\n"
 msgstr "[%d]: mathlib.available=0, ohitetaan: %s\n"
 
-#: src/mathlib.c:719
+#: src/mathlib.c:733
 msgid "Batch Math Library"
 msgstr "Erämatematiikkakirjasto"
 
-#: src/mathlib.c:720
+#: src/mathlib.c:734
 #, c-format
 msgid ""
 "Selecting a batched math library has no effect unless -j is specified on the "
@@ -5527,16 +5382,16 @@ msgstr ""
 "määritelty komentorivillä. (Tämä valinta tallennetaan seuraavaa kertaa "
 "varten.)\n"
 
-#: src/mathlib.c:759
+#: src/mathlib.c:773
 #, c-format
 msgid "%s: benchmark=%d\n"
 msgstr "%s: suorituskykytesti=%d\n"
 
-#: src/mathlib.c:830
+#: src/mathlib.c:844
 msgid "Mathlib Help"
 msgstr "Matematiikkakirjaston ohje"
 
-#: src/mathlib.c:831
+#: src/mathlib.c:845
 msgid ""
 "Accelerated math libraries such as ATLAS, OpenBLAS and Intel MKL can speed "
 "up xnec2c EM simulations if available on your platform. Library detection "
@@ -5611,11 +5466,11 @@ msgstr ""
 "\n"
 "Teksti on kopioitavissa ja liitettävissä päätteestä.\n"
 
-#: src/mathlib.c:866
+#: src/mathlib.c:880
 msgid "Mathlib Benchmark Help"
 msgstr "Matematiikkakirjaston suorituskykytestin ohje"
 
-#: src/mathlib.c:868
+#: src/mathlib.c:882
 #, c-format
 msgid ""
 "Jobs are forked and run in parallel by xnec2c, whereas threads are used by "
@@ -5714,12 +5569,12 @@ msgstr ""
 "merkityksellinen, kun pyyhkäisyssä on laskettavana vähemmän taajuuksia kuin "
 "suorittimia.\n"
 
-#: src/mathlib.c:967 src/mathlib.c:977 src/mathlib.c:984 src/mathlib.c:990
-#: src/mathlib.c:1007 src/mathlib.c:1012 src/mathlib.c:1135
+#: src/mathlib.c:981 src/mathlib.c:991 src/mathlib.c:998 src/mathlib.c:1004
+#: src/mathlib.c:1021 src/mathlib.c:1026 src/mathlib.c:1149
 msgid "Mathlib Benchmark"
 msgstr "Matematiikkakirjaston suorituskykytesti"
 
-#: src/mathlib.c:968
+#: src/mathlib.c:982
 #, c-format
 msgid ""
 "%s=%s states the thread count of every library that honors it, so a thread "
@@ -5730,19 +5585,19 @@ msgstr ""
 "säievertailu mittaa saman määrän jokaisella kierroksella. Poista se käytöstä "
 "ja käynnistä uudelleen säiemäärien vertailemiseksi."
 
-#: src/mathlib.c:978
+#: src/mathlib.c:992
 #, c-format
 msgid "Benchmarks are disabled while optimization is activated."
 msgstr ""
 "Suorituskykytestit on poistettu käytöstä optimoinnin ollessa aktiivinen."
 
-#: src/mathlib.c:985
+#: src/mathlib.c:999
 #, c-format
 msgid "You must load a NEC2 input file before running benchmarks."
 msgstr ""
 "Sinun täytyy ladata NEC2-syötetiedosto ennen suorituskykytestien ajamista."
 
-#: src/mathlib.c:991
+#: src/mathlib.c:1005
 #, c-format
 msgid ""
 "Choosing a benchmark other than \"Single Job\" has no effect unless -j is "
@@ -5751,18 +5606,18 @@ msgstr ""
 "Muun kuin \"Yksittäinen työ\" -suorituskykytestin valitsemisella ei ole "
 "vaikutusta, ellei -j ole määritelty komentorivillä."
 
-#: src/mathlib.c:1008
+#: src/mathlib.c:1022
 #, c-format
 msgid "You must select at least one math library to benchmark"
 msgstr ""
 "Sinun täytyy valita vähintään yksi matematiikkakirjasto suorituskykytestejä "
 "varten"
 
-#: src/mathlib.c:1013
+#: src/mathlib.c:1027
 msgid "Run the benchmark now?"
 msgstr "Suoritetaanko vertailu nyt?"
 
-#: src/mathlib.c:1014
+#: src/mathlib.c:1028
 #, c-format
 msgid ""
 "This will run a frequency loop benchmark for each detected linear algebra "
@@ -5813,27 +5668,27 @@ msgstr ""
 "\n"
 "Tämä valintaikkuna sulkeutuu, kun vertailu valmistuu."
 
-#: src/mathlib.c:1074
+#: src/mathlib.c:1088
 #, c-format
 msgid "Starting %s benchmark (%s %d)\n"
 msgstr "Käynnistetään %s-vertailu (%s %d)\n"
 
-#: src/mathlib.c:1084
+#: src/mathlib.c:1098
 #, c-format
 msgid "Benchmark sweep did not run: FR_cards=%d steps_total=%d\n"
 msgstr "Vertailupyyhkäisyä ei suoritettu: FR_cards=%d steps_total=%d\n"
 
-#: src/mathlib.c:1089
+#: src/mathlib.c:1103
 #, c-format
 msgid "   %f seconds (%s %2d) %c\n"
 msgstr "   %f sekuntia (%s %2d) %c\n"
 
-#: src/mathlib.c:1118
+#: src/mathlib.c:1132
 msgid "measured once: this library keeps the thread count it was built with"
 msgstr ""
 "mitattu kerran: tämä kirjasto säilyttää käännöksessä käytetyn säiemäärän"
 
-#: src/mathlib.c:1130
+#: src/mathlib.c:1144
 #, c-format
 msgid ""
 "\n"
@@ -5842,7 +5697,7 @@ msgstr ""
 "\n"
 "Paras matematiikkakirjasto: %s (%s %d): %f sekuntia\n"
 
-#: src/mathlib.c:1133
+#: src/mathlib.c:1147
 #, c-format
 msgid ""
 "\n"
@@ -5851,7 +5706,7 @@ msgstr ""
 "\n"
 "Eikö tulosta löytynyt?  Kyseessä on ohjelmavirhe."
 
-#: src/mathlib.c:1186
+#: src/mathlib.c:1200
 #, c-format
 msgid ""
 "\n"
@@ -5881,13 +5736,13 @@ msgstr ""
 "* \n"
 "* Lisätietoja: Intelin dokumentaatio mkl_set_threading_layer().\n"
 
-#: src/mathlib.c:1419
+#: src/mathlib.c:1433
 #, c-format
 msgid "%s: thread count cannot be bounded, dlsym(%s): %s\n"
 msgstr "%s: säiemäärää ei voida rajoittaa, dlsym(%s): %s\n"
 
 # xnec2c-exempt: name
-#: src/mathlib.c:1467
+#: src/mathlib.c:1481
 #, c-format
 msgid "dlsym(mkl_set_threading_layer): %s\n"
 msgstr ""
@@ -6290,19 +6145,19 @@ msgstr ""
 msgid "mem-report %s:   frame %d %s\n"
 msgstr "mem-report %s:   kehys %d %s\n"
 
-#: src/nec2_model.c:278 src/nec2_model.c:282 src/nec2_model.c:286
+#: src/nec2_model.c:297 src/nec2_model.c:301 src/nec2_model.c:305
 msgid "Card"
 msgstr "Kortti"
 
-#: src/nec2_model.c:368
+#: src/nec2_model.c:409
 msgid "--- NEC2 Input File created or edited by "
 msgstr "--- NEC2-syötetiedosto luotu tai muokattu: "
 
-#: src/nec2_model.c:385
+#: src/nec2_model.c:426
 msgid "--- End Comments ---"
 msgstr "--- Kommentit päättyvät ---"
 
-#: src/nec2_model.c:524
+#: src/nec2_model.c:592
 #, c-format
 msgid ""
 "List_Comments():\n"
@@ -6313,7 +6168,7 @@ msgstr ""
 "Virhe syötetiedoston lukemisessa\n"
 "Odottamaton EOF (tiedoston loppu)"
 
-#: src/nec2_model.c:531
+#: src/nec2_model.c:602
 #, c-format
 msgid ""
 "List_Comments():\n"
@@ -6324,37 +6179,26 @@ msgstr ""
 "Virhe syötetiedoston lukemisessa\n"
 "Kommenttitunniste puuttuu tai on liian lyhyt"
 
-#: src/nec2_model.c:817
+#: src/nec2_model.c:902
 msgid "End Comments"
 msgstr "Kommentit päättyvät"
 
-#: src/nec2_model.c:915
-#, c-format
-msgid ""
-"Cannot save treeview data\n"
-"Please use the Save button\n"
-"to specify a file path"
-msgstr ""
-"Puunäkymätietoja ei voi tallentaa\n"
-"Käytä Tallenna-painiketta\n"
-"määrittääksesi tiedostopolun"
-
-#: src/network.c:652
+#: src/network.c:653
 #, c-format
 msgid "improper load type chosen, requested type is %d\n"
 msgstr "virheellinen kuormatyyppi valittu, pyydetty tyyppi on %d\n"
 
-#: src/network.c:653
+#: src/network.c:654
 #, c-format
 msgid "Improper load type chose"
 msgstr "Virheellinen kuormatyyppi valittu"
 
-#: src/network.c:741
+#: src/network.c:742
 #, c-format
 msgid "loading data card error, no segment has an itag = %d\n"
 msgstr "kuormitustietokortin virhe, millään segmentillä ei ole itag = %d\n"
 
-#: src/network.c:742
+#: src/network.c:743
 #, c-format
 msgid ""
 "Loading data card\n"
@@ -6524,7 +6368,7 @@ msgstr ""
 msgid "Loaded %d optimizer goals\n"
 msgstr "Ladattu %d optimointitavoitetta\n"
 
-#: src/opt_ui_formula.c:46
+#: src/opt_ui_formula.c:54
 #, c-format
 msgid ""
 "<b>minimize</b>: penalizes <i>%s</i> above <b>%s</b>\n"
@@ -6545,7 +6389,7 @@ msgstr ""
 "τ = (10<sup>−4</sup>)<sup><b>%s</b></sup>  (jännitys: tavoitearvon toiselle "
 "puolelle jäävä gradientti)"
 
-#: src/opt_ui_formula.c:53
+#: src/opt_ui_formula.c:61
 #, c-format
 msgid ""
 "<b>maximize</b>: penalizes <i>%s</i> below <b>%s</b>\n"
@@ -6566,7 +6410,7 @@ msgstr ""
 "τ = (10<sup>−4</sup>)<sup><b>%s</b></sup>  (jännitys: tavoitearvon toiselle "
 "puolelle jäävä gradientti)"
 
-#: src/opt_ui_formula.c:60
+#: src/opt_ui_formula.c:68
 #, c-format
 msgid ""
 "<b>deviate</b>: penalizes <i>%s</i> away from <b>%s</b>\n"
@@ -6582,11 +6426,11 @@ msgstr ""
 "\n"
 "Ei normalisointia eikä jännitystermiä."
 
-#: src/opt_ui_formula.c:146
+#: src/opt_ui_formula.c:155
 msgid "<i>No goals enabled</i>"
 msgstr "<i>Ei käytössä olevia tavoitteita</i>"
 
-#: src/opt_ui_formula.c:154
+#: src/opt_ui_formula.c:163
 msgid ""
 "<b>F = Σ(scores) =</b>\n"
 "<small><i>Optimizer minimizes F</i></small>"
@@ -6594,7 +6438,7 @@ msgstr ""
 "<b>F = Σ(scores) =</b>\n"
 "<small><i>Optimoija minimoi arvon F</i></small>"
 
-#: src/opt_ui_formula.c:705
+#: src/opt_ui_formula.c:754
 msgid ""
 "<span size='large' weight='bold'>Transform Directions</span>\n"
 "\n"
@@ -6707,7 +6551,7 @@ msgstr ""
 "    gain_dev_pz: poikkeama +Z-akselista (zeniitti)\n"
 "    gain_dev_nz: poikkeama -Z-akselista (nadiiri)\n"
 
-#: src/opt_ui_formula.c:744
+#: src/opt_ui_formula.c:793
 msgid "Fitness Formula Help"
 msgstr "Soveltuvuuskaavan ohje"
 
@@ -6747,69 +6591,69 @@ msgstr "Lasketaan näin: weight × reduce(transform(value, target, exp))"
 msgid "Remove this objective"
 msgstr "Poista tämä tavoite"
 
-#: src/opt_ui_goals.c:322
+#: src/opt_ui_goals.c:321
 msgid "Measurement"
 msgstr "Mittaus"
 
-#: src/opt_ui_goals.c:323 src/sy_overrides.c:772
+#: src/opt_ui_goals.c:322 src/sy_overrides.c:819
 msgid "Value"
 msgstr "Arvo"
 
-#: src/opt_ui_goals.c:324
+#: src/opt_ui_goals.c:323
 msgid "Transform →"
 msgstr "Muunnos →"
 
-#: src/opt_ui_goals.c:325
+#: src/opt_ui_goals.c:324
 msgid "Target"
 msgstr "Tavoitearvo"
 
-#: src/opt_ui_goals.c:326
+#: src/opt_ui_goals.c:325
 msgid "Exp →"
 msgstr "Eksponentti →"
 
-#: src/opt_ui_goals.c:327
+#: src/opt_ui_goals.c:326
 msgid "Reduce →"
 msgstr "Koonti →"
 
-#: src/opt_ui_goals.c:328
+#: src/opt_ui_goals.c:327
 msgid "Weight"
 msgstr "Paino"
 
-#: src/opt_ui_goals.c:329
+#: src/opt_ui_goals.c:328
 msgid "MHz lo"
 msgstr "Alaraja (MHz)"
 
-#: src/opt_ui_goals.c:330
+#: src/opt_ui_goals.c:329
 msgid "MHz hi →"
 msgstr "Yläraja (MHz) →"
 
-#: src/opt_ui_goals.c:331
+#: src/opt_ui_goals.c:330
 msgid "Formula →"
 msgstr "Kaava →"
 
-#: src/opt_ui_goals.c:332
+#: src/opt_ui_goals.c:331
 msgid "Score"
 msgstr "Pistemäärä"
 
-#: src/opt_ui_goals.c:361
+#: src/opt_ui_goals.c:360
 msgid "Optimizer minimizes this value"
 msgstr "Optimoija minimoi tämän arvon"
 
-#: src/opt_ui_goals.c:368
+#: src/opt_ui_goals.c:367
 msgid "+ Add Metric"
 msgstr "+ Lisää mittari"
 
-#: src/opt_ui_session.c:94
+#: src/opt_ui_session.c:95
 #, c-format
 msgid "%s  [Complete]"
 msgstr "%s  [Valmis]"
 
-#: src/opt_ui_session.c:98
+#: src/opt_ui_session.c:99
 #, c-format
 msgid "opt_ui: optimization finished, best fitness: %.6g\n"
 msgstr "opt_ui: optimointi valmis, paras sopivuus: %.6g\n"
 
-#: src/opt_ui_session.c:133
+#: src/opt_ui_session.c:138
 #, c-format
 msgid ""
 "No variables are flagged for optimization.\n"
@@ -6818,7 +6662,7 @@ msgstr ""
 "Yhtään muuttujaa ei ole merkitty optimoitavaksi.\n"
 "Merkitse optimoitavat muuttujat Optimoi-sarakkeessa."
 
-#: src/opt_ui_session.c:166
+#: src/opt_ui_session.c:171
 #, c-format
 msgid ""
 "%d variable(s) have min >= max: %s\n"
@@ -6827,7 +6671,7 @@ msgstr ""
 "Ehto min >= max täyttyy %d muuttujalla: %s\n"
 "Aseta jokaiselle optimoitavalle muuttujalle eri vähimmäis- ja enimmäisarvot."
 
-#: src/opt_ui_session.c:196
+#: src/opt_ui_session.c:201
 #, c-format
 msgid ""
 "No fitness goals are enabled.\n"
@@ -6836,11 +6680,11 @@ msgstr ""
 "Yhtään soveltuvuustavoitetta ei ole käytössä.\n"
 "Valitse vähintään yksi mittari Soveltuvuustavoitteet-taulukosta."
 
-#: src/opt_ui_session.c:287
+#: src/opt_ui_session.c:292
 msgid "Starting..."
 msgstr "Käynnistetään…"
 
-#: src/opt_ui_session.c:297
+#: src/opt_ui_session.c:302
 #, c-format
 msgid ""
 "Optimization failed to start.\n"
@@ -6849,7 +6693,7 @@ msgstr ""
 "Optimointi ei käynnistynyt.\n"
 "Katso lisätiedot päätteestä."
 
-#: src/opt_ui_session.c:345
+#: src/opt_ui_session.c:349
 #, c-format
 msgid ""
 "Pass %d/%d  Iter %d  Evals %d  Fitness %.6g  Best %.6g  Stagnant %d  Cache "
@@ -6858,67 +6702,67 @@ msgstr ""
 "Kierros %d/%d  Iteraatio %d  Arviointeja %d  Soveltuvuus %.6g  Paras %.6g  "
 "Ei parannusta %d  Välimuisti %d/%d"
 
-#: src/optimize.c:83
+#: src/optimize.c:101
 #, c-format
 msgid "saving %s: %s\n"
 msgstr "tallennetaan %s: %s\n"
 
-#: src/optimize.c:100
+#: src/optimize.c:154
 #, c-format
 msgid "xnec2c was built without inotify.\n"
 msgstr "xnec2c on käännetty ilman inotify-tukea.\n"
 
-#: src/optimize.c:188
+#: src/optimize.c:255
 #, c-format
 msgid "inotify: matched companion file: %s\n"
 msgstr "inotify: vastaava kumppunitiedosto löydetty: %s\n"
 
-#: src/optimize.c:229
+#: src/optimize.c:296
 #, c-format
 msgid "Unable to configure file modification detection to %s: %s\n"
 msgstr ""
 "Tiedostomuutosten tunnistuksen määritys kohteeseen %s epäonnistui: %s\n"
 
-#: src/optimize.c:234
+#: src/optimize.c:301
 #, c-format
 msgid "Monitoring directory for %s: %s\n"
 msgstr "Seurataan hakemistoa kohteelle %s: %s\n"
 
-#: src/optimize.c:256
+#: src/optimize.c:323
 #, c-format
 msgid "inotify: file stat failed or zero bytes (errno=%s), retrying\n"
 msgstr ""
 "inotify: tiedoston tila epäonnistui tai nolla tavua (errno=%s), yritetään "
 "uudelleen\n"
 
-#: src/optimize.c:360
+#: src/optimize.c:427
 #, c-format
 msgid "Exited optimizer thread.\n"
 msgstr "Optimoijasäie lopetettu.\n"
 
-#: src/optimize.c:366
+#: src/optimize.c:433
 #, c-format
 msgid "optimize.c: exit because this is a child process.\n"
 msgstr "optimize.c: lopetetaan, koska tämä on lapsiprosessi.\n"
 
-#: src/optimize.c:402
+#: src/optimize.c:469
 #, c-format
 msgid "inotify: read %zd bytes from inotify fd\n"
 msgstr "inotify: luettu %zd tavua inotify fd:stä\n"
 
-#: src/optimize.c:406
+#: src/optimize.c:475
 #, c-format
 msgid "inotify: SKIP all events (flags) - INPUT_PENDING=%d sweep_state=%s\n"
 msgstr ""
 "inotify: ohita kaikki tapahtumat (liput) - INPUT_PENDING=%d sweep_state=%s\n"
 
-#: src/optimize.c:422
+#: src/optimize.c:490
 #, c-format
 msgid "inotify: EVENT @offset=%ld: mask=0x%08x cookie=%u len=%u name='%s'\n"
 msgstr ""
 "inotify: TAPAHTUMA @offset=%ld: mask=0x%08x cookie=%u len=%u name='%s'\n"
 
-#: src/optimize.c:426
+#: src/optimize.c:494
 #, c-format
 msgid ""
 "inotify: EVENT flags: IN_CLOSE_WRITE=%d IN_MOVED_TO=%d IN_MOVED_FROM=%d "
@@ -6927,22 +6771,22 @@ msgstr ""
 "inotify: TAPAHTUMAN liput: IN_CLOSE_WRITE=%d IN_MOVED_TO=%d IN_MOVED_FROM=%d "
 "IN_CREATE=%d IN_DELETE=%d IN_MODIFY=%d\n"
 
-#: src/optimize.c:434
+#: src/optimize.c:502
 #, c-format
 msgid "inotify: FILTER: target='%s' event_name='%s' match=%d\n"
 msgstr "inotify: SUODATIN: kohde='%s' tapahtuman_nimi='%s' match=%d\n"
 
-#: src/optimize.c:441
+#: src/optimize.c:509
 #, c-format
 msgid "inotify: SKIP event (filename mismatch)\n"
 msgstr "inotify: OHITA tapahtuma (tiedostonimi ei täsmää)\n"
 
-#: src/optimize.c:448
+#: src/optimize.c:516
 #, c-format
 msgid "inotify: IN_MODIFY on target, setting modify_seen=TRUE\n"
 msgstr "inotify: IN_MODIFY kohteessa, asetetaan modify_seen=TRUE\n"
 
-#: src/optimize.c:456
+#: src/optimize.c:524
 #, c-format
 msgid ""
 "inotify: IN_MOVED_TO on target (atomic write complete), triggering reload\n"
@@ -6950,7 +6794,7 @@ msgstr ""
 "inotify: IN_MOVED_TO kohteessa (atomikirjoitus valmis), käynnistetään "
 "uudelleenlataus\n"
 
-#: src/optimize.c:473
+#: src/optimize.c:540
 #, c-format
 msgid ""
 "inotify: IN_CLOSE_WRITE after modify_seen=TRUE (direct write complete), "
@@ -6959,7 +6803,7 @@ msgstr ""
 "inotify: IN_CLOSE_WRITE jälkeen modify_seen=TRUE (suora kirjoitus valmis), "
 "käynnistetään uudelleenlataus\n"
 
-#: src/optimize.c:485
+#: src/optimize.c:551
 #, c-format
 msgid ""
 "inotify: IN_CLOSE_WRITE without modify_seen (spurious close, old inode), "
@@ -6968,18 +6812,18 @@ msgstr ""
 "inotify: IN_CLOSE_WRITE ilman modify_seen (harhaanjohtava sulkeminen, vanha "
 "inode), ohitetaan\n"
 
-#: src/optimize.c:492
+#: src/optimize.c:558
 #, c-format
 msgid "inotify: SKIP event (not MODIFY/CLOSE_WRITE/MOVED_TO, mask=0x%08x)\n"
 msgstr ""
 "inotify: OHITA tapahtuma (ei MODIFY/CLOSE_WRITE/MOVED_TO, mask=0x%08x)\n"
 
-#: src/optimize.c:525
+#: src/optimize.c:589
 #, c-format
 msgid "failed to create optimizer wake eventfd\n"
 msgstr "optimoijan herätys-eventfd:n luominen epäonnistui\n"
 
-#: src/optimize.c:536
+#: src/optimize.c:600
 #, c-format
 msgid "failed to create Optimizer Output thread\n"
 msgstr "Optimoijan tulostesäikeen luominen epäonnistui\n"
@@ -7060,17 +6904,17 @@ msgstr "tuntematon suunta %d\n"
 msgid "unknown reduction method %d\n"
 msgstr "tuntematon pienennystapa %d\n"
 
-#: src/optimizers/opt_nec2_eval.c:80
+#: src/optimizers/opt_nec2_eval.c:83
 #, c-format
 msgid "eval_mutex contention, blocking (thr=%lu)\n"
 msgstr "eval_mutex-kilpailu, estetään (thr=%lu)\n"
 
-#: src/optimizers/opt_nec2_eval.c:194
+#: src/optimizers/opt_nec2_eval.c:292
 #, c-format
 msgid "not initialized\n"
 msgstr "ei alustettu\n"
 
-#: src/optimizers/opt_session.c:96
+#: src/optimizers/opt_session.c:98
 #, c-format
 msgid ""
 "opt: pass %d/%d iter %d fitness %.6g best %.6g ssize %.4g stagnant %d cache "
@@ -7079,22 +6923,22 @@ msgstr ""
 "opt: kierros %d/%d iter %d sopivuus %.6g paras %.6g ssize %.4g stagnantti %d "
 "välimuisti %d/%d\n"
 
-#: src/optimizers/opt_session.c:120
+#: src/optimizers/opt_session.c:146
 #, c-format
 msgid "opt: optimization complete, best fitness: %.6g\n"
 msgstr "opt: optimointi valmis, paras sopivuus: %.6g\n"
 
-#: src/optimizers/opt_session.c:194
+#: src/optimizers/opt_session.c:214
 #, c-format
 msgid "optimizer already running\n"
 msgstr "optimoija jo käynnissä\n"
 
-#: src/optimizers/opt_session.c:258
+#: src/optimizers/opt_session.c:276
 #, c-format
 msgid "simple_new failed\n"
 msgstr "simple_new epäonnistui\n"
 
-#: src/optimizers/opt_session.c:267
+#: src/optimizers/opt_session.c:285
 #, c-format
 msgid "pthread_create failed: %d\n"
 msgstr "pthread_create epäonnistui: %d\n"
@@ -7174,7 +7018,7 @@ msgstr "var '%s' round_result koon epäsuhta\n"
 msgid "var '%s' round_result has element <= 0\n"
 msgstr "var '%s' round_result sisältää alkion <= 0\n"
 
-#: src/radiation.c:1094
+#: src/radiation.c:1095
 #, c-format
 msgid ""
 "Average gain %.4f exceeds expected %.4f; check RP theta/phi ranges or model "
@@ -7183,7 +7027,7 @@ msgstr ""
 "Keskimääräinen vahvistus %.4f ylittää odotetun arvon %.4f; tarkista RP-"
 "kortin theta/phi-alueet tai mallin geometria\n"
 
-#: src/radiation.c:1098
+#: src/radiation.c:1099
 #, c-format
 msgid ""
 "Average gain: %.4f (%.2f dBi), efficiency: %.1f%%, solid angle: %.4f * pi "
@@ -7192,39 +7036,39 @@ msgstr ""
 "Keskimääräinen vahvistus: %.4f (%.2f dBi), hyötysuhde: %.1f%%, avaruuskulma: "
 "%.4f * pi sr\n"
 
-#: src/rc_config.c:999
+#: src/rc_config.c:1032
 #, c-format
 msgid "unable to getcwd(): %s\n"
 msgstr "getcwd() epäonnistui: %s\n"
 
-#: src/rc_config.c:1003
+#: src/rc_config.c:1036
 #, c-format
 msgid "environment variable HOME is undefined, using %s\n"
 msgstr "ympäristömuuttuja HOME on määrittelemätön, käytetään %s\n"
 
-#: src/rc_config.c:1088
+#: src/rc_config.c:1121
 #, c-format
 msgid ""
 "%s (locale=%s): only matchd %d of %lu chars, trying another locale: %s\n"
 msgstr ""
 "%s (locale=%s): vain %d/%lu merkkiä täsmäsi, kokeillaan toista lokaalia: %s\n"
 
-#: src/rc_config.c:1307
+#: src/rc_config.c:1340
 #, c-format
 msgid "window: x=%-5d y=%-5d w=%-5d h=%-5d  title: \"%s\"\n"
 msgstr "ikkuna: x=%-5d y=%-5d w=%-5d h=%-5d  otsikko: \"%s\"\n"
 
-#: src/rc_config.c:1341
+#: src/rc_config.c:1374
 #, c-format
 msgid "%s: EOF reading application version.\n"
 msgstr "%s: EOF luettaessa sovellusversiota.\n"
 
-#: src/rc_config.c:1347
+#: src/rc_config.c:1380
 #, c-format
 msgid "existing config file version differs: %s != %s\n"
 msgstr "olemassa olevan asetustiedoston versio eroaa: %s != %s\n"
 
-#: src/rc_config.c:1394
+#: src/rc_config.c:1427
 #, c-format
 msgid ""
 "gain readouts are scaled to %s, restored from the previous session; select "
@@ -7233,12 +7077,12 @@ msgstr ""
 "vahvistuslukemat on skaalattu muotoon %s, palautettu edellisestä istunnosta; "
 "valitse Kokonaisvahvistus lukeaksesi kokonaisvahvistuksen\n"
 
-#: src/rc_config.c:1517
+#: src/rc_config.c:1558
 #, c-format
 msgid "stat failed for %s: %s\n"
 msgstr "stat epäonnistui kohteelle %s: %s\n"
 
-#: src/rc_config.c:1523
+#: src/rc_config.c:1564
 #, c-format
 msgid ""
 "Fixed %s directory permissions from 0%o to 0%o from bug introduced in "
@@ -7247,53 +7091,53 @@ msgstr ""
 "Korjattu %s hakemiston käyttöoikeudet 0%o:sta 0%o:ksi korjauksen 4e62893b "
 "esittelemän virheen vuoksi.\n"
 
-#: src/rc_config.c:1556
+#: src/rc_config.c:1597
 #, c-format
 msgid "%s:%d: Line not parsed: %s\n"
 msgstr "%s:%d: Riviä ei jäsennetty: %s\n"
 
-#: src/rc_config.c:1562
+#: src/rc_config.c:1603
 #, c-format
 msgid "%s:%d: Early end of file for %s: %s \n"
 msgstr "%s:%d: Ennenaikainen tiedoston loppu kohteessa %s: %s \n"
 
-#: src/rc_config.c:1587
+#: src/rc_config.c:1628
 #, c-format
 msgid "%s:%d: parse error (%s): %s \n"
 msgstr "%s:%d: jäsennysvirhe (%s): %s \n"
 
-#: src/rc_config.c:1601
+#: src/rc_config.c:1642
 #, c-format
 msgid "Invalid sky model index %d in config, resetting to default\n"
 msgstr ""
 "Virheellinen taivasmallin indeksi %d asetuksissa, palautetaan oletusarvoon\n"
 
-#: src/rc_config.c:1607
+#: src/rc_config.c:1648
 #, c-format
 msgid "Invalid earth model index %d in config, resetting to default\n"
 msgstr ""
 "Virheellinen maamallin indeksi %d asetuksissa, palautetaan oletusarvoon\n"
 
-#: src/rc_config.c:1613
+#: src/rc_config.c:1654
 #, c-format
 msgid "Invalid interp method %d in config, resetting to default\n"
 msgstr ""
 "Virheellinen interpolointimenetelmä %d asetuksissa, palautetaan "
 "oletusarvoon\n"
 
-#: src/rc_config.c:1621
+#: src/rc_config.c:1662
 #, c-format
 msgid "Invalid flow visualization mode %d in config, resetting to default\n"
 msgstr ""
 "Virheellinen virtauksen visualisointitila %d asetuksissa, palautetaan "
 "oletukseen\n"
 
-#: src/rc_config.c:1786
+#: src/rc_config.c:1827
 #, c-format
 msgid "batch mode: skipping configuration save\n"
 msgstr "erätila: ohitetaan asetusten tallennus\n"
 
-#: src/rc_config.c:1808
+#: src/rc_config.c:1849
 #, c-format
 msgid "cannot open xnec2c's config file %s: %s\n"
 msgstr "xnec2c:n asetustiedostoa %s ei voi avata: %s\n"
@@ -7593,7 +7437,7 @@ msgstr "Yleiset"
 msgid "Color"
 msgstr "Väri"
 
-#: src/settings/render_settings_common.c:142 src/sy_overrides.c:1093
+#: src/settings/render_settings_common.c:142 src/sy_overrides.c:1140
 #, c-format
 msgid "failed to load glade: %s\n"
 msgstr "gladen lataus epäonnistui: %s\n"
@@ -7638,17 +7482,7 @@ msgstr "keskeytyskäsky vastaanotettu, poistutaan\n"
 msgid "termination request received, exiting\n"
 msgstr "lopetuspyyntö vastaanotettu, poistutaan\n"
 
-#: src/signal_handler.c:55
-#, c-format
-msgid "not forked, ignoring SIGCHLD from pid %d\n"
-msgstr "ei haaroitettu, ohitetaan SIGCHLD prosessilta pid %d\n"
-
-#: src/signal_handler.c:63
-#, c-format
-msgid "child process pid %d exited\n"
-msgstr "lapsiprosessi pid %d poistui\n"
-
-#: src/signal_handler.c:72
+#: src/signal_handler.c:49
 #, c-format
 msgid "default exit with signal: %d\n"
 msgstr "oletuspoistuminen signaalilla: %d\n"
@@ -7667,118 +7501,118 @@ msgstr "Ei suppenemista"
 msgid "(further errors suppressed)\n"
 msgstr "(lisävirheet estetty)\n"
 
-#: src/sy_expr.c:583
+#: src/sy_expr.c:601
 msgid "Expression syntax error: unexpected character"
 msgstr "Lausekkeen syntaksivirhe: odottamaton merkki"
 
-#: src/sy_expr.c:720
+#: src/sy_expr.c:738
 msgid "Expression parsing error: unexpected token"
 msgstr "Lausekkeen jäsennysvirhe: odottamaton tunnus"
 
-#: src/sy_expr.c:732
+#: src/sy_expr.c:750
 msgid "Expression error: mismatched parentheses"
 msgstr "Lausekevirhe: sulkujen epäsuhta"
 
-#: src/sy_expr.c:814
+#: src/sy_expr.c:832
 #, c-format
 msgid "Undefined symbol: %s"
 msgstr "Määrittelemätön symboli: %s"
 
-#: src/sy_expr.c:839 src/sy_expr.c:849
+#: src/sy_expr.c:857 src/sy_expr.c:867
 msgid "Expression error: missing operand"
 msgstr "Lausekevirhe: puuttuva operandi"
 
-#: src/sy_expr.c:861
+#: src/sy_expr.c:879
 msgid "Unknown operator"
 msgstr "Tuntematon operaattori"
 
-#: src/sy_expr.c:873
+#: src/sy_expr.c:891
 msgid "Division by zero"
 msgstr "Nollalla jakaminen"
 
-#: src/sy_expr.c:896
+#: src/sy_expr.c:914
 #, c-format
 msgid "Unknown function: %s"
 msgstr "Tuntematon funktio: %s"
 
-#: src/sy_expr.c:908 src/sy_expr.c:926 src/sy_expr.c:936
+#: src/sy_expr.c:926 src/sy_expr.c:944 src/sy_expr.c:954
 msgid "Function error: missing argument"
 msgstr "Funktiovirhe: puuttuva argumentti"
 
-#: src/sy_expr.c:953
+#: src/sy_expr.c:971
 msgid "Function error: invalid arity"
 msgstr "Funktiovirhe: virheellinen argumenttimäärä"
 
-#: src/sy_expr.c:967
+#: src/sy_expr.c:985
 msgid "Expression error: unexpected token type in RPN"
 msgstr "Lausekevirhe: odottamaton tuntotyyppi RPN:ssä"
 
-#: src/sy_expr.c:975
+#: src/sy_expr.c:993
 msgid "Expression error: invalid result"
 msgstr "Lausekevirhe: virheellinen tulos"
 
-#: src/sy_expr.c:1123
+#: src/sy_expr.c:1141
 msgid "Invalid arguments to sy_evaluate"
 msgstr "Virheelliset argumentit sy_evaluate-funktiolle"
 
-#: src/sy_expr.c:1246
+#: src/sy_expr.c:1264
 #, c-format
 msgid "malformed line (no colon): %s"
 msgstr "virheellinen rivi (ei kaksoispistettä): %s"
 
-#: src/sy_expr.c:1336
+#: src/sy_expr.c:1354
 #, c-format
 msgid "Loaded %d symbol overrides from %s\n"
 msgstr "Ladattu %d symbolien ohitusta kohteesta %s\n"
 
-#: src/sy_expr.c:1453
+#: src/sy_expr.c:1471
 #, c-format
 msgid "cannot open %s for writing: %s\n"
 msgstr "tiedostoa %s ei voi avata kirjoittamista varten: %s\n"
 
-#: src/sy_expr.c:1475
+#: src/sy_expr.c:1493
 #, c-format
 msgid "Saved %d symbol overrides to %s\n"
 msgstr "Tallennettu %d symbolien ohitusta kohteeseen %s\n"
 
-#: src/sy_overrides.c:772
+#: src/sy_overrides.c:819
 msgid "Symbol"
 msgstr "Symboli"
 
-#: src/sy_overrides.c:772
+#: src/sy_overrides.c:819
 msgid "Override"
 msgstr "Korvaus"
 
-#: src/sy_overrides.c:772
+#: src/sy_overrides.c:819
 msgid "Opt"
 msgstr "Optimoi"
 
-#: src/sy_overrides.c:772
+#: src/sy_overrides.c:819
 msgid "Min"
 msgstr "Vähimmäisarvo"
 
-#: src/sy_overrides.c:772
+#: src/sy_overrides.c:819
 msgid "Max"
 msgstr "Enimmäisarvo"
 
-#: src/sy_overrides.c:772
+#: src/sy_overrides.c:819
 msgid "Expression"
 msgstr "Lauseke"
 
-#: src/sy_overrides.c:1107
+#: src/sy_overrides.c:1154
 #, c-format
 msgid "failed to get widgets from glade\n"
 msgstr "widgettien haku gladesta epäonnistui\n"
 
-#: src/sy_overrides.c:1223
+#: src/sy_overrides.c:1272
 msgid "Input Symbols"
 msgstr "Syötesymbolit"
 
-#: src/sy_overrides.c:1240
+#: src/sy_overrides.c:1289
 msgid "Calculated Symbols"
 msgstr "Lasketut symbolit"
 
-#: src/sy_overrides.c:1486
+#: src/sy_overrides.c:1534
 msgid ""
 "Controls whether this parameter overrides the NEC model value.\n"
 "Uncheck Opt to control independently."
@@ -7823,7 +7657,7 @@ msgstr "teemaa '%s' ei löytynyt, käytetään vanhaa\n"
 msgid "width '%s' invalid, keeping current value\n"
 msgstr "leveys '%s' virheellinen, säilytetään nykyinen arvo\n"
 
-#: src/utils.c:261 src/utils.c:266
+#: src/utils.c:300 src/utils.c:305
 #, c-format
 msgid ""
 "\n"
@@ -7836,39 +7670,34 @@ msgstr ""
 "%s\n"
 "\n"
 
-#: src/utils.c:411 src/utils.c:413
+#: src/utils.c:452 src/utils.c:454
 #, c-format
 msgid "Stop during freq loop, deadlock prevented: %s\n"
 msgstr "Pysäytys taajuussilmukan aikana, lukkiutuminen estetty: %s\n"
 
-#: src/utils.c:639
+#: src/utils.c:744
 #, c-format
 msgid "applying an OpenMP budget of %d threads\n"
 msgstr "Otetaan käyttöön %d säikeen OpenMP-kiintiö\n"
 
-#: src/utils.c:654
+#: src/utils.c:759
 #, c-format
 msgid "%s[%d]: %f seconds\n"
 msgstr "%s[%d]: %f sekuntia\n"
 
-#: src/utils.c:679
-#, c-format
-msgid "xnec2c[%d]: %s: Failed to open file: %s\n"
-msgstr "xnec2c[%d]: %s: Tiedoston avaus epäonnistui: %s\n"
-
-#: src/utils.c:1045
+#: src/utils.c:1224
 #, c-format
 msgid "  Backtrace:\n"
 msgstr "  Jäljitys:\n"
 
 # xnec2c-exempt: symbol
-#: src/utils.c:1047
+#: src/utils.c:1226
 #, c-format
 msgid "    %d. %s\n"
 msgstr ""
 
 # xnec2c-exempt: symbol
-#: src/utils.c:1074
+#: src/utils.c:1253
 #, c-format
 msgid "%s:\n"
 msgstr ""
@@ -7946,12 +7775,12 @@ msgstr ""
 msgid "Ground_Parameters():Error in ground parameters"
 msgstr "Ground_Parameters():Virhe maaparametreissa"
 
-#: src/xnec2c.c:746
+#: src/xnec2c.c:793
 #, c-format
 msgid "%.6f MHz: %f seconds. (%s)\n"
 msgstr "%.6f MHz: %f sekuntia. (%s)\n"
 
-#: src/xnec2c.c:1077
+#: src/xnec2c.c:1124
 #, c-format
 msgid ""
 "step %d raced: dispatched %.6f MHz, current %.6f MHz; will recalculate\n"
@@ -7959,106 +7788,106 @@ msgstr ""
 "askel %d kilpajuoksi: lähetetty %.6f MHz, nykyinen %.6f MHz; lasketaan "
 "uudelleen\n"
 
-#: src/xnec2c.c:1205
+#: src/xnec2c.c:1283
 #, c-format
 msgid "child %d has invalid pipe fd during forked collect\n"
 msgstr ""
 "lapsiprosessilla %d on virheellinen putki-fd haaroitetussa keräyksessä\n"
 
-#: src/xnec2c.c:1258
+#: src/xnec2c.c:1331
 #, c-format
 msgid "Failed to read data from forked child\n"
 msgstr "Tietojen luku haaroitetulta lapsiprosessilta epäonnistui\n"
 
-#: src/xnec2c.c:1532
+#: src/xnec2c.c:1600
 #, c-format
 msgid "nearest step %g MHz differs from requested %g MHz\n"
 msgstr "lähin askel %g MHz poikkeaa pyydetystä %g MHz\n"
 
-#: src/xnec2c.c:1536
+#: src/xnec2c.c:1604
 #, c-format
 msgid "post-sweep frequency set to %.4f MHz (VSWR %.2f)\n"
 msgstr "pyyhkäisyn jälkeiseksi taajuudeksi asetettiin %.4f MHz (VSWR %.2f)\n"
 
-#: src/xnec2c.c:1574
+#: src/xnec2c.c:1642
 #, c-format
 msgid "Frequency loop elapsed time: %f seconds. (%s)\n"
 msgstr "Taajuussilmukan kulunut aika: %f sekuntia. (%s)\n"
 
-#: src/xnec2c.c:1619
+#: src/xnec2c.c:1687
 #, c-format
 msgid "batch canvas %d drew no frame at %dx%d\n"
 msgstr "eräajon kangas %d ei piirtänyt kehystä koossa %dx%d\n"
 
-#: src/xnec2c.c:1748
+#: src/xnec2c.c:1816
 #, c-format
 msgid "radiation pattern PNG capture: no computed step for %s\n"
 msgstr "säteilykuvion PNG-kaappaus: ei laskettua askelta kohteelle %s\n"
 
-#: src/xnec2c.c:1819
+#: src/xnec2c.c:1887
 #, c-format
 msgid "radiation pattern PNG capture failed for %s\n"
 msgstr "säteilykuvion PNG-kaappaus epäonnistui kohteelle %s\n"
 
-#: src/xnec2c.c:1825
+#: src/xnec2c.c:1893
 #, c-format
 msgid "radiation pattern PNG save failed for %s: %s\n"
 msgstr "säteilykuvion PNG-tallennus epäonnistui kohteelle %s: %s\n"
 
-#: src/xnec2c.c:1830
+#: src/xnec2c.c:1898
 #, c-format
 msgid "wrote radiation pattern PNG: %s\n"
 msgstr "säteilykuvion PNG kirjoitettu: %s\n"
 
-#: src/xnec2c.c:1867
+#: src/xnec2c.c:1935
 #, c-format
 msgid "multiple radiation pattern PNG formats require a .png filename: %s\n"
 msgstr "useat säteilykuvion PNG-muodot edellyttävät .png-tiedostonimeä: %s\n"
 
-#: src/xnec2c.c:1924
+#: src/xnec2c.c:1992
 #, c-format
 msgid "--%s capture failed for %s\n"
 msgstr "--%s kaappaus epäonnistui kohteelle %s\n"
 
-#: src/xnec2c.c:1928
+#: src/xnec2c.c:1996
 #, c-format
 msgid "--%s save failed for %s: %s\n"
 msgstr "--%s tallennus epäonnistui kohteelle %s: %s\n"
 
-#: src/xnec2c.c:1933
+#: src/xnec2c.c:2001
 #, c-format
 msgid "--%s wrote %s\n"
 msgstr "--%s kirjoitettiin %s\n"
 
-#: src/xnec2c.c:1974
+#: src/xnec2c.c:2042
 #, c-format
 msgid "--write-rdpat-png requires --batch\n"
 msgstr "--write-rdpat-png vaatii --batch-valinnan\n"
 
-#: src/xnec2c.c:1983
+#: src/xnec2c.c:2051
 #, c-format
 msgid "--%s requires --batch\n"
 msgstr "--%s vaatii valitsimen --batch\n"
 
-#: src/xnec2c.c:2063
+#: src/xnec2c.c:2131
 #, c-format
 msgid "sweep runs %d workers of %d threads each\n"
 msgstr "Pyyhkäisy suorittaa %d työsäiettä, joissa kussakin on %d säiettä\n"
 
-#: src/xnec2c.c:2355
+#: src/xnec2c.c:2425
 #, c-format
 msgid "failed to start Frequency_Loop_Thread\n"
 msgstr "Frequency_Loop_Thread-säikeen käynnistys epäonnistui\n"
 
-#: src/xnec2c.c:2534
+#: src/xnec2c.c:2605
 msgid "Frequency Sweep"
 msgstr "Taajuuspyyhkäisy"
 
-#: src/xnec2c.c:2535
+#: src/xnec2c.c:2606
 msgid "Recalculate the frequency sweep?"
 msgstr "Lasketaanko taajuuspyyhkäisy uudelleen?"
 
-#: src/xnec2c.c:2536
+#: src/xnec2c.c:2607
 #, c-format
 msgid ""
 "The sweep is calculated in full.  Running it again discards every calculated "

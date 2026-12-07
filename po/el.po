@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xnec2c 4.4.18\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 13:19-0800\n"
+"POT-Creation-Date: 2026-12-07 10:57-0800\n"
 "PO-Revision-Date: 2025-12-27 16:01-0800\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 # xnec2c-exempt: name
-#: files/xnec2c.desktop.in:3 resources/xnec2c.glade:1784
+#: files/xnec2c.desktop.in:3 resources/xnec2c.glade:1746
 msgid "xnec2c"
 msgstr ""
 
@@ -59,16 +59,16 @@ msgstr "Αριστερόστροφο"
 msgid "Animated"
 msgstr "Κίνηση"
 
-#: resources/animate.glade:114 resources/xnec2c.glade:11119
+#: resources/animate.glade:114 resources/xnec2c.glade:11114
 msgid "_Reference Phase"
 msgstr "_Φάση Αναφοράς"
 
-#: resources/animate.glade:125 resources/xnec2c.glade:11130
+#: resources/animate.glade:125 resources/xnec2c.glade:11125
 msgid "_LIC Texture"
 msgstr "Υφή _LIC"
 
-#: resources/animate.glade:136 resources/xnec2c.glade:11141
-#: resources/xnec2c.glade:12333
+#: resources/animate.glade:136 resources/xnec2c.glade:11136
+#: resources/xnec2c.glade:12395
 msgid "_Wireframe"
 msgstr "_Σκελετός"
 
@@ -77,11 +77,11 @@ msgstr "_Σκελετός"
 msgid "Static"
 msgstr "Στατικό"
 
-#: resources/animate.glade:161 resources/xnec2c.glade:11166
+#: resources/animate.glade:161 resources/xnec2c.glade:11161
 msgid "Polarization _Axis"
 msgstr "_Άξονας Πόλωσης"
 
-#: resources/animate.glade:172 resources/xnec2c.glade:11177
+#: resources/animate.glade:172 resources/xnec2c.glade:11172
 msgid "Peak _Magnitude"
 msgstr "_Μέγιστη Τιμή"
 
@@ -145,7 +145,7 @@ msgstr "Καμία (γεωμετρία)"
 msgid "Show the bare structure geometry with no quantity coloring."
 msgstr "Εμφάνιση της γυμνής γεωμετρίας δομής χωρίς χρωματισμό ποσότητας."
 
-#: resources/animate.glade:498 resources/xnec2c.glade:11284
+#: resources/animate.glade:498 resources/xnec2c.glade:11279
 msgid "Currents"
 msgstr "Ρεύματα"
 
@@ -154,7 +154,7 @@ msgid "Animate current magnitude and direction along the wires."
 msgstr ""
 "Κίνηση του πλάτους και της κατεύθυνσης του ρεύματος κατά μήκος των αγωγών."
 
-#: resources/animate.glade:515 resources/xnec2c.glade:11299
+#: resources/animate.glade:515 resources/xnec2c.glade:11294
 msgid "Charges"
 msgstr "Φορτία"
 
@@ -305,7 +305,7 @@ msgid "Off"
 msgstr "Ανενεργό"
 
 # xnec2c-exempt: symbol
-#: resources/settings/cairo_settings.glade:84 resources/xnec2c.glade:3690
+#: resources/settings/cairo_settings.glade:84 resources/xnec2c.glade:3652
 msgid "8"
 msgstr ""
 
@@ -545,8 +545,8 @@ msgstr ""
 "10^(−R/20) περικόπτονται στο κατώτατο χρώμα."
 
 # xnec2c-exempt: notation
-#: resources/settings/color_settings.glade:285 resources/xnec2c.glade:11757
-#: resources/xnec2c.glade:13114
+#: resources/settings/color_settings.glade:285 resources/xnec2c.glade:11819
+#: resources/xnec2c.glade:13176
 msgid "dB"
 msgstr ""
 
@@ -847,7 +847,7 @@ msgid "Radiation Pattern"
 msgstr "Διάγραμμα ακτινοβολίας"
 
 #: resources/settings/opengl_settings.glade:289
-#: resources/settings/opengl_settings.glade:363 resources/xnec2c.glade:7384
+#: resources/settings/opengl_settings.glade:363 resources/xnec2c.glade:7379
 msgid "Surface"
 msgstr "Επιφάνεια"
 
@@ -917,7 +917,7 @@ msgid "Rendering Settings"
 msgstr "Ρυθμίσεις Απόδοσης"
 
 #: resources/settings/render_settings.glade:282
-#: resources/sy_overrides.glade:744 src/opt_ui_formula.c:747
+#: resources/sy_overrides.glade:744 src/opt_ui_formula.c:796
 msgid "_Close"
 msgstr "_Κλείσιμο"
 
@@ -925,8 +925,8 @@ msgstr "_Κλείσιμο"
 msgid "Symbol Overrides"
 msgstr "Παρακάμψεις Συμβόλων"
 
-#: resources/sy_overrides.glade:82 src/opt_ui_session.c:132
-#: src/opt_ui_session.c:165 src/opt_ui_session.c:195 src/opt_ui_session.c:296
+#: resources/sy_overrides.glade:82 src/opt_ui_session.c:137
+#: src/opt_ui_session.c:170 src/opt_ui_session.c:200 src/opt_ui_session.c:301
 msgid "Optimization"
 msgstr "Βελτιστοποίηση"
 
@@ -1025,11 +1025,11 @@ msgstr ""
 "Αυτόματη εφαρμογή αλλαγών και επαναφόρτωση μοντέλου μετά από καθυστέρηση "
 "300ms"
 
-#: resources/sy_overrides.glade:714 src/geom_edit.c:2848
+#: resources/sy_overrides.glade:714 src/geom_edit.c:3496
 msgid "_Apply"
 msgstr "_Εφαρμογή"
 
-#: resources/sy_overrides.glade:729 src/geom_edit.c:2847
+#: resources/sy_overrides.glade:729 src/geom_edit.c:3495
 msgid "_Cancel"
 msgstr "_Ακύρωση"
 
@@ -1082,22 +1082,22 @@ msgstr ""
 msgid "Arc Element (GA card)"
 msgstr "Στοιχείο Τόξου (κάρτα GA)"
 
-#: resources/xnec2c.glade:134 resources/xnec2c.glade:1169
-#: resources/xnec2c.glade:3596 resources/xnec2c.glade:14831 src/cmnd_edit.c:489
+#: resources/xnec2c.glade:134 resources/xnec2c.glade:1131
+#: resources/xnec2c.glade:3558 resources/xnec2c.glade:14893 src/cmnd_edit.c:579
 msgid "Tag Number"
 msgstr "Αριθμός Tag"
 
-#: resources/xnec2c.glade:147 resources/xnec2c.glade:14926
+#: resources/xnec2c.glade:147 resources/xnec2c.glade:14988
 msgid "No. Segments"
 msgstr "Αρ. Segments"
 
-#: resources/xnec2c.glade:160 resources/xnec2c.glade:3622
-#: resources/xnec2c.glade:15022
+#: resources/xnec2c.glade:160 resources/xnec2c.glade:3584
+#: resources/xnec2c.glade:15084
 msgid "Segs % lambda"
 msgstr "Segs % λάμδα"
 
-#: resources/xnec2c.glade:173 resources/xnec2c.glade:3635
-#: resources/xnec2c.glade:15118
+#: resources/xnec2c.glade:173 resources/xnec2c.glade:3597
+#: resources/xnec2c.glade:15180
 msgid "Wire Diameter"
 msgstr "Διάμετρος Αγωγού"
 
@@ -1113,8 +1113,8 @@ msgstr "Γωνία Άκρου 1"
 msgid "End 2 Angle"
 msgstr "Γωνία Άκρου 2"
 
-#: resources/xnec2c.glade:300 resources/xnec2c.glade:3832
-#: resources/xnec2c.glade:15183 src/cmnd_edit.c:2025
+#: resources/xnec2c.glade:300 resources/xnec2c.glade:3794
+#: resources/xnec2c.glade:15245 src/cmnd_edit.c:2393
 msgid "Conductivity S/m"
 msgstr "Αγωγιμότητα S/m"
 
@@ -1123,16 +1123,16 @@ msgid "Wire Arc Data"
 msgstr "Δεδομένα Τόξου Αγωγού"
 
 #: resources/xnec2c.glade:460 resources/xnec2c.glade:696
-#: resources/xnec2c.glade:1496 resources/xnec2c.glade:1719
-#: resources/xnec2c.glade:2177 resources/xnec2c.glade:2369
-#: resources/xnec2c.glade:2680 resources/xnec2c.glade:3366
-#: resources/xnec2c.glade:4166 resources/xnec2c.glade:4365
-#: resources/xnec2c.glade:4526 resources/xnec2c.glade:5058
-#: resources/xnec2c.glade:5694 resources/xnec2c.glade:7138
-#: resources/xnec2c.glade:8045 resources/xnec2c.glade:9051
-#: resources/xnec2c.glade:9331 resources/xnec2c.glade:13524
-#: resources/xnec2c.glade:14037 resources/xnec2c.glade:14636
-#: resources/xnec2c.glade:15472 resources/xnec2c.glade:15672
+#: resources/xnec2c.glade:1458 resources/xnec2c.glade:1681
+#: resources/xnec2c.glade:2139 resources/xnec2c.glade:2331
+#: resources/xnec2c.glade:2642 resources/xnec2c.glade:3328
+#: resources/xnec2c.glade:4128 resources/xnec2c.glade:4327
+#: resources/xnec2c.glade:4488 resources/xnec2c.glade:5020
+#: resources/xnec2c.glade:5656 resources/xnec2c.glade:7133
+#: resources/xnec2c.glade:8040 resources/xnec2c.glade:9046
+#: resources/xnec2c.glade:9326 resources/xnec2c.glade:13586
+#: resources/xnec2c.glade:14099 resources/xnec2c.glade:14698
+#: resources/xnec2c.glade:15534 resources/xnec2c.glade:15734
 msgid "Delete Card"
 msgstr "Διαγραφή Κάρτας"
 
@@ -1140,7 +1140,7 @@ msgstr "Διαγραφή Κάρτας"
 msgid "Cylindrical Structure (GR card)"
 msgstr "Κυλινδρική Δομή (κάρτα GR)"
 
-#: resources/xnec2c.glade:568 resources/xnec2c.glade:9231
+#: resources/xnec2c.glade:568 resources/xnec2c.glade:9226
 msgid "Tag Number Increment"
 msgstr "Αύξηση Αριθμού Tag"
 
@@ -1156,631 +1156,641 @@ msgstr "Κυλινδρική Δομή"
 msgid "Xnec2c Error"
 msgstr "Σφάλμα Xnec2c"
 
-#: resources/xnec2c.glade:869
+#: resources/xnec2c.glade:833
 msgid "Error"
 msgstr "Σφάλμα"
 
-#: resources/xnec2c.glade:948
+#: resources/xnec2c.glade:910
 msgid "Excitation Command (EX Card)"
 msgstr "Εντολή Διέγερσης (Κάρτα EX)"
 
-#: resources/xnec2c.glade:974
+#: resources/xnec2c.glade:936
 msgid "Incident LH Wave"
 msgstr "Προσπίπτον Αριστερόστροφο Κύμα"
 
-#: resources/xnec2c.glade:990
+#: resources/xnec2c.glade:952
 msgid "Incident Linear Wave "
 msgstr "Προσπίπτον Γραμμικό Κύμα "
 
-#: resources/xnec2c.glade:1006
+#: resources/xnec2c.glade:968
 msgid "Current Source"
 msgstr "Πηγή Ρεύματος"
 
-#: resources/xnec2c.glade:1022
+#: resources/xnec2c.glade:984
 msgid "Incident RH Wave"
 msgstr "Προσπίπτον Δεξιόστροφο Κύμα"
 
-#: resources/xnec2c.glade:1038
+#: resources/xnec2c.glade:1000
 msgid "Current Slope Discontinuity"
 msgstr "Ασυνέχεια Κλίσης Ρεύματος"
 
-#: resources/xnec2c.glade:1054
+#: resources/xnec2c.glade:1016
 msgid "Voltage Source"
 msgstr "Πηγή Τάσης"
 
-#: resources/xnec2c.glade:1076
+#: resources/xnec2c.glade:1038
 msgid "Excitation Type"
 msgstr "Τύπος Διέγερσης"
 
-#: resources/xnec2c.glade:1101
+#: resources/xnec2c.glade:1063
 msgid "Maximum Admittance Matrix Asymmetry"
 msgstr "Μέγιστη Ασυμμετρία Πίνακα Αγωγιμότητας"
 
-#: resources/xnec2c.glade:1117
+#: resources/xnec2c.glade:1079
 msgid "Impedance of Source Segment"
 msgstr "Εμπέδηση Segment Πηγής"
 
-#: resources/xnec2c.glade:1139
+#: resources/xnec2c.glade:1101
 msgid "Print Control"
 msgstr "Έλεγχος Εκτύπωσης"
 
-#: resources/xnec2c.glade:1182 src/cmnd_edit.c:490
+#: resources/xnec2c.glade:1144 src/cmnd_edit.c:580
 msgid "Segment Number"
 msgstr "Αριθμός Segment"
 
-#: resources/xnec2c.glade:1231
+#: resources/xnec2c.glade:1193
 msgid "Voltage - Real Part"
 msgstr "Τάση - Πραγματικό Μέρος"
 
-#: resources/xnec2c.glade:1244
+#: resources/xnec2c.glade:1206
 msgid "Voltage - Imaginary Part"
 msgstr "Τάση - Φανταστικό Μέρος"
 
-#: resources/xnec2c.glade:1257
+#: resources/xnec2c.glade:1219
 msgid "Eta"
 msgstr "Ήτα"
 
-#: resources/xnec2c.glade:1327
+#: resources/xnec2c.glade:1289
 msgid "Theta"
 msgstr "Θήτα"
 
-#: resources/xnec2c.glade:1340
+#: resources/xnec2c.glade:1302
 msgid "Phi"
 msgstr "Φι"
 
-#: resources/xnec2c.glade:1353
+#: resources/xnec2c.glade:1315
 msgid "Ratio"
 msgstr "Λόγος"
 
-#: resources/xnec2c.glade:1434
+#: resources/xnec2c.glade:1396
 msgid "Excitation Parameters"
 msgstr "Παράμετροι Διέγερσης"
 
-#: resources/xnec2c.glade:1561
+#: resources/xnec2c.glade:1523
 msgid "Execute Command (XQ Card)"
 msgstr "Εντολή Εκτέλεσης (Κάρτα XQ)"
 
-#: resources/xnec2c.glade:1588
+#: resources/xnec2c.glade:1550
 msgid "No Pattern Cuts"
 msgstr "Χωρίς Τομές Διαγράμματος"
 
-#: resources/xnec2c.glade:1604
+#: resources/xnec2c.glade:1566
 msgid "Pattern in XZ Plane"
 msgstr "Διάγραμμα στο Επίπεδο XZ"
 
-#: resources/xnec2c.glade:1620
+#: resources/xnec2c.glade:1582
 msgid "Pattern in YZ Plane"
 msgstr "Διάγραμμα στο Επίπεδο YZ"
 
-#: resources/xnec2c.glade:1636
+#: resources/xnec2c.glade:1598
 msgid "Both XZ/YZ Patterns"
 msgstr "Διαγράμματα XZ/YZ"
 
-#: resources/xnec2c.glade:1658
+#: resources/xnec2c.glade:1620
 msgid "Execute Command"
 msgstr "Εντολή Εκτέλεσης"
 
-#: resources/xnec2c.glade:1889
+#: resources/xnec2c.glade:1851
 msgid "Frequency Command (FR Card)"
 msgstr "Εντολή Συχνότητας (Κάρτα FR)"
 
-#: resources/xnec2c.glade:1914
+#: resources/xnec2c.glade:1876
 msgid "Additive Stepping"
 msgstr "Προσθετικό Βήμα"
 
-#: resources/xnec2c.glade:1931
+#: resources/xnec2c.glade:1893
 msgid "Multiplicative Stepping"
 msgstr "Πολλαπλασιαστικό Βήμα"
 
-#: resources/xnec2c.glade:1954
+#: resources/xnec2c.glade:1916
 msgid "Frequency Stepping"
 msgstr "Βηματισμός Συχνότητας"
 
-#: resources/xnec2c.glade:1984
+#: resources/xnec2c.glade:1946
 msgid "No. Frequency Points"
 msgstr "Αρ. Σημείων Συχνότητας"
 
-#: resources/xnec2c.glade:2015
+#: resources/xnec2c.glade:1977
 msgid "Start Frequency (MHz)"
 msgstr "Αρχική Συχνότητα (MHz)"
 
-#: resources/xnec2c.glade:2047
+#: resources/xnec2c.glade:2009
 msgid "Frequency Step (MHz)"
 msgstr "Βήμα Συχνότητας (MHz)"
 
-#: resources/xnec2c.glade:2080
+#: resources/xnec2c.glade:2042
 msgid "End Frequency (MHz)"
 msgstr "Τελική Συχνότητα (MHz)"
 
-#: resources/xnec2c.glade:2116
+#: resources/xnec2c.glade:2078
 msgid "Frequency Stepping Parameters"
 msgstr "Παράμετροι Βηματισμού Συχνότητας"
 
-#: resources/xnec2c.glade:2242
+#: resources/xnec2c.glade:2204
 msgid "Geometry End (GE Card)"
 msgstr "Τέλος Γεωμετρίας (Κάρτα GE)"
 
-#: resources/xnec2c.glade:2267
+#: resources/xnec2c.glade:2229
 msgid "No Ground, Free Space condition"
 msgstr "Χωρίς Γείωση, Συνθήκη Ελεύθερου Χώρου"
 
-#: resources/xnec2c.glade:2284
+#: resources/xnec2c.glade:2246
 msgid "Ground present, Structure reflection"
 msgstr "Παρουσία Γείωσης, Ανάκλαση Δομής"
 
-#: resources/xnec2c.glade:2301
+#: resources/xnec2c.glade:2263
 msgid "Ground present, no Structure reflection"
 msgstr "Παρουσία Γείωσης, χωρίς Ανάκλαση Δομής"
 
-#: resources/xnec2c.glade:2324
+#: resources/xnec2c.glade:2286
 msgid "Ground Plane type"
 msgstr "Τύπος Επιπέδου Γείωσης"
 
-#: resources/xnec2c.glade:2458
+#: resources/xnec2c.glade:2420
 msgid "Ground Parameters (GD Card)"
 msgstr "Παράμετροι Γείωσης (Κάρτα GD)"
 
-#: resources/xnec2c.glade:2487 resources/xnec2c.glade:2956
-#: resources/xnec2c.glade:3042
+#: resources/xnec2c.glade:2449 resources/xnec2c.glade:2918
+#: resources/xnec2c.glade:3004
 msgid "Relative Dielectric Const."
 msgstr "Σχετ. Διηλεκτρική Σταθ."
 
-#: resources/xnec2c.glade:2519 resources/xnec2c.glade:3075
+#: resources/xnec2c.glade:2481 resources/xnec2c.glade:3037
 msgid "Distance to 2nd Medium"
 msgstr "Απόσταση στο 2ο Μέσο"
 
-#: resources/xnec2c.glade:2551 resources/xnec2c.glade:2988
-#: resources/xnec2c.glade:3107
+#: resources/xnec2c.glade:2513 resources/xnec2c.glade:2950
+#: resources/xnec2c.glade:3069
 msgid "Ground Conductivity S/m"
 msgstr "Αγωγιμότητα Γείωσης S/m"
 
-#: resources/xnec2c.glade:2583 resources/xnec2c.glade:3139
+#: resources/xnec2c.glade:2545 resources/xnec2c.glade:3101
 msgid "Dist. below 1st Medium"
 msgstr "Απόστ. κάτω από το 1ο Μέσο"
 
-#: resources/xnec2c.glade:2619 resources/xnec2c.glade:3175
+#: resources/xnec2c.glade:2581 resources/xnec2c.glade:3137
 msgid "2nd Medium Parameters"
 msgstr "Παράμετροι 2ου Μέσου"
 
-#: resources/xnec2c.glade:2800
+#: resources/xnec2c.glade:2762
 msgid "Ground Parameters (GN & GD Cards)"
 msgstr "Παράμετροι Γείωσης (Κάρτες GN & GD)"
 
-#: resources/xnec2c.glade:2827
+#: resources/xnec2c.glade:2789
 msgid "Perfect Ground"
 msgstr "Τέλεια Γείωση"
 
 # xnec2c-exempt: name
-#: resources/xnec2c.glade:2843
+#: resources/xnec2c.glade:2805
 msgid "Sommerfeld/Norton"
 msgstr ""
 
-#: resources/xnec2c.glade:2859
+#: resources/xnec2c.glade:2821
 msgid "Radial Ground Screen"
 msgstr "Ακτινωτό Πλέγμα Γείωσης"
 
-#: resources/xnec2c.glade:2874
+#: resources/xnec2c.glade:2836
 msgid "Reflection Coeff. Approx"
 msgstr "Προσέγγ. Συντ. Ανάκλασης"
 
-#: resources/xnec2c.glade:2890
+#: resources/xnec2c.glade:2852
 msgid "Nullify Previous Params"
 msgstr "Ακύρωση Προηγ. Παραμέτρων"
 
-#: resources/xnec2c.glade:2906
+#: resources/xnec2c.glade:2868
 msgid "Second Medium (Cliff)"
 msgstr "Δεύτερο Μέσο (Γκρεμός)"
 
-#: resources/xnec2c.glade:2927
+#: resources/xnec2c.glade:2889
 msgid "Ground Type"
 msgstr "Τύπος Γείωσης"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:3055
+#: resources/xnec2c.glade:3017
 msgid "0.00000"
 msgstr ""
 
-#: resources/xnec2c.glade:3206
+#: resources/xnec2c.glade:3168
 msgid "Number of Radials"
 msgstr "Αριθμός Ακτινωτών"
 
-#: resources/xnec2c.glade:3219
+#: resources/xnec2c.glade:3181
 msgid "Radial Screen Radius"
 msgstr "Ακτίνα Ακτινωτού Πλέγματος"
 
-#: resources/xnec2c.glade:3269
+#: resources/xnec2c.glade:3231
 msgid "Radial Wire Diameter"
 msgstr "Διάμετρος Ακτινωτού Αγωγού"
 
-#: resources/xnec2c.glade:3305
+#: resources/xnec2c.glade:3267
 msgid "Radial Screen Parameters"
 msgstr "Παράμετροι Ακτινωτού Πλέγματος"
 
-#: resources/xnec2c.glade:3505
+#: resources/xnec2c.glade:3467
 msgid "Helical Element (GA card)"
 msgstr "Ελικοειδές Στοιχείο (κάρτα GA)"
 
-#: resources/xnec2c.glade:3530
+#: resources/xnec2c.glade:3492
 msgid "Right Hand Helix"
 msgstr "Δεξιόστροφη Έλικα"
 
-#: resources/xnec2c.glade:3546
+#: resources/xnec2c.glade:3508
 msgid "Left Hand Helix"
 msgstr "Αριστερόστροφη Έλικα"
 
-#: resources/xnec2c.glade:3562
+#: resources/xnec2c.glade:3524
 msgid "Right Hand Spiral"
 msgstr "Δεξιόστροφη Σπείρα"
 
-#: resources/xnec2c.glade:3578
+#: resources/xnec2c.glade:3540
 msgid "Left Hand Spiral"
 msgstr "Αριστερόστροφη Σπείρα"
 
-#: resources/xnec2c.glade:3609
+#: resources/xnec2c.glade:3571
 msgid "Segments/Turn"
 msgstr "Segments/Σπείρα"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:3648
+#: resources/xnec2c.glade:3610
 msgid "0.0100"
 msgstr ""
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:3669
+#: resources/xnec2c.glade:3631
 msgid "5.00"
 msgstr ""
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:3710 resources/xnec2c.glade:11790
-#: resources/xnec2c.glade:12990
+#: resources/xnec2c.glade:3672 resources/xnec2c.glade:11852
+#: resources/xnec2c.glade:13052
 msgid "1"
 msgstr ""
 
-#: resources/xnec2c.glade:3730
+#: resources/xnec2c.glade:3692
 msgid "Number of Turns"
 msgstr "Αριθμός Σπειρών"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:3743
+#: resources/xnec2c.glade:3705
 msgid "8.0000"
 msgstr ""
 
-#: resources/xnec2c.glade:3764
+#: resources/xnec2c.glade:3726
 msgid "Helix Length (HL)"
 msgstr "Μήκος Έλικας (HL)"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:3777
+#: resources/xnec2c.glade:3739
 msgid "5.0000"
 msgstr ""
 
-#: resources/xnec2c.glade:3798
+#: resources/xnec2c.glade:3760
 msgid "Turns Spacing"
 msgstr "Απόσταση Σπειρών"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:3811 resources/xnec2c.glade:3923
-#: resources/xnec2c.glade:3976 resources/xnec2c.glade:4029
-#: resources/xnec2c.glade:4077
+#: resources/xnec2c.glade:3773 resources/xnec2c.glade:3885
+#: resources/xnec2c.glade:3938 resources/xnec2c.glade:3991
+#: resources/xnec2c.glade:4039
 msgid "1.0000"
 msgstr ""
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:3845
+#: resources/xnec2c.glade:3807
 msgid "0.0000"
 msgstr ""
 
-#: resources/xnec2c.glade:3865
+#: resources/xnec2c.glade:3827
 msgid "Radius in X (A1)"
 msgstr "Ακτίνα στο X (A1)"
 
-#: resources/xnec2c.glade:3878
+#: resources/xnec2c.glade:3840
 msgid "Radius in Y (B1)"
 msgstr "Ακτίνα στο Y (B1)"
 
-#: resources/xnec2c.glade:3891
+#: resources/xnec2c.glade:3853
 msgid "Radius in X (A2)"
 msgstr "Ακτίνα στο X (A2)"
 
-#: resources/xnec2c.glade:3904
+#: resources/xnec2c.glade:3866
 msgid "Radius in Y (B2)"
 msgstr "Ακτίνα στο Y (B2)"
 
-#: resources/xnec2c.glade:4102
+#: resources/xnec2c.glade:4064
 msgid "GH Card"
 msgstr "Κάρτα GH"
 
-#: resources/xnec2c.glade:4239 resources/xnec2c.glade:15546
+#: resources/xnec2c.glade:4201 resources/xnec2c.glade:15608
 msgid "Interaction Approx Range (KH Card)"
 msgstr "Εύρος Προσέγγισης Αλληλεπίδρασης (Κάρτα KH)"
 
-#: resources/xnec2c.glade:4266
+#: resources/xnec2c.glade:4228
 msgid "Approximation Range (W/lengths)"
 msgstr "Εύρος Προσέγγισης (Μήκη Κύματος)"
 
-#: resources/xnec2c.glade:4304
+#: resources/xnec2c.glade:4266
 msgid "Interaction Approximation Range"
 msgstr "Εύρος Προσέγγισης Αλληλεπίδρασης"
 
-#: resources/xnec2c.glade:4430
+#: resources/xnec2c.glade:4392
 msgid "Thin Wire Kernel (EK Card)"
 msgstr "Πυρήνας Λεπτού Αγωγού (Κάρτα EK)"
 
-#: resources/xnec2c.glade:4448
+#: resources/xnec2c.glade:4410
 msgid "Extended Thin Wire Kernel"
 msgstr "Εκτεταμένος Πυρήνας Λεπτού Αγωγού"
 
-#: resources/xnec2c.glade:4465
+#: resources/xnec2c.glade:4427
 msgid "Thin Wire Kernel"
 msgstr "Πυρήνας Λεπτού Αγωγού"
 
-#: resources/xnec2c.glade:4628
+#: resources/xnec2c.glade:4590
 msgid "Loading Command (LD Card)"
 msgstr "Εντολή Φόρτισης (Κάρτα LD)"
 
-#: resources/xnec2c.glade:4654
+#: resources/xnec2c.glade:4616
 msgid "Short all Loads (Nulls previous Loading Cards)"
 msgstr "Βραχυκύκλωση όλων των Φορτίων (Ακυρώνει προηγούμενες Κάρτες Φόρτισης)"
 
-#: resources/xnec2c.glade:4671
+#: resources/xnec2c.glade:4633
 msgid "Series, Lumped"
 msgstr "Σειρά, Συγκεντρωμένο"
 
-#: resources/xnec2c.glade:4687
+#: resources/xnec2c.glade:4649
 msgid "Parallel, Distributed"
 msgstr "Παράλληλο, Κατανεμημένο"
 
-#: resources/xnec2c.glade:4703
+#: resources/xnec2c.glade:4665
 msgid "Parallel, Lumped"
 msgstr "Παράλληλο, Συγκεντρωμένο"
 
-#: resources/xnec2c.glade:4719
+#: resources/xnec2c.glade:4681
 msgid "Resistance & Reactance"
 msgstr "Αντίσταση & Αντίδραση"
 
-#: resources/xnec2c.glade:4735
+#: resources/xnec2c.glade:4697
 msgid "Series, Distributed"
 msgstr "Σειρά, Κατανεμημένο"
 
-#: resources/xnec2c.glade:4751
+#: resources/xnec2c.glade:4713
 msgid "Wire Conductivity"
 msgstr "Αγωγιμότητα Αγωγού"
 
-#: resources/xnec2c.glade:4773
+#: resources/xnec2c.glade:4735
 msgid "Loading Type"
 msgstr "Τύπος Φόρτισης"
 
-#: resources/xnec2c.glade:4803
+#: resources/xnec2c.glade:4765
 msgid "Load Tag Number"
 msgstr "Αριθμός Tag Φορτίου"
 
-#: resources/xnec2c.glade:4834
+#: resources/xnec2c.glade:4796
 msgid "Resistance"
 msgstr "Αντίσταση"
 
-#: resources/xnec2c.glade:4866
+#: resources/xnec2c.glade:4828
 msgid "From Segment #"
 msgstr "Από Segment #"
 
-#: resources/xnec2c.glade:4897
+#: resources/xnec2c.glade:4859
 msgid "Inductance"
 msgstr "Επαγωγή"
 
-#: resources/xnec2c.glade:4929
+#: resources/xnec2c.glade:4891
 msgid "To Segment #"
 msgstr "Έως Segment #"
 
-#: resources/xnec2c.glade:4960
+#: resources/xnec2c.glade:4922
 msgid "Capacitance"
 msgstr "Χωρητικότητα"
 
-#: resources/xnec2c.glade:4996
+#: resources/xnec2c.glade:4958
 msgid "Loading Parameters"
 msgstr "Παράμετροι Φόρτισης"
 
-#: resources/xnec2c.glade:5211
+#: resources/xnec2c.glade:5173
 msgid "Near Fields Command (NE/NH Cards)"
 msgstr "Εντολή Κοντινών Πεδίων (NE/NH Cards)"
 
-#: resources/xnec2c.glade:5238
+#: resources/xnec2c.glade:5200
 msgid "Near Electric Field"
 msgstr "Κοντινό Ηλεκτρικό Πεδίο"
 
-#: resources/xnec2c.glade:5254
+#: resources/xnec2c.glade:5216
 msgid "Rectangular Co-ordinates"
 msgstr "Ορθογώνιες Συντεταγμένες"
 
-#: resources/xnec2c.glade:5270
+#: resources/xnec2c.glade:5232
 msgid "Near Magnetic Field"
 msgstr "Κοντινό Μαγνητικό Πεδίο"
 
-#: resources/xnec2c.glade:5285
+#: resources/xnec2c.glade:5247
 msgid "Spherical Co-ordinates"
 msgstr "Σφαιρικές Συντεταγμένες"
 
-#: resources/xnec2c.glade:5313
+#: resources/xnec2c.glade:5275
 msgid "Field Type & Co-ordinates"
 msgstr "Τύπος Πεδίου & Συντεταγμένες"
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:5343
+#: resources/xnec2c.glade:5305
 msgid "NX"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:5374 resources/xnec2c.glade:11314
-#: resources/xnec2c.glade:12525
+#: resources/xnec2c.glade:5336 resources/xnec2c.glade:11309
+#: resources/xnec2c.glade:12587
 msgid "X"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:5406
+#: resources/xnec2c.glade:5368
 msgid "DX"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:5438
+#: resources/xnec2c.glade:5400
 msgid "NY"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:5469 resources/xnec2c.glade:11329
-#: resources/xnec2c.glade:12540
+#: resources/xnec2c.glade:5431 resources/xnec2c.glade:11324
+#: resources/xnec2c.glade:12602
 msgid "Y"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:5501
+#: resources/xnec2c.glade:5463
 msgid "DY"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:5533
+#: resources/xnec2c.glade:5495
 msgid "NZ"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:5564 resources/xnec2c.glade:11344
-#: resources/xnec2c.glade:12555
+#: resources/xnec2c.glade:5526 resources/xnec2c.glade:11339
+#: resources/xnec2c.glade:12617
 msgid "Z"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:5596
+#: resources/xnec2c.glade:5558
 msgid "DZ"
 msgstr ""
 
-#: resources/xnec2c.glade:5632
+#: resources/xnec2c.glade:5594
 msgid "Field Pattern Parameters"
 msgstr "Παράμετροι Διαγράμματος Πεδίου"
 
-#: resources/xnec2c.glade:5759
+#: resources/xnec2c.glade:5721
 msgid "Xnec2c: NEC2 Input File Editor"
 msgstr "Xnec2c: Επεξεργαστής Αρχείου Εισόδου NEC2"
 
-#: resources/xnec2c.glade:5846
+#: resources/xnec2c.glade:5808
 msgid "Manage Cards"
 msgstr "Διαχείριση Καρτών"
 
-#: resources/xnec2c.glade:5943
+#: resources/xnec2c.glade:5869
+msgid ""
+"Save each committed change to the deck file and reload the model from it.\n"
+"When unchecked, Save writes the deck file without reloading the model."
+msgstr ""
+"Αποθηκεύει κάθε δεσμευμένη αλλαγή στο αρχείο εισόδου και επαναφορτώνει το "
+"μοντέλο από αυτό.\n"
+"Όταν δεν είναι επιλεγμένο, η Αποθήκευση γράφει το αρχείο εισόδου χωρίς "
+"επαναφόρτωση του μοντέλου."
+
+#: resources/xnec2c.glade:5907
 msgid "File Save"
 msgstr "Αποθήκευση Αρχείου"
 
-#: resources/xnec2c.glade:6003 src/nec2_model.c:278
+#: resources/xnec2c.glade:5968 src/nec2_model.c:297
 msgid "Comments"
 msgstr "Σχόλια"
 
-#: resources/xnec2c.glade:6030
+#: resources/xnec2c.glade:5995
 msgid "Wire"
 msgstr "Αγωγός"
 
-#: resources/xnec2c.glade:6044
+#: resources/xnec2c.glade:6009
 msgid "Arc"
 msgstr "Τόξο"
 
-#: resources/xnec2c.glade:6058
+#: resources/xnec2c.glade:6023
 msgid "Helix"
 msgstr "Έλικα"
 
 # xnec2c-exempt: loanword
-#: resources/xnec2c.glade:6072
+#: resources/xnec2c.glade:6037
 msgid "Patch"
 msgstr ""
 
-#: resources/xnec2c.glade:6086
+#: resources/xnec2c.glade:6051
 msgid "Cylinder"
 msgstr "Κύλινδρος"
 
-#: resources/xnec2c.glade:6100
+#: resources/xnec2c.glade:6065
 msgid "Move"
 msgstr "Μετακίνηση"
 
-#: resources/xnec2c.glade:6114
+#: resources/xnec2c.glade:6079
 msgid "Reflect"
 msgstr "Αντανάκλαση"
 
-#: resources/xnec2c.glade:6128
+#: resources/xnec2c.glade:6093
 msgid "Scale"
 msgstr "Κλίμακα"
 
-#: resources/xnec2c.glade:6142 resources/xnec2c.glade:6426
+#: resources/xnec2c.glade:6107 resources/xnec2c.glade:6392
 msgid "Add Var (SY)"
 msgstr "Προσθήκη Μεταβλ. (SY)"
 
-#: resources/xnec2c.glade:6162
+#: resources/xnec2c.glade:6127
 msgid "Edit Geometry Data"
 msgstr "Επεξεργασία Δεδομένων Γεωμετρίας"
 
-#: resources/xnec2c.glade:6216
+#: resources/xnec2c.glade:6182
 msgid "Geometry"
 msgstr "Γεωμετρία"
 
-#: resources/xnec2c.glade:6243
+#: resources/xnec2c.glade:6209
 msgid "Excitation"
 msgstr "Διέγερση"
 
-#: resources/xnec2c.glade:6257
+#: resources/xnec2c.glade:6223
 msgid "Radiation"
 msgstr "Ακτινοβολία"
 
-#: resources/xnec2c.glade:6271
+#: resources/xnec2c.glade:6237
 msgid "Frequency"
 msgstr "Συχνότητα"
 
-#: resources/xnec2c.glade:6285
+#: resources/xnec2c.glade:6251
 msgid "Near Fields"
 msgstr "Κοντινά Πεδία"
 
-#: resources/xnec2c.glade:6299
+#: resources/xnec2c.glade:6265
 msgid "Ground (GN)"
 msgstr "Γείωση (GN)"
 
-#: resources/xnec2c.glade:6313
+#: resources/xnec2c.glade:6279
 msgid "Ground (GD)"
 msgstr "Γείωση (GD)"
 
-#: resources/xnec2c.glade:6327
+#: resources/xnec2c.glade:6293
 msgid "Loading"
 msgstr "Φόρτιση"
 
-#: resources/xnec2c.glade:6341
+#: resources/xnec2c.glade:6307
 msgid "Kernel"
 msgstr "Πυρήνας"
 
-#: resources/xnec2c.glade:6355
+#: resources/xnec2c.glade:6321
 msgid "Network"
 msgstr "Δίκτυο"
 
-#: resources/xnec2c.glade:6369
+#: resources/xnec2c.glade:6335
 msgid "Interaction"
 msgstr "Αλληλεπίδραση"
 
-#: resources/xnec2c.glade:6383
+#: resources/xnec2c.glade:6349
 msgid "Transm. Line"
 msgstr "Γρ. Μεταφ."
 
-#: resources/xnec2c.glade:6398
+#: resources/xnec2c.glade:6364
 msgid "Execute"
 msgstr "Εκτέλεση"
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:6412
+#: resources/xnec2c.glade:6378
 msgid "Z₀"
 msgstr ""
 
-#: resources/xnec2c.glade:6446
+#: resources/xnec2c.glade:6412
 msgid "Edit Control Commands"
 msgstr "Επεξεργασία Εντολών Ελέγχου"
 
-#: resources/xnec2c.glade:6500
+#: resources/xnec2c.glade:6467
 msgid "Commands"
 msgstr "Εντολές"
 
-#: resources/xnec2c.glade:6519
+#: resources/xnec2c.glade:6514
 msgid "Unsaved Data"
 msgstr "Μη Αποθηκευμένα Δεδομένα"
 
-#: resources/xnec2c.glade:6595
+#: resources/xnec2c.glade:6590
 msgid ""
 "Unsaved data in NEC2 Editor.\n"
 "Save NEC2 Editor data first?\n"
@@ -1788,384 +1798,384 @@ msgstr ""
 "Μη αποθηκευμένα δεδομένα στον Επεξεργαστή NEC2.\n"
 "Αποθήκευση δεδομένων Επεξεργαστή NEC2 πρώτα;\n"
 
-#: resources/xnec2c.glade:6694
+#: resources/xnec2c.glade:6689
 msgid "Network Command (NT Card)"
 msgstr "Εντολή Δικτύου (NT Card)"
 
-#: resources/xnec2c.glade:6723
+#: resources/xnec2c.glade:6718
 msgid "Tag Number, Port 1  "
 msgstr "Αριθμός Tag, Θύρα 1  "
 
-#: resources/xnec2c.glade:6754
+#: resources/xnec2c.glade:6749
 msgid "Tag Number, Port 2  "
 msgstr "Αριθμός Tag, Θύρα 2  "
 
-#: resources/xnec2c.glade:6785
+#: resources/xnec2c.glade:6780
 msgid "Segment Num, Port 1"
 msgstr "Αριθμός Segment, Θύρα 1"
 
-#: resources/xnec2c.glade:6816
+#: resources/xnec2c.glade:6811
 msgid "Segment Num, Port 2"
 msgstr "Αριθμός Segment, Θύρα 2"
 
-#: resources/xnec2c.glade:6851 resources/xnec2c.glade:14332
+#: resources/xnec2c.glade:6846 resources/xnec2c.glade:14394
 msgid "Segment Identity"
 msgstr "Ταυτότητα Segment"
 
-#: resources/xnec2c.glade:6881
+#: resources/xnec2c.glade:6876
 msgid "Element 1,1 Real Part"
 msgstr "Στοιχείο 1,1 Πραγματικό Μέρος"
 
-#: resources/xnec2c.glade:6913
+#: resources/xnec2c.glade:6908
 msgid "Element 1,2 Real Part"
 msgstr "Στοιχείο 1,2 Πραγματικό Μέρος"
 
-#: resources/xnec2c.glade:6945
+#: resources/xnec2c.glade:6940
 msgid "Element 2,2 Real Part"
 msgstr "Στοιχείο 2,2 Πραγματικό Μέρος"
 
-#: resources/xnec2c.glade:6977
+#: resources/xnec2c.glade:6972
 msgid "Element 1,1 Imag Part"
 msgstr "Στοιχείο 1,1 Φανταστικό Μέρος"
 
-#: resources/xnec2c.glade:7009
+#: resources/xnec2c.glade:7004
 msgid "Element 1,2 Imag Part"
 msgstr "Στοιχείο 1,2 Φανταστικό Μέρος"
 
-#: resources/xnec2c.glade:7041
+#: resources/xnec2c.glade:7036
 msgid "Element 2,2 Imag Part"
 msgstr "Στοιχείο 2,2 Φανταστικό Μέρος"
 
-#: resources/xnec2c.glade:7077
+#: resources/xnec2c.glade:7072
 msgid "Admittance Matrix Elements"
 msgstr "Στοιχεία Πίνακα Αγωγιμότητας"
 
-#: resources/xnec2c.glade:7292
+#: resources/xnec2c.glade:7287
 msgid "Patch Element (SP & SC Cards)"
 msgstr "Στοιχείο Patch (SP & SC Cards)"
 
-#: resources/xnec2c.glade:7316
+#: resources/xnec2c.glade:7311
 msgid "Arbitrary"
 msgstr "Αυθαίρετο"
 
-#: resources/xnec2c.glade:7333
+#: resources/xnec2c.glade:7328
 msgid "Rectangle"
 msgstr "Ορθογώνιο"
 
-#: resources/xnec2c.glade:7350
+#: resources/xnec2c.glade:7345
 msgid "Triangle"
 msgstr "Τρίγωνο"
 
-#: resources/xnec2c.glade:7367
+#: resources/xnec2c.glade:7362
 msgid "Quadrilateral"
 msgstr "Τετράπλευρο"
 
-#: resources/xnec2c.glade:7407
+#: resources/xnec2c.glade:7402
 msgid "Patch Type"
 msgstr "Τύπος Patch"
 
-#: resources/xnec2c.glade:7437
+#: resources/xnec2c.glade:7432
 msgid "Corners 1-2 sub-division (NX)"
 msgstr "Υποδιαίρεση Γωνιών 1-2 (NX)"
 
-#: resources/xnec2c.glade:7468
+#: resources/xnec2c.glade:7463
 msgid "Corners 2-3 sub-division (NY)"
 msgstr "Υποδιαίρεση Γωνιών 2-3 (NY)"
 
-#: resources/xnec2c.glade:7503
+#: resources/xnec2c.glade:7498
 msgid "Surface Sub-division"
 msgstr "Υποδιαίρεση Επιφάνειας"
 
-#: resources/xnec2c.glade:7533 src/geom_edit.c:1151
+#: resources/xnec2c.glade:7528 src/geom_edit.c:1662
 msgid "Center - X"
 msgstr "Κέντρο - X"
 
-#: resources/xnec2c.glade:7565 src/geom_edit.c:1157
+#: resources/xnec2c.glade:7560 src/geom_edit.c:1668
 msgid "Normal - Elev."
 msgstr "Κάθετος - Ανύψ."
 
-#: resources/xnec2c.glade:7597 src/geom_edit.c:1153
+#: resources/xnec2c.glade:7592 src/geom_edit.c:1664
 msgid "Center - Y"
 msgstr "Κέντρο - Y"
 
-#: resources/xnec2c.glade:7629 src/geom_edit.c:1159
+#: resources/xnec2c.glade:7624 src/geom_edit.c:1670
 msgid "Normal - Azim."
 msgstr "Κάθετος - Αζιμ."
 
-#: resources/xnec2c.glade:7661 src/geom_edit.c:1155
+#: resources/xnec2c.glade:7656 src/geom_edit.c:1666
 msgid "Center - Z"
 msgstr "Κέντρο - Z"
 
-#: resources/xnec2c.glade:7693 src/geom_edit.c:1161
+#: resources/xnec2c.glade:7688 src/geom_edit.c:1672
 msgid "Patch Area"
 msgstr "Εμβαδόν Patch"
 
-#: resources/xnec2c.glade:7729
+#: resources/xnec2c.glade:7724
 msgid "SP/SM Cards"
 msgstr "Κάρτες SP/SM"
 
-#: resources/xnec2c.glade:7765
+#: resources/xnec2c.glade:7760
 msgid "Corner 3 - X"
 msgstr "Γωνία 3 - X"
 
-#: resources/xnec2c.glade:7797
+#: resources/xnec2c.glade:7792
 msgid "Corner 3 - Y"
 msgstr "Γωνία 3 - Y"
 
-#: resources/xnec2c.glade:7829
+#: resources/xnec2c.glade:7824
 msgid "Corner 3 - Z"
 msgstr "Γωνία 3 - Z"
 
-#: resources/xnec2c.glade:7877
+#: resources/xnec2c.glade:7872
 msgid "Corner 4 - X"
 msgstr "Γωνία 4 - X"
 
-#: resources/xnec2c.glade:7909
+#: resources/xnec2c.glade:7904
 msgid "Corner 4 - Y"
 msgstr "Γωνία 4 - Y"
 
-#: resources/xnec2c.glade:7941
+#: resources/xnec2c.glade:7936
 msgid "Corner 4 - Z"
 msgstr "Γωνία 4 - Z"
 
-#: resources/xnec2c.glade:7984
+#: resources/xnec2c.glade:7979
 msgid "SC Card"
 msgstr "Κάρτα SC"
 
-#: resources/xnec2c.glade:8200
+#: resources/xnec2c.glade:8195
 msgid "Quit xnec2c?"
 msgstr "Έξοδος από xnec2c;"
 
-#: resources/xnec2c.glade:8279
+#: resources/xnec2c.glade:8274
 msgid "Radiation Pattern (RP Card)"
 msgstr "Διάγραμμα Ακτινοβολίας (RP Card)"
 
-#: resources/xnec2c.glade:8306
+#: resources/xnec2c.glade:8301
 msgid "Normal (Space) Wave"
 msgstr "Κανονικό Κύμα (Χώρου)"
 
-#: resources/xnec2c.glade:8322
+#: resources/xnec2c.glade:8317
 msgid "Space + Ground Wave"
 msgstr "Κύμα Χώρου + Εδάφους"
 
-#: resources/xnec2c.glade:8338
+#: resources/xnec2c.glade:8333
 msgid "Linear Cliff"
 msgstr "Γραμμικός Γκρεμός"
 
-#: resources/xnec2c.glade:8354
+#: resources/xnec2c.glade:8349
 msgid "Radial wire screen"
 msgstr "Ακτινωτό πλέγμα αγωγών"
 
-#: resources/xnec2c.glade:8370
+#: resources/xnec2c.glade:8365
 msgid "Circular Cliff + Radials"
 msgstr "Κυκλικός Γκρεμός + Ακτινωτοί"
 
-#: resources/xnec2c.glade:8386
+#: resources/xnec2c.glade:8381
 msgid "Circular Cliff"
 msgstr "Κυκλικός Γκρεμός"
 
-#: resources/xnec2c.glade:8402
+#: resources/xnec2c.glade:8397
 msgid "Linear Cliff + Radials"
 msgstr "Γραμμικός Γκρεμός + Ακτινωτοί"
 
-#: resources/xnec2c.glade:8420
+#: resources/xnec2c.glade:8415
 msgid "<b>See GN/GD Card Documentation</b>"
 msgstr "<b>Δείτε την Τεκμηρίωση GN/GD Card</b>"
 
-#: resources/xnec2c.glade:8438
+#: resources/xnec2c.glade:8433
 msgid "Wave Type and Ground (I1)"
 msgstr "Τύπος Κύματος και Γείωση (I1)"
 
-#: resources/xnec2c.glade:8466
+#: resources/xnec2c.glade:8461
 msgid "Major & Minor Axis & Total Gain"
 msgstr "Κύριος & Δευτερεύων Άξονας & Συνολικό Κέρδος"
 
-#: resources/xnec2c.glade:8482
+#: resources/xnec2c.glade:8477
 msgid "Vertical, Horizontal & Total Gain"
 msgstr "Κατακόρυφο, Οριζόντιο & Συνολικό Κέρδος"
 
-#: resources/xnec2c.glade:8498
+#: resources/xnec2c.glade:8493
 msgid "Major Axis Gain Normalized"
 msgstr "Κανονικοποιημένο Κέρδος Κύριου Άξονα"
 
-#: resources/xnec2c.glade:8514
+#: resources/xnec2c.glade:8509
 msgid "Vertical Axis Gain Normalized"
 msgstr "Κανονικοποιημένο Κέρδος Κατακόρυφου Άξονα"
 
-#: resources/xnec2c.glade:8530
+#: resources/xnec2c.glade:8525
 msgid "Total Gain Normalized"
 msgstr "Κανονικοποιημένο Συνολικό Κέρδος"
 
-#: resources/xnec2c.glade:8546
+#: resources/xnec2c.glade:8541
 msgid "Print/Normalize Directive Gain"
 msgstr "Εκτύπωση/Κανονικοποίηση Κατευθυντικού Κέρδους"
 
-#: resources/xnec2c.glade:8562
+#: resources/xnec2c.glade:8557
 msgid "No Normalized Gain"
 msgstr "Χωρίς Κανονικοποιημένο Κέρδος"
 
-#: resources/xnec2c.glade:8578
+#: resources/xnec2c.glade:8573
 msgid "Minor Axis Gain Normalized"
 msgstr "Κανονικοποιημένο Κέρδος Ελάσσονος Άξονα"
 
-#: resources/xnec2c.glade:8594
+#: resources/xnec2c.glade:8589
 msgid "Horizontal Axis Gain Normalized"
 msgstr "Κανονικοποιημένο Κέρδος Οριζόντιου Άξονα"
 
-#: resources/xnec2c.glade:8610
+#: resources/xnec2c.glade:8605
 msgid "Print/Normalize Power Gain"
 msgstr "Εκτύπωση/Κανονικοποίηση Κέρδους Ισχύος"
 
-#: resources/xnec2c.glade:8626
+#: resources/xnec2c.glade:8621
 msgid "No Gain Averaging"
 msgstr "Χωρίς Μέσο Όρο Κέρδους"
 
-#: resources/xnec2c.glade:8642
+#: resources/xnec2c.glade:8637
 msgid "Points in Average Not Printed"
 msgstr "Τα Σημεία Μέσου Όρου Δεν Εκτυπώνονται"
 
-#: resources/xnec2c.glade:8658
+#: resources/xnec2c.glade:8653
 msgid "Average Gain Computed"
 msgstr "Υπολογισμένος Μέσος Όρος Κέρδους"
 
-#: resources/xnec2c.glade:8676
+#: resources/xnec2c.glade:8671
 msgid "<b>See RP Card Documentation</b>"
 msgstr "<b>Δείτε την Τεκμηρίωση Κάρτας RP</b>"
 
-#: resources/xnec2c.glade:8694
+#: resources/xnec2c.glade:8689
 msgid "Data Output Control (XNDA)"
 msgstr "Έλεγχος Εξόδου Δεδομένων (XNDA)"
 
-#: resources/xnec2c.glade:8724
+#: resources/xnec2c.glade:8719
 msgid "Points in Theta"
 msgstr "Σημεία σε Theta"
 
-#: resources/xnec2c.glade:8738 src/cmnd_edit.c:1764
+#: resources/xnec2c.glade:8733 src/cmnd_edit.c:2120
 msgid "Initial Theta (deg)"
 msgstr "Αρχικό Theta (deg)"
 
-#: resources/xnec2c.glade:8751 src/cmnd_edit.c:1765 src/cmnd_edit.c:2710
+#: resources/xnec2c.glade:8746 src/cmnd_edit.c:2121 src/cmnd_edit.c:3127
 msgid "Increment in Theta"
 msgstr "Αύξηση στο Theta"
 
-#: resources/xnec2c.glade:8820 src/cmnd_edit.c:1763
+#: resources/xnec2c.glade:8815 src/cmnd_edit.c:2119
 msgid "Points in Phi"
 msgstr "Σημεία στο Phi"
 
-#: resources/xnec2c.glade:8833
+#: resources/xnec2c.glade:8828
 msgid "Initial Phi (deg)"
 msgstr "Αρχικό Phi (deg)"
 
-#: resources/xnec2c.glade:8846 src/cmnd_edit.c:2709
+#: resources/xnec2c.glade:8841 src/cmnd_edit.c:3126
 msgid "Increment in Phi"
 msgstr "Αύξηση στο Phi"
 
-#: resources/xnec2c.glade:8915
+#: resources/xnec2c.glade:8910
 msgid "Field Point Distance"
 msgstr "Απόσταση Σημείου Πεδίου"
 
-#: resources/xnec2c.glade:8947
+#: resources/xnec2c.glade:8942
 msgid "Gain Normalization"
 msgstr "Κανονικοποίηση Κέρδους"
 
-#: resources/xnec2c.glade:8989
+#: resources/xnec2c.glade:8984
 msgid "Radiation Pattern Parameters"
 msgstr "Παράμετροι Διαγράμματος Ακτινοβολίας"
 
-#: resources/xnec2c.glade:9156
+#: resources/xnec2c.glade:9151
 msgid "Reflect Structure (GX card)"
 msgstr "Αντανάκλαση Δομής (κάρτα GX)"
 
-#: resources/xnec2c.glade:9184
+#: resources/xnec2c.glade:9179
 msgid "Reflect in YZ plane"
 msgstr "Αντανάκλαση στο επίπεδο YZ"
 
-#: resources/xnec2c.glade:9199
+#: resources/xnec2c.glade:9194
 msgid "Reflect in XY plane"
 msgstr "Αντανάκλαση στο επίπεδο XY"
 
-#: resources/xnec2c.glade:9214
+#: resources/xnec2c.glade:9209
 msgid "Reflect in XZ plane"
 msgstr "Αντανάκλαση στο επίπεδο XZ"
 
-#: resources/xnec2c.glade:9270
+#: resources/xnec2c.glade:9265
 msgid "Reflect Options"
 msgstr "Επιλογές Αντανάκλασης"
 
-#: resources/xnec2c.glade:9406
+#: resources/xnec2c.glade:9401
 msgid "Xnec2c: Frequency Data Plots"
 msgstr "Xnec2c: Γραφήματα Δεδομένων Συχνότητας"
 
-#: resources/xnec2c.glade:9432 resources/xnec2c.glade:10460
-#: resources/xnec2c.glade:12014
+#: resources/xnec2c.glade:9427 resources/xnec2c.glade:10455
+#: resources/xnec2c.glade:12076
 msgid "_File"
 msgstr "_Αρχείο"
 
-#: resources/xnec2c.glade:9494 resources/xnec2c.glade:10522
-#: resources/xnec2c.glade:12076
+#: resources/xnec2c.glade:9489 resources/xnec2c.glade:10517
+#: resources/xnec2c.glade:12138
 msgid "Save as _gnuplot"
 msgstr "Αποθήκευση ως _gnuplot"
 
-#: resources/xnec2c.glade:9505 resources/xnec2c.glade:12086
+#: resources/xnec2c.glade:9500 resources/xnec2c.glade:12148
 msgid "Save as _CSV"
 msgstr "Αποθήκευση ως _CSV"
 
-#: resources/xnec2c.glade:9517
+#: resources/xnec2c.glade:9512
 msgid "Save as _Touchstone (.SnP)"
 msgstr "Αποθήκευση ως _Touchstone (.SnP)"
 
-#: resources/xnec2c.glade:9524
+#: resources/xnec2c.glade:9519
 msgid "Save as S_1P: Reflection Only"
 msgstr "Αποθήκευση ως S_1P: Μόνο Ανάκλαση"
 
-#: resources/xnec2c.glade:9534
+#: resources/xnec2c.glade:9529
 msgid "Save as S2P: _Max Gain (S21)"
 msgstr "Αποθήκευση ως S2P: _Μέγιστο Κέρδος (S21)"
 
-#: resources/xnec2c.glade:9544
+#: resources/xnec2c.glade:9539
 msgid "Save as S2P: _Viewer Gain (S21)"
 msgstr "Αποθήκευση ως S2P: Κέρδος _Παρατηρητή (S21)"
 
-#: resources/xnec2c.glade:9581 resources/xnec2c.glade:10897
-#: resources/xnec2c.glade:12120
+#: resources/xnec2c.glade:9576 resources/xnec2c.glade:10892
+#: resources/xnec2c.glade:12182
 msgid "_View"
 msgstr "_Προβολή"
 
-#: resources/xnec2c.glade:9590 resources/xnec2c.glade:10925
-#: resources/xnec2c.glade:12128
+#: resources/xnec2c.glade:9585 resources/xnec2c.glade:10920
+#: resources/xnec2c.glade:12190
 msgid "_Polarization"
 msgstr "_Πόλωση"
 
-#: resources/xnec2c.glade:9604 resources/xnec2c.glade:10939
-#: resources/xnec2c.glade:12142
+#: resources/xnec2c.glade:9599 resources/xnec2c.glade:10934
+#: resources/xnec2c.glade:12204
 msgid "_Total"
 msgstr "_Συνολική"
 
-#: resources/xnec2c.glade:9615 resources/xnec2c.glade:10950
-#: resources/xnec2c.glade:12153
+#: resources/xnec2c.glade:9610 resources/xnec2c.glade:10945
+#: resources/xnec2c.glade:12215
 msgid "_Horizontal"
 msgstr "_Οριζόντια"
 
-#: resources/xnec2c.glade:9626 resources/xnec2c.glade:10961
-#: resources/xnec2c.glade:12164
+#: resources/xnec2c.glade:9621 resources/xnec2c.glade:10956
+#: resources/xnec2c.glade:12226
 msgid "_Vertical"
 msgstr "_Κατακόρυφη"
 
-#: resources/xnec2c.glade:9637 resources/xnec2c.glade:10972
-#: resources/xnec2c.glade:12175
+#: resources/xnec2c.glade:9632 resources/xnec2c.glade:10967
+#: resources/xnec2c.glade:12237
 msgid "_Right Hand"
 msgstr "_Δεξιόστροφη"
 
-#: resources/xnec2c.glade:9648 resources/xnec2c.glade:10983
-#: resources/xnec2c.glade:12186
+#: resources/xnec2c.glade:9643 resources/xnec2c.glade:10978
+#: resources/xnec2c.glade:12248
 msgid "_Left Hand"
 msgstr "_Αριστερόστροφη"
 
-#: resources/xnec2c.glade:9663
+#: resources/xnec2c.glade:9658
 msgid "Max Gain _Second Trace"
 msgstr "Μέγιστο κέρδος δεύτερης _καμπύλης"
 
-#: resources/xnec2c.glade:9672
+#: resources/xnec2c.glade:9667
 msgid ""
 "Plot the front-to-back ratio beside Max Gain: peak gain over the gain in the "
 "opposite direction."
@@ -2173,11 +2183,11 @@ msgstr ""
 "Απεικονίζει το λόγο εμπρός προς πίσω δίπλα στο μέγιστο κέρδος: το μέγιστο "
 "κέρδος προς το κέρδος στην αντίθετη κατεύθυνση."
 
-#: resources/xnec2c.glade:9673
+#: resources/xnec2c.glade:9668
 msgid "F/_B Ratio"
 msgstr "Λόγος F/_B"
 
-#: resources/xnec2c.glade:9683
+#: resources/xnec2c.glade:9678
 msgid ""
 "Plot the front-to-rear ratio beside Max Gain: peak gain over the strongest "
 "gain at the same elevation more than 90° away in azimuth."
@@ -2186,83 +2196,83 @@ msgstr ""
 "κέρδος προς το ισχυρότερο κέρδος στην ίδια ανύψωση σε απόκλιση μεγαλύτερη "
 "των 90° κατά αζιμούθιο."
 
-#: resources/xnec2c.glade:9684
+#: resources/xnec2c.glade:9679
 msgid "F/_R Ratio"
 msgstr "Λόγος F/_R"
 
-#: resources/xnec2c.glade:9695
+#: resources/xnec2c.glade:9690
 msgid "_Net Gain"
 msgstr "_Καθαρό Κέρδος"
 
-#: resources/xnec2c.glade:9710
+#: resources/xnec2c.glade:9705
 msgid "Show _Min/Max Values"
 msgstr "Εμφάνιση _Ελάχιστων/Μέγιστων Τιμών"
 
-#: resources/xnec2c.glade:9719
+#: resources/xnec2c.glade:9714
 msgid "Show _S11 (dB) Values"
 msgstr "Εμφάνιση Τιμών _S11 (dB)"
 
-#: resources/xnec2c.glade:9728
+#: resources/xnec2c.glade:9723
 msgid "Clamp _VSWR Graph to 10"
 msgstr "Περιορισμός Γραφήματος _VSWR στο 10"
 
-#: resources/xnec2c.glade:9737
+#: resources/xnec2c.glade:9732
 msgid "Show Ta instead of TA"
 msgstr "Εμφάνιση Ta αντί TA"
 
-#: resources/xnec2c.glade:9746
+#: resources/xnec2c.glade:9741
 msgid "Round _X Axis Frequency Values"
 msgstr "Στρογγυλοποίηση Τιμών Συχνότητας Άξονα _X"
 
-#: resources/xnec2c.glade:9755
+#: resources/xnec2c.glade:9750
 msgid "S_wap Left/Right Click Frequency Selection"
 msgstr "Αλ_λαγή επιλογής συχνότητας αριστερού/δεξιού κλικ"
 
-#: resources/xnec2c.glade:9779 resources/xnec2c.glade:9981
+#: resources/xnec2c.glade:9774 resources/xnec2c.glade:9976
 #: src/measurements.c:490
 msgid "Max Gain"
 msgstr "Μέγιστο Κέρδος"
 
-#: resources/xnec2c.glade:9794
+#: resources/xnec2c.glade:9789
 msgid "Direction"
 msgstr "Κατεύθυνση"
 
-#: resources/xnec2c.glade:9809
+#: resources/xnec2c.glade:9804
 msgid "Viewer"
 msgstr "Παρατηρητής"
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:9824 resources/xnec2c.glade:10086
+#: resources/xnec2c.glade:9819 resources/xnec2c.glade:10081
 #: src/freqplots/freqplots_core.c:65 src/freqplots/graphs/vswr_graph.c:55
 msgid "VSWR"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:9839
+#: resources/xnec2c.glade:9834
 msgid "Zr/Zi"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:9854
+#: resources/xnec2c.glade:9849
 msgid "Zm/Zph"
 msgstr ""
 
 # xnec2c-exempt: name
-#: resources/xnec2c.glade:9869
+#: resources/xnec2c.glade:9864
 msgid "Smith"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:9884
+#: resources/xnec2c.glade:9879
 msgid "G/Ta"
 msgstr ""
 
 # xnec2c-exempt: name
-#: resources/xnec2c.glade:9898
+#: resources/xnec2c.glade:9893
 msgid "AGT"
 msgstr ""
 
-#: resources/xnec2c.glade:9902
+#: resources/xnec2c.glade:9897
 msgid ""
 "Plots the average power gain over the directions the radiation pattern "
 "samples, at each frequency.\n"
@@ -2293,11 +2303,11 @@ msgstr ""
 "Δείτε την ενότητα \"Επικύρωση μοντέλου\" του εγχειριδίου για τον τρόπο "
 "εκτέλεσης και ανάγνωσης της δοκιμής."
 
-#: resources/xnec2c.glade:9917
+#: resources/xnec2c.glade:9912
 msgid "Cond"
 msgstr "Κατ."
 
-#: resources/xnec2c.glade:9921
+#: resources/xnec2c.glade:9916
 msgid ""
 "Plots the precision lost solving the antenna at each frequency, in decimal "
 "digits.\n"
@@ -2328,186 +2338,186 @@ msgstr ""
 "μαζί με την καμπύλη AGT."
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:9965 resources/xnec2c.glade:10000
-#: resources/xnec2c.glade:10035 resources/xnec2c.glade:10070
-#: resources/xnec2c.glade:10292 resources/xnec2c.glade:10327
-#: resources/xnec2c.glade:10362 resources/xnec2c.glade:13249
+#: resources/xnec2c.glade:9960 resources/xnec2c.glade:9995
+#: resources/xnec2c.glade:10030 resources/xnec2c.glade:10065
+#: resources/xnec2c.glade:10287 resources/xnec2c.glade:10322
+#: resources/xnec2c.glade:10357 resources/xnec2c.glade:13311
 msgid " - - -"
 msgstr ""
 
-#: resources/xnec2c.glade:10016 src/freqplots/graphs/impedance_graph.c:76
+#: resources/xnec2c.glade:10011 src/freqplots/graphs/impedance_graph.c:76
 msgid "Z-imag"
 msgstr "Z-φανταστικό"
 
-#: resources/xnec2c.glade:10051 src/freqplots/graphs/impedance_graph.c:74
+#: resources/xnec2c.glade:10046 src/freqplots/graphs/impedance_graph.c:74
 msgid "Z-real"
 msgstr "Z-πραγματικό"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:10106
+#: resources/xnec2c.glade:10101
 msgid " - - - - "
 msgstr ""
 
-#: resources/xnec2c.glade:10122
+#: resources/xnec2c.glade:10117
 msgid "Freq MHz"
 msgstr "Συχν MHz"
 
-#: resources/xnec2c.glade:10161 resources/xnec2c.glade:10174
+#: resources/xnec2c.glade:10156 resources/xnec2c.glade:10169
 msgid "Port"
 msgstr "Θύρα"
 
-#: resources/xnec2c.glade:10186
+#: resources/xnec2c.glade:10181
 msgid "Tx Line Z<sub>0</sub>"
 msgstr "Z<sub>0</sub> Γραμμής Tx"
 
-#: resources/xnec2c.glade:10201 resources/xnec2c.glade:11805
-#: resources/xnec2c.glade:13021
+#: resources/xnec2c.glade:10196 resources/xnec2c.glade:11867
+#: resources/xnec2c.glade:13083
 msgid "Freq Loop"
 msgstr "Βρόχος Συχνότητας"
 
-#: resources/xnec2c.glade:10273 resources/xnec2c.glade:13127
+#: resources/xnec2c.glade:10268 resources/xnec2c.glade:13189
 msgid "T<sub>A</sub>(Elev.°)"
 msgstr "T<sub>A</sub>(Ανύψ.°)"
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:10308
+#: resources/xnec2c.glade:10303
 msgid "T<sub>a</sub>"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:10343
+#: resources/xnec2c.glade:10338
 msgid "G/T<sub>a</sub>"
 msgstr ""
 
-#: resources/xnec2c.glade:10415
+#: resources/xnec2c.glade:10410
 msgid "Frequency Data Plots"
 msgstr "Γραφήματα Δεδομένων Συχνότητας"
 
-#: resources/xnec2c.glade:10533
+#: resources/xnec2c.glade:10528
 msgid "Save _Currents/Charges as CSV"
 msgstr "Αποθήκευση _Ρευμάτων/Φορτίων ως CSV"
 
-#: resources/xnec2c.glade:10552
+#: resources/xnec2c.glade:10547
 msgid "Optimization Settings"
 msgstr "Ρυθμίσεις Βελτιστοποίησης"
 
-#: resources/xnec2c.glade:10567
+#: resources/xnec2c.glade:10562
 msgid "Reload and write data on .NEC file changes"
 msgstr "Επαναφόρτωση και εγγραφή δεδομένων σε αλλαγές αρχείου .NEC"
 
-#: resources/xnec2c.glade:10574
+#: resources/xnec2c.glade:10569
 msgid "_Write files selected below, now."
 msgstr "_Εγγραφή επιλεγμένων αρχείων παρακάτω, τώρα."
 
-#: resources/xnec2c.glade:10589
+#: resources/xnec2c.glade:10584
 msgid "After calculation, write <file>.csv"
 msgstr "Μετά τον υπολογισμό, εγγραφή <file>.csv"
 
-#: resources/xnec2c.glade:10598
+#: resources/xnec2c.glade:10593
 msgid "After calculation, write <file>.s_1p"
 msgstr "Μετά τον υπολογισμό, εγγραφή <file>.s_1p"
 
-#: resources/xnec2c.glade:10607
+#: resources/xnec2c.glade:10602
 msgid "After calculation, write <file>-_maxgain.s2p"
 msgstr "Μετά τον υπολογισμό, εγγραφή <file>-_maxgain.s2p"
 
-#: resources/xnec2c.glade:10616
+#: resources/xnec2c.glade:10611
 msgid "After calculation, write <file>-_viewergain.s2p"
 msgstr "Μετά τον υπολογισμό, εγγραφή <file>-_viewergain.s2p"
 
-#: resources/xnec2c.glade:10625
+#: resources/xnec2c.glade:10620
 msgid "After calculation, write <file>-_radpattern.csv"
 msgstr "Μετά τον υπολογισμό, εγγραφή <file>-_radpattern.csv"
 
-#: resources/xnec2c.glade:10634
+#: resources/xnec2c.glade:10629
 msgid "After calculation, write <file>-_currents.csv"
 msgstr "Μετά τον υπολογισμό, εγγραφή <file>-_currents.csv"
 
-#: resources/xnec2c.glade:10643
+#: resources/xnec2c.glade:10638
 msgid "After calculation, write <file>-_structure.gplot"
 msgstr "Μετά τον υπολογισμό, εγγραφή <file>-_structure.gplot"
 
-#: resources/xnec2c.glade:10652
+#: resources/xnec2c.glade:10647
 msgid "After calculation, write <file>-_patch-currents.csv"
 msgstr "Μετά τον υπολογισμό, εγγραφή <file>-_patch-currents.csv"
 
-#: resources/xnec2c.glade:10667
+#: resources/xnec2c.glade:10662
 msgid "_Math Libraries"
 msgstr "_Μαθηματικές Βιβλιοθήκες"
 
-#: resources/xnec2c.glade:10676
+#: resources/xnec2c.glade:10671
 msgid "_Interactive"
 msgstr "_Διαδραστικά"
 
-#: resources/xnec2c.glade:10696
+#: resources/xnec2c.glade:10691
 msgid "_Batch"
 msgstr "_Δέσμη"
 
-#: resources/xnec2c.glade:10722
+#: resources/xnec2c.glade:10717
 msgid "Mathlib _Help"
 msgstr "_Βοήθεια Mathlib"
 
-#: resources/xnec2c.glade:10735
+#: resources/xnec2c.glade:10730
 msgid "Mathlib _Benchmarks"
 msgstr "_Αξιολογήσεις Mathlib"
 
-#: resources/xnec2c.glade:10746
+#: resources/xnec2c.glade:10741
 msgid "_Selected Mathlibs"
 msgstr "_Επιλεγμένες Mathlibs"
 
-#: resources/xnec2c.glade:10760
+#: resources/xnec2c.glade:10755
 msgid "Select All/None"
 msgstr "Επιλογή Όλων/Κανενός"
 
-#: resources/xnec2c.glade:10785
+#: resources/xnec2c.glade:10780
 msgid "_Parallel (-j N):\t\tO(N/J)"
 msgstr "_Παράλληλα (-j N):\t\tO(N/J)"
 
-#: resources/xnec2c.glade:10794
+#: resources/xnec2c.glade:10789
 msgid "_Single Job (-j 1):\tO(N)"
 msgstr "_Μονή Εργασία (-j 1):\tO(N)"
 
-#: resources/xnec2c.glade:10803
+#: resources/xnec2c.glade:10798
 msgid "_Iterate -j N/=2:\tO(N*log2(J))"
 msgstr "_Επανάληψη -j N/=2:\tO(N*log2(J))"
 
-#: resources/xnec2c.glade:10812
+#: resources/xnec2c.glade:10807
 msgid "_Iterate -j N-=1:\tO(N*J)"
 msgstr "_Επανάληψη -j N-=1:\tO(N*J)"
 
-#: resources/xnec2c.glade:10821
+#: resources/xnec2c.glade:10816
 msgid "_Threads (-j 1, --threads N/=2):\tO(N*log2(T))"
 msgstr "_Νήματα (-j 1, --threads N/=2):\\\tO(N*log2(T))"
 
-#: resources/xnec2c.glade:10836
+#: resources/xnec2c.glade:10831
 msgid "Benchmark _Help"
 msgstr "_Βοήθεια Αξιολόγησης"
 
-#: resources/xnec2c.glade:10855
+#: resources/xnec2c.glade:10850
 msgid "Begin Frequency Loop at Startup"
 msgstr "Έναρξη Βρόχου Συχνότητας κατά την Εκκίνηση"
 
-#: resources/xnec2c.glade:10866
+#: resources/xnec2c.glade:10861
 msgid "Confirm Quit"
 msgstr "Επιβεβαίωση Εξόδου"
 
-#: resources/xnec2c.glade:10905
+#: resources/xnec2c.glade:10900
 msgid "_Radiation Pattern"
 msgstr "_Διάγραμμα Ακτινοβολίας"
 
-#: resources/xnec2c.glade:10915
+#: resources/xnec2c.glade:10910
 msgid "_Frequency Plots"
 msgstr "_Γραφήματα Συχνότητας"
 
-#: resources/xnec2c.glade:10998
+#: resources/xnec2c.glade:10993
 msgid "_Visualization"
 msgstr "_Οπτικοποίηση"
 
-#: resources/xnec2c.glade:11014
+#: resources/xnec2c.glade:11009
 msgid "Color Scale"
 msgstr "Κλίμακα Χρώματος"
 
-#: resources/xnec2c.glade:11021
+#: resources/xnec2c.glade:11016
 msgid ""
 "Power transfer n^γ relative to this frequency step's peak.\n"
 "γ = 0.5 expands weak regions, γ = 1 is linear amplitude, γ = 2 shows the "
@@ -2525,11 +2535,11 @@ msgstr ""
 "ενέργειας.\n"
 "Προσαρμόστε το γ στο παράθυρο διαλόγου κίνησης."
 
-#: resources/xnec2c.glade:11022
+#: resources/xnec2c.glade:11017
 msgid "_Power"
 msgstr "_Δύναμη"
 
-#: resources/xnec2c.glade:11033
+#: resources/xnec2c.glade:11028
 msgid ""
 "Logarithmic scale over a user-set range R below the peak.\n"
 "Reveals weak detail that linear display hides; adjust R in the animate "
@@ -2541,11 +2551,11 @@ msgstr ""
 "προσαρμόστε το R στο παράθυρο διαλόγου κίνησης."
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:11034
+#: resources/xnec2c.glade:11029
 msgid "_dB"
 msgstr ""
 
-#: resources/xnec2c.glade:11045
+#: resources/xnec2c.glade:11040
 msgid ""
 "Inverse hyperbolic sine transfer: linear below the softening knee k, "
 "logarithmic above.\n"
@@ -2556,11 +2566,11 @@ msgstr ""
 "Προσαρμόστε το k στο παράθυρο διαλόγου κίνησης."
 
 # xnec2c-exempt: name
-#: resources/xnec2c.glade:11046
+#: resources/xnec2c.glade:11041
 msgid "_Asinh"
 msgstr ""
 
-#: resources/xnec2c.glade:11057
+#: resources/xnec2c.glade:11052
 msgid ""
 "μ-law companding transfer: lifts weak detail with bounded compression.\n"
 "Adjust the compression in the animate dialog."
@@ -2570,11 +2580,11 @@ msgstr ""
 "Προσαρμόστε τη συμπίεση στο παράθυρο διαλόγου κίνησης."
 
 # xnec2c-exempt: name
-#: resources/xnec2c.glade:11058
+#: resources/xnec2c.glade:11053
 msgid "μ-_law"
 msgstr ""
 
-#: resources/xnec2c.glade:11069
+#: resources/xnec2c.glade:11064
 msgid ""
 "Reinhard rational soft-compressor with knee k.\n"
 "Adjust k in the animate dialog."
@@ -2583,11 +2593,11 @@ msgstr ""
 "Προσαρμόστε το k στο παράθυρο διαλόγου κίνησης."
 
 # xnec2c-exempt: name
-#: resources/xnec2c.glade:11070
+#: resources/xnec2c.glade:11065
 msgid "_Reinhard"
 msgstr ""
 
-#: resources/xnec2c.glade:11081
+#: resources/xnec2c.glade:11076
 msgid ""
 "Hyperbolic tangent transfer with contrast steepness a.\n"
 "Adjust a in the animate dialog."
@@ -2595,11 +2605,11 @@ msgstr ""
 "Μετασχηματισμός υπερβολικής εφαπτομένης με κλίση αντίθεσης a.\n"
 "Προσαρμόστε το a στο παράθυρο διαλόγου κίνησης."
 
-#: resources/xnec2c.glade:11082
+#: resources/xnec2c.glade:11077
 msgid "_Sigmoid"
 msgstr "_Σιγμοειδής"
 
-#: resources/xnec2c.glade:11093
+#: resources/xnec2c.glade:11088
 msgid ""
 "Full brightness for every magnitude; the color projection alone sets the "
 "rendering."
@@ -2607,409 +2617,418 @@ msgstr ""
 "Πλήρης φωτεινότητα για κάθε πλάτος· η προβολή χρώματος από μόνη της "
 "καθορίζει την απόδοση."
 
-#: resources/xnec2c.glade:11094
+#: resources/xnec2c.glade:11089
 msgid "_None"
 msgstr "_Καμία"
 
-#: resources/xnec2c.glade:11112
+#: resources/xnec2c.glade:11107
 msgid "Patch Flow — Animated"
 msgstr "Ροή Patch — Κίνηση"
 
-#: resources/xnec2c.glade:11159
+#: resources/xnec2c.glade:11154
 msgid "Patch Flow — Static"
 msgstr "Ροή Patch — Στατικό"
 
-#: resources/xnec2c.glade:11192
+#: resources/xnec2c.glade:11187
 msgid "A_nimate"
 msgstr "_Κίνηση"
 
-#: resources/xnec2c.glade:11201 resources/xnec2c.glade:12450
+#: resources/xnec2c.glade:11196 resources/xnec2c.glade:12512
 msgid "Common _Projection"
 msgstr "Κοινή _Προβολή"
 
-#: resources/xnec2c.glade:11211 resources/xnec2c.glade:12460
+#: resources/xnec2c.glade:11206 resources/xnec2c.glade:12522
 msgid "Common _Pan"
 msgstr "Κοινή _Μετακίνηση"
 
-#: resources/xnec2c.glade:11228
+#: resources/xnec2c.glade:11223
 msgid "_Symbol Overrides"
 msgstr "Παρακάμψεις _Συμβόλων"
 
-#: resources/xnec2c.glade:11237
+#: resources/xnec2c.glade:11232
 msgid "Rendering _Settings..."
 msgstr "Ρυθμίσεις _Απόδοσης..."
 
-#: resources/xnec2c.glade:11248
+#: resources/xnec2c.glade:11243
 msgid "_Help"
 msgstr "_Βοήθεια"
 
-#: resources/xnec2c.glade:11257
+#: resources/xnec2c.glade:11252
 msgid "_About"
 msgstr "_Σχετικά"
 
-#: resources/xnec2c.glade:11480
+#: resources/xnec2c.glade:11378
+msgid ""
+"Errors and warnings found in the NEC2 deck at its last load.\n"
+"Click to list them in the NEC2 editor."
+msgstr ""
+"Σφάλματα και προειδοποιήσεις που εντοπίστηκαν στο αρχείο εισόδου NEC2 κατά "
+"την τελευταία φόρτωσή του.\n"
+"Κάντε κλικ για να εμφανιστούν στον επεξεργαστή NEC2."
+
+#: resources/xnec2c.glade:11542
 msgid " Zoom"
 msgstr " Μεγέθυνση"
 
-#: resources/xnec2c.glade:11647 resources/xnec2c.glade:11708
-#: resources/xnec2c.glade:11756
+#: resources/xnec2c.glade:11709 resources/xnec2c.glade:11770
+#: resources/xnec2c.glade:11818
 msgid ""
 "Gain in the direction of the structure viewer, for the current view angles."
 msgstr ""
 "Κέρδος στην κατεύθυνση του σημείου θέασης της δομής, για τις τρέχουσες "
 "γωνίες προβολής."
 
-#: resources/xnec2c.glade:11648 resources/xnec2c.glade:12957
+#: resources/xnec2c.glade:11710 resources/xnec2c.glade:13019
 #: src/freqplots/freqplots_core.c:62 src/rdpattern_ui.c:534
 msgid "Gain"
 msgstr "Κέρδος"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:11663 resources/xnec2c.glade:11679
-#: resources/xnec2c.glade:12970 resources/xnec2c.glade:13231
+#: resources/xnec2c.glade:11725 resources/xnec2c.glade:11741
+#: resources/xnec2c.glade:13032 resources/xnec2c.glade:13293
 msgid "0.0"
 msgstr ""
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:11714
+#: resources/xnec2c.glade:11776
 msgid "- - - "
 msgstr ""
 
-#: resources/xnec2c.glade:11771 resources/xnec2c.glade:13006
+#: resources/xnec2c.glade:11833 resources/xnec2c.glade:13068
 msgid "Step"
 msgstr "Βήμα"
 
-#: resources/xnec2c.glade:11895 resources/xnec2c.glade:13054
+#: resources/xnec2c.glade:11957 resources/xnec2c.glade:13116
 msgid "Apply Freq"
 msgstr "Εφαρμογή Συχν."
 
-#: resources/xnec2c.glade:11915
+#: resources/xnec2c.glade:11977
 msgid "Frequency Mhz"
 msgstr "Συχνότητα MHz"
 
-#: resources/xnec2c.glade:11968
+#: resources/xnec2c.glade:12030
 msgid "Structure Geometry"
 msgstr "Γεωμετρία Δομής"
 
-#: resources/xnec2c.glade:11987
+#: resources/xnec2c.glade:12049
 msgid "Xnec2c: Radiation Patterns"
 msgstr "Xnec2c: Διαγράμματα Ακτινοβολίας"
 
-#: resources/xnec2c.glade:12201
+#: resources/xnec2c.glade:12263
 msgid "_Gain Scaling"
 msgstr "_Κλιμάκωση Κέρδους"
 
-#: resources/xnec2c.glade:12216
+#: resources/xnec2c.glade:12278
 msgid "Linear _Power"
 msgstr "Γραμμική _Ισχύς"
 
-#: resources/xnec2c.glade:12227
+#: resources/xnec2c.glade:12289
 msgid "Linear _Voltage"
 msgstr "Γραμμική _Τάση"
 
-#: resources/xnec2c.glade:12238
+#: resources/xnec2c.glade:12300
 msgid "_ARRL Style"
 msgstr "Τύπος _ARRL"
 
-#: resources/xnec2c.glade:12249
+#: resources/xnec2c.glade:12311
 msgid "_Logarithmic"
 msgstr "_Λογαριθμική"
 
-#: resources/xnec2c.glade:12260
+#: resources/xnec2c.glade:12322
 msgid "_Noise Temperature"
 msgstr "_Θερμοκρασία Θορύβου"
 
-#: resources/xnec2c.glade:12271
+#: resources/xnec2c.glade:12333
 msgid "Noise Temp (_log scale)"
 msgstr "Θερμ. Θορύβου (_λογ. κλίμακα)"
 
-#: resources/xnec2c.glade:12286
+#: resources/xnec2c.glade:12348
 msgid "Noise _Models"
 msgstr "Μοντέλα _Θορύβου"
 
-#: resources/xnec2c.glade:12305
+#: resources/xnec2c.glade:12367
 msgid "_Gradient Key"
 msgstr "_Κλειδί Διαβάθμισης"
 
-#: resources/xnec2c.glade:12315
+#: resources/xnec2c.glade:12377
 msgid "Draw St_yle"
 msgstr "Στ_υλ Σχεδίασης"
 
-#: resources/xnec2c.glade:12324
+#: resources/xnec2c.glade:12386
 msgid "S_urface"
 msgstr "Ε_πιφάνεια"
 
-#: resources/xnec2c.glade:12343
+#: resources/xnec2c.glade:12405
 msgid "_Both"
 msgstr "_Αμφότερα"
 
-#: resources/xnec2c.glade:12358
+#: resources/xnec2c.glade:12420
 msgid "_Near Field"
 msgstr "_Κοντινό Πεδίο"
 
-#: resources/xnec2c.glade:12373
+#: resources/xnec2c.glade:12435
 msgid "Near _E Field"
 msgstr "Κοντινό Πεδίο _E"
 
-#: resources/xnec2c.glade:12383
+#: resources/xnec2c.glade:12445
 msgid "Near _H Field"
 msgstr "Κοντινό Πεδίο _H"
 
-#: resources/xnec2c.glade:12393
+#: resources/xnec2c.glade:12455
 msgid "_Poynting Vector"
 msgstr "Διάνυσμα _Poynting"
 
-#: resources/xnec2c.glade:12402
+#: resources/xnec2c.glade:12464
 msgid "_Animate Dialog"
 msgstr "Διάλογος _Κίνησης"
 
-#: resources/xnec2c.glade:12411
+#: resources/xnec2c.glade:12473
 msgid "_Total Field"
 msgstr "_Συνολικό Πεδίο"
 
-#: resources/xnec2c.glade:12420
+#: resources/xnec2c.glade:12482
 msgid "_Peak Value"
 msgstr "_Μέγιστη Τιμή"
 
-#: resources/xnec2c.glade:12431
+#: resources/xnec2c.glade:12493
 msgid "_Instantaneous (φ=0)"
 msgstr "_Στιγμιαίο (φ=0)"
 
-#: resources/xnec2c.glade:12471
+#: resources/xnec2c.glade:12533
 msgid "_Overlay Structure"
 msgstr "_Επικάλυψη Δομής"
 
-#: resources/xnec2c.glade:12495
+#: resources/xnec2c.glade:12557
 msgid "Gain Pattern"
 msgstr "Διάγραμμα Κέρδους"
 
-#: resources/xnec2c.glade:12510
+#: resources/xnec2c.glade:12572
 msgid "E/H Fields"
 msgstr "Πεδία E/H"
 
-#: resources/xnec2c.glade:12693
+#: resources/xnec2c.glade:12755
 msgid "Zoom % "
 msgstr "Μεγέθυνση % "
 
-#: resources/xnec2c.glade:12732
+#: resources/xnec2c.glade:12794
 msgid "Elev.°"
 msgstr "Ανύψ.°"
 
-#: resources/xnec2c.glade:13074
+#: resources/xnec2c.glade:13136
 msgid "Frequency MHz"
 msgstr "Συχνότητα MHz"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:13091
+#: resources/xnec2c.glade:13153
 msgid "0.010"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:13145 resources/xnec2c.glade:13178
-#: resources/xnec2c.glade:13213
+#: resources/xnec2c.glade:13207 resources/xnec2c.glade:13240
+#: resources/xnec2c.glade:13275
 msgid "— K"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:13160
+#: resources/xnec2c.glade:13222
 msgid "T<sub>earth</sub>"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:13195
+#: resources/xnec2c.glade:13257
 msgid "T<sub>sky</sub>"
 msgstr ""
 
-#: resources/xnec2c.glade:13315 src/rdpattern_ui.c:939
+#: resources/xnec2c.glade:13377 src/rdpattern_ui.c:939
 msgid "Radiation Patterns"
 msgstr "Διαγράμματα Ακτινοβολίας"
 
-#: resources/xnec2c.glade:13350
+#: resources/xnec2c.glade:13412
 msgid "Scale Structure (GS card)"
 msgstr "Κλιμάκωση Δομής (GS card)"
 
-#: resources/xnec2c.glade:13381
+#: resources/xnec2c.glade:13443
 msgid "Structure Scale Factor"
 msgstr "Συντελεστής Κλίμακας Δομής"
 
-#: resources/xnec2c.glade:13394
+#: resources/xnec2c.glade:13456
 msgid "From Tag No."
 msgstr "Από Αρ. Tag"
 
-#: resources/xnec2c.glade:13444
+#: resources/xnec2c.glade:13506
 msgid "To Tag No."
 msgstr "Έως Αρ. Tag"
 
-#: resources/xnec2c.glade:13479
+#: resources/xnec2c.glade:13541
 msgid "Scale Structure"
 msgstr "Κλιμάκωση Δομής"
 
-#: resources/xnec2c.glade:13656
+#: resources/xnec2c.glade:13718
 msgid "Co-ordinate Transformation (GM card)"
 msgstr "Μετασχηματισμός Συντεταγμένων (GM card)"
 
-#: resources/xnec2c.glade:13686
+#: resources/xnec2c.glade:13748
 msgid "Tag Increment"
 msgstr "Αύξηση Tag"
 
-#: resources/xnec2c.glade:13717
+#: resources/xnec2c.glade:13779
 msgid "Rotate about X"
 msgstr "Περιστροφή γύρω από X"
 
-#: resources/xnec2c.glade:13749
+#: resources/xnec2c.glade:13811
 msgid "Move along X"
 msgstr "Μετακίνηση κατά X"
 
-#: resources/xnec2c.glade:13781
+#: resources/xnec2c.glade:13843
 msgid "New Structures"
 msgstr "Νέες Δομές"
 
-#: resources/xnec2c.glade:13812
+#: resources/xnec2c.glade:13874
 msgid "Rotate about Y"
 msgstr "Περιστροφή γύρω από Y"
 
-#: resources/xnec2c.glade:13844
+#: resources/xnec2c.glade:13906
 msgid "Move along Y"
 msgstr "Μετακίνηση κατά Y"
 
-#: resources/xnec2c.glade:13876
+#: resources/xnec2c.glade:13938
 msgid "Start From Tag"
 msgstr "Έναρξη από Tag"
 
-#: resources/xnec2c.glade:13908
+#: resources/xnec2c.glade:13970
 msgid "Rotate about Z"
 msgstr "Περιστροφή γύρω από Z"
 
-#: resources/xnec2c.glade:13940
+#: resources/xnec2c.glade:14002
 msgid "Move along Z"
 msgstr "Μετακίνηση κατά Z"
 
-#: resources/xnec2c.glade:13976
+#: resources/xnec2c.glade:14038
 msgid "Co-ordinate Transformation Data"
 msgstr "Δεδομένα Μετασχηματισμού Συντεταγμένων"
 
-#: resources/xnec2c.glade:14172
+#: resources/xnec2c.glade:14234
 msgid "Trans. Line Command (TL Card)"
 msgstr "Εντολή Γραμμής Μεταφοράς (TL Card)"
 
-#: resources/xnec2c.glade:14202
+#: resources/xnec2c.glade:14264
 msgid "Tag Number, End 1  "
 msgstr "Αριθμός Tag, Άκρο 1  "
 
-#: resources/xnec2c.glade:14234
+#: resources/xnec2c.glade:14296
 msgid "Tag Number, End 2  "
 msgstr "Αριθμός Tag, Άκρο 2  "
 
-#: resources/xnec2c.glade:14265
+#: resources/xnec2c.glade:14327
 msgid "Segment Num, End 1"
 msgstr "Αρ. Segment, Άκρο 1"
 
-#: resources/xnec2c.glade:14297
+#: resources/xnec2c.glade:14359
 msgid "Segment Num, End 2"
 msgstr "Αρ. Segment, Άκρο 2"
 
-#: resources/xnec2c.glade:14361
+#: resources/xnec2c.glade:14423
 msgid "Crossed Transmission Line"
 msgstr "Διασταυρούμενη Γραμμή Μεταφοράς"
 
-#: resources/xnec2c.glade:14379
+#: resources/xnec2c.glade:14441
 msgid "Characteristic Impedance"
 msgstr "Χαρακτηριστική Εμπέδηση"
 
-#: resources/xnec2c.glade:14411
+#: resources/xnec2c.glade:14473
 msgid "End 1 Y Real Part (S)"
 msgstr "Άκρο 1 Y Πραγματικό Μέρος (S)"
 
-#: resources/xnec2c.glade:14443
+#: resources/xnec2c.glade:14505
 msgid "End 2 Y Real Part (S)"
 msgstr "Άκρο 2 Y Πραγματικό Μέρος (S)"
 
-#: resources/xnec2c.glade:14475
+#: resources/xnec2c.glade:14537
 msgid "Length of Tx Line (m)"
 msgstr "Μήκος Γραμμής Tx (m)"
 
-#: resources/xnec2c.glade:14507
+#: resources/xnec2c.glade:14569
 msgid "End 1 Y Imag Part (S)"
 msgstr "Άκρο 1 Y Φανταστικό Μέρος (S)"
 
-#: resources/xnec2c.glade:14539
+#: resources/xnec2c.glade:14601
 msgid "End 2 Y Imag Part (S)"
 msgstr "Άκρο 2 Y Φανταστικό Μέρος (S)"
 
-#: resources/xnec2c.glade:14575
+#: resources/xnec2c.glade:14637
 msgid "Transmission Line"
 msgstr "Γραμμή Μεταφοράς"
 
-#: resources/xnec2c.glade:14802
+#: resources/xnec2c.glade:14864
 msgid "Wire Element (GW & GC cards)"
 msgstr "Στοιχείο Αγωγού (GW & GC cards)"
 
-#: resources/xnec2c.glade:14862
+#: resources/xnec2c.glade:14924
 msgid "Wire X1"
 msgstr "Αγωγός X1"
 
-#: resources/xnec2c.glade:14894
+#: resources/xnec2c.glade:14956
 msgid "Wire X2"
 msgstr "Αγωγός X2"
 
-#: resources/xnec2c.glade:14957
+#: resources/xnec2c.glade:15019
 msgid "Wire Y1"
 msgstr "Αγωγός Y1"
 
-#: resources/xnec2c.glade:14990
+#: resources/xnec2c.glade:15052
 msgid "Wire Y2"
 msgstr "Αγωγός Y2"
 
-#: resources/xnec2c.glade:15054
+#: resources/xnec2c.glade:15116
 msgid "Wire Z1"
 msgstr "Αγωγός Z1"
 
-#: resources/xnec2c.glade:15086
+#: resources/xnec2c.glade:15148
 msgid "Wire Z2"
 msgstr "Αγωγός Z2"
 
-#: resources/xnec2c.glade:15151
+#: resources/xnec2c.glade:15213
 msgid "Wire Length"
 msgstr "Μήκος Αγωγού"
 
-#: resources/xnec2c.glade:15222
+#: resources/xnec2c.glade:15284
 msgid "Wire Data"
 msgstr "Δεδομένα Αγωγού"
 
-#: resources/xnec2c.glade:15234
+#: resources/xnec2c.glade:15296
 msgid "Tapered Wire"
 msgstr "Κωνικός Αγωγός"
 
-#: resources/xnec2c.glade:15276
+#: resources/xnec2c.glade:15338
 msgid "Length Taper"
 msgstr "Κλίση Μήκους"
 
-#: resources/xnec2c.glade:15308
+#: resources/xnec2c.glade:15370
 msgid "Diameter Seg 1"
 msgstr "Διάμετρος Τμ. 1"
 
-#: resources/xnec2c.glade:15340
+#: resources/xnec2c.glade:15402
 msgid "Diameter Seg N"
 msgstr "Διάμετρος Τμ. N"
 
-#: resources/xnec2c.glade:15372
+#: resources/xnec2c.glade:15434
 msgid "Diam. Taper"
 msgstr "Κλίση Διαμ."
 
-#: resources/xnec2c.glade:15408
+#: resources/xnec2c.glade:15470
 msgid "Wire Taper Data"
 msgstr "Δεδομένα Κλίσης Αγωγού"
 
-#: resources/xnec2c.glade:15573
+#: resources/xnec2c.glade:15635
 msgid "Impedance (Zo) Ohm"
 msgstr "Εμπέδηση (Zo) Ohm"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:15588
+#: resources/xnec2c.glade:15650
 msgid "50.00"
 msgstr ""
 
-#: resources/xnec2c.glade:15611
+#: resources/xnec2c.glade:15673
 msgid "Transmission Line Impedance (Zo)"
 msgstr "Εμπέδηση Γραμμής Μεταφοράς (Zo)"
 
@@ -3400,10 +3419,9 @@ msgid "config file does not exist or is not readable: %s\n"
 msgstr "το αρχείο ρυθμίσεων δεν υπάρχει ή δεν είναι αναγνώσιμο: %s\n"
 
 # xnec2c-exempt: symbol
-#: src/args.c:898 src/geometry.c:792 src/input.c:1836 src/input.c:1837
-#: src/mathlib.c:830 src/mathlib.c:1135 src/rdpattern_ui.c:404
-#: src/rdpattern_ui.c:412 src/rdpattern_ui.c:419 src/sy_expr.c:142
-#: src/sy_expr.c:172 src/utils.c:680
+#: src/args.c:898 src/geometry.c:809 src/mathlib.c:844 src/mathlib.c:1149
+#: src/rdpattern_ui.c:404 src/rdpattern_ui.c:412 src/rdpattern_ui.c:419
+#: src/sy_expr.c:142 src/sy_expr.c:172 src/utils.c:785 src/xnec2c.c:1154
 #, c-format
 msgid "%s"
 msgstr ""
@@ -3479,17 +3497,17 @@ msgstr "Σφάλμα σύνδεσης segment στην sbf()"
 msgid "Segment connection error in trio()"
 msgstr "Σφάλμα σύνδεσης segment στην trio()"
 
-#: src/callback_func.c:53
+#: src/callback_func.c:80
 #, c-format
 msgid "failed to capture image for %s\n"
 msgstr "αποτυχία λήψης εικόνας για %s\n"
 
-#: src/callback_func.c:59
+#: src/callback_func.c:86
 #, c-format
 msgid "failed to save image %s: %s\n"
 msgstr "αποτυχία αποθήκευσης εικόνας %s: %s\n"
 
-#: src/callback_func.c:107
+#: src/callback_func.c:150
 msgid ""
 "The frequency loop is running\n"
 "Are you sure you wish to end the calculation?"
@@ -3497,7 +3515,7 @@ msgstr ""
 "Ο βρόχος συχνότητας εκτελείται\n"
 "Είστε βέβαιοι ότι θέλετε να τερματίσετε τον υπολογισμό;"
 
-#: src/callback_func.c:111
+#: src/callback_func.c:154
 msgid ""
 "The frequency loop is running\n"
 "Are you sure you wish to close this window?"
@@ -3505,7 +3523,25 @@ msgstr ""
 "Ο βρόχος συχνότητας εκτελείται\n"
 "Είστε βέβαιοι ότι θέλετε να κλείσετε αυτό το παράθυρο;"
 
-#: src/callback_func.c:269
+#: src/callback_func.c:378
+#, c-format
+msgid "%s — %s%s, Tag Number %d"
+msgstr "%s — %s%s, αριθμός Tag %d"
+
+# xnec2c-exempt: symbol
+#: src/callback_func.c:384
+#, c-format
+msgid "%s — %s%s"
+msgstr ""
+
+#: src/callback_func.c:413
+#, c-format
+msgid "Card field %s holds %d, which none of its radio buttons shows\n"
+msgstr ""
+"Το πεδίο κάρτας %s έχει τιμή %d, την οποία κανένα από τα κουμπιά επιλογής "
+"του δεν εμφανίζει\n"
+
+#: src/callback_func.c:742
 #, c-format
 msgid ""
 "Excitation type %d has no feedpoint: VSWR and impedance plots are hidden.\n"
@@ -3513,47 +3549,47 @@ msgstr ""
 "Ο τύπος διέγερσης %d δεν έχει σημείο τροφοδοσίας: τα γραφήματα VSWR και "
 "εμπέδησης είναι κρυμμένα.\n"
 
-#: src/callback_func.c:333
+#: src/callback_func.c:806
 msgid "View Currents"
 msgstr "Προβολή Ρευμάτων"
 
-#: src/callback_func.c:335
+#: src/callback_func.c:808
 msgid "View Charges"
 msgstr "Προβολή Φορτίων"
 
-#: src/callback_func.c:337
+#: src/callback_func.c:810
 msgid "View Geometry"
 msgstr "Προβολή Γεωμετρίας"
 
-#: src/callback_func.c:395
+#: src/callback_func.c:868
 msgid "PNG images (*.png)"
 msgstr "Εικόνες PNG (*.png)"
 
-#: src/callback_func.c:397
+#: src/callback_func.c:870
 msgid "GNUplot files (*.gplot)"
 msgstr "Αρχεία GNUplot (*.gplot)"
 
-#: src/callback_func.c:399
+#: src/callback_func.c:872
 msgid "NEC2 files (*.nec)"
 msgstr "Αρχεία NEC2 (*.nec)"
 
-#: src/callback_func.c:401
+#: src/callback_func.c:874
 msgid "Touchstone 1-port files (*.s1p)"
 msgstr "Αρχεία Touchstone 1-port (*.s1p)"
 
-#: src/callback_func.c:403
+#: src/callback_func.c:876
 msgid "Touchstone 2-port files (*.s2p)"
 msgstr "Αρχεία Touchstone 2-port (*.s2p)"
 
-#: src/callback_func.c:405
+#: src/callback_func.c:878
 msgid "Comma-separated CSV files (*.csv)"
 msgstr "Αρχεία CSV διαχωρισμένα με κόμμα (*.csv)"
 
-#: src/callbacks.c:81 src/callbacks.c:97 src/freqplots/freqplots_core.c:69
+#: src/callbacks.c:83 src/callbacks.c:99 src/freqplots/freqplots_core.c:69
 msgid "Antenna Temperature"
 msgstr "Θερμοκρασία Κεραίας"
 
-#: src/callbacks.c:82
+#: src/callbacks.c:84
 #, c-format
 msgid ""
 "Ground plane detected in model. Ta results will overcount ground effects. "
@@ -3563,7 +3599,7 @@ msgstr ""
 "υπερεκτιμήσουν τις επιδράσεις γείωσης. Τα μοντέλα ελεύθερου χώρου είναι τα "
 "πρότυπα για αξιολόγηση θερμοκρασίας κεραίας."
 
-#: src/callbacks.c:98
+#: src/callbacks.c:100
 #, c-format
 msgid ""
 "Max gain at θ=%.0f° (%.0f° from XY plane). Convention assumes beam in XY "
@@ -3573,12 +3609,12 @@ msgstr ""
 "δέσμη στο επίπεδο XY με γωνία ανύψωσης παρατήρησης ορισμένη από το πλαίσιο "
 "αυξομείωσης."
 
-#: src/callbacks.c:184 src/callbacks.c:518 src/callbacks.c:1652
-#: src/callbacks.c:1822
+#: src/callbacks.c:186 src/callbacks.c:503 src/callbacks.c:1637
+#: src/callbacks.c:1806
 msgid "Are you sure you wish to quit xnec2c?"
 msgstr "Είστε βέβαιοι ότι θέλετε να τερματίσετε το xnec2c;"
 
-#: src/callbacks.c:288
+#: src/callbacks.c:290
 msgid ""
 "A new NEC2 input file may not be created\n"
 "while the Frequency Loop is running"
@@ -3586,7 +3622,7 @@ msgstr ""
 "Δεν είναι δυνατή η δημιουργία νέου αρχείου εισόδου NEC2\n"
 "ενώ εκτελείται ο Βρόχος Συχνότητας"
 
-#: src/callbacks.c:325
+#: src/callbacks.c:327
 msgid ""
 "A new NEC2 input file may not be opened\n"
 "while the Frequency Loop is running"
@@ -3594,11 +3630,11 @@ msgstr ""
 "Δεν είναι δυνατό το άνοιγμα νέου αρχείου εισόδου NEC2\n"
 "ενώ εκτελείται ο Βρόχος Συχνότητας"
 
-#: src/callbacks.c:444
+#: src/callbacks.c:446
 msgid "xnec2c geometry optimizer"
 msgstr "Βελτιστοποιητής γεωμετρίας xnec2c"
 
-#: src/callbacks.c:445
+#: src/callbacks.c:447
 #, c-format
 msgid ""
 "xnec2c was built without inotify support: the optimizer cannot be enabled."
@@ -3606,11 +3642,11 @@ msgstr ""
 "Το xnec2c δημιουργήθηκε χωρίς υποστήριξη inotify: ο βελτιστοποιητής δεν "
 "μπορεί να ενεργοποιηθεί."
 
-#: src/callbacks.c:466
+#: src/callbacks.c:467
 msgid "Xnec2c Optimizer"
 msgstr "Βελτιστοποιητής Xnec2c"
 
-#: src/callbacks.c:466
+#: src/callbacks.c:467
 #, c-format
 msgid ""
 "No files are selected for writing. However, xnec2c will still reload and "
@@ -3622,23 +3658,23 @@ msgstr ""
 "ενεργοποιηθεί από το inotify. Επιλέξτε αρχεία για εγγραφή στο \"Αρχείο-"
 ">Ρυθμίσεις Βελτιστοποίησης\"."
 
-#: src/callbacks.c:949 src/callbacks.c:1266 src/callbacks.c:1848
+#: src/callbacks.c:934 src/callbacks.c:1251 src/callbacks.c:1832
 msgid "Are you sure you wish to close this window?"
 msgstr "Είστε βέβαιοι ότι θέλετε να κλείσετε αυτό το παράθυρο;"
 
-#: src/callbacks.c:1480
+#: src/callbacks.c:1465
 #, c-format
 msgid "OpenGL is not available on this display; cannot enable renderer.\n"
 msgstr ""
 "Το OpenGL δεν είναι διαθέσιμο σε αυτή την οθόνη· δεν είναι δυνατή η "
 "ενεργοποίηση του renderer.\n"
 
-#: src/callbacks.c:1788
+#: src/callbacks.c:1772
 #, c-format
 msgid "No open NEC2 input file"
 msgstr "Δεν υπάρχει ανοιχτό αρχείο εισόδου NEC2"
 
-#: src/callbacks.c:1879 src/callbacks.c:1909
+#: src/callbacks.c:1865 src/callbacks.c:1893
 msgid ""
 "NEC2 Editor's data may not be saved\n"
 "while the Frequency Loop is running"
@@ -3646,7 +3682,7 @@ msgstr ""
 "Τα δεδομένα του Επεξεργαστή NEC2 δεν μπορούν να αποθηκευτούν\n"
 "ενώ εκτελείται ο Βρόχος Συχνότητας"
 
-#: src/callbacks.c:1891 src/callbacks.c:1917
+#: src/callbacks.c:1877 src/callbacks.c:1901
 msgid "untitled.nec"
 msgstr "άτιτλο.nec"
 
@@ -3666,211 +3702,193 @@ msgid "far-field contribution needs radiation pattern data\n"
 msgstr ""
 "η συνεισφορά μακρινού πεδίου απαιτεί δεδομένα διαγράμματος ακτινοβολίας\n"
 
-#: src/cmnd_edit.c:109
-#, c-format
-msgid ""
-"Get_Command_Data(): Error reading\n"
-"row data: Invalid list iterator"
-msgstr ""
-"Get_Command_Data(): Σφάλμα ανάγνωσης\n"
-"δεδομένων γραμμής: Μη έγκυρος επαναλήπτης λίστας"
-
-#: src/cmnd_edit.c:152
-#, c-format
-msgid ""
-"Set_Command_Data(): Error writing row data\n"
-"Please re-select row"
-msgstr ""
-"Set_Command_Data(): Σφάλμα εγγραφής δεδομένων γραμμής\n"
-"Παρακαλώ επιλέξτε ξανά τη γραμμή"
-
-#: src/cmnd_edit.c:491
+#: src/cmnd_edit.c:581
 msgid "Voltage Real Part"
 msgstr "Πραγματικό Μέρος Τάσης"
 
-#: src/cmnd_edit.c:492
+#: src/cmnd_edit.c:582
 msgid "Voltage Imaginary Part"
 msgstr "Φανταστικό Μέρος Τάσης"
 
-#: src/cmnd_edit.c:493 src/cmnd_edit.c:1775
+#: src/cmnd_edit.c:583 src/cmnd_edit.c:2131
 msgid "Normalization Factor"
 msgstr "Συντελεστής Κανονικοποίησης"
 
-#: src/cmnd_edit.c:494 src/cmnd_edit.c:495 src/cmnd_edit.c:496
-#: src/cmnd_edit.c:532 src/cmnd_edit.c:533 src/cmnd_edit.c:2015
-#: src/cmnd_edit.c:2026 src/cmnd_edit.c:2027
+#: src/cmnd_edit.c:584 src/cmnd_edit.c:585 src/cmnd_edit.c:586
+#: src/cmnd_edit.c:622 src/cmnd_edit.c:623 src/cmnd_edit.c:2383
+#: src/cmnd_edit.c:2394 src/cmnd_edit.c:2395
 msgid "  ** NOT USED **"
 msgstr "  ** ΔΕΝ ΧΡΗΣΙΜΟΠΟΙΕΙΤΑΙ **"
 
-#: src/cmnd_edit.c:514
+#: src/cmnd_edit.c:604
 msgid "Num of Theta Angles"
 msgstr "Αριθμός Γωνιών Theta"
 
-#: src/cmnd_edit.c:515
+#: src/cmnd_edit.c:605
 msgid "Num of Phi Angles"
 msgstr "Αριθμός Γωνιών Phi"
 
-#: src/cmnd_edit.c:516
+#: src/cmnd_edit.c:606
 msgid "Theta Angle (deg)"
 msgstr "Γωνία Theta (deg)"
 
-#: src/cmnd_edit.c:517
+#: src/cmnd_edit.c:607
 msgid "Phi Angle (deg)"
 msgstr "Γωνία Phi (deg)"
 
-#: src/cmnd_edit.c:518
+#: src/cmnd_edit.c:608
 msgid "Eta Angle (deg)"
 msgstr "Γωνία Eta (deg)"
 
-#: src/cmnd_edit.c:519
+#: src/cmnd_edit.c:609
 msgid "Theta Increment (deg)"
 msgstr "Αύξηση Theta (deg)"
 
-#: src/cmnd_edit.c:520
+#: src/cmnd_edit.c:610
 msgid "Phi Increment (deg)"
 msgstr "Αύξηση Phi (deg)"
 
-#: src/cmnd_edit.c:521
+#: src/cmnd_edit.c:611
 msgid "Minor/Major Axis"
 msgstr "Μικρός/Μεγάλος Άξονας"
 
-#: src/cmnd_edit.c:534
+#: src/cmnd_edit.c:624
 msgid "X Position (m)"
 msgstr "Θέση X (m)"
 
-#: src/cmnd_edit.c:535
+#: src/cmnd_edit.c:625
 msgid "Y Position (m)"
 msgstr "Θέση Y (m)"
 
-#: src/cmnd_edit.c:536
+#: src/cmnd_edit.c:626
 msgid "Z Position (m)"
 msgstr "Θέση Z (m)"
 
-#: src/cmnd_edit.c:537
+#: src/cmnd_edit.c:627
 msgid "alpha Angle (deg)"
 msgstr "Γωνία alpha (deg)"
 
-#: src/cmnd_edit.c:538
+#: src/cmnd_edit.c:628
 msgid "beta Angle (deg)"
 msgstr "Γωνία beta (deg)"
 
-#: src/cmnd_edit.c:539
+#: src/cmnd_edit.c:629
 msgid "Current Moment (A.m)"
 msgstr "Ροπή Ρεύματος (A.m)"
 
-#: src/cmnd_edit.c:1752
+#: src/cmnd_edit.c:2108
 msgid "Points in Z"
 msgstr "Σημεία στο Z"
 
-#: src/cmnd_edit.c:1753
+#: src/cmnd_edit.c:2109
 msgid "Initial Z (m)"
 msgstr "Αρχικό Z (m)"
 
-#: src/cmnd_edit.c:1754
+#: src/cmnd_edit.c:2110
 msgid "Increment in Z"
 msgstr "Αύξηση στο Z"
 
-#: src/cmnd_edit.c:1755
+#: src/cmnd_edit.c:2111
 msgid "Field Point R (m)"
 msgstr "Σημείο Πεδίου R (m)"
 
-#: src/cmnd_edit.c:1766
+#: src/cmnd_edit.c:2122
 msgid "R (m) (Optional)"
 msgstr "R (m) (Προαιρετικό)"
 
-#: src/cmnd_edit.c:1779
+#: src/cmnd_edit.c:2135
 msgid "** NOT USED **"
 msgstr "** ΔΕΝ ΧΡΗΣΙΜΟΠΟΙΕΙΤΑΙ **"
 
-#: src/cmnd_edit.c:1989 src/cmnd_edit.c:2013
+#: src/cmnd_edit.c:2357 src/cmnd_edit.c:2381
 msgid "Resistance Ohm"
 msgstr "Αντίσταση Ohm"
 
-#: src/cmnd_edit.c:1990
+#: src/cmnd_edit.c:2358
 msgid "Inductance uH"
 msgstr "Επαγωγή uH"
 
-#: src/cmnd_edit.c:1991
+#: src/cmnd_edit.c:2359
 msgid "Capacitance pF"
 msgstr "Χωρητικότητα pF"
 
-#: src/cmnd_edit.c:2001
+#: src/cmnd_edit.c:2369
 msgid "Resistance Ohm/m"
 msgstr "Αντίσταση Ohm/m"
 
-#: src/cmnd_edit.c:2002
+#: src/cmnd_edit.c:2370
 msgid "Inductance uH/m"
 msgstr "Επαγωγή uH/m"
 
-#: src/cmnd_edit.c:2003
+#: src/cmnd_edit.c:2371
 msgid "Capacitance pF/m"
 msgstr "Χωρητικότητα pF/m"
 
-#: src/cmnd_edit.c:2014
+#: src/cmnd_edit.c:2382
 msgid "Reactance Ohm"
 msgstr "Αντίδραση Ohm"
 
-#: src/cmnd_edit.c:2686
+#: src/cmnd_edit.c:3103
 msgid "Points in X-axis"
 msgstr "Σημεία στον άξονα X"
 
-#: src/cmnd_edit.c:2687
+#: src/cmnd_edit.c:3104
 msgid "Points in Y-axis"
 msgstr "Σημεία στον άξονα Y"
 
-#: src/cmnd_edit.c:2688
+#: src/cmnd_edit.c:3105
 msgid "Points in Z-axis"
 msgstr "Σημεία στον άξονα Z"
 
-#: src/cmnd_edit.c:2689
+#: src/cmnd_edit.c:3106
 msgid "First Point X (m)"
 msgstr "Πρώτο Σημείο X (m)"
 
-#: src/cmnd_edit.c:2690
+#: src/cmnd_edit.c:3107
 msgid "First Point Y (m)"
 msgstr "Πρώτο Σημείο Y (m)"
 
-#: src/cmnd_edit.c:2691
+#: src/cmnd_edit.c:3108
 msgid "First Point Z (m)"
 msgstr "Πρώτο Σημείο Z (m)"
 
-#: src/cmnd_edit.c:2692
+#: src/cmnd_edit.c:3109
 msgid "Increment in X (m)"
 msgstr "Αύξηση στο X (m)"
 
-#: src/cmnd_edit.c:2693
+#: src/cmnd_edit.c:3110
 msgid "Increment in Y (m)"
 msgstr "Αύξηση στο Y (m)"
 
-#: src/cmnd_edit.c:2694
+#: src/cmnd_edit.c:3111
 msgid "Increment in Z (m)"
 msgstr "Αύξηση στο Z (m)"
 
-#: src/cmnd_edit.c:2702
+#: src/cmnd_edit.c:3119
 msgid "Points along R"
 msgstr "Σημεία κατά μήκος R"
 
-#: src/cmnd_edit.c:2703
+#: src/cmnd_edit.c:3120
 msgid "Points along Phi"
 msgstr "Σημεία κατά μήκος Phi"
 
-#: src/cmnd_edit.c:2704
+#: src/cmnd_edit.c:3121
 msgid "Points along Theta"
 msgstr "Σημεία κατά μήκος Theta"
 
-#: src/cmnd_edit.c:2705
+#: src/cmnd_edit.c:3122
 msgid "First Point R (m)"
 msgstr "Πρώτο Σημείο R (m)"
 
-#: src/cmnd_edit.c:2706
+#: src/cmnd_edit.c:3123
 msgid "First Point Phi"
 msgstr "Πρώτο Σημείο Phi"
 
-#: src/cmnd_edit.c:2707
+#: src/cmnd_edit.c:3124
 msgid "First Point Theta"
 msgstr "Πρώτο Σημείο Theta"
 
-#: src/cmnd_edit.c:2708
+#: src/cmnd_edit.c:3125
 msgid "Increment in R (m)"
 msgstr "Αύξηση στο R (m)"
 
@@ -3903,6 +3921,193 @@ msgstr ""
 msgid "invalid color tone %d, using power\n"
 msgstr "μη έγκυρος τόνος χρώματος %d, χρήση δύναμης\n"
 
+#: src/deck/deck_check.c:135
+#, c-format
+msgid ""
+"Geometry data error\n"
+"Tag number is negative"
+msgstr ""
+"Σφάλμα δεδομένων γεωμετρίας\n"
+"Ο αριθμός Tag είναι αρνητικός"
+
+#: src/deck/deck_check.c:143
+#, c-format
+msgid ""
+"Geometry data error\n"
+"Number of segments is less than 1"
+msgstr ""
+"Σφάλμα δεδομένων γεωμετρίας\n"
+"Ο αριθμός segments είναι μικρότερος από 1"
+
+#: src/deck/deck_check.c:149
+#, c-format
+msgid "warning - number of segments is greater than 1000000\n"
+msgstr "προειδοποίηση - ο αριθμός segments είναι μεγαλύτερος από 1000000\n"
+
+#: src/deck/deck_check.c:175 src/geometry.c:158
+#, c-format
+msgid "Arc angle exceeds 360 degrees"
+msgstr "Η γωνία τόξου υπερβαίνει τις 360 μοίρες"
+
+#: src/deck/deck_check.c:209
+#, c-format
+msgid "Geometry GC data card error"
+msgstr "Σφάλμα κάρτας δεδομένων γεωμετρίας GC"
+
+#: src/deck/deck_check.c:233
+#, c-format
+msgid ""
+"\"GF\" card (NGF solution)\n"
+"is not supported"
+msgstr ""
+"Η κάρτα \"GF\" (λύση NGF)\n"
+"δεν υποστηρίζεται"
+
+#: src/deck/deck_check.c:262 src/input.c:843
+#, c-format
+msgid "Move GM data card error"
+msgstr "Σφάλμα κάρτας δεδομένων μετακίνησης GM"
+
+#: src/deck/deck_check.c:351
+#, c-format
+msgid ""
+"Max frequency <= Min frequency in FR card\n"
+"Please check FR card data and correct"
+msgstr ""
+"Μέγιστη συχνότητα <= Ελάχιστη συχνότητα στην κάρτα FR\n"
+"Παρακαλώ ελέγξτε τα δεδομένα της κάρτας FR και διορθώστε"
+
+#: src/deck/deck_check.c:417
+#, c-format
+msgid ""
+"radial wire g.s. approximation\n"
+"may not be used with Sommerfeld ground option"
+msgstr ""
+"προσέγγιση ακτινωτών αγωγών g.s.\n"
+"δεν μπορεί να χρησιμοποιηθεί με την επιλογή γείωσης Sommerfeld"
+
+#: src/deck/deck_check.c:447
+#, c-format
+msgid ""
+"Data fault on loading card\n"
+"itag step1 is greater than itag step2"
+msgstr ""
+"Σφάλμα δεδομένων στην κάρτα φόρτισης\n"
+"το itag step1 είναι μεγαλύτερο από το itag step2"
+
+#: src/deck/deck_check.c:474
+#, c-format
+msgid ""
+"Transmission Line impedance = 0\n"
+"is not valid. Please correct NT or TL card"
+msgstr ""
+"Εμπέδηση γραμμής μεταφοράς = 0\n"
+"δεν είναι έγκυρη. Παρακαλώ διορθώστε την κάρτα NT ή TL"
+
+#: src/deck/deck_check.c:530
+#, c-format
+msgid ""
+"Surface wave option (I1=1)\n"
+"of RP command not implemented"
+msgstr ""
+"Επιλογή επιφανειακού κύματος (I1=1)\n"
+"της εντολής RP δεν έχει υλοποιηθεί"
+
+#: src/deck/deck_check.c:537
+msgid "NTH below 1; computing one theta angle"
+msgstr "NTH μικρότερο από 1; υπολογισμός μίας γωνίας θήτα"
+
+#: src/deck/deck_check.c:539
+msgid "NPH below 1; computing one phi angle"
+msgstr "NPH μικρότερο από 1; υπολογισμός μίας γωνίας φι"
+
+#: src/deck/deck_check.c:699
+#, c-format
+msgid ""
+"%s card: tag 0 selects segment %d by absolute position in the structure, not "
+"within a tagged wire; give the wire a tag number and reference the segment "
+"within that tag unless absolute positioning is intended\n"
+msgstr ""
+"%s κάρτα: το Tag 0 επιλέγει το Τμήμα %d κατά απόλυτη θέση στη δομή, όχι μέσα "
+"σε έναν αγωγό με Tag. Δώστε στον αγωγό έναν αριθμό Tag και αναφέρετε το "
+"Τμήμα μέσα σε αυτό το Tag, εκτός αν επιδιώκεται η απόλυτη τοποθέτηση\n"
+
+#: src/deck/deck_check.c:709 src/geometry.c:787
+#, c-format
+msgid ""
+"Parameter specifying segment\n"
+"position in a group of equal tags is zero"
+msgstr ""
+"Η παράμετρος που καθορίζει τη θέση\n"
+"segment σε ομάδα ίσων tags είναι μηδέν"
+
+#: src/deck/deck_check.c:722 src/geometry.c:806
+#, c-format
+msgid ""
+"Segment tag number error: No segment found with tag %d.\n"
+"You are referencing an unknown tag or segment in a control card.\n"
+"Valid tags in your geometry are those assigned to GW/GA/GH/SP cards."
+msgstr ""
+"Σφάλμα αριθμού tag segment: Δεν βρέθηκε segment με tag %d.\n"
+"Αναφέρεστε σε άγνωστο tag ή segment σε κάρτα ελέγχου.\n"
+"Τα έγκυρα tags στη γεωμετρία σας είναι αυτά που έχουν εκχωρηθεί σε κάρτες GW/"
+"GA/GH/SP."
+
+# xnec2c-exempt: symbol
+#: src/deck/deck_problem.c:122 src/deck/deck_problem.c:126
+#: src/deck/deck_problem.c:130 src/deck/deck_problem.c:292 src/interface.c:227
+#: src/opt_file.c:342 src/opt_file.c:658 src/utils.c:417 src/utils.c:419
+#, c-format
+msgid "%s\n"
+msgstr ""
+
+#: src/deck/deck_text.c:289
+#, c-format
+msgid "Moved CM card from the geometry into the comments"
+msgstr "Η κάρτα CM μετακινήθηκε από τη γεωμετρία στα σχόλια"
+
+#: src/deck/deck_text.c:293
+#, c-format
+msgid "Moved CM card from the commands into the comments"
+msgstr "Η κάρτα CM μετακινήθηκε από τις εντολές στα σχόλια"
+
+#: src/deck/deck_text.c:380
+#, c-format
+msgid "Comments lacked their CE card; inserted one"
+msgstr "Από τα σχόλια έλειπε η κάρτα CE τους; εισήχθη μία"
+
+#: src/deck/deck_text.c:406 src/input.c:1069
+#, c-format
+msgid "Command card in geometry section"
+msgstr "Κάρτα εντολής στο τμήμα γεωμετρίας"
+
+#: src/deck/deck_text.c:439 src/input.c:2372
+#, c-format
+msgid ""
+"Geometry data card error\n"
+"Unexpected EOF while reading input file\n"
+"Appending a default GE card"
+msgstr ""
+"Σφάλμα κάρτας δεδομένων γεωμετρίας\n"
+"Μη αναμενόμενο EOF κατά την ανάγνωση του αρχείου εισόδου\n"
+"Προσθήκη προεπιλεγμένης κάρτας GE"
+
+#: src/deck/deck_text.c:446 src/input.c:2126
+#, c-format
+msgid ""
+"Command data card error\n"
+"Unexpected EOF while reading input file\n"
+"Appending a default EN card"
+msgstr ""
+"Σφάλμα κάρτας δεδομένων εντολής\n"
+"Μη αναμενόμενο EOF κατά την ανάγνωση του αρχείου εισόδου\n"
+"Προσθήκη προεπιλεγμένης κάρτας EN"
+
+#: src/deck/deck_text.c:552 src/utils.c:784
+#, c-format
+msgid "xnec2c[%d]: %s: Failed to open file: %s\n"
+msgstr "xnec2c[%d]: %s: Αποτυχία ανοίγματος αρχείου: %s\n"
+
 #: src/expr_edit.h:34
 msgid ""
 "Value is controlled by an SY expression.\n"
@@ -3916,12 +4121,12 @@ msgstr ""
 msgid "step size limited at z= %10.5f"
 msgstr "το μέγεθος βήματος περιορίστηκε στο z= %10.5f"
 
-#: src/fork.c:334 src/fork.c:593
+#: src/fork.c:337 src/fork.c:598
 #, c-format
 msgid "child %d  length %d  return %d\n"
 msgstr "παιδί %d  μήκος %d  επιστροφή %d\n"
 
-#: src/fork.c:599
+#: src/fork.c:604
 #, c-format
 msgid "early EOF?, child %d  length %d  return %d\n"
 msgstr "πρόωρο EOF?, παιδί %d  μήκος %d  επιστροφή %d\n"
@@ -4242,162 +4447,60 @@ msgstr ""
 msgid "VSWR vs Frequency"
 msgstr "VSWR vs Συχνότητα"
 
-#: src/geom_edit.c:108 src/geom_edit.c:1982 src/geom_edit.c:2254
-#: src/geom_edit.c:2685
-#, c-format
-msgid ""
-"Error reading row data\n"
-"Invalid list iterator"
-msgstr ""
-"Σφάλμα ανάγνωσης δεδομένων γραμμής\n"
-"Μη έγκυρος επαναλήπτης λίστας"
-
-#: src/geom_edit.c:151 src/geom_edit.c:181
-#, c-format
-msgid ""
-"Error writing row data\n"
-"Please re-select row"
-msgstr ""
-"Σφάλμα εγγραφής δεδομένων γραμμής\n"
-"Παρακαλώ επιλέξτε ξανά τη γραμμή"
-
-#: src/geom_edit.c:577
-#, c-format
-msgid ""
-"GC card preceded by GW card\n"
-"with non-zero wire radius"
-msgstr ""
-"Κάρτα GC προηγείται από κάρτα GW\n"
-"με μη μηδενική ακτίνα αγωγού"
-
-#: src/geom_edit.c:581
-#, c-format
-msgid "No GW card before GC card"
-msgstr "Δεν υπάρχει κάρτα GW πριν την κάρτα GC"
-
-#: src/geom_edit.c:605
-#, c-format
-msgid ""
-"No GC card after a GW card\n"
-"with a zero wire radius"
-msgstr ""
-"Δεν υπάρχει κάρτα GC μετά από κάρτα GW\n"
-"με μηδενική ακτίνα αγωγού"
-
-#: src/geom_edit.c:614
-#, c-format
-msgid ""
-"GC card follows a GW card\n"
-"with non-zero wire radius"
-msgstr ""
-"Κάρτα GC ακολουθεί κάρτα GW\n"
-"με μη μηδενική ακτίνα αγωγού"
-
-#: src/geom_edit.c:1019
-#, c-format
-msgid ""
-"SC card preceded by SP card\n"
-"with arbitrary patch type"
-msgstr ""
-"Κάρτα SC προηγείται από κάρτα SP\n"
-"με αυθαίρετο τύπο patch"
-
-#: src/geom_edit.c:1031
-#, c-format
-msgid "No SP or SM card before SC card"
-msgstr "Δεν υπάρχει κάρτα SP ή SM πριν την κάρτα SC"
-
-#: src/geom_edit.c:1051
-#, c-format
-msgid ""
-"No SC card after an SP card\n"
-"with non-arbitrary patch type"
-msgstr ""
-"Δεν υπάρχει κάρτα SC μετά από κάρτα SP\n"
-"με μη αυθαίρετο τύπο patch"
-
-#: src/geom_edit.c:1058
-#, c-format
-msgid ""
-"SC card follows an SP card\n"
-"with arbitrary patch type"
-msgstr ""
-"Κάρτα SC ακολουθεί κάρτα SP\n"
-"με αυθαίρετο τύπο patch"
-
-#: src/geom_edit.c:1071
-#, c-format
-msgid "No SC card after an SM card"
-msgstr "Δεν υπάρχει κάρτα SC μετά από κάρτα SM"
-
-#: src/geom_edit.c:1166
+#: src/geom_edit.c:1677
 msgid "Corner 1 - X"
 msgstr "Γωνία 1 - X"
 
-#: src/geom_edit.c:1168
+#: src/geom_edit.c:1679
 msgid "Corner 1 - Y"
 msgstr "Γωνία 1 - Y"
 
-#: src/geom_edit.c:1170
+#: src/geom_edit.c:1681
 msgid "Corner 1 - Z"
 msgstr "Γωνία 1 - Z"
 
-#: src/geom_edit.c:1172
+#: src/geom_edit.c:1683
 msgid "Corner 2 - X"
 msgstr "Γωνία 2 - X"
 
-#: src/geom_edit.c:1174
+#: src/geom_edit.c:1685
 msgid "Corner 2 - Y"
 msgstr "Γωνία 2 - Y"
 
-#: src/geom_edit.c:1176
+#: src/geom_edit.c:1687
 msgid "Corner 2 - Z"
 msgstr "Γωνία 2 - Z"
 
-#: src/geom_edit.c:2843
+#: src/geom_edit.c:3491
 msgid "SY Card Editor"
 msgstr "Επεξεργαστής Κάρτας SY"
 
-#: src/geom_edit.c:2853
+#: src/geom_edit.c:3504
 msgid "SY definition (e.g. FREQ=146, LAMBDA=300/FREQ):"
 msgstr "Ορισμός SY (π.χ. FREQ=146, LAMBDA=300/FREQ):"
 
-#: src/geom_edit.c:2952
+#: src/geom_edit.c:3640
 #, c-format
 msgid "NEC2 editor window not open"
 msgstr "Το παράθυρο επεξεργασίας NEC2 δεν είναι ανοιχτό"
 
-#: src/geom_edit.c:2980
-#, c-format
-msgid ""
-"Frequency (FR) cards not yet processed.\n"
-"You may need to save the NEC2 Editor data first."
-msgstr ""
-"Οι κάρτες Συχνότητας (FR) δεν έχουν επεξεργαστεί ακόμα.\n"
-"Ίσως χρειαστεί να αποθηκεύσετε πρώτα τα δεδομένα του Επεξεργαστή NEC2."
-
-#: src/geometry.c:118
+#: src/geometry.c:120
 #, c-format
 msgid "Number of segments < 1"
 msgstr "Αριθμός segments < 1"
 
-#: src/geometry.c:155
-#, c-format
-msgid "Arc angle exceeds 360 degrees"
-msgstr "Η γωνία τόξου υπερβαίνει τις 360 μοίρες"
-
-#: src/geometry.c:294
+#: src/geometry.c:297
 #, c-format
 msgid "Error in conect(): np > n"
 msgstr "Σφάλμα στη conect(): np > n"
 
-#: src/geometry.c:325 src/geometry.c:373
+#: src/geometry.c:328 src/geometry.c:379
 #, c-format
 msgid "geometry data error: segment %d extends below ground\n"
 msgstr ""
 "σφάλμα δεδομένων γεωμετρίας: το segment %d εκτείνεται κάτω από το έδαφος\n"
 
-#: src/geometry.c:326 src/geometry.c:374
+#: src/geometry.c:332 src/geometry.c:383
 #, c-format
 msgid ""
 "Geometry data error\n"
@@ -4406,13 +4509,13 @@ msgstr ""
 "Σφάλμα δεδομένων γεωμετρίας\n"
 "Το segment εκτείνεται κάτω από το έδαφος"
 
-#: src/geometry.c:383
+#: src/geometry.c:392
 #, c-format
 msgid "geometry data error: segment %d lies in ground plane\n"
 msgstr ""
 "σφάλμα δεδομένων γεωμετρίας: το segment %d βρίσκεται στο επίπεδο γείωσης\n"
 
-#: src/geometry.c:384
+#: src/geometry.c:396
 #, c-format
 msgid ""
 "Geometry data error\n"
@@ -4421,18 +4524,12 @@ msgstr ""
 "Σφάλμα δεδομένων γεωμετρίας\n"
 "Το segment βρίσκεται στο επίπεδο γείωσης"
 
-# xnec2c-exempt: name
-#: src/geometry.c:474
-#, c-format
-msgid "ipsym = 0\n"
-msgstr ""
-
-#: src/geometry.c:475
+#: src/geometry.c:486
 #, c-format
 msgid "Error: ipsym = 0"
 msgstr "Σφάλμα: ipsym = 0"
 
-#: src/geometry.c:528
+#: src/geometry.c:539
 #, c-format
 msgid ""
 "Segment connection count exceeds a full mesh, which is unlikely: data.n=%ld "
@@ -4441,7 +4538,7 @@ msgstr ""
 "Ο αριθμός συνδέσεων segment υπερβαίνει ένα πλήρες πλέγμα, το οποίο είναι "
 "απίθανο: data.n=%ld segj.maxcon=%lu\n"
 
-#: src/geometry.c:530
+#: src/geometry.c:544
 #, c-format
 msgid ""
 "Segment connection count exceeds a full mesh, which is unlikely!\n"
@@ -4451,7 +4548,7 @@ msgstr ""
 "απίθανο!\n"
 "Ελέγξτε για επικαλυπτόμενα ή σχεδόν συνδεδεμένα segments\n"
 
-#: src/geometry.c:744
+#: src/geometry.c:786
 #, c-format
 msgid ""
 "check data, parameter specifying segment: position in a group of equal tags "
@@ -4460,53 +4557,12 @@ msgstr ""
 "ελέγξτε τα δεδομένα, η παράμετρος που καθορίζει segment: η θέση σε ομάδα "
 "ίσων tags δεν πρέπει να είναι μηδέν\n"
 
-#: src/geometry.c:745
-#, c-format
-msgid ""
-"Parameter specifying segment\n"
-"position in a group of equal tags is zero"
-msgstr ""
-"Η παράμετρος που καθορίζει τη θέση\n"
-"segment σε ομάδα ίσων tags είναι μηδέν"
-
-#: src/geometry.c:777
+#: src/geometry.c:802
 #, c-format
 msgid "no segment has an itag of %d\n"
 msgstr "κανένα segment δεν έχει itag %d\n"
 
-#: src/geometry.c:781
-#, c-format
-msgid ""
-"Segment tag number error: Tag 0 is reserved and cannot be used.\n"
-"Check your geometry cards (especially GM cards) to ensure tag values are "
-"valid.\n"
-"For GM cards: verify 'start from tag' and 'tag increment' don't create tag 0."
-msgstr ""
-"Σφάλμα αριθμού tag segment: Το tag 0 είναι δεσμευμένο και δεν μπορεί να "
-"χρησιμοποιηθεί.\n"
-"Ελέγξτε τις κάρτες γεωμετρίας σας (ειδικά τις κάρτες GM) για να βεβαιωθείτε "
-"ότι οι τιμές tags είναι έγκυρες.\n"
-"Για κάρτες GM: επαληθεύστε ότι το 'αρχικό tag' και η 'αύξηση tag' δεν "
-"δημιουργούν tag 0."
-
-#: src/geometry.c:789
-#, c-format
-msgid ""
-"Segment tag number error: No segment found with tag %d.\n"
-"You are referencing an unknown tag or segment in a control card.\n"
-"Valid tags in your geometry are those assigned to GW/GA/GH/SP cards."
-msgstr ""
-"Σφάλμα αριθμού tag segment: Δεν βρέθηκε segment με tag %d.\n"
-"Αναφέρεστε σε άγνωστο tag ή segment σε κάρτα ελέγχου.\n"
-"Τα έγκυρα tags στη γεωμετρία σας είναι αυτά που έχουν εκχωρηθεί σε κάρτες GW/"
-"GA/GH/SP."
-
-#: src/geometry.c:1064
-#, c-format
-msgid "corners of quadrilateral: patch do not lie in a plane\n"
-msgstr "οι γωνίες τετραπλεύρου: το patch δεν βρίσκεται σε επίπεδο\n"
-
-#: src/geometry.c:1065
+#: src/geometry.c:1083
 #, c-format
 msgid ""
 "Corners of quadrilateral\n"
@@ -4515,13 +4571,13 @@ msgstr ""
 "Οι γωνίες του τετράπλευρου\n"
 "patch δεν βρίσκονται σε επίπεδο"
 
-#: src/geometry.c:1170 src/geometry.c:1247 src/geometry.c:1325
+#: src/geometry.c:1188 src/geometry.c:1271 src/geometry.c:1355
 #, c-format
 msgid "geometry data error: segment %d lies in plane of symmetry\n"
 msgstr ""
 "σφάλμα δεδομένων γεωμετρίας: το segment %d βρίσκεται στο επίπεδο συμμετρίας\n"
 
-#: src/geometry.c:1171 src/geometry.c:1248 src/geometry.c:1326
+#: src/geometry.c:1192 src/geometry.c:1275 src/geometry.c:1359
 #, c-format
 msgid ""
 "Geometry data error\n"
@@ -4530,13 +4586,13 @@ msgstr ""
 "Σφάλμα δεδομένων γεωμετρίας\n"
 "Το segment βρίσκεται στο επίπεδο συμμετρίας"
 
-#: src/geometry.c:1207 src/geometry.c:1284 src/geometry.c:1359
+#: src/geometry.c:1228 src/geometry.c:1311 src/geometry.c:1392
 #, c-format
 msgid "geometry data error: patch %d lies in plane of symmetry\n"
 msgstr ""
 "σφάλμα δεδομένων γεωμετρίας: το patch %d βρίσκεται στο επίπεδο συμμετρίας\n"
 
-#: src/geometry.c:1208 src/geometry.c:1285 src/geometry.c:1360
+#: src/geometry.c:1232 src/geometry.c:1315 src/geometry.c:1396
 #, c-format
 msgid ""
 "Geometry data error\n"
@@ -4545,7 +4601,22 @@ msgstr ""
 "Σφάλμα δεδομένων γεωμετρίας\n"
 "Το patch βρίσκεται στο επίπεδο συμμετρίας"
 
-#: src/geometry.c:1480
+#: src/geometry.c:1505
+msgid "Probable invalid segment geometry.\n"
+msgstr "Πιθανή μη έγκυρη γεωμετρία segment.\n"
+
+#: src/geometry.c:1507
+#, c-format
+msgid ""
+"Invalid segment geometry.\n"
+"See warnings in the console for detail.\n"
+"Trying to continue..."
+msgstr ""
+"Μη έγκυρη γεωμετρία segment.\n"
+"Δείτε τις προειδοποιήσεις στην κονσόλα για λεπτομέρειες.\n"
+"Γίνεται προσπάθεια συνέχισης..."
+
+#: src/geometry.c:1538
 #, c-format
 msgid ""
 "tag=%d/seg=%d: endpoint distance=%.3e is too close (below connection "
@@ -4554,12 +4625,12 @@ msgstr ""
 "tag=%d/seg=%d: η απόσταση άκρου=%.3e είναι πολύ κοντά (κάτω από το όριο "
 "σύνδεσης=%.3e)· το segment θα συνδεθεί με τον εαυτό του\n"
 
-#: src/geometry.c:1485
+#: src/geometry.c:1543
 #, c-format
 msgid "tag=%d: suppressing additional self-connection warnings\n"
 msgstr "tag=%d: καταστολή επιπλέον προειδοποιήσεων αυτο-σύνδεσης\n"
 
-#: src/geometry.c:1530
+#: src/geometry.c:1589
 #, c-format
 msgid ""
 "tag=%d/seg=%d: coincides with tag=%d/seg=%d; NEC2 cannot separate the "
@@ -4568,13 +4639,13 @@ msgstr ""
 "tag=%d/seg=%d: συμπίπτει με tag=%d/seg=%d; το NEC2 δεν μπορεί να διαχωρίσει "
 "τα ρεύματα των συμπιπτόντων τμημάτων\n"
 
-#: src/geometry.c:1535
+#: src/geometry.c:1594
 #, c-format
 msgid "tag=%d: suppressing additional coincident segment warnings\n"
 msgstr ""
 "tag=%d: καταστέλλονται οι πρόσθετες προειδοποιήσεις για συμπίπτοντα τμήματα\n"
 
-#: src/geometry.c:1580
+#: src/geometry.c:1641
 #, c-format
 msgid ""
 "tag=%d/seg=%d: end gap=%.3e to tag=%d/seg=%d lies beyond connection "
@@ -4584,14 +4655,14 @@ msgstr ""
 "σύνδεσης threshold=%.3e αλλά βρίσκεται εντός %gx αυτού· το NEC2 αφήνει αυτά "
 "τα άκρα ασύνδετα\n"
 
-#: src/geometry.c:1586
+#: src/geometry.c:1647
 #, c-format
 msgid "tag=%d: suppressing additional near-miss junction warnings\n"
 msgstr ""
 "tag=%d: καταστέλλονται οι πρόσθετες προειδοποιήσεις για σχεδόν συνδεδεμένους "
 "κόμβους\n"
 
-#: src/geometry.c:1639
+#: src/geometry.c:1702
 #, c-format
 msgid ""
 "tag=%d/seg=%d: length=%.3e is too short (and close enough) to tag=%d/seg=%d "
@@ -4601,7 +4672,7 @@ msgstr ""
 "%d μήκος=%.3e ώστε η ανίχνευση σύνδεσης μπορεί να αποτύχει ή να "
 "βραχυκυκλώσει\n"
 
-#: src/geometry.c:1645
+#: src/geometry.c:1708
 #, c-format
 msgid ""
 "tag=%d: suppressing additional connection detection may fail or short "
@@ -4610,7 +4681,7 @@ msgstr ""
 "tag=%d: καταστολή επιπλέον προειδοποιήσεων αποτυχίας ανίχνευσης σύνδεσης ή "
 "βραχυκυκλώματος\n"
 
-#: src/geometry.c:1678
+#: src/geometry.c:1742
 #, c-format
 msgid ""
 "tag=%d/seg=%d: length/wavelength ratio of %.3f < 0.001; similarity of "
@@ -4621,12 +4692,12 @@ msgstr ""
 "συνιστωσών ρεύματος οδηγεί σε αριθμητικές ανακρίβειες (ελάχ=0.001, "
 "καλό=0.05, συνιστώμενο <= 0.1)\n"
 
-#: src/geometry.c:1683
+#: src/geometry.c:1747
 #, c-format
 msgid "tag=%d: suppressing additional short wavelength ratio errors\n"
 msgstr "tag=%d: καταστολή επιπλέον σφαλμάτων μικρού λόγου μήκους κύματος\n"
 
-#: src/geometry.c:1697
+#: src/geometry.c:1762
 #, c-format
 msgid ""
 "tag=%d/seg=%d: length/wavelength ratio of %.3f > 0.1; current sampling "
@@ -4637,13 +4708,13 @@ msgstr ""
 "δειγματοληψίας ρεύματος περιορίζεται από την απόσταση segments (ελάχ=0.001, "
 "καλό=0.05, συνιστώμενο <= 0.1)\n"
 
-#: src/geometry.c:1702
+#: src/geometry.c:1767
 #, c-format
 msgid "tag=%d: suppressing additional long wavelength ratio warnings\n"
 msgstr ""
 "tag=%d: καταστολή επιπλέον προειδοποιήσεων μεγάλου λόγου μήκους κύματος\n"
 
-#: src/geometry.c:1716
+#: src/geometry.c:1782
 #, c-format
 msgid ""
 "tag=%d/seg=%d: length/wavelength ratio of %.3f > 0.05; shorter segments "
@@ -4654,12 +4725,12 @@ msgstr ""
 "αυξάνουν την ακρίβεια σε περιοχές ταχείας μεταβολής ρεύματος (ελάχ=0.001, "
 "καλό=0.05, συνιστώμενο <=0.1)\n"
 
-#: src/geometry.c:1721
+#: src/geometry.c:1787
 #, c-format
 msgid "tag=%d: suppressing additional accuracy improvement suggestions\n"
 msgstr "tag=%d: καταστολή επιπλέον προτάσεων βελτίωσης ακρίβειας\n"
 
-#: src/geometry.c:1752
+#: src/geometry.c:1818
 #, c-format
 msgid ""
 "tag=%d/seg=%d: length/radius ratio of %.1f < 2.0; standard thin-wire kernel "
@@ -4669,12 +4740,12 @@ msgstr ""
 "πυρήνα λεπτού αγωγού υπερβαίνει το 1%% κατά πολύ (ελάχ=2.0, "
 "1%%ακρίβεια=8.0)\n"
 
-#: src/geometry.c:1757
+#: src/geometry.c:1823
 #, c-format
 msgid "tag=%d: suppressing additional standard kernel ratio errors\n"
 msgstr "tag=%d: καταστολή επιπλέον σφαλμάτων λόγου τυπικού πυρήνα\n"
 
-#: src/geometry.c:1771
+#: src/geometry.c:1838
 #, c-format
 msgid ""
 "tag=%d/seg=%d: length/radius ratio of %.1f < 8.0; standard thin-wire kernel "
@@ -4683,12 +4754,12 @@ msgstr ""
 "tag=%d/seg=%d: λόγος μήκους/ακτίνας %.1f < 8.0· το σφάλμα πεδίου τυπικού "
 "πυρήνα λεπτού αγωγού υπερβαίνει το 1%% (ελάχ=2.0, 1%%ακρίβεια=8.0)\n"
 
-#: src/geometry.c:1776
+#: src/geometry.c:1843
 #, c-format
 msgid "tag=%d: suppressing additional standard kernel ratio warnings\n"
 msgstr "tag=%d: καταστολή επιπλέον προειδοποιήσεων λόγου τυπικού πυρήνα\n"
 
-#: src/geometry.c:1792
+#: src/geometry.c:1859
 #, c-format
 msgid ""
 "tag=%d/seg=%d: length/radius ratio of %.1f < 0.5; extended thin-wire kernel "
@@ -4698,12 +4769,12 @@ msgstr ""
 "πυρήνα λεπτού αγωγού υπερβαίνει το 1%% κατά πολύ (ελάχ=0.5, "
 "1%%ακρίβεια=2.0)\n"
 
-#: src/geometry.c:1797
+#: src/geometry.c:1864
 #, c-format
 msgid "tag=%d: suppressing additional extended kernel ratio errors\n"
 msgstr "tag=%d: καταστολή επιπλέον σφαλμάτων λόγου επεκταμένου πυρήνα\n"
 
-#: src/geometry.c:1811
+#: src/geometry.c:1879
 #, c-format
 msgid ""
 "tag=%d/seg=%d: length/radius ratio of %.1f < 2.0; extended thin-wire kernel "
@@ -4712,24 +4783,24 @@ msgstr ""
 "tag=%d/seg=%d: λόγος μήκους/ακτίνας %.1f < 2.0· το σφάλμα πεδίου επεκταμένου "
 "πυρήνα λεπτού αγωγού υπερβαίνει το 1%% (ελάχ=0.5, 1%%ακρίβεια=2.0)\n"
 
-#: src/geometry.c:1816
+#: src/geometry.c:1884
 #, c-format
 msgid "tag=%d: suppressing additional extended kernel ratio warnings\n"
 msgstr "tag=%d: καταστολή επιπλέον προειδοποιήσεων λόγου επεκταμένου πυρήνα\n"
 
-#: src/geometry.c:1833
+#: src/geometry.c:1901
 #, c-format
 msgid "Skipping overlap check for %d segments (use --force-verify to enable)\n"
 msgstr ""
 "Παράλειψη ελέγχου επικάλυψης για %d segments (χρησιμοποιήστε --force-verify "
 "για ενεργοποίηση)\n"
 
-#: src/geometry.c:1837
+#: src/geometry.c:1905
 #, c-format
 msgid "Forcing overlap check for %d segments\n"
 msgstr "Επιβολή ελέγχου επικάλυψης για %d segments\n"
 
-#: src/geometry.c:1849
+#: src/geometry.c:1917
 #, c-format
 msgid "skipping frequency-dependent checks - no frequency data\n"
 msgstr ""
@@ -4804,22 +4875,22 @@ msgstr "# Κοντινό πεδίο H\n"
 msgid "# Poynting Vector\n"
 msgstr "# Διάνυσμα Poynting\n"
 
-#: src/gnuplot.c:371
+#: src/gnuplot.c:373
 #, c-format
 msgid "# Radiation Pattern\n"
 msgstr "# Διάγραμμα Ακτινοβολίας\n"
 
-#: src/gnuplot.c:506
+#: src/gnuplot.c:508
 #, c-format
 msgid "# structure patch segments\n"
 msgstr "# patch segments δομής\n"
 
-#: src/gnuplot.c:541
+#: src/gnuplot.c:543
 #, c-format
 msgid "# structure wire segments\n"
 msgstr "# wire segments δομής\n"
 
-#: src/gnuplot.c:571
+#: src/gnuplot.c:573
 #, c-format
 msgid ""
 "View with: gnuplot -e \"set terminal qt; splot '%s' with lines; pause mouse "
@@ -4828,11 +4899,11 @@ msgstr ""
 "Προβολή με: gnuplot -e \"set terminal qt; splot '%s' with lines; pause mouse "
 "close\"\n"
 
-#: src/gnuplot.c:583
+#: src/gnuplot.c:585
 msgid "Save Currents and Charges to CSV"
 msgstr "Αποθήκευση Ρευμάτων και Φορτίων σε CSV"
 
-#: src/gnuplot.c:584
+#: src/gnuplot.c:586
 #, c-format
 msgid ""
 "You must enable current data by clicking \"Currents\" or \"Charges\"in the "
@@ -4841,11 +4912,11 @@ msgstr ""
 "Πρέπει να ενεργοποιήσετε τα δεδομένα ρεύματος κάνοντας κλικ στο \"Ρεύματα\" "
 "ή \"Φορτία\" στο κύριο παράθυρο του xnec2c."
 
-#: src/gnuplot.c:649 src/gnuplot.c:659
+#: src/gnuplot.c:651 src/gnuplot.c:661
 msgid "Save Patch Currents to CSV"
 msgstr "Αποθήκευση Ρευμάτων Patch σε CSV"
 
-#: src/gnuplot.c:650
+#: src/gnuplot.c:652
 #, c-format
 msgid ""
 "You must enable current data by clicking \"Currents\" or \"Charges\" in the "
@@ -4854,7 +4925,7 @@ msgstr ""
 "Πρέπει να ενεργοποιήσετε τα δεδομένα ρεύματος κάνοντας κλικ στο \"Ρεύματα\" "
 "ή \"Φορτία\" στο κύριο παράθυρο του xnec2c."
 
-#: src/gnuplot.c:660
+#: src/gnuplot.c:662
 #, c-format
 msgid "No surface patches in this model."
 msgstr "Δεν υπάρχουν επιφανειακά patches σε αυτό το μοντέλο."
@@ -4869,7 +4940,7 @@ msgstr "b μικρότερο από a"
 msgid "step size limited at z = %12.5E\n"
 msgstr "το μέγεθος βήματος περιορίστηκε στο Z = %12.5E\n"
 
-#: src/input.c:151
+#: src/input.c:161
 #, c-format
 msgid ""
 "Error reading Comments\n"
@@ -4878,7 +4949,7 @@ msgstr ""
 "Σφάλμα ανάγνωσης Σχολίων\n"
 "Απροσδόκητο EOF (Τέλος Αρχείου)"
 
-#: src/input.c:165
+#: src/input.c:175
 #, c-format
 msgid ""
 "Error reading Comments\n"
@@ -4887,7 +4958,7 @@ msgstr ""
 "Σφάλμα ανάγνωσης Σχολίων\n"
 "Μνημονικό σχολίου σύντομο ή λείπει"
 
-#: src/input.c:176
+#: src/input.c:186
 #, c-format
 msgid ""
 "Read_Comments():\n"
@@ -4898,85 +4969,41 @@ msgstr ""
 " Σφάλμα ανάγνωσης αρχείου εισόδου\n"
 "Μνημονικό σχολίου εσφαλμένο"
 
-#: src/input.c:216
-#, c-format
-msgid ""
-"Geometry data error\n"
-"Tag number is negative"
-msgstr ""
-"Σφάλμα δεδομένων γεωμετρίας\n"
-"Ο αριθμός Tag είναι αρνητικός"
-
-#: src/input.c:223
-#, c-format
-msgid ""
-"Geometry data error\n"
-"Number of segments is less than 1"
-msgstr ""
-"Σφάλμα δεδομένων γεωμετρίας\n"
-"Ο αριθμός segments είναι μικρότερος από 1"
-
-#: src/input.c:230
-#, c-format
-msgid "warning - number of segments is greater than 1000000\n"
-msgstr "προειδοποίηση - ο αριθμός segments είναι μεγαλύτερος από 1000000\n"
-
 #: src/input.c:253
-#, c-format
-msgid ""
-"%s card: tag 0 selects segment %d by absolute position in the structure, not "
-"within a tagged wire; give the wire a tag number and reference the segment "
-"within that tag unless absolute positioning is intended\n"
-msgstr ""
-"%s κάρτα: το Tag 0 επιλέγει το Τμήμα %d κατά απόλυτη θέση στη δομή, όχι μέσα "
-"σε έναν αγωγό με Tag. Δώστε στον αγωγό έναν αριθμό Tag και αναφέρετε το "
-"Τμήμα μέσα σε αυτό το Tag, εκτός αν επιδιώκεται η απόλυτη τοποθέτηση\n"
-
-#: src/input.c:300
 #, c-format
 msgid "%s data card error: Spurious character '%c' at column %d\n"
 msgstr "σφάλμα κάρτας δεδομένων %s: Παράξενος χαρακτήρας '%c' στη στήλη %d\n"
 
-#: src/input.c:302
-#, c-format
-msgid ""
-"Data card error\n"
-"Spurious character in card"
-msgstr ""
-"Σφάλμα κάρτας δεδομένων\n"
-"Παράξενος χαρακτήρας στην κάρτα"
-
-#: src/input.c:373
+#: src/input.c:359
 #, c-format
 msgid "%s: expression evaluation failed for \"%s\"\n"
 msgstr "%s: η αξιολόγηση έκφρασης απέτυχε για \"%s\"\n"
 
-#: src/input.c:414
-#, c-format
-msgid "SY card: no line content available\n"
-msgstr "Κάρτα SY: δεν υπάρχει διαθέσιμο περιεχόμενο γραμμής\n"
-
-#: src/input.c:415
+#: src/input.c:403
 #, c-format
 msgid "SY card: no line content available"
 msgstr "Κάρτα SY: δεν υπάρχει διαθέσιμο περιεχόμενο γραμμής"
 
-#: src/input.c:432
-#, c-format
-msgid "SY card: missing '=' in definition\n"
-msgstr "Κάρτα SY: λείπει το '=' στον ορισμό\n"
-
-#: src/input.c:433
+#: src/input.c:420
 #, c-format
 msgid "SY card: missing '=' in definition"
 msgstr "Κάρτα SY: λείπει το '=' στον ορισμό"
 
-#: src/input.c:466
+#: src/input.c:459
 #, c-format
 msgid "SY card: symbol definition failed for %s=%s\n"
 msgstr "Κάρτα SY: ο ορισμός συμβόλου απέτυχε για %s=%s\n"
 
-#: src/input.c:653
+#: src/input.c:608
+#, c-format
+msgid ""
+"GC card follows a GW card\n"
+"with non-zero wire radius"
+msgstr ""
+"Κάρτα GC ακολουθεί κάρτα GW\n"
+"με μη μηδενική ακτίνα αγωγού"
+
+#: src/input.c:622
 #, c-format
 msgid ""
 "Geometry data error\n"
@@ -4985,164 +5012,133 @@ msgstr ""
 "Σφάλμα δεδομένων γεωμετρίας\n"
 "Δεν υπάρχει κάρτα GC για κωνικό αγωγό"
 
-#: src/input.c:660
+#: src/input.c:653
 #, c-format
-msgid "Geometry GC data card error"
-msgstr "Σφάλμα κάρτας δεδομένων γεωμετρίας GC"
+msgid "No GW card before GC card"
+msgstr "Δεν υπάρχει κάρτα GW πριν την κάρτα GC"
 
-#: src/input.c:676
+#: src/input.c:662
 #, c-format
 msgid "Geometry GX data card error"
 msgstr "Σφάλμα κάρτας δεδομένων γεωμετρίας GX"
 
-#: src/input.c:699
+#: src/input.c:686
 #, c-format
 msgid "Geometry GR data card error"
 msgstr "Σφάλμα κάρτας δεδομένων γεωμετρίας GR"
 
-#: src/input.c:753
+#: src/input.c:744
 #, c-format
 msgid "No geometry data cards"
 msgstr "Δεν υπάρχουν κάρτες δεδομένων γεωμετρίας"
 
-#: src/input.c:764
-msgid "Probable invalid segment geometry.\n"
-msgstr "Πιθανή μη έγκυρη γεωμετρία segment.\n"
-
-#: src/input.c:765
-#, c-format
-msgid ""
-"Invalid segment geometry.\n"
-"See warnings in the console for detail.\n"
-"Trying to continue..."
-msgstr ""
-"Μη έγκυρη γεωμετρία segment.\n"
-"Δείτε τις προειδοποιήσεις στην κονσόλα για λεπτομέρειες.\n"
-"Γίνεται προσπάθεια συνέχισης..."
-
-#: src/input.c:771
+#: src/input.c:757
 #, c-format
 msgid "Probable invalid segment geometry (see above)\n"
 msgstr "Πιθανή μη έγκυρη γεωμετρία segment (δείτε παραπάνω)\n"
 
-#: src/input.c:775
+#: src/input.c:760
 #, c-format
 msgid "verify_segments() passed\n"
 msgstr "η verify_segments() πέρασε\n"
 
-#: src/input.c:812
+#: src/input.c:797
 #, c-format
 msgid "segment data error: tag=%d si=%f, bi=%f\n"
 msgstr "σφάλμα δεδομένων segment: tag=%d si=%f, bi=%f\n"
 
-#: src/input.c:814
+#: src/input.c:802
 #, c-format
 msgid "Segment data error, zero-length line?  See console."
 msgstr "Σφάλμα δεδομένων segment, γραμμή μηδενικού μήκους; Δείτε την κονσόλα."
 
-#: src/input.c:854
-#, c-format
-msgid "Move GM data card error"
-msgstr "Σφάλμα κάρτας δεδομένων μετακίνησης GM"
-
-#: src/input.c:870 src/input.c:911 src/input.c:928 src/input.c:946
-#: src/input.c:954
-#, c-format
-msgid "Patch data card error"
-msgstr "Σφάλμα κάρτας δεδομένων patch"
-
-#: src/input.c:892
+#: src/input.c:870
 #, c-format
 msgid "Patch data error"
 msgstr "Σφάλμα δεδομένων patch"
 
-#: src/input.c:1001
+#: src/input.c:900
 #, c-format
 msgid ""
-"\"GF\" card (NGF solution)\n"
-"is not supported"
+"SC card follows an SP card\n"
+"with arbitrary patch type"
 msgstr ""
-"Η κάρτα \"GF\" (λύση NGF)\n"
-"δεν υποστηρίζεται"
+"Κάρτα SC ακολουθεί κάρτα SP\n"
+"με αυθαίρετο τύπο patch"
 
-#: src/input.c:1006
+#: src/input.c:923 src/input.c:946 src/input.c:967 src/input.c:987
+#: src/input.c:995
+#, c-format
+msgid "Patch data card error"
+msgstr "Σφάλμα κάρτας δεδομένων patch"
+
+#: src/input.c:1047
 #, c-format
 msgid "Ignoring CM card in geometry"
 msgstr "Αγνόηση κάρτας CM στη γεωμετρία"
 
-#: src/input.c:1019
+#: src/input.c:1059
 #, c-format
 msgid "geometry data card error (nwire=%d)\n"
 msgstr "σφάλμα κάρτας δεδομένων γεωμετρίας (nwire=%d)\n"
 
 # xnec2c-exempt: symbol
-#: src/input.c:1020
+#: src/input.c:1060
 #, c-format
 msgid "%2s %3d %5d %10.5f %10.5f %10.5f %10.5f %10.5f %10.5f %10.5f\n"
 msgstr ""
 
-#: src/input.c:1026
-#, c-format
-msgid "Command card in geometry section"
-msgstr "Κάρτα εντολής στο τμήμα γεωμετρίας"
-
-#: src/input.c:1028
+#: src/input.c:1075
 #, c-format
 msgid "Unrecognized geometry card"
 msgstr "Μη αναγνωρισμένη κάρτα γεωμετρίας"
 
-#: src/input.c:1052
+#: src/input.c:1100
 #, c-format
 msgid "Failed to initialize symbol table\n"
 msgstr "Αποτυχία αρχικοποίησης πίνακα συμβόλων\n"
 
-#: src/input.c:1053
+#: src/input.c:1101
 #, c-format
 msgid "Failed to initialize symbol table"
 msgstr "Αποτυχία αρχικοποίησης πίνακα συμβόλων"
 
-#: src/input.c:1193
+#: src/input.c:1235
 #, c-format
 msgid "No FR card: computing one step at the NEC-2 default %g MHz\n"
 msgstr ""
 "Χωρίς κάρτα FR: υπολογίζεται ένα βήμα στην προεπιλεγμένη τιμή του NEC-2 %g "
 "MHz\n"
 
-#: src/input.c:1284
+#: src/input.c:1294
 #, c-format
-msgid "ignoring CM card in commands\n"
-msgstr "αγνόηση κάρτας CM στις εντολές\n"
+msgid ""
+"Theta > 90 deg. with ground specified\n"
+"Please check RP card data and correct"
+msgstr ""
+"Theta > 90 μοίρες με καθορισμένη γείωση\n"
+"Παρακαλώ ελέγξτε τα δεδομένα της κάρτας RP και διορθώστε"
 
-#: src/input.c:1285
+#: src/input.c:1303 src/radiation.c:912
 #, c-format
-msgid "Ignoring CM card in commands"
-msgstr "Αγνόηση κάρτας CM στις εντολές"
+msgid ""
+"Theta > 90 deg with ground specified\n"
+"Please check RP card data and correct"
+msgstr ""
+"Theta > 90 μοίρες με καθορισμένη γείωση\n"
+"Παρακαλώ ελέγξτε τα δεδομένα της κάρτας RP και διορθώστε"
 
-#: src/input.c:1297
+#: src/input.c:1437
 #, c-format
 msgid "CP card is ignored: coupling calculation not implemented\n"
 msgstr "η κάρτα CP αγνοείται: ο υπολογισμός σύζευξης δεν έχει υλοποιηθεί\n"
 
-#: src/input.c:1393
+#: src/input.c:1537
 #, c-format
 msgid "Skipping duplicate FR card at %g MHz\n"
 msgstr "Παράλειψη διπλότυπης κάρτας FR στα %g MHz\n"
 
-#: src/input.c:1458
-#, c-format
-msgid "Max frequency <= Min frequency in FR card\n"
-msgstr "Μέγιστη συχνότητα <= Ελάχιστη συχνότητα στην κάρτα FR\n"
-
-#: src/input.c:1459
-#, c-format
-msgid ""
-"Max frequency <= Min frequency in FR card\n"
-"Please check FR card data and correct"
-msgstr ""
-"Μέγιστη συχνότητα <= Ελάχιστη συχνότητα στην κάρτα FR\n"
-"Παρακαλώ ελέγξτε τα δεδομένα της κάρτας FR και διορθώστε"
-
-#: src/input.c:1482
+#: src/input.c:1602
 #, c-format
 msgid ""
 "Fix the GE/GN cards:\n"
@@ -5152,39 +5148,7 @@ msgstr ""
 "Διορθώστε τις κάρτες GE/GN:\n"
 "Η κάρτα GE καθορίζει ότι υπάρχει γείωση, αλλά η GN υποδεικνύει το αντίθετο."
 
-#: src/input.c:1496
-#, c-format
-msgid "theta > 90 deg. with ground specified\n"
-msgstr "theta > 90 μοίρες με καθορισμένη γείωση\n"
-
-#: src/input.c:1497 src/radiation.c:911
-#, c-format
-msgid ""
-"Theta > 90 deg with ground specified\n"
-"Please check RP card data and correct"
-msgstr ""
-"Theta > 90 μοίρες με καθορισμένη γείωση\n"
-"Παρακαλώ ελέγξτε τα δεδομένα της κάρτας RP και διορθώστε"
-
-#: src/input.c:1506
-#, c-format
-msgid ""
-"radial wire g.s. approximation: may not be used with Sommerfeld ground "
-"option\n"
-msgstr ""
-"προσέγγιση ακτινωτών αγωγών g.s.: δεν μπορεί να χρησιμοποιηθεί με την "
-"επιλογή γείωσης Sommerfeld\n"
-
-#: src/input.c:1507
-#, c-format
-msgid ""
-"radial wire g.s. approximation\n"
-"may not be used with Sommerfeld ground option"
-msgstr ""
-"προσέγγιση ακτινωτών αγωγών g.s.\n"
-"δεν μπορεί να χρησιμοποιηθεί με την επιλογή γείωσης Sommerfeld"
-
-#: src/input.c:1555
+#: src/input.c:1646
 #, c-format
 msgid ""
 "data fault on loading card no %d: itag step1 %d is greater than itag step2 "
@@ -5193,38 +5157,7 @@ msgstr ""
 "σφάλμα δεδομένων στην κάρτα φόρτισης αρ. %d: το itag step1 %d είναι "
 "μεγαλύτερο από το itag step2 %d\n"
 
-#: src/input.c:1557
-#, c-format
-msgid ""
-"Data fault on loading card\n"
-"itag step1 is greater than itag step2"
-msgstr ""
-"Σφάλμα δεδομένων στην κάρτα φόρτισης\n"
-"το itag step1 είναι μεγαλύτερο από το itag step2"
-
-#: src/input.c:1686
-#, c-format
-msgid ""
-"Transmission Line impedance = 0: is not valid. Please correct NT or TL card\n"
-msgstr ""
-"Εμπέδηση γραμμής μεταφοράς = 0: δεν είναι έγκυρη. Παρακαλώ διορθώστε την "
-"κάρτα NT ή TL\n"
-
-#: src/input.c:1687
-#, c-format
-msgid ""
-"Transmission Line impedance = 0\n"
-"is not valid. Please correct NT or TL card"
-msgstr ""
-"Εμπέδηση γραμμής μεταφοράς = 0\n"
-"δεν είναι έγκυρη. Παρακαλώ διορθώστε την κάρτα NT ή TL"
-
-#: src/input.c:1698
-#, c-format
-msgid "Segment number error in TL or NT card\n"
-msgstr "Σφάλμα αριθμού segment στην κάρτα TL ή NT\n"
-
-#: src/input.c:1699
+#: src/input.c:1796
 #, c-format
 msgid ""
 "Segment number\n"
@@ -5233,59 +5166,26 @@ msgstr ""
 "Σφάλμα αριθμού segment\n"
 "στην κάρτα NT ή TL"
 
-#: src/input.c:1721
+#: src/input.c:1841
 #, c-format
 msgid "PQ and PT cards are ignored: printing to file not implemented\n"
 msgstr ""
 "οι κάρτες PQ και PT αγνοούνται: η εκτύπωση σε αρχείο δεν έχει υλοποιηθεί\n"
 
-#: src/input.c:1725
+#: src/input.c:1845
 #, c-format
 msgid "PL card is ignored: plotting to file not supported\n"
 msgstr "η κάρτα PL αγνοείται: η σχεδίαση σε αρχείο δεν υποστηρίζεται\n"
 
-#: src/input.c:1731
-#, c-format
-msgid "Surface wave option (I1=1): of RP command not implemented\n"
-msgstr ""
-"Επιλογή επιφανειακού κύματος (I1=1): της εντολής RP δεν έχει υλοποιηθεί\n"
-
-#: src/input.c:1732
-#, c-format
-msgid ""
-"Surface wave option (I1=1)\n"
-"of RP command not implemented"
-msgstr ""
-"Επιλογή επιφανειακού κύματος (I1=1)\n"
-"της εντολής RP δεν έχει υλοποιηθεί"
-
-#: src/input.c:1764
-#, c-format
-msgid ""
-"Theta > 90 deg. with ground specified: Please check RP card data and "
-"correct\n"
-msgstr ""
-"Theta > 90 μοίρες με καθορισμένη γείωση: Παρακαλώ ελέγξτε τα δεδομένα της "
-"κάρτας RP και διορθώστε\n"
-
-#: src/input.c:1765
-#, c-format
-msgid ""
-"Theta > 90 deg. with ground specified\n"
-"Please check RP card data and correct"
-msgstr ""
-"Theta > 90 μοίρες με καθορισμένη γείωση\n"
-"Παρακαλώ ελέγξτε τα δεδομένα της κάρτας RP και διορθώστε"
-
-#: src/input.c:1832
+#: src/input.c:1938
 msgid "Geometry card in command section"
 msgstr "Κάρτα γεωμετρίας στο τμήμα εντολών"
 
-#: src/input.c:1835
+#: src/input.c:1941
 msgid "Unrecognized command card"
 msgstr "Μη αναγνωρισμένη κάρτα εντολής"
 
-#: src/input.c:1880
+#: src/input.c:1993
 #, c-format
 msgid ""
 "Missing or surface-wave RP card: Radiation pattern and gain calculations "
@@ -5294,39 +5194,12 @@ msgstr ""
 "Λείπει ή υπάρχει κάρτα RP επιφανειακού κύματος: Οι υπολογισμοί διαγράμματος "
 "ακτινοβολίας και κέρδους απενεργοποιήθηκαν\n"
 
-#: src/input.c:1907
+#: src/input.c:2020
 #, c-format
 msgid "Unexpected exit from while loop"
 msgstr "Μη αναμενόμενη έξοδος από βρόχο while"
 
-#: src/input.c:1998
-#, c-format
-msgid ""
-"command data card error: Unexpected EOF while reading input file - appending "
-"EN card\n"
-msgstr ""
-"σφάλμα κάρτας δεδομένων εντολής: Μη αναμενόμενο EOF κατά την ανάγνωση του "
-"αρχείου εισόδου - προσθήκη κάρτας EN\n"
-
-#: src/input.c:1999
-#, c-format
-msgid ""
-"Command data card error\n"
-"Unexpected EOF while reading input file\n"
-"Appending a default EN card"
-msgstr ""
-"Σφάλμα κάρτας δεδομένων εντολής\n"
-"Μη αναμενόμενο EOF κατά την ανάγνωση του αρχείου εισόδου\n"
-"Προσθήκη προεπιλεγμένης κάρτας EN"
-
-#: src/input.c:2016
-#, c-format
-msgid "command data card error: card's mnemonic code too short or missing\n"
-msgstr ""
-"σφάλμα κάρτας δεδομένων εντολής: ο μνημονικός κωδικός της κάρτας είναι πολύ "
-"σύντομος ή λείπει\n"
-
-#: src/input.c:2017
+#: src/input.c:2144
 #, c-format
 msgid ""
 "Command data card error\n"
@@ -5335,38 +5208,20 @@ msgstr ""
 "Σφάλμα κάρτας δεδομένων εντολής\n"
 "Ο μνημονικός κωδικός είναι πολύ σύντομος ή λείπει"
 
-#: src/input.c:2073 src/input.c:2104
+#: src/input.c:2182 src/input.c:2419
+#, c-format
+msgid ""
+"Data card error\n"
+"Spurious character in card"
+msgstr ""
+"Σφάλμα κάρτας δεδομένων\n"
+"Παράξενος χαρακτήρας στην κάρτα"
+
+#: src/input.c:2195 src/input.c:2228
 msgid "command data"
 msgstr "δεδομένα εντολών"
 
-#: src/input.c:2218
-#, c-format
-msgid ""
-"geometry data card error: Unexpected EOF while reading input file - "
-"appending GE card\n"
-msgstr ""
-"σφάλμα κάρτας δεδομένων γεωμετρίας: Μη αναμενόμενο EOF κατά την ανάγνωση του "
-"αρχείου εισόδου - προσθήκη κάρτας GE\n"
-
-#: src/input.c:2219
-#, c-format
-msgid ""
-"Geometry data card error\n"
-"Unexpected EOF while reading input file\n"
-"Appending a default GE card"
-msgstr ""
-"Σφάλμα κάρτας δεδομένων γεωμετρίας\n"
-"Μη αναμενόμενο EOF κατά την ανάγνωση του αρχείου εισόδου\n"
-"Προσθήκη προεπιλεγμένης κάρτας GE"
-
-#: src/input.c:2236
-#, c-format
-msgid "geometry data card error: card's mnemonic code too short or missing\n"
-msgstr ""
-"σφάλμα κάρτας δεδομένων γεωμετρίας: ο μνημονικός κωδικός της κάρτας είναι "
-"πολύ σύντομος ή λείπει\n"
-
-#: src/input.c:2237
+#: src/input.c:2390
 #, c-format
 msgid ""
 "Geometry data card error\n"
@@ -5375,7 +5230,7 @@ msgstr ""
 "Σφάλμα κάρτας δεδομένων γεωμετρίας\n"
 "Ο μνημονικός κωδικός της κάρτας είναι πολύ σύντομος ή λείπει"
 
-#: src/input.c:2286 src/input.c:2316
+#: src/input.c:2432 src/input.c:2464
 msgid "geometry data"
 msgstr "δεδομένα γεωμετρίας"
 
@@ -5404,24 +5259,17 @@ msgstr "xnec2c Διάγραμμα Ακτινοβολίας: %s"
 msgid "Fatal Error: builder could not find object '%s'"
 msgstr "Κρίσιμο Σφάλμα: ο builder δεν βρήκε αντικείμενο '%s'"
 
-#: src/interface.c:196
+#: src/interface.c:221
 #, c-format
 msgid "failed to add objects to builder: %s\n"
 msgstr "αποτυχία προσθήκης αντικειμένων στον builder: %s\n"
 
-#: src/interface.c:198
+#: src/interface.c:223
 #, c-format
 msgid "Listing Object Ids:\n"
 msgstr "Λίστα αναγνωριστικών αντικειμένων:\n"
 
-# xnec2c-exempt: symbol
-#: src/interface.c:202 src/opt_file.c:342 src/opt_file.c:658 src/utils.c:372
-#: src/utils.c:379 src/utils.c:383 src/utils.c:393 src/utils.c:395
-#, c-format
-msgid "%s\n"
-msgstr ""
-
-#: src/interface.c:213 src/interface.c:216
+#: src/interface.c:238 src/interface.c:241
 #, c-format
 msgid ""
 "libgmodule not supported: xnec2c may not function properly on this "
@@ -5431,68 +5279,68 @@ msgstr ""
 "σε αυτή την πλατφόρμα.\n"
 
 # xnec2c-exempt: name
-#: src/interface.c:277
+#: src/interface.c:302
 #, c-format
 msgid "xnec2c %s: %s"
 msgstr ""
 
-#: src/interface.c:370
+#: src/interface.c:395
 #, c-format
 msgid "failed to load animate.glade: %s\n"
 msgstr "αποτυχία φόρτωσης animate.glade: %s\n"
 
-#: src/main.c:113
+#: src/main.c:116
 msgid "none (no display)"
 msgstr "κανένα (χωρίς εμφάνιση)"
 
-#: src/main.c:116
+#: src/main.c:119
 #, c-format
 msgid "Detected %s windowing backend\n"
 msgstr "Εντοπίστηκε σύστημα παραθύρων %s\n"
 
-#: src/main.c:124
+#: src/main.c:127
 #, c-format
 msgid "--batch and --optimize are mutual exclusive.\n"
 msgstr "οι επιλογές --batch και --optimize είναι αμοιβαία αποκλειόμενες.\n"
 
-#: src/main.c:144
+#: src/main.c:147
 #, c-format
 msgid "input file path name too long ( > %d char )\n"
 msgstr "η διαδρομή αρχείου εισόδου είναι πολύ μεγάλη ( > %d χαρακτήρες )\n"
 
-#: src/main.c:151
+#: src/main.c:154
 #, c-format
 msgid "unexpected argument '%s' does not appear to be a .nec file\n"
 msgstr "το μη αναμενόμενο όρισμα '%s' δεν φαίνεται να είναι αρχείο .nec\n"
 
-#: src/main.c:158
+#: src/main.c:161
 #, c-format
 msgid "unexpected argument: %s\n"
 msgstr "μη αναμενόμενο όρισμα: %s\n"
 
-#: src/main.c:164
+#: src/main.c:167
 #, c-format
 msgid "batch mode requires an input file\n"
 msgstr "η λειτουργία δέσμης απαιτεί αρχείο εισόδου\n"
 
-#: src/main.c:174
+#: src/main.c:177
 #, c-format
 msgid "cannot open display: a running X11 or Wayland session is required\n"
 msgstr ""
 "δεν είναι δυνατό το άνοιγμα οθόνης: απαιτείται ενεργή περίοδος λειτουργίας "
 "X11 ή Wayland\n"
 
-#: src/main.c:197
+#: src/main.c:200
 #, c-format
 msgid "Forking %d jobs across %d processors.\n"
 msgstr "Δημιουργία fork για %d εργασίες σε %d επεξεργαστές.\n"
 
-#: src/main.c:210 src/main.c:218
+#: src/main.c:213 src/main.c:221
 #, c-format
 msgid "exiting after fatal error: pipe() failed"
 msgstr "έξοδος μετά από κρίσιμο σφάλμα: η pipe() απέτυχε"
 
-#: src/main.c:227
+#: src/main.c:230
 #, c-format
 msgid "exiting after fatal error: fork() failed"
 msgstr "έξοδος μετά από κρίσιμο σφάλμα: η fork() απέτυχε"
@@ -5506,27 +5354,27 @@ msgstr ""
 "Επανεκκινήστε για αλλαγή της βιβλιοθήκης νημάτων MKL."
 
 # xnec2c-exempt: symbol
-#: src/mathlib.c:368 src/utils.c:684
+#: src/mathlib.c:367 src/utils.c:789
 #, c-format
 msgid "%s: %s\n"
 msgstr ""
 
-#: src/mathlib.c:373
+#: src/mathlib.c:372
 #, c-format
 msgid "%s: opened %s\n"
 msgstr "%s: ανοίχθηκε %s\n"
 
-#: src/mathlib.c:381
+#: src/mathlib.c:380
 #, c-format
 msgid "%s: library not found or nonfunctional, skipping: %s\n"
 msgstr "%s: η βιβλιοθήκη δεν βρέθηκε ή δεν λειτουργεί, παράλειψη: %s\n"
 
-#: src/mathlib.c:406
+#: src/mathlib.c:405
 #, c-format
 msgid "  %s: unable to bind %s: %s\n"
 msgstr "  %s: αδυναμία σύνδεσης %s: %s\n"
 
-#: src/mathlib.c:434
+#: src/mathlib.c:433
 #, c-format
 msgid ""
 "%s=%s is set, so thread counts are not chosen per job, which affects "
@@ -5535,17 +5383,17 @@ msgstr ""
 "το %s=%s έχει οριστεί, επομένως τα πλήθη νημάτων δεν επιλέγονται ανά "
 "εργασία, γεγονός που επηρεάζει την απόδοση\n"
 
-#: src/mathlib.c:454
+#: src/mathlib.c:453
 #, c-format
 msgid "%s: loaded\n"
 msgstr "%s: φορτώθηκε\n"
 
-#: src/mathlib.c:524
+#: src/mathlib.c:523
 #, c-format
 msgid "Migrated legacy mathlib index %d to ID '%s'\n"
 msgstr "Μεταφορά παλαιού δείκτη mathlib %d σε ID '%s'\n"
 
-#: src/mathlib.c:529
+#: src/mathlib.c:528
 #, c-format
 msgid ""
 "Legacy mathlib index %d out of range [0-%d], triggering first-run scan\n"
@@ -5553,31 +5401,31 @@ msgstr ""
 "Παλαιός δείκτης mathlib %d εκτός εύρους [0-%d], εκκίνηση σάρωσης πρώτης "
 "εκτέλεσης\n"
 
-#: src/mathlib.c:558
+#: src/mathlib.c:576
 #, c-format
 msgid "Mathlib ID '%s' not found in available libraries.\n"
 msgstr "Το Mathlib ID '%s' δεν βρέθηκε στις διαθέσιμες βιβλιοθήκες.\n"
 
-#: src/mathlib.c:560
+#: src/mathlib.c:578
 #, c-format
 msgid "Mathlib '%s' is not available.\n"
 msgstr "Το Mathlib '%s' δεν είναι διαθέσιμο.\n"
 
-#: src/mathlib.c:565
+#: src/mathlib.c:583
 #, c-format
 msgid "Selected first available mathlib: %s\n"
 msgstr "Επιλέχθηκε η πρώτη διαθέσιμη mathlib: %s\n"
 
-#: src/mathlib.c:669
+#: src/mathlib.c:683
 #, c-format
 msgid "[%d]: mathlib.available=0, skipping: %s\n"
 msgstr "[%d]: mathlib.available=0, παράλειψη: %s\n"
 
-#: src/mathlib.c:719
+#: src/mathlib.c:733
 msgid "Batch Math Library"
 msgstr "Βιβλιοθήκη Μαθηματικών Δέσμης"
 
-#: src/mathlib.c:720
+#: src/mathlib.c:734
 #, c-format
 msgid ""
 "Selecting a batched math library has no effect unless -j is specified on the "
@@ -5589,16 +5437,16 @@ msgstr ""
 "την επόμενη εκκίνηση του xnec2c.)\n"
 
 # xnec2c-exempt: name
-#: src/mathlib.c:759
+#: src/mathlib.c:773
 #, c-format
 msgid "%s: benchmark=%d\n"
 msgstr ""
 
-#: src/mathlib.c:830
+#: src/mathlib.c:844
 msgid "Mathlib Help"
 msgstr "Βοήθεια Mathlib"
 
-#: src/mathlib.c:831
+#: src/mathlib.c:845
 msgid ""
 "Accelerated math libraries such as ATLAS, OpenBLAS and Intel MKL can speed "
 "up xnec2c EM simulations if available on your platform. Library detection "
@@ -5676,11 +5524,11 @@ msgstr ""
 "\n"
 "Το κείμενο είναι διαθέσιμο στο τερματικό για αντιγραφή και επικόλληση.\n"
 
-#: src/mathlib.c:866
+#: src/mathlib.c:880
 msgid "Mathlib Benchmark Help"
 msgstr "Βοήθεια Αξιολόγησης Mathlib"
 
-#: src/mathlib.c:868
+#: src/mathlib.c:882
 #, c-format
 msgid ""
 "Jobs are forked and run in parallel by xnec2c, whereas threads are used by "
@@ -5783,12 +5631,12 @@ msgstr ""
 "οποίο είναι το πλήθος που έχει σημασία όταν μια σάρωση έχει λιγότερες "
 "συχνότητες προς υπολογισμό από τους διαθέσιμους επεξεργαστές.\n"
 
-#: src/mathlib.c:967 src/mathlib.c:977 src/mathlib.c:984 src/mathlib.c:990
-#: src/mathlib.c:1007 src/mathlib.c:1012 src/mathlib.c:1135
+#: src/mathlib.c:981 src/mathlib.c:991 src/mathlib.c:998 src/mathlib.c:1004
+#: src/mathlib.c:1021 src/mathlib.c:1026 src/mathlib.c:1149
 msgid "Mathlib Benchmark"
 msgstr "Αξιολόγηση Mathlib"
 
-#: src/mathlib.c:968
+#: src/mathlib.c:982
 #, c-format
 msgid ""
 "%s=%s states the thread count of every library that honors it, so a thread "
@@ -5799,18 +5647,18 @@ msgstr ""
 "μια δοκιμή επίδοσης νημάτων μετρά το ίδιο πλήθος σε κάθε πέρασμα.  Αναιρέστε "
 "τη ρύθμισή του και επανεκκινήστε για δοκιμή πλήθους νημάτων."
 
-#: src/mathlib.c:978
+#: src/mathlib.c:992
 #, c-format
 msgid "Benchmarks are disabled while optimization is activated."
 msgstr ""
 "Οι αξιολογήσεις είναι απενεργοποιημένες ενώ η βελτιστοποίηση είναι ενεργή."
 
-#: src/mathlib.c:985
+#: src/mathlib.c:999
 #, c-format
 msgid "You must load a NEC2 input file before running benchmarks."
 msgstr "Πρέπει να φορτώσετε αρχείο εισόδου NEC2 πριν εκτελέσετε αξιολογήσεις."
 
-#: src/mathlib.c:991
+#: src/mathlib.c:1005
 #, c-format
 msgid ""
 "Choosing a benchmark other than \"Single Job\" has no effect unless -j is "
@@ -5819,17 +5667,17 @@ msgstr ""
 "Η επιλογή αξιολόγησης διαφορετικής από \"Μία Εργασία\" δεν έχει αποτέλεσμα "
 "εκτός αν ορίσετε -j στη γραμμή εντολών."
 
-#: src/mathlib.c:1008
+#: src/mathlib.c:1022
 #, c-format
 msgid "You must select at least one math library to benchmark"
 msgstr ""
 "Πρέπει να επιλέξετε τουλάχιστον μία μαθηματική βιβλιοθήκη για αξιολόγηση"
 
-#: src/mathlib.c:1013
+#: src/mathlib.c:1027
 msgid "Run the benchmark now?"
 msgstr "Να εκτελεστεί η δοκιμή επίδοσης τώρα?"
 
-#: src/mathlib.c:1014
+#: src/mathlib.c:1028
 #, c-format
 msgid ""
 "This will run a frequency loop benchmark for each detected linear algebra "
@@ -5883,29 +5731,29 @@ msgstr ""
 "\n"
 "Αυτός ο διάλογος θα κλείσει όταν ολοκληρωθεί η δοκιμή επίδοσης."
 
-#: src/mathlib.c:1074
+#: src/mathlib.c:1088
 #, c-format
 msgid "Starting %s benchmark (%s %d)\n"
 msgstr "Εκκίνηση δοκιμής επίδοσης %s (%s %d)\n"
 
-#: src/mathlib.c:1084
+#: src/mathlib.c:1098
 #, c-format
 msgid "Benchmark sweep did not run: FR_cards=%d steps_total=%d\n"
 msgstr ""
 "Η σάρωση δοκιμής επίδοσης δεν εκτελέστηκε: FR_cards=%d steps_total=%d\n"
 
-#: src/mathlib.c:1089
+#: src/mathlib.c:1103
 #, c-format
 msgid "   %f seconds (%s %2d) %c\n"
 msgstr "   %f δευτερόλεπτα (%s %2d) %c\n"
 
-#: src/mathlib.c:1118
+#: src/mathlib.c:1132
 msgid "measured once: this library keeps the thread count it was built with"
 msgstr ""
 "μετρήθηκε μία φορά: αυτή η βιβλιοθήκη διατηρεί το πλήθος νημάτων με το οποίο "
 "δημιουργήθηκε"
 
-#: src/mathlib.c:1130
+#: src/mathlib.c:1144
 #, c-format
 msgid ""
 "\n"
@@ -5914,7 +5762,7 @@ msgstr ""
 "\n"
 "Ταχύτερη μαθηματική βιβλιοθήκη: %s (%s %d): %f δευτερόλεπτα\n"
 
-#: src/mathlib.c:1133
+#: src/mathlib.c:1147
 #, c-format
 msgid ""
 "\n"
@@ -5923,7 +5771,7 @@ msgstr ""
 "\n"
 "Δεν βρέθηκε αποτέλεσμα?  Πρόκειται για ελάττωμα."
 
-#: src/mathlib.c:1186
+#: src/mathlib.c:1200
 #, c-format
 msgid ""
 "\n"
@@ -5951,13 +5799,13 @@ msgstr ""
 "* Δείτε την τεκμηρίωση Intel για mkl_set_threading_layer() για "
 "λεπτομέρειες.\n"
 
-#: src/mathlib.c:1419
+#: src/mathlib.c:1433
 #, c-format
 msgid "%s: thread count cannot be bounded, dlsym(%s): %s\n"
 msgstr "%s: το πλήθος νημάτων δεν μπορεί να οριοθετηθεί, dlsym(%s): %s\n"
 
 # xnec2c-exempt: name
-#: src/mathlib.c:1467
+#: src/mathlib.c:1481
 #, c-format
 msgid "dlsym(mkl_set_threading_layer): %s\n"
 msgstr ""
@@ -6369,19 +6217,19 @@ msgstr ""
 msgid "mem-report %s:   frame %d %s\n"
 msgstr "mem-report %s:   πλαίσιο %d %s\n"
 
-#: src/nec2_model.c:278 src/nec2_model.c:282 src/nec2_model.c:286
+#: src/nec2_model.c:297 src/nec2_model.c:301 src/nec2_model.c:305
 msgid "Card"
 msgstr "Κάρτα"
 
-#: src/nec2_model.c:368
+#: src/nec2_model.c:409
 msgid "--- NEC2 Input File created or edited by "
 msgstr "--- Αρχείο εισόδου NEC2 δημιουργήθηκε ή επεξεργάστηκε από "
 
-#: src/nec2_model.c:385
+#: src/nec2_model.c:426
 msgid "--- End Comments ---"
 msgstr "--- Τέλος Σχολίων ---"
 
-#: src/nec2_model.c:524
+#: src/nec2_model.c:592
 #, c-format
 msgid ""
 "List_Comments():\n"
@@ -6392,7 +6240,7 @@ msgstr ""
 "Σφάλμα ανάγνωσης αρχείου εισόδου\n"
 "Μη αναμενόμενο EOF (Τέλος Αρχείου)"
 
-#: src/nec2_model.c:531
+#: src/nec2_model.c:602
 #, c-format
 msgid ""
 "List_Comments():\n"
@@ -6403,37 +6251,26 @@ msgstr ""
 "Σφάλμα ανάγνωσης αρχείου εισόδου\n"
 "Το μνημονικό σχολίου είναι σύντομο ή λείπει"
 
-#: src/nec2_model.c:817
+#: src/nec2_model.c:902
 msgid "End Comments"
 msgstr "Τέλος Σχολίων"
 
-#: src/nec2_model.c:915
-#, c-format
-msgid ""
-"Cannot save treeview data\n"
-"Please use the Save button\n"
-"to specify a file path"
-msgstr ""
-"Αδύνατη η αποθήκευση δεδομένων δενδροειδούς προβολής\n"
-"Παρακαλώ χρησιμοποιήστε το κουμπί Αποθήκευση\n"
-"για να καθορίσετε μια διαδρομή αρχείου"
-
-#: src/network.c:652
+#: src/network.c:653
 #, c-format
 msgid "improper load type chosen, requested type is %d\n"
 msgstr "επιλέχθηκε ακατάλληλος τύπος φορτίου, ο ζητούμενος τύπος είναι %d\n"
 
-#: src/network.c:653
+#: src/network.c:654
 #, c-format
 msgid "Improper load type chose"
 msgstr "Επιλέχθηκε ακατάλληλος τύπος φορτίου"
 
-#: src/network.c:741
+#: src/network.c:742
 #, c-format
 msgid "loading data card error, no segment has an itag = %d\n"
 msgstr "σφάλμα κάρτας δεδομένων φόρτωσης, κανένα segment δεν έχει itag = %d\n"
 
-#: src/network.c:742
+#: src/network.c:743
 #, c-format
 msgid ""
 "Loading data card\n"
@@ -6605,7 +6442,7 @@ msgstr ""
 msgid "Loaded %d optimizer goals\n"
 msgstr "Φορτώθηκαν %d στόχοι βελτιστοποιητή\n"
 
-#: src/opt_ui_formula.c:46
+#: src/opt_ui_formula.c:54
 #, c-format
 msgid ""
 "<b>minimize</b>: penalizes <i>%s</i> above <b>%s</b>\n"
@@ -6627,7 +6464,7 @@ msgstr ""
 "τ = (10<sup>−4</sup>)<sup><b>%s</b></sup>  (τάση: υπολειμματική κλίση πέρα "
 "από τον στόχο)"
 
-#: src/opt_ui_formula.c:53
+#: src/opt_ui_formula.c:61
 #, c-format
 msgid ""
 "<b>maximize</b>: penalizes <i>%s</i> below <b>%s</b>\n"
@@ -6649,7 +6486,7 @@ msgstr ""
 "τ = (10<sup>−4</sup>)<sup><b>%s</b></sup>  (τάση: υπολειμματική κλίση πέρα "
 "από τον στόχο)"
 
-#: src/opt_ui_formula.c:60
+#: src/opt_ui_formula.c:68
 #, c-format
 msgid ""
 "<b>deviate</b>: penalizes <i>%s</i> away from <b>%s</b>\n"
@@ -6665,11 +6502,11 @@ msgstr ""
 "\n"
 "Δεν υπάρχει όρος κανονικοποίησης ή τάσης."
 
-#: src/opt_ui_formula.c:146
+#: src/opt_ui_formula.c:155
 msgid "<i>No goals enabled</i>"
 msgstr "<i>Δεν έχει ενεργοποιηθεί κανένας στόχος</i>"
 
-#: src/opt_ui_formula.c:154
+#: src/opt_ui_formula.c:163
 msgid ""
 "<b>F = Σ(scores) =</b>\n"
 "<small><i>Optimizer minimizes F</i></small>"
@@ -6677,7 +6514,7 @@ msgstr ""
 "<b>F = Σ(scores) =</b>\n"
 "<small><i>Ο αλγόριθμος βελτιστοποίησης ελαχιστοποιεί το F</i></small>"
 
-#: src/opt_ui_formula.c:705
+#: src/opt_ui_formula.c:754
 msgid ""
 "<span size='large' weight='bold'>Transform Directions</span>\n"
 "\n"
@@ -6793,7 +6630,7 @@ msgstr ""
 "    gain_dev_pz: απόκλιση από τον άξονα +Z (ζενίθ)\n"
 "    gain_dev_nz: απόκλιση από τον άξονα -Z (ναδίρ)\n"
 
-#: src/opt_ui_formula.c:744
+#: src/opt_ui_formula.c:793
 msgid "Fitness Formula Help"
 msgstr "Βοήθεια για τον τύπο καταλληλότητας"
 
@@ -6835,69 +6672,69 @@ msgstr "Υπολογισμός: weight × reduce(transform(value, target, exp))"
 msgid "Remove this objective"
 msgstr "Αφαίρεση αυτού του στόχου"
 
-#: src/opt_ui_goals.c:322
+#: src/opt_ui_goals.c:321
 msgid "Measurement"
 msgstr "Μέτρηση"
 
-#: src/opt_ui_goals.c:323 src/sy_overrides.c:772
+#: src/opt_ui_goals.c:322 src/sy_overrides.c:819
 msgid "Value"
 msgstr "Τιμή"
 
-#: src/opt_ui_goals.c:324
+#: src/opt_ui_goals.c:323
 msgid "Transform →"
 msgstr "Μετασχηματισμός →"
 
-#: src/opt_ui_goals.c:325
+#: src/opt_ui_goals.c:324
 msgid "Target"
 msgstr "Στόχος"
 
-#: src/opt_ui_goals.c:326
+#: src/opt_ui_goals.c:325
 msgid "Exp →"
 msgstr "Εκθέτης →"
 
-#: src/opt_ui_goals.c:327
+#: src/opt_ui_goals.c:326
 msgid "Reduce →"
 msgstr "Συνάθροιση →"
 
-#: src/opt_ui_goals.c:328
+#: src/opt_ui_goals.c:327
 msgid "Weight"
 msgstr "Βάρος"
 
-#: src/opt_ui_goals.c:329
+#: src/opt_ui_goals.c:328
 msgid "MHz lo"
 msgstr "Κάτω όριο MHz"
 
-#: src/opt_ui_goals.c:330
+#: src/opt_ui_goals.c:329
 msgid "MHz hi →"
 msgstr "Άνω όριο MHz →"
 
-#: src/opt_ui_goals.c:331
+#: src/opt_ui_goals.c:330
 msgid "Formula →"
 msgstr "Τύπος →"
 
-#: src/opt_ui_goals.c:332
+#: src/opt_ui_goals.c:331
 msgid "Score"
 msgstr "Βαθμολογία"
 
-#: src/opt_ui_goals.c:361
+#: src/opt_ui_goals.c:360
 msgid "Optimizer minimizes this value"
 msgstr "Ο αλγόριθμος βελτιστοποίησης ελαχιστοποιεί αυτή την τιμή."
 
-#: src/opt_ui_goals.c:368
+#: src/opt_ui_goals.c:367
 msgid "+ Add Metric"
 msgstr "+ Προσθήκη μετρικής"
 
-#: src/opt_ui_session.c:94
+#: src/opt_ui_session.c:95
 #, c-format
 msgid "%s  [Complete]"
 msgstr "%s  [Ολοκληρώθηκε]"
 
-#: src/opt_ui_session.c:98
+#: src/opt_ui_session.c:99
 #, c-format
 msgid "opt_ui: optimization finished, best fitness: %.6g\n"
 msgstr "opt_ui: βελτιστοποίηση ολοκληρώθηκε, καλύτερη καταλληλότητα: %.6g\n"
 
-#: src/opt_ui_session.c:133
+#: src/opt_ui_session.c:138
 #, c-format
 msgid ""
 "No variables are flagged for optimization.\n"
@@ -6906,7 +6743,7 @@ msgstr ""
 "Δεν έχει επιλεγεί καμία μεταβλητή για βελτιστοποίηση.\n"
 "Επιλέξτε στη στήλη Βελτ. τις μεταβλητές προς βελτιστοποίηση."
 
-#: src/opt_ui_session.c:166
+#: src/opt_ui_session.c:171
 #, c-format
 msgid ""
 "%d variable(s) have min >= max: %s\n"
@@ -6916,7 +6753,7 @@ msgstr ""
 "Ορίστε διαφορετικές ελάχιστες και μέγιστες τιμές για κάθε μεταβλητή προς "
 "βελτιστοποίηση."
 
-#: src/opt_ui_session.c:196
+#: src/opt_ui_session.c:201
 #, c-format
 msgid ""
 "No fitness goals are enabled.\n"
@@ -6925,11 +6762,11 @@ msgstr ""
 "Δεν έχει ενεργοποιηθεί κανένας στόχος καταλληλότητας.\n"
 "Επιλέξτε τουλάχιστον μία μετρική στον πίνακα Στόχοι καταλληλότητας."
 
-#: src/opt_ui_session.c:287
+#: src/opt_ui_session.c:292
 msgid "Starting..."
 msgstr "Εκκίνηση..."
 
-#: src/opt_ui_session.c:297
+#: src/opt_ui_session.c:302
 #, c-format
 msgid ""
 "Optimization failed to start.\n"
@@ -6938,7 +6775,7 @@ msgstr ""
 "Η βελτιστοποίηση δεν ξεκίνησε.\n"
 "Οι λεπτομέρειες εμφανίζονται στο τερματικό."
 
-#: src/opt_ui_session.c:345
+#: src/opt_ui_session.c:349
 #, c-format
 msgid ""
 "Pass %d/%d  Iter %d  Evals %d  Fitness %.6g  Best %.6g  Stagnant %d  Cache "
@@ -6947,64 +6784,64 @@ msgstr ""
 "Πέρασμα %d/%d  Επανάληψη %d  Αξιολογήσεις %d  Καταλληλότητα %.6g  Βέλτιστη "
 "%.6g  Στασιμότητα %d  Κρυφή μνήμη %d/%d"
 
-#: src/optimize.c:83
+#: src/optimize.c:101
 #, c-format
 msgid "saving %s: %s\n"
 msgstr "αποθήκευση %s: %s\n"
 
-#: src/optimize.c:100
+#: src/optimize.c:154
 #, c-format
 msgid "xnec2c was built without inotify.\n"
 msgstr "Το xnec2c δημιουργήθηκε χωρίς inotify.\n"
 
-#: src/optimize.c:188
+#: src/optimize.c:255
 #, c-format
 msgid "inotify: matched companion file: %s\n"
 msgstr "inotify: βρέθηκε συνοδευτικό αρχείο: %s\n"
 
-#: src/optimize.c:229
+#: src/optimize.c:296
 #, c-format
 msgid "Unable to configure file modification detection to %s: %s\n"
 msgstr "Αδυναμία διαμόρφωσης εντοπισμού τροποποίησης αρχείου σε %s: %s\n"
 
-#: src/optimize.c:234
+#: src/optimize.c:301
 #, c-format
 msgid "Monitoring directory for %s: %s\n"
 msgstr "Παρακολούθηση καταλόγου για %s: %s\n"
 
-#: src/optimize.c:256
+#: src/optimize.c:323
 #, c-format
 msgid "inotify: file stat failed or zero bytes (errno=%s), retrying\n"
 msgstr "inotify: αποτυχία stat αρχείου ή μηδέν bytes (errno=%s), επανάληψη\n"
 
-#: src/optimize.c:360
+#: src/optimize.c:427
 #, c-format
 msgid "Exited optimizer thread.\n"
 msgstr "Έξοδος νήματος βελτιστοποιητή.\n"
 
-#: src/optimize.c:366
+#: src/optimize.c:433
 #, c-format
 msgid "optimize.c: exit because this is a child process.\n"
 msgstr "optimize.c: έξοδος επειδή αυτή είναι θυγατρική διεργασία.\n"
 
-#: src/optimize.c:402
+#: src/optimize.c:469
 #, c-format
 msgid "inotify: read %zd bytes from inotify fd\n"
 msgstr "inotify: ανάγνωση %zd byte από inotify fd\n"
 
-#: src/optimize.c:406
+#: src/optimize.c:475
 #, c-format
 msgid "inotify: SKIP all events (flags) - INPUT_PENDING=%d sweep_state=%s\n"
 msgstr ""
 "inotify: Παράλειψη όλων των συμβάντων (σημαίες) - INPUT_PENDING=%d "
 "sweep_state=%s\n"
 
-#: src/optimize.c:422
+#: src/optimize.c:490
 #, c-format
 msgid "inotify: EVENT @offset=%ld: mask=0x%08x cookie=%u len=%u name='%s'\n"
 msgstr "inotify: ΣΥΜΒΑΝ @offset=%ld: mask=0x%08x cookie=%u len=%u name='%s'\n"
 
-#: src/optimize.c:426
+#: src/optimize.c:494
 #, c-format
 msgid ""
 "inotify: EVENT flags: IN_CLOSE_WRITE=%d IN_MOVED_TO=%d IN_MOVED_FROM=%d "
@@ -7013,22 +6850,22 @@ msgstr ""
 "inotify: σημαίες ΣΥΜΒΑΝΤΟΣ: IN_CLOSE_WRITE=%d IN_MOVED_TO=%d IN_MOVED_FROM="
 "%d IN_CREATE=%d IN_DELETE=%d IN_MODIFY=%d\n"
 
-#: src/optimize.c:434
+#: src/optimize.c:502
 #, c-format
 msgid "inotify: FILTER: target='%s' event_name='%s' match=%d\n"
 msgstr "inotify: ΦΙΛΤΡΟ: target='%s' event_name='%s' match=%d\n"
 
-#: src/optimize.c:441
+#: src/optimize.c:509
 #, c-format
 msgid "inotify: SKIP event (filename mismatch)\n"
 msgstr "inotify: ΠΑΡΑΛΕΙΨΗ συμβάντος (αναντιστοιχία ονόματος αρχείου)\n"
 
-#: src/optimize.c:448
+#: src/optimize.c:516
 #, c-format
 msgid "inotify: IN_MODIFY on target, setting modify_seen=TRUE\n"
 msgstr "inotify: IN_MODIFY στον στόχο, ορισμός modify_seen=TRUE\n"
 
-#: src/optimize.c:456
+#: src/optimize.c:524
 #, c-format
 msgid ""
 "inotify: IN_MOVED_TO on target (atomic write complete), triggering reload\n"
@@ -7036,7 +6873,7 @@ msgstr ""
 "inotify: IN_MOVED_TO στον στόχο (ατομική εγγραφή ολοκληρώθηκε), εκκίνηση "
 "επαναφόρτωσης\n"
 
-#: src/optimize.c:473
+#: src/optimize.c:540
 #, c-format
 msgid ""
 "inotify: IN_CLOSE_WRITE after modify_seen=TRUE (direct write complete), "
@@ -7045,7 +6882,7 @@ msgstr ""
 "inotify: IN_CLOSE_WRITE μετά modify_seen=TRUE (άμεση εγγραφή ολοκληρώθηκε), "
 "εκκίνηση επαναφόρτωσης\n"
 
-#: src/optimize.c:485
+#: src/optimize.c:551
 #, c-format
 msgid ""
 "inotify: IN_CLOSE_WRITE without modify_seen (spurious close, old inode), "
@@ -7054,18 +6891,18 @@ msgstr ""
 "inotify: IN_CLOSE_WRITE χωρίς modify_seen (τυχαίο κλείσιμο, παλαιός inode), "
 "παράλειψη\n"
 
-#: src/optimize.c:492
+#: src/optimize.c:558
 #, c-format
 msgid "inotify: SKIP event (not MODIFY/CLOSE_WRITE/MOVED_TO, mask=0x%08x)\n"
 msgstr ""
 "inotify: ΠΑΡΑΛΕΙΨΗ συμβάντος (όχι MODIFY/CLOSE_WRITE/MOVED_TO, mask=0x%08x)\n"
 
-#: src/optimize.c:525
+#: src/optimize.c:589
 #, c-format
 msgid "failed to create optimizer wake eventfd\n"
 msgstr "αποτυχία δημιουργίας eventfd αφύπνισης βελτιστοποιητή\n"
 
-#: src/optimize.c:536
+#: src/optimize.c:600
 #, c-format
 msgid "failed to create Optimizer Output thread\n"
 msgstr "αποτυχία δημιουργίας νήματος Εξόδου Βελτιστοποιητή\n"
@@ -7149,17 +6986,17 @@ msgstr "άγνωστη κατεύθυνση %d\n"
 msgid "unknown reduction method %d\n"
 msgstr "άγνωστη μέθοδος μείωσης %d\n"
 
-#: src/optimizers/opt_nec2_eval.c:80
+#: src/optimizers/opt_nec2_eval.c:83
 #, c-format
 msgid "eval_mutex contention, blocking (thr=%lu)\n"
 msgstr "διαμάχη eval_mutex, αποκλεισμός (thr=%lu)\n"
 
-#: src/optimizers/opt_nec2_eval.c:194
+#: src/optimizers/opt_nec2_eval.c:292
 #, c-format
 msgid "not initialized\n"
 msgstr "δεν αρχικοποιήθηκε\n"
 
-#: src/optimizers/opt_session.c:96
+#: src/optimizers/opt_session.c:98
 #, c-format
 msgid ""
 "opt: pass %d/%d iter %d fitness %.6g best %.6g ssize %.4g stagnant %d cache "
@@ -7168,22 +7005,22 @@ msgstr ""
 "opt: πέρασμα %d/%d επαν. %d καταλληλ. %.6g βέλτιστη %.6g ssize %.4g στάσιμη "
 "%d cache %d/%d\n"
 
-#: src/optimizers/opt_session.c:120
+#: src/optimizers/opt_session.c:146
 #, c-format
 msgid "opt: optimization complete, best fitness: %.6g\n"
 msgstr "opt: βελτιστοποίηση ολοκληρώθηκε, καλύτερη καταλληλότητα: %.6g\n"
 
-#: src/optimizers/opt_session.c:194
+#: src/optimizers/opt_session.c:214
 #, c-format
 msgid "optimizer already running\n"
 msgstr "βελτιστοποιητής ήδη εκτελείται\n"
 
-#: src/optimizers/opt_session.c:258
+#: src/optimizers/opt_session.c:276
 #, c-format
 msgid "simple_new failed\n"
 msgstr "αποτυχία simple_new\n"
 
-#: src/optimizers/opt_session.c:267
+#: src/optimizers/opt_session.c:285
 #, c-format
 msgid "pthread_create failed: %d\n"
 msgstr "αποτυχία pthread_create: %d\n"
@@ -7265,7 +7102,7 @@ msgstr "var '%s' αναντιστοιχία μεγέθους round_result\n"
 msgid "var '%s' round_result has element <= 0\n"
 msgstr "var '%s' το round_result έχει στοιχείο <= 0\n"
 
-#: src/radiation.c:1094
+#: src/radiation.c:1095
 #, c-format
 msgid ""
 "Average gain %.4f exceeds expected %.4f; check RP theta/phi ranges or model "
@@ -7274,7 +7111,7 @@ msgstr ""
 "Το μέσο κέρδος %.4f υπερβαίνει το αναμενόμενο %.4f; ελέγξτε τα εύρη θ/φ της "
 "RP ή τη γεωμετρία του μοντέλου\n"
 
-#: src/radiation.c:1098
+#: src/radiation.c:1099
 #, c-format
 msgid ""
 "Average gain: %.4f (%.2f dBi), efficiency: %.1f%%, solid angle: %.4f * pi "
@@ -7283,17 +7120,17 @@ msgstr ""
 "Μέσος όρος κέρδους: %.4f (%.2f dBi), απόδοση: %.1f%%, στερεά γωνία: %.4f * "
 "pi sr\n"
 
-#: src/rc_config.c:999
+#: src/rc_config.c:1032
 #, c-format
 msgid "unable to getcwd(): %s\n"
 msgstr "αδυναμία getcwd(): %s\n"
 
-#: src/rc_config.c:1003
+#: src/rc_config.c:1036
 #, c-format
 msgid "environment variable HOME is undefined, using %s\n"
 msgstr "μεταβλητή περιβάλλοντος HOME δεν ορίζεται, χρήση %s\n"
 
-#: src/rc_config.c:1088
+#: src/rc_config.c:1121
 #, c-format
 msgid ""
 "%s (locale=%s): only matchd %d of %lu chars, trying another locale: %s\n"
@@ -7301,22 +7138,22 @@ msgstr ""
 "%s (locale=%s): αντιστοιχίστηκαν μόνο %d από %lu χαρακτήρες, δοκιμή άλλης "
 "locale: %s\n"
 
-#: src/rc_config.c:1307
+#: src/rc_config.c:1340
 #, c-format
 msgid "window: x=%-5d y=%-5d w=%-5d h=%-5d  title: \"%s\"\n"
 msgstr "παράθυρο: x=%-5d y=%-5d w=%-5d h=%-5d  τίτλος: \"%s\"\n"
 
-#: src/rc_config.c:1341
+#: src/rc_config.c:1374
 #, c-format
 msgid "%s: EOF reading application version.\n"
 msgstr "%s: EOF κατά ανάγνωση έκδοσης εφαρμογής.\n"
 
-#: src/rc_config.c:1347
+#: src/rc_config.c:1380
 #, c-format
 msgid "existing config file version differs: %s != %s\n"
 msgstr "η υπάρχουσα έκδοση αρχείου ρυθμίσεων διαφέρει: %s != %s\n"
 
-#: src/rc_config.c:1394
+#: src/rc_config.c:1427
 #, c-format
 msgid ""
 "gain readouts are scaled to %s, restored from the previous session; select "
@@ -7325,12 +7162,12 @@ msgstr ""
 "οι ενδείξεις κέρδους είναι κλιμακωμένες σε %s, επαναφέρθηκαν από την "
 "προηγούμενη συνεδρία· επιλέξτε Ολικό Κέρδος για ανάγνωση ολικού κέρδους\n"
 
-#: src/rc_config.c:1517
+#: src/rc_config.c:1558
 #, c-format
 msgid "stat failed for %s: %s\n"
 msgstr "αποτυχία stat για %s: %s\n"
 
-#: src/rc_config.c:1523
+#: src/rc_config.c:1564
 #, c-format
 msgid ""
 "Fixed %s directory permissions from 0%o to 0%o from bug introduced in "
@@ -7339,54 +7176,54 @@ msgstr ""
 "Διορθώθηκαν δικαιώματα καταλόγου %s από 0%o σε 0%o από σφάλμα εισαχθέν σε "
 "4e62893b.\n"
 
-#: src/rc_config.c:1556
+#: src/rc_config.c:1597
 #, c-format
 msgid "%s:%d: Line not parsed: %s\n"
 msgstr "%s:%d: Γραμμή μη αναλυθείσα: %s\n"
 
-#: src/rc_config.c:1562
+#: src/rc_config.c:1603
 #, c-format
 msgid "%s:%d: Early end of file for %s: %s \n"
 msgstr "%s:%d: Πρόωρο τέλος αρχείου για %s: %s \n"
 
-#: src/rc_config.c:1587
+#: src/rc_config.c:1628
 #, c-format
 msgid "%s:%d: parse error (%s): %s \n"
 msgstr "%s:%d: σφάλμα ανάλυσης (%s): %s \n"
 
-#: src/rc_config.c:1601
+#: src/rc_config.c:1642
 #, c-format
 msgid "Invalid sky model index %d in config, resetting to default\n"
 msgstr ""
 "Μη έγκυρος δείκτης μοντέλου ουρανού %d στις ρυθμίσεις, επαναφορά στην "
 "προεπιλογή\n"
 
-#: src/rc_config.c:1607
+#: src/rc_config.c:1648
 #, c-format
 msgid "Invalid earth model index %d in config, resetting to default\n"
 msgstr ""
 "Μη έγκυρος δείκτης μοντέλου γης %d στις ρυθμίσεις, επαναφορά στην "
 "προεπιλογή\n"
 
-#: src/rc_config.c:1613
+#: src/rc_config.c:1654
 #, c-format
 msgid "Invalid interp method %d in config, resetting to default\n"
 msgstr ""
 "Μη έγκυρη μέθοδος παρεμβολής %d στις ρυθμίσεις, επαναφορά στην προεπιλογή\n"
 
-#: src/rc_config.c:1621
+#: src/rc_config.c:1662
 #, c-format
 msgid "Invalid flow visualization mode %d in config, resetting to default\n"
 msgstr ""
 "Μη έγκυρη λειτουργία απεικόνισης ροής %d στη διαμόρφωση, επαναφορά στην "
 "προεπιλογή\n"
 
-#: src/rc_config.c:1786
+#: src/rc_config.c:1827
 #, c-format
 msgid "batch mode: skipping configuration save\n"
 msgstr "λειτουργία δέσμης: παράλειψη αποθήκευσης ρυθμίσεων\n"
 
-#: src/rc_config.c:1808
+#: src/rc_config.c:1849
 #, c-format
 msgid "cannot open xnec2c's config file %s: %s\n"
 msgstr "αδυναμία ανοίγματος αρχείου ρυθμίσεων xnec2c %s: %s\n"
@@ -7692,7 +7529,7 @@ msgstr "Γενικά"
 msgid "Color"
 msgstr "Χρώμα"
 
-#: src/settings/render_settings_common.c:142 src/sy_overrides.c:1093
+#: src/settings/render_settings_common.c:142 src/sy_overrides.c:1140
 #, c-format
 msgid "failed to load glade: %s\n"
 msgstr "αποτυχία φόρτωσης glade: %s\n"
@@ -7737,17 +7574,7 @@ msgstr "ελήφθη σήμα ματαίωσης, έξοδος\n"
 msgid "termination request received, exiting\n"
 msgstr "ελήφθη αίτημα τερματισμού, έξοδος\n"
 
-#: src/signal_handler.c:55
-#, c-format
-msgid "not forked, ignoring SIGCHLD from pid %d\n"
-msgstr "χωρίς διακλάδωση, αγνόηση SIGCHLD από pid %d\n"
-
-#: src/signal_handler.c:63
-#, c-format
-msgid "child process pid %d exited\n"
-msgstr "η θυγατρική διεργασία pid %d τερματίστηκε\n"
-
-#: src/signal_handler.c:72
+#: src/signal_handler.c:49
 #, c-format
 msgid "default exit with signal: %d\n"
 msgstr "προεπιλεγμένη έξοδος με σήμα: %d\n"
@@ -7766,118 +7593,118 @@ msgstr "Χωρίς σύγκλιση"
 msgid "(further errors suppressed)\n"
 msgstr "(περαιτέρω σφάλματα αποσιωπώνται)\n"
 
-#: src/sy_expr.c:583
+#: src/sy_expr.c:601
 msgid "Expression syntax error: unexpected character"
 msgstr "Συντακτικό σφάλμα έκφρασης: μη αναμενόμενος χαρακτήρας"
 
-#: src/sy_expr.c:720
+#: src/sy_expr.c:738
 msgid "Expression parsing error: unexpected token"
 msgstr "Σφάλμα ανάλυσης έκφρασης: μη αναμενόμενο σύμβολο"
 
-#: src/sy_expr.c:732
+#: src/sy_expr.c:750
 msgid "Expression error: mismatched parentheses"
 msgstr "Σφάλμα έκφρασης: αναντίστοιχες παρενθέσεις"
 
-#: src/sy_expr.c:814
+#: src/sy_expr.c:832
 #, c-format
 msgid "Undefined symbol: %s"
 msgstr "Αόριστο σύμβολο: %s"
 
-#: src/sy_expr.c:839 src/sy_expr.c:849
+#: src/sy_expr.c:857 src/sy_expr.c:867
 msgid "Expression error: missing operand"
 msgstr "Σφάλμα έκφρασης: λείπει τελεσταίος"
 
-#: src/sy_expr.c:861
+#: src/sy_expr.c:879
 msgid "Unknown operator"
 msgstr "Άγνωστος τελεστής"
 
-#: src/sy_expr.c:873
+#: src/sy_expr.c:891
 msgid "Division by zero"
 msgstr "Διαίρεση με μηδέν"
 
-#: src/sy_expr.c:896
+#: src/sy_expr.c:914
 #, c-format
 msgid "Unknown function: %s"
 msgstr "Άγνωστη συνάρτηση: %s"
 
-#: src/sy_expr.c:908 src/sy_expr.c:926 src/sy_expr.c:936
+#: src/sy_expr.c:926 src/sy_expr.c:944 src/sy_expr.c:954
 msgid "Function error: missing argument"
 msgstr "Σφάλμα συνάρτησης: λείπει όρισμα"
 
-#: src/sy_expr.c:953
+#: src/sy_expr.c:971
 msgid "Function error: invalid arity"
 msgstr "Σφάλμα συνάρτησης: άκυρη αριθμητικότητα"
 
-#: src/sy_expr.c:967
+#: src/sy_expr.c:985
 msgid "Expression error: unexpected token type in RPN"
 msgstr "Σφάλμα έκφρασης: μη αναμενόμενος τύπος συμβόλου σε RPN"
 
-#: src/sy_expr.c:975
+#: src/sy_expr.c:993
 msgid "Expression error: invalid result"
 msgstr "Σφάλμα έκφρασης: άκυρο αποτέλεσμα"
 
-#: src/sy_expr.c:1123
+#: src/sy_expr.c:1141
 msgid "Invalid arguments to sy_evaluate"
 msgstr "Άκυρα ορίσματα για sy_evaluate"
 
-#: src/sy_expr.c:1246
+#: src/sy_expr.c:1264
 #, c-format
 msgid "malformed line (no colon): %s"
 msgstr "κακοσχηματισμένη γραμμή (χωρίς άνω-κάτω τελεία): %s"
 
-#: src/sy_expr.c:1336
+#: src/sy_expr.c:1354
 #, c-format
 msgid "Loaded %d symbol overrides from %s\n"
 msgstr "Φορτώθηκαν %d παρακάμψεις συμβόλων από %s\n"
 
-#: src/sy_expr.c:1453
+#: src/sy_expr.c:1471
 #, c-format
 msgid "cannot open %s for writing: %s\n"
 msgstr "αδυναμία ανοίγματος %s για εγγραφή: %s\n"
 
-#: src/sy_expr.c:1475
+#: src/sy_expr.c:1493
 #, c-format
 msgid "Saved %d symbol overrides to %s\n"
 msgstr "Αποθηκεύθηκαν %d παρακάμψεις συμβόλων σε %s\n"
 
-#: src/sy_overrides.c:772
+#: src/sy_overrides.c:819
 msgid "Symbol"
 msgstr "Σύμβολο"
 
-#: src/sy_overrides.c:772
+#: src/sy_overrides.c:819
 msgid "Override"
 msgstr "Παράκαμψη"
 
-#: src/sy_overrides.c:772
+#: src/sy_overrides.c:819
 msgid "Opt"
 msgstr "Βελτ."
 
-#: src/sy_overrides.c:772
+#: src/sy_overrides.c:819
 msgid "Min"
 msgstr "Ελάχ."
 
-#: src/sy_overrides.c:772
+#: src/sy_overrides.c:819
 msgid "Max"
 msgstr "Μέγ."
 
-#: src/sy_overrides.c:772
+#: src/sy_overrides.c:819
 msgid "Expression"
 msgstr "Έκφραση"
 
-#: src/sy_overrides.c:1107
+#: src/sy_overrides.c:1154
 #, c-format
 msgid "failed to get widgets from glade\n"
 msgstr "αποτυχία λήψης widgets από glade\n"
 
-#: src/sy_overrides.c:1223
+#: src/sy_overrides.c:1272
 msgid "Input Symbols"
 msgstr "Σύμβολα εισόδου"
 
-#: src/sy_overrides.c:1240
+#: src/sy_overrides.c:1289
 msgid "Calculated Symbols"
 msgstr "Υπολογιζόμενα σύμβολα"
 
-#: src/sy_overrides.c:1486
+#: src/sy_overrides.c:1534
 msgid ""
 "Controls whether this parameter overrides the NEC model value.\n"
 "Uncheck Opt to control independently."
@@ -7920,7 +7747,7 @@ msgstr "το θέμα '%s' δεν βρέθηκε, χρήση παλαιού\n"
 msgid "width '%s' invalid, keeping current value\n"
 msgstr "το πλάτος '%s' δεν είναι έγκυρο, διατήρηση τρέχουσας τιμής\n"
 
-#: src/utils.c:261 src/utils.c:266
+#: src/utils.c:300 src/utils.c:305
 #, c-format
 msgid ""
 "\n"
@@ -7933,39 +7760,34 @@ msgstr ""
 "%s\n"
 "\n"
 
-#: src/utils.c:411 src/utils.c:413
+#: src/utils.c:452 src/utils.c:454
 #, c-format
 msgid "Stop during freq loop, deadlock prevented: %s\n"
 msgstr "Διακοπή κατά τον βρόχο συχνότητας, αποτράπηκε αδιέξοδο: %s\n"
 
-#: src/utils.c:639
+#: src/utils.c:744
 #, c-format
 msgid "applying an OpenMP budget of %d threads\n"
 msgstr "εφαρμογή προϋπολογισμού OpenMP %d νημάτων\n"
 
-#: src/utils.c:654
+#: src/utils.c:759
 #, c-format
 msgid "%s[%d]: %f seconds\n"
 msgstr "%s[%d]: %f δευτερόλεπτα\n"
 
-#: src/utils.c:679
-#, c-format
-msgid "xnec2c[%d]: %s: Failed to open file: %s\n"
-msgstr "xnec2c[%d]: %s: Αποτυχία ανοίγματος αρχείου: %s\n"
-
-#: src/utils.c:1045
+#: src/utils.c:1224
 #, c-format
 msgid "  Backtrace:\n"
 msgstr "  Ίχνος κλήσεων:\n"
 
 # xnec2c-exempt: symbol
-#: src/utils.c:1047
+#: src/utils.c:1226
 #, c-format
 msgid "    %d. %s\n"
 msgstr ""
 
 # xnec2c-exempt: symbol
-#: src/utils.c:1074
+#: src/utils.c:1253
 #, c-format
 msgid "%s:\n"
 msgstr ""
@@ -8041,12 +7863,12 @@ msgstr ""
 msgid "Ground_Parameters():Error in ground parameters"
 msgstr "Ground_Parameters():Σφάλμα στις παραμέτρους γείωσης"
 
-#: src/xnec2c.c:746
+#: src/xnec2c.c:793
 #, c-format
 msgid "%.6f MHz: %f seconds. (%s)\n"
 msgstr "%.6f MHz: %f δευτερόλεπτα. (%s)\n"
 
-#: src/xnec2c.c:1077
+#: src/xnec2c.c:1124
 #, c-format
 msgid ""
 "step %d raced: dispatched %.6f MHz, current %.6f MHz; will recalculate\n"
@@ -8054,108 +7876,108 @@ msgstr ""
 "βήμα %d υπερκαλύφθηκε: αποστολή %.6f MHz, τρέχουσα %.6f MHz; θα "
 "επανυπολογιστεί\n"
 
-#: src/xnec2c.c:1205
+#: src/xnec2c.c:1283
 #, c-format
 msgid "child %d has invalid pipe fd during forked collect\n"
 msgstr ""
 "Η θυγατρική διεργασία %d έχει άκυρο pipe fd κατά τη συλλογή διακλάδωσης\n"
 
-#: src/xnec2c.c:1258
+#: src/xnec2c.c:1331
 #, c-format
 msgid "Failed to read data from forked child\n"
 msgstr "Αποτυχία ανάγνωσης δεδομένων από διακλαδωμένη θυγατρική διεργασία\n"
 
-#: src/xnec2c.c:1532
+#: src/xnec2c.c:1600
 #, c-format
 msgid "nearest step %g MHz differs from requested %g MHz\n"
 msgstr "το πλησιέστερο βήμα %g MHz διαφέρει από το ζητούμενο %g MHz\n"
 
-#: src/xnec2c.c:1536
+#: src/xnec2c.c:1604
 #, c-format
 msgid "post-sweep frequency set to %.4f MHz (VSWR %.2f)\n"
 msgstr "η συχνότητα μετά τη σάρωση ορίστηκε σε %.4f MHz (VSWR %.2f)\n"
 
-#: src/xnec2c.c:1574
+#: src/xnec2c.c:1642
 #, c-format
 msgid "Frequency loop elapsed time: %f seconds. (%s)\n"
 msgstr "Χρόνος εκτέλεσης βρόχου συχνότητας: %f δευτερόλεπτα. (%s)\n"
 
-#: src/xnec2c.c:1619
+#: src/xnec2c.c:1687
 #, c-format
 msgid "batch canvas %d drew no frame at %dx%d\n"
 msgstr "Ο καμβάς δέσμης %d δεν σχεδίασε καρέ στις %dx%d\n"
 
-#: src/xnec2c.c:1748
+#: src/xnec2c.c:1816
 #, c-format
 msgid "radiation pattern PNG capture: no computed step for %s\n"
 msgstr "λήψη PNG διαγράμματος ακτινοβολίας: δεν υπολογίστηκε βήμα για %s\n"
 
-#: src/xnec2c.c:1819
+#: src/xnec2c.c:1887
 #, c-format
 msgid "radiation pattern PNG capture failed for %s\n"
 msgstr "αποτυχία λήψης PNG διαγράμματος ακτινοβολίας για %s\n"
 
-#: src/xnec2c.c:1825
+#: src/xnec2c.c:1893
 #, c-format
 msgid "radiation pattern PNG save failed for %s: %s\n"
 msgstr "αποτυχία αποθήκευσης PNG διαγράμματος ακτινοβολίας για %s: %s\n"
 
-#: src/xnec2c.c:1830
+#: src/xnec2c.c:1898
 #, c-format
 msgid "wrote radiation pattern PNG: %s\n"
 msgstr "εγγράφηκε PNG διαγράμματος ακτινοβολίας: %s\n"
 
-#: src/xnec2c.c:1867
+#: src/xnec2c.c:1935
 #, c-format
 msgid "multiple radiation pattern PNG formats require a .png filename: %s\n"
 msgstr ""
 "πολλαπλές μορφές PNG διαγράμματος ακτινοβολίας απαιτούν όνομα αρχείου .png: "
 "%s\n"
 
-#: src/xnec2c.c:1924
+#: src/xnec2c.c:1992
 #, c-format
 msgid "--%s capture failed for %s\n"
 msgstr "--%s: αποτυχία λήψης για %s\n"
 
-#: src/xnec2c.c:1928
+#: src/xnec2c.c:1996
 #, c-format
 msgid "--%s save failed for %s: %s\n"
 msgstr "--%s: αποτυχία αποθήκευσης για %s: %s\n"
 
-#: src/xnec2c.c:1933
+#: src/xnec2c.c:2001
 #, c-format
 msgid "--%s wrote %s\n"
 msgstr "--%s: εγγράφηκε το %s\n"
 
-#: src/xnec2c.c:1974
+#: src/xnec2c.c:2042
 #, c-format
 msgid "--write-rdpat-png requires --batch\n"
 msgstr "το --write-rdpat-png απαιτεί --batch\n"
 
-#: src/xnec2c.c:1983
+#: src/xnec2c.c:2051
 #, c-format
 msgid "--%s requires --batch\n"
 msgstr "--%s απαιτεί --batch\n"
 
-#: src/xnec2c.c:2063
+#: src/xnec2c.c:2131
 #, c-format
 msgid "sweep runs %d workers of %d threads each\n"
 msgstr "η σάρωση εκτελεί %d εργάτες με %d νήματα ο καθένας\n"
 
-#: src/xnec2c.c:2355
+#: src/xnec2c.c:2425
 #, c-format
 msgid "failed to start Frequency_Loop_Thread\n"
 msgstr "αποτυχία εκκίνησης Frequency_Loop_Thread\n"
 
-#: src/xnec2c.c:2534
+#: src/xnec2c.c:2605
 msgid "Frequency Sweep"
 msgstr "Σάρωση συχνότητας"
 
-#: src/xnec2c.c:2535
+#: src/xnec2c.c:2606
 msgid "Recalculate the frequency sweep?"
 msgstr "Θέλετε να γίνει επανυπολογισμός της σάρωσης συχνότητας;"
 
-#: src/xnec2c.c:2536
+#: src/xnec2c.c:2607
 #, c-format
 msgid ""
 "The sweep is calculated in full.  Running it again discards every calculated "

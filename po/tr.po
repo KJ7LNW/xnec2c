@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xnec2c 4.4.18\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 13:19-0800\n"
+"POT-Creation-Date: 2026-12-07 10:57-0800\n"
 "PO-Revision-Date: 2025-12-27 16:01-0800\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 # xnec2c-exempt: name
-#: files/xnec2c.desktop.in:3 resources/xnec2c.glade:1784
+#: files/xnec2c.desktop.in:3 resources/xnec2c.glade:1746
 msgid "xnec2c"
 msgstr ""
 
@@ -59,16 +59,16 @@ msgstr "Sol El"
 msgid "Animated"
 msgstr "Animasyonlu"
 
-#: resources/animate.glade:114 resources/xnec2c.glade:11119
+#: resources/animate.glade:114 resources/xnec2c.glade:11114
 msgid "_Reference Phase"
 msgstr "_Referans Fazı"
 
-#: resources/animate.glade:125 resources/xnec2c.glade:11130
+#: resources/animate.glade:125 resources/xnec2c.glade:11125
 msgid "_LIC Texture"
 msgstr "_LIC Dokusu"
 
-#: resources/animate.glade:136 resources/xnec2c.glade:11141
-#: resources/xnec2c.glade:12333
+#: resources/animate.glade:136 resources/xnec2c.glade:11136
+#: resources/xnec2c.glade:12395
 msgid "_Wireframe"
 msgstr "_Tel Kafes"
 
@@ -77,11 +77,11 @@ msgstr "_Tel Kafes"
 msgid "Static"
 msgstr "Statik"
 
-#: resources/animate.glade:161 resources/xnec2c.glade:11166
+#: resources/animate.glade:161 resources/xnec2c.glade:11161
 msgid "Polarization _Axis"
 msgstr "Polarizasyon _Ekseni"
 
-#: resources/animate.glade:172 resources/xnec2c.glade:11177
+#: resources/animate.glade:172 resources/xnec2c.glade:11172
 msgid "Peak _Magnitude"
 msgstr "Tepe _Genliği"
 
@@ -146,7 +146,7 @@ msgid "Show the bare structure geometry with no quantity coloring."
 msgstr ""
 "Hiçbir büyüklük renklendirmesi olmadan yalın yapı geometrisini gösterir."
 
-#: resources/animate.glade:498 resources/xnec2c.glade:11284
+#: resources/animate.glade:498 resources/xnec2c.glade:11279
 msgid "Currents"
 msgstr "Akımlar"
 
@@ -154,7 +154,7 @@ msgstr "Akımlar"
 msgid "Animate current magnitude and direction along the wires."
 msgstr "Teller boyunca akım büyüklüğünü ve yönünü canlandırın."
 
-#: resources/animate.glade:515 resources/xnec2c.glade:11299
+#: resources/animate.glade:515 resources/xnec2c.glade:11294
 msgid "Charges"
 msgstr "Yükler"
 
@@ -303,7 +303,7 @@ msgid "Off"
 msgstr "Kapalı"
 
 # xnec2c-exempt: symbol
-#: resources/settings/cairo_settings.glade:84 resources/xnec2c.glade:3690
+#: resources/settings/cairo_settings.glade:84 resources/xnec2c.glade:3652
 msgid "8"
 msgstr ""
 
@@ -534,8 +534,8 @@ msgstr ""
 "renge kırpılır."
 
 # xnec2c-exempt: notation
-#: resources/settings/color_settings.glade:285 resources/xnec2c.glade:11757
-#: resources/xnec2c.glade:13114
+#: resources/settings/color_settings.glade:285 resources/xnec2c.glade:11819
+#: resources/xnec2c.glade:13176
 msgid "dB"
 msgstr ""
 
@@ -833,7 +833,7 @@ msgid "Radiation Pattern"
 msgstr "Örüntü"
 
 #: resources/settings/opengl_settings.glade:289
-#: resources/settings/opengl_settings.glade:363 resources/xnec2c.glade:7384
+#: resources/settings/opengl_settings.glade:363 resources/xnec2c.glade:7379
 msgid "Surface"
 msgstr "Yüzey"
 
@@ -903,7 +903,7 @@ msgid "Rendering Settings"
 msgstr "İşleme Ayarları"
 
 #: resources/settings/render_settings.glade:282
-#: resources/sy_overrides.glade:744 src/opt_ui_formula.c:747
+#: resources/sy_overrides.glade:744 src/opt_ui_formula.c:796
 msgid "_Close"
 msgstr "_Kapat"
 
@@ -911,8 +911,8 @@ msgstr "_Kapat"
 msgid "Symbol Overrides"
 msgstr "Sembol Geçersiz Kılmaları"
 
-#: resources/sy_overrides.glade:82 src/opt_ui_session.c:132
-#: src/opt_ui_session.c:165 src/opt_ui_session.c:195 src/opt_ui_session.c:296
+#: resources/sy_overrides.glade:82 src/opt_ui_session.c:137
+#: src/opt_ui_session.c:170 src/opt_ui_session.c:200 src/opt_ui_session.c:301
 msgid "Optimization"
 msgstr "Optimizasyon"
 
@@ -1009,11 +1009,11 @@ msgid "Automatically apply changes and reload model after 300ms delay"
 msgstr ""
 "Değişiklikleri otomatik uygula ve 300ms gecikmeden sonra modeli yeniden yükle"
 
-#: resources/sy_overrides.glade:714 src/geom_edit.c:2848
+#: resources/sy_overrides.glade:714 src/geom_edit.c:3496
 msgid "_Apply"
 msgstr "_Uygula"
 
-#: resources/sy_overrides.glade:729 src/geom_edit.c:2847
+#: resources/sy_overrides.glade:729 src/geom_edit.c:3495
 msgid "_Cancel"
 msgstr "_İptal"
 
@@ -1064,22 +1064,22 @@ msgstr "çevirmen-katkıları"
 msgid "Arc Element (GA card)"
 msgstr "Yay Elemanı (GA kartı)"
 
-#: resources/xnec2c.glade:134 resources/xnec2c.glade:1169
-#: resources/xnec2c.glade:3596 resources/xnec2c.glade:14831 src/cmnd_edit.c:489
+#: resources/xnec2c.glade:134 resources/xnec2c.glade:1131
+#: resources/xnec2c.glade:3558 resources/xnec2c.glade:14893 src/cmnd_edit.c:579
 msgid "Tag Number"
 msgstr "Etiket Numarası"
 
-#: resources/xnec2c.glade:147 resources/xnec2c.glade:14926
+#: resources/xnec2c.glade:147 resources/xnec2c.glade:14988
 msgid "No. Segments"
 msgstr "Segment Sayısı"
 
-#: resources/xnec2c.glade:160 resources/xnec2c.glade:3622
-#: resources/xnec2c.glade:15022
+#: resources/xnec2c.glade:160 resources/xnec2c.glade:3584
+#: resources/xnec2c.glade:15084
 msgid "Segs % lambda"
 msgstr "Segment % lambda"
 
-#: resources/xnec2c.glade:173 resources/xnec2c.glade:3635
-#: resources/xnec2c.glade:15118
+#: resources/xnec2c.glade:173 resources/xnec2c.glade:3597
+#: resources/xnec2c.glade:15180
 msgid "Wire Diameter"
 msgstr "Tel Çapı"
 
@@ -1095,8 +1095,8 @@ msgstr "Uç 1 Açısı"
 msgid "End 2 Angle"
 msgstr "Uç 2 Açısı"
 
-#: resources/xnec2c.glade:300 resources/xnec2c.glade:3832
-#: resources/xnec2c.glade:15183 src/cmnd_edit.c:2025
+#: resources/xnec2c.glade:300 resources/xnec2c.glade:3794
+#: resources/xnec2c.glade:15245 src/cmnd_edit.c:2393
 msgid "Conductivity S/m"
 msgstr "İletkenlik S/m"
 
@@ -1105,16 +1105,16 @@ msgid "Wire Arc Data"
 msgstr "Tel Yay Verileri"
 
 #: resources/xnec2c.glade:460 resources/xnec2c.glade:696
-#: resources/xnec2c.glade:1496 resources/xnec2c.glade:1719
-#: resources/xnec2c.glade:2177 resources/xnec2c.glade:2369
-#: resources/xnec2c.glade:2680 resources/xnec2c.glade:3366
-#: resources/xnec2c.glade:4166 resources/xnec2c.glade:4365
-#: resources/xnec2c.glade:4526 resources/xnec2c.glade:5058
-#: resources/xnec2c.glade:5694 resources/xnec2c.glade:7138
-#: resources/xnec2c.glade:8045 resources/xnec2c.glade:9051
-#: resources/xnec2c.glade:9331 resources/xnec2c.glade:13524
-#: resources/xnec2c.glade:14037 resources/xnec2c.glade:14636
-#: resources/xnec2c.glade:15472 resources/xnec2c.glade:15672
+#: resources/xnec2c.glade:1458 resources/xnec2c.glade:1681
+#: resources/xnec2c.glade:2139 resources/xnec2c.glade:2331
+#: resources/xnec2c.glade:2642 resources/xnec2c.glade:3328
+#: resources/xnec2c.glade:4128 resources/xnec2c.glade:4327
+#: resources/xnec2c.glade:4488 resources/xnec2c.glade:5020
+#: resources/xnec2c.glade:5656 resources/xnec2c.glade:7133
+#: resources/xnec2c.glade:8040 resources/xnec2c.glade:9046
+#: resources/xnec2c.glade:9326 resources/xnec2c.glade:13586
+#: resources/xnec2c.glade:14099 resources/xnec2c.glade:14698
+#: resources/xnec2c.glade:15534 resources/xnec2c.glade:15734
 msgid "Delete Card"
 msgstr "Kartı Sil"
 
@@ -1122,7 +1122,7 @@ msgstr "Kartı Sil"
 msgid "Cylindrical Structure (GR card)"
 msgstr "Silindirik Yapı (GR kartı)"
 
-#: resources/xnec2c.glade:568 resources/xnec2c.glade:9231
+#: resources/xnec2c.glade:568 resources/xnec2c.glade:9226
 msgid "Tag Number Increment"
 msgstr "Etiket Numarası Artışı"
 
@@ -1138,633 +1138,642 @@ msgstr "Silindirik Yapı"
 msgid "Xnec2c Error"
 msgstr "Xnec2c Hatası"
 
-#: resources/xnec2c.glade:869
+#: resources/xnec2c.glade:833
 msgid "Error"
 msgstr "Hata"
 
-#: resources/xnec2c.glade:948
+#: resources/xnec2c.glade:910
 msgid "Excitation Command (EX Card)"
 msgstr "Uyarım Komutu (EX Kartı)"
 
-#: resources/xnec2c.glade:974
+#: resources/xnec2c.glade:936
 msgid "Incident LH Wave"
 msgstr "Gelen Sol El Dalgası"
 
-#: resources/xnec2c.glade:990
+#: resources/xnec2c.glade:952
 msgid "Incident Linear Wave "
 msgstr "Gelen Doğrusal Dalga "
 
-#: resources/xnec2c.glade:1006
+#: resources/xnec2c.glade:968
 msgid "Current Source"
 msgstr "Akım Kaynağı"
 
-#: resources/xnec2c.glade:1022
+#: resources/xnec2c.glade:984
 msgid "Incident RH Wave"
 msgstr "Gelen Sağ El Dalgası"
 
-#: resources/xnec2c.glade:1038
+#: resources/xnec2c.glade:1000
 msgid "Current Slope Discontinuity"
 msgstr "Akım Eğimi Süreksizliği"
 
-#: resources/xnec2c.glade:1054
+#: resources/xnec2c.glade:1016
 msgid "Voltage Source"
 msgstr "Gerilim Kaynağı"
 
-#: resources/xnec2c.glade:1076
+#: resources/xnec2c.glade:1038
 msgid "Excitation Type"
 msgstr "Uyarım Türü"
 
-#: resources/xnec2c.glade:1101
+#: resources/xnec2c.glade:1063
 msgid "Maximum Admittance Matrix Asymmetry"
 msgstr "Maksimum Admitans Matrisi Asimetrisi"
 
-#: resources/xnec2c.glade:1117
+#: resources/xnec2c.glade:1079
 msgid "Impedance of Source Segment"
 msgstr "Kaynak Segmenti Empedansı"
 
-#: resources/xnec2c.glade:1139
+#: resources/xnec2c.glade:1101
 msgid "Print Control"
 msgstr "Yazdırma Kontrolü"
 
-#: resources/xnec2c.glade:1182 src/cmnd_edit.c:490
+#: resources/xnec2c.glade:1144 src/cmnd_edit.c:580
 msgid "Segment Number"
 msgstr "Segment Numarası"
 
-#: resources/xnec2c.glade:1231
+#: resources/xnec2c.glade:1193
 msgid "Voltage - Real Part"
 msgstr "Gerilim - Gerçel Kısım"
 
-#: resources/xnec2c.glade:1244
+#: resources/xnec2c.glade:1206
 msgid "Voltage - Imaginary Part"
 msgstr "Gerilim - Sanal Kısım"
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:1257
+#: resources/xnec2c.glade:1219
 msgid "Eta"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:1327
+#: resources/xnec2c.glade:1289
 msgid "Theta"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:1340
+#: resources/xnec2c.glade:1302
 msgid "Phi"
 msgstr ""
 
-#: resources/xnec2c.glade:1353
+#: resources/xnec2c.glade:1315
 msgid "Ratio"
 msgstr "Oran"
 
-#: resources/xnec2c.glade:1434
+#: resources/xnec2c.glade:1396
 msgid "Excitation Parameters"
 msgstr "Uyarım Parametreleri"
 
-#: resources/xnec2c.glade:1561
+#: resources/xnec2c.glade:1523
 msgid "Execute Command (XQ Card)"
 msgstr "Çalıştırma Komutu (XQ Kartı)"
 
-#: resources/xnec2c.glade:1588
+#: resources/xnec2c.glade:1550
 msgid "No Pattern Cuts"
 msgstr "Örüntü Kesiti Yok"
 
-#: resources/xnec2c.glade:1604
+#: resources/xnec2c.glade:1566
 msgid "Pattern in XZ Plane"
 msgstr "XZ Düzleminde Örüntü"
 
-#: resources/xnec2c.glade:1620
+#: resources/xnec2c.glade:1582
 msgid "Pattern in YZ Plane"
 msgstr "YZ Düzleminde Örüntü"
 
-#: resources/xnec2c.glade:1636
+#: resources/xnec2c.glade:1598
 msgid "Both XZ/YZ Patterns"
 msgstr "Her İki XZ/YZ Örüntüsü"
 
-#: resources/xnec2c.glade:1658
+#: resources/xnec2c.glade:1620
 msgid "Execute Command"
 msgstr "Çalıştırma Komutu"
 
-#: resources/xnec2c.glade:1889
+#: resources/xnec2c.glade:1851
 msgid "Frequency Command (FR Card)"
 msgstr "Frekans Komutu (FR Kartı)"
 
-#: resources/xnec2c.glade:1914
+#: resources/xnec2c.glade:1876
 msgid "Additive Stepping"
 msgstr "Toplamalı Adımlama"
 
-#: resources/xnec2c.glade:1931
+#: resources/xnec2c.glade:1893
 msgid "Multiplicative Stepping"
 msgstr "Çarpmalı Adımlama"
 
-#: resources/xnec2c.glade:1954
+#: resources/xnec2c.glade:1916
 msgid "Frequency Stepping"
 msgstr "Frekans Adımlaması"
 
-#: resources/xnec2c.glade:1984
+#: resources/xnec2c.glade:1946
 msgid "No. Frequency Points"
 msgstr "Frekans Noktası Sayısı"
 
-#: resources/xnec2c.glade:2015
+#: resources/xnec2c.glade:1977
 msgid "Start Frequency (MHz)"
 msgstr "Başlangıç Frekansı (MHz)"
 
-#: resources/xnec2c.glade:2047
+#: resources/xnec2c.glade:2009
 msgid "Frequency Step (MHz)"
 msgstr "Frekans Adımı (MHz)"
 
-#: resources/xnec2c.glade:2080
+#: resources/xnec2c.glade:2042
 msgid "End Frequency (MHz)"
 msgstr "Bitiş Frekansı (MHz)"
 
-#: resources/xnec2c.glade:2116
+#: resources/xnec2c.glade:2078
 msgid "Frequency Stepping Parameters"
 msgstr "Frekans Adımlama Parametreleri"
 
-#: resources/xnec2c.glade:2242
+#: resources/xnec2c.glade:2204
 msgid "Geometry End (GE Card)"
 msgstr "Geometri Sonu (GE Kartı)"
 
-#: resources/xnec2c.glade:2267
+#: resources/xnec2c.glade:2229
 msgid "No Ground, Free Space condition"
 msgstr "Toprak Yok, Serbest Uzay koşulu"
 
-#: resources/xnec2c.glade:2284
+#: resources/xnec2c.glade:2246
 msgid "Ground present, Structure reflection"
 msgstr "Toprak mevcut, Yapı yansıması"
 
-#: resources/xnec2c.glade:2301
+#: resources/xnec2c.glade:2263
 msgid "Ground present, no Structure reflection"
 msgstr "Toprak mevcut, Yapı yansıması yok"
 
-#: resources/xnec2c.glade:2324
+#: resources/xnec2c.glade:2286
 msgid "Ground Plane type"
 msgstr "Toprak Düzlemi türü"
 
-#: resources/xnec2c.glade:2458
+#: resources/xnec2c.glade:2420
 msgid "Ground Parameters (GD Card)"
 msgstr "Toprak Parametreleri (GD Kartı)"
 
-#: resources/xnec2c.glade:2487 resources/xnec2c.glade:2956
-#: resources/xnec2c.glade:3042
+#: resources/xnec2c.glade:2449 resources/xnec2c.glade:2918
+#: resources/xnec2c.glade:3004
 msgid "Relative Dielectric Const."
 msgstr "Bağıl Dielektrik Sabiti"
 
-#: resources/xnec2c.glade:2519 resources/xnec2c.glade:3075
+#: resources/xnec2c.glade:2481 resources/xnec2c.glade:3037
 msgid "Distance to 2nd Medium"
 msgstr "2. Ortama Mesafe"
 
-#: resources/xnec2c.glade:2551 resources/xnec2c.glade:2988
-#: resources/xnec2c.glade:3107
+#: resources/xnec2c.glade:2513 resources/xnec2c.glade:2950
+#: resources/xnec2c.glade:3069
 msgid "Ground Conductivity S/m"
 msgstr "Toprak İletkenliği S/m"
 
-#: resources/xnec2c.glade:2583 resources/xnec2c.glade:3139
+#: resources/xnec2c.glade:2545 resources/xnec2c.glade:3101
 msgid "Dist. below 1st Medium"
 msgstr "1. Ortamın Altındaki Mesafe"
 
-#: resources/xnec2c.glade:2619 resources/xnec2c.glade:3175
+#: resources/xnec2c.glade:2581 resources/xnec2c.glade:3137
 msgid "2nd Medium Parameters"
 msgstr "2. Ortam Parametreleri"
 
-#: resources/xnec2c.glade:2800
+#: resources/xnec2c.glade:2762
 msgid "Ground Parameters (GN & GD Cards)"
 msgstr "Toprak Parametreleri (GN ve GD Kartları)"
 
-#: resources/xnec2c.glade:2827
+#: resources/xnec2c.glade:2789
 msgid "Perfect Ground"
 msgstr "Mükemmel Toprak"
 
 # xnec2c-exempt: name
-#: resources/xnec2c.glade:2843
+#: resources/xnec2c.glade:2805
 msgid "Sommerfeld/Norton"
 msgstr ""
 
-#: resources/xnec2c.glade:2859
+#: resources/xnec2c.glade:2821
 msgid "Radial Ground Screen"
 msgstr "Radyal Toprak Perdesi"
 
-#: resources/xnec2c.glade:2874
+#: resources/xnec2c.glade:2836
 msgid "Reflection Coeff. Approx"
 msgstr "Yansıma Katsayısı Yaklaşımı"
 
-#: resources/xnec2c.glade:2890
+#: resources/xnec2c.glade:2852
 msgid "Nullify Previous Params"
 msgstr "Önceki Parametreleri Sıfırla"
 
-#: resources/xnec2c.glade:2906
+#: resources/xnec2c.glade:2868
 msgid "Second Medium (Cliff)"
 msgstr "İkinci Ortam (Uçurum)"
 
-#: resources/xnec2c.glade:2927
+#: resources/xnec2c.glade:2889
 msgid "Ground Type"
 msgstr "Toprak Türü"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:3055
+#: resources/xnec2c.glade:3017
 msgid "0.00000"
 msgstr ""
 
-#: resources/xnec2c.glade:3206
+#: resources/xnec2c.glade:3168
 msgid "Number of Radials"
 msgstr "Radyal Sayısı"
 
-#: resources/xnec2c.glade:3219
+#: resources/xnec2c.glade:3181
 msgid "Radial Screen Radius"
 msgstr "Radyal Perde Yarıçapı"
 
-#: resources/xnec2c.glade:3269
+#: resources/xnec2c.glade:3231
 msgid "Radial Wire Diameter"
 msgstr "Radyal Tel Çapı"
 
-#: resources/xnec2c.glade:3305
+#: resources/xnec2c.glade:3267
 msgid "Radial Screen Parameters"
 msgstr "Radyal Perde Parametreleri"
 
-#: resources/xnec2c.glade:3505
+#: resources/xnec2c.glade:3467
 msgid "Helical Element (GA card)"
 msgstr "Helisel Eleman (GA kartı)"
 
-#: resources/xnec2c.glade:3530
+#: resources/xnec2c.glade:3492
 msgid "Right Hand Helix"
 msgstr "Sağ El Heliksi"
 
-#: resources/xnec2c.glade:3546
+#: resources/xnec2c.glade:3508
 msgid "Left Hand Helix"
 msgstr "Sol El Heliksi"
 
-#: resources/xnec2c.glade:3562
+#: resources/xnec2c.glade:3524
 msgid "Right Hand Spiral"
 msgstr "Sağ El Spirali"
 
-#: resources/xnec2c.glade:3578
+#: resources/xnec2c.glade:3540
 msgid "Left Hand Spiral"
 msgstr "Sol El Spirali"
 
-#: resources/xnec2c.glade:3609
+#: resources/xnec2c.glade:3571
 msgid "Segments/Turn"
 msgstr "Segment/Sarım"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:3648
+#: resources/xnec2c.glade:3610
 msgid "0.0100"
 msgstr ""
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:3669
+#: resources/xnec2c.glade:3631
 msgid "5.00"
 msgstr ""
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:3710 resources/xnec2c.glade:11790
-#: resources/xnec2c.glade:12990
+#: resources/xnec2c.glade:3672 resources/xnec2c.glade:11852
+#: resources/xnec2c.glade:13052
 msgid "1"
 msgstr ""
 
-#: resources/xnec2c.glade:3730
+#: resources/xnec2c.glade:3692
 msgid "Number of Turns"
 msgstr "Sarım Sayısı"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:3743
+#: resources/xnec2c.glade:3705
 msgid "8.0000"
 msgstr ""
 
-#: resources/xnec2c.glade:3764
+#: resources/xnec2c.glade:3726
 msgid "Helix Length (HL)"
 msgstr "Heliks Uzunluğu (HL)"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:3777
+#: resources/xnec2c.glade:3739
 msgid "5.0000"
 msgstr ""
 
-#: resources/xnec2c.glade:3798
+#: resources/xnec2c.glade:3760
 msgid "Turns Spacing"
 msgstr "Sarım Aralığı"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:3811 resources/xnec2c.glade:3923
-#: resources/xnec2c.glade:3976 resources/xnec2c.glade:4029
-#: resources/xnec2c.glade:4077
+#: resources/xnec2c.glade:3773 resources/xnec2c.glade:3885
+#: resources/xnec2c.glade:3938 resources/xnec2c.glade:3991
+#: resources/xnec2c.glade:4039
 msgid "1.0000"
 msgstr ""
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:3845
+#: resources/xnec2c.glade:3807
 msgid "0.0000"
 msgstr ""
 
-#: resources/xnec2c.glade:3865
+#: resources/xnec2c.glade:3827
 msgid "Radius in X (A1)"
 msgstr "X'de Yarıçap (A1)"
 
-#: resources/xnec2c.glade:3878
+#: resources/xnec2c.glade:3840
 msgid "Radius in Y (B1)"
 msgstr "Y'de Yarıçap (B1)"
 
-#: resources/xnec2c.glade:3891
+#: resources/xnec2c.glade:3853
 msgid "Radius in X (A2)"
 msgstr "X'de Yarıçap (A2)"
 
-#: resources/xnec2c.glade:3904
+#: resources/xnec2c.glade:3866
 msgid "Radius in Y (B2)"
 msgstr "Y'de Yarıçap (B2)"
 
-#: resources/xnec2c.glade:4102
+#: resources/xnec2c.glade:4064
 msgid "GH Card"
 msgstr "GH Kartı"
 
-#: resources/xnec2c.glade:4239 resources/xnec2c.glade:15546
+#: resources/xnec2c.glade:4201 resources/xnec2c.glade:15608
 msgid "Interaction Approx Range (KH Card)"
 msgstr "Etkileşim Yaklaşım Aralığı (KH Kartı)"
 
-#: resources/xnec2c.glade:4266
+#: resources/xnec2c.glade:4228
 msgid "Approximation Range (W/lengths)"
 msgstr "Yaklaşım Aralığı (Dalga Boyları)"
 
-#: resources/xnec2c.glade:4304
+#: resources/xnec2c.glade:4266
 msgid "Interaction Approximation Range"
 msgstr "Etkileşim Yaklaşım Aralığı"
 
-#: resources/xnec2c.glade:4430
+#: resources/xnec2c.glade:4392
 msgid "Thin Wire Kernel (EK Card)"
 msgstr "İnce Tel Çekirdeği (EK Kartı)"
 
-#: resources/xnec2c.glade:4448
+#: resources/xnec2c.glade:4410
 msgid "Extended Thin Wire Kernel"
 msgstr "Genişletilmiş İnce Tel Çekirdeği"
 
-#: resources/xnec2c.glade:4465
+#: resources/xnec2c.glade:4427
 msgid "Thin Wire Kernel"
 msgstr "İnce Tel Çekirdeği"
 
-#: resources/xnec2c.glade:4628
+#: resources/xnec2c.glade:4590
 msgid "Loading Command (LD Card)"
 msgstr "Yük Komutu (LD Kartı)"
 
-#: resources/xnec2c.glade:4654
+#: resources/xnec2c.glade:4616
 msgid "Short all Loads (Nulls previous Loading Cards)"
 msgstr "Tüm Yükleri Kısa Devre Yap (Önceki Yük Kartlarını Sıfırlar)"
 
-#: resources/xnec2c.glade:4671
+#: resources/xnec2c.glade:4633
 msgid "Series, Lumped"
 msgstr "Seri, Toplu"
 
-#: resources/xnec2c.glade:4687
+#: resources/xnec2c.glade:4649
 msgid "Parallel, Distributed"
 msgstr "Paralel, Dağıtık"
 
-#: resources/xnec2c.glade:4703
+#: resources/xnec2c.glade:4665
 msgid "Parallel, Lumped"
 msgstr "Paralel, Toplu"
 
-#: resources/xnec2c.glade:4719
+#: resources/xnec2c.glade:4681
 msgid "Resistance & Reactance"
 msgstr "Direnç & Reaktans"
 
-#: resources/xnec2c.glade:4735
+#: resources/xnec2c.glade:4697
 msgid "Series, Distributed"
 msgstr "Seri, Dağıtık"
 
-#: resources/xnec2c.glade:4751
+#: resources/xnec2c.glade:4713
 msgid "Wire Conductivity"
 msgstr "Tel İletkenliği"
 
-#: resources/xnec2c.glade:4773
+#: resources/xnec2c.glade:4735
 msgid "Loading Type"
 msgstr "Yük Türü"
 
-#: resources/xnec2c.glade:4803
+#: resources/xnec2c.glade:4765
 msgid "Load Tag Number"
 msgstr "Yük Etiket Numarası"
 
-#: resources/xnec2c.glade:4834
+#: resources/xnec2c.glade:4796
 msgid "Resistance"
 msgstr "Direnç"
 
-#: resources/xnec2c.glade:4866
+#: resources/xnec2c.glade:4828
 msgid "From Segment #"
 msgstr "Başlangıç Segment #"
 
-#: resources/xnec2c.glade:4897
+#: resources/xnec2c.glade:4859
 msgid "Inductance"
 msgstr "İndüktans"
 
-#: resources/xnec2c.glade:4929
+#: resources/xnec2c.glade:4891
 msgid "To Segment #"
 msgstr "Bitiş Segment #"
 
-#: resources/xnec2c.glade:4960
+#: resources/xnec2c.glade:4922
 msgid "Capacitance"
 msgstr "Kapasitans"
 
-#: resources/xnec2c.glade:4996
+#: resources/xnec2c.glade:4958
 msgid "Loading Parameters"
 msgstr "Yük Parametreleri"
 
-#: resources/xnec2c.glade:5211
+#: resources/xnec2c.glade:5173
 msgid "Near Fields Command (NE/NH Cards)"
 msgstr "Yakın Alan Komutu (NE/NH Kartları)"
 
-#: resources/xnec2c.glade:5238
+#: resources/xnec2c.glade:5200
 msgid "Near Electric Field"
 msgstr "Yakın Elektrik Alanı"
 
-#: resources/xnec2c.glade:5254
+#: resources/xnec2c.glade:5216
 msgid "Rectangular Co-ordinates"
 msgstr "Dikdörtgen Koordinatlar"
 
-#: resources/xnec2c.glade:5270
+#: resources/xnec2c.glade:5232
 msgid "Near Magnetic Field"
 msgstr "Yakın Manyetik Alan"
 
-#: resources/xnec2c.glade:5285
+#: resources/xnec2c.glade:5247
 msgid "Spherical Co-ordinates"
 msgstr "Küresel Koordinatlar"
 
-#: resources/xnec2c.glade:5313
+#: resources/xnec2c.glade:5275
 msgid "Field Type & Co-ordinates"
 msgstr "Alan Tipi ve Koordinatlar"
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:5343
+#: resources/xnec2c.glade:5305
 msgid "NX"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:5374 resources/xnec2c.glade:11314
-#: resources/xnec2c.glade:12525
+#: resources/xnec2c.glade:5336 resources/xnec2c.glade:11309
+#: resources/xnec2c.glade:12587
 msgid "X"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:5406
+#: resources/xnec2c.glade:5368
 msgid "DX"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:5438
+#: resources/xnec2c.glade:5400
 msgid "NY"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:5469 resources/xnec2c.glade:11329
-#: resources/xnec2c.glade:12540
+#: resources/xnec2c.glade:5431 resources/xnec2c.glade:11324
+#: resources/xnec2c.glade:12602
 msgid "Y"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:5501
+#: resources/xnec2c.glade:5463
 msgid "DY"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:5533
+#: resources/xnec2c.glade:5495
 msgid "NZ"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:5564 resources/xnec2c.glade:11344
-#: resources/xnec2c.glade:12555
+#: resources/xnec2c.glade:5526 resources/xnec2c.glade:11339
+#: resources/xnec2c.glade:12617
 msgid "Z"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:5596
+#: resources/xnec2c.glade:5558
 msgid "DZ"
 msgstr ""
 
-#: resources/xnec2c.glade:5632
+#: resources/xnec2c.glade:5594
 msgid "Field Pattern Parameters"
 msgstr "Alan Örüntüsü Parametreleri"
 
-#: resources/xnec2c.glade:5759
+#: resources/xnec2c.glade:5721
 msgid "Xnec2c: NEC2 Input File Editor"
 msgstr "Xnec2c: NEC2 Girdi Dosyası Düzenleyicisi"
 
-#: resources/xnec2c.glade:5846
+#: resources/xnec2c.glade:5808
 msgid "Manage Cards"
 msgstr "Kartları Yönet"
 
-#: resources/xnec2c.glade:5943
+#: resources/xnec2c.glade:5869
+msgid ""
+"Save each committed change to the deck file and reload the model from it.\n"
+"When unchecked, Save writes the deck file without reloading the model."
+msgstr ""
+"Onaylanan her değişikliği deste dosyasına kaydeder ve modeli bu dosyadan "
+"yeniden yükler.\n"
+"İşaretli değilken Kaydet, modeli yeniden yüklemeden deste dosyasını yazar."
+
+#: resources/xnec2c.glade:5907
 msgid "File Save"
 msgstr "Dosya Kaydet"
 
-#: resources/xnec2c.glade:6003 src/nec2_model.c:278
+#: resources/xnec2c.glade:5968 src/nec2_model.c:297
 msgid "Comments"
 msgstr "Açıklamalar"
 
-#: resources/xnec2c.glade:6030
+#: resources/xnec2c.glade:5995
 msgid "Wire"
 msgstr "Tel"
 
-#: resources/xnec2c.glade:6044
+#: resources/xnec2c.glade:6009
 msgid "Arc"
 msgstr "Yay"
 
-#: resources/xnec2c.glade:6058
+#: resources/xnec2c.glade:6023
 msgid "Helix"
 msgstr "Sarmal"
 
-#: resources/xnec2c.glade:6072
+#: resources/xnec2c.glade:6037
 msgid "Patch"
 msgstr "Yama"
 
-#: resources/xnec2c.glade:6086
+#: resources/xnec2c.glade:6051
 msgid "Cylinder"
 msgstr "Silindir"
 
-#: resources/xnec2c.glade:6100
+#: resources/xnec2c.glade:6065
 msgid "Move"
 msgstr "Taşı"
 
-#: resources/xnec2c.glade:6114
+#: resources/xnec2c.glade:6079
 msgid "Reflect"
 msgstr "Yansıt"
 
-#: resources/xnec2c.glade:6128
+#: resources/xnec2c.glade:6093
 msgid "Scale"
 msgstr "Ölçekle"
 
-#: resources/xnec2c.glade:6142 resources/xnec2c.glade:6426
+#: resources/xnec2c.glade:6107 resources/xnec2c.glade:6392
 msgid "Add Var (SY)"
 msgstr "Değişken Ekle (SY)"
 
-#: resources/xnec2c.glade:6162
+#: resources/xnec2c.glade:6127
 msgid "Edit Geometry Data"
 msgstr "Geometri Verisini Düzenle"
 
-#: resources/xnec2c.glade:6216
+#: resources/xnec2c.glade:6182
 msgid "Geometry"
 msgstr "Geometri"
 
-#: resources/xnec2c.glade:6243
+#: resources/xnec2c.glade:6209
 msgid "Excitation"
 msgstr "Uyarım"
 
-#: resources/xnec2c.glade:6257
+#: resources/xnec2c.glade:6223
 msgid "Radiation"
 msgstr "Işınım"
 
-#: resources/xnec2c.glade:6271
+#: resources/xnec2c.glade:6237
 msgid "Frequency"
 msgstr "Frekans"
 
-#: resources/xnec2c.glade:6285
+#: resources/xnec2c.glade:6251
 msgid "Near Fields"
 msgstr "Yakın Alanlar"
 
-#: resources/xnec2c.glade:6299
+#: resources/xnec2c.glade:6265
 msgid "Ground (GN)"
 msgstr "Toprak (GN)"
 
-#: resources/xnec2c.glade:6313
+#: resources/xnec2c.glade:6279
 msgid "Ground (GD)"
 msgstr "Toprak (GD)"
 
-#: resources/xnec2c.glade:6327
+#: resources/xnec2c.glade:6293
 msgid "Loading"
 msgstr "Yük"
 
-#: resources/xnec2c.glade:6341
+#: resources/xnec2c.glade:6307
 msgid "Kernel"
 msgstr "Çekirdek"
 
-#: resources/xnec2c.glade:6355
+#: resources/xnec2c.glade:6321
 msgid "Network"
 msgstr "Ağ"
 
-#: resources/xnec2c.glade:6369
+#: resources/xnec2c.glade:6335
 msgid "Interaction"
 msgstr "Etkileşim"
 
-#: resources/xnec2c.glade:6383
+#: resources/xnec2c.glade:6349
 msgid "Transm. Line"
 msgstr "İletim Hattı"
 
-#: resources/xnec2c.glade:6398
+#: resources/xnec2c.glade:6364
 msgid "Execute"
 msgstr "Çalıştır"
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:6412
+#: resources/xnec2c.glade:6378
 msgid "Z₀"
 msgstr ""
 
-#: resources/xnec2c.glade:6446
+#: resources/xnec2c.glade:6412
 msgid "Edit Control Commands"
 msgstr "Kontrol Komutlarını Düzenle"
 
-#: resources/xnec2c.glade:6500
+#: resources/xnec2c.glade:6467
 msgid "Commands"
 msgstr "Komutlar"
 
-#: resources/xnec2c.glade:6519
+#: resources/xnec2c.glade:6514
 msgid "Unsaved Data"
 msgstr "Kaydedilmemiş Veri"
 
-#: resources/xnec2c.glade:6595
+#: resources/xnec2c.glade:6590
 msgid ""
 "Unsaved data in NEC2 Editor.\n"
 "Save NEC2 Editor data first?\n"
@@ -1772,384 +1781,384 @@ msgstr ""
 "NEC2 Düzenleyicisinde kaydedilmemiş veri var.\n"
 "Önce NEC2 Düzenleyicisi verisi kaydedilsin mi?\n"
 
-#: resources/xnec2c.glade:6694
+#: resources/xnec2c.glade:6689
 msgid "Network Command (NT Card)"
 msgstr "Ağ Komutu (NT Kartı)"
 
-#: resources/xnec2c.glade:6723
+#: resources/xnec2c.glade:6718
 msgid "Tag Number, Port 1  "
 msgstr "Etiket Numarası, Port 1  "
 
-#: resources/xnec2c.glade:6754
+#: resources/xnec2c.glade:6749
 msgid "Tag Number, Port 2  "
 msgstr "Etiket Numarası, Port 2  "
 
-#: resources/xnec2c.glade:6785
+#: resources/xnec2c.glade:6780
 msgid "Segment Num, Port 1"
 msgstr "Segment No, Port 1"
 
-#: resources/xnec2c.glade:6816
+#: resources/xnec2c.glade:6811
 msgid "Segment Num, Port 2"
 msgstr "Segment No, Port 2"
 
-#: resources/xnec2c.glade:6851 resources/xnec2c.glade:14332
+#: resources/xnec2c.glade:6846 resources/xnec2c.glade:14394
 msgid "Segment Identity"
 msgstr "Segment Kimliği"
 
-#: resources/xnec2c.glade:6881
+#: resources/xnec2c.glade:6876
 msgid "Element 1,1 Real Part"
 msgstr "Eleman 1,1 Gerçel Kısım"
 
-#: resources/xnec2c.glade:6913
+#: resources/xnec2c.glade:6908
 msgid "Element 1,2 Real Part"
 msgstr "Eleman 1,2 Gerçel Kısım"
 
-#: resources/xnec2c.glade:6945
+#: resources/xnec2c.glade:6940
 msgid "Element 2,2 Real Part"
 msgstr "Eleman 2,2 Gerçel Kısım"
 
-#: resources/xnec2c.glade:6977
+#: resources/xnec2c.glade:6972
 msgid "Element 1,1 Imag Part"
 msgstr "Eleman 1,1 Sanal Kısım"
 
-#: resources/xnec2c.glade:7009
+#: resources/xnec2c.glade:7004
 msgid "Element 1,2 Imag Part"
 msgstr "Eleman 1,2 Sanal Kısım"
 
-#: resources/xnec2c.glade:7041
+#: resources/xnec2c.glade:7036
 msgid "Element 2,2 Imag Part"
 msgstr "Eleman 2,2 Sanal Kısım"
 
-#: resources/xnec2c.glade:7077
+#: resources/xnec2c.glade:7072
 msgid "Admittance Matrix Elements"
 msgstr "Admitans Matris Elemanları"
 
-#: resources/xnec2c.glade:7292
+#: resources/xnec2c.glade:7287
 msgid "Patch Element (SP & SC Cards)"
 msgstr "Yama Elemanı (SP ve SC Kartları)"
 
-#: resources/xnec2c.glade:7316
+#: resources/xnec2c.glade:7311
 msgid "Arbitrary"
 msgstr "Keyfi"
 
-#: resources/xnec2c.glade:7333
+#: resources/xnec2c.glade:7328
 msgid "Rectangle"
 msgstr "Dikdörtgen"
 
-#: resources/xnec2c.glade:7350
+#: resources/xnec2c.glade:7345
 msgid "Triangle"
 msgstr "Üçgen"
 
-#: resources/xnec2c.glade:7367
+#: resources/xnec2c.glade:7362
 msgid "Quadrilateral"
 msgstr "Dörtgen"
 
-#: resources/xnec2c.glade:7407
+#: resources/xnec2c.glade:7402
 msgid "Patch Type"
 msgstr "Yama Tipi"
 
-#: resources/xnec2c.glade:7437
+#: resources/xnec2c.glade:7432
 msgid "Corners 1-2 sub-division (NX)"
 msgstr "Köşe 1-2 alt bölümü (NX)"
 
-#: resources/xnec2c.glade:7468
+#: resources/xnec2c.glade:7463
 msgid "Corners 2-3 sub-division (NY)"
 msgstr "Köşe 2-3 alt bölümü (NY)"
 
-#: resources/xnec2c.glade:7503
+#: resources/xnec2c.glade:7498
 msgid "Surface Sub-division"
 msgstr "Yüzey Alt Bölümü"
 
-#: resources/xnec2c.glade:7533 src/geom_edit.c:1151
+#: resources/xnec2c.glade:7528 src/geom_edit.c:1662
 msgid "Center - X"
 msgstr "Merkez - X"
 
-#: resources/xnec2c.glade:7565 src/geom_edit.c:1157
+#: resources/xnec2c.glade:7560 src/geom_edit.c:1668
 msgid "Normal - Elev."
 msgstr "Normal - Yüks."
 
-#: resources/xnec2c.glade:7597 src/geom_edit.c:1153
+#: resources/xnec2c.glade:7592 src/geom_edit.c:1664
 msgid "Center - Y"
 msgstr "Merkez - Y"
 
-#: resources/xnec2c.glade:7629 src/geom_edit.c:1159
+#: resources/xnec2c.glade:7624 src/geom_edit.c:1670
 msgid "Normal - Azim."
 msgstr "Normal - Az."
 
-#: resources/xnec2c.glade:7661 src/geom_edit.c:1155
+#: resources/xnec2c.glade:7656 src/geom_edit.c:1666
 msgid "Center - Z"
 msgstr "Merkez - Z"
 
-#: resources/xnec2c.glade:7693 src/geom_edit.c:1161
+#: resources/xnec2c.glade:7688 src/geom_edit.c:1672
 msgid "Patch Area"
 msgstr "Yama Alanı"
 
-#: resources/xnec2c.glade:7729
+#: resources/xnec2c.glade:7724
 msgid "SP/SM Cards"
 msgstr "SP/SM Kartları"
 
-#: resources/xnec2c.glade:7765
+#: resources/xnec2c.glade:7760
 msgid "Corner 3 - X"
 msgstr "Köşe 3 - X"
 
-#: resources/xnec2c.glade:7797
+#: resources/xnec2c.glade:7792
 msgid "Corner 3 - Y"
 msgstr "Köşe 3 - Y"
 
-#: resources/xnec2c.glade:7829
+#: resources/xnec2c.glade:7824
 msgid "Corner 3 - Z"
 msgstr "Köşe 3 - Z"
 
-#: resources/xnec2c.glade:7877
+#: resources/xnec2c.glade:7872
 msgid "Corner 4 - X"
 msgstr "Köşe 4 - X"
 
-#: resources/xnec2c.glade:7909
+#: resources/xnec2c.glade:7904
 msgid "Corner 4 - Y"
 msgstr "Köşe 4 - Y"
 
-#: resources/xnec2c.glade:7941
+#: resources/xnec2c.glade:7936
 msgid "Corner 4 - Z"
 msgstr "Köşe 4 - Z"
 
-#: resources/xnec2c.glade:7984
+#: resources/xnec2c.glade:7979
 msgid "SC Card"
 msgstr "SC Kartı"
 
-#: resources/xnec2c.glade:8200
+#: resources/xnec2c.glade:8195
 msgid "Quit xnec2c?"
 msgstr "xnec2c'den çıkılsın mı?"
 
-#: resources/xnec2c.glade:8279
+#: resources/xnec2c.glade:8274
 msgid "Radiation Pattern (RP Card)"
 msgstr "Işınım Örüntüsü (RP Kartı)"
 
-#: resources/xnec2c.glade:8306
+#: resources/xnec2c.glade:8301
 msgid "Normal (Space) Wave"
 msgstr "Normal (Uzay) Dalga"
 
-#: resources/xnec2c.glade:8322
+#: resources/xnec2c.glade:8317
 msgid "Space + Ground Wave"
 msgstr "Uzay + Yer Dalgası"
 
-#: resources/xnec2c.glade:8338
+#: resources/xnec2c.glade:8333
 msgid "Linear Cliff"
 msgstr "Doğrusal Uçurum"
 
-#: resources/xnec2c.glade:8354
+#: resources/xnec2c.glade:8349
 msgid "Radial wire screen"
 msgstr "Radyal tel ekran"
 
-#: resources/xnec2c.glade:8370
+#: resources/xnec2c.glade:8365
 msgid "Circular Cliff + Radials"
 msgstr "Dairesel Uçurum + Radyaller"
 
-#: resources/xnec2c.glade:8386
+#: resources/xnec2c.glade:8381
 msgid "Circular Cliff"
 msgstr "Dairesel Uçurum"
 
-#: resources/xnec2c.glade:8402
+#: resources/xnec2c.glade:8397
 msgid "Linear Cliff + Radials"
 msgstr "Doğrusal Uçurum + Radyaller"
 
-#: resources/xnec2c.glade:8420
+#: resources/xnec2c.glade:8415
 msgid "<b>See GN/GD Card Documentation</b>"
 msgstr "<b>GN/GD Kartı Belgelerine Bakın</b>"
 
-#: resources/xnec2c.glade:8438
+#: resources/xnec2c.glade:8433
 msgid "Wave Type and Ground (I1)"
 msgstr "Dalga Tipi ve Toprak (I1)"
 
-#: resources/xnec2c.glade:8466
+#: resources/xnec2c.glade:8461
 msgid "Major & Minor Axis & Total Gain"
 msgstr "Büyük ve Küçük Eksen ve Toplam Kazanç"
 
-#: resources/xnec2c.glade:8482
+#: resources/xnec2c.glade:8477
 msgid "Vertical, Horizontal & Total Gain"
 msgstr "Dikey, Yatay ve Toplam Kazanç"
 
-#: resources/xnec2c.glade:8498
+#: resources/xnec2c.glade:8493
 msgid "Major Axis Gain Normalized"
 msgstr "Büyük Eksen Kazancı Normalleştirilmiş"
 
-#: resources/xnec2c.glade:8514
+#: resources/xnec2c.glade:8509
 msgid "Vertical Axis Gain Normalized"
 msgstr "Dikey Eksen Kazancı Normalleştirilmiş"
 
-#: resources/xnec2c.glade:8530
+#: resources/xnec2c.glade:8525
 msgid "Total Gain Normalized"
 msgstr "Toplam Kazanç Normalleştirilmiş"
 
-#: resources/xnec2c.glade:8546
+#: resources/xnec2c.glade:8541
 msgid "Print/Normalize Directive Gain"
 msgstr "Yönlendirici Kazancı Yazdır/Normalize Et"
 
-#: resources/xnec2c.glade:8562
+#: resources/xnec2c.glade:8557
 msgid "No Normalized Gain"
 msgstr "Normalleştirilmiş Kazanç Yok"
 
-#: resources/xnec2c.glade:8578
+#: resources/xnec2c.glade:8573
 msgid "Minor Axis Gain Normalized"
 msgstr "Küçük Eksen Kazancı Normalleştirilmiş"
 
-#: resources/xnec2c.glade:8594
+#: resources/xnec2c.glade:8589
 msgid "Horizontal Axis Gain Normalized"
 msgstr "Yatay Eksen Kazancı Normalleştirilmiş"
 
-#: resources/xnec2c.glade:8610
+#: resources/xnec2c.glade:8605
 msgid "Print/Normalize Power Gain"
 msgstr "Güç Kazancını Yazdır/Normalize Et"
 
-#: resources/xnec2c.glade:8626
+#: resources/xnec2c.glade:8621
 msgid "No Gain Averaging"
 msgstr "Kazanç Ortalaması Yok"
 
-#: resources/xnec2c.glade:8642
+#: resources/xnec2c.glade:8637
 msgid "Points in Average Not Printed"
 msgstr "Ortalamadaki Noktalar Yazdırılmadı"
 
-#: resources/xnec2c.glade:8658
+#: resources/xnec2c.glade:8653
 msgid "Average Gain Computed"
 msgstr "Ortalama Kazanç Hesaplandı"
 
-#: resources/xnec2c.glade:8676
+#: resources/xnec2c.glade:8671
 msgid "<b>See RP Card Documentation</b>"
 msgstr "<b>RP Kartı Belgelerine Bakın</b>"
 
-#: resources/xnec2c.glade:8694
+#: resources/xnec2c.glade:8689
 msgid "Data Output Control (XNDA)"
 msgstr "Veri Çıkış Kontrolü (XNDA)"
 
-#: resources/xnec2c.glade:8724
+#: resources/xnec2c.glade:8719
 msgid "Points in Theta"
 msgstr "Theta Noktaları"
 
-#: resources/xnec2c.glade:8738 src/cmnd_edit.c:1764
+#: resources/xnec2c.glade:8733 src/cmnd_edit.c:2120
 msgid "Initial Theta (deg)"
 msgstr "Başlangıç Theta (derece)"
 
-#: resources/xnec2c.glade:8751 src/cmnd_edit.c:1765 src/cmnd_edit.c:2710
+#: resources/xnec2c.glade:8746 src/cmnd_edit.c:2121 src/cmnd_edit.c:3127
 msgid "Increment in Theta"
 msgstr "Theta Artışı"
 
-#: resources/xnec2c.glade:8820 src/cmnd_edit.c:1763
+#: resources/xnec2c.glade:8815 src/cmnd_edit.c:2119
 msgid "Points in Phi"
 msgstr "Phi'deki Noktalar"
 
-#: resources/xnec2c.glade:8833
+#: resources/xnec2c.glade:8828
 msgid "Initial Phi (deg)"
 msgstr "Başlangıç Phi (derece)"
 
-#: resources/xnec2c.glade:8846 src/cmnd_edit.c:2709
+#: resources/xnec2c.glade:8841 src/cmnd_edit.c:3126
 msgid "Increment in Phi"
 msgstr "Phi Artışı"
 
-#: resources/xnec2c.glade:8915
+#: resources/xnec2c.glade:8910
 msgid "Field Point Distance"
 msgstr "Alan Noktası Mesafesi"
 
-#: resources/xnec2c.glade:8947
+#: resources/xnec2c.glade:8942
 msgid "Gain Normalization"
 msgstr "Kazanç Normalizasyonu"
 
-#: resources/xnec2c.glade:8989
+#: resources/xnec2c.glade:8984
 msgid "Radiation Pattern Parameters"
 msgstr "Işınım Örüntüsü Parametreleri"
 
-#: resources/xnec2c.glade:9156
+#: resources/xnec2c.glade:9151
 msgid "Reflect Structure (GX card)"
 msgstr "Yapıyı Yansıt (GX kartı)"
 
-#: resources/xnec2c.glade:9184
+#: resources/xnec2c.glade:9179
 msgid "Reflect in YZ plane"
 msgstr "YZ düzleminde yansıt"
 
-#: resources/xnec2c.glade:9199
+#: resources/xnec2c.glade:9194
 msgid "Reflect in XY plane"
 msgstr "XY düzleminde yansıt"
 
-#: resources/xnec2c.glade:9214
+#: resources/xnec2c.glade:9209
 msgid "Reflect in XZ plane"
 msgstr "XZ düzleminde yansıt"
 
-#: resources/xnec2c.glade:9270
+#: resources/xnec2c.glade:9265
 msgid "Reflect Options"
 msgstr "Yansıtma Seçenekleri"
 
-#: resources/xnec2c.glade:9406
+#: resources/xnec2c.glade:9401
 msgid "Xnec2c: Frequency Data Plots"
 msgstr "Xnec2c: Frekans Veri Grafikleri"
 
-#: resources/xnec2c.glade:9432 resources/xnec2c.glade:10460
-#: resources/xnec2c.glade:12014
+#: resources/xnec2c.glade:9427 resources/xnec2c.glade:10455
+#: resources/xnec2c.glade:12076
 msgid "_File"
 msgstr "_Dosya"
 
-#: resources/xnec2c.glade:9494 resources/xnec2c.glade:10522
-#: resources/xnec2c.glade:12076
+#: resources/xnec2c.glade:9489 resources/xnec2c.glade:10517
+#: resources/xnec2c.glade:12138
 msgid "Save as _gnuplot"
 msgstr "_gnuplot olarak kaydet"
 
-#: resources/xnec2c.glade:9505 resources/xnec2c.glade:12086
+#: resources/xnec2c.glade:9500 resources/xnec2c.glade:12148
 msgid "Save as _CSV"
 msgstr "_CSV olarak kaydet"
 
-#: resources/xnec2c.glade:9517
+#: resources/xnec2c.glade:9512
 msgid "Save as _Touchstone (.SnP)"
 msgstr "_Touchstone (.SnP) olarak kaydet"
 
-#: resources/xnec2c.glade:9524
+#: resources/xnec2c.glade:9519
 msgid "Save as S_1P: Reflection Only"
 msgstr "S_1P olarak kaydet: Yalnızca Yansıma"
 
-#: resources/xnec2c.glade:9534
+#: resources/xnec2c.glade:9529
 msgid "Save as S2P: _Max Gain (S21)"
 msgstr "S2P olarak kaydet: _Maksimum Kazanç (S21)"
 
-#: resources/xnec2c.glade:9544
+#: resources/xnec2c.glade:9539
 msgid "Save as S2P: _Viewer Gain (S21)"
 msgstr "S2P olarak kaydet: _Görüntüleyici Kazancı (S21)"
 
-#: resources/xnec2c.glade:9581 resources/xnec2c.glade:10897
-#: resources/xnec2c.glade:12120
+#: resources/xnec2c.glade:9576 resources/xnec2c.glade:10892
+#: resources/xnec2c.glade:12182
 msgid "_View"
 msgstr "_Görünüm"
 
-#: resources/xnec2c.glade:9590 resources/xnec2c.glade:10925
-#: resources/xnec2c.glade:12128
+#: resources/xnec2c.glade:9585 resources/xnec2c.glade:10920
+#: resources/xnec2c.glade:12190
 msgid "_Polarization"
 msgstr "_Polarizasyon"
 
-#: resources/xnec2c.glade:9604 resources/xnec2c.glade:10939
-#: resources/xnec2c.glade:12142
+#: resources/xnec2c.glade:9599 resources/xnec2c.glade:10934
+#: resources/xnec2c.glade:12204
 msgid "_Total"
 msgstr "_Toplam"
 
-#: resources/xnec2c.glade:9615 resources/xnec2c.glade:10950
-#: resources/xnec2c.glade:12153
+#: resources/xnec2c.glade:9610 resources/xnec2c.glade:10945
+#: resources/xnec2c.glade:12215
 msgid "_Horizontal"
 msgstr "_Yatay"
 
-#: resources/xnec2c.glade:9626 resources/xnec2c.glade:10961
-#: resources/xnec2c.glade:12164
+#: resources/xnec2c.glade:9621 resources/xnec2c.glade:10956
+#: resources/xnec2c.glade:12226
 msgid "_Vertical"
 msgstr "_Dikey"
 
-#: resources/xnec2c.glade:9637 resources/xnec2c.glade:10972
-#: resources/xnec2c.glade:12175
+#: resources/xnec2c.glade:9632 resources/xnec2c.glade:10967
+#: resources/xnec2c.glade:12237
 msgid "_Right Hand"
 msgstr "_Sağ El"
 
-#: resources/xnec2c.glade:9648 resources/xnec2c.glade:10983
-#: resources/xnec2c.glade:12186
+#: resources/xnec2c.glade:9643 resources/xnec2c.glade:10978
+#: resources/xnec2c.glade:12248
 msgid "_Left Hand"
 msgstr "S_ol El"
 
-#: resources/xnec2c.glade:9663
+#: resources/xnec2c.glade:9658
 msgid "Max Gain _Second Trace"
 msgstr "Maksimum Kazanç İkinci İ_z"
 
-#: resources/xnec2c.glade:9672
+#: resources/xnec2c.glade:9667
 msgid ""
 "Plot the front-to-back ratio beside Max Gain: peak gain over the gain in the "
 "opposite direction."
@@ -2157,11 +2166,11 @@ msgstr ""
 "Maksimum Kazancın yanında ön-arka oranını çizin: tepe kazancın karşı yöndeki "
 "kazanca oranı."
 
-#: resources/xnec2c.glade:9673
+#: resources/xnec2c.glade:9668
 msgid "F/_B Ratio"
 msgstr "F/B _Oranı"
 
-#: resources/xnec2c.glade:9683
+#: resources/xnec2c.glade:9678
 msgid ""
 "Plot the front-to-rear ratio beside Max Gain: peak gain over the strongest "
 "gain at the same elevation more than 90° away in azimuth."
@@ -2169,83 +2178,83 @@ msgstr ""
 "Maksimum Kazancın yanında ön-arka oranını çizin: tepe kazancın, aynı "
 "yükseltide azimutta 90° üzerinde uzaktaki en güçlü kazanca oranı."
 
-#: resources/xnec2c.glade:9684
+#: resources/xnec2c.glade:9679
 msgid "F/_R Ratio"
 msgstr "F/R _Oranı"
 
-#: resources/xnec2c.glade:9695
+#: resources/xnec2c.glade:9690
 msgid "_Net Gain"
 msgstr "_Net Kazanç"
 
-#: resources/xnec2c.glade:9710
+#: resources/xnec2c.glade:9705
 msgid "Show _Min/Max Values"
 msgstr "_Min/Maks Değerleri Göster"
 
-#: resources/xnec2c.glade:9719
+#: resources/xnec2c.glade:9714
 msgid "Show _S11 (dB) Values"
 msgstr "_S11 (dB) Değerlerini Göster"
 
-#: resources/xnec2c.glade:9728
+#: resources/xnec2c.glade:9723
 msgid "Clamp _VSWR Graph to 10"
 msgstr "_VSWR Grafiğini 10'a Sabitle"
 
-#: resources/xnec2c.glade:9737
+#: resources/xnec2c.glade:9732
 msgid "Show Ta instead of TA"
 msgstr "TA yerine Ta göster"
 
-#: resources/xnec2c.glade:9746
+#: resources/xnec2c.glade:9741
 msgid "Round _X Axis Frequency Values"
 msgstr "_X Ekseni Frekans Değerlerini Yuvarla"
 
-#: resources/xnec2c.glade:9755
+#: resources/xnec2c.glade:9750
 msgid "S_wap Left/Right Click Frequency Selection"
 msgstr "Sol/Sağ Tıklama Frekans Seçimini _Değiştir"
 
-#: resources/xnec2c.glade:9779 resources/xnec2c.glade:9981
+#: resources/xnec2c.glade:9774 resources/xnec2c.glade:9976
 #: src/measurements.c:490
 msgid "Max Gain"
 msgstr "Maks Kazanç"
 
-#: resources/xnec2c.glade:9794
+#: resources/xnec2c.glade:9789
 msgid "Direction"
 msgstr "Yön"
 
-#: resources/xnec2c.glade:9809
+#: resources/xnec2c.glade:9804
 msgid "Viewer"
 msgstr "Görüntüleyici"
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:9824 resources/xnec2c.glade:10086
+#: resources/xnec2c.glade:9819 resources/xnec2c.glade:10081
 #: src/freqplots/freqplots_core.c:65 src/freqplots/graphs/vswr_graph.c:55
 msgid "VSWR"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:9839
+#: resources/xnec2c.glade:9834
 msgid "Zr/Zi"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:9854
+#: resources/xnec2c.glade:9849
 msgid "Zm/Zph"
 msgstr ""
 
 # xnec2c-exempt: name
-#: resources/xnec2c.glade:9869
+#: resources/xnec2c.glade:9864
 msgid "Smith"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:9884
+#: resources/xnec2c.glade:9879
 msgid "G/Ta"
 msgstr ""
 
 # xnec2c-exempt: name
-#: resources/xnec2c.glade:9898
+#: resources/xnec2c.glade:9893
 msgid "AGT"
 msgstr ""
 
-#: resources/xnec2c.glade:9902
+#: resources/xnec2c.glade:9897
 msgid ""
 "Plots the average power gain over the directions the radiation pattern "
 "samples, at each frequency.\n"
@@ -2275,11 +2284,11 @@ msgstr ""
 "Testi nasıl çalıştırıp okuyacağınız için kılavuzdaki \"Modeli Doğrulama\" "
 "bölümüne bakın."
 
-#: resources/xnec2c.glade:9917
+#: resources/xnec2c.glade:9912
 msgid "Cond"
 msgstr "Koşul"
 
-#: resources/xnec2c.glade:9921
+#: resources/xnec2c.glade:9916
 msgid ""
 "Plots the precision lost solving the antenna at each frequency, in decimal "
 "digits.\n"
@@ -2308,187 +2317,187 @@ msgstr ""
 "bakın."
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:9965 resources/xnec2c.glade:10000
-#: resources/xnec2c.glade:10035 resources/xnec2c.glade:10070
-#: resources/xnec2c.glade:10292 resources/xnec2c.glade:10327
-#: resources/xnec2c.glade:10362 resources/xnec2c.glade:13249
+#: resources/xnec2c.glade:9960 resources/xnec2c.glade:9995
+#: resources/xnec2c.glade:10030 resources/xnec2c.glade:10065
+#: resources/xnec2c.glade:10287 resources/xnec2c.glade:10322
+#: resources/xnec2c.glade:10357 resources/xnec2c.glade:13311
 msgid " - - -"
 msgstr ""
 
-#: resources/xnec2c.glade:10016 src/freqplots/graphs/impedance_graph.c:76
+#: resources/xnec2c.glade:10011 src/freqplots/graphs/impedance_graph.c:76
 msgid "Z-imag"
 msgstr "Z-sanal"
 
-#: resources/xnec2c.glade:10051 src/freqplots/graphs/impedance_graph.c:74
+#: resources/xnec2c.glade:10046 src/freqplots/graphs/impedance_graph.c:74
 msgid "Z-real"
 msgstr "Z-gerçel"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:10106
+#: resources/xnec2c.glade:10101
 msgid " - - - - "
 msgstr ""
 
-#: resources/xnec2c.glade:10122
+#: resources/xnec2c.glade:10117
 msgid "Freq MHz"
 msgstr "Frekans MHz"
 
 # xnec2c-exempt: loanword
-#: resources/xnec2c.glade:10161 resources/xnec2c.glade:10174
+#: resources/xnec2c.glade:10156 resources/xnec2c.glade:10169
 msgid "Port"
 msgstr ""
 
-#: resources/xnec2c.glade:10186
+#: resources/xnec2c.glade:10181
 msgid "Tx Line Z<sub>0</sub>"
 msgstr "İletim Hattı Z<sub>0</sub>"
 
-#: resources/xnec2c.glade:10201 resources/xnec2c.glade:11805
-#: resources/xnec2c.glade:13021
+#: resources/xnec2c.glade:10196 resources/xnec2c.glade:11867
+#: resources/xnec2c.glade:13083
 msgid "Freq Loop"
 msgstr "Frekans Döngüsü"
 
-#: resources/xnec2c.glade:10273 resources/xnec2c.glade:13127
+#: resources/xnec2c.glade:10268 resources/xnec2c.glade:13189
 msgid "T<sub>A</sub>(Elev.°)"
 msgstr "T<sub>A</sub>(Yüks.°)"
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:10308
+#: resources/xnec2c.glade:10303
 msgid "T<sub>a</sub>"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:10343
+#: resources/xnec2c.glade:10338
 msgid "G/T<sub>a</sub>"
 msgstr ""
 
-#: resources/xnec2c.glade:10415
+#: resources/xnec2c.glade:10410
 msgid "Frequency Data Plots"
 msgstr "Frekans Veri Grafikleri"
 
-#: resources/xnec2c.glade:10533
+#: resources/xnec2c.glade:10528
 msgid "Save _Currents/Charges as CSV"
 msgstr "_Akımları/Yükleri CSV olarak kaydet"
 
-#: resources/xnec2c.glade:10552
+#: resources/xnec2c.glade:10547
 msgid "Optimization Settings"
 msgstr "Optimizasyon Ayarları"
 
-#: resources/xnec2c.glade:10567
+#: resources/xnec2c.glade:10562
 msgid "Reload and write data on .NEC file changes"
 msgstr ".NEC dosya değişikliklerinde verileri yeniden yükle ve yaz"
 
-#: resources/xnec2c.glade:10574
+#: resources/xnec2c.glade:10569
 msgid "_Write files selected below, now."
 msgstr "Aşağıda seçilen dosyaları şimdi _yaz."
 
-#: resources/xnec2c.glade:10589
+#: resources/xnec2c.glade:10584
 msgid "After calculation, write <file>.csv"
 msgstr "Hesaplamadan sonra <file>.csv yaz"
 
-#: resources/xnec2c.glade:10598
+#: resources/xnec2c.glade:10593
 msgid "After calculation, write <file>.s_1p"
 msgstr "Hesaplamadan sonra <file>.s_1p yaz"
 
-#: resources/xnec2c.glade:10607
+#: resources/xnec2c.glade:10602
 msgid "After calculation, write <file>-_maxgain.s2p"
 msgstr "Hesaplamadan sonra <file>-_maxgain.s2p yaz"
 
-#: resources/xnec2c.glade:10616
+#: resources/xnec2c.glade:10611
 msgid "After calculation, write <file>-_viewergain.s2p"
 msgstr "Hesaplamadan sonra <file>-_viewergain.s2p yaz"
 
-#: resources/xnec2c.glade:10625
+#: resources/xnec2c.glade:10620
 msgid "After calculation, write <file>-_radpattern.csv"
 msgstr "Hesaplamadan sonra <file>-_radpattern.csv yaz"
 
-#: resources/xnec2c.glade:10634
+#: resources/xnec2c.glade:10629
 msgid "After calculation, write <file>-_currents.csv"
 msgstr "Hesaplamadan sonra <file>-_currents.csv yaz"
 
-#: resources/xnec2c.glade:10643
+#: resources/xnec2c.glade:10638
 msgid "After calculation, write <file>-_structure.gplot"
 msgstr "Hesaplamadan sonra <file>-_structure.gplot yaz"
 
-#: resources/xnec2c.glade:10652
+#: resources/xnec2c.glade:10647
 msgid "After calculation, write <file>-_patch-currents.csv"
 msgstr "Hesaplamadan sonra <file>-_patch-currents.csv yaz"
 
-#: resources/xnec2c.glade:10667
+#: resources/xnec2c.glade:10662
 msgid "_Math Libraries"
 msgstr "_Matematik Kütüphaneleri"
 
-#: resources/xnec2c.glade:10676
+#: resources/xnec2c.glade:10671
 msgid "_Interactive"
 msgstr "_Etkileşimli"
 
-#: resources/xnec2c.glade:10696
+#: resources/xnec2c.glade:10691
 msgid "_Batch"
 msgstr "_Toplu İşlem"
 
-#: resources/xnec2c.glade:10722
+#: resources/xnec2c.glade:10717
 msgid "Mathlib _Help"
 msgstr "Mathlib _Yardım"
 
-#: resources/xnec2c.glade:10735
+#: resources/xnec2c.glade:10730
 msgid "Mathlib _Benchmarks"
 msgstr "Mathlib _Karşılaştırmaları"
 
-#: resources/xnec2c.glade:10746
+#: resources/xnec2c.glade:10741
 msgid "_Selected Mathlibs"
 msgstr "_Seçili Mathlib'ler"
 
-#: resources/xnec2c.glade:10760
+#: resources/xnec2c.glade:10755
 msgid "Select All/None"
 msgstr "Tümünü Seç/Hiçbiri"
 
-#: resources/xnec2c.glade:10785
+#: resources/xnec2c.glade:10780
 msgid "_Parallel (-j N):\t\tO(N/J)"
 msgstr "_Paralel (-j N):\t\tO(N/J)"
 
-#: resources/xnec2c.glade:10794
+#: resources/xnec2c.glade:10789
 msgid "_Single Job (-j 1):\tO(N)"
 msgstr "_Tek İş (-j 1):\tO(N)"
 
-#: resources/xnec2c.glade:10803
+#: resources/xnec2c.glade:10798
 msgid "_Iterate -j N/=2:\tO(N*log2(J))"
 msgstr "_Yinele -j N/=2:\tO(N*log2(J))"
 
-#: resources/xnec2c.glade:10812
+#: resources/xnec2c.glade:10807
 msgid "_Iterate -j N-=1:\tO(N*J)"
 msgstr "_Yinele -j N-=1:\tO(N*J)"
 
-#: resources/xnec2c.glade:10821
+#: resources/xnec2c.glade:10816
 msgid "_Threads (-j 1, --threads N/=2):\tO(N*log2(T))"
 msgstr "_İş parçacıkları (-j 1, --threads N/=2):\\\tO(N*log2(T))"
 
-#: resources/xnec2c.glade:10836
+#: resources/xnec2c.glade:10831
 msgid "Benchmark _Help"
 msgstr "Karşılaştırma _Yardımı"
 
-#: resources/xnec2c.glade:10855
+#: resources/xnec2c.glade:10850
 msgid "Begin Frequency Loop at Startup"
 msgstr "Başlangıçta Frekans Döngüsünü Başlat"
 
-#: resources/xnec2c.glade:10866
+#: resources/xnec2c.glade:10861
 msgid "Confirm Quit"
 msgstr "Çıkışı Onayla"
 
-#: resources/xnec2c.glade:10905
+#: resources/xnec2c.glade:10900
 msgid "_Radiation Pattern"
 msgstr "_Işınım Örüntüsü"
 
-#: resources/xnec2c.glade:10915
+#: resources/xnec2c.glade:10910
 msgid "_Frequency Plots"
 msgstr "_Frekans Grafikleri"
 
-#: resources/xnec2c.glade:10998
+#: resources/xnec2c.glade:10993
 msgid "_Visualization"
 msgstr "_Görselleştirme"
 
-#: resources/xnec2c.glade:11014
+#: resources/xnec2c.glade:11009
 msgid "Color Scale"
 msgstr "Renk Ölçeği"
 
-#: resources/xnec2c.glade:11021
+#: resources/xnec2c.glade:11016
 msgid ""
 "Power transfer n^γ relative to this frequency step's peak.\n"
 "γ = 0.5 expands weak regions, γ = 1 is linear amplitude, γ = 2 shows the "
@@ -2504,11 +2513,11 @@ msgstr ""
 "enerjiyle orantılıdır.\n"
 "γ değerini canlandırma penceresinden ayarlayın."
 
-#: resources/xnec2c.glade:11022
+#: resources/xnec2c.glade:11017
 msgid "_Power"
 msgstr "_Güç"
 
-#: resources/xnec2c.glade:11033
+#: resources/xnec2c.glade:11028
 msgid ""
 "Logarithmic scale over a user-set range R below the peak.\n"
 "Reveals weak detail that linear display hides; adjust R in the animate "
@@ -2520,11 +2529,11 @@ msgstr ""
 "canlandırma penceresinden ayarlayın."
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:11034
+#: resources/xnec2c.glade:11029
 msgid "_dB"
 msgstr ""
 
-#: resources/xnec2c.glade:11045
+#: resources/xnec2c.glade:11040
 msgid ""
 "Inverse hyperbolic sine transfer: linear below the softening knee k, "
 "logarithmic above.\n"
@@ -2535,11 +2544,11 @@ msgstr ""
 "k değerini canlandırma penceresinden ayarlayın."
 
 # xnec2c-exempt: name
-#: resources/xnec2c.glade:11046
+#: resources/xnec2c.glade:11041
 msgid "_Asinh"
 msgstr ""
 
-#: resources/xnec2c.glade:11057
+#: resources/xnec2c.glade:11052
 msgid ""
 "μ-law companding transfer: lifts weak detail with bounded compression.\n"
 "Adjust the compression in the animate dialog."
@@ -2549,11 +2558,11 @@ msgstr ""
 "Sıkıştırmayı canlandırma penceresinden ayarlayın."
 
 # xnec2c-exempt: name
-#: resources/xnec2c.glade:11058
+#: resources/xnec2c.glade:11053
 msgid "μ-_law"
 msgstr ""
 
-#: resources/xnec2c.glade:11069
+#: resources/xnec2c.glade:11064
 msgid ""
 "Reinhard rational soft-compressor with knee k.\n"
 "Adjust k in the animate dialog."
@@ -2562,11 +2571,11 @@ msgstr ""
 "k değerini canlandırma penceresinden ayarlayın."
 
 # xnec2c-exempt: name
-#: resources/xnec2c.glade:11070
+#: resources/xnec2c.glade:11065
 msgid "_Reinhard"
 msgstr ""
 
-#: resources/xnec2c.glade:11081
+#: resources/xnec2c.glade:11076
 msgid ""
 "Hyperbolic tangent transfer with contrast steepness a.\n"
 "Adjust a in the animate dialog."
@@ -2575,11 +2584,11 @@ msgstr ""
 "a değerini canlandırma penceresinden ayarlayın."
 
 # xnec2c-exempt: name
-#: resources/xnec2c.glade:11082
+#: resources/xnec2c.glade:11077
 msgid "_Sigmoid"
 msgstr ""
 
-#: resources/xnec2c.glade:11093
+#: resources/xnec2c.glade:11088
 msgid ""
 "Full brightness for every magnitude; the color projection alone sets the "
 "rendering."
@@ -2587,406 +2596,414 @@ msgstr ""
 "Her büyüklük için tam parlaklık; işlemeyi yalnızca renk projeksiyonu "
 "belirler."
 
-#: resources/xnec2c.glade:11094
+#: resources/xnec2c.glade:11089
 msgid "_None"
 msgstr "_Yok"
 
-#: resources/xnec2c.glade:11112
+#: resources/xnec2c.glade:11107
 msgid "Patch Flow — Animated"
 msgstr "Yama Akışı — Canlandırılan"
 
-#: resources/xnec2c.glade:11159
+#: resources/xnec2c.glade:11154
 msgid "Patch Flow — Static"
 msgstr "Yama Akışı — Statik"
 
-#: resources/xnec2c.glade:11192
+#: resources/xnec2c.glade:11187
 msgid "A_nimate"
 msgstr "A_nimasyon"
 
-#: resources/xnec2c.glade:11201 resources/xnec2c.glade:12450
+#: resources/xnec2c.glade:11196 resources/xnec2c.glade:12512
 msgid "Common _Projection"
 msgstr "Ortak _Projeksiyon"
 
-#: resources/xnec2c.glade:11211 resources/xnec2c.glade:12460
+#: resources/xnec2c.glade:11206 resources/xnec2c.glade:12522
 msgid "Common _Pan"
 msgstr "Ortak _Kaydır"
 
-#: resources/xnec2c.glade:11228
+#: resources/xnec2c.glade:11223
 msgid "_Symbol Overrides"
 msgstr "_Sembol Geçersiz Kılmaları"
 
-#: resources/xnec2c.glade:11237
+#: resources/xnec2c.glade:11232
 msgid "Rendering _Settings..."
 msgstr "İşleme _Ayarları..."
 
-#: resources/xnec2c.glade:11248
+#: resources/xnec2c.glade:11243
 msgid "_Help"
 msgstr "_Yardım"
 
-#: resources/xnec2c.glade:11257
+#: resources/xnec2c.glade:11252
 msgid "_About"
 msgstr "_Hakkında"
 
-#: resources/xnec2c.glade:11480
+#: resources/xnec2c.glade:11378
+msgid ""
+"Errors and warnings found in the NEC2 deck at its last load.\n"
+"Click to list them in the NEC2 editor."
+msgstr ""
+"NEC2 destesinin son yüklemesinde bulunan hatalar ve uyarılar.\n"
+"Bunları NEC2 düzenleyicisinde listelemek için tıklayın."
+
+#: resources/xnec2c.glade:11542
 msgid " Zoom"
 msgstr " Yakınlaştır"
 
-#: resources/xnec2c.glade:11647 resources/xnec2c.glade:11708
-#: resources/xnec2c.glade:11756
+#: resources/xnec2c.glade:11709 resources/xnec2c.glade:11770
+#: resources/xnec2c.glade:11818
 msgid ""
 "Gain in the direction of the structure viewer, for the current view angles."
 msgstr ""
 "Geçerli görüntüleme açıları için, yapı görüntüleyicisi yönündeki kazanç."
 
-#: resources/xnec2c.glade:11648 resources/xnec2c.glade:12957
+#: resources/xnec2c.glade:11710 resources/xnec2c.glade:13019
 #: src/freqplots/freqplots_core.c:62 src/rdpattern_ui.c:534
 msgid "Gain"
 msgstr "Kazanç"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:11663 resources/xnec2c.glade:11679
-#: resources/xnec2c.glade:12970 resources/xnec2c.glade:13231
+#: resources/xnec2c.glade:11725 resources/xnec2c.glade:11741
+#: resources/xnec2c.glade:13032 resources/xnec2c.glade:13293
 msgid "0.0"
 msgstr ""
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:11714
+#: resources/xnec2c.glade:11776
 msgid "- - - "
 msgstr ""
 
-#: resources/xnec2c.glade:11771 resources/xnec2c.glade:13006
+#: resources/xnec2c.glade:11833 resources/xnec2c.glade:13068
 msgid "Step"
 msgstr "Adım"
 
-#: resources/xnec2c.glade:11895 resources/xnec2c.glade:13054
+#: resources/xnec2c.glade:11957 resources/xnec2c.glade:13116
 msgid "Apply Freq"
 msgstr "Frekansı Uygula"
 
-#: resources/xnec2c.glade:11915
+#: resources/xnec2c.glade:11977
 msgid "Frequency Mhz"
 msgstr "Frekans MHz"
 
-#: resources/xnec2c.glade:11968
+#: resources/xnec2c.glade:12030
 msgid "Structure Geometry"
 msgstr "Yapı Geometrisi"
 
-#: resources/xnec2c.glade:11987
+#: resources/xnec2c.glade:12049
 msgid "Xnec2c: Radiation Patterns"
 msgstr "Xnec2c: Işınım Örüntüleri"
 
-#: resources/xnec2c.glade:12201
+#: resources/xnec2c.glade:12263
 msgid "_Gain Scaling"
 msgstr "_Kazanç Ölçekleme"
 
-#: resources/xnec2c.glade:12216
+#: resources/xnec2c.glade:12278
 msgid "Linear _Power"
 msgstr "Doğrusal _Güç"
 
-#: resources/xnec2c.glade:12227
+#: resources/xnec2c.glade:12289
 msgid "Linear _Voltage"
 msgstr "Doğrusal Ge_rilim"
 
-#: resources/xnec2c.glade:12238
+#: resources/xnec2c.glade:12300
 msgid "_ARRL Style"
 msgstr "_ARRL Stili"
 
-#: resources/xnec2c.glade:12249
+#: resources/xnec2c.glade:12311
 msgid "_Logarithmic"
 msgstr "_Logaritmik"
 
-#: resources/xnec2c.glade:12260
+#: resources/xnec2c.glade:12322
 msgid "_Noise Temperature"
 msgstr "Gürültü _Sıcaklığı"
 
-#: resources/xnec2c.glade:12271
+#: resources/xnec2c.glade:12333
 msgid "Noise Temp (_log scale)"
 msgstr "Gürültü Sıcaklığı (_log ölçek)"
 
-#: resources/xnec2c.glade:12286
+#: resources/xnec2c.glade:12348
 msgid "Noise _Models"
 msgstr "Gürültü _Modelleri"
 
-#: resources/xnec2c.glade:12305
+#: resources/xnec2c.glade:12367
 msgid "_Gradient Key"
 msgstr "_Gradyan Anahtarı"
 
-#: resources/xnec2c.glade:12315
+#: resources/xnec2c.glade:12377
 msgid "Draw St_yle"
 msgstr "Çizim St_ili"
 
-#: resources/xnec2c.glade:12324
+#: resources/xnec2c.glade:12386
 msgid "S_urface"
 msgstr "Y_üzey"
 
-#: resources/xnec2c.glade:12343
+#: resources/xnec2c.glade:12405
 msgid "_Both"
 msgstr "_İkisi de"
 
-#: resources/xnec2c.glade:12358
+#: resources/xnec2c.glade:12420
 msgid "_Near Field"
 msgstr "_Yakın Alan"
 
-#: resources/xnec2c.glade:12373
+#: resources/xnec2c.glade:12435
 msgid "Near _E Field"
 msgstr "Yakın _E Alanı"
 
-#: resources/xnec2c.glade:12383
+#: resources/xnec2c.glade:12445
 msgid "Near _H Field"
 msgstr "Yakın _H Alanı"
 
-#: resources/xnec2c.glade:12393
+#: resources/xnec2c.glade:12455
 msgid "_Poynting Vector"
 msgstr "_Poynting Vektörü"
 
-#: resources/xnec2c.glade:12402
+#: resources/xnec2c.glade:12464
 msgid "_Animate Dialog"
 msgstr "_Animasyon İletişim Kutusu"
 
-#: resources/xnec2c.glade:12411
+#: resources/xnec2c.glade:12473
 msgid "_Total Field"
 msgstr "_Toplam Alan"
 
-#: resources/xnec2c.glade:12420
+#: resources/xnec2c.glade:12482
 msgid "_Peak Value"
 msgstr "_Tepe Değeri"
 
-#: resources/xnec2c.glade:12431
+#: resources/xnec2c.glade:12493
 msgid "_Instantaneous (φ=0)"
 msgstr "_Anlık (φ=0)"
 
-#: resources/xnec2c.glade:12471
+#: resources/xnec2c.glade:12533
 msgid "_Overlay Structure"
 msgstr "_Yapıyı Kapla"
 
-#: resources/xnec2c.glade:12495
+#: resources/xnec2c.glade:12557
 msgid "Gain Pattern"
 msgstr "Kazanç Örüntüsü"
 
-#: resources/xnec2c.glade:12510
+#: resources/xnec2c.glade:12572
 msgid "E/H Fields"
 msgstr "E/H Alanları"
 
-#: resources/xnec2c.glade:12693
+#: resources/xnec2c.glade:12755
 msgid "Zoom % "
 msgstr "Yakınlaştırma % "
 
-#: resources/xnec2c.glade:12732
+#: resources/xnec2c.glade:12794
 msgid "Elev.°"
 msgstr "Yüks.°"
 
-#: resources/xnec2c.glade:13074
+#: resources/xnec2c.glade:13136
 msgid "Frequency MHz"
 msgstr "Frekans MHz"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:13091
+#: resources/xnec2c.glade:13153
 msgid "0.010"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:13145 resources/xnec2c.glade:13178
-#: resources/xnec2c.glade:13213
+#: resources/xnec2c.glade:13207 resources/xnec2c.glade:13240
+#: resources/xnec2c.glade:13275
 msgid "— K"
 msgstr ""
 
-#: resources/xnec2c.glade:13160
+#: resources/xnec2c.glade:13222
 msgid "T<sub>earth</sub>"
 msgstr "T<sub>zemin</sub>"
 
-#: resources/xnec2c.glade:13195
+#: resources/xnec2c.glade:13257
 msgid "T<sub>sky</sub>"
 msgstr "T<sub>gökyüzü</sub>"
 
-#: resources/xnec2c.glade:13315 src/rdpattern_ui.c:939
+#: resources/xnec2c.glade:13377 src/rdpattern_ui.c:939
 msgid "Radiation Patterns"
 msgstr "Işınım Örüntüleri"
 
-#: resources/xnec2c.glade:13350
+#: resources/xnec2c.glade:13412
 msgid "Scale Structure (GS card)"
 msgstr "Yapıyı Ölçekle (GS kartı)"
 
-#: resources/xnec2c.glade:13381
+#: resources/xnec2c.glade:13443
 msgid "Structure Scale Factor"
 msgstr "Yapı Ölçek Faktörü"
 
-#: resources/xnec2c.glade:13394
+#: resources/xnec2c.glade:13456
 msgid "From Tag No."
 msgstr "Başlangıç Etiket No."
 
-#: resources/xnec2c.glade:13444
+#: resources/xnec2c.glade:13506
 msgid "To Tag No."
 msgstr "Bitiş Etiket No."
 
-#: resources/xnec2c.glade:13479
+#: resources/xnec2c.glade:13541
 msgid "Scale Structure"
 msgstr "Yapıyı Ölçekle"
 
-#: resources/xnec2c.glade:13656
+#: resources/xnec2c.glade:13718
 msgid "Co-ordinate Transformation (GM card)"
 msgstr "Koordinat Dönüşümü (GM kartı)"
 
-#: resources/xnec2c.glade:13686
+#: resources/xnec2c.glade:13748
 msgid "Tag Increment"
 msgstr "Etiket Artışı"
 
-#: resources/xnec2c.glade:13717
+#: resources/xnec2c.glade:13779
 msgid "Rotate about X"
 msgstr "X Etrafında Döndür"
 
-#: resources/xnec2c.glade:13749
+#: resources/xnec2c.glade:13811
 msgid "Move along X"
 msgstr "X Boyunca Taşı"
 
-#: resources/xnec2c.glade:13781
+#: resources/xnec2c.glade:13843
 msgid "New Structures"
 msgstr "Yeni Yapılar"
 
-#: resources/xnec2c.glade:13812
+#: resources/xnec2c.glade:13874
 msgid "Rotate about Y"
 msgstr "Y Etrafında Döndür"
 
-#: resources/xnec2c.glade:13844
+#: resources/xnec2c.glade:13906
 msgid "Move along Y"
 msgstr "Y Boyunca Taşı"
 
-#: resources/xnec2c.glade:13876
+#: resources/xnec2c.glade:13938
 msgid "Start From Tag"
 msgstr "Başlangıç Etiket"
 
-#: resources/xnec2c.glade:13908
+#: resources/xnec2c.glade:13970
 msgid "Rotate about Z"
 msgstr "Z Etrafında Döndür"
 
-#: resources/xnec2c.glade:13940
+#: resources/xnec2c.glade:14002
 msgid "Move along Z"
 msgstr "Z Boyunca Taşı"
 
-#: resources/xnec2c.glade:13976
+#: resources/xnec2c.glade:14038
 msgid "Co-ordinate Transformation Data"
 msgstr "Koordinat Dönüşüm Verileri"
 
-#: resources/xnec2c.glade:14172
+#: resources/xnec2c.glade:14234
 msgid "Trans. Line Command (TL Card)"
 msgstr "İletim Hattı Komutu (TL Kartı)"
 
-#: resources/xnec2c.glade:14202
+#: resources/xnec2c.glade:14264
 msgid "Tag Number, End 1  "
 msgstr "Etiket Numarası, Uç 1  "
 
-#: resources/xnec2c.glade:14234
+#: resources/xnec2c.glade:14296
 msgid "Tag Number, End 2  "
 msgstr "Etiket Numarası, Uç 2  "
 
-#: resources/xnec2c.glade:14265
+#: resources/xnec2c.glade:14327
 msgid "Segment Num, End 1"
 msgstr "Segment No, Uç 1"
 
-#: resources/xnec2c.glade:14297
+#: resources/xnec2c.glade:14359
 msgid "Segment Num, End 2"
 msgstr "Segment No, Uç 2"
 
-#: resources/xnec2c.glade:14361
+#: resources/xnec2c.glade:14423
 msgid "Crossed Transmission Line"
 msgstr "Çapraz İletim Hattı"
 
-#: resources/xnec2c.glade:14379
+#: resources/xnec2c.glade:14441
 msgid "Characteristic Impedance"
 msgstr "Karakteristik Empedans"
 
-#: resources/xnec2c.glade:14411
+#: resources/xnec2c.glade:14473
 msgid "End 1 Y Real Part (S)"
 msgstr "Uç 1 Y Gerçel Kısım (S)"
 
-#: resources/xnec2c.glade:14443
+#: resources/xnec2c.glade:14505
 msgid "End 2 Y Real Part (S)"
 msgstr "Uç 2 Y Gerçel Kısım (S)"
 
-#: resources/xnec2c.glade:14475
+#: resources/xnec2c.glade:14537
 msgid "Length of Tx Line (m)"
 msgstr "İletim Hattı Uzunluğu (m)"
 
-#: resources/xnec2c.glade:14507
+#: resources/xnec2c.glade:14569
 msgid "End 1 Y Imag Part (S)"
 msgstr "Uç 1 Y Sanal Kısım (S)"
 
-#: resources/xnec2c.glade:14539
+#: resources/xnec2c.glade:14601
 msgid "End 2 Y Imag Part (S)"
 msgstr "Uç 2 Y Sanal Kısım (S)"
 
-#: resources/xnec2c.glade:14575
+#: resources/xnec2c.glade:14637
 msgid "Transmission Line"
 msgstr "İletim Hattı"
 
-#: resources/xnec2c.glade:14802
+#: resources/xnec2c.glade:14864
 msgid "Wire Element (GW & GC cards)"
 msgstr "Tel Elemanı (GW ve GC kartları)"
 
-#: resources/xnec2c.glade:14862
+#: resources/xnec2c.glade:14924
 msgid "Wire X1"
 msgstr "Tel X1"
 
-#: resources/xnec2c.glade:14894
+#: resources/xnec2c.glade:14956
 msgid "Wire X2"
 msgstr "Tel X2"
 
-#: resources/xnec2c.glade:14957
+#: resources/xnec2c.glade:15019
 msgid "Wire Y1"
 msgstr "Tel Y1"
 
-#: resources/xnec2c.glade:14990
+#: resources/xnec2c.glade:15052
 msgid "Wire Y2"
 msgstr "Tel Y2"
 
-#: resources/xnec2c.glade:15054
+#: resources/xnec2c.glade:15116
 msgid "Wire Z1"
 msgstr "Tel Z1"
 
-#: resources/xnec2c.glade:15086
+#: resources/xnec2c.glade:15148
 msgid "Wire Z2"
 msgstr "Tel Z2"
 
-#: resources/xnec2c.glade:15151
+#: resources/xnec2c.glade:15213
 msgid "Wire Length"
 msgstr "Tel Uzunluğu"
 
-#: resources/xnec2c.glade:15222
+#: resources/xnec2c.glade:15284
 msgid "Wire Data"
 msgstr "Tel Verileri"
 
-#: resources/xnec2c.glade:15234
+#: resources/xnec2c.glade:15296
 msgid "Tapered Wire"
 msgstr "Konik Tel"
 
-#: resources/xnec2c.glade:15276
+#: resources/xnec2c.glade:15338
 msgid "Length Taper"
 msgstr "Koniklik Uzunluğu"
 
-#: resources/xnec2c.glade:15308
+#: resources/xnec2c.glade:15370
 msgid "Diameter Seg 1"
 msgstr "Çap Segment 1"
 
-#: resources/xnec2c.glade:15340
+#: resources/xnec2c.glade:15402
 msgid "Diameter Seg N"
 msgstr "Çap Segment N"
 
-#: resources/xnec2c.glade:15372
+#: resources/xnec2c.glade:15434
 msgid "Diam. Taper"
 msgstr "Çap Konikliği"
 
-#: resources/xnec2c.glade:15408
+#: resources/xnec2c.glade:15470
 msgid "Wire Taper Data"
 msgstr "Tel Koniklik Verileri"
 
-#: resources/xnec2c.glade:15573
+#: resources/xnec2c.glade:15635
 msgid "Impedance (Zo) Ohm"
 msgstr "Empedans (Zo) Ohm"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:15588
+#: resources/xnec2c.glade:15650
 msgid "50.00"
 msgstr ""
 
-#: resources/xnec2c.glade:15611
+#: resources/xnec2c.glade:15673
 msgid "Transmission Line Impedance (Zo)"
 msgstr "İletim Hattı Empedansı (Zo)"
 
@@ -3361,10 +3378,9 @@ msgid "config file does not exist or is not readable: %s\n"
 msgstr "yapılandırma dosyası mevcut değil veya okunamıyor: %s\n"
 
 # xnec2c-exempt: symbol
-#: src/args.c:898 src/geometry.c:792 src/input.c:1836 src/input.c:1837
-#: src/mathlib.c:830 src/mathlib.c:1135 src/rdpattern_ui.c:404
-#: src/rdpattern_ui.c:412 src/rdpattern_ui.c:419 src/sy_expr.c:142
-#: src/sy_expr.c:172 src/utils.c:680
+#: src/args.c:898 src/geometry.c:809 src/mathlib.c:844 src/mathlib.c:1149
+#: src/rdpattern_ui.c:404 src/rdpattern_ui.c:412 src/rdpattern_ui.c:419
+#: src/sy_expr.c:142 src/sy_expr.c:172 src/utils.c:785 src/xnec2c.c:1154
 #, c-format
 msgid "%s"
 msgstr ""
@@ -3438,17 +3454,17 @@ msgstr "sbf() içinde segment bağlantı hatası"
 msgid "Segment connection error in trio()"
 msgstr "trio() içinde segment bağlantı hatası"
 
-#: src/callback_func.c:53
+#: src/callback_func.c:80
 #, c-format
 msgid "failed to capture image for %s\n"
 msgstr "%s için görüntü yakalanamadı\n"
 
-#: src/callback_func.c:59
+#: src/callback_func.c:86
 #, c-format
 msgid "failed to save image %s: %s\n"
 msgstr "%s görüntüsü kaydedilemedi: %s\n"
 
-#: src/callback_func.c:107
+#: src/callback_func.c:150
 msgid ""
 "The frequency loop is running\n"
 "Are you sure you wish to end the calculation?"
@@ -3456,7 +3472,7 @@ msgstr ""
 "Frekans döngüsü çalışıyor\n"
 "Hesaplamayı sonlandırmak istediğinizden emin misiniz?"
 
-#: src/callback_func.c:111
+#: src/callback_func.c:154
 msgid ""
 "The frequency loop is running\n"
 "Are you sure you wish to close this window?"
@@ -3464,7 +3480,25 @@ msgstr ""
 "Frekans döngüsü çalışıyor\n"
 "Bu pencereyi kapatmak istediğinizden emin misiniz?"
 
-#: src/callback_func.c:269
+#: src/callback_func.c:378
+#, c-format
+msgid "%s — %s%s, Tag Number %d"
+msgstr "%s — %s%s, etiket numarası %d"
+
+# xnec2c-exempt: symbol
+#: src/callback_func.c:384
+#, c-format
+msgid "%s — %s%s"
+msgstr ""
+
+#: src/callback_func.c:413
+#, c-format
+msgid "Card field %s holds %d, which none of its radio buttons shows\n"
+msgstr ""
+"%s kart alanı, radyo düğmelerinden hiçbirinin göstermediği %d değerini "
+"tutuyor\n"
+
+#: src/callback_func.c:742
 #, c-format
 msgid ""
 "Excitation type %d has no feedpoint: VSWR and impedance plots are hidden.\n"
@@ -3472,47 +3506,47 @@ msgstr ""
 "Uyarım türü %d besleme noktasına sahip değil: VSWR ve empedans grafikleri "
 "gizlendi.\n"
 
-#: src/callback_func.c:333
+#: src/callback_func.c:806
 msgid "View Currents"
 msgstr "Akımları Görüntüle"
 
-#: src/callback_func.c:335
+#: src/callback_func.c:808
 msgid "View Charges"
 msgstr "Yükleri Görüntüle"
 
-#: src/callback_func.c:337
+#: src/callback_func.c:810
 msgid "View Geometry"
 msgstr "Geometriyi Görüntüle"
 
-#: src/callback_func.c:395
+#: src/callback_func.c:868
 msgid "PNG images (*.png)"
 msgstr "PNG görüntüleri (*.png)"
 
-#: src/callback_func.c:397
+#: src/callback_func.c:870
 msgid "GNUplot files (*.gplot)"
 msgstr "GNUplot dosyaları (*.gplot)"
 
-#: src/callback_func.c:399
+#: src/callback_func.c:872
 msgid "NEC2 files (*.nec)"
 msgstr "NEC2 dosyaları (*.nec)"
 
-#: src/callback_func.c:401
+#: src/callback_func.c:874
 msgid "Touchstone 1-port files (*.s1p)"
 msgstr "Touchstone 1-port dosyaları (*.s1p)"
 
-#: src/callback_func.c:403
+#: src/callback_func.c:876
 msgid "Touchstone 2-port files (*.s2p)"
 msgstr "Touchstone 2-port dosyaları (*.s2p)"
 
-#: src/callback_func.c:405
+#: src/callback_func.c:878
 msgid "Comma-separated CSV files (*.csv)"
 msgstr "Virgülle ayrılmış CSV dosyaları (*.csv)"
 
-#: src/callbacks.c:81 src/callbacks.c:97 src/freqplots/freqplots_core.c:69
+#: src/callbacks.c:83 src/callbacks.c:99 src/freqplots/freqplots_core.c:69
 msgid "Antenna Temperature"
 msgstr "Anten Sıcaklığı"
 
-#: src/callbacks.c:82
+#: src/callbacks.c:84
 #, c-format
 msgid ""
 "Ground plane detected in model. Ta results will overcount ground effects. "
@@ -3522,7 +3556,7 @@ msgstr ""
 "sayacaktır. Serbest uzay modelleri, anten sıcaklığı değerlendirmesi için "
 "standarttır."
 
-#: src/callbacks.c:98
+#: src/callbacks.c:100
 #, c-format
 msgid ""
 "Max gain at θ=%.0f° (%.0f° from XY plane). Convention assumes beam in XY "
@@ -3532,12 +3566,12 @@ msgstr ""
 "düzleminde ve gözlem yükseltisini döndürme düğmesiyle ayarlanmış olarak "
 "varsayar."
 
-#: src/callbacks.c:184 src/callbacks.c:518 src/callbacks.c:1652
-#: src/callbacks.c:1822
+#: src/callbacks.c:186 src/callbacks.c:503 src/callbacks.c:1637
+#: src/callbacks.c:1806
 msgid "Are you sure you wish to quit xnec2c?"
 msgstr "xnec2c'den çıkmak istediğinizden emin misiniz?"
 
-#: src/callbacks.c:288
+#: src/callbacks.c:290
 msgid ""
 "A new NEC2 input file may not be created\n"
 "while the Frequency Loop is running"
@@ -3545,7 +3579,7 @@ msgstr ""
 "Frekans Döngüsü çalışırken\n"
 "yeni bir NEC2 girdi dosyası oluşturulamaz"
 
-#: src/callbacks.c:325
+#: src/callbacks.c:327
 msgid ""
 "A new NEC2 input file may not be opened\n"
 "while the Frequency Loop is running"
@@ -3553,22 +3587,22 @@ msgstr ""
 "Frekans Döngüsü çalışırken\n"
 "yeni bir NEC2 girdi dosyası açılamaz"
 
-#: src/callbacks.c:444
+#: src/callbacks.c:446
 msgid "xnec2c geometry optimizer"
 msgstr "xnec2c geometri optimize edici"
 
-#: src/callbacks.c:445
+#: src/callbacks.c:447
 #, c-format
 msgid ""
 "xnec2c was built without inotify support: the optimizer cannot be enabled."
 msgstr ""
 "xnec2c inotify desteği olmadan derlendi: optimize edici etkinleştirilemez."
 
-#: src/callbacks.c:466
+#: src/callbacks.c:467
 msgid "Xnec2c Optimizer"
 msgstr "Xnec2c Optimize Edici"
 
-#: src/callbacks.c:466
+#: src/callbacks.c:467
 #, c-format
 msgid ""
 "No files are selected for writing. However, xnec2c will still reload and "
@@ -3579,21 +3613,21 @@ msgstr ""
 "girdi dosyasını değişiklik üzerine yeniden yükleyecek ve hesaplayacaktır. "
 "\"Dosya->Optimizasyon Ayarları\" bölümünden yazılacak dosyaları seçin."
 
-#: src/callbacks.c:949 src/callbacks.c:1266 src/callbacks.c:1848
+#: src/callbacks.c:934 src/callbacks.c:1251 src/callbacks.c:1832
 msgid "Are you sure you wish to close this window?"
 msgstr "Bu pencereyi kapatmak istediğinizden emin misiniz?"
 
-#: src/callbacks.c:1480
+#: src/callbacks.c:1465
 #, c-format
 msgid "OpenGL is not available on this display; cannot enable renderer.\n"
 msgstr "Bu ekranda OpenGL kullanılamıyor; işleyici etkinleştirilemiyor.\n"
 
-#: src/callbacks.c:1788
+#: src/callbacks.c:1772
 #, c-format
 msgid "No open NEC2 input file"
 msgstr "Açık NEC2 girdi dosyası yok"
 
-#: src/callbacks.c:1879 src/callbacks.c:1909
+#: src/callbacks.c:1865 src/callbacks.c:1893
 msgid ""
 "NEC2 Editor's data may not be saved\n"
 "while the Frequency Loop is running"
@@ -3601,7 +3635,7 @@ msgstr ""
 "Frekans Döngüsü çalışırken\n"
 "NEC2 Düzenleyici verileri kaydedilemez"
 
-#: src/callbacks.c:1891 src/callbacks.c:1917
+#: src/callbacks.c:1877 src/callbacks.c:1901
 msgid "untitled.nec"
 msgstr "isimsiz.nec"
 
@@ -3620,211 +3654,193 @@ msgstr "geçersiz segment ölçeği kodlaması %d, model yarıçapı kullanılı
 msgid "far-field contribution needs radiation pattern data\n"
 msgstr "uzak alan katkısı ışınım örüntüsü verisi gerektirir\n"
 
-#: src/cmnd_edit.c:109
-#, c-format
-msgid ""
-"Get_Command_Data(): Error reading\n"
-"row data: Invalid list iterator"
-msgstr ""
-"Get_Command_Data(): Satır verisi okuma hatası:\n"
-"Geçersiz liste yineleyici"
-
-#: src/cmnd_edit.c:152
-#, c-format
-msgid ""
-"Set_Command_Data(): Error writing row data\n"
-"Please re-select row"
-msgstr ""
-"Set_Command_Data(): Satır verisi yazma hatası\n"
-"Lütfen satırı yeniden seçin"
-
-#: src/cmnd_edit.c:491
+#: src/cmnd_edit.c:581
 msgid "Voltage Real Part"
 msgstr "Gerilim Gerçek Kısmı"
 
-#: src/cmnd_edit.c:492
+#: src/cmnd_edit.c:582
 msgid "Voltage Imaginary Part"
 msgstr "Gerilim Sanal Kısmı"
 
-#: src/cmnd_edit.c:493 src/cmnd_edit.c:1775
+#: src/cmnd_edit.c:583 src/cmnd_edit.c:2131
 msgid "Normalization Factor"
 msgstr "Normalizasyon Faktörü"
 
-#: src/cmnd_edit.c:494 src/cmnd_edit.c:495 src/cmnd_edit.c:496
-#: src/cmnd_edit.c:532 src/cmnd_edit.c:533 src/cmnd_edit.c:2015
-#: src/cmnd_edit.c:2026 src/cmnd_edit.c:2027
+#: src/cmnd_edit.c:584 src/cmnd_edit.c:585 src/cmnd_edit.c:586
+#: src/cmnd_edit.c:622 src/cmnd_edit.c:623 src/cmnd_edit.c:2383
+#: src/cmnd_edit.c:2394 src/cmnd_edit.c:2395
 msgid "  ** NOT USED **"
 msgstr "  ** KULLANILMIYOR **"
 
-#: src/cmnd_edit.c:514
+#: src/cmnd_edit.c:604
 msgid "Num of Theta Angles"
 msgstr "Theta Açı Sayısı"
 
-#: src/cmnd_edit.c:515
+#: src/cmnd_edit.c:605
 msgid "Num of Phi Angles"
 msgstr "Phi Açı Sayısı"
 
-#: src/cmnd_edit.c:516
+#: src/cmnd_edit.c:606
 msgid "Theta Angle (deg)"
 msgstr "Theta Açısı (derece)"
 
-#: src/cmnd_edit.c:517
+#: src/cmnd_edit.c:607
 msgid "Phi Angle (deg)"
 msgstr "Phi Açısı (derece)"
 
-#: src/cmnd_edit.c:518
+#: src/cmnd_edit.c:608
 msgid "Eta Angle (deg)"
 msgstr "Eta Açısı (derece)"
 
-#: src/cmnd_edit.c:519
+#: src/cmnd_edit.c:609
 msgid "Theta Increment (deg)"
 msgstr "Theta Artışı (derece)"
 
-#: src/cmnd_edit.c:520
+#: src/cmnd_edit.c:610
 msgid "Phi Increment (deg)"
 msgstr "Phi Artışı (derece)"
 
-#: src/cmnd_edit.c:521
+#: src/cmnd_edit.c:611
 msgid "Minor/Major Axis"
 msgstr "Küçük/Büyük Eksen"
 
-#: src/cmnd_edit.c:534
+#: src/cmnd_edit.c:624
 msgid "X Position (m)"
 msgstr "X Konumu (m)"
 
-#: src/cmnd_edit.c:535
+#: src/cmnd_edit.c:625
 msgid "Y Position (m)"
 msgstr "Y Konumu (m)"
 
-#: src/cmnd_edit.c:536
+#: src/cmnd_edit.c:626
 msgid "Z Position (m)"
 msgstr "Z Konumu (m)"
 
-#: src/cmnd_edit.c:537
+#: src/cmnd_edit.c:627
 msgid "alpha Angle (deg)"
 msgstr "Alpha Açısı (derece)"
 
-#: src/cmnd_edit.c:538
+#: src/cmnd_edit.c:628
 msgid "beta Angle (deg)"
 msgstr "Beta Açısı (derece)"
 
-#: src/cmnd_edit.c:539
+#: src/cmnd_edit.c:629
 msgid "Current Moment (A.m)"
 msgstr "Akım Momenti (A.m)"
 
-#: src/cmnd_edit.c:1752
+#: src/cmnd_edit.c:2108
 msgid "Points in Z"
 msgstr "Z'deki Noktalar"
 
-#: src/cmnd_edit.c:1753
+#: src/cmnd_edit.c:2109
 msgid "Initial Z (m)"
 msgstr "Başlangıç Z (m)"
 
-#: src/cmnd_edit.c:1754
+#: src/cmnd_edit.c:2110
 msgid "Increment in Z"
 msgstr "Z Artışı"
 
-#: src/cmnd_edit.c:1755
+#: src/cmnd_edit.c:2111
 msgid "Field Point R (m)"
 msgstr "Alan Noktası R (m)"
 
-#: src/cmnd_edit.c:1766
+#: src/cmnd_edit.c:2122
 msgid "R (m) (Optional)"
 msgstr "R (m) (İsteğe Bağlı)"
 
-#: src/cmnd_edit.c:1779
+#: src/cmnd_edit.c:2135
 msgid "** NOT USED **"
 msgstr "** KULLANILMIYOR **"
 
-#: src/cmnd_edit.c:1989 src/cmnd_edit.c:2013
+#: src/cmnd_edit.c:2357 src/cmnd_edit.c:2381
 msgid "Resistance Ohm"
 msgstr "Direnç Ohm"
 
-#: src/cmnd_edit.c:1990
+#: src/cmnd_edit.c:2358
 msgid "Inductance uH"
 msgstr "Endüktans uH"
 
-#: src/cmnd_edit.c:1991
+#: src/cmnd_edit.c:2359
 msgid "Capacitance pF"
 msgstr "Kapasitans pF"
 
-#: src/cmnd_edit.c:2001
+#: src/cmnd_edit.c:2369
 msgid "Resistance Ohm/m"
 msgstr "Direnç Ohm/m"
 
-#: src/cmnd_edit.c:2002
+#: src/cmnd_edit.c:2370
 msgid "Inductance uH/m"
 msgstr "Endüktans uH/m"
 
-#: src/cmnd_edit.c:2003
+#: src/cmnd_edit.c:2371
 msgid "Capacitance pF/m"
 msgstr "Kapasitans pF/m"
 
-#: src/cmnd_edit.c:2014
+#: src/cmnd_edit.c:2382
 msgid "Reactance Ohm"
 msgstr "Reaktans Ohm"
 
-#: src/cmnd_edit.c:2686
+#: src/cmnd_edit.c:3103
 msgid "Points in X-axis"
 msgstr "X Eksenindeki Noktalar"
 
-#: src/cmnd_edit.c:2687
+#: src/cmnd_edit.c:3104
 msgid "Points in Y-axis"
 msgstr "Y Eksenindeki Noktalar"
 
-#: src/cmnd_edit.c:2688
+#: src/cmnd_edit.c:3105
 msgid "Points in Z-axis"
 msgstr "Z Eksenindeki Noktalar"
 
-#: src/cmnd_edit.c:2689
+#: src/cmnd_edit.c:3106
 msgid "First Point X (m)"
 msgstr "İlk Nokta X (m)"
 
-#: src/cmnd_edit.c:2690
+#: src/cmnd_edit.c:3107
 msgid "First Point Y (m)"
 msgstr "İlk Nokta Y (m)"
 
-#: src/cmnd_edit.c:2691
+#: src/cmnd_edit.c:3108
 msgid "First Point Z (m)"
 msgstr "İlk Nokta Z (m)"
 
-#: src/cmnd_edit.c:2692
+#: src/cmnd_edit.c:3109
 msgid "Increment in X (m)"
 msgstr "X Artışı (m)"
 
-#: src/cmnd_edit.c:2693
+#: src/cmnd_edit.c:3110
 msgid "Increment in Y (m)"
 msgstr "Y Artışı (m)"
 
-#: src/cmnd_edit.c:2694
+#: src/cmnd_edit.c:3111
 msgid "Increment in Z (m)"
 msgstr "Z Artışı (m)"
 
-#: src/cmnd_edit.c:2702
+#: src/cmnd_edit.c:3119
 msgid "Points along R"
 msgstr "R Boyunca Noktalar"
 
-#: src/cmnd_edit.c:2703
+#: src/cmnd_edit.c:3120
 msgid "Points along Phi"
 msgstr "Phi Boyunca Noktalar"
 
-#: src/cmnd_edit.c:2704
+#: src/cmnd_edit.c:3121
 msgid "Points along Theta"
 msgstr "Theta Boyunca Noktalar"
 
-#: src/cmnd_edit.c:2705
+#: src/cmnd_edit.c:3122
 msgid "First Point R (m)"
 msgstr "İlk Nokta R (m)"
 
-#: src/cmnd_edit.c:2706
+#: src/cmnd_edit.c:3123
 msgid "First Point Phi"
 msgstr "İlk Nokta Phi"
 
-#: src/cmnd_edit.c:2707
+#: src/cmnd_edit.c:3124
 msgid "First Point Theta"
 msgstr "İlk Nokta Theta"
 
-#: src/cmnd_edit.c:2708
+#: src/cmnd_edit.c:3125
 msgid "Increment in R (m)"
 msgstr "R Artışı (m)"
 
@@ -3857,6 +3873,192 @@ msgstr ""
 msgid "invalid color tone %d, using power\n"
 msgstr "geçersiz renk tonu %d, güç kullanılıyor\n"
 
+#: src/deck/deck_check.c:135
+#, c-format
+msgid ""
+"Geometry data error\n"
+"Tag number is negative"
+msgstr ""
+"Geometri veri hatası\n"
+"Etiket numarası negatif"
+
+#: src/deck/deck_check.c:143
+#, c-format
+msgid ""
+"Geometry data error\n"
+"Number of segments is less than 1"
+msgstr ""
+"Geometri veri hatası\n"
+"Segment sayısı 1'den küçük"
+
+#: src/deck/deck_check.c:149
+#, c-format
+msgid "warning - number of segments is greater than 1000000\n"
+msgstr "uyarı - segment sayısı 1000000'dan büyük\n"
+
+#: src/deck/deck_check.c:175 src/geometry.c:158
+#, c-format
+msgid "Arc angle exceeds 360 degrees"
+msgstr "Yay açısı 360 dereceyi aşıyor"
+
+#: src/deck/deck_check.c:209
+#, c-format
+msgid "Geometry GC data card error"
+msgstr "Geometri GC veri kartı hatası"
+
+#: src/deck/deck_check.c:233
+#, c-format
+msgid ""
+"\"GF\" card (NGF solution)\n"
+"is not supported"
+msgstr ""
+"\"GF\" kartı (NGF çözümü)\n"
+"desteklenmiyor"
+
+#: src/deck/deck_check.c:262 src/input.c:843
+#, c-format
+msgid "Move GM data card error"
+msgstr "Taşıma GM veri kartı hatası"
+
+#: src/deck/deck_check.c:351
+#, c-format
+msgid ""
+"Max frequency <= Min frequency in FR card\n"
+"Please check FR card data and correct"
+msgstr ""
+"FR kartında maksimum frekans <= minimum frekans\n"
+"Lütfen FR kartı verilerini kontrol edip düzeltin"
+
+#: src/deck/deck_check.c:417
+#, c-format
+msgid ""
+"radial wire g.s. approximation\n"
+"may not be used with Sommerfeld ground option"
+msgstr ""
+"radyal tel toprak sistemi yaklaşımı\n"
+"Sommerfeld toprak seçeneği ile kullanılamaz"
+
+#: src/deck/deck_check.c:447
+#, c-format
+msgid ""
+"Data fault on loading card\n"
+"itag step1 is greater than itag step2"
+msgstr ""
+"Yükleme kartında veri hatası\n"
+"itag step1, itag step2 değerinden büyük"
+
+#: src/deck/deck_check.c:474
+#, c-format
+msgid ""
+"Transmission Line impedance = 0\n"
+"is not valid. Please correct NT or TL card"
+msgstr ""
+"İletim hattı empedansı = 0\n"
+"geçerli değil. Lütfen NT veya TL kartını düzeltin"
+
+#: src/deck/deck_check.c:530
+#, c-format
+msgid ""
+"Surface wave option (I1=1)\n"
+"of RP command not implemented"
+msgstr ""
+"Yüzey dalgası seçeneği (I1=1)\n"
+"RP komutu uygulanmadı"
+
+#: src/deck/deck_check.c:537
+msgid "NTH below 1; computing one theta angle"
+msgstr "NTH 1'in altında; tek bir theta açısı hesaplanıyor"
+
+#: src/deck/deck_check.c:539
+msgid "NPH below 1; computing one phi angle"
+msgstr "NPH 1'in altında; tek bir phi açısı hesaplanıyor"
+
+#: src/deck/deck_check.c:699
+#, c-format
+msgid ""
+"%s card: tag 0 selects segment %d by absolute position in the structure, not "
+"within a tagged wire; give the wire a tag number and reference the segment "
+"within that tag unless absolute positioning is intended\n"
+msgstr ""
+"%s kartı: etiket 0, yapıdaki %d segmentini etiketlenmiş bir tel içinde "
+"değil, mutlak konumla seçer; mutlak konumlandırma amaçlanmıyorsa tele bir "
+"etiket numarası verin ve segmenti o etiket içinde belirtin\n"
+
+#: src/deck/deck_check.c:709 src/geometry.c:787
+#, c-format
+msgid ""
+"Parameter specifying segment\n"
+"position in a group of equal tags is zero"
+msgstr ""
+"Segmenti belirten parametre\n"
+"eşit etiket grubundaki konum sıfır"
+
+#: src/deck/deck_check.c:722 src/geometry.c:806
+#, c-format
+msgid ""
+"Segment tag number error: No segment found with tag %d.\n"
+"You are referencing an unknown tag or segment in a control card.\n"
+"Valid tags in your geometry are those assigned to GW/GA/GH/SP cards."
+msgstr ""
+"Segment etiket numarası hatası: %d etiketli segment bulunamadı.\n"
+"Bir kontrol kartında bilinmeyen bir etiket veya segmente başvuruyorsunuz.\n"
+"Geometrinizde geçerli etiketler GW/GA/GH/SP kartlarına atanmış olanlardır."
+
+# xnec2c-exempt: symbol
+#: src/deck/deck_problem.c:122 src/deck/deck_problem.c:126
+#: src/deck/deck_problem.c:130 src/deck/deck_problem.c:292 src/interface.c:227
+#: src/opt_file.c:342 src/opt_file.c:658 src/utils.c:417 src/utils.c:419
+#, c-format
+msgid "%s\n"
+msgstr ""
+
+#: src/deck/deck_text.c:289
+#, c-format
+msgid "Moved CM card from the geometry into the comments"
+msgstr "CM kartı geometriden yorumlara taşındı"
+
+#: src/deck/deck_text.c:293
+#, c-format
+msgid "Moved CM card from the commands into the comments"
+msgstr "CM kartı komutlardan yorumlara taşındı"
+
+#: src/deck/deck_text.c:380
+#, c-format
+msgid "Comments lacked their CE card; inserted one"
+msgstr "Yorumlarda CE kartı eksikti; bir tane eklendi"
+
+#: src/deck/deck_text.c:406 src/input.c:1069
+#, c-format
+msgid "Command card in geometry section"
+msgstr "Geometri bölümünde komut kartı"
+
+#: src/deck/deck_text.c:439 src/input.c:2372
+#, c-format
+msgid ""
+"Geometry data card error\n"
+"Unexpected EOF while reading input file\n"
+"Appending a default GE card"
+msgstr ""
+"Geometri veri kartı hatası\n"
+"Girdi dosyası okunurken beklenmeyen EOF\n"
+"Varsayılan GE kartı ekleniyor"
+
+#: src/deck/deck_text.c:446 src/input.c:2126
+#, c-format
+msgid ""
+"Command data card error\n"
+"Unexpected EOF while reading input file\n"
+"Appending a default EN card"
+msgstr ""
+"Komut veri kartı hatası\n"
+"Girdi dosyası okunurken beklenmeyen EOF\n"
+"Varsayılan EN kartı ekleniyor"
+
+#: src/deck/deck_text.c:552 src/utils.c:784
+#, c-format
+msgid "xnec2c[%d]: %s: Failed to open file: %s\n"
+msgstr "xnec2c[%d]: %s: Dosya açılamadı: %s\n"
+
 #: src/expr_edit.h:34
 msgid ""
 "Value is controlled by an SY expression.\n"
@@ -3872,12 +4074,12 @@ msgstr ""
 msgid "step size limited at z= %10.5f"
 msgstr "z= %10.5f konumunda adım boyutu sınırlandırıldı"
 
-#: src/fork.c:334 src/fork.c:593
+#: src/fork.c:337 src/fork.c:598
 #, c-format
 msgid "child %d  length %d  return %d\n"
 msgstr "alt süreç %d  uzunluk %d  dönüş %d\n"
 
-#: src/fork.c:599
+#: src/fork.c:604
 #, c-format
 msgid "early EOF?, child %d  length %d  return %d\n"
 msgstr "erken EOF?, alt süreç %d  uzunluk %d  dönüş %d\n"
@@ -4192,161 +4394,59 @@ msgstr ""
 msgid "VSWR vs Frequency"
 msgstr "VSWR - Frekans"
 
-#: src/geom_edit.c:108 src/geom_edit.c:1982 src/geom_edit.c:2254
-#: src/geom_edit.c:2685
-#, c-format
-msgid ""
-"Error reading row data\n"
-"Invalid list iterator"
-msgstr ""
-"Satır verisi okuma hatası\n"
-"Geçersiz liste yineleyici"
-
-#: src/geom_edit.c:151 src/geom_edit.c:181
-#, c-format
-msgid ""
-"Error writing row data\n"
-"Please re-select row"
-msgstr ""
-"Satır verisi yazma hatası\n"
-"Lütfen satırı yeniden seçin"
-
-#: src/geom_edit.c:577
-#, c-format
-msgid ""
-"GC card preceded by GW card\n"
-"with non-zero wire radius"
-msgstr ""
-"GC kartından önce sıfır olmayan\n"
-"tel yarıçaplı GW kartı var"
-
-#: src/geom_edit.c:581
-#, c-format
-msgid "No GW card before GC card"
-msgstr "GC kartından önce GW kartı yok"
-
-#: src/geom_edit.c:605
-#, c-format
-msgid ""
-"No GC card after a GW card\n"
-"with a zero wire radius"
-msgstr ""
-"Sıfır tel yarıçaplı GW kartından\n"
-"sonra GC kartı yok"
-
-#: src/geom_edit.c:614
-#, c-format
-msgid ""
-"GC card follows a GW card\n"
-"with non-zero wire radius"
-msgstr ""
-"GC kartı, sıfır olmayan tel yarıçaplı\n"
-"GW kartını takip ediyor"
-
-#: src/geom_edit.c:1019
-#, c-format
-msgid ""
-"SC card preceded by SP card\n"
-"with arbitrary patch type"
-msgstr ""
-"SC kartından önce keyfi yama tipli\n"
-"SP kartı var"
-
-#: src/geom_edit.c:1031
-#, c-format
-msgid "No SP or SM card before SC card"
-msgstr "SC kartından önce SP veya SM kartı yok"
-
-#: src/geom_edit.c:1051
-#, c-format
-msgid ""
-"No SC card after an SP card\n"
-"with non-arbitrary patch type"
-msgstr ""
-"Keyfi olmayan yama tipli SP kartından\n"
-"sonra SC kartı yok"
-
-#: src/geom_edit.c:1058
-#, c-format
-msgid ""
-"SC card follows an SP card\n"
-"with arbitrary patch type"
-msgstr ""
-"SC kartı, keyfi yama tipli\n"
-"SP kartını takip ediyor"
-
-#: src/geom_edit.c:1071
-#, c-format
-msgid "No SC card after an SM card"
-msgstr "SM kartından sonra SC kartı yok"
-
-#: src/geom_edit.c:1166
+#: src/geom_edit.c:1677
 msgid "Corner 1 - X"
 msgstr "Köşe 1 - X"
 
-#: src/geom_edit.c:1168
+#: src/geom_edit.c:1679
 msgid "Corner 1 - Y"
 msgstr "Köşe 1 - Y"
 
-#: src/geom_edit.c:1170
+#: src/geom_edit.c:1681
 msgid "Corner 1 - Z"
 msgstr "Köşe 1 - Z"
 
-#: src/geom_edit.c:1172
+#: src/geom_edit.c:1683
 msgid "Corner 2 - X"
 msgstr "Köşe 2 - X"
 
-#: src/geom_edit.c:1174
+#: src/geom_edit.c:1685
 msgid "Corner 2 - Y"
 msgstr "Köşe 2 - Y"
 
-#: src/geom_edit.c:1176
+#: src/geom_edit.c:1687
 msgid "Corner 2 - Z"
 msgstr "Köşe 2 - Z"
 
-#: src/geom_edit.c:2843
+#: src/geom_edit.c:3491
 msgid "SY Card Editor"
 msgstr "SY Kartı Düzenleyici"
 
-#: src/geom_edit.c:2853
+#: src/geom_edit.c:3504
 msgid "SY definition (e.g. FREQ=146, LAMBDA=300/FREQ):"
 msgstr "SY tanımı (ör. FREQ=146, LAMBDA=300/FREQ):"
 
-#: src/geom_edit.c:2952
+#: src/geom_edit.c:3640
 #, c-format
 msgid "NEC2 editor window not open"
 msgstr "NEC2 düzenleyici penceresi açık değil"
 
-#: src/geom_edit.c:2980
-#, c-format
-msgid ""
-"Frequency (FR) cards not yet processed.\n"
-"You may need to save the NEC2 Editor data first."
-msgstr ""
-"Frekans (FR) kartları henüz işlenmedi.\n"
-"Önce NEC2 Düzenleyici verilerini kaydetmeniz gerekebilir."
-
-#: src/geometry.c:118
+#: src/geometry.c:120
 #, c-format
 msgid "Number of segments < 1"
 msgstr "Segment sayısı < 1"
 
-#: src/geometry.c:155
-#, c-format
-msgid "Arc angle exceeds 360 degrees"
-msgstr "Yay açısı 360 dereceyi aşıyor"
-
-#: src/geometry.c:294
+#: src/geometry.c:297
 #, c-format
 msgid "Error in conect(): np > n"
 msgstr "conect() içinde hata: np > n"
 
-#: src/geometry.c:325 src/geometry.c:373
+#: src/geometry.c:328 src/geometry.c:379
 #, c-format
 msgid "geometry data error: segment %d extends below ground\n"
 msgstr "geometri veri hatası: segment %d toprak altına uzanıyor\n"
 
-#: src/geometry.c:326 src/geometry.c:374
+#: src/geometry.c:332 src/geometry.c:383
 #, c-format
 msgid ""
 "Geometry data error\n"
@@ -4355,12 +4455,12 @@ msgstr ""
 "Geometri veri hatası\n"
 "Segment toprak altına uzanıyor"
 
-#: src/geometry.c:383
+#: src/geometry.c:392
 #, c-format
 msgid "geometry data error: segment %d lies in ground plane\n"
 msgstr "geometri veri hatası: segment %d toprak düzleminde bulunuyor\n"
 
-#: src/geometry.c:384
+#: src/geometry.c:396
 #, c-format
 msgid ""
 "Geometry data error\n"
@@ -4369,18 +4469,12 @@ msgstr ""
 "Geometri veri hatası\n"
 "Segment toprak düzleminde bulunuyor"
 
-# xnec2c-exempt: name
-#: src/geometry.c:474
-#, c-format
-msgid "ipsym = 0\n"
-msgstr ""
-
-#: src/geometry.c:475
+#: src/geometry.c:486
 #, c-format
 msgid "Error: ipsym = 0"
 msgstr "Hata: ipsym = 0"
 
-#: src/geometry.c:528
+#: src/geometry.c:539
 #, c-format
 msgid ""
 "Segment connection count exceeds a full mesh, which is unlikely: data.n=%ld "
@@ -4389,7 +4483,7 @@ msgstr ""
 "Segment bağlantı sayısı tam bir örgüyü aşıyor, bu olası değil: data.n=%ld "
 "segj.maxcon=%lu\n"
 
-#: src/geometry.c:530
+#: src/geometry.c:544
 #, c-format
 msgid ""
 "Segment connection count exceeds a full mesh, which is unlikely!\n"
@@ -4398,7 +4492,7 @@ msgstr ""
 "Segment bağlantı sayısı tam bir örgüyü aşıyor, bu olası değil!\n"
 "Örtüşen veya neredeyse bağlı segmentleri kontrol edin\n"
 
-#: src/geometry.c:744
+#: src/geometry.c:786
 #, c-format
 msgid ""
 "check data, parameter specifying segment: position in a group of equal tags "
@@ -4407,51 +4501,12 @@ msgstr ""
 "veriyi kontrol edin, segmenti belirten parametre: eşit etiket grubundaki "
 "konum sıfır olmamalı\n"
 
-#: src/geometry.c:745
-#, c-format
-msgid ""
-"Parameter specifying segment\n"
-"position in a group of equal tags is zero"
-msgstr ""
-"Segmenti belirten parametre\n"
-"eşit etiket grubundaki konum sıfır"
-
-#: src/geometry.c:777
+#: src/geometry.c:802
 #, c-format
 msgid "no segment has an itag of %d\n"
 msgstr "itag değeri %d olan segment yok\n"
 
-#: src/geometry.c:781
-#, c-format
-msgid ""
-"Segment tag number error: Tag 0 is reserved and cannot be used.\n"
-"Check your geometry cards (especially GM cards) to ensure tag values are "
-"valid.\n"
-"For GM cards: verify 'start from tag' and 'tag increment' don't create tag 0."
-msgstr ""
-"Segment etiket numarası hatası: Etiket 0 ayrılmış ve kullanılamaz.\n"
-"Etiket değerlerinin geçerli olduğundan emin olmak için geometri kartlarınızı "
-"(özellikle GM kartları) kontrol edin.\n"
-"GM kartları için: 'başlangıç etiketi' ve 'etiket artışı'nın etiket 0 "
-"oluşturmadığını doğrulayın."
-
-#: src/geometry.c:789
-#, c-format
-msgid ""
-"Segment tag number error: No segment found with tag %d.\n"
-"You are referencing an unknown tag or segment in a control card.\n"
-"Valid tags in your geometry are those assigned to GW/GA/GH/SP cards."
-msgstr ""
-"Segment etiket numarası hatası: %d etiketli segment bulunamadı.\n"
-"Bir kontrol kartında bilinmeyen bir etiket veya segmente başvuruyorsunuz.\n"
-"Geometrinizde geçerli etiketler GW/GA/GH/SP kartlarına atanmış olanlardır."
-
-#: src/geometry.c:1064
-#, c-format
-msgid "corners of quadrilateral: patch do not lie in a plane\n"
-msgstr "dörtgenin köşeleri: yama bir düzlemde bulunmuyor\n"
-
-#: src/geometry.c:1065
+#: src/geometry.c:1083
 #, c-format
 msgid ""
 "Corners of quadrilateral\n"
@@ -4460,12 +4515,12 @@ msgstr ""
 "Dörtgen yamanın köşeleri\n"
 "bir düzlemde bulunmuyor"
 
-#: src/geometry.c:1170 src/geometry.c:1247 src/geometry.c:1325
+#: src/geometry.c:1188 src/geometry.c:1271 src/geometry.c:1355
 #, c-format
 msgid "geometry data error: segment %d lies in plane of symmetry\n"
 msgstr "geometri veri hatası: segment %d simetri düzleminde bulunuyor\n"
 
-#: src/geometry.c:1171 src/geometry.c:1248 src/geometry.c:1326
+#: src/geometry.c:1192 src/geometry.c:1275 src/geometry.c:1359
 #, c-format
 msgid ""
 "Geometry data error\n"
@@ -4474,12 +4529,12 @@ msgstr ""
 "Geometri veri hatası\n"
 "Segment simetri düzleminde bulunuyor"
 
-#: src/geometry.c:1207 src/geometry.c:1284 src/geometry.c:1359
+#: src/geometry.c:1228 src/geometry.c:1311 src/geometry.c:1392
 #, c-format
 msgid "geometry data error: patch %d lies in plane of symmetry\n"
 msgstr "geometri veri hatası: yama %d simetri düzleminde bulunuyor\n"
 
-#: src/geometry.c:1208 src/geometry.c:1285 src/geometry.c:1360
+#: src/geometry.c:1232 src/geometry.c:1315 src/geometry.c:1396
 #, c-format
 msgid ""
 "Geometry data error\n"
@@ -4488,7 +4543,22 @@ msgstr ""
 "Geometri veri hatası\n"
 "Yama simetri düzleminde bulunuyor"
 
-#: src/geometry.c:1480
+#: src/geometry.c:1505
+msgid "Probable invalid segment geometry.\n"
+msgstr "Muhtemelen geçersiz segment geometrisi.\n"
+
+#: src/geometry.c:1507
+#, c-format
+msgid ""
+"Invalid segment geometry.\n"
+"See warnings in the console for detail.\n"
+"Trying to continue..."
+msgstr ""
+"Geçersiz segment geometrisi.\n"
+"Ayrıntılar için konsoldaki uyarılara bakın.\n"
+"Devam etmeye çalışılıyor..."
+
+#: src/geometry.c:1538
 #, c-format
 msgid ""
 "tag=%d/seg=%d: endpoint distance=%.3e is too close (below connection "
@@ -4497,12 +4567,12 @@ msgstr ""
 "tag=%d/seg=%d: uç nokta mesafesi=%.3e çok yakın (bağlantı eşiği=%.3e "
 "altında); segment kendine bağlanacak\n"
 
-#: src/geometry.c:1485
+#: src/geometry.c:1543
 #, c-format
 msgid "tag=%d: suppressing additional self-connection warnings\n"
 msgstr "tag=%d: ek kendine bağlanma uyarıları bastırılıyor\n"
 
-#: src/geometry.c:1530
+#: src/geometry.c:1589
 #, c-format
 msgid ""
 "tag=%d/seg=%d: coincides with tag=%d/seg=%d; NEC2 cannot separate the "
@@ -4511,12 +4581,12 @@ msgstr ""
 "tag=%d/seg=%d: tag=%d/seg=%d ile çakışıyor; NEC2 çakışan segmentlerin "
 "akımlarını ayıramaz\n"
 
-#: src/geometry.c:1535
+#: src/geometry.c:1594
 #, c-format
 msgid "tag=%d: suppressing additional coincident segment warnings\n"
 msgstr "tag=%d: çakışan segmentler için ek uyarılar bastırılıyor\n"
 
-#: src/geometry.c:1580
+#: src/geometry.c:1641
 #, c-format
 msgid ""
 "tag=%d/seg=%d: end gap=%.3e to tag=%d/seg=%d lies beyond connection "
@@ -4526,12 +4596,12 @@ msgstr ""
 "%.3e değerinin ötesinde ancak bunun %gx katı dahilinde; NEC2 bu uçları "
 "bağlantısız bırakır\n"
 
-#: src/geometry.c:1586
+#: src/geometry.c:1647
 #, c-format
 msgid "tag=%d: suppressing additional near-miss junction warnings\n"
 msgstr "tag=%d: bağlanmaya yakın eklemler için ek uyarılar bastırılıyor\n"
 
-#: src/geometry.c:1639
+#: src/geometry.c:1702
 #, c-format
 msgid ""
 "tag=%d/seg=%d: length=%.3e is too short (and close enough) to tag=%d/seg=%d "
@@ -4541,7 +4611,7 @@ msgstr ""
 "yeterince yakın), bağlantı tespiti başarısız olabilir veya kısa devre "
 "yapabilir\n"
 
-#: src/geometry.c:1645
+#: src/geometry.c:1708
 #, c-format
 msgid ""
 "tag=%d: suppressing additional connection detection may fail or short "
@@ -4550,7 +4620,7 @@ msgstr ""
 "tag=%d: ek bağlantı tespiti başarısız olabilir veya kısa devre uyarıları "
 "bastırılıyor\n"
 
-#: src/geometry.c:1678
+#: src/geometry.c:1742
 #, c-format
 msgid ""
 "tag=%d/seg=%d: length/wavelength ratio of %.3f < 0.001; similarity of "
@@ -4560,12 +4630,12 @@ msgstr ""
 "tag=%d/seg=%d: uzunluk/dalga boyu oranı %.3f < 0.001; akım bileşenlerinin "
 "benzerliği sayısal hatalara yol açar (min=0.001, iyi=0.05, önerilen <= 0.1)\n"
 
-#: src/geometry.c:1683
+#: src/geometry.c:1747
 #, c-format
 msgid "tag=%d: suppressing additional short wavelength ratio errors\n"
 msgstr "tag=%d: ek kısa dalga boyu oranı hataları bastırılıyor\n"
 
-#: src/geometry.c:1697
+#: src/geometry.c:1762
 #, c-format
 msgid ""
 "tag=%d/seg=%d: length/wavelength ratio of %.3f > 0.1; current sampling "
@@ -4576,12 +4646,12 @@ msgstr ""
 "çözünürlüğü segment aralığıyla sınırlı (min=0.001, iyi=0.05, önerilen <= "
 "0.1)\n"
 
-#: src/geometry.c:1702
+#: src/geometry.c:1767
 #, c-format
 msgid "tag=%d: suppressing additional long wavelength ratio warnings\n"
 msgstr "tag=%d: ek uzun dalga boyu oranı uyarıları bastırılıyor\n"
 
-#: src/geometry.c:1716
+#: src/geometry.c:1782
 #, c-format
 msgid ""
 "tag=%d/seg=%d: length/wavelength ratio of %.3f > 0.05; shorter segments "
@@ -4592,12 +4662,12 @@ msgstr ""
 "bölgelerinde daha kısa segmentler doğruluğu artırır (min=0.001, iyi=0.05, "
 "önerilen <=0.1)\n"
 
-#: src/geometry.c:1721
+#: src/geometry.c:1787
 #, c-format
 msgid "tag=%d: suppressing additional accuracy improvement suggestions\n"
 msgstr "tag=%d: ek doğruluk iyileştirme önerileri bastırılıyor\n"
 
-#: src/geometry.c:1752
+#: src/geometry.c:1818
 #, c-format
 msgid ""
 "tag=%d/seg=%d: length/radius ratio of %.1f < 2.0; standard thin-wire kernel "
@@ -4606,12 +4676,12 @@ msgstr ""
 "tag=%d/seg=%d: uzunluk/yarıçap oranı %.1f < 2.0; standart ince tel çekirdeği "
 "alan hatası %%1'i büyük farkla aşıyor (min=2.0, %%1doğru=8.0)\n"
 
-#: src/geometry.c:1757
+#: src/geometry.c:1823
 #, c-format
 msgid "tag=%d: suppressing additional standard kernel ratio errors\n"
 msgstr "tag=%d: ek standart çekirdek oranı hataları bastırılıyor\n"
 
-#: src/geometry.c:1771
+#: src/geometry.c:1838
 #, c-format
 msgid ""
 "tag=%d/seg=%d: length/radius ratio of %.1f < 8.0; standard thin-wire kernel "
@@ -4620,12 +4690,12 @@ msgstr ""
 "tag=%d/seg=%d: uzunluk/yarıçap oranı %.1f < 8.0; standart ince tel çekirdeği "
 "alan hatası %%1'i aşıyor (min=2.0, %%1doğru=8.0)\n"
 
-#: src/geometry.c:1776
+#: src/geometry.c:1843
 #, c-format
 msgid "tag=%d: suppressing additional standard kernel ratio warnings\n"
 msgstr "tag=%d: ek standart çekirdek oranı uyarıları bastırılıyor\n"
 
-#: src/geometry.c:1792
+#: src/geometry.c:1859
 #, c-format
 msgid ""
 "tag=%d/seg=%d: length/radius ratio of %.1f < 0.5; extended thin-wire kernel "
@@ -4634,12 +4704,12 @@ msgstr ""
 "tag=%d/seg=%d: uzunluk/yarıçap oranı %.1f < 0.5; genişletilmiş ince tel "
 "çekirdeği alan hatası %%1'i büyük farkla aşıyor (min=0.5, %%1doğru=2.0)\n"
 
-#: src/geometry.c:1797
+#: src/geometry.c:1864
 #, c-format
 msgid "tag=%d: suppressing additional extended kernel ratio errors\n"
 msgstr "tag=%d: ek genişletilmiş çekirdek oranı hataları bastırılıyor\n"
 
-#: src/geometry.c:1811
+#: src/geometry.c:1879
 #, c-format
 msgid ""
 "tag=%d/seg=%d: length/radius ratio of %.1f < 2.0; extended thin-wire kernel "
@@ -4648,24 +4718,24 @@ msgstr ""
 "tag=%d/seg=%d: uzunluk/yarıçap oranı %.1f < 2.0; genişletilmiş ince tel "
 "çekirdeği alan hatası %%1'i aşıyor (min=0.5, %%1doğru=2.0)\n"
 
-#: src/geometry.c:1816
+#: src/geometry.c:1884
 #, c-format
 msgid "tag=%d: suppressing additional extended kernel ratio warnings\n"
 msgstr "tag=%d: ek genişletilmiş çekirdek oranı uyarıları bastırılıyor\n"
 
-#: src/geometry.c:1833
+#: src/geometry.c:1901
 #, c-format
 msgid "Skipping overlap check for %d segments (use --force-verify to enable)\n"
 msgstr ""
 "%d segment için örtüşme kontrolü atlanıyor (etkinleştirmek için --force-"
 "verify kullanın)\n"
 
-#: src/geometry.c:1837
+#: src/geometry.c:1905
 #, c-format
 msgid "Forcing overlap check for %d segments\n"
 msgstr "%d segment için örtüşme kontrolü zorlanıyor\n"
 
-#: src/geometry.c:1849
+#: src/geometry.c:1917
 #, c-format
 msgid "skipping frequency-dependent checks - no frequency data\n"
 msgstr "frekansa bağlı kontrolleri atlıyor - frekans verisi yok\n"
@@ -4738,22 +4808,22 @@ msgstr "# Yakın H alanı\n"
 msgid "# Poynting Vector\n"
 msgstr "# Poynting Vektörü\n"
 
-#: src/gnuplot.c:371
+#: src/gnuplot.c:373
 #, c-format
 msgid "# Radiation Pattern\n"
 msgstr "# Işınım Örüntüsü\n"
 
-#: src/gnuplot.c:506
+#: src/gnuplot.c:508
 #, c-format
 msgid "# structure patch segments\n"
 msgstr "# yapı yama segmentleri\n"
 
-#: src/gnuplot.c:541
+#: src/gnuplot.c:543
 #, c-format
 msgid "# structure wire segments\n"
 msgstr "# yapı tel segmentleri\n"
 
-#: src/gnuplot.c:571
+#: src/gnuplot.c:573
 #, c-format
 msgid ""
 "View with: gnuplot -e \"set terminal qt; splot '%s' with lines; pause mouse "
@@ -4762,11 +4832,11 @@ msgstr ""
 "Şununla görüntüleyin: gnuplot -e \"set terminal qt; splot '%s' with lines; "
 "pause mouse close\"\n"
 
-#: src/gnuplot.c:583
+#: src/gnuplot.c:585
 msgid "Save Currents and Charges to CSV"
 msgstr "Akımları ve Yükleri CSV'ye Kaydet"
 
-#: src/gnuplot.c:584
+#: src/gnuplot.c:586
 #, c-format
 msgid ""
 "You must enable current data by clicking \"Currents\" or \"Charges\"in the "
@@ -4775,11 +4845,11 @@ msgstr ""
 "Ana xnec2c penceresinde \"Akımlar\" veya \"Yükler\"e tıklayarak akım "
 "verilerini etkinleştirmelisiniz."
 
-#: src/gnuplot.c:649 src/gnuplot.c:659
+#: src/gnuplot.c:651 src/gnuplot.c:661
 msgid "Save Patch Currents to CSV"
 msgstr "Yama Akımlarını CSV'ye Kaydet"
 
-#: src/gnuplot.c:650
+#: src/gnuplot.c:652
 #, c-format
 msgid ""
 "You must enable current data by clicking \"Currents\" or \"Charges\" in the "
@@ -4788,7 +4858,7 @@ msgstr ""
 "Ana xnec2c penceresinde \"Akımlar\" veya \"Yükler\"e tıklayarak akım "
 "verilerini etkinleştirmelisiniz."
 
-#: src/gnuplot.c:660
+#: src/gnuplot.c:662
 #, c-format
 msgid "No surface patches in this model."
 msgstr "Bu modelde yüzey yaması yok."
@@ -4803,7 +4873,7 @@ msgstr "b, a'dan küçük"
 msgid "step size limited at z = %12.5E\n"
 msgstr "adım boyutu Z = %12.5E'de sınırlandı\n"
 
-#: src/input.c:151
+#: src/input.c:161
 #, c-format
 msgid ""
 "Error reading Comments\n"
@@ -4812,7 +4882,7 @@ msgstr ""
 "Yorumları okuma hatası\n"
 "Beklenmeyen EOF (Dosya Sonu)"
 
-#: src/input.c:165
+#: src/input.c:175
 #, c-format
 msgid ""
 "Error reading Comments\n"
@@ -4821,7 +4891,7 @@ msgstr ""
 "Yorumları okuma hatası\n"
 "Yorum anımsatıcısı kısa veya eksik"
 
-#: src/input.c:176
+#: src/input.c:186
 #, c-format
 msgid ""
 "Read_Comments():\n"
@@ -4832,85 +4902,41 @@ msgstr ""
 " Girdi dosyası okuma hatası\n"
 "Yorum anımsatıcısı yanlış"
 
-#: src/input.c:216
-#, c-format
-msgid ""
-"Geometry data error\n"
-"Tag number is negative"
-msgstr ""
-"Geometri veri hatası\n"
-"Etiket numarası negatif"
-
-#: src/input.c:223
-#, c-format
-msgid ""
-"Geometry data error\n"
-"Number of segments is less than 1"
-msgstr ""
-"Geometri veri hatası\n"
-"Segment sayısı 1'den küçük"
-
-#: src/input.c:230
-#, c-format
-msgid "warning - number of segments is greater than 1000000\n"
-msgstr "uyarı - segment sayısı 1000000'dan büyük\n"
-
 #: src/input.c:253
-#, c-format
-msgid ""
-"%s card: tag 0 selects segment %d by absolute position in the structure, not "
-"within a tagged wire; give the wire a tag number and reference the segment "
-"within that tag unless absolute positioning is intended\n"
-msgstr ""
-"%s kartı: etiket 0, yapıdaki %d segmentini etiketlenmiş bir tel içinde "
-"değil, mutlak konumla seçer; mutlak konumlandırma amaçlanmıyorsa tele bir "
-"etiket numarası verin ve segmenti o etiket içinde belirtin\n"
-
-#: src/input.c:300
 #, c-format
 msgid "%s data card error: Spurious character '%c' at column %d\n"
 msgstr "%s veri kartı hatası: beklenmeyen karakter '%c' %d sütununda\n"
 
-#: src/input.c:302
-#, c-format
-msgid ""
-"Data card error\n"
-"Spurious character in card"
-msgstr ""
-"Veri kartı hatası\n"
-"Kartta beklenmeyen karakter"
-
-#: src/input.c:373
+#: src/input.c:359
 #, c-format
 msgid "%s: expression evaluation failed for \"%s\"\n"
 msgstr "%s: \"%s\" için ifade değerlendirmesi başarısız oldu\n"
 
-#: src/input.c:414
-#, c-format
-msgid "SY card: no line content available\n"
-msgstr "SY kartı: satır içeriği mevcut değil\n"
-
-#: src/input.c:415
+#: src/input.c:403
 #, c-format
 msgid "SY card: no line content available"
 msgstr "SY kartı: satır içeriği mevcut değil"
 
-#: src/input.c:432
-#, c-format
-msgid "SY card: missing '=' in definition\n"
-msgstr "SY kartı: tanımda '=' eksik\n"
-
-#: src/input.c:433
+#: src/input.c:420
 #, c-format
 msgid "SY card: missing '=' in definition"
 msgstr "SY kartı: tanımda '=' eksik"
 
-#: src/input.c:466
+#: src/input.c:459
 #, c-format
 msgid "SY card: symbol definition failed for %s=%s\n"
 msgstr "SY kartı: %s=%s için sembol tanımı başarısız oldu\n"
 
-#: src/input.c:653
+#: src/input.c:608
+#, c-format
+msgid ""
+"GC card follows a GW card\n"
+"with non-zero wire radius"
+msgstr ""
+"GC kartı, sıfır olmayan tel yarıçaplı\n"
+"GW kartını takip ediyor"
+
+#: src/input.c:622
 #, c-format
 msgid ""
 "Geometry data error\n"
@@ -4919,162 +4945,131 @@ msgstr ""
 "Geometri veri hatası\n"
 "Konik tel için GC kartı yok"
 
-#: src/input.c:660
+#: src/input.c:653
 #, c-format
-msgid "Geometry GC data card error"
-msgstr "Geometri GC veri kartı hatası"
+msgid "No GW card before GC card"
+msgstr "GC kartından önce GW kartı yok"
 
-#: src/input.c:676
+#: src/input.c:662
 #, c-format
 msgid "Geometry GX data card error"
 msgstr "Geometri GX veri kartı hatası"
 
-#: src/input.c:699
+#: src/input.c:686
 #, c-format
 msgid "Geometry GR data card error"
 msgstr "Geometri GR veri kartı hatası"
 
-#: src/input.c:753
+#: src/input.c:744
 #, c-format
 msgid "No geometry data cards"
 msgstr "Geometri veri kartı yok"
 
-#: src/input.c:764
-msgid "Probable invalid segment geometry.\n"
-msgstr "Muhtemelen geçersiz segment geometrisi.\n"
-
-#: src/input.c:765
-#, c-format
-msgid ""
-"Invalid segment geometry.\n"
-"See warnings in the console for detail.\n"
-"Trying to continue..."
-msgstr ""
-"Geçersiz segment geometrisi.\n"
-"Ayrıntılar için konsoldaki uyarılara bakın.\n"
-"Devam etmeye çalışılıyor..."
-
-#: src/input.c:771
+#: src/input.c:757
 #, c-format
 msgid "Probable invalid segment geometry (see above)\n"
 msgstr "Muhtemelen geçersiz segment geometrisi (yukarıya bakın)\n"
 
-#: src/input.c:775
+#: src/input.c:760
 #, c-format
 msgid "verify_segments() passed\n"
 msgstr "verify_segments() başarılı\n"
 
-#: src/input.c:812
+#: src/input.c:797
 #, c-format
 msgid "segment data error: tag=%d si=%f, bi=%f\n"
 msgstr "segment veri hatası: tag=%d si=%f, bi=%f\n"
 
-#: src/input.c:814
+#: src/input.c:802
 #, c-format
 msgid "Segment data error, zero-length line?  See console."
 msgstr "Segment veri hatası, sıfır uzunluklu çizgi mi? Konsola bakın."
 
-#: src/input.c:854
-#, c-format
-msgid "Move GM data card error"
-msgstr "Taşıma GM veri kartı hatası"
-
-#: src/input.c:870 src/input.c:911 src/input.c:928 src/input.c:946
-#: src/input.c:954
-#, c-format
-msgid "Patch data card error"
-msgstr "Yama veri kartı hatası"
-
-#: src/input.c:892
+#: src/input.c:870
 #, c-format
 msgid "Patch data error"
 msgstr "Yama veri hatası"
 
-#: src/input.c:1001
+#: src/input.c:900
 #, c-format
 msgid ""
-"\"GF\" card (NGF solution)\n"
-"is not supported"
+"SC card follows an SP card\n"
+"with arbitrary patch type"
 msgstr ""
-"\"GF\" kartı (NGF çözümü)\n"
-"desteklenmiyor"
+"SC kartı, keyfi yama tipli\n"
+"SP kartını takip ediyor"
 
-#: src/input.c:1006
+#: src/input.c:923 src/input.c:946 src/input.c:967 src/input.c:987
+#: src/input.c:995
+#, c-format
+msgid "Patch data card error"
+msgstr "Yama veri kartı hatası"
+
+#: src/input.c:1047
 #, c-format
 msgid "Ignoring CM card in geometry"
 msgstr "Geometride CM kartı yoksayılıyor"
 
-#: src/input.c:1019
+#: src/input.c:1059
 #, c-format
 msgid "geometry data card error (nwire=%d)\n"
 msgstr "geometri veri kartı hatası (nwire=%d)\n"
 
 # xnec2c-exempt: symbol
-#: src/input.c:1020
+#: src/input.c:1060
 #, c-format
 msgid "%2s %3d %5d %10.5f %10.5f %10.5f %10.5f %10.5f %10.5f %10.5f\n"
 msgstr ""
 
-#: src/input.c:1026
-#, c-format
-msgid "Command card in geometry section"
-msgstr "Geometri bölümünde komut kartı"
-
-#: src/input.c:1028
+#: src/input.c:1075
 #, c-format
 msgid "Unrecognized geometry card"
 msgstr "Tanınmayan geometri kartı"
 
-#: src/input.c:1052
+#: src/input.c:1100
 #, c-format
 msgid "Failed to initialize symbol table\n"
 msgstr "Sembol tablosu başlatılamadı\n"
 
-#: src/input.c:1053
+#: src/input.c:1101
 #, c-format
 msgid "Failed to initialize symbol table"
 msgstr "Sembol tablosu başlatılamadı"
 
-#: src/input.c:1193
+#: src/input.c:1235
 #, c-format
 msgid "No FR card: computing one step at the NEC-2 default %g MHz\n"
 msgstr "FR kartı yok: NEC-2 varsayılanı olan %g MHz'de bir adım hesaplanıyor\n"
 
-#: src/input.c:1284
+#: src/input.c:1294
 #, c-format
-msgid "ignoring CM card in commands\n"
-msgstr "komutlarda CM kartı yoksayılıyor\n"
+msgid ""
+"Theta > 90 deg. with ground specified\n"
+"Please check RP card data and correct"
+msgstr ""
+"Toprak belirtilmiş durumda theta > 90 derece\n"
+"Lütfen RP kartı verilerini kontrol edip düzeltin"
 
-#: src/input.c:1285
+#: src/input.c:1303 src/radiation.c:912
 #, c-format
-msgid "Ignoring CM card in commands"
-msgstr "Komutlarda CM kartı yoksayılıyor"
+msgid ""
+"Theta > 90 deg with ground specified\n"
+"Please check RP card data and correct"
+msgstr ""
+"Toprak belirtilmiş durumda theta > 90 derece\n"
+"Lütfen RP kartı verilerini kontrol edip düzeltin"
 
-#: src/input.c:1297
+#: src/input.c:1437
 #, c-format
 msgid "CP card is ignored: coupling calculation not implemented\n"
 msgstr "CP kartı yoksayılıyor: kuplaj hesabı uygulanmadı\n"
 
-#: src/input.c:1393
+#: src/input.c:1537
 #, c-format
 msgid "Skipping duplicate FR card at %g MHz\n"
 msgstr "Yinelenen FR kartı %g MHz'de atlanıyor\n"
 
-#: src/input.c:1458
-#, c-format
-msgid "Max frequency <= Min frequency in FR card\n"
-msgstr "FR kartında maksimum frekans <= minimum frekans\n"
-
-#: src/input.c:1459
-#, c-format
-msgid ""
-"Max frequency <= Min frequency in FR card\n"
-"Please check FR card data and correct"
-msgstr ""
-"FR kartında maksimum frekans <= minimum frekans\n"
-"Lütfen FR kartı verilerini kontrol edip düzeltin"
-
-#: src/input.c:1482
+#: src/input.c:1602
 #, c-format
 msgid ""
 "Fix the GE/GN cards:\n"
@@ -5084,39 +5079,7 @@ msgstr ""
 "GE/GN kartlarını düzeltin:\n"
 "GE kartı toprak olduğunu belirtiyor, ancak GN aksini gösteriyor."
 
-#: src/input.c:1496
-#, c-format
-msgid "theta > 90 deg. with ground specified\n"
-msgstr "toprak belirtilmiş durumda theta > 90 derece\n"
-
-#: src/input.c:1497 src/radiation.c:911
-#, c-format
-msgid ""
-"Theta > 90 deg with ground specified\n"
-"Please check RP card data and correct"
-msgstr ""
-"Toprak belirtilmiş durumda theta > 90 derece\n"
-"Lütfen RP kartı verilerini kontrol edip düzeltin"
-
-#: src/input.c:1506
-#, c-format
-msgid ""
-"radial wire g.s. approximation: may not be used with Sommerfeld ground "
-"option\n"
-msgstr ""
-"radyal tel toprak sistemi yaklaşımı: Sommerfeld toprak seçeneği ile "
-"kullanılamaz\n"
-
-#: src/input.c:1507
-#, c-format
-msgid ""
-"radial wire g.s. approximation\n"
-"may not be used with Sommerfeld ground option"
-msgstr ""
-"radyal tel toprak sistemi yaklaşımı\n"
-"Sommerfeld toprak seçeneği ile kullanılamaz"
-
-#: src/input.c:1555
+#: src/input.c:1646
 #, c-format
 msgid ""
 "data fault on loading card no %d: itag step1 %d is greater than itag step2 "
@@ -5125,38 +5088,7 @@ msgstr ""
 "yükleme kartı no %d üzerinde veri hatası: itag step1 %d, itag step2 %d "
 "değerinden büyük\n"
 
-#: src/input.c:1557
-#, c-format
-msgid ""
-"Data fault on loading card\n"
-"itag step1 is greater than itag step2"
-msgstr ""
-"Yükleme kartında veri hatası\n"
-"itag step1, itag step2 değerinden büyük"
-
-#: src/input.c:1686
-#, c-format
-msgid ""
-"Transmission Line impedance = 0: is not valid. Please correct NT or TL card\n"
-msgstr ""
-"İletim hattı empedansı = 0: geçerli değil. Lütfen NT veya TL kartını "
-"düzeltin\n"
-
-#: src/input.c:1687
-#, c-format
-msgid ""
-"Transmission Line impedance = 0\n"
-"is not valid. Please correct NT or TL card"
-msgstr ""
-"İletim hattı empedansı = 0\n"
-"geçerli değil. Lütfen NT veya TL kartını düzeltin"
-
-#: src/input.c:1698
-#, c-format
-msgid "Segment number error in TL or NT card\n"
-msgstr "TL veya NT kartında segment numarası hatası\n"
-
-#: src/input.c:1699
+#: src/input.c:1796
 #, c-format
 msgid ""
 "Segment number\n"
@@ -5165,57 +5097,25 @@ msgstr ""
 "NT veya TL kartında\n"
 "segment numarası hatası"
 
-#: src/input.c:1721
+#: src/input.c:1841
 #, c-format
 msgid "PQ and PT cards are ignored: printing to file not implemented\n"
 msgstr "PQ ve PT kartları yoksayılıyor: dosyaya yazdırma uygulanmadı\n"
 
-#: src/input.c:1725
+#: src/input.c:1845
 #, c-format
 msgid "PL card is ignored: plotting to file not supported\n"
 msgstr "PL kartı yoksayılıyor: dosyaya çizim desteklenmiyor\n"
 
-#: src/input.c:1731
-#, c-format
-msgid "Surface wave option (I1=1): of RP command not implemented\n"
-msgstr "Yüzey dalgası seçeneği (I1=1): RP komutu uygulanmadı\n"
-
-#: src/input.c:1732
-#, c-format
-msgid ""
-"Surface wave option (I1=1)\n"
-"of RP command not implemented"
-msgstr ""
-"Yüzey dalgası seçeneği (I1=1)\n"
-"RP komutu uygulanmadı"
-
-#: src/input.c:1764
-#, c-format
-msgid ""
-"Theta > 90 deg. with ground specified: Please check RP card data and "
-"correct\n"
-msgstr ""
-"Toprak belirtilmiş durumda theta > 90 derece: Lütfen RP kartı verilerini "
-"kontrol edip düzeltin\n"
-
-#: src/input.c:1765
-#, c-format
-msgid ""
-"Theta > 90 deg. with ground specified\n"
-"Please check RP card data and correct"
-msgstr ""
-"Toprak belirtilmiş durumda theta > 90 derece\n"
-"Lütfen RP kartı verilerini kontrol edip düzeltin"
-
-#: src/input.c:1832
+#: src/input.c:1938
 msgid "Geometry card in command section"
 msgstr "Komut bölümünde geometri kartı"
 
-#: src/input.c:1835
+#: src/input.c:1941
 msgid "Unrecognized command card"
 msgstr "Tanınmayan komut kartı"
 
-#: src/input.c:1880
+#: src/input.c:1993
 #, c-format
 msgid ""
 "Missing or surface-wave RP card: Radiation pattern and gain calculations "
@@ -5224,37 +5124,12 @@ msgstr ""
 "Eksik veya yüzey dalgası RP kartı: Işınım örüntüsü ve kazanç hesaplamaları "
 "devre dışı\n"
 
-#: src/input.c:1907
+#: src/input.c:2020
 #, c-format
 msgid "Unexpected exit from while loop"
 msgstr "While döngüsünden beklenmeyen çıkış"
 
-#: src/input.c:1998
-#, c-format
-msgid ""
-"command data card error: Unexpected EOF while reading input file - appending "
-"EN card\n"
-msgstr ""
-"komut veri kartı hatası: Girdi dosyası okunurken beklenmeyen EOF - EN kartı "
-"ekleniyor\n"
-
-#: src/input.c:1999
-#, c-format
-msgid ""
-"Command data card error\n"
-"Unexpected EOF while reading input file\n"
-"Appending a default EN card"
-msgstr ""
-"Komut veri kartı hatası\n"
-"Girdi dosyası okunurken beklenmeyen EOF\n"
-"Varsayılan EN kartı ekleniyor"
-
-#: src/input.c:2016
-#, c-format
-msgid "command data card error: card's mnemonic code too short or missing\n"
-msgstr "komut veri kartı hatası: kartın mnemonik kodu çok kısa veya eksik\n"
-
-#: src/input.c:2017
+#: src/input.c:2144
 #, c-format
 msgid ""
 "Command data card error\n"
@@ -5263,36 +5138,20 @@ msgstr ""
 "Komut veri kartı hatası\n"
 "Mnemonik kod çok kısa veya eksik"
 
-#: src/input.c:2073 src/input.c:2104
+#: src/input.c:2182 src/input.c:2419
+#, c-format
+msgid ""
+"Data card error\n"
+"Spurious character in card"
+msgstr ""
+"Veri kartı hatası\n"
+"Kartta beklenmeyen karakter"
+
+#: src/input.c:2195 src/input.c:2228
 msgid "command data"
 msgstr "komut verileri"
 
-#: src/input.c:2218
-#, c-format
-msgid ""
-"geometry data card error: Unexpected EOF while reading input file - "
-"appending GE card\n"
-msgstr ""
-"geometri veri kartı hatası: Girdi dosyası okunurken beklenmeyen EOF - GE "
-"kartı ekleniyor\n"
-
-#: src/input.c:2219
-#, c-format
-msgid ""
-"Geometry data card error\n"
-"Unexpected EOF while reading input file\n"
-"Appending a default GE card"
-msgstr ""
-"Geometri veri kartı hatası\n"
-"Girdi dosyası okunurken beklenmeyen EOF\n"
-"Varsayılan GE kartı ekleniyor"
-
-#: src/input.c:2236
-#, c-format
-msgid "geometry data card error: card's mnemonic code too short or missing\n"
-msgstr "geometri veri kartı hatası: kartın mnemonik kodu çok kısa veya eksik\n"
-
-#: src/input.c:2237
+#: src/input.c:2390
 #, c-format
 msgid ""
 "Geometry data card error\n"
@@ -5301,7 +5160,7 @@ msgstr ""
 "Geometri veri kartı hatası\n"
 "Kartın mnemonik kodu çok kısa veya eksik"
 
-#: src/input.c:2286 src/input.c:2316
+#: src/input.c:2432 src/input.c:2464
 msgid "geometry data"
 msgstr "geometri verileri"
 
@@ -5330,24 +5189,17 @@ msgstr "xnec2c Işınım Örüntüsü: %s"
 msgid "Fatal Error: builder could not find object '%s'"
 msgstr "Ölümcül Hata: builder '%s' nesnesini bulamadı"
 
-#: src/interface.c:196
+#: src/interface.c:221
 #, c-format
 msgid "failed to add objects to builder: %s\n"
 msgstr "builder'a nesneler eklenemedi: %s\n"
 
-#: src/interface.c:198
+#: src/interface.c:223
 #, c-format
 msgid "Listing Object Ids:\n"
 msgstr "Nesne kimlikleri listeleniyor:\n"
 
-# xnec2c-exempt: symbol
-#: src/interface.c:202 src/opt_file.c:342 src/opt_file.c:658 src/utils.c:372
-#: src/utils.c:379 src/utils.c:383 src/utils.c:393 src/utils.c:395
-#, c-format
-msgid "%s\n"
-msgstr ""
-
-#: src/interface.c:213 src/interface.c:216
+#: src/interface.c:238 src/interface.c:241
 #, c-format
 msgid ""
 "libgmodule not supported: xnec2c may not function properly on this "
@@ -5356,66 +5208,66 @@ msgstr ""
 "libgmodule desteklenmiyor: xnec2c bu platformda düzgün çalışmayabilir.\n"
 
 # xnec2c-exempt: name
-#: src/interface.c:277
+#: src/interface.c:302
 #, c-format
 msgid "xnec2c %s: %s"
 msgstr ""
 
-#: src/interface.c:370
+#: src/interface.c:395
 #, c-format
 msgid "failed to load animate.glade: %s\n"
 msgstr "animate.glade yüklenemedi: %s\n"
 
-#: src/main.c:113
+#: src/main.c:116
 msgid "none (no display)"
 msgstr "yok (gösterim yok)"
 
-#: src/main.c:116
+#: src/main.c:119
 #, c-format
 msgid "Detected %s windowing backend\n"
 msgstr "Algılanan %s pencereleme arka ucu\n"
 
-#: src/main.c:124
+#: src/main.c:127
 #, c-format
 msgid "--batch and --optimize are mutual exclusive.\n"
 msgstr "--batch ve --optimize birbirini dışlar.\n"
 
-#: src/main.c:144
+#: src/main.c:147
 #, c-format
 msgid "input file path name too long ( > %d char )\n"
 msgstr "girdi dosyası yol adı çok uzun ( > %d karakter )\n"
 
-#: src/main.c:151
+#: src/main.c:154
 #, c-format
 msgid "unexpected argument '%s' does not appear to be a .nec file\n"
 msgstr "beklenmeyen argüman '%s' bir .nec dosyası gibi görünmüyor\n"
 
-#: src/main.c:158
+#: src/main.c:161
 #, c-format
 msgid "unexpected argument: %s\n"
 msgstr "beklenmeyen argüman: %s\n"
 
-#: src/main.c:164
+#: src/main.c:167
 #, c-format
 msgid "batch mode requires an input file\n"
 msgstr "toplu mod bir girdi dosyası gerektirir\n"
 
-#: src/main.c:174
+#: src/main.c:177
 #, c-format
 msgid "cannot open display: a running X11 or Wayland session is required\n"
 msgstr "ekran açılamıyor: çalışan bir X11 veya Wayland oturumu gereklidir\n"
 
-#: src/main.c:197
+#: src/main.c:200
 #, c-format
 msgid "Forking %d jobs across %d processors.\n"
 msgstr "%d iş, %d işlemciye fork ediliyor.\n"
 
-#: src/main.c:210 src/main.c:218
+#: src/main.c:213 src/main.c:221
 #, c-format
 msgid "exiting after fatal error: pipe() failed"
 msgstr "ölümcül hatadan sonra çıkılıyor: pipe() başarısız oldu"
 
-#: src/main.c:227
+#: src/main.c:230
 #, c-format
 msgid "exiting after fatal error: fork() failed"
 msgstr "ölümcül hatadan sonra çıkılıyor: fork() başarısız oldu"
@@ -5429,27 +5281,27 @@ msgstr ""
 "MKL iş parçacığı kütüphanesini değiştirmek için yeniden başlatın."
 
 # xnec2c-exempt: symbol
-#: src/mathlib.c:368 src/utils.c:684
+#: src/mathlib.c:367 src/utils.c:789
 #, c-format
 msgid "%s: %s\n"
 msgstr ""
 
-#: src/mathlib.c:373
+#: src/mathlib.c:372
 #, c-format
 msgid "%s: opened %s\n"
 msgstr "%s: %s açıldı\n"
 
-#: src/mathlib.c:381
+#: src/mathlib.c:380
 #, c-format
 msgid "%s: library not found or nonfunctional, skipping: %s\n"
 msgstr "%s: kütüphane bulunamadı veya işlevsel değil, atlanıyor: %s\n"
 
-#: src/mathlib.c:406
+#: src/mathlib.c:405
 #, c-format
 msgid "  %s: unable to bind %s: %s\n"
 msgstr "  %s: %s bağlanamadı: %s\n"
 
-#: src/mathlib.c:434
+#: src/mathlib.c:433
 #, c-format
 msgid ""
 "%s=%s is set, so thread counts are not chosen per job, which affects "
@@ -5458,17 +5310,17 @@ msgstr ""
 "%s=%s ayarlı, dolayısıyla iş parçacığı sayıları iş başına seçilmiyor; bu "
 "performansı etkiler\n"
 
-#: src/mathlib.c:454
+#: src/mathlib.c:453
 #, c-format
 msgid "%s: loaded\n"
 msgstr "%s: yüklendi\n"
 
-#: src/mathlib.c:524
+#: src/mathlib.c:523
 #, c-format
 msgid "Migrated legacy mathlib index %d to ID '%s'\n"
 msgstr "Eski mathlib dizini %d, '%s' kimliğine taşındı\n"
 
-#: src/mathlib.c:529
+#: src/mathlib.c:528
 #, c-format
 msgid ""
 "Legacy mathlib index %d out of range [0-%d], triggering first-run scan\n"
@@ -5476,31 +5328,31 @@ msgstr ""
 "Eski mathlib dizini %d aralık dışı [0-%d], ilk çalıştırma taraması "
 "tetikleniyor\n"
 
-#: src/mathlib.c:558
+#: src/mathlib.c:576
 #, c-format
 msgid "Mathlib ID '%s' not found in available libraries.\n"
 msgstr "Mathlib kimliği '%s' mevcut kütüphanelerde bulunamadı.\n"
 
-#: src/mathlib.c:560
+#: src/mathlib.c:578
 #, c-format
 msgid "Mathlib '%s' is not available.\n"
 msgstr "Mathlib '%s' mevcut değil.\n"
 
-#: src/mathlib.c:565
+#: src/mathlib.c:583
 #, c-format
 msgid "Selected first available mathlib: %s\n"
 msgstr "İlk mevcut mathlib seçildi: %s\n"
 
-#: src/mathlib.c:669
+#: src/mathlib.c:683
 #, c-format
 msgid "[%d]: mathlib.available=0, skipping: %s\n"
 msgstr "[%d]: mathlib.available=0, atlanıyor: %s\n"
 
-#: src/mathlib.c:719
+#: src/mathlib.c:733
 msgid "Batch Math Library"
 msgstr "Toplu Matematik Kütüphanesi"
 
-#: src/mathlib.c:720
+#: src/mathlib.c:734
 #, c-format
 msgid ""
 "Selecting a batched math library has no effect unless -j is specified on the "
@@ -5511,16 +5363,16 @@ msgstr ""
 "etkisi yoktur. (Ancak bu seçim, xnec2c bir sonraki açılışında kullanılmak "
 "üzere kaydedilecektir.)\n"
 
-#: src/mathlib.c:759
+#: src/mathlib.c:773
 #, c-format
 msgid "%s: benchmark=%d\n"
 msgstr "%s: karşılaştırma=%d\n"
 
-#: src/mathlib.c:830
+#: src/mathlib.c:844
 msgid "Mathlib Help"
 msgstr "Mathlib Yardımı"
 
-#: src/mathlib.c:831
+#: src/mathlib.c:845
 msgid ""
 "Accelerated math libraries such as ATLAS, OpenBLAS and Intel MKL can speed "
 "up xnec2c EM simulations if available on your platform. Library detection "
@@ -5594,11 +5446,11 @@ msgstr ""
 "\n"
 "Bu metni terminalden kopyalayıp yapıştırabilirsiniz.\n"
 
-#: src/mathlib.c:866
+#: src/mathlib.c:880
 msgid "Mathlib Benchmark Help"
 msgstr "Mathlib Karşılaştırma Yardımı"
 
-#: src/mathlib.c:868
+#: src/mathlib.c:882
 #, c-format
 msgid ""
 "Jobs are forked and run in parallel by xnec2c, whereas threads are used by "
@@ -5695,12 +5547,12 @@ msgstr ""
 "hesaplanacak frekans sayısı işlemci sayınızdan az kaldığında önemli olan "
 "sayı budur.\n"
 
-#: src/mathlib.c:967 src/mathlib.c:977 src/mathlib.c:984 src/mathlib.c:990
-#: src/mathlib.c:1007 src/mathlib.c:1012 src/mathlib.c:1135
+#: src/mathlib.c:981 src/mathlib.c:991 src/mathlib.c:998 src/mathlib.c:1004
+#: src/mathlib.c:1021 src/mathlib.c:1026 src/mathlib.c:1149
 msgid "Mathlib Benchmark"
 msgstr "Mathlib Karşılaştırması"
 
-#: src/mathlib.c:968
+#: src/mathlib.c:982
 #, c-format
 msgid ""
 "%s=%s states the thread count of every library that honors it, so a thread "
@@ -5711,18 +5563,18 @@ msgstr ""
 "iş parçacığı kıyaslaması her geçişte aynı sayıyı ölçer. İş parçacığı "
 "sayılarını kıyaslamak için bunu kaldırın ve yeniden başlatın."
 
-#: src/mathlib.c:978
+#: src/mathlib.c:992
 #, c-format
 msgid "Benchmarks are disabled while optimization is activated."
 msgstr "Optimizasyon etkinken karşılaştırmalar devre dışıdır."
 
-#: src/mathlib.c:985
+#: src/mathlib.c:999
 #, c-format
 msgid "You must load a NEC2 input file before running benchmarks."
 msgstr ""
 "Karşılaştırma çalıştırmadan önce bir NEC2 girdi dosyası yüklemelisiniz."
 
-#: src/mathlib.c:991
+#: src/mathlib.c:1005
 #, c-format
 msgid ""
 "Choosing a benchmark other than \"Single Job\" has no effect unless -j is "
@@ -5731,16 +5583,16 @@ msgstr ""
 "Komut satırında -j belirtilmedikçe \"Tekli İş\" dışında bir karşılaştırma "
 "seçmenin etkisi yoktur."
 
-#: src/mathlib.c:1008
+#: src/mathlib.c:1022
 #, c-format
 msgid "You must select at least one math library to benchmark"
 msgstr "Karşılaştırma için en az bir matematik kütüphanesi seçmelisiniz"
 
-#: src/mathlib.c:1013
+#: src/mathlib.c:1027
 msgid "Run the benchmark now?"
 msgstr "Kıyaslama şimdi çalıştırılsın mı?"
 
-#: src/mathlib.c:1014
+#: src/mathlib.c:1028
 #, c-format
 msgid ""
 "This will run a frequency loop benchmark for each detected linear algebra "
@@ -5793,26 +5645,26 @@ msgstr ""
 "\n"
 "Bu iletişim kutusu kıyaslama tamamlandığında kapanacaktır."
 
-#: src/mathlib.c:1074
+#: src/mathlib.c:1088
 #, c-format
 msgid "Starting %s benchmark (%s %d)\n"
 msgstr "%s kıyaslaması başlatılıyor (%s %d)\n"
 
-#: src/mathlib.c:1084
+#: src/mathlib.c:1098
 #, c-format
 msgid "Benchmark sweep did not run: FR_cards=%d steps_total=%d\n"
 msgstr "Kıyaslama taraması çalışmadı: FR_cards=%d steps_total=%d\n"
 
-#: src/mathlib.c:1089
+#: src/mathlib.c:1103
 #, c-format
 msgid "   %f seconds (%s %2d) %c\n"
 msgstr "   %f saniye (%s %2d) %c\n"
 
-#: src/mathlib.c:1118
+#: src/mathlib.c:1132
 msgid "measured once: this library keeps the thread count it was built with"
 msgstr "bir kez ölçüldü: bu kütüphane derlendiği iş parçacığı sayısını korur"
 
-#: src/mathlib.c:1130
+#: src/mathlib.c:1144
 #, c-format
 msgid ""
 "\n"
@@ -5821,7 +5673,7 @@ msgstr ""
 "\n"
 "En iyi matematik kitaplığı: %s (%s %d): %f saniye\n"
 
-#: src/mathlib.c:1133
+#: src/mathlib.c:1147
 #, c-format
 msgid ""
 "\n"
@@ -5830,7 +5682,7 @@ msgstr ""
 "\n"
 "Sonuç bulunamadı mı?  Bu bir yazılım kusuru."
 
-#: src/mathlib.c:1186
+#: src/mathlib.c:1200
 #, c-format
 msgid ""
 "\n"
@@ -5860,13 +5712,13 @@ msgstr ""
 "* Daha fazla ayrıntı için Intel'in mkl_set_threading_layer() belgelerine "
 "bakın.\n"
 
-#: src/mathlib.c:1419
+#: src/mathlib.c:1433
 #, c-format
 msgid "%s: thread count cannot be bounded, dlsym(%s): %s\n"
 msgstr "%s: iş parçacığı sayısı sınırlandırılamıyor, dlsym(%s): %s\n"
 
 # xnec2c-exempt: name
-#: src/mathlib.c:1467
+#: src/mathlib.c:1481
 #, c-format
 msgid "dlsym(mkl_set_threading_layer): %s\n"
 msgstr ""
@@ -6267,19 +6119,19 @@ msgstr "mem-report %s: sıra=%llu yer=%s boyut=%lu kullanılan=%lu\n"
 msgid "mem-report %s:   frame %d %s\n"
 msgstr "mem-report %s:   çerçeve %d %s\n"
 
-#: src/nec2_model.c:278 src/nec2_model.c:282 src/nec2_model.c:286
+#: src/nec2_model.c:297 src/nec2_model.c:301 src/nec2_model.c:305
 msgid "Card"
 msgstr "Kart"
 
-#: src/nec2_model.c:368
+#: src/nec2_model.c:409
 msgid "--- NEC2 Input File created or edited by "
 msgstr "--- NEC2 Girdi Dosyası - Oluşturan veya düzenleyen: "
 
-#: src/nec2_model.c:385
+#: src/nec2_model.c:426
 msgid "--- End Comments ---"
 msgstr "--- Açıklamalar Sonu ---"
 
-#: src/nec2_model.c:524
+#: src/nec2_model.c:592
 #, c-format
 msgid ""
 "List_Comments():\n"
@@ -6290,7 +6142,7 @@ msgstr ""
 "Girdi dosyası okunurken hata\n"
 "Beklenmeyen EOF (Dosya Sonu)"
 
-#: src/nec2_model.c:531
+#: src/nec2_model.c:602
 #, c-format
 msgid ""
 "List_Comments():\n"
@@ -6301,37 +6153,26 @@ msgstr ""
 "Girdi dosyası okunurken hata\n"
 "Açıklama anımsatıcısı kısa veya eksik"
 
-#: src/nec2_model.c:817
+#: src/nec2_model.c:902
 msgid "End Comments"
 msgstr "Açıklamalar Sonu"
 
-#: src/nec2_model.c:915
-#, c-format
-msgid ""
-"Cannot save treeview data\n"
-"Please use the Save button\n"
-"to specify a file path"
-msgstr ""
-"Ağaç görünümü verileri kaydedilemiyor\n"
-"Lütfen bir dosya yolu belirtmek için\n"
-"Kaydet düğmesini kullanın"
-
-#: src/network.c:652
+#: src/network.c:653
 #, c-format
 msgid "improper load type chosen, requested type is %d\n"
 msgstr "uygun olmayan yük türü seçildi, istenen tür %d\n"
 
-#: src/network.c:653
+#: src/network.c:654
 #, c-format
 msgid "Improper load type chose"
 msgstr "Uygun olmayan yük türü seçildi"
 
-#: src/network.c:741
+#: src/network.c:742
 #, c-format
 msgid "loading data card error, no segment has an itag = %d\n"
 msgstr "veri kartı yükleme hatası, itag = %d olan segment yok\n"
 
-#: src/network.c:742
+#: src/network.c:743
 #, c-format
 msgid ""
 "Loading data card\n"
@@ -6504,7 +6345,7 @@ msgstr ""
 msgid "Loaded %d optimizer goals\n"
 msgstr "%d optimize edici hedefi yüklendi\n"
 
-#: src/opt_ui_formula.c:46
+#: src/opt_ui_formula.c:54
 #, c-format
 msgid ""
 "<b>minimize</b>: penalizes <i>%s</i> above <b>%s</b>\n"
@@ -6526,7 +6367,7 @@ msgstr ""
 "τ = (10<sup>−4</sup>)<sup><b>%s</b></sup>  (gerilim: hedefin ötesindeki "
 "artık gradyan)"
 
-#: src/opt_ui_formula.c:53
+#: src/opt_ui_formula.c:61
 #, c-format
 msgid ""
 "<b>maximize</b>: penalizes <i>%s</i> below <b>%s</b>\n"
@@ -6548,7 +6389,7 @@ msgstr ""
 "τ = (10<sup>−4</sup>)<sup><b>%s</b></sup>  (gerilim: hedefin ötesindeki "
 "artık gradyan)"
 
-#: src/opt_ui_formula.c:60
+#: src/opt_ui_formula.c:68
 #, c-format
 msgid ""
 "<b>deviate</b>: penalizes <i>%s</i> away from <b>%s</b>\n"
@@ -6563,11 +6404,11 @@ msgstr ""
 "\n"
 "Normalleştirme veya gerilim terimi yoktur."
 
-#: src/opt_ui_formula.c:146
+#: src/opt_ui_formula.c:155
 msgid "<i>No goals enabled</i>"
 msgstr "<i>Etkin hedef yok</i>"
 
-#: src/opt_ui_formula.c:154
+#: src/opt_ui_formula.c:163
 msgid ""
 "<b>F = Σ(scores) =</b>\n"
 "<small><i>Optimizer minimizes F</i></small>"
@@ -6575,7 +6416,7 @@ msgstr ""
 "<b>F = Σ(scores) =</b>\n"
 "<small><i>Eniyileyici F değerini en aza indirir</i></small>"
 
-#: src/opt_ui_formula.c:705
+#: src/opt_ui_formula.c:754
 msgid ""
 "<span size='large' weight='bold'>Transform Directions</span>\n"
 "\n"
@@ -6688,7 +6529,7 @@ msgstr ""
 "    gain_dev_pz: +Z ekseninden sapma (başucu)\n"
 "    gain_dev_nz: -Z ekseninden sapma (ayakucu)\n"
 
-#: src/opt_ui_formula.c:744
+#: src/opt_ui_formula.c:793
 msgid "Fitness Formula Help"
 msgstr "Uygunluk formülü yardımı"
 
@@ -6728,69 +6569,69 @@ msgstr "Hesaplama: weight × reduce(transform(value, target, exp))"
 msgid "Remove this objective"
 msgstr "Bu amacı kaldır"
 
-#: src/opt_ui_goals.c:322
+#: src/opt_ui_goals.c:321
 msgid "Measurement"
 msgstr "Ölçüm"
 
-#: src/opt_ui_goals.c:323 src/sy_overrides.c:772
+#: src/opt_ui_goals.c:322 src/sy_overrides.c:819
 msgid "Value"
 msgstr "Değer"
 
-#: src/opt_ui_goals.c:324
+#: src/opt_ui_goals.c:323
 msgid "Transform →"
 msgstr "Dönüşüm →"
 
-#: src/opt_ui_goals.c:325
+#: src/opt_ui_goals.c:324
 msgid "Target"
 msgstr "Hedef"
 
-#: src/opt_ui_goals.c:326
+#: src/opt_ui_goals.c:325
 msgid "Exp →"
 msgstr "Üs →"
 
-#: src/opt_ui_goals.c:327
+#: src/opt_ui_goals.c:326
 msgid "Reduce →"
 msgstr "İndirgeme →"
 
-#: src/opt_ui_goals.c:328
+#: src/opt_ui_goals.c:327
 msgid "Weight"
 msgstr "Ağırlık"
 
-#: src/opt_ui_goals.c:329
+#: src/opt_ui_goals.c:328
 msgid "MHz lo"
 msgstr "Alt sınır (MHz)"
 
-#: src/opt_ui_goals.c:330
+#: src/opt_ui_goals.c:329
 msgid "MHz hi →"
 msgstr "Üst sınır (MHz) →"
 
-#: src/opt_ui_goals.c:331
+#: src/opt_ui_goals.c:330
 msgid "Formula →"
 msgstr "Formül →"
 
-#: src/opt_ui_goals.c:332
+#: src/opt_ui_goals.c:331
 msgid "Score"
 msgstr "Puan"
 
-#: src/opt_ui_goals.c:361
+#: src/opt_ui_goals.c:360
 msgid "Optimizer minimizes this value"
 msgstr "Eniyileyici bu değeri en aza indirir"
 
-#: src/opt_ui_goals.c:368
+#: src/opt_ui_goals.c:367
 msgid "+ Add Metric"
 msgstr "+ Ölçüt ekle"
 
-#: src/opt_ui_session.c:94
+#: src/opt_ui_session.c:95
 #, c-format
 msgid "%s  [Complete]"
 msgstr "%s  [Tamamlandı]"
 
-#: src/opt_ui_session.c:98
+#: src/opt_ui_session.c:99
 #, c-format
 msgid "opt_ui: optimization finished, best fitness: %.6g\n"
 msgstr "opt_ui: optimizasyon tamamlandı, en iyi uygunluk: %.6g\n"
 
-#: src/opt_ui_session.c:133
+#: src/opt_ui_session.c:138
 #, c-format
 msgid ""
 "No variables are flagged for optimization.\n"
@@ -6799,7 +6640,7 @@ msgstr ""
 "Optimizasyon için hiçbir değişken işaretlenmedi.\n"
 "Optimizasyonu yapılacak değişkenleri Opt. sütununda işaretleyin."
 
-#: src/opt_ui_session.c:166
+#: src/opt_ui_session.c:171
 #, c-format
 msgid ""
 "%d variable(s) have min >= max: %s\n"
@@ -6809,7 +6650,7 @@ msgstr ""
 "Optimizasyonu yapılacak her değişkenin alt ve üst sınırlarını farklı "
 "belirleyin."
 
-#: src/opt_ui_session.c:196
+#: src/opt_ui_session.c:201
 #, c-format
 msgid ""
 "No fitness goals are enabled.\n"
@@ -6818,11 +6659,11 @@ msgstr ""
 "Etkin uygunluk hedefi yok.\n"
 "Uygunluk hedefleri tablosunda en az bir ölçütü işaretleyin."
 
-#: src/opt_ui_session.c:287
+#: src/opt_ui_session.c:292
 msgid "Starting..."
 msgstr "Başlatılıyor..."
 
-#: src/opt_ui_session.c:297
+#: src/opt_ui_session.c:302
 #, c-format
 msgid ""
 "Optimization failed to start.\n"
@@ -6831,7 +6672,7 @@ msgstr ""
 "Optimizasyon başlatılamadı.\n"
 "Ayrıntılar için terminale bakın."
 
-#: src/opt_ui_session.c:345
+#: src/opt_ui_session.c:349
 #, c-format
 msgid ""
 "Pass %d/%d  Iter %d  Evals %d  Fitness %.6g  Best %.6g  Stagnant %d  Cache "
@@ -6840,64 +6681,64 @@ msgstr ""
 "Tur %d/%d  Yineleme %d  Değerlendirme %d  Uygunluk %.6g  En iyi %.6g  "
 "Durgunluk %d  Önbellek %d/%d"
 
-#: src/optimize.c:83
+#: src/optimize.c:101
 #, c-format
 msgid "saving %s: %s\n"
 msgstr "%s kaydediliyor: %s\n"
 
-#: src/optimize.c:100
+#: src/optimize.c:154
 #, c-format
 msgid "xnec2c was built without inotify.\n"
 msgstr "xnec2c inotify desteği olmadan derlendi.\n"
 
-#: src/optimize.c:188
+#: src/optimize.c:255
 #, c-format
 msgid "inotify: matched companion file: %s\n"
 msgstr "inotify: eşleşen yardımcı dosya: %s\n"
 
-#: src/optimize.c:229
+#: src/optimize.c:296
 #, c-format
 msgid "Unable to configure file modification detection to %s: %s\n"
 msgstr "%s için dosya değişikliği algılama yapılandırılamadı: %s\n"
 
-#: src/optimize.c:234
+#: src/optimize.c:301
 #, c-format
 msgid "Monitoring directory for %s: %s\n"
 msgstr "%s için dizin izleniyor: %s\n"
 
-#: src/optimize.c:256
+#: src/optimize.c:323
 #, c-format
 msgid "inotify: file stat failed or zero bytes (errno=%s), retrying\n"
 msgstr ""
 "inotify: dosya stat başarısız veya sıfır bayt (errno=%s), yeniden deneniyor\n"
 
-#: src/optimize.c:360
+#: src/optimize.c:427
 #, c-format
 msgid "Exited optimizer thread.\n"
 msgstr "Optimize edici iş parçacığından çıkıldı.\n"
 
-#: src/optimize.c:366
+#: src/optimize.c:433
 #, c-format
 msgid "optimize.c: exit because this is a child process.\n"
 msgstr "optimize.c: alt süreç olduğu için çıkılıyor.\n"
 
-#: src/optimize.c:402
+#: src/optimize.c:469
 #, c-format
 msgid "inotify: read %zd bytes from inotify fd\n"
 msgstr "inotify: inotify fd'den %zd bayt okundu\n"
 
-#: src/optimize.c:406
+#: src/optimize.c:475
 #, c-format
 msgid "inotify: SKIP all events (flags) - INPUT_PENDING=%d sweep_state=%s\n"
 msgstr ""
 "inotify: tüm olayları ATLA (bayraklar) - INPUT_PENDING=%d sweep_state=%s\n"
 
-#: src/optimize.c:422
+#: src/optimize.c:490
 #, c-format
 msgid "inotify: EVENT @offset=%ld: mask=0x%08x cookie=%u len=%u name='%s'\n"
 msgstr "inotify: OLAY @konum=%ld: maske=0x%08x çerez=%u uzunluk=%u ad='%s'\n"
 
-#: src/optimize.c:426
+#: src/optimize.c:494
 #, c-format
 msgid ""
 "inotify: EVENT flags: IN_CLOSE_WRITE=%d IN_MOVED_TO=%d IN_MOVED_FROM=%d "
@@ -6906,22 +6747,22 @@ msgstr ""
 "inotify: OLAY bayrakları: IN_CLOSE_WRITE=%d IN_MOVED_TO=%d IN_MOVED_FROM=%d "
 "IN_CREATE=%d IN_DELETE=%d IN_MODIFY=%d\n"
 
-#: src/optimize.c:434
+#: src/optimize.c:502
 #, c-format
 msgid "inotify: FILTER: target='%s' event_name='%s' match=%d\n"
 msgstr "inotify: FİLTRE: hedef='%s' olay_adı='%s' eşleşme=%d\n"
 
-#: src/optimize.c:441
+#: src/optimize.c:509
 #, c-format
 msgid "inotify: SKIP event (filename mismatch)\n"
 msgstr "inotify: olay atlanıyor (dosya adı uyuşmazlığı)\n"
 
-#: src/optimize.c:448
+#: src/optimize.c:516
 #, c-format
 msgid "inotify: IN_MODIFY on target, setting modify_seen=TRUE\n"
 msgstr "inotify: hedefte IN_MODIFY, modify_seen=TRUE ayarlanıyor\n"
 
-#: src/optimize.c:456
+#: src/optimize.c:524
 #, c-format
 msgid ""
 "inotify: IN_MOVED_TO on target (atomic write complete), triggering reload\n"
@@ -6929,7 +6770,7 @@ msgstr ""
 "inotify: hedefte IN_MOVED_TO (atomik yazma tamamlandı), yeniden yükleme "
 "tetikleniyor\n"
 
-#: src/optimize.c:473
+#: src/optimize.c:540
 #, c-format
 msgid ""
 "inotify: IN_CLOSE_WRITE after modify_seen=TRUE (direct write complete), "
@@ -6938,7 +6779,7 @@ msgstr ""
 "inotify: modify_seen=TRUE sonrası IN_CLOSE_WRITE (doğrudan yazma "
 "tamamlandı), yeniden yükleme tetikleniyor\n"
 
-#: src/optimize.c:485
+#: src/optimize.c:551
 #, c-format
 msgid ""
 "inotify: IN_CLOSE_WRITE without modify_seen (spurious close, old inode), "
@@ -6947,18 +6788,18 @@ msgstr ""
 "inotify: modify_seen olmadan IN_CLOSE_WRITE (sahte kapatma, eski inode), "
 "atlanıyor\n"
 
-#: src/optimize.c:492
+#: src/optimize.c:558
 #, c-format
 msgid "inotify: SKIP event (not MODIFY/CLOSE_WRITE/MOVED_TO, mask=0x%08x)\n"
 msgstr ""
 "inotify: olay atlanıyor (MODIFY/CLOSE_WRITE/MOVED_TO değil, maske=0x%08x)\n"
 
-#: src/optimize.c:525
+#: src/optimize.c:589
 #, c-format
 msgid "failed to create optimizer wake eventfd\n"
 msgstr "optimize edici uyandırma eventfd'si oluşturulamadı\n"
 
-#: src/optimize.c:536
+#: src/optimize.c:600
 #, c-format
 msgid "failed to create Optimizer Output thread\n"
 msgstr "Optimize Edici Çıktı iş parçacığı oluşturulamadı\n"
@@ -7039,17 +6880,17 @@ msgstr "bilinmeyen yön %d\n"
 msgid "unknown reduction method %d\n"
 msgstr "bilinmeyen indirgeme yöntemi %d\n"
 
-#: src/optimizers/opt_nec2_eval.c:80
+#: src/optimizers/opt_nec2_eval.c:83
 #, c-format
 msgid "eval_mutex contention, blocking (thr=%lu)\n"
 msgstr "eval_mutex çekişmesi, engelleniyor (thr=%lu)\n"
 
-#: src/optimizers/opt_nec2_eval.c:194
+#: src/optimizers/opt_nec2_eval.c:292
 #, c-format
 msgid "not initialized\n"
 msgstr "başlatılmadı\n"
 
-#: src/optimizers/opt_session.c:96
+#: src/optimizers/opt_session.c:98
 #, c-format
 msgid ""
 "opt: pass %d/%d iter %d fitness %.6g best %.6g ssize %.4g stagnant %d cache "
@@ -7058,22 +6899,22 @@ msgstr ""
 "opt: geçiş %d/%d yineleme %d uygunluk %.6g en iyi %.6g ssize %.4g durağan %d "
 "önbellek %d/%d\n"
 
-#: src/optimizers/opt_session.c:120
+#: src/optimizers/opt_session.c:146
 #, c-format
 msgid "opt: optimization complete, best fitness: %.6g\n"
 msgstr "opt: optimizasyon tamamlandı, en iyi uygunluk: %.6g\n"
 
-#: src/optimizers/opt_session.c:194
+#: src/optimizers/opt_session.c:214
 #, c-format
 msgid "optimizer already running\n"
 msgstr "optimize edici zaten çalışıyor\n"
 
-#: src/optimizers/opt_session.c:258
+#: src/optimizers/opt_session.c:276
 #, c-format
 msgid "simple_new failed\n"
 msgstr "simple_new başarısız\n"
 
-#: src/optimizers/opt_session.c:267
+#: src/optimizers/opt_session.c:285
 #, c-format
 msgid "pthread_create failed: %d\n"
 msgstr "pthread_create başarısız: %d\n"
@@ -7154,7 +6995,7 @@ msgstr "var '%s' round_result boyut uyuşmazlığı\n"
 msgid "var '%s' round_result has element <= 0\n"
 msgstr "var '%s' round_result <= 0 öğe içeriyor\n"
 
-#: src/radiation.c:1094
+#: src/radiation.c:1095
 #, c-format
 msgid ""
 "Average gain %.4f exceeds expected %.4f; check RP theta/phi ranges or model "
@@ -7163,7 +7004,7 @@ msgstr ""
 "Ortalama kazanç %.4f, beklenen %.4f değerini aşıyor; RP theta/phi "
 "aralıklarını veya model geometrisini kontrol edin\n"
 
-#: src/radiation.c:1098
+#: src/radiation.c:1099
 #, c-format
 msgid ""
 "Average gain: %.4f (%.2f dBi), efficiency: %.1f%%, solid angle: %.4f * pi "
@@ -7172,39 +7013,39 @@ msgstr ""
 "Ortalama kazanç: %.4f (%.2f dBi), verimlilik: %.1f%%, katı açı: %.4f * pi "
 "sr\n"
 
-#: src/rc_config.c:999
+#: src/rc_config.c:1032
 #, c-format
 msgid "unable to getcwd(): %s\n"
 msgstr "getcwd() alınamadı: %s\n"
 
-#: src/rc_config.c:1003
+#: src/rc_config.c:1036
 #, c-format
 msgid "environment variable HOME is undefined, using %s\n"
 msgstr "HOME ortam değişkeni tanımsız, %s kullanılıyor\n"
 
-#: src/rc_config.c:1088
+#: src/rc_config.c:1121
 #, c-format
 msgid ""
 "%s (locale=%s): only matchd %d of %lu chars, trying another locale: %s\n"
 msgstr ""
 "%s (yerel=%s): %d / %lu karakterden eşleşti, başka bir yerel deneniyor: %s\n"
 
-#: src/rc_config.c:1307
+#: src/rc_config.c:1340
 #, c-format
 msgid "window: x=%-5d y=%-5d w=%-5d h=%-5d  title: \"%s\"\n"
 msgstr "pencere: x=%-5d y=%-5d w=%-5d h=%-5d  başlık: \"%s\"\n"
 
-#: src/rc_config.c:1341
+#: src/rc_config.c:1374
 #, c-format
 msgid "%s: EOF reading application version.\n"
 msgstr "%s: uygulama sürümü okunurken EOF.\n"
 
-#: src/rc_config.c:1347
+#: src/rc_config.c:1380
 #, c-format
 msgid "existing config file version differs: %s != %s\n"
 msgstr "mevcut yapılandırma dosyası sürümü farklı: %s != %s\n"
 
-#: src/rc_config.c:1394
+#: src/rc_config.c:1427
 #, c-format
 msgid ""
 "gain readouts are scaled to %s, restored from the previous session; select "
@@ -7213,12 +7054,12 @@ msgstr ""
 "kazanç okumaları %s ölçeğine ayarlı, önceki oturumdan geri yüklendi; toplam "
 "kazancı okumak için Toplam Kazanç'ı seçin\n"
 
-#: src/rc_config.c:1517
+#: src/rc_config.c:1558
 #, c-format
 msgid "stat failed for %s: %s\n"
 msgstr "%s için stat başarısız: %s\n"
 
-#: src/rc_config.c:1523
+#: src/rc_config.c:1564
 #, c-format
 msgid ""
 "Fixed %s directory permissions from 0%o to 0%o from bug introduced in "
@@ -7227,52 +7068,52 @@ msgstr ""
 "4e62893b'de eklenen hatadan kaynaklanan %s dizin izinleri 0%o'dan 0%o'ya "
 "düzeltildi.\n"
 
-#: src/rc_config.c:1556
+#: src/rc_config.c:1597
 #, c-format
 msgid "%s:%d: Line not parsed: %s\n"
 msgstr "%s:%d: Satır ayrıştırılamadı: %s\n"
 
-#: src/rc_config.c:1562
+#: src/rc_config.c:1603
 #, c-format
 msgid "%s:%d: Early end of file for %s: %s \n"
 msgstr "%s:%d: %s için erken dosya sonu: %s \n"
 
-#: src/rc_config.c:1587
+#: src/rc_config.c:1628
 #, c-format
 msgid "%s:%d: parse error (%s): %s \n"
 msgstr "%s:%d: ayrıştırma hatası (%s): %s \n"
 
-#: src/rc_config.c:1601
+#: src/rc_config.c:1642
 #, c-format
 msgid "Invalid sky model index %d in config, resetting to default\n"
 msgstr ""
 "Yapılandırmada geçersiz gökyüzü modeli dizini %d, varsayılana sıfırlanıyor\n"
 
-#: src/rc_config.c:1607
+#: src/rc_config.c:1648
 #, c-format
 msgid "Invalid earth model index %d in config, resetting to default\n"
 msgstr ""
 "Yapılandırmada geçersiz dünya modeli dizini %d, varsayılana sıfırlanıyor\n"
 
-#: src/rc_config.c:1613
+#: src/rc_config.c:1654
 #, c-format
 msgid "Invalid interp method %d in config, resetting to default\n"
 msgstr ""
 "Yapılandırmada geçersiz enterpolasyon yöntemi %d, varsayılana sıfırlanıyor\n"
 
-#: src/rc_config.c:1621
+#: src/rc_config.c:1662
 #, c-format
 msgid "Invalid flow visualization mode %d in config, resetting to default\n"
 msgstr ""
 "Yapılandırmada geçersiz akış görselleştirme kipi %d, varsayılana "
 "sıfırlanıyor\n"
 
-#: src/rc_config.c:1786
+#: src/rc_config.c:1827
 #, c-format
 msgid "batch mode: skipping configuration save\n"
 msgstr "toplu iş modu: yapılandırma kaydı atlanıyor\n"
 
-#: src/rc_config.c:1808
+#: src/rc_config.c:1849
 #, c-format
 msgid "cannot open xnec2c's config file %s: %s\n"
 msgstr "xnec2c yapılandırma dosyası %s açılamıyor: %s\n"
@@ -7575,7 +7416,7 @@ msgstr "Genel"
 msgid "Color"
 msgstr "Renk"
 
-#: src/settings/render_settings_common.c:142 src/sy_overrides.c:1093
+#: src/settings/render_settings_common.c:142 src/sy_overrides.c:1140
 #, c-format
 msgid "failed to load glade: %s\n"
 msgstr "glade yüklenemedi: %s\n"
@@ -7620,17 +7461,7 @@ msgstr "iptal sinyali alındı, çıkılıyor\n"
 msgid "termination request received, exiting\n"
 msgstr "sonlandırma isteği alındı, çıkılıyor\n"
 
-#: src/signal_handler.c:55
-#, c-format
-msgid "not forked, ignoring SIGCHLD from pid %d\n"
-msgstr "fork edilmedi, pid %d'den gelen SIGCHLD yoksayılıyor\n"
-
-#: src/signal_handler.c:63
-#, c-format
-msgid "child process pid %d exited\n"
-msgstr "alt işlem pid %d çıkış yaptı\n"
-
-#: src/signal_handler.c:72
+#: src/signal_handler.c:49
 #, c-format
 msgid "default exit with signal: %d\n"
 msgstr "sinyal ile varsayılan çıkış: %d\n"
@@ -7649,118 +7480,118 @@ msgstr "Yakınsama yok"
 msgid "(further errors suppressed)\n"
 msgstr "(sonraki hatalar bastırıldı)\n"
 
-#: src/sy_expr.c:583
+#: src/sy_expr.c:601
 msgid "Expression syntax error: unexpected character"
 msgstr "İfade sözdizimi hatası: beklenmeyen karakter"
 
-#: src/sy_expr.c:720
+#: src/sy_expr.c:738
 msgid "Expression parsing error: unexpected token"
 msgstr "İfade ayrıştırma hatası: beklenmeyen belirteç"
 
-#: src/sy_expr.c:732
+#: src/sy_expr.c:750
 msgid "Expression error: mismatched parentheses"
 msgstr "İfade hatası: eşleşmeyen parantezler"
 
-#: src/sy_expr.c:814
+#: src/sy_expr.c:832
 #, c-format
 msgid "Undefined symbol: %s"
 msgstr "Tanımsız sembol: %s"
 
-#: src/sy_expr.c:839 src/sy_expr.c:849
+#: src/sy_expr.c:857 src/sy_expr.c:867
 msgid "Expression error: missing operand"
 msgstr "İfade hatası: eksik işlenen"
 
-#: src/sy_expr.c:861
+#: src/sy_expr.c:879
 msgid "Unknown operator"
 msgstr "Bilinmeyen işleç"
 
-#: src/sy_expr.c:873
+#: src/sy_expr.c:891
 msgid "Division by zero"
 msgstr "Sıfıra bölme"
 
-#: src/sy_expr.c:896
+#: src/sy_expr.c:914
 #, c-format
 msgid "Unknown function: %s"
 msgstr "Bilinmeyen işlev: %s"
 
-#: src/sy_expr.c:908 src/sy_expr.c:926 src/sy_expr.c:936
+#: src/sy_expr.c:926 src/sy_expr.c:944 src/sy_expr.c:954
 msgid "Function error: missing argument"
 msgstr "İşlev hatası: eksik argüman"
 
-#: src/sy_expr.c:953
+#: src/sy_expr.c:971
 msgid "Function error: invalid arity"
 msgstr "İşlev hatası: geçersiz parametre sayısı"
 
-#: src/sy_expr.c:967
+#: src/sy_expr.c:985
 msgid "Expression error: unexpected token type in RPN"
 msgstr "İfade hatası: RPN'de beklenmeyen belirteç türü"
 
-#: src/sy_expr.c:975
+#: src/sy_expr.c:993
 msgid "Expression error: invalid result"
 msgstr "İfade hatası: geçersiz sonuç"
 
-#: src/sy_expr.c:1123
+#: src/sy_expr.c:1141
 msgid "Invalid arguments to sy_evaluate"
 msgstr "sy_evaluate için geçersiz argümanlar"
 
-#: src/sy_expr.c:1246
+#: src/sy_expr.c:1264
 #, c-format
 msgid "malformed line (no colon): %s"
 msgstr "hatalı biçimlendirilmiş satır (iki nokta üst üste yok): %s"
 
-#: src/sy_expr.c:1336
+#: src/sy_expr.c:1354
 #, c-format
 msgid "Loaded %d symbol overrides from %s\n"
 msgstr "%d sembol geçersiz kılması %s dosyasından yüklendi\n"
 
-#: src/sy_expr.c:1453
+#: src/sy_expr.c:1471
 #, c-format
 msgid "cannot open %s for writing: %s\n"
 msgstr "%s yazma için açılamıyor: %s\n"
 
-#: src/sy_expr.c:1475
+#: src/sy_expr.c:1493
 #, c-format
 msgid "Saved %d symbol overrides to %s\n"
 msgstr "%d sembol geçersiz kılması %s dosyasına kaydedildi\n"
 
-#: src/sy_overrides.c:772
+#: src/sy_overrides.c:819
 msgid "Symbol"
 msgstr "Simge"
 
-#: src/sy_overrides.c:772
+#: src/sy_overrides.c:819
 msgid "Override"
 msgstr "Geçersiz kıl"
 
-#: src/sy_overrides.c:772
+#: src/sy_overrides.c:819
 msgid "Opt"
 msgstr "Opt."
 
-#: src/sy_overrides.c:772
+#: src/sy_overrides.c:819
 msgid "Min"
 msgstr "Alt sınır"
 
-#: src/sy_overrides.c:772
+#: src/sy_overrides.c:819
 msgid "Max"
 msgstr "Üst sınır"
 
-#: src/sy_overrides.c:772
+#: src/sy_overrides.c:819
 msgid "Expression"
 msgstr "İfade"
 
-#: src/sy_overrides.c:1107
+#: src/sy_overrides.c:1154
 #, c-format
 msgid "failed to get widgets from glade\n"
 msgstr "glade'den bileşenler alınamadı\n"
 
-#: src/sy_overrides.c:1223
+#: src/sy_overrides.c:1272
 msgid "Input Symbols"
 msgstr "Girdi simgeleri"
 
-#: src/sy_overrides.c:1240
+#: src/sy_overrides.c:1289
 msgid "Calculated Symbols"
 msgstr "Hesaplanan simgeler"
 
-#: src/sy_overrides.c:1486
+#: src/sy_overrides.c:1534
 msgid ""
 "Controls whether this parameter overrides the NEC model value.\n"
 "Uncheck Opt to control independently."
@@ -7803,7 +7634,7 @@ msgstr "'%s' teması bulunamadı, eski sürüm kullanılıyor\n"
 msgid "width '%s' invalid, keeping current value\n"
 msgstr "'%s' genişliği geçersiz, geçerli değer korunuyor\n"
 
-#: src/utils.c:261 src/utils.c:266
+#: src/utils.c:300 src/utils.c:305
 #, c-format
 msgid ""
 "\n"
@@ -7816,39 +7647,34 @@ msgstr ""
 "%s\n"
 "\n"
 
-#: src/utils.c:411 src/utils.c:413
+#: src/utils.c:452 src/utils.c:454
 #, c-format
 msgid "Stop during freq loop, deadlock prevented: %s\n"
 msgstr "Frekans döngüsü sırasında durduruldu, kilitlenme önlendi: %s\n"
 
-#: src/utils.c:639
+#: src/utils.c:744
 #, c-format
 msgid "applying an OpenMP budget of %d threads\n"
 msgstr "%d iş parçacığından oluşan OpenMP bütçesi uygulanıyor\n"
 
-#: src/utils.c:654
+#: src/utils.c:759
 #, c-format
 msgid "%s[%d]: %f seconds\n"
 msgstr "%s[%d]: %f saniye\n"
 
-#: src/utils.c:679
-#, c-format
-msgid "xnec2c[%d]: %s: Failed to open file: %s\n"
-msgstr "xnec2c[%d]: %s: Dosya açılamadı: %s\n"
-
-#: src/utils.c:1045
+#: src/utils.c:1224
 #, c-format
 msgid "  Backtrace:\n"
 msgstr "  Geri İzleme:\n"
 
 # xnec2c-exempt: symbol
-#: src/utils.c:1047
+#: src/utils.c:1226
 #, c-format
 msgid "    %d. %s\n"
 msgstr ""
 
 # xnec2c-exempt: symbol
-#: src/utils.c:1074
+#: src/utils.c:1253
 #, c-format
 msgid "%s:\n"
 msgstr ""
@@ -7925,12 +7751,12 @@ msgstr ""
 msgid "Ground_Parameters():Error in ground parameters"
 msgstr "Ground_Parameters():Toprak parametrelerinde hata"
 
-#: src/xnec2c.c:746
+#: src/xnec2c.c:793
 #, c-format
 msgid "%.6f MHz: %f seconds. (%s)\n"
 msgstr "%.6f MHz: %f saniye. (%s)\n"
 
-#: src/xnec2c.c:1077
+#: src/xnec2c.c:1124
 #, c-format
 msgid ""
 "step %d raced: dispatched %.6f MHz, current %.6f MHz; will recalculate\n"
@@ -7938,108 +7764,108 @@ msgstr ""
 "adım %d yarış durumu: gönderilen %.6f MHz, geçerli %.6f MHz; yeniden "
 "hesaplanacak\n"
 
-#: src/xnec2c.c:1205
+#: src/xnec2c.c:1283
 #, c-format
 msgid "child %d has invalid pipe fd during forked collect\n"
 msgstr ""
 "%d numaralı alt süreç, fork ile toplama sırasında geçersiz kanal fd değerine "
 "sahip\n"
 
-#: src/xnec2c.c:1258
+#: src/xnec2c.c:1331
 #, c-format
 msgid "Failed to read data from forked child\n"
 msgstr "Fork edilmiş alt işlemden veri okunamadı\n"
 
-#: src/xnec2c.c:1532
+#: src/xnec2c.c:1600
 #, c-format
 msgid "nearest step %g MHz differs from requested %g MHz\n"
 msgstr "en yakın adım %g MHz, istenen %g MHz değerinden farklıdır\n"
 
-#: src/xnec2c.c:1536
+#: src/xnec2c.c:1604
 #, c-format
 msgid "post-sweep frequency set to %.4f MHz (VSWR %.2f)\n"
 msgstr "tarama sonrası frekans %.4f MHz olarak ayarlandı (VSWR %.2f)\n"
 
-#: src/xnec2c.c:1574
+#: src/xnec2c.c:1642
 #, c-format
 msgid "Frequency loop elapsed time: %f seconds. (%s)\n"
 msgstr "Frekans döngüsü geçen süre: %f saniye. (%s)\n"
 
-#: src/xnec2c.c:1619
+#: src/xnec2c.c:1687
 #, c-format
 msgid "batch canvas %d drew no frame at %dx%d\n"
 msgstr "toplu kip kanvası %d, %dx%d boyutunda hiçbir çerçeve çizmedi\n"
 
-#: src/xnec2c.c:1748
+#: src/xnec2c.c:1816
 #, c-format
 msgid "radiation pattern PNG capture: no computed step for %s\n"
 msgstr "ışıma örüntüsü PNG yakalama: %s için hesaplanmış adım yok\n"
 
-#: src/xnec2c.c:1819
+#: src/xnec2c.c:1887
 #, c-format
 msgid "radiation pattern PNG capture failed for %s\n"
 msgstr "%s için ışıma örüntüsü PNG yakalama başarısız oldu\n"
 
-#: src/xnec2c.c:1825
+#: src/xnec2c.c:1893
 #, c-format
 msgid "radiation pattern PNG save failed for %s: %s\n"
 msgstr "%s için ışıma örüntüsü PNG kaydetme başarısız oldu: %s\n"
 
-#: src/xnec2c.c:1830
+#: src/xnec2c.c:1898
 #, c-format
 msgid "wrote radiation pattern PNG: %s\n"
 msgstr "ışıma örüntüsü PNG yazıldı: %s\n"
 
-#: src/xnec2c.c:1867
+#: src/xnec2c.c:1935
 #, c-format
 msgid "multiple radiation pattern PNG formats require a .png filename: %s\n"
 msgstr ""
 "birden çok ışıma örüntüsü PNG biçimi bir .png dosya adı gerektirir: %s\n"
 
-#: src/xnec2c.c:1924
+#: src/xnec2c.c:1992
 #, c-format
 msgid "--%s capture failed for %s\n"
 msgstr "--%s yakalaması %s için başarısız oldu\n"
 
-#: src/xnec2c.c:1928
+#: src/xnec2c.c:1996
 #, c-format
 msgid "--%s save failed for %s: %s\n"
 msgstr "--%s kaydetmesi %s için başarısız oldu: %s\n"
 
-#: src/xnec2c.c:1933
+#: src/xnec2c.c:2001
 #, c-format
 msgid "--%s wrote %s\n"
 msgstr "--%s %s dosyasını yazdı\n"
 
-#: src/xnec2c.c:1974
+#: src/xnec2c.c:2042
 #, c-format
 msgid "--write-rdpat-png requires --batch\n"
 msgstr "--write-rdpat-png, --batch gerektirir\n"
 
-#: src/xnec2c.c:1983
+#: src/xnec2c.c:2051
 #, c-format
 msgid "--%s requires --batch\n"
 msgstr "--%s için --batch gerekir\n"
 
-#: src/xnec2c.c:2063
+#: src/xnec2c.c:2131
 #, c-format
 msgid "sweep runs %d workers of %d threads each\n"
 msgstr "tarama, her biri %d iş parçacıklı %d çalışan çalıştırıyor\n"
 
-#: src/xnec2c.c:2355
+#: src/xnec2c.c:2425
 #, c-format
 msgid "failed to start Frequency_Loop_Thread\n"
 msgstr "Frequency_Loop_Thread başlatılamadı\n"
 
-#: src/xnec2c.c:2534
+#: src/xnec2c.c:2605
 msgid "Frequency Sweep"
 msgstr "Frekans Taraması"
 
-#: src/xnec2c.c:2535
+#: src/xnec2c.c:2606
 msgid "Recalculate the frequency sweep?"
 msgstr "Frekans taraması yeniden hesaplansın mı?"
 
-#: src/xnec2c.c:2536
+#: src/xnec2c.c:2607
 #, c-format
 msgid ""
 "The sweep is calculated in full.  Running it again discards every calculated "

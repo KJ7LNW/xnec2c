@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xnec2c 4.4.18\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 13:19-0800\n"
+"POT-Creation-Date: 2026-12-07 10:57-0800\n"
 "PO-Revision-Date: 2025-12-28 20:37-0800\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 # xnec2c-exempt: name
-#: files/xnec2c.desktop.in:3 resources/xnec2c.glade:1784
+#: files/xnec2c.desktop.in:3 resources/xnec2c.glade:1746
 msgid "xnec2c"
 msgstr ""
 
@@ -60,16 +60,16 @@ msgstr "Linkshandig"
 msgid "Animated"
 msgstr "Geanimeerd"
 
-#: resources/animate.glade:114 resources/xnec2c.glade:11119
+#: resources/animate.glade:114 resources/xnec2c.glade:11114
 msgid "_Reference Phase"
 msgstr "_Referentiefase"
 
-#: resources/animate.glade:125 resources/xnec2c.glade:11130
+#: resources/animate.glade:125 resources/xnec2c.glade:11125
 msgid "_LIC Texture"
 msgstr "_LIC-textuur"
 
-#: resources/animate.glade:136 resources/xnec2c.glade:11141
-#: resources/xnec2c.glade:12333
+#: resources/animate.glade:136 resources/xnec2c.glade:11136
+#: resources/xnec2c.glade:12395
 msgid "_Wireframe"
 msgstr "_Draadframe"
 
@@ -78,11 +78,11 @@ msgstr "_Draadframe"
 msgid "Static"
 msgstr "Statisch"
 
-#: resources/animate.glade:161 resources/xnec2c.glade:11166
+#: resources/animate.glade:161 resources/xnec2c.glade:11161
 msgid "Polarization _Axis"
 msgstr "Polarisatie-_as"
 
-#: resources/animate.glade:172 resources/xnec2c.glade:11177
+#: resources/animate.glade:172 resources/xnec2c.glade:11172
 msgid "Peak _Magnitude"
 msgstr "Piek_amplitude"
 
@@ -146,7 +146,7 @@ msgstr "Geen (geometrie)"
 msgid "Show the bare structure geometry with no quantity coloring."
 msgstr "Toon de kale structuurgeometrie zonder kleuring op grootheid."
 
-#: resources/animate.glade:498 resources/xnec2c.glade:11284
+#: resources/animate.glade:498 resources/xnec2c.glade:11279
 msgid "Currents"
 msgstr "Stromen"
 
@@ -154,7 +154,7 @@ msgstr "Stromen"
 msgid "Animate current magnitude and direction along the wires."
 msgstr "Animeer de stroomgrootte en -richting langs de draden."
 
-#: resources/animate.glade:515 resources/xnec2c.glade:11299
+#: resources/animate.glade:515 resources/xnec2c.glade:11294
 msgid "Charges"
 msgstr "Ladingen"
 
@@ -306,7 +306,7 @@ msgid "Off"
 msgstr "Uit"
 
 # xnec2c-exempt: symbol
-#: resources/settings/cairo_settings.glade:84 resources/xnec2c.glade:3690
+#: resources/settings/cairo_settings.glade:84 resources/xnec2c.glade:3652
 msgid "8"
 msgstr ""
 
@@ -544,8 +544,8 @@ msgstr ""
 "10^(−R/20) worden afgeknot naar de onderste kleur."
 
 # xnec2c-exempt: notation
-#: resources/settings/color_settings.glade:285 resources/xnec2c.glade:11757
-#: resources/xnec2c.glade:13114
+#: resources/settings/color_settings.glade:285 resources/xnec2c.glade:11819
+#: resources/xnec2c.glade:13176
 msgid "dB"
 msgstr ""
 
@@ -842,7 +842,7 @@ msgid "Radiation Pattern"
 msgstr "Stralingspatroon"
 
 #: resources/settings/opengl_settings.glade:289
-#: resources/settings/opengl_settings.glade:363 resources/xnec2c.glade:7384
+#: resources/settings/opengl_settings.glade:363 resources/xnec2c.glade:7379
 msgid "Surface"
 msgstr "Oppervlak"
 
@@ -913,7 +913,7 @@ msgid "Rendering Settings"
 msgstr "Renderinstellingen"
 
 #: resources/settings/render_settings.glade:282
-#: resources/sy_overrides.glade:744 src/opt_ui_formula.c:747
+#: resources/sy_overrides.glade:744 src/opt_ui_formula.c:796
 msgid "_Close"
 msgstr "_Sluiten"
 
@@ -921,8 +921,8 @@ msgstr "_Sluiten"
 msgid "Symbol Overrides"
 msgstr "Symbooloverschrijvingen"
 
-#: resources/sy_overrides.glade:82 src/opt_ui_session.c:132
-#: src/opt_ui_session.c:165 src/opt_ui_session.c:195 src/opt_ui_session.c:296
+#: resources/sy_overrides.glade:82 src/opt_ui_session.c:137
+#: src/opt_ui_session.c:170 src/opt_ui_session.c:200 src/opt_ui_session.c:301
 msgid "Optimization"
 msgstr "Optimalisatie"
 
@@ -1020,11 +1020,11 @@ msgid "Automatically apply changes and reload model after 300ms delay"
 msgstr ""
 "Wijzigingen automatisch toepassen en model herladen na 300 ms vertraging"
 
-#: resources/sy_overrides.glade:714 src/geom_edit.c:2848
+#: resources/sy_overrides.glade:714 src/geom_edit.c:3496
 msgid "_Apply"
 msgstr "_Toepassen"
 
-#: resources/sy_overrides.glade:729 src/geom_edit.c:2847
+#: resources/sy_overrides.glade:729 src/geom_edit.c:3495
 msgid "_Cancel"
 msgstr "_Annuleren"
 
@@ -1076,22 +1076,22 @@ msgstr ""
 msgid "Arc Element (GA card)"
 msgstr "Boogelement (GA-kaart)"
 
-#: resources/xnec2c.glade:134 resources/xnec2c.glade:1169
-#: resources/xnec2c.glade:3596 resources/xnec2c.glade:14831 src/cmnd_edit.c:489
+#: resources/xnec2c.glade:134 resources/xnec2c.glade:1131
+#: resources/xnec2c.glade:3558 resources/xnec2c.glade:14893 src/cmnd_edit.c:579
 msgid "Tag Number"
 msgstr "Tagnummer"
 
-#: resources/xnec2c.glade:147 resources/xnec2c.glade:14926
+#: resources/xnec2c.glade:147 resources/xnec2c.glade:14988
 msgid "No. Segments"
 msgstr "Aantal segmenten"
 
-#: resources/xnec2c.glade:160 resources/xnec2c.glade:3622
-#: resources/xnec2c.glade:15022
+#: resources/xnec2c.glade:160 resources/xnec2c.glade:3584
+#: resources/xnec2c.glade:15084
 msgid "Segs % lambda"
 msgstr "Segm. % lambda"
 
-#: resources/xnec2c.glade:173 resources/xnec2c.glade:3635
-#: resources/xnec2c.glade:15118
+#: resources/xnec2c.glade:173 resources/xnec2c.glade:3597
+#: resources/xnec2c.glade:15180
 msgid "Wire Diameter"
 msgstr "Draaddiameter"
 
@@ -1107,8 +1107,8 @@ msgstr "Hoek uiteinde 1"
 msgid "End 2 Angle"
 msgstr "Hoek uiteinde 2"
 
-#: resources/xnec2c.glade:300 resources/xnec2c.glade:3832
-#: resources/xnec2c.glade:15183 src/cmnd_edit.c:2025
+#: resources/xnec2c.glade:300 resources/xnec2c.glade:3794
+#: resources/xnec2c.glade:15245 src/cmnd_edit.c:2393
 msgid "Conductivity S/m"
 msgstr "Geleidbaarheid S/m"
 
@@ -1117,16 +1117,16 @@ msgid "Wire Arc Data"
 msgstr "Draadbooggegevens"
 
 #: resources/xnec2c.glade:460 resources/xnec2c.glade:696
-#: resources/xnec2c.glade:1496 resources/xnec2c.glade:1719
-#: resources/xnec2c.glade:2177 resources/xnec2c.glade:2369
-#: resources/xnec2c.glade:2680 resources/xnec2c.glade:3366
-#: resources/xnec2c.glade:4166 resources/xnec2c.glade:4365
-#: resources/xnec2c.glade:4526 resources/xnec2c.glade:5058
-#: resources/xnec2c.glade:5694 resources/xnec2c.glade:7138
-#: resources/xnec2c.glade:8045 resources/xnec2c.glade:9051
-#: resources/xnec2c.glade:9331 resources/xnec2c.glade:13524
-#: resources/xnec2c.glade:14037 resources/xnec2c.glade:14636
-#: resources/xnec2c.glade:15472 resources/xnec2c.glade:15672
+#: resources/xnec2c.glade:1458 resources/xnec2c.glade:1681
+#: resources/xnec2c.glade:2139 resources/xnec2c.glade:2331
+#: resources/xnec2c.glade:2642 resources/xnec2c.glade:3328
+#: resources/xnec2c.glade:4128 resources/xnec2c.glade:4327
+#: resources/xnec2c.glade:4488 resources/xnec2c.glade:5020
+#: resources/xnec2c.glade:5656 resources/xnec2c.glade:7133
+#: resources/xnec2c.glade:8040 resources/xnec2c.glade:9046
+#: resources/xnec2c.glade:9326 resources/xnec2c.glade:13586
+#: resources/xnec2c.glade:14099 resources/xnec2c.glade:14698
+#: resources/xnec2c.glade:15534 resources/xnec2c.glade:15734
 msgid "Delete Card"
 msgstr "Kaart verwijderen"
 
@@ -1134,7 +1134,7 @@ msgstr "Kaart verwijderen"
 msgid "Cylindrical Structure (GR card)"
 msgstr "Cilindrische structuur (GR-kaart)"
 
-#: resources/xnec2c.glade:568 resources/xnec2c.glade:9231
+#: resources/xnec2c.glade:568 resources/xnec2c.glade:9226
 msgid "Tag Number Increment"
 msgstr "Tagnummerverhoging"
 
@@ -1150,635 +1150,645 @@ msgstr "Cilindrische structuur"
 msgid "Xnec2c Error"
 msgstr "Xnec2c-fout"
 
-#: resources/xnec2c.glade:869
+#: resources/xnec2c.glade:833
 msgid "Error"
 msgstr "Fout"
 
-#: resources/xnec2c.glade:948
+#: resources/xnec2c.glade:910
 msgid "Excitation Command (EX Card)"
 msgstr "Excitatieopdracht (EX-kaart)"
 
-#: resources/xnec2c.glade:974
+#: resources/xnec2c.glade:936
 msgid "Incident LH Wave"
 msgstr "Invallende LH-golf"
 
-#: resources/xnec2c.glade:990
+#: resources/xnec2c.glade:952
 msgid "Incident Linear Wave "
 msgstr "Invallende lineaire golf "
 
-#: resources/xnec2c.glade:1006
+#: resources/xnec2c.glade:968
 msgid "Current Source"
 msgstr "Stroombron"
 
-#: resources/xnec2c.glade:1022
+#: resources/xnec2c.glade:984
 msgid "Incident RH Wave"
 msgstr "Invallende RH-golf"
 
-#: resources/xnec2c.glade:1038
+#: resources/xnec2c.glade:1000
 msgid "Current Slope Discontinuity"
 msgstr "Stroomhelling-discontinuïteit"
 
-#: resources/xnec2c.glade:1054
+#: resources/xnec2c.glade:1016
 msgid "Voltage Source"
 msgstr "Spanningsbron"
 
-#: resources/xnec2c.glade:1076
+#: resources/xnec2c.glade:1038
 msgid "Excitation Type"
 msgstr "Excitatietype"
 
-#: resources/xnec2c.glade:1101
+#: resources/xnec2c.glade:1063
 msgid "Maximum Admittance Matrix Asymmetry"
 msgstr "Maximale admittantiematrix-asymmetrie"
 
-#: resources/xnec2c.glade:1117
+#: resources/xnec2c.glade:1079
 msgid "Impedance of Source Segment"
 msgstr "Impedantie van bronsegment"
 
-#: resources/xnec2c.glade:1139
+#: resources/xnec2c.glade:1101
 msgid "Print Control"
 msgstr "Afdrukbeheer"
 
-#: resources/xnec2c.glade:1182 src/cmnd_edit.c:490
+#: resources/xnec2c.glade:1144 src/cmnd_edit.c:580
 msgid "Segment Number"
 msgstr "Segmentnummer"
 
-#: resources/xnec2c.glade:1231
+#: resources/xnec2c.glade:1193
 msgid "Voltage - Real Part"
 msgstr "Spanning - reëel deel"
 
-#: resources/xnec2c.glade:1244
+#: resources/xnec2c.glade:1206
 msgid "Voltage - Imaginary Part"
 msgstr "Spanning - imaginair deel"
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:1257
+#: resources/xnec2c.glade:1219
 msgid "Eta"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:1327
+#: resources/xnec2c.glade:1289
 msgid "Theta"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:1340
+#: resources/xnec2c.glade:1302
 msgid "Phi"
 msgstr ""
 
-#: resources/xnec2c.glade:1353
+#: resources/xnec2c.glade:1315
 msgid "Ratio"
 msgstr "Verhouding"
 
-#: resources/xnec2c.glade:1434
+#: resources/xnec2c.glade:1396
 msgid "Excitation Parameters"
 msgstr "Excitatieparameters"
 
-#: resources/xnec2c.glade:1561
+#: resources/xnec2c.glade:1523
 msgid "Execute Command (XQ Card)"
 msgstr "Uitvoeropdracht (XQ-kaart)"
 
-#: resources/xnec2c.glade:1588
+#: resources/xnec2c.glade:1550
 msgid "No Pattern Cuts"
 msgstr "Geen patroondoorsneden"
 
-#: resources/xnec2c.glade:1604
+#: resources/xnec2c.glade:1566
 msgid "Pattern in XZ Plane"
 msgstr "Patroon in XZ-vlak"
 
-#: resources/xnec2c.glade:1620
+#: resources/xnec2c.glade:1582
 msgid "Pattern in YZ Plane"
 msgstr "Patroon in YZ-vlak"
 
-#: resources/xnec2c.glade:1636
+#: resources/xnec2c.glade:1598
 msgid "Both XZ/YZ Patterns"
 msgstr "Beide XZ/YZ-patronen"
 
-#: resources/xnec2c.glade:1658
+#: resources/xnec2c.glade:1620
 msgid "Execute Command"
 msgstr "Uitvoeropdracht"
 
-#: resources/xnec2c.glade:1889
+#: resources/xnec2c.glade:1851
 msgid "Frequency Command (FR Card)"
 msgstr "Frequentieopdracht (FR-kaart)"
 
-#: resources/xnec2c.glade:1914
+#: resources/xnec2c.glade:1876
 msgid "Additive Stepping"
 msgstr "Additieve stappen"
 
-#: resources/xnec2c.glade:1931
+#: resources/xnec2c.glade:1893
 msgid "Multiplicative Stepping"
 msgstr "Multiplicatieve stappen"
 
-#: resources/xnec2c.glade:1954
+#: resources/xnec2c.glade:1916
 msgid "Frequency Stepping"
 msgstr "Frequentiestappen"
 
-#: resources/xnec2c.glade:1984
+#: resources/xnec2c.glade:1946
 msgid "No. Frequency Points"
 msgstr "Aantal frequentiepunten"
 
-#: resources/xnec2c.glade:2015
+#: resources/xnec2c.glade:1977
 msgid "Start Frequency (MHz)"
 msgstr "Startfrequentie (MHz)"
 
-#: resources/xnec2c.glade:2047
+#: resources/xnec2c.glade:2009
 msgid "Frequency Step (MHz)"
 msgstr "Frequentiestap (MHz)"
 
-#: resources/xnec2c.glade:2080
+#: resources/xnec2c.glade:2042
 msgid "End Frequency (MHz)"
 msgstr "Eindfrequentie (MHz)"
 
-#: resources/xnec2c.glade:2116
+#: resources/xnec2c.glade:2078
 msgid "Frequency Stepping Parameters"
 msgstr "Frequentiestapparameters"
 
-#: resources/xnec2c.glade:2242
+#: resources/xnec2c.glade:2204
 msgid "Geometry End (GE Card)"
 msgstr "Geometrie-einde (GE-kaart)"
 
-#: resources/xnec2c.glade:2267
+#: resources/xnec2c.glade:2229
 msgid "No Ground, Free Space condition"
 msgstr "Geen grondvlak, vrije ruimte"
 
-#: resources/xnec2c.glade:2284
+#: resources/xnec2c.glade:2246
 msgid "Ground present, Structure reflection"
 msgstr "Grondvlak aanwezig, structuurreflectie"
 
-#: resources/xnec2c.glade:2301
+#: resources/xnec2c.glade:2263
 msgid "Ground present, no Structure reflection"
 msgstr "Grondvlak aanwezig, geen structuurreflectie"
 
-#: resources/xnec2c.glade:2324
+#: resources/xnec2c.glade:2286
 msgid "Ground Plane type"
 msgstr "Grondvlaktype"
 
-#: resources/xnec2c.glade:2458
+#: resources/xnec2c.glade:2420
 msgid "Ground Parameters (GD Card)"
 msgstr "Grondparameters (GD-kaart)"
 
-#: resources/xnec2c.glade:2487 resources/xnec2c.glade:2956
-#: resources/xnec2c.glade:3042
+#: resources/xnec2c.glade:2449 resources/xnec2c.glade:2918
+#: resources/xnec2c.glade:3004
 msgid "Relative Dielectric Const."
 msgstr "Relatieve diëlektrische const."
 
-#: resources/xnec2c.glade:2519 resources/xnec2c.glade:3075
+#: resources/xnec2c.glade:2481 resources/xnec2c.glade:3037
 msgid "Distance to 2nd Medium"
 msgstr "Afstand tot 2e medium"
 
-#: resources/xnec2c.glade:2551 resources/xnec2c.glade:2988
-#: resources/xnec2c.glade:3107
+#: resources/xnec2c.glade:2513 resources/xnec2c.glade:2950
+#: resources/xnec2c.glade:3069
 msgid "Ground Conductivity S/m"
 msgstr "Grondgeleidbaarheid S/m"
 
-#: resources/xnec2c.glade:2583 resources/xnec2c.glade:3139
+#: resources/xnec2c.glade:2545 resources/xnec2c.glade:3101
 msgid "Dist. below 1st Medium"
 msgstr "Afst. onder 1e medium"
 
-#: resources/xnec2c.glade:2619 resources/xnec2c.glade:3175
+#: resources/xnec2c.glade:2581 resources/xnec2c.glade:3137
 msgid "2nd Medium Parameters"
 msgstr "2e mediumparameters"
 
-#: resources/xnec2c.glade:2800
+#: resources/xnec2c.glade:2762
 msgid "Ground Parameters (GN & GD Cards)"
 msgstr "Grondparameters (GN- en GD-kaarten)"
 
-#: resources/xnec2c.glade:2827
+#: resources/xnec2c.glade:2789
 msgid "Perfect Ground"
 msgstr "Perfect grondvlak"
 
 # xnec2c-exempt: name
-#: resources/xnec2c.glade:2843
+#: resources/xnec2c.glade:2805
 msgid "Sommerfeld/Norton"
 msgstr ""
 
-#: resources/xnec2c.glade:2859
+#: resources/xnec2c.glade:2821
 msgid "Radial Ground Screen"
 msgstr "Radiaal grondscherm"
 
-#: resources/xnec2c.glade:2874
+#: resources/xnec2c.glade:2836
 msgid "Reflection Coeff. Approx"
 msgstr "Reflectiecoëff. benadering"
 
-#: resources/xnec2c.glade:2890
+#: resources/xnec2c.glade:2852
 msgid "Nullify Previous Params"
 msgstr "Vorige parameters annuleren"
 
-#: resources/xnec2c.glade:2906
+#: resources/xnec2c.glade:2868
 msgid "Second Medium (Cliff)"
 msgstr "Tweede medium (klif)"
 
-#: resources/xnec2c.glade:2927
+#: resources/xnec2c.glade:2889
 msgid "Ground Type"
 msgstr "Grondtype"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:3055
+#: resources/xnec2c.glade:3017
 msgid "0.00000"
 msgstr ""
 
-#: resources/xnec2c.glade:3206
+#: resources/xnec2c.glade:3168
 msgid "Number of Radials"
 msgstr "Aantal radialen"
 
-#: resources/xnec2c.glade:3219
+#: resources/xnec2c.glade:3181
 msgid "Radial Screen Radius"
 msgstr "Radiaal schermstraal"
 
-#: resources/xnec2c.glade:3269
+#: resources/xnec2c.glade:3231
 msgid "Radial Wire Diameter"
 msgstr "Radiale draaddiameter"
 
-#: resources/xnec2c.glade:3305
+#: resources/xnec2c.glade:3267
 msgid "Radial Screen Parameters"
 msgstr "Radiaal schermparameters"
 
-#: resources/xnec2c.glade:3505
+#: resources/xnec2c.glade:3467
 msgid "Helical Element (GA card)"
 msgstr "Helixelement (GA-kaart)"
 
-#: resources/xnec2c.glade:3530
+#: resources/xnec2c.glade:3492
 msgid "Right Hand Helix"
 msgstr "Rechtshandige helix"
 
-#: resources/xnec2c.glade:3546
+#: resources/xnec2c.glade:3508
 msgid "Left Hand Helix"
 msgstr "Linkshandige helix"
 
-#: resources/xnec2c.glade:3562
+#: resources/xnec2c.glade:3524
 msgid "Right Hand Spiral"
 msgstr "Rechtshandige spiraal"
 
-#: resources/xnec2c.glade:3578
+#: resources/xnec2c.glade:3540
 msgid "Left Hand Spiral"
 msgstr "Linkshandige spiraal"
 
-#: resources/xnec2c.glade:3609
+#: resources/xnec2c.glade:3571
 msgid "Segments/Turn"
 msgstr "Segmenten/winding"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:3648
+#: resources/xnec2c.glade:3610
 msgid "0.0100"
 msgstr ""
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:3669
+#: resources/xnec2c.glade:3631
 msgid "5.00"
 msgstr ""
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:3710 resources/xnec2c.glade:11790
-#: resources/xnec2c.glade:12990
+#: resources/xnec2c.glade:3672 resources/xnec2c.glade:11852
+#: resources/xnec2c.glade:13052
 msgid "1"
 msgstr ""
 
-#: resources/xnec2c.glade:3730
+#: resources/xnec2c.glade:3692
 msgid "Number of Turns"
 msgstr "Aantal windingen"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:3743
+#: resources/xnec2c.glade:3705
 msgid "8.0000"
 msgstr ""
 
-#: resources/xnec2c.glade:3764
+#: resources/xnec2c.glade:3726
 msgid "Helix Length (HL)"
 msgstr "Helixlengte (HL)"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:3777
+#: resources/xnec2c.glade:3739
 msgid "5.0000"
 msgstr ""
 
-#: resources/xnec2c.glade:3798
+#: resources/xnec2c.glade:3760
 msgid "Turns Spacing"
 msgstr "Windingafstand"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:3811 resources/xnec2c.glade:3923
-#: resources/xnec2c.glade:3976 resources/xnec2c.glade:4029
-#: resources/xnec2c.glade:4077
+#: resources/xnec2c.glade:3773 resources/xnec2c.glade:3885
+#: resources/xnec2c.glade:3938 resources/xnec2c.glade:3991
+#: resources/xnec2c.glade:4039
 msgid "1.0000"
 msgstr ""
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:3845
+#: resources/xnec2c.glade:3807
 msgid "0.0000"
 msgstr ""
 
-#: resources/xnec2c.glade:3865
+#: resources/xnec2c.glade:3827
 msgid "Radius in X (A1)"
 msgstr "Straal in X (A1)"
 
-#: resources/xnec2c.glade:3878
+#: resources/xnec2c.glade:3840
 msgid "Radius in Y (B1)"
 msgstr "Straal in Y (B1)"
 
-#: resources/xnec2c.glade:3891
+#: resources/xnec2c.glade:3853
 msgid "Radius in X (A2)"
 msgstr "Straal in X (A2)"
 
-#: resources/xnec2c.glade:3904
+#: resources/xnec2c.glade:3866
 msgid "Radius in Y (B2)"
 msgstr "Straal in Y (B2)"
 
-#: resources/xnec2c.glade:4102
+#: resources/xnec2c.glade:4064
 msgid "GH Card"
 msgstr "GH-kaart"
 
-#: resources/xnec2c.glade:4239 resources/xnec2c.glade:15546
+#: resources/xnec2c.glade:4201 resources/xnec2c.glade:15608
 msgid "Interaction Approx Range (KH Card)"
 msgstr "Interactiebenaderingsbereik (KH-kaart)"
 
-#: resources/xnec2c.glade:4266
+#: resources/xnec2c.glade:4228
 msgid "Approximation Range (W/lengths)"
 msgstr "Benaderingsbereik (golflengten)"
 
-#: resources/xnec2c.glade:4304
+#: resources/xnec2c.glade:4266
 msgid "Interaction Approximation Range"
 msgstr "Interactiebenaderingsbereik"
 
-#: resources/xnec2c.glade:4430
+#: resources/xnec2c.glade:4392
 msgid "Thin Wire Kernel (EK Card)"
 msgstr "Dunne-draadkernel (EK-kaart)"
 
-#: resources/xnec2c.glade:4448
+#: resources/xnec2c.glade:4410
 msgid "Extended Thin Wire Kernel"
 msgstr "Uitgebreide dunne-draadkernel"
 
-#: resources/xnec2c.glade:4465
+#: resources/xnec2c.glade:4427
 msgid "Thin Wire Kernel"
 msgstr "Dunne-draadkernel"
 
-#: resources/xnec2c.glade:4628
+#: resources/xnec2c.glade:4590
 msgid "Loading Command (LD Card)"
 msgstr "Belastingopdracht (LD-kaart)"
 
-#: resources/xnec2c.glade:4654
+#: resources/xnec2c.glade:4616
 msgid "Short all Loads (Nulls previous Loading Cards)"
 msgstr "Kortsluit alle belastingen (annuleert vorige LD-kaarten)"
 
-#: resources/xnec2c.glade:4671
+#: resources/xnec2c.glade:4633
 msgid "Series, Lumped"
 msgstr "Serie, geconcentreerd"
 
-#: resources/xnec2c.glade:4687
+#: resources/xnec2c.glade:4649
 msgid "Parallel, Distributed"
 msgstr "Parallel, verdeeld"
 
-#: resources/xnec2c.glade:4703
+#: resources/xnec2c.glade:4665
 msgid "Parallel, Lumped"
 msgstr "Parallel, geconcentreerd"
 
-#: resources/xnec2c.glade:4719
+#: resources/xnec2c.glade:4681
 msgid "Resistance & Reactance"
 msgstr "Weerstand & reactantie"
 
-#: resources/xnec2c.glade:4735
+#: resources/xnec2c.glade:4697
 msgid "Series, Distributed"
 msgstr "Serie, verdeeld"
 
-#: resources/xnec2c.glade:4751
+#: resources/xnec2c.glade:4713
 msgid "Wire Conductivity"
 msgstr "Draadgeleidbaarheid"
 
-#: resources/xnec2c.glade:4773
+#: resources/xnec2c.glade:4735
 msgid "Loading Type"
 msgstr "Belastingtype"
 
-#: resources/xnec2c.glade:4803
+#: resources/xnec2c.glade:4765
 msgid "Load Tag Number"
 msgstr "Belasting-tagnummer"
 
-#: resources/xnec2c.glade:4834
+#: resources/xnec2c.glade:4796
 msgid "Resistance"
 msgstr "Weerstand"
 
-#: resources/xnec2c.glade:4866
+#: resources/xnec2c.glade:4828
 msgid "From Segment #"
 msgstr "Van segment #"
 
-#: resources/xnec2c.glade:4897
+#: resources/xnec2c.glade:4859
 msgid "Inductance"
 msgstr "Inductantie"
 
-#: resources/xnec2c.glade:4929
+#: resources/xnec2c.glade:4891
 msgid "To Segment #"
 msgstr "Naar segment #"
 
-#: resources/xnec2c.glade:4960
+#: resources/xnec2c.glade:4922
 msgid "Capacitance"
 msgstr "Capaciteit"
 
-#: resources/xnec2c.glade:4996
+#: resources/xnec2c.glade:4958
 msgid "Loading Parameters"
 msgstr "Belastingsparameters"
 
-#: resources/xnec2c.glade:5211
+#: resources/xnec2c.glade:5173
 msgid "Near Fields Command (NE/NH Cards)"
 msgstr "Nabije velden opdracht (NE/NH-kaarten)"
 
-#: resources/xnec2c.glade:5238
+#: resources/xnec2c.glade:5200
 msgid "Near Electric Field"
 msgstr "Nabij elektrisch veld"
 
-#: resources/xnec2c.glade:5254
+#: resources/xnec2c.glade:5216
 msgid "Rectangular Co-ordinates"
 msgstr "Rechthoekige coördinaten"
 
-#: resources/xnec2c.glade:5270
+#: resources/xnec2c.glade:5232
 msgid "Near Magnetic Field"
 msgstr "Nabij magnetisch veld"
 
-#: resources/xnec2c.glade:5285
+#: resources/xnec2c.glade:5247
 msgid "Spherical Co-ordinates"
 msgstr "Sferische coördinaten"
 
-#: resources/xnec2c.glade:5313
+#: resources/xnec2c.glade:5275
 msgid "Field Type & Co-ordinates"
 msgstr "Veldtype & coördinaten"
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:5343
+#: resources/xnec2c.glade:5305
 msgid "NX"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:5374 resources/xnec2c.glade:11314
-#: resources/xnec2c.glade:12525
+#: resources/xnec2c.glade:5336 resources/xnec2c.glade:11309
+#: resources/xnec2c.glade:12587
 msgid "X"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:5406
+#: resources/xnec2c.glade:5368
 msgid "DX"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:5438
+#: resources/xnec2c.glade:5400
 msgid "NY"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:5469 resources/xnec2c.glade:11329
-#: resources/xnec2c.glade:12540
+#: resources/xnec2c.glade:5431 resources/xnec2c.glade:11324
+#: resources/xnec2c.glade:12602
 msgid "Y"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:5501
+#: resources/xnec2c.glade:5463
 msgid "DY"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:5533
+#: resources/xnec2c.glade:5495
 msgid "NZ"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:5564 resources/xnec2c.glade:11344
-#: resources/xnec2c.glade:12555
+#: resources/xnec2c.glade:5526 resources/xnec2c.glade:11339
+#: resources/xnec2c.glade:12617
 msgid "Z"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:5596
+#: resources/xnec2c.glade:5558
 msgid "DZ"
 msgstr ""
 
-#: resources/xnec2c.glade:5632
+#: resources/xnec2c.glade:5594
 msgid "Field Pattern Parameters"
 msgstr "Veldpatroonparameters"
 
-#: resources/xnec2c.glade:5759
+#: resources/xnec2c.glade:5721
 msgid "Xnec2c: NEC2 Input File Editor"
 msgstr "Xnec2c: NEC2 invoerbestandseditor"
 
-#: resources/xnec2c.glade:5846
+#: resources/xnec2c.glade:5808
 msgid "Manage Cards"
 msgstr "Kaarten beheren"
 
-#: resources/xnec2c.glade:5943
+#: resources/xnec2c.glade:5869
+msgid ""
+"Save each committed change to the deck file and reload the model from it.\n"
+"When unchecked, Save writes the deck file without reloading the model."
+msgstr ""
+"Elke doorgevoerde wijziging opslaan in het deckbestand en het model daaruit "
+"opnieuw laden.\n"
+"Indien uitgeschakeld, schrijft Opslaan het deckbestand zonder het model "
+"opnieuw te laden."
+
+#: resources/xnec2c.glade:5907
 msgid "File Save"
 msgstr "Bestand opslaan"
 
-#: resources/xnec2c.glade:6003 src/nec2_model.c:278
+#: resources/xnec2c.glade:5968 src/nec2_model.c:297
 msgid "Comments"
 msgstr "Opmerkingen"
 
-#: resources/xnec2c.glade:6030
+#: resources/xnec2c.glade:5995
 msgid "Wire"
 msgstr "Draad"
 
-#: resources/xnec2c.glade:6044
+#: resources/xnec2c.glade:6009
 msgid "Arc"
 msgstr "Boog"
 
 # xnec2c-exempt: loanword
-#: resources/xnec2c.glade:6058
+#: resources/xnec2c.glade:6023
 msgid "Helix"
 msgstr ""
 
 # xnec2c-exempt: loanword
-#: resources/xnec2c.glade:6072
+#: resources/xnec2c.glade:6037
 msgid "Patch"
 msgstr ""
 
-#: resources/xnec2c.glade:6086
+#: resources/xnec2c.glade:6051
 msgid "Cylinder"
 msgstr "Cilinder"
 
-#: resources/xnec2c.glade:6100
+#: resources/xnec2c.glade:6065
 msgid "Move"
 msgstr "Verplaatsen"
 
-#: resources/xnec2c.glade:6114
+#: resources/xnec2c.glade:6079
 msgid "Reflect"
 msgstr "Spiegelen"
 
-#: resources/xnec2c.glade:6128
+#: resources/xnec2c.glade:6093
 msgid "Scale"
 msgstr "Schalen"
 
-#: resources/xnec2c.glade:6142 resources/xnec2c.glade:6426
+#: resources/xnec2c.glade:6107 resources/xnec2c.glade:6392
 msgid "Add Var (SY)"
 msgstr "Var. toevoegen (SY)"
 
-#: resources/xnec2c.glade:6162
+#: resources/xnec2c.glade:6127
 msgid "Edit Geometry Data"
 msgstr "Geometriegegevens bewerken"
 
-#: resources/xnec2c.glade:6216
+#: resources/xnec2c.glade:6182
 msgid "Geometry"
 msgstr "Geometrie"
 
-#: resources/xnec2c.glade:6243
+#: resources/xnec2c.glade:6209
 msgid "Excitation"
 msgstr "Excitatie"
 
-#: resources/xnec2c.glade:6257
+#: resources/xnec2c.glade:6223
 msgid "Radiation"
 msgstr "Straling"
 
-#: resources/xnec2c.glade:6271
+#: resources/xnec2c.glade:6237
 msgid "Frequency"
 msgstr "Frequentie"
 
-#: resources/xnec2c.glade:6285
+#: resources/xnec2c.glade:6251
 msgid "Near Fields"
 msgstr "Nabije velden"
 
-#: resources/xnec2c.glade:6299
+#: resources/xnec2c.glade:6265
 msgid "Ground (GN)"
 msgstr "Grond (GN)"
 
-#: resources/xnec2c.glade:6313
+#: resources/xnec2c.glade:6279
 msgid "Ground (GD)"
 msgstr "Grond (GD)"
 
-#: resources/xnec2c.glade:6327
+#: resources/xnec2c.glade:6293
 msgid "Loading"
 msgstr "Belasting"
 
-#: resources/xnec2c.glade:6341
+#: resources/xnec2c.glade:6307
 msgid "Kernel"
 msgstr "Kern"
 
-#: resources/xnec2c.glade:6355
+#: resources/xnec2c.glade:6321
 msgid "Network"
 msgstr "Netwerk"
 
-#: resources/xnec2c.glade:6369
+#: resources/xnec2c.glade:6335
 msgid "Interaction"
 msgstr "Interactie"
 
-#: resources/xnec2c.glade:6383
+#: resources/xnec2c.glade:6349
 msgid "Transm. Line"
 msgstr "Transm. lijn"
 
-#: resources/xnec2c.glade:6398
+#: resources/xnec2c.glade:6364
 msgid "Execute"
 msgstr "Uitvoeren"
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:6412
+#: resources/xnec2c.glade:6378
 msgid "Z₀"
 msgstr ""
 
-#: resources/xnec2c.glade:6446
+#: resources/xnec2c.glade:6412
 msgid "Edit Control Commands"
 msgstr "Besturingsopdrachten bewerken"
 
-#: resources/xnec2c.glade:6500
+#: resources/xnec2c.glade:6467
 msgid "Commands"
 msgstr "Commando's"
 
-#: resources/xnec2c.glade:6519
+#: resources/xnec2c.glade:6514
 msgid "Unsaved Data"
 msgstr "Niet-opgeslagen gegevens"
 
-#: resources/xnec2c.glade:6595
+#: resources/xnec2c.glade:6590
 msgid ""
 "Unsaved data in NEC2 Editor.\n"
 "Save NEC2 Editor data first?\n"
@@ -1786,384 +1796,384 @@ msgstr ""
 "Niet-opgeslagen gegevens in NEC2 Editor.\n"
 "NEC2 Editor-gegevens eerst opslaan?\n"
 
-#: resources/xnec2c.glade:6694
+#: resources/xnec2c.glade:6689
 msgid "Network Command (NT Card)"
 msgstr "Netwerkopdracht (NT-kaart)"
 
-#: resources/xnec2c.glade:6723
+#: resources/xnec2c.glade:6718
 msgid "Tag Number, Port 1  "
 msgstr "Tagnummer, poort 1  "
 
-#: resources/xnec2c.glade:6754
+#: resources/xnec2c.glade:6749
 msgid "Tag Number, Port 2  "
 msgstr "Tagnummer, poort 2  "
 
-#: resources/xnec2c.glade:6785
+#: resources/xnec2c.glade:6780
 msgid "Segment Num, Port 1"
 msgstr "Segmentnr., poort 1"
 
-#: resources/xnec2c.glade:6816
+#: resources/xnec2c.glade:6811
 msgid "Segment Num, Port 2"
 msgstr "Segmentnr., poort 2"
 
-#: resources/xnec2c.glade:6851 resources/xnec2c.glade:14332
+#: resources/xnec2c.glade:6846 resources/xnec2c.glade:14394
 msgid "Segment Identity"
 msgstr "Segmentidentiteit"
 
-#: resources/xnec2c.glade:6881
+#: resources/xnec2c.glade:6876
 msgid "Element 1,1 Real Part"
 msgstr "Element 1,1 reëel deel"
 
-#: resources/xnec2c.glade:6913
+#: resources/xnec2c.glade:6908
 msgid "Element 1,2 Real Part"
 msgstr "Element 1,2 reëel deel"
 
-#: resources/xnec2c.glade:6945
+#: resources/xnec2c.glade:6940
 msgid "Element 2,2 Real Part"
 msgstr "Element 2,2 reëel deel"
 
-#: resources/xnec2c.glade:6977
+#: resources/xnec2c.glade:6972
 msgid "Element 1,1 Imag Part"
 msgstr "Element 1,1 imaginair deel"
 
-#: resources/xnec2c.glade:7009
+#: resources/xnec2c.glade:7004
 msgid "Element 1,2 Imag Part"
 msgstr "Element 1,2 imaginair deel"
 
-#: resources/xnec2c.glade:7041
+#: resources/xnec2c.glade:7036
 msgid "Element 2,2 Imag Part"
 msgstr "Element 2,2 imaginair deel"
 
-#: resources/xnec2c.glade:7077
+#: resources/xnec2c.glade:7072
 msgid "Admittance Matrix Elements"
 msgstr "Admittantiematrixelementen"
 
-#: resources/xnec2c.glade:7292
+#: resources/xnec2c.glade:7287
 msgid "Patch Element (SP & SC Cards)"
 msgstr "Patch-element (SP & SC-kaarten)"
 
-#: resources/xnec2c.glade:7316
+#: resources/xnec2c.glade:7311
 msgid "Arbitrary"
 msgstr "Willekeurig"
 
-#: resources/xnec2c.glade:7333
+#: resources/xnec2c.glade:7328
 msgid "Rectangle"
 msgstr "Rechthoek"
 
-#: resources/xnec2c.glade:7350
+#: resources/xnec2c.glade:7345
 msgid "Triangle"
 msgstr "Driehoek"
 
-#: resources/xnec2c.glade:7367
+#: resources/xnec2c.glade:7362
 msgid "Quadrilateral"
 msgstr "Vierhoek"
 
-#: resources/xnec2c.glade:7407
+#: resources/xnec2c.glade:7402
 msgid "Patch Type"
 msgstr "Patchtype"
 
-#: resources/xnec2c.glade:7437
+#: resources/xnec2c.glade:7432
 msgid "Corners 1-2 sub-division (NX)"
 msgstr "Hoeken 1-2 onderverdeling (NX)"
 
-#: resources/xnec2c.glade:7468
+#: resources/xnec2c.glade:7463
 msgid "Corners 2-3 sub-division (NY)"
 msgstr "Hoeken 2-3 onderverdeling (NY)"
 
-#: resources/xnec2c.glade:7503
+#: resources/xnec2c.glade:7498
 msgid "Surface Sub-division"
 msgstr "Oppervlakteonderverdeling"
 
-#: resources/xnec2c.glade:7533 src/geom_edit.c:1151
+#: resources/xnec2c.glade:7528 src/geom_edit.c:1662
 msgid "Center - X"
 msgstr "Middelpunt - X"
 
-#: resources/xnec2c.glade:7565 src/geom_edit.c:1157
+#: resources/xnec2c.glade:7560 src/geom_edit.c:1668
 msgid "Normal - Elev."
 msgstr "Normaal - Elev."
 
-#: resources/xnec2c.glade:7597 src/geom_edit.c:1153
+#: resources/xnec2c.glade:7592 src/geom_edit.c:1664
 msgid "Center - Y"
 msgstr "Middelpunt - Y"
 
-#: resources/xnec2c.glade:7629 src/geom_edit.c:1159
+#: resources/xnec2c.glade:7624 src/geom_edit.c:1670
 msgid "Normal - Azim."
 msgstr "Normaal - Azim."
 
-#: resources/xnec2c.glade:7661 src/geom_edit.c:1155
+#: resources/xnec2c.glade:7656 src/geom_edit.c:1666
 msgid "Center - Z"
 msgstr "Middelpunt - Z"
 
-#: resources/xnec2c.glade:7693 src/geom_edit.c:1161
+#: resources/xnec2c.glade:7688 src/geom_edit.c:1672
 msgid "Patch Area"
 msgstr "Patchoppervlak"
 
-#: resources/xnec2c.glade:7729
+#: resources/xnec2c.glade:7724
 msgid "SP/SM Cards"
 msgstr "SP/SM-kaarten"
 
-#: resources/xnec2c.glade:7765
+#: resources/xnec2c.glade:7760
 msgid "Corner 3 - X"
 msgstr "Hoek 3 - X"
 
-#: resources/xnec2c.glade:7797
+#: resources/xnec2c.glade:7792
 msgid "Corner 3 - Y"
 msgstr "Hoek 3 - Y"
 
-#: resources/xnec2c.glade:7829
+#: resources/xnec2c.glade:7824
 msgid "Corner 3 - Z"
 msgstr "Hoek 3 - Z"
 
-#: resources/xnec2c.glade:7877
+#: resources/xnec2c.glade:7872
 msgid "Corner 4 - X"
 msgstr "Hoek 4 - X"
 
-#: resources/xnec2c.glade:7909
+#: resources/xnec2c.glade:7904
 msgid "Corner 4 - Y"
 msgstr "Hoek 4 - Y"
 
-#: resources/xnec2c.glade:7941
+#: resources/xnec2c.glade:7936
 msgid "Corner 4 - Z"
 msgstr "Hoek 4 - Z"
 
-#: resources/xnec2c.glade:7984
+#: resources/xnec2c.glade:7979
 msgid "SC Card"
 msgstr "SC-kaart"
 
-#: resources/xnec2c.glade:8200
+#: resources/xnec2c.glade:8195
 msgid "Quit xnec2c?"
 msgstr "xnec2c afsluiten?"
 
-#: resources/xnec2c.glade:8279
+#: resources/xnec2c.glade:8274
 msgid "Radiation Pattern (RP Card)"
 msgstr "Stralingspatroon (RP-kaart)"
 
-#: resources/xnec2c.glade:8306
+#: resources/xnec2c.glade:8301
 msgid "Normal (Space) Wave"
 msgstr "Normale (ruimte)golf"
 
-#: resources/xnec2c.glade:8322
+#: resources/xnec2c.glade:8317
 msgid "Space + Ground Wave"
 msgstr "Ruimte + grondgolf"
 
-#: resources/xnec2c.glade:8338
+#: resources/xnec2c.glade:8333
 msgid "Linear Cliff"
 msgstr "Lineaire klif"
 
-#: resources/xnec2c.glade:8354
+#: resources/xnec2c.glade:8349
 msgid "Radial wire screen"
 msgstr "Radiaal draadscherm"
 
-#: resources/xnec2c.glade:8370
+#: resources/xnec2c.glade:8365
 msgid "Circular Cliff + Radials"
 msgstr "Cirkelvormige klif + radialen"
 
-#: resources/xnec2c.glade:8386
+#: resources/xnec2c.glade:8381
 msgid "Circular Cliff"
 msgstr "Cirkelvormige klif"
 
-#: resources/xnec2c.glade:8402
+#: resources/xnec2c.glade:8397
 msgid "Linear Cliff + Radials"
 msgstr "Lineaire klif + radialen"
 
-#: resources/xnec2c.glade:8420
+#: resources/xnec2c.glade:8415
 msgid "<b>See GN/GD Card Documentation</b>"
 msgstr "<b>Zie GN/GD-kaartdocumentatie</b>"
 
-#: resources/xnec2c.glade:8438
+#: resources/xnec2c.glade:8433
 msgid "Wave Type and Ground (I1)"
 msgstr "Golftype en grond (I1)"
 
-#: resources/xnec2c.glade:8466
+#: resources/xnec2c.glade:8461
 msgid "Major & Minor Axis & Total Gain"
 msgstr "Hoofd- & nevenas & totale versterking"
 
-#: resources/xnec2c.glade:8482
+#: resources/xnec2c.glade:8477
 msgid "Vertical, Horizontal & Total Gain"
 msgstr "Verticale, horizontale & totale versterking"
 
-#: resources/xnec2c.glade:8498
+#: resources/xnec2c.glade:8493
 msgid "Major Axis Gain Normalized"
 msgstr "Hoofdas-versterking genormaliseerd"
 
-#: resources/xnec2c.glade:8514
+#: resources/xnec2c.glade:8509
 msgid "Vertical Axis Gain Normalized"
 msgstr "Verticale-as-versterking genormaliseerd"
 
-#: resources/xnec2c.glade:8530
+#: resources/xnec2c.glade:8525
 msgid "Total Gain Normalized"
 msgstr "Totale versterking genormaliseerd"
 
-#: resources/xnec2c.glade:8546
+#: resources/xnec2c.glade:8541
 msgid "Print/Normalize Directive Gain"
 msgstr "Richtingsversterking afdrukken/normaliseren"
 
-#: resources/xnec2c.glade:8562
+#: resources/xnec2c.glade:8557
 msgid "No Normalized Gain"
 msgstr "Geen genormaliseerde versterking"
 
-#: resources/xnec2c.glade:8578
+#: resources/xnec2c.glade:8573
 msgid "Minor Axis Gain Normalized"
 msgstr "Nevenas-versterking genormaliseerd"
 
-#: resources/xnec2c.glade:8594
+#: resources/xnec2c.glade:8589
 msgid "Horizontal Axis Gain Normalized"
 msgstr "Horizontale-as-versterking genormaliseerd"
 
-#: resources/xnec2c.glade:8610
+#: resources/xnec2c.glade:8605
 msgid "Print/Normalize Power Gain"
 msgstr "Vermogensversterking afdrukken/normaliseren"
 
-#: resources/xnec2c.glade:8626
+#: resources/xnec2c.glade:8621
 msgid "No Gain Averaging"
 msgstr "Geen versterkingsmiddeling"
 
-#: resources/xnec2c.glade:8642
+#: resources/xnec2c.glade:8637
 msgid "Points in Average Not Printed"
 msgstr "Gemiddelde punten niet afgedrukt"
 
-#: resources/xnec2c.glade:8658
+#: resources/xnec2c.glade:8653
 msgid "Average Gain Computed"
 msgstr "Gemiddelde versterking berekend"
 
-#: resources/xnec2c.glade:8676
+#: resources/xnec2c.glade:8671
 msgid "<b>See RP Card Documentation</b>"
 msgstr "<b>Zie RP-kaartdocumentatie</b>"
 
-#: resources/xnec2c.glade:8694
+#: resources/xnec2c.glade:8689
 msgid "Data Output Control (XNDA)"
 msgstr "Gegevensuitvoerbesturing (XNDA)"
 
-#: resources/xnec2c.glade:8724
+#: resources/xnec2c.glade:8719
 msgid "Points in Theta"
 msgstr "Punten in Theta"
 
-#: resources/xnec2c.glade:8738 src/cmnd_edit.c:1764
+#: resources/xnec2c.glade:8733 src/cmnd_edit.c:2120
 msgid "Initial Theta (deg)"
 msgstr "Initiële Theta (deg)"
 
-#: resources/xnec2c.glade:8751 src/cmnd_edit.c:1765 src/cmnd_edit.c:2710
+#: resources/xnec2c.glade:8746 src/cmnd_edit.c:2121 src/cmnd_edit.c:3127
 msgid "Increment in Theta"
 msgstr "Toename in Theta"
 
-#: resources/xnec2c.glade:8820 src/cmnd_edit.c:1763
+#: resources/xnec2c.glade:8815 src/cmnd_edit.c:2119
 msgid "Points in Phi"
 msgstr "Punten in Phi"
 
-#: resources/xnec2c.glade:8833
+#: resources/xnec2c.glade:8828
 msgid "Initial Phi (deg)"
 msgstr "Initiële Phi (deg)"
 
-#: resources/xnec2c.glade:8846 src/cmnd_edit.c:2709
+#: resources/xnec2c.glade:8841 src/cmnd_edit.c:3126
 msgid "Increment in Phi"
 msgstr "Toename in Phi"
 
-#: resources/xnec2c.glade:8915
+#: resources/xnec2c.glade:8910
 msgid "Field Point Distance"
 msgstr "Veldpuntafstand"
 
-#: resources/xnec2c.glade:8947
+#: resources/xnec2c.glade:8942
 msgid "Gain Normalization"
 msgstr "Versterkingsnormalisatie"
 
-#: resources/xnec2c.glade:8989
+#: resources/xnec2c.glade:8984
 msgid "Radiation Pattern Parameters"
 msgstr "Stralingspatroonparameters"
 
-#: resources/xnec2c.glade:9156
+#: resources/xnec2c.glade:9151
 msgid "Reflect Structure (GX card)"
 msgstr "Structuur spiegelen (GX-kaart)"
 
-#: resources/xnec2c.glade:9184
+#: resources/xnec2c.glade:9179
 msgid "Reflect in YZ plane"
 msgstr "Spiegelen in YZ-vlak"
 
-#: resources/xnec2c.glade:9199
+#: resources/xnec2c.glade:9194
 msgid "Reflect in XY plane"
 msgstr "Spiegelen in XY-vlak"
 
-#: resources/xnec2c.glade:9214
+#: resources/xnec2c.glade:9209
 msgid "Reflect in XZ plane"
 msgstr "Spiegelen in XZ-vlak"
 
-#: resources/xnec2c.glade:9270
+#: resources/xnec2c.glade:9265
 msgid "Reflect Options"
 msgstr "Spiegelopties"
 
-#: resources/xnec2c.glade:9406
+#: resources/xnec2c.glade:9401
 msgid "Xnec2c: Frequency Data Plots"
 msgstr "Xnec2c: Frequentiegegevensgrafieken"
 
-#: resources/xnec2c.glade:9432 resources/xnec2c.glade:10460
-#: resources/xnec2c.glade:12014
+#: resources/xnec2c.glade:9427 resources/xnec2c.glade:10455
+#: resources/xnec2c.glade:12076
 msgid "_File"
 msgstr "_Bestand"
 
-#: resources/xnec2c.glade:9494 resources/xnec2c.glade:10522
-#: resources/xnec2c.glade:12076
+#: resources/xnec2c.glade:9489 resources/xnec2c.glade:10517
+#: resources/xnec2c.glade:12138
 msgid "Save as _gnuplot"
 msgstr "Opslaan als _gnuplot"
 
-#: resources/xnec2c.glade:9505 resources/xnec2c.glade:12086
+#: resources/xnec2c.glade:9500 resources/xnec2c.glade:12148
 msgid "Save as _CSV"
 msgstr "Opslaan als _CSV"
 
-#: resources/xnec2c.glade:9517
+#: resources/xnec2c.glade:9512
 msgid "Save as _Touchstone (.SnP)"
 msgstr "Opslaan als _Touchstone (.SnP)"
 
-#: resources/xnec2c.glade:9524
+#: resources/xnec2c.glade:9519
 msgid "Save as S_1P: Reflection Only"
 msgstr "Opslaan als S_1P: alleen reflectie"
 
-#: resources/xnec2c.glade:9534
+#: resources/xnec2c.glade:9529
 msgid "Save as S2P: _Max Gain (S21)"
 msgstr "Opslaan als S2P: _Max. versterking (S21)"
 
-#: resources/xnec2c.glade:9544
+#: resources/xnec2c.glade:9539
 msgid "Save as S2P: _Viewer Gain (S21)"
 msgstr "Opslaan als S2P: _Kijkerversterking (S21)"
 
-#: resources/xnec2c.glade:9581 resources/xnec2c.glade:10897
-#: resources/xnec2c.glade:12120
+#: resources/xnec2c.glade:9576 resources/xnec2c.glade:10892
+#: resources/xnec2c.glade:12182
 msgid "_View"
 msgstr "_Beeld"
 
-#: resources/xnec2c.glade:9590 resources/xnec2c.glade:10925
-#: resources/xnec2c.glade:12128
+#: resources/xnec2c.glade:9585 resources/xnec2c.glade:10920
+#: resources/xnec2c.glade:12190
 msgid "_Polarization"
 msgstr "_Polarisatie"
 
-#: resources/xnec2c.glade:9604 resources/xnec2c.glade:10939
-#: resources/xnec2c.glade:12142
+#: resources/xnec2c.glade:9599 resources/xnec2c.glade:10934
+#: resources/xnec2c.glade:12204
 msgid "_Total"
 msgstr "_Totaal"
 
-#: resources/xnec2c.glade:9615 resources/xnec2c.glade:10950
-#: resources/xnec2c.glade:12153
+#: resources/xnec2c.glade:9610 resources/xnec2c.glade:10945
+#: resources/xnec2c.glade:12215
 msgid "_Horizontal"
 msgstr "_Horizontaal"
 
-#: resources/xnec2c.glade:9626 resources/xnec2c.glade:10961
-#: resources/xnec2c.glade:12164
+#: resources/xnec2c.glade:9621 resources/xnec2c.glade:10956
+#: resources/xnec2c.glade:12226
 msgid "_Vertical"
 msgstr "_Verticaal"
 
-#: resources/xnec2c.glade:9637 resources/xnec2c.glade:10972
-#: resources/xnec2c.glade:12175
+#: resources/xnec2c.glade:9632 resources/xnec2c.glade:10967
+#: resources/xnec2c.glade:12237
 msgid "_Right Hand"
 msgstr "_Rechtsdraaiend"
 
-#: resources/xnec2c.glade:9648 resources/xnec2c.glade:10983
-#: resources/xnec2c.glade:12186
+#: resources/xnec2c.glade:9643 resources/xnec2c.glade:10978
+#: resources/xnec2c.glade:12248
 msgid "_Left Hand"
 msgstr "_Linksdraaiend"
 
-#: resources/xnec2c.glade:9663
+#: resources/xnec2c.glade:9658
 msgid "Max Gain _Second Trace"
 msgstr "Max. versterking _tweede trace"
 
-#: resources/xnec2c.glade:9672
+#: resources/xnec2c.glade:9667
 msgid ""
 "Plot the front-to-back ratio beside Max Gain: peak gain over the gain in the "
 "opposite direction."
@@ -2171,11 +2181,11 @@ msgstr ""
 "Plot de V/A-verhouding naast de maximale versterking: piekversterking ten "
 "opzichte van de versterking in de tegenovergestelde richting."
 
-#: resources/xnec2c.glade:9673
+#: resources/xnec2c.glade:9668
 msgid "F/_B Ratio"
 msgstr "V/_A-verhouding"
 
-#: resources/xnec2c.glade:9683
+#: resources/xnec2c.glade:9678
 msgid ""
 "Plot the front-to-rear ratio beside Max Gain: peak gain over the strongest "
 "gain at the same elevation more than 90° away in azimuth."
@@ -2184,83 +2194,83 @@ msgstr ""
 "opzichte van de sterkste versterking op dezelfde elevatie op meer dan 90° "
 "afstand in azimut."
 
-#: resources/xnec2c.glade:9684
+#: resources/xnec2c.glade:9679
 msgid "F/_R Ratio"
 msgstr "V/R-_verhouding"
 
-#: resources/xnec2c.glade:9695
+#: resources/xnec2c.glade:9690
 msgid "_Net Gain"
 msgstr "_Nettoversterking"
 
-#: resources/xnec2c.glade:9710
+#: resources/xnec2c.glade:9705
 msgid "Show _Min/Max Values"
 msgstr "_Min/max-waarden tonen"
 
-#: resources/xnec2c.glade:9719
+#: resources/xnec2c.glade:9714
 msgid "Show _S11 (dB) Values"
 msgstr "_S11 (dB)-waarden tonen"
 
-#: resources/xnec2c.glade:9728
+#: resources/xnec2c.glade:9723
 msgid "Clamp _VSWR Graph to 10"
 msgstr "_VSWR-grafiek beperken tot 10"
 
-#: resources/xnec2c.glade:9737
+#: resources/xnec2c.glade:9732
 msgid "Show Ta instead of TA"
 msgstr "Ta tonen in plaats van TA"
 
-#: resources/xnec2c.glade:9746
+#: resources/xnec2c.glade:9741
 msgid "Round _X Axis Frequency Values"
 msgstr "_X-as frequentiewaarden afronden"
 
-#: resources/xnec2c.glade:9755
+#: resources/xnec2c.glade:9750
 msgid "S_wap Left/Right Click Frequency Selection"
 msgstr "_Wissel linker/rechter klikfrequentieselectie"
 
-#: resources/xnec2c.glade:9779 resources/xnec2c.glade:9981
+#: resources/xnec2c.glade:9774 resources/xnec2c.glade:9976
 #: src/measurements.c:490
 msgid "Max Gain"
 msgstr "Max. versterking"
 
-#: resources/xnec2c.glade:9794
+#: resources/xnec2c.glade:9789
 msgid "Direction"
 msgstr "Richting"
 
-#: resources/xnec2c.glade:9809
+#: resources/xnec2c.glade:9804
 msgid "Viewer"
 msgstr "Kijker"
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:9824 resources/xnec2c.glade:10086
+#: resources/xnec2c.glade:9819 resources/xnec2c.glade:10081
 #: src/freqplots/freqplots_core.c:65 src/freqplots/graphs/vswr_graph.c:55
 msgid "VSWR"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:9839
+#: resources/xnec2c.glade:9834
 msgid "Zr/Zi"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:9854
+#: resources/xnec2c.glade:9849
 msgid "Zm/Zph"
 msgstr ""
 
 # xnec2c-exempt: name
-#: resources/xnec2c.glade:9869
+#: resources/xnec2c.glade:9864
 msgid "Smith"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:9884
+#: resources/xnec2c.glade:9879
 msgid "G/Ta"
 msgstr ""
 
 # xnec2c-exempt: name
-#: resources/xnec2c.glade:9898
+#: resources/xnec2c.glade:9893
 msgid "AGT"
 msgstr ""
 
-#: resources/xnec2c.glade:9902
+#: resources/xnec2c.glade:9897
 msgid ""
 "Plots the average power gain over the directions the radiation pattern "
 "samples, at each frequency.\n"
@@ -2291,11 +2301,11 @@ msgstr ""
 "Zie de sectie \"Een model valideren\" van de handleiding om de test uit te "
 "voeren en te lezen."
 
-#: resources/xnec2c.glade:9917
+#: resources/xnec2c.glade:9912
 msgid "Cond"
 msgstr "Cond."
 
-#: resources/xnec2c.glade:9921
+#: resources/xnec2c.glade:9916
 msgid ""
 "Plots the precision lost solving the antenna at each frequency, in decimal "
 "digits.\n"
@@ -2325,190 +2335,190 @@ msgstr ""
 "de AGT-trace te lezen."
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:9965 resources/xnec2c.glade:10000
-#: resources/xnec2c.glade:10035 resources/xnec2c.glade:10070
-#: resources/xnec2c.glade:10292 resources/xnec2c.glade:10327
-#: resources/xnec2c.glade:10362 resources/xnec2c.glade:13249
+#: resources/xnec2c.glade:9960 resources/xnec2c.glade:9995
+#: resources/xnec2c.glade:10030 resources/xnec2c.glade:10065
+#: resources/xnec2c.glade:10287 resources/xnec2c.glade:10322
+#: resources/xnec2c.glade:10357 resources/xnec2c.glade:13311
 msgid " - - -"
 msgstr ""
 
-#: resources/xnec2c.glade:10016 src/freqplots/graphs/impedance_graph.c:76
+#: resources/xnec2c.glade:10011 src/freqplots/graphs/impedance_graph.c:76
 msgid "Z-imag"
 msgstr "Z-imaginair"
 
-#: resources/xnec2c.glade:10051 src/freqplots/graphs/impedance_graph.c:74
+#: resources/xnec2c.glade:10046 src/freqplots/graphs/impedance_graph.c:74
 msgid "Z-real"
 msgstr "Z-reëel"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:10106
+#: resources/xnec2c.glade:10101
 msgid " - - - - "
 msgstr ""
 
-#: resources/xnec2c.glade:10122
+#: resources/xnec2c.glade:10117
 msgid "Freq MHz"
 msgstr "Freq. MHz"
 
-#: resources/xnec2c.glade:10161 resources/xnec2c.glade:10174
+#: resources/xnec2c.glade:10156 resources/xnec2c.glade:10169
 msgid "Port"
 msgstr "Poort"
 
-#: resources/xnec2c.glade:10186
+#: resources/xnec2c.glade:10181
 msgid "Tx Line Z<sub>0</sub>"
 msgstr "Tx-lijn Z<sub>0</sub>"
 
-#: resources/xnec2c.glade:10201 resources/xnec2c.glade:11805
-#: resources/xnec2c.glade:13021
+#: resources/xnec2c.glade:10196 resources/xnec2c.glade:11867
+#: resources/xnec2c.glade:13083
 msgid "Freq Loop"
 msgstr "Freq. lus"
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:10273 resources/xnec2c.glade:13127
+#: resources/xnec2c.glade:10268 resources/xnec2c.glade:13189
 msgid "T<sub>A</sub>(Elev.°)"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:10308
+#: resources/xnec2c.glade:10303
 msgid "T<sub>a</sub>"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:10343
+#: resources/xnec2c.glade:10338
 msgid "G/T<sub>a</sub>"
 msgstr ""
 
-#: resources/xnec2c.glade:10415
+#: resources/xnec2c.glade:10410
 msgid "Frequency Data Plots"
 msgstr "Frequentiegegevensgrafieken"
 
-#: resources/xnec2c.glade:10533
+#: resources/xnec2c.glade:10528
 msgid "Save _Currents/Charges as CSV"
 msgstr "_Stromen/ladingen opslaan als CSV"
 
-#: resources/xnec2c.glade:10552
+#: resources/xnec2c.glade:10547
 msgid "Optimization Settings"
 msgstr "Optimalisatie-instellingen"
 
-#: resources/xnec2c.glade:10567
+#: resources/xnec2c.glade:10562
 msgid "Reload and write data on .NEC file changes"
 msgstr "Gegevens herladen en schrijven bij wijzigingen in .NEC-bestand"
 
-#: resources/xnec2c.glade:10574
+#: resources/xnec2c.glade:10569
 msgid "_Write files selected below, now."
 msgstr "Onderstaande geselecteerde bestanden _nu schrijven."
 
-#: resources/xnec2c.glade:10589
+#: resources/xnec2c.glade:10584
 msgid "After calculation, write <file>.csv"
 msgstr "Na berekening <file>.csv schrijven"
 
-#: resources/xnec2c.glade:10598
+#: resources/xnec2c.glade:10593
 msgid "After calculation, write <file>.s_1p"
 msgstr "Na berekening <file>.s_1p schrijven"
 
-#: resources/xnec2c.glade:10607
+#: resources/xnec2c.glade:10602
 msgid "After calculation, write <file>-_maxgain.s2p"
 msgstr "Na berekening <file>-_maxgain.s2p schrijven"
 
-#: resources/xnec2c.glade:10616
+#: resources/xnec2c.glade:10611
 msgid "After calculation, write <file>-_viewergain.s2p"
 msgstr "Na berekening <file>-_viewergain.s2p schrijven"
 
-#: resources/xnec2c.glade:10625
+#: resources/xnec2c.glade:10620
 msgid "After calculation, write <file>-_radpattern.csv"
 msgstr "Na berekening <file>-_radpattern.csv schrijven"
 
-#: resources/xnec2c.glade:10634
+#: resources/xnec2c.glade:10629
 msgid "After calculation, write <file>-_currents.csv"
 msgstr "Na berekening <file>-_currents.csv schrijven"
 
-#: resources/xnec2c.glade:10643
+#: resources/xnec2c.glade:10638
 msgid "After calculation, write <file>-_structure.gplot"
 msgstr "Na berekening <file>-_structure.gplot schrijven"
 
-#: resources/xnec2c.glade:10652
+#: resources/xnec2c.glade:10647
 msgid "After calculation, write <file>-_patch-currents.csv"
 msgstr "Na berekening <file>-_patch-currents.csv schrijven"
 
-#: resources/xnec2c.glade:10667
+#: resources/xnec2c.glade:10662
 msgid "_Math Libraries"
 msgstr "_Wiskundebibliotheken"
 
-#: resources/xnec2c.glade:10676
+#: resources/xnec2c.glade:10671
 msgid "_Interactive"
 msgstr "_Interactief"
 
 # xnec2c-exempt: loanword
-#: resources/xnec2c.glade:10696
+#: resources/xnec2c.glade:10691
 msgid "_Batch"
 msgstr ""
 
-#: resources/xnec2c.glade:10722
+#: resources/xnec2c.glade:10717
 msgid "Mathlib _Help"
 msgstr "Mathlib _Hulp"
 
 # xnec2c-exempt: loanword
-#: resources/xnec2c.glade:10735
+#: resources/xnec2c.glade:10730
 msgid "Mathlib _Benchmarks"
 msgstr ""
 
-#: resources/xnec2c.glade:10746
+#: resources/xnec2c.glade:10741
 msgid "_Selected Mathlibs"
 msgstr "_Geselecteerde Mathlibs"
 
-#: resources/xnec2c.glade:10760
+#: resources/xnec2c.glade:10755
 msgid "Select All/None"
 msgstr "Alles/niets selecteren"
 
 # xnec2c-exempt: loanword
-#: resources/xnec2c.glade:10785
+#: resources/xnec2c.glade:10780
 msgid "_Parallel (-j N):\t\tO(N/J)"
 msgstr ""
 
-#: resources/xnec2c.glade:10794
+#: resources/xnec2c.glade:10789
 msgid "_Single Job (-j 1):\tO(N)"
 msgstr "_Enkele taak (-j 1):\tO(N)"
 
-#: resources/xnec2c.glade:10803
+#: resources/xnec2c.glade:10798
 msgid "_Iterate -j N/=2:\tO(N*log2(J))"
 msgstr "_Iteratie -j N/=2:\tO(N*log2(J))"
 
-#: resources/xnec2c.glade:10812
+#: resources/xnec2c.glade:10807
 msgid "_Iterate -j N-=1:\tO(N*J)"
 msgstr "_Iteratie -j N-=1:\tO(N*J)"
 
-#: resources/xnec2c.glade:10821
+#: resources/xnec2c.glade:10816
 msgid "_Threads (-j 1, --threads N/=2):\tO(N*log2(T))"
 msgstr "_Threads (-j 1, --threads N/=2):\\\tO(N*log2(T))"
 
-#: resources/xnec2c.glade:10836
+#: resources/xnec2c.glade:10831
 msgid "Benchmark _Help"
 msgstr "Benchmark _Hulp"
 
-#: resources/xnec2c.glade:10855
+#: resources/xnec2c.glade:10850
 msgid "Begin Frequency Loop at Startup"
 msgstr "Frequentielus starten bij opstarten"
 
-#: resources/xnec2c.glade:10866
+#: resources/xnec2c.glade:10861
 msgid "Confirm Quit"
 msgstr "Afsluiten bevestigen"
 
-#: resources/xnec2c.glade:10905
+#: resources/xnec2c.glade:10900
 msgid "_Radiation Pattern"
 msgstr "_Stralingspatroon"
 
-#: resources/xnec2c.glade:10915
+#: resources/xnec2c.glade:10910
 msgid "_Frequency Plots"
 msgstr "_Frequentiegrafieken"
 
-#: resources/xnec2c.glade:10998
+#: resources/xnec2c.glade:10993
 msgid "_Visualization"
 msgstr "_Visualisatie"
 
-#: resources/xnec2c.glade:11014
+#: resources/xnec2c.glade:11009
 msgid "Color Scale"
 msgstr "Kleurschaal"
 
-#: resources/xnec2c.glade:11021
+#: resources/xnec2c.glade:11016
 msgid ""
 "Power transfer n^γ relative to this frequency step's peak.\n"
 "γ = 0.5 expands weak regions, γ = 1 is linear amplitude, γ = 2 shows the "
@@ -2524,11 +2534,11 @@ msgstr ""
 "stralingsweerstand), |q|² met de opgeslagen elektrostatische energie.\n"
 "Pas γ aan in het animatievenster."
 
-#: resources/xnec2c.glade:11022
+#: resources/xnec2c.glade:11017
 msgid "_Power"
 msgstr "_Vermogen"
 
-#: resources/xnec2c.glade:11033
+#: resources/xnec2c.glade:11028
 msgid ""
 "Logarithmic scale over a user-set range R below the peak.\n"
 "Reveals weak detail that linear display hides; adjust R in the animate "
@@ -2540,11 +2550,11 @@ msgstr ""
 "animatievenster."
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:11034
+#: resources/xnec2c.glade:11029
 msgid "_dB"
 msgstr ""
 
-#: resources/xnec2c.glade:11045
+#: resources/xnec2c.glade:11040
 msgid ""
 "Inverse hyperbolic sine transfer: linear below the softening knee k, "
 "logarithmic above.\n"
@@ -2555,11 +2565,11 @@ msgstr ""
 "Pas k aan in het animatievenster."
 
 # xnec2c-exempt: name
-#: resources/xnec2c.glade:11046
+#: resources/xnec2c.glade:11041
 msgid "_Asinh"
 msgstr ""
 
-#: resources/xnec2c.glade:11057
+#: resources/xnec2c.glade:11052
 msgid ""
 "μ-law companding transfer: lifts weak detail with bounded compression.\n"
 "Adjust the compression in the animate dialog."
@@ -2568,11 +2578,11 @@ msgstr ""
 "Pas de compressie aan in het animatievenster."
 
 # xnec2c-exempt: name
-#: resources/xnec2c.glade:11058
+#: resources/xnec2c.glade:11053
 msgid "μ-_law"
 msgstr ""
 
-#: resources/xnec2c.glade:11069
+#: resources/xnec2c.glade:11064
 msgid ""
 "Reinhard rational soft-compressor with knee k.\n"
 "Adjust k in the animate dialog."
@@ -2581,11 +2591,11 @@ msgstr ""
 "Pas k aan in het animatievenster."
 
 # xnec2c-exempt: name
-#: resources/xnec2c.glade:11070
+#: resources/xnec2c.glade:11065
 msgid "_Reinhard"
 msgstr ""
 
-#: resources/xnec2c.glade:11081
+#: resources/xnec2c.glade:11076
 msgid ""
 "Hyperbolic tangent transfer with contrast steepness a.\n"
 "Adjust a in the animate dialog."
@@ -2593,11 +2603,11 @@ msgstr ""
 "Hyperbolische tangens-overdracht met contraststeilheid a.\n"
 "Pas a aan in het animatievenster."
 
-#: resources/xnec2c.glade:11082
+#: resources/xnec2c.glade:11077
 msgid "_Sigmoid"
 msgstr "_Sigmoïde"
 
-#: resources/xnec2c.glade:11093
+#: resources/xnec2c.glade:11088
 msgid ""
 "Full brightness for every magnitude; the color projection alone sets the "
 "rendering."
@@ -2605,411 +2615,420 @@ msgstr ""
 "Volle helderheid voor elke grootte; alleen de kleurprojectie bepaalt de "
 "weergave."
 
-#: resources/xnec2c.glade:11094
+#: resources/xnec2c.glade:11089
 msgid "_None"
 msgstr "_Geen"
 
-#: resources/xnec2c.glade:11112
+#: resources/xnec2c.glade:11107
 msgid "Patch Flow — Animated"
 msgstr "Patch-stroom — Geanimeerd"
 
-#: resources/xnec2c.glade:11159
+#: resources/xnec2c.glade:11154
 msgid "Patch Flow — Static"
 msgstr "Patch-stroom — Statisch"
 
-#: resources/xnec2c.glade:11192
+#: resources/xnec2c.glade:11187
 msgid "A_nimate"
 msgstr "A_nimeren"
 
-#: resources/xnec2c.glade:11201 resources/xnec2c.glade:12450
+#: resources/xnec2c.glade:11196 resources/xnec2c.glade:12512
 msgid "Common _Projection"
 msgstr "Gemeenschappelijke _projectie"
 
-#: resources/xnec2c.glade:11211 resources/xnec2c.glade:12460
+#: resources/xnec2c.glade:11206 resources/xnec2c.glade:12522
 msgid "Common _Pan"
 msgstr "Algemeen _Pannen"
 
-#: resources/xnec2c.glade:11228
+#: resources/xnec2c.glade:11223
 msgid "_Symbol Overrides"
 msgstr "_Symbooloverschrijvingen"
 
-#: resources/xnec2c.glade:11237
+#: resources/xnec2c.glade:11232
 msgid "Rendering _Settings..."
 msgstr "Render-_instellingen..."
 
-#: resources/xnec2c.glade:11248
+#: resources/xnec2c.glade:11243
 msgid "_Help"
 msgstr "_Hulp"
 
-#: resources/xnec2c.glade:11257
+#: resources/xnec2c.glade:11252
 msgid "_About"
 msgstr "_Over"
 
+#: resources/xnec2c.glade:11378
+msgid ""
+"Errors and warnings found in the NEC2 deck at its last load.\n"
+"Click to list them in the NEC2 editor."
+msgstr ""
+"Fouten en waarschuwingen gevonden in het NEC2-deck bij de laatste keer "
+"laden.\n"
+"Klik om ze in de NEC2-editor weer te geven."
+
 # xnec2c-exempt: loanword
-#: resources/xnec2c.glade:11480
+#: resources/xnec2c.glade:11542
 msgid " Zoom"
 msgstr ""
 
-#: resources/xnec2c.glade:11647 resources/xnec2c.glade:11708
-#: resources/xnec2c.glade:11756
+#: resources/xnec2c.glade:11709 resources/xnec2c.glade:11770
+#: resources/xnec2c.glade:11818
 msgid ""
 "Gain in the direction of the structure viewer, for the current view angles."
 msgstr ""
 "Versterking in de richting van de structuurviewer, voor de huidige "
 "weergavehoeken."
 
-#: resources/xnec2c.glade:11648 resources/xnec2c.glade:12957
+#: resources/xnec2c.glade:11710 resources/xnec2c.glade:13019
 #: src/freqplots/freqplots_core.c:62 src/rdpattern_ui.c:534
 msgid "Gain"
 msgstr "Versterking"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:11663 resources/xnec2c.glade:11679
-#: resources/xnec2c.glade:12970 resources/xnec2c.glade:13231
+#: resources/xnec2c.glade:11725 resources/xnec2c.glade:11741
+#: resources/xnec2c.glade:13032 resources/xnec2c.glade:13293
 msgid "0.0"
 msgstr ""
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:11714
+#: resources/xnec2c.glade:11776
 msgid "- - - "
 msgstr ""
 
-#: resources/xnec2c.glade:11771 resources/xnec2c.glade:13006
+#: resources/xnec2c.glade:11833 resources/xnec2c.glade:13068
 msgid "Step"
 msgstr "Stap"
 
-#: resources/xnec2c.glade:11895 resources/xnec2c.glade:13054
+#: resources/xnec2c.glade:11957 resources/xnec2c.glade:13116
 msgid "Apply Freq"
 msgstr "Freq toepassen"
 
-#: resources/xnec2c.glade:11915
+#: resources/xnec2c.glade:11977
 msgid "Frequency Mhz"
 msgstr "Frequentie MHz"
 
-#: resources/xnec2c.glade:11968
+#: resources/xnec2c.glade:12030
 msgid "Structure Geometry"
 msgstr "Structuurgeometrie"
 
-#: resources/xnec2c.glade:11987
+#: resources/xnec2c.glade:12049
 msgid "Xnec2c: Radiation Patterns"
 msgstr "Xnec2c: Stralingspatronen"
 
-#: resources/xnec2c.glade:12201
+#: resources/xnec2c.glade:12263
 msgid "_Gain Scaling"
 msgstr "_Versterkingsschaling"
 
-#: resources/xnec2c.glade:12216
+#: resources/xnec2c.glade:12278
 msgid "Linear _Power"
 msgstr "Lineair _vermogen"
 
-#: resources/xnec2c.glade:12227
+#: resources/xnec2c.glade:12289
 msgid "Linear _Voltage"
 msgstr "Lineaire _spanning"
 
-#: resources/xnec2c.glade:12238
+#: resources/xnec2c.glade:12300
 msgid "_ARRL Style"
 msgstr "_ARRL-stijl"
 
-#: resources/xnec2c.glade:12249
+#: resources/xnec2c.glade:12311
 msgid "_Logarithmic"
 msgstr "_Logaritmisch"
 
-#: resources/xnec2c.glade:12260
+#: resources/xnec2c.glade:12322
 msgid "_Noise Temperature"
 msgstr "_Ruistemperatuur"
 
-#: resources/xnec2c.glade:12271
+#: resources/xnec2c.glade:12333
 msgid "Noise Temp (_log scale)"
 msgstr "Ruistemp. (_log. schaal)"
 
-#: resources/xnec2c.glade:12286
+#: resources/xnec2c.glade:12348
 msgid "Noise _Models"
 msgstr "Ruis_modellen"
 
-#: resources/xnec2c.glade:12305
+#: resources/xnec2c.glade:12367
 msgid "_Gradient Key"
 msgstr "_Verloopsleutel"
 
-#: resources/xnec2c.glade:12315
+#: resources/xnec2c.glade:12377
 msgid "Draw St_yle"
 msgstr "Teken_stijl"
 
-#: resources/xnec2c.glade:12324
+#: resources/xnec2c.glade:12386
 msgid "S_urface"
 msgstr "_Oppervlak"
 
-#: resources/xnec2c.glade:12343
+#: resources/xnec2c.glade:12405
 msgid "_Both"
 msgstr "_Beide"
 
-#: resources/xnec2c.glade:12358
+#: resources/xnec2c.glade:12420
 msgid "_Near Field"
 msgstr "_Nabij veld"
 
-#: resources/xnec2c.glade:12373
+#: resources/xnec2c.glade:12435
 msgid "Near _E Field"
 msgstr "Nabij _E-veld"
 
-#: resources/xnec2c.glade:12383
+#: resources/xnec2c.glade:12445
 msgid "Near _H Field"
 msgstr "Nabij _H-veld"
 
-#: resources/xnec2c.glade:12393
+#: resources/xnec2c.glade:12455
 msgid "_Poynting Vector"
 msgstr "_Poynting-vector"
 
-#: resources/xnec2c.glade:12402
+#: resources/xnec2c.glade:12464
 msgid "_Animate Dialog"
 msgstr "_Animatiedialoog"
 
-#: resources/xnec2c.glade:12411
+#: resources/xnec2c.glade:12473
 msgid "_Total Field"
 msgstr "_Totaal veld"
 
-#: resources/xnec2c.glade:12420
+#: resources/xnec2c.glade:12482
 msgid "_Peak Value"
 msgstr "_Piekwaarde"
 
-#: resources/xnec2c.glade:12431
+#: resources/xnec2c.glade:12493
 msgid "_Instantaneous (φ=0)"
 msgstr "_Momentaan (φ=0)"
 
-#: resources/xnec2c.glade:12471
+#: resources/xnec2c.glade:12533
 msgid "_Overlay Structure"
 msgstr "_Structuur overlappen"
 
-#: resources/xnec2c.glade:12495
+#: resources/xnec2c.glade:12557
 msgid "Gain Pattern"
 msgstr "Versterkingspatroon"
 
-#: resources/xnec2c.glade:12510
+#: resources/xnec2c.glade:12572
 msgid "E/H Fields"
 msgstr "E/H-velden"
 
 # xnec2c-exempt: loanword
-#: resources/xnec2c.glade:12693
+#: resources/xnec2c.glade:12755
 msgid "Zoom % "
 msgstr ""
 
-#: resources/xnec2c.glade:12732
+#: resources/xnec2c.glade:12794
 msgid "Elev.°"
 msgstr "Elevatie°"
 
-#: resources/xnec2c.glade:13074
+#: resources/xnec2c.glade:13136
 msgid "Frequency MHz"
 msgstr "Frequentie MHz"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:13091
+#: resources/xnec2c.glade:13153
 msgid "0.010"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:13145 resources/xnec2c.glade:13178
-#: resources/xnec2c.glade:13213
+#: resources/xnec2c.glade:13207 resources/xnec2c.glade:13240
+#: resources/xnec2c.glade:13275
 msgid "— K"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:13160
+#: resources/xnec2c.glade:13222
 msgid "T<sub>earth</sub>"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:13195
+#: resources/xnec2c.glade:13257
 msgid "T<sub>sky</sub>"
 msgstr ""
 
-#: resources/xnec2c.glade:13315 src/rdpattern_ui.c:939
+#: resources/xnec2c.glade:13377 src/rdpattern_ui.c:939
 msgid "Radiation Patterns"
 msgstr "Stralingspatronen"
 
-#: resources/xnec2c.glade:13350
+#: resources/xnec2c.glade:13412
 msgid "Scale Structure (GS card)"
 msgstr "Structuur schalen (GS-kaart)"
 
-#: resources/xnec2c.glade:13381
+#: resources/xnec2c.glade:13443
 msgid "Structure Scale Factor"
 msgstr "Structuur schaalfactor"
 
-#: resources/xnec2c.glade:13394
+#: resources/xnec2c.glade:13456
 msgid "From Tag No."
 msgstr "Van tag nr."
 
-#: resources/xnec2c.glade:13444
+#: resources/xnec2c.glade:13506
 msgid "To Tag No."
 msgstr "Tot tag nr."
 
-#: resources/xnec2c.glade:13479
+#: resources/xnec2c.glade:13541
 msgid "Scale Structure"
 msgstr "Structuur schalen"
 
-#: resources/xnec2c.glade:13656
+#: resources/xnec2c.glade:13718
 msgid "Co-ordinate Transformation (GM card)"
 msgstr "Coördinatentransformatie (GM-kaart)"
 
-#: resources/xnec2c.glade:13686
+#: resources/xnec2c.glade:13748
 msgid "Tag Increment"
 msgstr "Tag-increment"
 
-#: resources/xnec2c.glade:13717
+#: resources/xnec2c.glade:13779
 msgid "Rotate about X"
 msgstr "Roteer om X"
 
-#: resources/xnec2c.glade:13749
+#: resources/xnec2c.glade:13811
 msgid "Move along X"
 msgstr "Verplaats langs X"
 
-#: resources/xnec2c.glade:13781
+#: resources/xnec2c.glade:13843
 msgid "New Structures"
 msgstr "Nieuwe structuren"
 
-#: resources/xnec2c.glade:13812
+#: resources/xnec2c.glade:13874
 msgid "Rotate about Y"
 msgstr "Roteer om Y"
 
-#: resources/xnec2c.glade:13844
+#: resources/xnec2c.glade:13906
 msgid "Move along Y"
 msgstr "Verplaats langs Y"
 
-#: resources/xnec2c.glade:13876
+#: resources/xnec2c.glade:13938
 msgid "Start From Tag"
 msgstr "Start vanaf tag"
 
-#: resources/xnec2c.glade:13908
+#: resources/xnec2c.glade:13970
 msgid "Rotate about Z"
 msgstr "Roteer om Z"
 
-#: resources/xnec2c.glade:13940
+#: resources/xnec2c.glade:14002
 msgid "Move along Z"
 msgstr "Verplaats langs Z"
 
-#: resources/xnec2c.glade:13976
+#: resources/xnec2c.glade:14038
 msgid "Co-ordinate Transformation Data"
 msgstr "Coördinatentransformatiegegevens"
 
-#: resources/xnec2c.glade:14172
+#: resources/xnec2c.glade:14234
 msgid "Trans. Line Command (TL Card)"
 msgstr "Transmissielijn-opdracht (TL-kaart)"
 
-#: resources/xnec2c.glade:14202
+#: resources/xnec2c.glade:14264
 msgid "Tag Number, End 1  "
 msgstr "Tag-nummer, uiteinde 1  "
 
-#: resources/xnec2c.glade:14234
+#: resources/xnec2c.glade:14296
 msgid "Tag Number, End 2  "
 msgstr "Tag-nummer, uiteinde 2  "
 
-#: resources/xnec2c.glade:14265
+#: resources/xnec2c.glade:14327
 msgid "Segment Num, End 1"
 msgstr "Segment nr., uiteinde 1"
 
-#: resources/xnec2c.glade:14297
+#: resources/xnec2c.glade:14359
 msgid "Segment Num, End 2"
 msgstr "Segment nr., uiteinde 2"
 
-#: resources/xnec2c.glade:14361
+#: resources/xnec2c.glade:14423
 msgid "Crossed Transmission Line"
 msgstr "Gekruiste transmissielijn"
 
-#: resources/xnec2c.glade:14379
+#: resources/xnec2c.glade:14441
 msgid "Characteristic Impedance"
 msgstr "Karakteristieke impedantie"
 
-#: resources/xnec2c.glade:14411
+#: resources/xnec2c.glade:14473
 msgid "End 1 Y Real Part (S)"
 msgstr "Uiteinde 1 Y reëel deel (S)"
 
-#: resources/xnec2c.glade:14443
+#: resources/xnec2c.glade:14505
 msgid "End 2 Y Real Part (S)"
 msgstr "Uiteinde 2 Y reëel deel (S)"
 
-#: resources/xnec2c.glade:14475
+#: resources/xnec2c.glade:14537
 msgid "Length of Tx Line (m)"
 msgstr "Lengte van Tx-lijn (m)"
 
-#: resources/xnec2c.glade:14507
+#: resources/xnec2c.glade:14569
 msgid "End 1 Y Imag Part (S)"
 msgstr "Uiteinde 1 Y imaginair deel (S)"
 
-#: resources/xnec2c.glade:14539
+#: resources/xnec2c.glade:14601
 msgid "End 2 Y Imag Part (S)"
 msgstr "Uiteinde 2 Y imaginair deel (S)"
 
-#: resources/xnec2c.glade:14575
+#: resources/xnec2c.glade:14637
 msgid "Transmission Line"
 msgstr "Transmissielijn"
 
-#: resources/xnec2c.glade:14802
+#: resources/xnec2c.glade:14864
 msgid "Wire Element (GW & GC cards)"
 msgstr "Draadelement (GW- en GC-kaarten)"
 
-#: resources/xnec2c.glade:14862
+#: resources/xnec2c.glade:14924
 msgid "Wire X1"
 msgstr "Draad X1"
 
-#: resources/xnec2c.glade:14894
+#: resources/xnec2c.glade:14956
 msgid "Wire X2"
 msgstr "Draad X2"
 
-#: resources/xnec2c.glade:14957
+#: resources/xnec2c.glade:15019
 msgid "Wire Y1"
 msgstr "Draad Y1"
 
-#: resources/xnec2c.glade:14990
+#: resources/xnec2c.glade:15052
 msgid "Wire Y2"
 msgstr "Draad Y2"
 
-#: resources/xnec2c.glade:15054
+#: resources/xnec2c.glade:15116
 msgid "Wire Z1"
 msgstr "Draad Z1"
 
-#: resources/xnec2c.glade:15086
+#: resources/xnec2c.glade:15148
 msgid "Wire Z2"
 msgstr "Draad Z2"
 
-#: resources/xnec2c.glade:15151
+#: resources/xnec2c.glade:15213
 msgid "Wire Length"
 msgstr "Draadlengte"
 
-#: resources/xnec2c.glade:15222
+#: resources/xnec2c.glade:15284
 msgid "Wire Data"
 msgstr "Draadgegevens"
 
-#: resources/xnec2c.glade:15234
+#: resources/xnec2c.glade:15296
 msgid "Tapered Wire"
 msgstr "Taps toelopende draad"
 
-#: resources/xnec2c.glade:15276
+#: resources/xnec2c.glade:15338
 msgid "Length Taper"
 msgstr "Lengteverloop"
 
-#: resources/xnec2c.glade:15308
+#: resources/xnec2c.glade:15370
 msgid "Diameter Seg 1"
 msgstr "Diameter seg. 1"
 
-#: resources/xnec2c.glade:15340
+#: resources/xnec2c.glade:15402
 msgid "Diameter Seg N"
 msgstr "Diameter seg. N"
 
-#: resources/xnec2c.glade:15372
+#: resources/xnec2c.glade:15434
 msgid "Diam. Taper"
 msgstr "Diam. verloop"
 
-#: resources/xnec2c.glade:15408
+#: resources/xnec2c.glade:15470
 msgid "Wire Taper Data"
 msgstr "Tapse draadgegevens"
 
-#: resources/xnec2c.glade:15573
+#: resources/xnec2c.glade:15635
 msgid "Impedance (Zo) Ohm"
 msgstr "Impedantie (Zo) Ohm"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:15588
+#: resources/xnec2c.glade:15650
 msgid "50.00"
 msgstr ""
 
-#: resources/xnec2c.glade:15611
+#: resources/xnec2c.glade:15673
 msgid "Transmission Line Impedance (Zo)"
 msgstr "Transmissielijn impedantie (Zo)"
 
@@ -3394,10 +3413,9 @@ msgid "config file does not exist or is not readable: %s\n"
 msgstr "configuratiebestand bestaat niet of is niet leesbaar: %s\n"
 
 # xnec2c-exempt: symbol
-#: src/args.c:898 src/geometry.c:792 src/input.c:1836 src/input.c:1837
-#: src/mathlib.c:830 src/mathlib.c:1135 src/rdpattern_ui.c:404
-#: src/rdpattern_ui.c:412 src/rdpattern_ui.c:419 src/sy_expr.c:142
-#: src/sy_expr.c:172 src/utils.c:680
+#: src/args.c:898 src/geometry.c:809 src/mathlib.c:844 src/mathlib.c:1149
+#: src/rdpattern_ui.c:404 src/rdpattern_ui.c:412 src/rdpattern_ui.c:419
+#: src/sy_expr.c:142 src/sy_expr.c:172 src/utils.c:785 src/xnec2c.c:1154
 #, c-format
 msgid "%s"
 msgstr ""
@@ -3471,17 +3489,17 @@ msgstr "Segmentverbindingsfout in sbf()"
 msgid "Segment connection error in trio()"
 msgstr "Segmentverbindingsfout in trio()"
 
-#: src/callback_func.c:53
+#: src/callback_func.c:80
 #, c-format
 msgid "failed to capture image for %s\n"
 msgstr "vastleggen van afbeelding voor %s mislukt\n"
 
-#: src/callback_func.c:59
+#: src/callback_func.c:86
 #, c-format
 msgid "failed to save image %s: %s\n"
 msgstr "opslaan van afbeelding %s mislukt: %s\n"
 
-#: src/callback_func.c:107
+#: src/callback_func.c:150
 msgid ""
 "The frequency loop is running\n"
 "Are you sure you wish to end the calculation?"
@@ -3489,7 +3507,7 @@ msgstr ""
 "De frequentielus wordt uitgevoerd\n"
 "Weet u zeker dat u de berekening wilt beëindigen?"
 
-#: src/callback_func.c:111
+#: src/callback_func.c:154
 msgid ""
 "The frequency loop is running\n"
 "Are you sure you wish to close this window?"
@@ -3497,7 +3515,25 @@ msgstr ""
 "De frequentielus wordt uitgevoerd\n"
 "Weet u zeker dat u dit venster wilt sluiten?"
 
-#: src/callback_func.c:269
+#: src/callback_func.c:378
+#, c-format
+msgid "%s — %s%s, Tag Number %d"
+msgstr "%s — %s%s, tagnummer %d"
+
+# xnec2c-exempt: symbol
+#: src/callback_func.c:384
+#, c-format
+msgid "%s — %s%s"
+msgstr ""
+
+#: src/callback_func.c:413
+#, c-format
+msgid "Card field %s holds %d, which none of its radio buttons shows\n"
+msgstr ""
+"Kaartveld %s bevat %d, dat door geen van zijn keuzerondjes wordt "
+"weergegeven\n"
+
+#: src/callback_func.c:742
 #, c-format
 msgid ""
 "Excitation type %d has no feedpoint: VSWR and impedance plots are hidden.\n"
@@ -3505,47 +3541,47 @@ msgstr ""
 "Excitatietype %d heeft geen voedingspunt: VSWR- en impedantiegrafieken zijn "
 "verborgen.\n"
 
-#: src/callback_func.c:333
+#: src/callback_func.c:806
 msgid "View Currents"
 msgstr "Stromen bekijken"
 
-#: src/callback_func.c:335
+#: src/callback_func.c:808
 msgid "View Charges"
 msgstr "Ladingen bekijken"
 
-#: src/callback_func.c:337
+#: src/callback_func.c:810
 msgid "View Geometry"
 msgstr "Geometrie bekijken"
 
-#: src/callback_func.c:395
+#: src/callback_func.c:868
 msgid "PNG images (*.png)"
 msgstr "PNG-afbeeldingen (*.png)"
 
-#: src/callback_func.c:397
+#: src/callback_func.c:870
 msgid "GNUplot files (*.gplot)"
 msgstr "GNUplot-bestanden (*.gplot)"
 
-#: src/callback_func.c:399
+#: src/callback_func.c:872
 msgid "NEC2 files (*.nec)"
 msgstr "NEC2-bestanden (*.nec)"
 
-#: src/callback_func.c:401
+#: src/callback_func.c:874
 msgid "Touchstone 1-port files (*.s1p)"
 msgstr "Touchstone 1-poort-bestanden (*.s1p)"
 
-#: src/callback_func.c:403
+#: src/callback_func.c:876
 msgid "Touchstone 2-port files (*.s2p)"
 msgstr "Touchstone 2-poort-bestanden (*.s2p)"
 
-#: src/callback_func.c:405
+#: src/callback_func.c:878
 msgid "Comma-separated CSV files (*.csv)"
 msgstr "Kommagescheiden CSV-bestanden (*.csv)"
 
-#: src/callbacks.c:81 src/callbacks.c:97 src/freqplots/freqplots_core.c:69
+#: src/callbacks.c:83 src/callbacks.c:99 src/freqplots/freqplots_core.c:69
 msgid "Antenna Temperature"
 msgstr "Antennetemperatuur"
 
-#: src/callbacks.c:82
+#: src/callbacks.c:84
 #, c-format
 msgid ""
 "Ground plane detected in model. Ta results will overcount ground effects. "
@@ -3554,7 +3590,7 @@ msgstr ""
 "Grondvlak gedetecteerd in model. Ta-resultaten zullen grondeffecten te hoog "
 "tellen. Vrije-ruimtemodellen zijn standaard voor antennetemperatuurevaluatie."
 
-#: src/callbacks.c:98
+#: src/callbacks.c:100
 #, c-format
 msgid ""
 "Max gain at θ=%.0f° (%.0f° from XY plane). Convention assumes beam in XY "
@@ -3563,12 +3599,12 @@ msgstr ""
 "Max. versterking bij θ=%.0f° (%.0f° vanaf XY-vlak). Conventie veronderstelt "
 "bundel in XY-vlak met observatie-elevatiehoek ingesteld via spinknop."
 
-#: src/callbacks.c:184 src/callbacks.c:518 src/callbacks.c:1652
-#: src/callbacks.c:1822
+#: src/callbacks.c:186 src/callbacks.c:503 src/callbacks.c:1637
+#: src/callbacks.c:1806
 msgid "Are you sure you wish to quit xnec2c?"
 msgstr "Weet u zeker dat u xnec2c wilt afsluiten?"
 
-#: src/callbacks.c:288
+#: src/callbacks.c:290
 msgid ""
 "A new NEC2 input file may not be created\n"
 "while the Frequency Loop is running"
@@ -3576,7 +3612,7 @@ msgstr ""
 "Een nieuw NEC2-invoerbestand kan niet worden aangemaakt\n"
 "terwijl de frequentielus wordt uitgevoerd"
 
-#: src/callbacks.c:325
+#: src/callbacks.c:327
 msgid ""
 "A new NEC2 input file may not be opened\n"
 "while the Frequency Loop is running"
@@ -3584,11 +3620,11 @@ msgstr ""
 "Een nieuw NEC2-invoerbestand kan niet worden geopend\n"
 "terwijl de frequentielus wordt uitgevoerd"
 
-#: src/callbacks.c:444
+#: src/callbacks.c:446
 msgid "xnec2c geometry optimizer"
 msgstr "xnec2c geometrie-optimizer"
 
-#: src/callbacks.c:445
+#: src/callbacks.c:447
 #, c-format
 msgid ""
 "xnec2c was built without inotify support: the optimizer cannot be enabled."
@@ -3596,11 +3632,11 @@ msgstr ""
 "xnec2c is gebouwd zonder inotify-ondersteuning: de optimizer kan niet worden "
 "ingeschakeld."
 
-#: src/callbacks.c:466
+#: src/callbacks.c:467
 msgid "Xnec2c Optimizer"
 msgstr "Xnec2c Optimalisator"
 
-#: src/callbacks.c:466
+#: src/callbacks.c:467
 #, c-format
 msgid ""
 "No files are selected for writing. However, xnec2c will still reload and "
@@ -3612,23 +3648,23 @@ msgstr ""
 "geactiveerd door inotify. Selecteer bestanden voor schrijven in \"Bestand-"
 ">Optimalisatie-instellingen\"."
 
-#: src/callbacks.c:949 src/callbacks.c:1266 src/callbacks.c:1848
+#: src/callbacks.c:934 src/callbacks.c:1251 src/callbacks.c:1832
 msgid "Are you sure you wish to close this window?"
 msgstr "Weet u zeker dat u dit venster wilt sluiten?"
 
-#: src/callbacks.c:1480
+#: src/callbacks.c:1465
 #, c-format
 msgid "OpenGL is not available on this display; cannot enable renderer.\n"
 msgstr ""
 "OpenGL is niet beschikbaar op dit scherm; renderer kan niet worden "
 "ingeschakeld.\n"
 
-#: src/callbacks.c:1788
+#: src/callbacks.c:1772
 #, c-format
 msgid "No open NEC2 input file"
 msgstr "Geen geopend NEC2-invoerbestand"
 
-#: src/callbacks.c:1879 src/callbacks.c:1909
+#: src/callbacks.c:1865 src/callbacks.c:1893
 msgid ""
 "NEC2 Editor's data may not be saved\n"
 "while the Frequency Loop is running"
@@ -3636,7 +3672,7 @@ msgstr ""
 "Gegevens van de NEC2-editor kunnen niet worden opgeslagen\n"
 "terwijl de frequentielus wordt uitgevoerd"
 
-#: src/callbacks.c:1891 src/callbacks.c:1917
+#: src/callbacks.c:1877 src/callbacks.c:1901
 msgid "untitled.nec"
 msgstr "naamloos.nec"
 
@@ -3655,211 +3691,193 @@ msgstr "ongeldige segmentschaalcodering %d, modelradius wordt gebruikt\n"
 msgid "far-field contribution needs radiation pattern data\n"
 msgstr "verre-veldbijdrage vereist stralingspatroongegevens\n"
 
-#: src/cmnd_edit.c:109
-#, c-format
-msgid ""
-"Get_Command_Data(): Error reading\n"
-"row data: Invalid list iterator"
-msgstr ""
-"Get_Command_Data(): Fout bij lezen\n"
-"rijgegevens: Ongeldige lijstiterator"
-
-#: src/cmnd_edit.c:152
-#, c-format
-msgid ""
-"Set_Command_Data(): Error writing row data\n"
-"Please re-select row"
-msgstr ""
-"Set_Command_Data(): Fout bij schrijven rijgegevens\n"
-"Selecteer de rij opnieuw"
-
-#: src/cmnd_edit.c:491
+#: src/cmnd_edit.c:581
 msgid "Voltage Real Part"
 msgstr "Spanning reëel deel"
 
-#: src/cmnd_edit.c:492
+#: src/cmnd_edit.c:582
 msgid "Voltage Imaginary Part"
 msgstr "Spanning imaginair deel"
 
-#: src/cmnd_edit.c:493 src/cmnd_edit.c:1775
+#: src/cmnd_edit.c:583 src/cmnd_edit.c:2131
 msgid "Normalization Factor"
 msgstr "Normalisatiefactor"
 
-#: src/cmnd_edit.c:494 src/cmnd_edit.c:495 src/cmnd_edit.c:496
-#: src/cmnd_edit.c:532 src/cmnd_edit.c:533 src/cmnd_edit.c:2015
-#: src/cmnd_edit.c:2026 src/cmnd_edit.c:2027
+#: src/cmnd_edit.c:584 src/cmnd_edit.c:585 src/cmnd_edit.c:586
+#: src/cmnd_edit.c:622 src/cmnd_edit.c:623 src/cmnd_edit.c:2383
+#: src/cmnd_edit.c:2394 src/cmnd_edit.c:2395
 msgid "  ** NOT USED **"
 msgstr "  ** NIET GEBRUIKT **"
 
-#: src/cmnd_edit.c:514
+#: src/cmnd_edit.c:604
 msgid "Num of Theta Angles"
 msgstr "Aantal theta-hoeken"
 
-#: src/cmnd_edit.c:515
+#: src/cmnd_edit.c:605
 msgid "Num of Phi Angles"
 msgstr "Aantal phi-hoeken"
 
-#: src/cmnd_edit.c:516
+#: src/cmnd_edit.c:606
 msgid "Theta Angle (deg)"
 msgstr "Theta-hoek (deg)"
 
-#: src/cmnd_edit.c:517
+#: src/cmnd_edit.c:607
 msgid "Phi Angle (deg)"
 msgstr "Phi-hoek (deg)"
 
-#: src/cmnd_edit.c:518
+#: src/cmnd_edit.c:608
 msgid "Eta Angle (deg)"
 msgstr "Eta-hoek (deg)"
 
-#: src/cmnd_edit.c:519
+#: src/cmnd_edit.c:609
 msgid "Theta Increment (deg)"
 msgstr "Theta-increment (deg)"
 
-#: src/cmnd_edit.c:520
+#: src/cmnd_edit.c:610
 msgid "Phi Increment (deg)"
 msgstr "Phi-increment (deg)"
 
-#: src/cmnd_edit.c:521
+#: src/cmnd_edit.c:611
 msgid "Minor/Major Axis"
 msgstr "Kleine/grote as"
 
-#: src/cmnd_edit.c:534
+#: src/cmnd_edit.c:624
 msgid "X Position (m)"
 msgstr "X-positie (m)"
 
-#: src/cmnd_edit.c:535
+#: src/cmnd_edit.c:625
 msgid "Y Position (m)"
 msgstr "Y-positie (m)"
 
-#: src/cmnd_edit.c:536
+#: src/cmnd_edit.c:626
 msgid "Z Position (m)"
 msgstr "Z-positie (m)"
 
-#: src/cmnd_edit.c:537
+#: src/cmnd_edit.c:627
 msgid "alpha Angle (deg)"
 msgstr "Alfa-hoek (deg)"
 
-#: src/cmnd_edit.c:538
+#: src/cmnd_edit.c:628
 msgid "beta Angle (deg)"
 msgstr "Bèta-hoek (deg)"
 
-#: src/cmnd_edit.c:539
+#: src/cmnd_edit.c:629
 msgid "Current Moment (A.m)"
 msgstr "Stroommoment (A.m)"
 
-#: src/cmnd_edit.c:1752
+#: src/cmnd_edit.c:2108
 msgid "Points in Z"
 msgstr "Punten in Z"
 
-#: src/cmnd_edit.c:1753
+#: src/cmnd_edit.c:2109
 msgid "Initial Z (m)"
 msgstr "Initiële Z (m)"
 
-#: src/cmnd_edit.c:1754
+#: src/cmnd_edit.c:2110
 msgid "Increment in Z"
 msgstr "Toename in Z"
 
-#: src/cmnd_edit.c:1755
+#: src/cmnd_edit.c:2111
 msgid "Field Point R (m)"
 msgstr "Veldpunt R (m)"
 
-#: src/cmnd_edit.c:1766
+#: src/cmnd_edit.c:2122
 msgid "R (m) (Optional)"
 msgstr "R (m) (optioneel)"
 
-#: src/cmnd_edit.c:1779
+#: src/cmnd_edit.c:2135
 msgid "** NOT USED **"
 msgstr "** NIET GEBRUIKT **"
 
-#: src/cmnd_edit.c:1989 src/cmnd_edit.c:2013
+#: src/cmnd_edit.c:2357 src/cmnd_edit.c:2381
 msgid "Resistance Ohm"
 msgstr "Weerstand Ohm"
 
-#: src/cmnd_edit.c:1990
+#: src/cmnd_edit.c:2358
 msgid "Inductance uH"
 msgstr "Inductantie µH"
 
-#: src/cmnd_edit.c:1991
+#: src/cmnd_edit.c:2359
 msgid "Capacitance pF"
 msgstr "Capaciteit pF"
 
-#: src/cmnd_edit.c:2001
+#: src/cmnd_edit.c:2369
 msgid "Resistance Ohm/m"
 msgstr "Weerstand Ohm/m"
 
-#: src/cmnd_edit.c:2002
+#: src/cmnd_edit.c:2370
 msgid "Inductance uH/m"
 msgstr "Inductantie µH/m"
 
-#: src/cmnd_edit.c:2003
+#: src/cmnd_edit.c:2371
 msgid "Capacitance pF/m"
 msgstr "Capaciteit pF/m"
 
-#: src/cmnd_edit.c:2014
+#: src/cmnd_edit.c:2382
 msgid "Reactance Ohm"
 msgstr "Reactantie Ohm"
 
-#: src/cmnd_edit.c:2686
+#: src/cmnd_edit.c:3103
 msgid "Points in X-axis"
 msgstr "Punten in X-as"
 
-#: src/cmnd_edit.c:2687
+#: src/cmnd_edit.c:3104
 msgid "Points in Y-axis"
 msgstr "Punten in Y-as"
 
-#: src/cmnd_edit.c:2688
+#: src/cmnd_edit.c:3105
 msgid "Points in Z-axis"
 msgstr "Punten in Z-as"
 
-#: src/cmnd_edit.c:2689
+#: src/cmnd_edit.c:3106
 msgid "First Point X (m)"
 msgstr "Eerste punt X (m)"
 
-#: src/cmnd_edit.c:2690
+#: src/cmnd_edit.c:3107
 msgid "First Point Y (m)"
 msgstr "Eerste punt Y (m)"
 
-#: src/cmnd_edit.c:2691
+#: src/cmnd_edit.c:3108
 msgid "First Point Z (m)"
 msgstr "Eerste punt Z (m)"
 
-#: src/cmnd_edit.c:2692
+#: src/cmnd_edit.c:3109
 msgid "Increment in X (m)"
 msgstr "Toename in X (m)"
 
-#: src/cmnd_edit.c:2693
+#: src/cmnd_edit.c:3110
 msgid "Increment in Y (m)"
 msgstr "Toename in Y (m)"
 
-#: src/cmnd_edit.c:2694
+#: src/cmnd_edit.c:3111
 msgid "Increment in Z (m)"
 msgstr "Toename in Z (m)"
 
-#: src/cmnd_edit.c:2702
+#: src/cmnd_edit.c:3119
 msgid "Points along R"
 msgstr "Punten langs R"
 
-#: src/cmnd_edit.c:2703
+#: src/cmnd_edit.c:3120
 msgid "Points along Phi"
 msgstr "Punten langs Phi"
 
-#: src/cmnd_edit.c:2704
+#: src/cmnd_edit.c:3121
 msgid "Points along Theta"
 msgstr "Punten langs Theta"
 
-#: src/cmnd_edit.c:2705
+#: src/cmnd_edit.c:3122
 msgid "First Point R (m)"
 msgstr "Eerste punt R (m)"
 
-#: src/cmnd_edit.c:2706
+#: src/cmnd_edit.c:3123
 msgid "First Point Phi"
 msgstr "Eerste punt Phi"
 
-#: src/cmnd_edit.c:2707
+#: src/cmnd_edit.c:3124
 msgid "First Point Theta"
 msgstr "Eerste punt Theta"
 
-#: src/cmnd_edit.c:2708
+#: src/cmnd_edit.c:3125
 msgid "Increment in R (m)"
 msgstr "Toename in R (m)"
 
@@ -3889,6 +3907,192 @@ msgstr "Markeer stroomknopen (cyaan) en -buiken (rood) langs de draden."
 msgid "invalid color tone %d, using power\n"
 msgstr "ongeldige schaalfamilie %d, vermogen wordt gebruikt\n"
 
+#: src/deck/deck_check.c:135
+#, c-format
+msgid ""
+"Geometry data error\n"
+"Tag number is negative"
+msgstr ""
+"Geometriegegevensfout\n"
+"Tagnummer is negatief"
+
+#: src/deck/deck_check.c:143
+#, c-format
+msgid ""
+"Geometry data error\n"
+"Number of segments is less than 1"
+msgstr ""
+"Geometriegegevensfout\n"
+"Aantal segmenten is kleiner dan 1"
+
+#: src/deck/deck_check.c:149
+#, c-format
+msgid "warning - number of segments is greater than 1000000\n"
+msgstr "waarschuwing - aantal segmenten is groter dan 1000000\n"
+
+#: src/deck/deck_check.c:175 src/geometry.c:158
+#, c-format
+msgid "Arc angle exceeds 360 degrees"
+msgstr "Booghoek overschrijdt 360 graden"
+
+#: src/deck/deck_check.c:209
+#, c-format
+msgid "Geometry GC data card error"
+msgstr "Geometrie GC-gegevenskaartfout"
+
+#: src/deck/deck_check.c:233
+#, c-format
+msgid ""
+"\"GF\" card (NGF solution)\n"
+"is not supported"
+msgstr ""
+"\"GF\"-kaart (NGF-oplossing)\n"
+"wordt niet ondersteund"
+
+#: src/deck/deck_check.c:262 src/input.c:843
+#, c-format
+msgid "Move GM data card error"
+msgstr "Verplaats GM-gegevenskaartfout"
+
+#: src/deck/deck_check.c:351
+#, c-format
+msgid ""
+"Max frequency <= Min frequency in FR card\n"
+"Please check FR card data and correct"
+msgstr ""
+"Max. frequentie <= min. frequentie in FR-kaart\n"
+"Controleer de FR-kaartgegevens en corrigeer"
+
+#: src/deck/deck_check.c:417
+#, c-format
+msgid ""
+"radial wire g.s. approximation\n"
+"may not be used with Sommerfeld ground option"
+msgstr ""
+"radiale draad g.s. benadering\n"
+"mag niet worden gebruikt met Sommerfeld-grondvlakoptie"
+
+#: src/deck/deck_check.c:447
+#, c-format
+msgid ""
+"Data fault on loading card\n"
+"itag step1 is greater than itag step2"
+msgstr ""
+"Gegevensfout op belastingskaart\n"
+"itag step1 is groter dan itag step2"
+
+#: src/deck/deck_check.c:474
+#, c-format
+msgid ""
+"Transmission Line impedance = 0\n"
+"is not valid. Please correct NT or TL card"
+msgstr ""
+"Transmissielijnimpedantie = 0\n"
+"is niet geldig. Corrigeer NT- of TL-kaart"
+
+#: src/deck/deck_check.c:530
+#, c-format
+msgid ""
+"Surface wave option (I1=1)\n"
+"of RP command not implemented"
+msgstr ""
+"Oppervlaktegolfoptie (I1=1)\n"
+"van RP-opdracht niet geïmplementeerd"
+
+#: src/deck/deck_check.c:537
+msgid "NTH below 1; computing one theta angle"
+msgstr "NTH kleiner dan 1; één theta-hoek wordt berekend"
+
+#: src/deck/deck_check.c:539
+msgid "NPH below 1; computing one phi angle"
+msgstr "NPH kleiner dan 1; één phi-hoek wordt berekend"
+
+#: src/deck/deck_check.c:699
+#, c-format
+msgid ""
+"%s card: tag 0 selects segment %d by absolute position in the structure, not "
+"within a tagged wire; give the wire a tag number and reference the segment "
+"within that tag unless absolute positioning is intended\n"
+msgstr ""
+"%s-kaart: tag 0 selecteert segment %d op absolute positie in de structuur, "
+"niet binnen een getagde draad; geef de draad een tagnummer en verwijs naar "
+"het segment binnen die tag tenzij absolute positionering bedoeld is\n"
+
+#: src/deck/deck_check.c:709 src/geometry.c:787
+#, c-format
+msgid ""
+"Parameter specifying segment\n"
+"position in a group of equal tags is zero"
+msgstr ""
+"Parameter die segment specificeert:\n"
+"positie in een groep van gelijke tags is nul"
+
+#: src/deck/deck_check.c:722 src/geometry.c:806
+#, c-format
+msgid ""
+"Segment tag number error: No segment found with tag %d.\n"
+"You are referencing an unknown tag or segment in a control card.\n"
+"Valid tags in your geometry are those assigned to GW/GA/GH/SP cards."
+msgstr ""
+"Segmenttagnummerfout: Geen segment gevonden met tag %d.\n"
+"U verwijst naar een onbekende tag of segment in een controlekaart.\n"
+"Geldige tags in uw geometrie zijn die toegewezen aan GW/GA/GH/SP-kaarten."
+
+# xnec2c-exempt: symbol
+#: src/deck/deck_problem.c:122 src/deck/deck_problem.c:126
+#: src/deck/deck_problem.c:130 src/deck/deck_problem.c:292 src/interface.c:227
+#: src/opt_file.c:342 src/opt_file.c:658 src/utils.c:417 src/utils.c:419
+#, c-format
+msgid "%s\n"
+msgstr ""
+
+#: src/deck/deck_text.c:289
+#, c-format
+msgid "Moved CM card from the geometry into the comments"
+msgstr "CM-kaart van de geometrie naar het commentaar verplaatst"
+
+#: src/deck/deck_text.c:293
+#, c-format
+msgid "Moved CM card from the commands into the comments"
+msgstr "CM-kaart van de opdrachten naar het commentaar verplaatst"
+
+#: src/deck/deck_text.c:380
+#, c-format
+msgid "Comments lacked their CE card; inserted one"
+msgstr "CE-kaart ontbrak in het commentaar; er is er één ingevoegd"
+
+#: src/deck/deck_text.c:406 src/input.c:1069
+#, c-format
+msgid "Command card in geometry section"
+msgstr "Opdrachtkaart in geometriesectie"
+
+#: src/deck/deck_text.c:439 src/input.c:2372
+#, c-format
+msgid ""
+"Geometry data card error\n"
+"Unexpected EOF while reading input file\n"
+"Appending a default GE card"
+msgstr ""
+"Geometriegegevenskaartfout\n"
+"Onverwachte EOF bij het lezen van invoerbestand\n"
+"Standaard GE-kaart wordt toegevoegd"
+
+#: src/deck/deck_text.c:446 src/input.c:2126
+#, c-format
+msgid ""
+"Command data card error\n"
+"Unexpected EOF while reading input file\n"
+"Appending a default EN card"
+msgstr ""
+"Opdracht-gegevenskaartfout\n"
+"Onverwachte EOF bij het lezen van invoerbestand\n"
+"Standaard EN-kaart wordt toegevoegd"
+
+#: src/deck/deck_text.c:552 src/utils.c:784
+#, c-format
+msgid "xnec2c[%d]: %s: Failed to open file: %s\n"
+msgstr "xnec2c[%d]: %s: Kan bestand niet openen: %s\n"
+
 #: src/expr_edit.h:34
 msgid ""
 "Value is controlled by an SY expression.\n"
@@ -3902,12 +4106,12 @@ msgstr ""
 msgid "step size limited at z= %10.5f"
 msgstr "stapgrootte beperkt bij z= %10.5f"
 
-#: src/fork.c:334 src/fork.c:593
+#: src/fork.c:337 src/fork.c:598
 #, c-format
 msgid "child %d  length %d  return %d\n"
 msgstr "kind %d  lengte %d  retour %d\n"
 
-#: src/fork.c:599
+#: src/fork.c:604
 #, c-format
 msgid "early EOF?, child %d  length %d  return %d\n"
 msgstr "vroeg EOF?, kind %d  lengte %d  retour %d\n"
@@ -4226,162 +4430,60 @@ msgstr ""
 msgid "VSWR vs Frequency"
 msgstr "VSWR vs frequentie"
 
-#: src/geom_edit.c:108 src/geom_edit.c:1982 src/geom_edit.c:2254
-#: src/geom_edit.c:2685
-#, c-format
-msgid ""
-"Error reading row data\n"
-"Invalid list iterator"
-msgstr ""
-"Fout bij lezen van rijgegevens\n"
-"Ongeldige lijstiterator"
-
-#: src/geom_edit.c:151 src/geom_edit.c:181
-#, c-format
-msgid ""
-"Error writing row data\n"
-"Please re-select row"
-msgstr ""
-"Fout bij schrijven van rijgegevens\n"
-"Selecteer de rij opnieuw"
-
-#: src/geom_edit.c:577
-#, c-format
-msgid ""
-"GC card preceded by GW card\n"
-"with non-zero wire radius"
-msgstr ""
-"GC-kaart voorafgegaan door GW-kaart\n"
-"met niet-nul draadstraal"
-
-#: src/geom_edit.c:581
-#, c-format
-msgid "No GW card before GC card"
-msgstr "Geen GW-kaart voor GC-kaart"
-
-#: src/geom_edit.c:605
-#, c-format
-msgid ""
-"No GC card after a GW card\n"
-"with a zero wire radius"
-msgstr ""
-"Geen GC-kaart na een GW-kaart\n"
-"met een draadstraal van nul"
-
-#: src/geom_edit.c:614
-#, c-format
-msgid ""
-"GC card follows a GW card\n"
-"with non-zero wire radius"
-msgstr ""
-"GC-kaart volgt op een GW-kaart\n"
-"met niet-nul draadstraal"
-
-#: src/geom_edit.c:1019
-#, c-format
-msgid ""
-"SC card preceded by SP card\n"
-"with arbitrary patch type"
-msgstr ""
-"SC-kaart voorafgegaan door SP-kaart\n"
-"met willekeurig patchtype"
-
-#: src/geom_edit.c:1031
-#, c-format
-msgid "No SP or SM card before SC card"
-msgstr "Geen SP- of SM-kaart voor SC-kaart"
-
-#: src/geom_edit.c:1051
-#, c-format
-msgid ""
-"No SC card after an SP card\n"
-"with non-arbitrary patch type"
-msgstr ""
-"Geen SC-kaart na een SP-kaart\n"
-"met niet-willekeurig patchtype"
-
-#: src/geom_edit.c:1058
-#, c-format
-msgid ""
-"SC card follows an SP card\n"
-"with arbitrary patch type"
-msgstr ""
-"SC-kaart volgt op een SP-kaart\n"
-"met willekeurig patchtype"
-
-#: src/geom_edit.c:1071
-#, c-format
-msgid "No SC card after an SM card"
-msgstr "Geen SC-kaart na een SM-kaart"
-
-#: src/geom_edit.c:1166
+#: src/geom_edit.c:1677
 msgid "Corner 1 - X"
 msgstr "Hoek 1 - X"
 
-#: src/geom_edit.c:1168
+#: src/geom_edit.c:1679
 msgid "Corner 1 - Y"
 msgstr "Hoek 1 - Y"
 
-#: src/geom_edit.c:1170
+#: src/geom_edit.c:1681
 msgid "Corner 1 - Z"
 msgstr "Hoek 1 - Z"
 
-#: src/geom_edit.c:1172
+#: src/geom_edit.c:1683
 msgid "Corner 2 - X"
 msgstr "Hoek 2 - X"
 
-#: src/geom_edit.c:1174
+#: src/geom_edit.c:1685
 msgid "Corner 2 - Y"
 msgstr "Hoek 2 - Y"
 
-#: src/geom_edit.c:1176
+#: src/geom_edit.c:1687
 msgid "Corner 2 - Z"
 msgstr "Hoek 2 - Z"
 
-#: src/geom_edit.c:2843
+#: src/geom_edit.c:3491
 msgid "SY Card Editor"
 msgstr "SY-kaarteditor"
 
-#: src/geom_edit.c:2853
+#: src/geom_edit.c:3504
 msgid "SY definition (e.g. FREQ=146, LAMBDA=300/FREQ):"
 msgstr "SY-definitie (bijv. FREQ=146, LAMBDA=300/FREQ):"
 
-#: src/geom_edit.c:2952
+#: src/geom_edit.c:3640
 #, c-format
 msgid "NEC2 editor window not open"
 msgstr "NEC2-editorvenster niet geopend"
 
-#: src/geom_edit.c:2980
-#, c-format
-msgid ""
-"Frequency (FR) cards not yet processed.\n"
-"You may need to save the NEC2 Editor data first."
-msgstr ""
-"Frequentie (FR) kaarten nog niet verwerkt.\n"
-"Mogelijk moet u eerst de NEC2-editorgegevens opslaan."
-
-#: src/geometry.c:118
+#: src/geometry.c:120
 #, c-format
 msgid "Number of segments < 1"
 msgstr "Aantal segmenten < 1"
 
-#: src/geometry.c:155
-#, c-format
-msgid "Arc angle exceeds 360 degrees"
-msgstr "Booghoek overschrijdt 360 graden"
-
-#: src/geometry.c:294
+#: src/geometry.c:297
 #, c-format
 msgid "Error in conect(): np > n"
 msgstr "Fout in conect(): np > n"
 
-#: src/geometry.c:325 src/geometry.c:373
+#: src/geometry.c:328 src/geometry.c:379
 #, c-format
 msgid "geometry data error: segment %d extends below ground\n"
 msgstr ""
 "geometriegegevensfout: segment %d strekt zich uit onder het grondvlak\n"
 
-#: src/geometry.c:326 src/geometry.c:374
+#: src/geometry.c:332 src/geometry.c:383
 #, c-format
 msgid ""
 "Geometry data error\n"
@@ -4390,12 +4492,12 @@ msgstr ""
 "Geometriegegevensfout\n"
 "Segment strekt zich uit onder het grondvlak"
 
-#: src/geometry.c:383
+#: src/geometry.c:392
 #, c-format
 msgid "geometry data error: segment %d lies in ground plane\n"
 msgstr "geometriegegevensfout: segment %d ligt in het grondvlak\n"
 
-#: src/geometry.c:384
+#: src/geometry.c:396
 #, c-format
 msgid ""
 "Geometry data error\n"
@@ -4404,18 +4506,12 @@ msgstr ""
 "Geometriegegevensfout\n"
 "Segment ligt in het grondvlak"
 
-# xnec2c-exempt: name
-#: src/geometry.c:474
-#, c-format
-msgid "ipsym = 0\n"
-msgstr ""
-
-#: src/geometry.c:475
+#: src/geometry.c:486
 #, c-format
 msgid "Error: ipsym = 0"
 msgstr "Fout: ipsym = 0"
 
-#: src/geometry.c:528
+#: src/geometry.c:539
 #, c-format
 msgid ""
 "Segment connection count exceeds a full mesh, which is unlikely: data.n=%ld "
@@ -4424,7 +4520,7 @@ msgstr ""
 "Segmentverbindingstelling overschrijdt een volledig raster, wat "
 "onwaarschijnlijk is: data.n=%ld segj.maxcon=%lu\n"
 
-#: src/geometry.c:530
+#: src/geometry.c:544
 #, c-format
 msgid ""
 "Segment connection count exceeds a full mesh, which is unlikely!\n"
@@ -4434,7 +4530,7 @@ msgstr ""
 "onwaarschijnlijk is!\n"
 "Controleer op overlappende of bijna-verbonden segmenten\n"
 
-#: src/geometry.c:744
+#: src/geometry.c:786
 #, c-format
 msgid ""
 "check data, parameter specifying segment: position in a group of equal tags "
@@ -4443,51 +4539,12 @@ msgstr ""
 "controleer gegevens, parameter die segment specificeert: positie in een "
 "groep van gelijke tags mag niet nul zijn\n"
 
-#: src/geometry.c:745
-#, c-format
-msgid ""
-"Parameter specifying segment\n"
-"position in a group of equal tags is zero"
-msgstr ""
-"Parameter die segment specificeert:\n"
-"positie in een groep van gelijke tags is nul"
-
-#: src/geometry.c:777
+#: src/geometry.c:802
 #, c-format
 msgid "no segment has an itag of %d\n"
 msgstr "geen segment heeft een itag van %d\n"
 
-#: src/geometry.c:781
-#, c-format
-msgid ""
-"Segment tag number error: Tag 0 is reserved and cannot be used.\n"
-"Check your geometry cards (especially GM cards) to ensure tag values are "
-"valid.\n"
-"For GM cards: verify 'start from tag' and 'tag increment' don't create tag 0."
-msgstr ""
-"Segmenttagnummerfout: Tag 0 is gereserveerd en kan niet worden gebruikt.\n"
-"Controleer uw geometriekaarten (vooral GM-kaarten) om te zorgen dat "
-"tagwaarden geldig zijn.\n"
-"Voor GM-kaarten: controleer of 'start vanaf tag' en 'tagverhoging' geen tag "
-"0 creëren."
-
-#: src/geometry.c:789
-#, c-format
-msgid ""
-"Segment tag number error: No segment found with tag %d.\n"
-"You are referencing an unknown tag or segment in a control card.\n"
-"Valid tags in your geometry are those assigned to GW/GA/GH/SP cards."
-msgstr ""
-"Segmenttagnummerfout: Geen segment gevonden met tag %d.\n"
-"U verwijst naar een onbekende tag of segment in een controlekaart.\n"
-"Geldige tags in uw geometrie zijn die toegewezen aan GW/GA/GH/SP-kaarten."
-
-#: src/geometry.c:1064
-#, c-format
-msgid "corners of quadrilateral: patch do not lie in a plane\n"
-msgstr "hoeken van vierhoekige patch liggen niet in een vlak\n"
-
-#: src/geometry.c:1065
+#: src/geometry.c:1083
 #, c-format
 msgid ""
 "Corners of quadrilateral\n"
@@ -4496,12 +4553,12 @@ msgstr ""
 "Hoeken van vierhoekige\n"
 "patch liggen niet in een vlak"
 
-#: src/geometry.c:1170 src/geometry.c:1247 src/geometry.c:1325
+#: src/geometry.c:1188 src/geometry.c:1271 src/geometry.c:1355
 #, c-format
 msgid "geometry data error: segment %d lies in plane of symmetry\n"
 msgstr "geometriegegevensfout: segment %d ligt in het symmetrievlak\n"
 
-#: src/geometry.c:1171 src/geometry.c:1248 src/geometry.c:1326
+#: src/geometry.c:1192 src/geometry.c:1275 src/geometry.c:1359
 #, c-format
 msgid ""
 "Geometry data error\n"
@@ -4510,12 +4567,12 @@ msgstr ""
 "Geometriegegevensfout\n"
 "Segment ligt in het symmetrievlak"
 
-#: src/geometry.c:1207 src/geometry.c:1284 src/geometry.c:1359
+#: src/geometry.c:1228 src/geometry.c:1311 src/geometry.c:1392
 #, c-format
 msgid "geometry data error: patch %d lies in plane of symmetry\n"
 msgstr "geometriegegevensfout: patch %d ligt in het symmetrievlak\n"
 
-#: src/geometry.c:1208 src/geometry.c:1285 src/geometry.c:1360
+#: src/geometry.c:1232 src/geometry.c:1315 src/geometry.c:1396
 #, c-format
 msgid ""
 "Geometry data error\n"
@@ -4524,7 +4581,22 @@ msgstr ""
 "Geometriegegevensfout\n"
 "Patch ligt in het symmetrievlak"
 
-#: src/geometry.c:1480
+#: src/geometry.c:1505
+msgid "Probable invalid segment geometry.\n"
+msgstr "Waarschijnlijk ongeldige segmentgeometrie.\n"
+
+#: src/geometry.c:1507
+#, c-format
+msgid ""
+"Invalid segment geometry.\n"
+"See warnings in the console for detail.\n"
+"Trying to continue..."
+msgstr ""
+"Ongeldige segmentgeometrie.\n"
+"Zie waarschuwingen in de console voor details.\n"
+"Poging om door te gaan..."
+
+#: src/geometry.c:1538
 #, c-format
 msgid ""
 "tag=%d/seg=%d: endpoint distance=%.3e is too close (below connection "
@@ -4533,12 +4605,12 @@ msgstr ""
 "tag=%d/seg=%d: eindpuntafstand=%.3e is te dicht (onder verbindingsdrempel="
 "%.3e); segment zal met zichzelf verbinden\n"
 
-#: src/geometry.c:1485
+#: src/geometry.c:1543
 #, c-format
 msgid "tag=%d: suppressing additional self-connection warnings\n"
 msgstr "tag=%d: onderdrukken van extra zelfverbindingswaarschuwingen\n"
 
-#: src/geometry.c:1530
+#: src/geometry.c:1589
 #, c-format
 msgid ""
 "tag=%d/seg=%d: coincides with tag=%d/seg=%d; NEC2 cannot separate the "
@@ -4547,14 +4619,14 @@ msgstr ""
 "tag=%d/seg=%d: valt samen met tag=%d/seg=%d; NEC2 kan de stromen van "
 "samenvallende segmenten niet scheiden\n"
 
-#: src/geometry.c:1535
+#: src/geometry.c:1594
 #, c-format
 msgid "tag=%d: suppressing additional coincident segment warnings\n"
 msgstr ""
 "tag=%d: aanvullende waarschuwingen over samenvallende segmenten worden "
 "onderdrukt\n"
 
-#: src/geometry.c:1580
+#: src/geometry.c:1641
 #, c-format
 msgid ""
 "tag=%d/seg=%d: end gap=%.3e to tag=%d/seg=%d lies beyond connection "
@@ -4564,13 +4636,13 @@ msgstr ""
 "verbindingsdrempel threshold=%.3e maar binnen %gx daarvan; NEC2 laat deze "
 "uiteinden onverbonden\n"
 
-#: src/geometry.c:1586
+#: src/geometry.c:1647
 #, c-format
 msgid "tag=%d: suppressing additional near-miss junction warnings\n"
 msgstr ""
 "tag=%d: aanvullende waarschuwingen over bijna-juncties worden onderdrukt\n"
 
-#: src/geometry.c:1639
+#: src/geometry.c:1702
 #, c-format
 msgid ""
 "tag=%d/seg=%d: length=%.3e is too short (and close enough) to tag=%d/seg=%d "
@@ -4579,7 +4651,7 @@ msgstr ""
 "tag=%d/seg=%d: lengte=%.3e is te kort (en dicht genoeg) bij tag=%d/seg=%d "
 "lengte=%.3e dat verbindingsdetectie kan falen of kortsluiten\n"
 
-#: src/geometry.c:1645
+#: src/geometry.c:1708
 #, c-format
 msgid ""
 "tag=%d: suppressing additional connection detection may fail or short "
@@ -4588,7 +4660,7 @@ msgstr ""
 "tag=%d: onderdrukken van extra waarschuwingen over verbindingsdetectie kan "
 "falen of kortsluiten\n"
 
-#: src/geometry.c:1678
+#: src/geometry.c:1742
 #, c-format
 msgid ""
 "tag=%d/seg=%d: length/wavelength ratio of %.3f < 0.001; similarity of "
@@ -4599,12 +4671,12 @@ msgstr ""
 "stroomcomponenten leidt tot numerieke onnauwkeurigheden (min=0.001, "
 "goed=0.05, aanbevolen <= 0.1)\n"
 
-#: src/geometry.c:1683
+#: src/geometry.c:1747
 #, c-format
 msgid "tag=%d: suppressing additional short wavelength ratio errors\n"
 msgstr "tag=%d: onderdrukken van extra korte golflengteverhoudingsfouten\n"
 
-#: src/geometry.c:1697
+#: src/geometry.c:1762
 #, c-format
 msgid ""
 "tag=%d/seg=%d: length/wavelength ratio of %.3f > 0.1; current sampling "
@@ -4615,13 +4687,13 @@ msgstr ""
 "stroombemonsteringsresolutie beperkt door segmentafstand (min=0.001, "
 "goed=0.05, aanbevolen <= 0.1)\n"
 
-#: src/geometry.c:1702
+#: src/geometry.c:1767
 #, c-format
 msgid "tag=%d: suppressing additional long wavelength ratio warnings\n"
 msgstr ""
 "tag=%d: onderdrukken van extra lange golflengteverhoudingswaarschuwingen\n"
 
-#: src/geometry.c:1716
+#: src/geometry.c:1782
 #, c-format
 msgid ""
 "tag=%d/seg=%d: length/wavelength ratio of %.3f > 0.05; shorter segments "
@@ -4632,13 +4704,13 @@ msgstr ""
 "segmenten verhogen nauwkeurigheid in gebieden met snelle stroomverandering "
 "(min=0.001, goed=0.05, aanbevolen <=0.1)\n"
 
-#: src/geometry.c:1721
+#: src/geometry.c:1787
 #, c-format
 msgid "tag=%d: suppressing additional accuracy improvement suggestions\n"
 msgstr ""
 "tag=%d: onderdrukken van extra suggesties voor nauwkeurigheidsverbetering\n"
 
-#: src/geometry.c:1752
+#: src/geometry.c:1818
 #, c-format
 msgid ""
 "tag=%d/seg=%d: length/radius ratio of %.1f < 2.0; standard thin-wire kernel "
@@ -4648,12 +4720,12 @@ msgstr ""
 "kernel veldfout overschrijdt 1%% met grote marge (min=2.0, 1%% "
 "nauwkeurig=8.0)\n"
 
-#: src/geometry.c:1757
+#: src/geometry.c:1823
 #, c-format
 msgid "tag=%d: suppressing additional standard kernel ratio errors\n"
 msgstr "tag=%d: onderdrukken van extra standaard kernel verhoudingsfouten\n"
 
-#: src/geometry.c:1771
+#: src/geometry.c:1838
 #, c-format
 msgid ""
 "tag=%d/seg=%d: length/radius ratio of %.1f < 8.0; standard thin-wire kernel "
@@ -4662,13 +4734,13 @@ msgstr ""
 "tag=%d/seg=%d: lengte/straalverhouding van %.1f < 8.0; standaard dunne-draad "
 "kernel veldfout overschrijdt 1%% (min=2.0, 1%% nauwkeurig=8.0)\n"
 
-#: src/geometry.c:1776
+#: src/geometry.c:1843
 #, c-format
 msgid "tag=%d: suppressing additional standard kernel ratio warnings\n"
 msgstr ""
 "tag=%d: onderdrukken van extra standaard kernel verhoudingswaarschuwingen\n"
 
-#: src/geometry.c:1792
+#: src/geometry.c:1859
 #, c-format
 msgid ""
 "tag=%d/seg=%d: length/radius ratio of %.1f < 0.5; extended thin-wire kernel "
@@ -4678,12 +4750,12 @@ msgstr ""
 "draad kernel veldfout overschrijdt 1%% met grote marge (min=0.5, 1%% "
 "nauwkeurig=2.0)\n"
 
-#: src/geometry.c:1797
+#: src/geometry.c:1864
 #, c-format
 msgid "tag=%d: suppressing additional extended kernel ratio errors\n"
 msgstr "tag=%d: onderdrukken van extra uitgebreide kernel verhoudingsfouten\n"
 
-#: src/geometry.c:1811
+#: src/geometry.c:1879
 #, c-format
 msgid ""
 "tag=%d/seg=%d: length/radius ratio of %.1f < 2.0; extended thin-wire kernel "
@@ -4692,25 +4764,25 @@ msgstr ""
 "tag=%d/seg=%d: lengte/straalverhouding van %.1f < 2.0; uitgebreide dunne-"
 "draad kernel veldfout overschrijdt 1%% (min=0.5, 1%% nauwkeurig=2.0)\n"
 
-#: src/geometry.c:1816
+#: src/geometry.c:1884
 #, c-format
 msgid "tag=%d: suppressing additional extended kernel ratio warnings\n"
 msgstr ""
 "tag=%d: onderdrukken van extra uitgebreide kernel verhoudingswaarschuwingen\n"
 
-#: src/geometry.c:1833
+#: src/geometry.c:1901
 #, c-format
 msgid "Skipping overlap check for %d segments (use --force-verify to enable)\n"
 msgstr ""
 "Overlapcontrole overslaan voor %d segmenten (gebruik --force-verify om in te "
 "schakelen)\n"
 
-#: src/geometry.c:1837
+#: src/geometry.c:1905
 #, c-format
 msgid "Forcing overlap check for %d segments\n"
 msgstr "Overlapcontrole forceren voor %d segmenten\n"
 
-#: src/geometry.c:1849
+#: src/geometry.c:1917
 #, c-format
 msgid "skipping frequency-dependent checks - no frequency data\n"
 msgstr ""
@@ -4786,22 +4858,22 @@ msgstr "# Nabij H-veld\n"
 msgid "# Poynting Vector\n"
 msgstr "# Poynting-vector\n"
 
-#: src/gnuplot.c:371
+#: src/gnuplot.c:373
 #, c-format
 msgid "# Radiation Pattern\n"
 msgstr "# Stralingspatroon\n"
 
-#: src/gnuplot.c:506
+#: src/gnuplot.c:508
 #, c-format
 msgid "# structure patch segments\n"
 msgstr "# structuur patchsegmenten\n"
 
-#: src/gnuplot.c:541
+#: src/gnuplot.c:543
 #, c-format
 msgid "# structure wire segments\n"
 msgstr "# structuur draadsegmenten\n"
 
-#: src/gnuplot.c:571
+#: src/gnuplot.c:573
 #, c-format
 msgid ""
 "View with: gnuplot -e \"set terminal qt; splot '%s' with lines; pause mouse "
@@ -4810,11 +4882,11 @@ msgstr ""
 "Bekijken met: gnuplot -e \"set terminal qt; splot '%s' with lines; pause "
 "mouse close\"\n"
 
-#: src/gnuplot.c:583
+#: src/gnuplot.c:585
 msgid "Save Currents and Charges to CSV"
 msgstr "Stromen en ladingen opslaan naar CSV"
 
-#: src/gnuplot.c:584
+#: src/gnuplot.c:586
 #, c-format
 msgid ""
 "You must enable current data by clicking \"Currents\" or \"Charges\"in the "
@@ -4823,11 +4895,11 @@ msgstr ""
 "U moet stroomgegevens inschakelen door op \"Stromen\" of \"Ladingen\" te "
 "klikken in het hoofdvenster van xnec2c."
 
-#: src/gnuplot.c:649 src/gnuplot.c:659
+#: src/gnuplot.c:651 src/gnuplot.c:661
 msgid "Save Patch Currents to CSV"
 msgstr "Patchstromen opslaan naar CSV"
 
-#: src/gnuplot.c:650
+#: src/gnuplot.c:652
 #, c-format
 msgid ""
 "You must enable current data by clicking \"Currents\" or \"Charges\" in the "
@@ -4836,7 +4908,7 @@ msgstr ""
 "U moet stroomgegevens inschakelen door op \"Stromen\" of \"Ladingen\" te "
 "klikken in het hoofdvenster van xnec2c."
 
-#: src/gnuplot.c:660
+#: src/gnuplot.c:662
 #, c-format
 msgid "No surface patches in this model."
 msgstr "Geen oppervlaktepatches in dit model."
@@ -4851,7 +4923,7 @@ msgstr "b kleiner dan a"
 msgid "step size limited at z = %12.5E\n"
 msgstr "stapgrootte beperkt bij z = %12.5E\n"
 
-#: src/input.c:151
+#: src/input.c:161
 #, c-format
 msgid ""
 "Error reading Comments\n"
@@ -4860,7 +4932,7 @@ msgstr ""
 "Fout bij lezen van opmerkingen\n"
 "Onverwacht EOF (einde van bestand)"
 
-#: src/input.c:165
+#: src/input.c:175
 #, c-format
 msgid ""
 "Error reading Comments\n"
@@ -4869,7 +4941,7 @@ msgstr ""
 "Fout bij lezen van opmerkingen\n"
 "Commentaarmnemonic te kort of ontbreekt"
 
-#: src/input.c:176
+#: src/input.c:186
 #, c-format
 msgid ""
 "Read_Comments():\n"
@@ -4880,85 +4952,41 @@ msgstr ""
 " Fout bij lezen van invoerbestand\n"
 "Commentaarmnemonic onjuist"
 
-#: src/input.c:216
-#, c-format
-msgid ""
-"Geometry data error\n"
-"Tag number is negative"
-msgstr ""
-"Geometriegegevensfout\n"
-"Tagnummer is negatief"
-
-#: src/input.c:223
-#, c-format
-msgid ""
-"Geometry data error\n"
-"Number of segments is less than 1"
-msgstr ""
-"Geometriegegevensfout\n"
-"Aantal segmenten is kleiner dan 1"
-
-#: src/input.c:230
-#, c-format
-msgid "warning - number of segments is greater than 1000000\n"
-msgstr "waarschuwing - aantal segmenten is groter dan 1000000\n"
-
 #: src/input.c:253
-#, c-format
-msgid ""
-"%s card: tag 0 selects segment %d by absolute position in the structure, not "
-"within a tagged wire; give the wire a tag number and reference the segment "
-"within that tag unless absolute positioning is intended\n"
-msgstr ""
-"%s-kaart: tag 0 selecteert segment %d op absolute positie in de structuur, "
-"niet binnen een getagde draad; geef de draad een tagnummer en verwijs naar "
-"het segment binnen die tag tenzij absolute positionering bedoeld is\n"
-
-#: src/input.c:300
 #, c-format
 msgid "%s data card error: Spurious character '%c' at column %d\n"
 msgstr "%s gegevenskaartfout: Ongeldig teken '%c' op kolom %d\n"
 
-#: src/input.c:302
-#, c-format
-msgid ""
-"Data card error\n"
-"Spurious character in card"
-msgstr ""
-"Gegevenskaartfout\n"
-"Ongeldig teken in kaart"
-
-#: src/input.c:373
+#: src/input.c:359
 #, c-format
 msgid "%s: expression evaluation failed for \"%s\"\n"
 msgstr "%s: expressie-evaluatie mislukt voor \"%s\"\n"
 
-#: src/input.c:414
-#, c-format
-msgid "SY card: no line content available\n"
-msgstr "SY-kaart: geen regelinhoud beschikbaar\n"
-
-#: src/input.c:415
+#: src/input.c:403
 #, c-format
 msgid "SY card: no line content available"
 msgstr "SY-kaart: geen regelinhoud beschikbaar"
 
-#: src/input.c:432
-#, c-format
-msgid "SY card: missing '=' in definition\n"
-msgstr "SY-kaart: ontbrekende '=' in definitie\n"
-
-#: src/input.c:433
+#: src/input.c:420
 #, c-format
 msgid "SY card: missing '=' in definition"
 msgstr "SY-kaart: ontbrekende '=' in definitie"
 
-#: src/input.c:466
+#: src/input.c:459
 #, c-format
 msgid "SY card: symbol definition failed for %s=%s\n"
 msgstr "SY-kaart: symbooldefinitie mislukt voor %s=%s\n"
 
-#: src/input.c:653
+#: src/input.c:608
+#, c-format
+msgid ""
+"GC card follows a GW card\n"
+"with non-zero wire radius"
+msgstr ""
+"GC-kaart volgt op een GW-kaart\n"
+"met niet-nul draadstraal"
+
+#: src/input.c:622
 #, c-format
 msgid ""
 "Geometry data error\n"
@@ -4967,163 +4995,132 @@ msgstr ""
 "Geometriegegevensfout\n"
 "Geen GC-kaart voor taps toelopende draad"
 
-#: src/input.c:660
+#: src/input.c:653
 #, c-format
-msgid "Geometry GC data card error"
-msgstr "Geometrie GC-gegevenskaartfout"
+msgid "No GW card before GC card"
+msgstr "Geen GW-kaart voor GC-kaart"
 
-#: src/input.c:676
+#: src/input.c:662
 #, c-format
 msgid "Geometry GX data card error"
 msgstr "Geometrie GX-gegevenskaartfout"
 
-#: src/input.c:699
+#: src/input.c:686
 #, c-format
 msgid "Geometry GR data card error"
 msgstr "Geometrie GR-gegevenskaartfout"
 
-#: src/input.c:753
+#: src/input.c:744
 #, c-format
 msgid "No geometry data cards"
 msgstr "Geen geometriegegevenskaarten"
 
-#: src/input.c:764
-msgid "Probable invalid segment geometry.\n"
-msgstr "Waarschijnlijk ongeldige segmentgeometrie.\n"
-
-#: src/input.c:765
-#, c-format
-msgid ""
-"Invalid segment geometry.\n"
-"See warnings in the console for detail.\n"
-"Trying to continue..."
-msgstr ""
-"Ongeldige segmentgeometrie.\n"
-"Zie waarschuwingen in de console voor details.\n"
-"Poging om door te gaan..."
-
-#: src/input.c:771
+#: src/input.c:757
 #, c-format
 msgid "Probable invalid segment geometry (see above)\n"
 msgstr "Waarschijnlijk ongeldige segmentgeometrie (zie hierboven)\n"
 
-#: src/input.c:775
+#: src/input.c:760
 #, c-format
 msgid "verify_segments() passed\n"
 msgstr "verify_segments() geslaagd\n"
 
-#: src/input.c:812
+#: src/input.c:797
 #, c-format
 msgid "segment data error: tag=%d si=%f, bi=%f\n"
 msgstr "segmentgegevensfout: tag=%d si=%f, bi=%f\n"
 
-#: src/input.c:814
+#: src/input.c:802
 #, c-format
 msgid "Segment data error, zero-length line?  See console."
 msgstr "Segmentgegevensfout, lijn met lengte nul? Zie console."
 
-#: src/input.c:854
-#, c-format
-msgid "Move GM data card error"
-msgstr "Verplaats GM-gegevenskaartfout"
-
-#: src/input.c:870 src/input.c:911 src/input.c:928 src/input.c:946
-#: src/input.c:954
-#, c-format
-msgid "Patch data card error"
-msgstr "Patch-gegevenskaartfout"
-
-#: src/input.c:892
+#: src/input.c:870
 #, c-format
 msgid "Patch data error"
 msgstr "Patch-gegevensfout"
 
-#: src/input.c:1001
+#: src/input.c:900
 #, c-format
 msgid ""
-"\"GF\" card (NGF solution)\n"
-"is not supported"
+"SC card follows an SP card\n"
+"with arbitrary patch type"
 msgstr ""
-"\"GF\"-kaart (NGF-oplossing)\n"
-"wordt niet ondersteund"
+"SC-kaart volgt op een SP-kaart\n"
+"met willekeurig patchtype"
 
-#: src/input.c:1006
+#: src/input.c:923 src/input.c:946 src/input.c:967 src/input.c:987
+#: src/input.c:995
+#, c-format
+msgid "Patch data card error"
+msgstr "Patch-gegevenskaartfout"
+
+#: src/input.c:1047
 #, c-format
 msgid "Ignoring CM card in geometry"
 msgstr "CM-kaart in geometrie wordt genegeerd"
 
-#: src/input.c:1019
+#: src/input.c:1059
 #, c-format
 msgid "geometry data card error (nwire=%d)\n"
 msgstr "geometriegegevenskaartfout (nwire=%d)\n"
 
 # xnec2c-exempt: symbol
-#: src/input.c:1020
+#: src/input.c:1060
 #, c-format
 msgid "%2s %3d %5d %10.5f %10.5f %10.5f %10.5f %10.5f %10.5f %10.5f\n"
 msgstr ""
 
-#: src/input.c:1026
-#, c-format
-msgid "Command card in geometry section"
-msgstr "Opdrachtkaart in geometriesectie"
-
-#: src/input.c:1028
+#: src/input.c:1075
 #, c-format
 msgid "Unrecognized geometry card"
 msgstr "Niet-herkende geometriekaart"
 
-#: src/input.c:1052
+#: src/input.c:1100
 #, c-format
 msgid "Failed to initialize symbol table\n"
 msgstr "Initialisatie van symbooltabel mislukt\n"
 
-#: src/input.c:1053
+#: src/input.c:1101
 #, c-format
 msgid "Failed to initialize symbol table"
 msgstr "Initialisatie van symbooltabel mislukt"
 
-#: src/input.c:1193
+#: src/input.c:1235
 #, c-format
 msgid "No FR card: computing one step at the NEC-2 default %g MHz\n"
 msgstr ""
 "Geen FR-kaart: één stap wordt berekend met de NEC-2-standaardwaarde %g MHz\n"
 
-#: src/input.c:1284
+#: src/input.c:1294
 #, c-format
-msgid "ignoring CM card in commands\n"
-msgstr "CM-kaart in opdrachten wordt genegeerd\n"
+msgid ""
+"Theta > 90 deg. with ground specified\n"
+"Please check RP card data and correct"
+msgstr ""
+"Theta > 90 graden met grondvlak gespecificeerd\n"
+"Controleer de RP-kaartgegevens en corrigeer"
 
-#: src/input.c:1285
+#: src/input.c:1303 src/radiation.c:912
 #, c-format
-msgid "Ignoring CM card in commands"
-msgstr "CM-kaart in opdrachten wordt genegeerd"
+msgid ""
+"Theta > 90 deg with ground specified\n"
+"Please check RP card data and correct"
+msgstr ""
+"Theta > 90 graden met grondvlak gespecificeerd\n"
+"Controleer de RP-kaartgegevens en corrigeer"
 
-#: src/input.c:1297
+#: src/input.c:1437
 #, c-format
 msgid "CP card is ignored: coupling calculation not implemented\n"
 msgstr "CP-kaart wordt genegeerd: koppelingsberekening niet geïmplementeerd\n"
 
-#: src/input.c:1393
+#: src/input.c:1537
 #, c-format
 msgid "Skipping duplicate FR card at %g MHz\n"
 msgstr "Dubbele FR-kaart bij %g MHz wordt overgeslagen\n"
 
-#: src/input.c:1458
-#, c-format
-msgid "Max frequency <= Min frequency in FR card\n"
-msgstr "Max. frequentie <= min. frequentie in FR-kaart\n"
-
-#: src/input.c:1459
-#, c-format
-msgid ""
-"Max frequency <= Min frequency in FR card\n"
-"Please check FR card data and correct"
-msgstr ""
-"Max. frequentie <= min. frequentie in FR-kaart\n"
-"Controleer de FR-kaartgegevens en corrigeer"
-
-#: src/input.c:1482
+#: src/input.c:1602
 #, c-format
 msgid ""
 "Fix the GE/GN cards:\n"
@@ -5134,39 +5131,7 @@ msgstr ""
 "De GE-kaart specificeert dat een grondvlak aanwezig is, maar de GN geeft "
 "anders aan."
 
-#: src/input.c:1496
-#, c-format
-msgid "theta > 90 deg. with ground specified\n"
-msgstr "theta > 90 graden met grondvlak gespecificeerd\n"
-
-#: src/input.c:1497 src/radiation.c:911
-#, c-format
-msgid ""
-"Theta > 90 deg with ground specified\n"
-"Please check RP card data and correct"
-msgstr ""
-"Theta > 90 graden met grondvlak gespecificeerd\n"
-"Controleer de RP-kaartgegevens en corrigeer"
-
-#: src/input.c:1506
-#, c-format
-msgid ""
-"radial wire g.s. approximation: may not be used with Sommerfeld ground "
-"option\n"
-msgstr ""
-"radiale draad g.s. benadering: mag niet worden gebruikt met Sommerfeld-"
-"grondvlakoptie\n"
-
-#: src/input.c:1507
-#, c-format
-msgid ""
-"radial wire g.s. approximation\n"
-"may not be used with Sommerfeld ground option"
-msgstr ""
-"radiale draad g.s. benadering\n"
-"mag niet worden gebruikt met Sommerfeld-grondvlakoptie"
-
-#: src/input.c:1555
+#: src/input.c:1646
 #, c-format
 msgid ""
 "data fault on loading card no %d: itag step1 %d is greater than itag step2 "
@@ -5175,37 +5140,7 @@ msgstr ""
 "gegevensfout op belastingskaart nr. %d: itag step1 %d is groter dan itag "
 "step2 %d\n"
 
-#: src/input.c:1557
-#, c-format
-msgid ""
-"Data fault on loading card\n"
-"itag step1 is greater than itag step2"
-msgstr ""
-"Gegevensfout op belastingskaart\n"
-"itag step1 is groter dan itag step2"
-
-#: src/input.c:1686
-#, c-format
-msgid ""
-"Transmission Line impedance = 0: is not valid. Please correct NT or TL card\n"
-msgstr ""
-"Transmissielijnimpedantie = 0: is niet geldig. Corrigeer NT- of TL-kaart\n"
-
-#: src/input.c:1687
-#, c-format
-msgid ""
-"Transmission Line impedance = 0\n"
-"is not valid. Please correct NT or TL card"
-msgstr ""
-"Transmissielijnimpedantie = 0\n"
-"is niet geldig. Corrigeer NT- of TL-kaart"
-
-#: src/input.c:1698
-#, c-format
-msgid "Segment number error in TL or NT card\n"
-msgstr "Segmentnummerfout in TL- of NT-kaart\n"
-
-#: src/input.c:1699
+#: src/input.c:1796
 #, c-format
 msgid ""
 "Segment number\n"
@@ -5214,59 +5149,27 @@ msgstr ""
 "Segmentnummer-\n"
 "fout in NT- of TL-kaart"
 
-#: src/input.c:1721
+#: src/input.c:1841
 #, c-format
 msgid "PQ and PT cards are ignored: printing to file not implemented\n"
 msgstr ""
 "PQ- en PT-kaarten worden genegeerd: afdrukken naar bestand niet "
 "geïmplementeerd\n"
 
-#: src/input.c:1725
+#: src/input.c:1845
 #, c-format
 msgid "PL card is ignored: plotting to file not supported\n"
 msgstr "PL-kaart wordt genegeerd: plotten naar bestand niet ondersteund\n"
 
-#: src/input.c:1731
-#, c-format
-msgid "Surface wave option (I1=1): of RP command not implemented\n"
-msgstr "Oppervlaktegolfoptie (I1=1): van RP-opdracht niet geïmplementeerd\n"
-
-#: src/input.c:1732
-#, c-format
-msgid ""
-"Surface wave option (I1=1)\n"
-"of RP command not implemented"
-msgstr ""
-"Oppervlaktegolfoptie (I1=1)\n"
-"van RP-opdracht niet geïmplementeerd"
-
-#: src/input.c:1764
-#, c-format
-msgid ""
-"Theta > 90 deg. with ground specified: Please check RP card data and "
-"correct\n"
-msgstr ""
-"Theta > 90 graden met grondvlak gespecificeerd: Controleer de RP-"
-"kaartgegevens en corrigeer\n"
-
-#: src/input.c:1765
-#, c-format
-msgid ""
-"Theta > 90 deg. with ground specified\n"
-"Please check RP card data and correct"
-msgstr ""
-"Theta > 90 graden met grondvlak gespecificeerd\n"
-"Controleer de RP-kaartgegevens en corrigeer"
-
-#: src/input.c:1832
+#: src/input.c:1938
 msgid "Geometry card in command section"
 msgstr "Geometriekaart in opdrachtsectie"
 
-#: src/input.c:1835
+#: src/input.c:1941
 msgid "Unrecognized command card"
 msgstr "Niet-herkende opdrachtkaart"
 
-#: src/input.c:1880
+#: src/input.c:1993
 #, c-format
 msgid ""
 "Missing or surface-wave RP card: Radiation pattern and gain calculations "
@@ -5275,38 +5178,12 @@ msgstr ""
 "Ontbrekende of oppervlaktegolf-RP-kaart: Stralingspatroon- en "
 "versterkingsberekeningen uitgeschakeld\n"
 
-#: src/input.c:1907
+#: src/input.c:2020
 #, c-format
 msgid "Unexpected exit from while loop"
 msgstr "Onverwachte exit uit while-lus"
 
-#: src/input.c:1998
-#, c-format
-msgid ""
-"command data card error: Unexpected EOF while reading input file - appending "
-"EN card\n"
-msgstr ""
-"opdracht-gegevenskaartfout: Onverwachte EOF bij het lezen van invoerbestand "
-"- EN-kaart wordt toegevoegd\n"
-
-#: src/input.c:1999
-#, c-format
-msgid ""
-"Command data card error\n"
-"Unexpected EOF while reading input file\n"
-"Appending a default EN card"
-msgstr ""
-"Opdracht-gegevenskaartfout\n"
-"Onverwachte EOF bij het lezen van invoerbestand\n"
-"Standaard EN-kaart wordt toegevoegd"
-
-#: src/input.c:2016
-#, c-format
-msgid "command data card error: card's mnemonic code too short or missing\n"
-msgstr ""
-"opdracht-gegevenskaartfout: mnemonische code van kaart te kort of ontbreekt\n"
-
-#: src/input.c:2017
+#: src/input.c:2144
 #, c-format
 msgid ""
 "Command data card error\n"
@@ -5315,37 +5192,20 @@ msgstr ""
 "Opdracht-gegevenskaartfout\n"
 "Mnemonische code te kort of ontbreekt"
 
-#: src/input.c:2073 src/input.c:2104
+#: src/input.c:2182 src/input.c:2419
+#, c-format
+msgid ""
+"Data card error\n"
+"Spurious character in card"
+msgstr ""
+"Gegevenskaartfout\n"
+"Ongeldig teken in kaart"
+
+#: src/input.c:2195 src/input.c:2228
 msgid "command data"
 msgstr "opdrachtgegevens"
 
-#: src/input.c:2218
-#, c-format
-msgid ""
-"geometry data card error: Unexpected EOF while reading input file - "
-"appending GE card\n"
-msgstr ""
-"geometriegegevenskaartfout: Onverwachte EOF bij het lezen van invoerbestand "
-"- GE-kaart wordt toegevoegd\n"
-
-#: src/input.c:2219
-#, c-format
-msgid ""
-"Geometry data card error\n"
-"Unexpected EOF while reading input file\n"
-"Appending a default GE card"
-msgstr ""
-"Geometriegegevenskaartfout\n"
-"Onverwachte EOF bij het lezen van invoerbestand\n"
-"Standaard GE-kaart wordt toegevoegd"
-
-#: src/input.c:2236
-#, c-format
-msgid "geometry data card error: card's mnemonic code too short or missing\n"
-msgstr ""
-"geometriegegevenskaartfout: mnemonische code van kaart te kort of ontbreekt\n"
-
-#: src/input.c:2237
+#: src/input.c:2390
 #, c-format
 msgid ""
 "Geometry data card error\n"
@@ -5354,7 +5214,7 @@ msgstr ""
 "Geometriegegevenskaartfout\n"
 "Mnemonische code van kaart te kort of ontbreekt"
 
-#: src/input.c:2286 src/input.c:2316
+#: src/input.c:2432 src/input.c:2464
 msgid "geometry data"
 msgstr "geometriegegevens"
 
@@ -5383,24 +5243,17 @@ msgstr "xnec2c Stralingspatroon: %s"
 msgid "Fatal Error: builder could not find object '%s'"
 msgstr "Fatale fout: bouwer kon object '%s' niet vinden"
 
-#: src/interface.c:196
+#: src/interface.c:221
 #, c-format
 msgid "failed to add objects to builder: %s\n"
 msgstr "Toevoegen van objecten aan bouwer mislukt: %s\n"
 
-#: src/interface.c:198
+#: src/interface.c:223
 #, c-format
 msgid "Listing Object Ids:\n"
 msgstr "Object-ID's weergeven:\n"
 
-# xnec2c-exempt: symbol
-#: src/interface.c:202 src/opt_file.c:342 src/opt_file.c:658 src/utils.c:372
-#: src/utils.c:379 src/utils.c:383 src/utils.c:393 src/utils.c:395
-#, c-format
-msgid "%s\n"
-msgstr ""
-
-#: src/interface.c:213 src/interface.c:216
+#: src/interface.c:238 src/interface.c:241
 #, c-format
 msgid ""
 "libgmodule not supported: xnec2c may not function properly on this "
@@ -5410,67 +5263,67 @@ msgstr ""
 "platform.\n"
 
 # xnec2c-exempt: name
-#: src/interface.c:277
+#: src/interface.c:302
 #, c-format
 msgid "xnec2c %s: %s"
 msgstr ""
 
-#: src/interface.c:370
+#: src/interface.c:395
 #, c-format
 msgid "failed to load animate.glade: %s\n"
 msgstr "laden van animate.glade mislukt: %s\n"
 
-#: src/main.c:113
+#: src/main.c:116
 msgid "none (no display)"
 msgstr "geen (geen weergave)"
 
-#: src/main.c:116
+#: src/main.c:119
 #, c-format
 msgid "Detected %s windowing backend\n"
 msgstr "%s vensterbeheer-backend gedetecteerd\n"
 
-#: src/main.c:124
+#: src/main.c:127
 #, c-format
 msgid "--batch and --optimize are mutual exclusive.\n"
 msgstr "--batch en --optimize sluiten elkaar uit.\n"
 
-#: src/main.c:144
+#: src/main.c:147
 #, c-format
 msgid "input file path name too long ( > %d char )\n"
 msgstr "invoerbestandspadnaam te lang ( > %d tekens )\n"
 
-#: src/main.c:151
+#: src/main.c:154
 #, c-format
 msgid "unexpected argument '%s' does not appear to be a .nec file\n"
 msgstr "onverwacht argument '%s' lijkt geen .nec-bestand te zijn\n"
 
-#: src/main.c:158
+#: src/main.c:161
 #, c-format
 msgid "unexpected argument: %s\n"
 msgstr "onverwacht argument: %s\n"
 
-#: src/main.c:164
+#: src/main.c:167
 #, c-format
 msgid "batch mode requires an input file\n"
 msgstr "batchmodus vereist een invoerbestand\n"
 
-#: src/main.c:174
+#: src/main.c:177
 #, c-format
 msgid "cannot open display: a running X11 or Wayland session is required\n"
 msgstr ""
 "kan geen scherm openen: een actieve X11- of Wayland-sessie is vereist\n"
 
-#: src/main.c:197
+#: src/main.c:200
 #, c-format
 msgid "Forking %d jobs across %d processors.\n"
 msgstr "Forken van %d taken over %d processors.\n"
 
-#: src/main.c:210 src/main.c:218
+#: src/main.c:213 src/main.c:221
 #, c-format
 msgid "exiting after fatal error: pipe() failed"
 msgstr "afsluiten na fatale fout: pipe() mislukt"
 
-#: src/main.c:227
+#: src/main.c:230
 #, c-format
 msgid "exiting after fatal error: fork() failed"
 msgstr "afsluiten na fatale fout: fork() mislukt"
@@ -5484,27 +5337,27 @@ msgstr ""
 "Herstart om de MKL-threadbibliotheek te wijzigen."
 
 # xnec2c-exempt: symbol
-#: src/mathlib.c:368 src/utils.c:684
+#: src/mathlib.c:367 src/utils.c:789
 #, c-format
 msgid "%s: %s\n"
 msgstr ""
 
-#: src/mathlib.c:373
+#: src/mathlib.c:372
 #, c-format
 msgid "%s: opened %s\n"
 msgstr "%s: geopend %s\n"
 
-#: src/mathlib.c:381
+#: src/mathlib.c:380
 #, c-format
 msgid "%s: library not found or nonfunctional, skipping: %s\n"
 msgstr "%s: bibliotheek niet gevonden of niet functioneel, overslaan: %s\n"
 
-#: src/mathlib.c:406
+#: src/mathlib.c:405
 #, c-format
 msgid "  %s: unable to bind %s: %s\n"
 msgstr "  %s: kan %s niet binden: %s\n"
 
-#: src/mathlib.c:434
+#: src/mathlib.c:433
 #, c-format
 msgid ""
 "%s=%s is set, so thread counts are not chosen per job, which affects "
@@ -5513,48 +5366,48 @@ msgstr ""
 "%s=%s is ingesteld, dus threadaantallen worden niet per taak gekozen, wat de "
 "prestaties beïnvloedt\n"
 
-#: src/mathlib.c:454
+#: src/mathlib.c:453
 #, c-format
 msgid "%s: loaded\n"
 msgstr "%s: geladen\n"
 
-#: src/mathlib.c:524
+#: src/mathlib.c:523
 #, c-format
 msgid "Migrated legacy mathlib index %d to ID '%s'\n"
 msgstr "Verouderde mathlib-index %d gemigreerd naar ID '%s'\n"
 
-#: src/mathlib.c:529
+#: src/mathlib.c:528
 #, c-format
 msgid ""
 "Legacy mathlib index %d out of range [0-%d], triggering first-run scan\n"
 msgstr ""
 "Verouderde mathlib-index %d buiten bereik [0-%d], eerste scan gestart\n"
 
-#: src/mathlib.c:558
+#: src/mathlib.c:576
 #, c-format
 msgid "Mathlib ID '%s' not found in available libraries.\n"
 msgstr "Mathlib ID '%s' niet gevonden in beschikbare bibliotheken.\n"
 
-#: src/mathlib.c:560
+#: src/mathlib.c:578
 #, c-format
 msgid "Mathlib '%s' is not available.\n"
 msgstr "Mathlib '%s' is niet beschikbaar.\n"
 
-#: src/mathlib.c:565
+#: src/mathlib.c:583
 #, c-format
 msgid "Selected first available mathlib: %s\n"
 msgstr "Eerste beschikbare mathlib geselecteerd: %s\n"
 
-#: src/mathlib.c:669
+#: src/mathlib.c:683
 #, c-format
 msgid "[%d]: mathlib.available=0, skipping: %s\n"
 msgstr "[%d]: mathlib.available=0, overslaan: %s\n"
 
-#: src/mathlib.c:719
+#: src/mathlib.c:733
 msgid "Batch Math Library"
 msgstr "Batchgewijze wiskundebibliotheek"
 
-#: src/mathlib.c:720
+#: src/mathlib.c:734
 #, c-format
 msgid ""
 "Selecting a batched math library has no effect unless -j is specified on the "
@@ -5566,16 +5419,16 @@ msgstr ""
 "opgeslagen voor de volgende keer dat xnec2c wordt geopend.)\n"
 
 # xnec2c-exempt: name
-#: src/mathlib.c:759
+#: src/mathlib.c:773
 #, c-format
 msgid "%s: benchmark=%d\n"
 msgstr ""
 
-#: src/mathlib.c:830
+#: src/mathlib.c:844
 msgid "Mathlib Help"
 msgstr "Mathlib-help"
 
-#: src/mathlib.c:831
+#: src/mathlib.c:845
 msgid ""
 "Accelerated math libraries such as ATLAS, OpenBLAS and Intel MKL can speed "
 "up xnec2c EM simulations if available on your platform. Library detection "
@@ -5651,11 +5504,11 @@ msgstr ""
 "Deze tekst staat in de terminal en kan daaruit worden gekopieerd en "
 "geplakt.\n"
 
-#: src/mathlib.c:866
+#: src/mathlib.c:880
 msgid "Mathlib Benchmark Help"
 msgstr "Mathlib-benchmark help"
 
-#: src/mathlib.c:868
+#: src/mathlib.c:882
 #, c-format
 msgid ""
 "Jobs are forked and run in parallel by xnec2c, whereas threads are used by "
@@ -5758,12 +5611,12 @@ msgstr ""
 "aantal dat telt wanneer een sweep minder resterende frequenties heeft om te "
 "berekenen dan er processors zijn.\n"
 
-#: src/mathlib.c:967 src/mathlib.c:977 src/mathlib.c:984 src/mathlib.c:990
-#: src/mathlib.c:1007 src/mathlib.c:1012 src/mathlib.c:1135
+#: src/mathlib.c:981 src/mathlib.c:991 src/mathlib.c:998 src/mathlib.c:1004
+#: src/mathlib.c:1021 src/mathlib.c:1026 src/mathlib.c:1149
 msgid "Mathlib Benchmark"
 msgstr "Mathlib-benchmark"
 
-#: src/mathlib.c:968
+#: src/mathlib.c:982
 #, c-format
 msgid ""
 "%s=%s states the thread count of every library that honors it, so a thread "
@@ -5774,17 +5627,17 @@ msgstr ""
 "zodat een threadbenchmark bij elke doorgang hetzelfde aantal meet. Maak dit "
 "ongedaan en start opnieuw op om threadaantallen te benchmarken."
 
-#: src/mathlib.c:978
+#: src/mathlib.c:992
 #, c-format
 msgid "Benchmarks are disabled while optimization is activated."
 msgstr "Benchmarks zijn uitgeschakeld terwijl optimalisatie actief is."
 
-#: src/mathlib.c:985
+#: src/mathlib.c:999
 #, c-format
 msgid "You must load a NEC2 input file before running benchmarks."
 msgstr "Laad een NEC2-invoerbestand voordat u benchmarks uitvoert."
 
-#: src/mathlib.c:991
+#: src/mathlib.c:1005
 #, c-format
 msgid ""
 "Choosing a benchmark other than \"Single Job\" has no effect unless -j is "
@@ -5793,16 +5646,16 @@ msgstr ""
 "Het kiezen van een andere benchmark dan \"Enkele taak\" heeft geen effect "
 "tenzij -j is opgegeven op de opdrachtregel."
 
-#: src/mathlib.c:1008
+#: src/mathlib.c:1022
 #, c-format
 msgid "You must select at least one math library to benchmark"
 msgstr "Selecteer minimaal één wiskundebibliotheek om te benchmarken"
 
-#: src/mathlib.c:1013
+#: src/mathlib.c:1027
 msgid "Run the benchmark now?"
 msgstr "De benchmark nu uitvoeren?"
 
-#: src/mathlib.c:1014
+#: src/mathlib.c:1028
 #, c-format
 msgid ""
 "This will run a frequency loop benchmark for each detected linear algebra "
@@ -5855,28 +5708,28 @@ msgstr ""
 "\n"
 "Dit dialoogvenster sluit wanneer de benchmark is voltooid."
 
-#: src/mathlib.c:1074
+#: src/mathlib.c:1088
 #, c-format
 msgid "Starting %s benchmark (%s %d)\n"
 msgstr "Starten van %s-benchmark (%s %d)\n"
 
-#: src/mathlib.c:1084
+#: src/mathlib.c:1098
 #, c-format
 msgid "Benchmark sweep did not run: FR_cards=%d steps_total=%d\n"
 msgstr "Benchmarksweep is niet uitgevoerd: FR_cards=%d steps_total=%d\n"
 
-#: src/mathlib.c:1089
+#: src/mathlib.c:1103
 #, c-format
 msgid "   %f seconds (%s %2d) %c\n"
 msgstr "   %f seconden (%s %2d) %c\n"
 
-#: src/mathlib.c:1118
+#: src/mathlib.c:1132
 msgid "measured once: this library keeps the thread count it was built with"
 msgstr ""
 "eenmaal gemeten: deze bibliotheek behoudt het threadaantal waarmee deze is "
 "gebouwd"
 
-#: src/mathlib.c:1130
+#: src/mathlib.c:1144
 #, c-format
 msgid ""
 "\n"
@@ -5885,7 +5738,7 @@ msgstr ""
 "\n"
 "Beste rekenbibliotheek: %s (%s %d): %f seconden\n"
 
-#: src/mathlib.c:1133
+#: src/mathlib.c:1147
 #, c-format
 msgid ""
 "\n"
@@ -5894,7 +5747,7 @@ msgstr ""
 "\n"
 "Geen resultaat gevonden? Dit is een programmafout."
 
-#: src/mathlib.c:1186
+#: src/mathlib.c:1200
 #, c-format
 msgid ""
 "\n"
@@ -5922,13 +5775,13 @@ msgstr ""
 "* Zie Intel's documentatie over mkl_set_threading_layer() voor meer "
 "details.\n"
 
-#: src/mathlib.c:1419
+#: src/mathlib.c:1433
 #, c-format
 msgid "%s: thread count cannot be bounded, dlsym(%s): %s\n"
 msgstr "%s: threadaantal kan niet worden begrensd, dlsym(%s): %s\n"
 
 # xnec2c-exempt: name
-#: src/mathlib.c:1467
+#: src/mathlib.c:1481
 #, c-format
 msgid "dlsym(mkl_set_threading_layer): %s\n"
 msgstr ""
@@ -6340,19 +6193,19 @@ msgstr "mem-report %s: serienr=%llu site=%s grootte=%lu gebruikt=%lu\n"
 msgid "mem-report %s:   frame %d %s\n"
 msgstr ""
 
-#: src/nec2_model.c:278 src/nec2_model.c:282 src/nec2_model.c:286
+#: src/nec2_model.c:297 src/nec2_model.c:301 src/nec2_model.c:305
 msgid "Card"
 msgstr "Kaart"
 
-#: src/nec2_model.c:368
+#: src/nec2_model.c:409
 msgid "--- NEC2 Input File created or edited by "
 msgstr "--- NEC2-invoerbestand gemaakt of bewerkt door "
 
-#: src/nec2_model.c:385
+#: src/nec2_model.c:426
 msgid "--- End Comments ---"
 msgstr "--- Einde opmerkingen ---"
 
-#: src/nec2_model.c:524
+#: src/nec2_model.c:592
 #, c-format
 msgid ""
 "List_Comments():\n"
@@ -6363,7 +6216,7 @@ msgstr ""
 "Fout bij lezen invoerbestand\n"
 "Onverwacht EOF (einde van bestand)"
 
-#: src/nec2_model.c:531
+#: src/nec2_model.c:602
 #, c-format
 msgid ""
 "List_Comments():\n"
@@ -6374,37 +6227,26 @@ msgstr ""
 "Fout bij lezen invoerbestand\n"
 "Commentaarmnemonic te kort of ontbreekt"
 
-#: src/nec2_model.c:817
+#: src/nec2_model.c:902
 msgid "End Comments"
 msgstr "Einde opmerkingen"
 
-#: src/nec2_model.c:915
-#, c-format
-msgid ""
-"Cannot save treeview data\n"
-"Please use the Save button\n"
-"to specify a file path"
-msgstr ""
-"Kan boomweergavegegevens niet opslaan\n"
-"Gebruik de knop Opslaan\n"
-"om een bestandspad op te geven"
-
-#: src/network.c:652
+#: src/network.c:653
 #, c-format
 msgid "improper load type chosen, requested type is %d\n"
 msgstr "onjuist belastingtype gekozen, gevraagd type is %d\n"
 
-#: src/network.c:653
+#: src/network.c:654
 #, c-format
 msgid "Improper load type chose"
 msgstr "Onjuist belastingtype gekozen"
 
-#: src/network.c:741
+#: src/network.c:742
 #, c-format
 msgid "loading data card error, no segment has an itag = %d\n"
 msgstr "fout bij laden gegevenskaart, geen segment heeft een itag = %d\n"
 
-#: src/network.c:742
+#: src/network.c:743
 #, c-format
 msgid ""
 "Loading data card\n"
@@ -6575,7 +6417,7 @@ msgstr ""
 msgid "Loaded %d optimizer goals\n"
 msgstr "%d optimalisatiedoelen geladen\n"
 
-#: src/opt_ui_formula.c:46
+#: src/opt_ui_formula.c:54
 #, c-format
 msgid ""
 "<b>minimize</b>: penalizes <i>%s</i> above <b>%s</b>\n"
@@ -6596,7 +6438,7 @@ msgstr ""
 "τ = (10<sup>−4</sup>)<sup><b>%s</b></sup> (spanning: resterende gradiënt "
 "voorbij de doelwaarde)"
 
-#: src/opt_ui_formula.c:53
+#: src/opt_ui_formula.c:61
 #, c-format
 msgid ""
 "<b>maximize</b>: penalizes <i>%s</i> below <b>%s</b>\n"
@@ -6617,7 +6459,7 @@ msgstr ""
 "τ = (10<sup>−4</sup>)<sup><b>%s</b></sup> (spanning: resterende gradiënt "
 "voorbij de doelwaarde)"
 
-#: src/opt_ui_formula.c:60
+#: src/opt_ui_formula.c:68
 #, c-format
 msgid ""
 "<b>deviate</b>: penalizes <i>%s</i> away from <b>%s</b>\n"
@@ -6633,11 +6475,11 @@ msgstr ""
 "\n"
 "Er is geen normalisatie- of spanningsterm."
 
-#: src/opt_ui_formula.c:146
+#: src/opt_ui_formula.c:155
 msgid "<i>No goals enabled</i>"
 msgstr "<i>Geen doelen ingeschakeld</i>"
 
-#: src/opt_ui_formula.c:154
+#: src/opt_ui_formula.c:163
 msgid ""
 "<b>F = Σ(scores) =</b>\n"
 "<small><i>Optimizer minimizes F</i></small>"
@@ -6645,7 +6487,7 @@ msgstr ""
 "<b>F = Σ(scores) =</b>\n"
 "<small><i>De optimalisatie minimaliseert F</i></small>"
 
-#: src/opt_ui_formula.c:705
+#: src/opt_ui_formula.c:754
 msgid ""
 "<span size='large' weight='bold'>Transform Directions</span>\n"
 "\n"
@@ -6761,7 +6603,7 @@ msgstr ""
 "    gain_dev_pz: afwijking ten opzichte van de +Z-as (zenit)\n"
 "    gain_dev_nz: afwijking ten opzichte van de -Z-as (nadir)\n"
 
-#: src/opt_ui_formula.c:744
+#: src/opt_ui_formula.c:793
 msgid "Fitness Formula Help"
 msgstr "Hulp bij de formule van de doelfunctie"
 
@@ -6801,70 +6643,70 @@ msgstr "Berekend: weight × reduce(transform(value, target, exp))"
 msgid "Remove this objective"
 msgstr "Dit doel verwijderen"
 
-#: src/opt_ui_goals.c:322
+#: src/opt_ui_goals.c:321
 msgid "Measurement"
 msgstr "Meting"
 
-#: src/opt_ui_goals.c:323 src/sy_overrides.c:772
+#: src/opt_ui_goals.c:322 src/sy_overrides.c:819
 msgid "Value"
 msgstr "Waarde"
 
-#: src/opt_ui_goals.c:324
+#: src/opt_ui_goals.c:323
 msgid "Transform →"
 msgstr "Transformatie →"
 
-#: src/opt_ui_goals.c:325
+#: src/opt_ui_goals.c:324
 msgid "Target"
 msgstr "Doelwaarde"
 
-#: src/opt_ui_goals.c:326
+#: src/opt_ui_goals.c:325
 msgid "Exp →"
 msgstr "Exponent →"
 
-#: src/opt_ui_goals.c:327
+#: src/opt_ui_goals.c:326
 msgid "Reduce →"
 msgstr "Reductie →"
 
-#: src/opt_ui_goals.c:328
+#: src/opt_ui_goals.c:327
 msgid "Weight"
 msgstr "Gewicht"
 
-#: src/opt_ui_goals.c:329
+#: src/opt_ui_goals.c:328
 msgid "MHz lo"
 msgstr "Ondergrens in MHz"
 
-#: src/opt_ui_goals.c:330
+#: src/opt_ui_goals.c:329
 msgid "MHz hi →"
 msgstr "Bovengrens in MHz →"
 
-#: src/opt_ui_goals.c:331
+#: src/opt_ui_goals.c:330
 msgid "Formula →"
 msgstr "Formule →"
 
 # xnec2c-exempt: loanword
-#: src/opt_ui_goals.c:332
+#: src/opt_ui_goals.c:331
 msgid "Score"
 msgstr ""
 
-#: src/opt_ui_goals.c:361
+#: src/opt_ui_goals.c:360
 msgid "Optimizer minimizes this value"
 msgstr "De optimalisatie minimaliseert deze waarde"
 
-#: src/opt_ui_goals.c:368
+#: src/opt_ui_goals.c:367
 msgid "+ Add Metric"
 msgstr "+ Meetgrootheid toevoegen"
 
-#: src/opt_ui_session.c:94
+#: src/opt_ui_session.c:95
 #, c-format
 msgid "%s  [Complete]"
 msgstr "%s  [Voltooid]"
 
-#: src/opt_ui_session.c:98
+#: src/opt_ui_session.c:99
 #, c-format
 msgid "opt_ui: optimization finished, best fitness: %.6g\n"
 msgstr "opt_ui: optimalisatie voltooid, beste fitness: %.6g\n"
 
-#: src/opt_ui_session.c:133
+#: src/opt_ui_session.c:138
 #, c-format
 msgid ""
 "No variables are flagged for optimization.\n"
@@ -6873,7 +6715,7 @@ msgstr ""
 "Er zijn geen variabelen gemarkeerd voor optimalisatie.\n"
 "Vink in de kolom Opt. de te optimaliseren variabelen aan."
 
-#: src/opt_ui_session.c:166
+#: src/opt_ui_session.c:171
 #, c-format
 msgid ""
 "%d variable(s) have min >= max: %s\n"
@@ -6883,7 +6725,7 @@ msgstr ""
 "Stel voor elke te optimaliseren variabele verschillende minimum- en "
 "maximumwaarden in."
 
-#: src/opt_ui_session.c:196
+#: src/opt_ui_session.c:201
 #, c-format
 msgid ""
 "No fitness goals are enabled.\n"
@@ -6892,11 +6734,11 @@ msgstr ""
 "Er zijn geen optimalisatiedoelen ingeschakeld.\n"
 "Vink ten minste één meetgrootheid aan in de tabel met optimalisatiedoelen."
 
-#: src/opt_ui_session.c:287
+#: src/opt_ui_session.c:292
 msgid "Starting..."
 msgstr "Wordt gestart…"
 
-#: src/opt_ui_session.c:297
+#: src/opt_ui_session.c:302
 #, c-format
 msgid ""
 "Optimization failed to start.\n"
@@ -6905,7 +6747,7 @@ msgstr ""
 "De optimalisatie kon niet worden gestart.\n"
 "Raadpleeg de terminal voor details."
 
-#: src/opt_ui_session.c:345
+#: src/opt_ui_session.c:349
 #, c-format
 msgid ""
 "Pass %d/%d  Iter %d  Evals %d  Fitness %.6g  Best %.6g  Stagnant %d  Cache "
@@ -6914,66 +6756,66 @@ msgstr ""
 "Ronde %d/%d  Iteratie %d  Evaluaties %d  Doelfunctiewaarde %.6g  Beste %.6g  "
 "Zonder verbetering %d  Cache %d/%d"
 
-#: src/optimize.c:83
+#: src/optimize.c:101
 #, c-format
 msgid "saving %s: %s\n"
 msgstr "opslaan %s: %s\n"
 
-#: src/optimize.c:100
+#: src/optimize.c:154
 #, c-format
 msgid "xnec2c was built without inotify.\n"
 msgstr "xnec2c is gebouwd zonder inotify.\n"
 
-#: src/optimize.c:188
+#: src/optimize.c:255
 #, c-format
 msgid "inotify: matched companion file: %s\n"
 msgstr "inotify: bijbehorend bestand gevonden: %s\n"
 
-#: src/optimize.c:229
+#: src/optimize.c:296
 #, c-format
 msgid "Unable to configure file modification detection to %s: %s\n"
 msgstr "Kan bestandswijzigingsdetectie voor %s niet configureren: %s\n"
 
-#: src/optimize.c:234
+#: src/optimize.c:301
 #, c-format
 msgid "Monitoring directory for %s: %s\n"
 msgstr "Bewaking van map voor %s: %s\n"
 
-#: src/optimize.c:256
+#: src/optimize.c:323
 #, c-format
 msgid "inotify: file stat failed or zero bytes (errno=%s), retrying\n"
 msgstr ""
 "inotify: bestand stat mislukt of nul bytes (errno=%s), opnieuw proberen\n"
 
-#: src/optimize.c:360
+#: src/optimize.c:427
 #, c-format
 msgid "Exited optimizer thread.\n"
 msgstr "Optimalisatiethread beëindigd.\n"
 
-#: src/optimize.c:366
+#: src/optimize.c:433
 #, c-format
 msgid "optimize.c: exit because this is a child process.\n"
 msgstr "optimize.c: afsluiten omdat dit een kindproces is.\n"
 
-#: src/optimize.c:402
+#: src/optimize.c:469
 #, c-format
 msgid "inotify: read %zd bytes from inotify fd\n"
 msgstr "inotify: %zd bytes gelezen van inotify fd\n"
 
-#: src/optimize.c:406
+#: src/optimize.c:475
 #, c-format
 msgid "inotify: SKIP all events (flags) - INPUT_PENDING=%d sweep_state=%s\n"
 msgstr ""
 "inotify: alle gebeurtenissen overslaan (vlaggen) - INPUT_PENDING=%d "
 "sweep_state=%s\n"
 
-#: src/optimize.c:422
+#: src/optimize.c:490
 #, c-format
 msgid "inotify: EVENT @offset=%ld: mask=0x%08x cookie=%u len=%u name='%s'\n"
 msgstr ""
 "inotify: GEBEURTENIS @offset=%ld: mask=0x%08x cookie=%u len=%u name='%s'\n"
 
-#: src/optimize.c:426
+#: src/optimize.c:494
 #, c-format
 msgid ""
 "inotify: EVENT flags: IN_CLOSE_WRITE=%d IN_MOVED_TO=%d IN_MOVED_FROM=%d "
@@ -6983,22 +6825,22 @@ msgstr ""
 "%d IN_CREATE=%d IN_DELETE=%d IN_MODIFY=%d\n"
 
 # xnec2c-exempt: notation
-#: src/optimize.c:434
+#: src/optimize.c:502
 #, c-format
 msgid "inotify: FILTER: target='%s' event_name='%s' match=%d\n"
 msgstr ""
 
-#: src/optimize.c:441
+#: src/optimize.c:509
 #, c-format
 msgid "inotify: SKIP event (filename mismatch)\n"
 msgstr "inotify: SKIP gebeurtenis (bestandsnaam komt niet overeen)\n"
 
-#: src/optimize.c:448
+#: src/optimize.c:516
 #, c-format
 msgid "inotify: IN_MODIFY on target, setting modify_seen=TRUE\n"
 msgstr "inotify: IN_MODIFY op doel, modify_seen=TRUE ingesteld\n"
 
-#: src/optimize.c:456
+#: src/optimize.c:524
 #, c-format
 msgid ""
 "inotify: IN_MOVED_TO on target (atomic write complete), triggering reload\n"
@@ -7006,7 +6848,7 @@ msgstr ""
 "inotify: IN_MOVED_TO op doel (atomaire schrijfactie voltooid), herladen "
 "gestart\n"
 
-#: src/optimize.c:473
+#: src/optimize.c:540
 #, c-format
 msgid ""
 "inotify: IN_CLOSE_WRITE after modify_seen=TRUE (direct write complete), "
@@ -7015,7 +6857,7 @@ msgstr ""
 "inotify: IN_CLOSE_WRITE na modify_seen=TRUE (directe schrijfactie voltooid), "
 "herladen gestart\n"
 
-#: src/optimize.c:485
+#: src/optimize.c:551
 #, c-format
 msgid ""
 "inotify: IN_CLOSE_WRITE without modify_seen (spurious close, old inode), "
@@ -7024,18 +6866,18 @@ msgstr ""
 "inotify: IN_CLOSE_WRITE zonder modify_seen (onverwacht sluiten, oud inode), "
 "overgeslagen\n"
 
-#: src/optimize.c:492
+#: src/optimize.c:558
 #, c-format
 msgid "inotify: SKIP event (not MODIFY/CLOSE_WRITE/MOVED_TO, mask=0x%08x)\n"
 msgstr ""
 "inotify: SKIP gebeurtenis (geen MODIFY/CLOSE_WRITE/MOVED_TO, mask=0x%08x)\n"
 
-#: src/optimize.c:525
+#: src/optimize.c:589
 #, c-format
 msgid "failed to create optimizer wake eventfd\n"
 msgstr "Kan optimizer wake-eventfd niet aanmaken\n"
 
-#: src/optimize.c:536
+#: src/optimize.c:600
 #, c-format
 msgid "failed to create Optimizer Output thread\n"
 msgstr "Kan Optimizer Output-thread niet aanmaken\n"
@@ -7116,40 +6958,40 @@ msgstr "onbekende richting %d\n"
 msgid "unknown reduction method %d\n"
 msgstr "onbekende reductiemethode %d\n"
 
-#: src/optimizers/opt_nec2_eval.c:80
+#: src/optimizers/opt_nec2_eval.c:83
 #, c-format
 msgid "eval_mutex contention, blocking (thr=%lu)\n"
 msgstr "eval_mutex conflicten, geblokkeerd (thr=%lu)\n"
 
-#: src/optimizers/opt_nec2_eval.c:194
+#: src/optimizers/opt_nec2_eval.c:292
 #, c-format
 msgid "not initialized\n"
 msgstr "niet geïnitialiseerd\n"
 
 # xnec2c-exempt: notation
-#: src/optimizers/opt_session.c:96
+#: src/optimizers/opt_session.c:98
 #, c-format
 msgid ""
 "opt: pass %d/%d iter %d fitness %.6g best %.6g ssize %.4g stagnant %d cache "
 "%d/%d\n"
 msgstr ""
 
-#: src/optimizers/opt_session.c:120
+#: src/optimizers/opt_session.c:146
 #, c-format
 msgid "opt: optimization complete, best fitness: %.6g\n"
 msgstr "opt: optimalisatie voltooid, beste fitness: %.6g\n"
 
-#: src/optimizers/opt_session.c:194
+#: src/optimizers/opt_session.c:214
 #, c-format
 msgid "optimizer already running\n"
 msgstr "optimalisator is al actief\n"
 
-#: src/optimizers/opt_session.c:258
+#: src/optimizers/opt_session.c:276
 #, c-format
 msgid "simple_new failed\n"
 msgstr "simple_new mislukt\n"
 
-#: src/optimizers/opt_session.c:267
+#: src/optimizers/opt_session.c:285
 #, c-format
 msgid "pthread_create failed: %d\n"
 msgstr "pthread_create mislukt: %d\n"
@@ -7230,7 +7072,7 @@ msgstr "var '%s' round_result grootte komt niet overeen\n"
 msgid "var '%s' round_result has element <= 0\n"
 msgstr "var '%s' round_result heeft element <= 0\n"
 
-#: src/radiation.c:1094
+#: src/radiation.c:1095
 #, c-format
 msgid ""
 "Average gain %.4f exceeds expected %.4f; check RP theta/phi ranges or model "
@@ -7239,7 +7081,7 @@ msgstr ""
 "Gemiddelde versterking %.4f overschrijdt de verwachte waarde %.4f; "
 "controleer de RP theta/phi-bereiken of de modelgeometrie\n"
 
-#: src/radiation.c:1098
+#: src/radiation.c:1099
 #, c-format
 msgid ""
 "Average gain: %.4f (%.2f dBi), efficiency: %.1f%%, solid angle: %.4f * pi "
@@ -7248,17 +7090,17 @@ msgstr ""
 "Gemiddelde versterking: %.4f (%.2f dBi), efficiëntie: %.1f%%, ruimtehoek: "
 "%.4f * pi sr\n"
 
-#: src/rc_config.c:999
+#: src/rc_config.c:1032
 #, c-format
 msgid "unable to getcwd(): %s\n"
 msgstr "getcwd() mislukt: %s\n"
 
-#: src/rc_config.c:1003
+#: src/rc_config.c:1036
 #, c-format
 msgid "environment variable HOME is undefined, using %s\n"
 msgstr "omgevingsvariabele HOME is niet gedefinieerd, %s wordt gebruikt\n"
 
-#: src/rc_config.c:1088
+#: src/rc_config.c:1121
 #, c-format
 msgid ""
 "%s (locale=%s): only matchd %d of %lu chars, trying another locale: %s\n"
@@ -7266,22 +7108,22 @@ msgstr ""
 "%s (locale=%s): slechts %d van %lu tekens overeengekomen, andere locale "
 "geprobeerd: %s\n"
 
-#: src/rc_config.c:1307
+#: src/rc_config.c:1340
 #, c-format
 msgid "window: x=%-5d y=%-5d w=%-5d h=%-5d  title: \"%s\"\n"
 msgstr "venster: x=%-5d y=%-5d b=%-5d h=%-5d  titel: \"%s\"\n"
 
-#: src/rc_config.c:1341
+#: src/rc_config.c:1374
 #, c-format
 msgid "%s: EOF reading application version.\n"
 msgstr "%s: EOF bij lezen van toepassingsversie.\n"
 
-#: src/rc_config.c:1347
+#: src/rc_config.c:1380
 #, c-format
 msgid "existing config file version differs: %s != %s\n"
 msgstr "versie van bestaand configuratiebestand verschilt: %s != %s\n"
 
-#: src/rc_config.c:1394
+#: src/rc_config.c:1427
 #, c-format
 msgid ""
 "gain readouts are scaled to %s, restored from the previous session; select "
@@ -7290,12 +7132,12 @@ msgstr ""
 "versterkingswaarden zijn geschaald naar %s, hersteld uit de vorige sessie; "
 "selecteer Totale versterking om totale versterking af te lezen\n"
 
-#: src/rc_config.c:1517
+#: src/rc_config.c:1558
 #, c-format
 msgid "stat failed for %s: %s\n"
 msgstr "stat mislukt voor %s: %s\n"
 
-#: src/rc_config.c:1523
+#: src/rc_config.c:1564
 #, c-format
 msgid ""
 "Fixed %s directory permissions from 0%o to 0%o from bug introduced in "
@@ -7304,50 +7146,50 @@ msgstr ""
 "Rechten van map %s gecorrigeerd van 0%o naar 0%o wegens bug geïntroduceerd "
 "in 4e62893b.\n"
 
-#: src/rc_config.c:1556
+#: src/rc_config.c:1597
 #, c-format
 msgid "%s:%d: Line not parsed: %s\n"
 msgstr "%s:%d: Regel niet verwerkt: %s\n"
 
-#: src/rc_config.c:1562
+#: src/rc_config.c:1603
 #, c-format
 msgid "%s:%d: Early end of file for %s: %s \n"
 msgstr "%s:%d: Vroegtijdig einde van bestand voor %s: %s \n"
 
-#: src/rc_config.c:1587
+#: src/rc_config.c:1628
 #, c-format
 msgid "%s:%d: parse error (%s): %s \n"
 msgstr "%s:%d: parsefout (%s): %s \n"
 
-#: src/rc_config.c:1601
+#: src/rc_config.c:1642
 #, c-format
 msgid "Invalid sky model index %d in config, resetting to default\n"
 msgstr "Ongeldig luchtmodel-index %d in config, teruggezet naar standaard\n"
 
-#: src/rc_config.c:1607
+#: src/rc_config.c:1648
 #, c-format
 msgid "Invalid earth model index %d in config, resetting to default\n"
 msgstr "Ongeldig aardmodel-index %d in config, teruggezet naar standaard\n"
 
-#: src/rc_config.c:1613
+#: src/rc_config.c:1654
 #, c-format
 msgid "Invalid interp method %d in config, resetting to default\n"
 msgstr ""
 "Ongeldige interpolatiemethode %d in config, teruggezet naar standaard\n"
 
-#: src/rc_config.c:1621
+#: src/rc_config.c:1662
 #, c-format
 msgid "Invalid flow visualization mode %d in config, resetting to default\n"
 msgstr ""
 "Ongeldige stroomvisualisatiemodus %d in configuratie, wordt teruggezet naar "
 "standaardwaarde\n"
 
-#: src/rc_config.c:1786
+#: src/rc_config.c:1827
 #, c-format
 msgid "batch mode: skipping configuration save\n"
 msgstr "batchmodus: configuratie opslaan wordt overgeslagen\n"
 
-#: src/rc_config.c:1808
+#: src/rc_config.c:1849
 #, c-format
 msgid "cannot open xnec2c's config file %s: %s\n"
 msgstr "Kan configuratiebestand %s van xnec2c niet openen: %s\n"
@@ -7653,7 +7495,7 @@ msgstr "Algemeen"
 msgid "Color"
 msgstr "Kleur"
 
-#: src/settings/render_settings_common.c:142 src/sy_overrides.c:1093
+#: src/settings/render_settings_common.c:142 src/sy_overrides.c:1140
 #, c-format
 msgid "failed to load glade: %s\n"
 msgstr "laden van glade mislukt: %s\n"
@@ -7698,17 +7540,7 @@ msgstr "afbreeksignaal ontvangen, afsluiten\n"
 msgid "termination request received, exiting\n"
 msgstr "beëindigingsverzoek ontvangen, afsluiten\n"
 
-#: src/signal_handler.c:55
-#, c-format
-msgid "not forked, ignoring SIGCHLD from pid %d\n"
-msgstr "niet geforkt, SIGCHLD van pid %d wordt genegeerd\n"
-
-#: src/signal_handler.c:63
-#, c-format
-msgid "child process pid %d exited\n"
-msgstr "kindproces pid %d beëindigd\n"
-
-#: src/signal_handler.c:72
+#: src/signal_handler.c:49
 #, c-format
 msgid "default exit with signal: %d\n"
 msgstr "standaard afsluiten met signaal: %d\n"
@@ -7727,118 +7559,118 @@ msgstr "Geen convergentie"
 msgid "(further errors suppressed)\n"
 msgstr "(verdere fouten onderdrukt)\n"
 
-#: src/sy_expr.c:583
+#: src/sy_expr.c:601
 msgid "Expression syntax error: unexpected character"
 msgstr "Expressiesyntaxfout: onverwacht teken"
 
-#: src/sy_expr.c:720
+#: src/sy_expr.c:738
 msgid "Expression parsing error: unexpected token"
 msgstr "Expressieparsefout: onverwacht token"
 
-#: src/sy_expr.c:732
+#: src/sy_expr.c:750
 msgid "Expression error: mismatched parentheses"
 msgstr "Expressiefout: niet-overeenkomende haakjes"
 
-#: src/sy_expr.c:814
+#: src/sy_expr.c:832
 #, c-format
 msgid "Undefined symbol: %s"
 msgstr "Ongedefinieerd symbool: %s"
 
-#: src/sy_expr.c:839 src/sy_expr.c:849
+#: src/sy_expr.c:857 src/sy_expr.c:867
 msgid "Expression error: missing operand"
 msgstr "Expressiefout: ontbrekende operand"
 
-#: src/sy_expr.c:861
+#: src/sy_expr.c:879
 msgid "Unknown operator"
 msgstr "Onbekende operator"
 
-#: src/sy_expr.c:873
+#: src/sy_expr.c:891
 msgid "Division by zero"
 msgstr "Deling door nul"
 
-#: src/sy_expr.c:896
+#: src/sy_expr.c:914
 #, c-format
 msgid "Unknown function: %s"
 msgstr "Onbekende functie: %s"
 
-#: src/sy_expr.c:908 src/sy_expr.c:926 src/sy_expr.c:936
+#: src/sy_expr.c:926 src/sy_expr.c:944 src/sy_expr.c:954
 msgid "Function error: missing argument"
 msgstr "Functiefout: ontbrekend argument"
 
-#: src/sy_expr.c:953
+#: src/sy_expr.c:971
 msgid "Function error: invalid arity"
 msgstr "Functiefout: ongeldig aantal argumenten"
 
-#: src/sy_expr.c:967
+#: src/sy_expr.c:985
 msgid "Expression error: unexpected token type in RPN"
 msgstr "Expressiefout: onverwacht tokentype in RPN"
 
-#: src/sy_expr.c:975
+#: src/sy_expr.c:993
 msgid "Expression error: invalid result"
 msgstr "Expressiefout: ongeldig resultaat"
 
-#: src/sy_expr.c:1123
+#: src/sy_expr.c:1141
 msgid "Invalid arguments to sy_evaluate"
 msgstr "Ongeldige argumenten voor sy_evaluate"
 
-#: src/sy_expr.c:1246
+#: src/sy_expr.c:1264
 #, c-format
 msgid "malformed line (no colon): %s"
 msgstr "misvormde regel (geen dubbele punt): %s"
 
-#: src/sy_expr.c:1336
+#: src/sy_expr.c:1354
 #, c-format
 msgid "Loaded %d symbol overrides from %s\n"
 msgstr "%d symbooloverschrijvingen geladen van %s\n"
 
-#: src/sy_expr.c:1453
+#: src/sy_expr.c:1471
 #, c-format
 msgid "cannot open %s for writing: %s\n"
 msgstr "kan %s niet openen voor schrijven: %s\n"
 
-#: src/sy_expr.c:1475
+#: src/sy_expr.c:1493
 #, c-format
 msgid "Saved %d symbol overrides to %s\n"
 msgstr "%d symbooloverschrijvingen opgeslagen in %s\n"
 
-#: src/sy_overrides.c:772
+#: src/sy_overrides.c:819
 msgid "Symbol"
 msgstr "Symbool"
 
-#: src/sy_overrides.c:772
+#: src/sy_overrides.c:819
 msgid "Override"
 msgstr "Overrulen"
 
-#: src/sy_overrides.c:772
+#: src/sy_overrides.c:819
 msgid "Opt"
 msgstr "Opt."
 
-#: src/sy_overrides.c:772
+#: src/sy_overrides.c:819
 msgid "Min"
 msgstr "Minimum"
 
-#: src/sy_overrides.c:772
+#: src/sy_overrides.c:819
 msgid "Max"
 msgstr "Maximum"
 
-#: src/sy_overrides.c:772
+#: src/sy_overrides.c:819
 msgid "Expression"
 msgstr "Expressie"
 
-#: src/sy_overrides.c:1107
+#: src/sy_overrides.c:1154
 #, c-format
 msgid "failed to get widgets from glade\n"
 msgstr "ophalen van widgets uit glade mislukt\n"
 
-#: src/sy_overrides.c:1223
+#: src/sy_overrides.c:1272
 msgid "Input Symbols"
 msgstr "Invoersymbolen"
 
-#: src/sy_overrides.c:1240
+#: src/sy_overrides.c:1289
 msgid "Calculated Symbols"
 msgstr "Berekende symbolen"
 
-#: src/sy_overrides.c:1486
+#: src/sy_overrides.c:1534
 msgid ""
 "Controls whether this parameter overrides the NEC model value.\n"
 "Uncheck Opt to control independently."
@@ -7884,7 +7716,7 @@ msgstr "thema '%s' niet gevonden, verouderd thema wordt gebruikt\n"
 msgid "width '%s' invalid, keeping current value\n"
 msgstr "breedte '%s' ongeldig, huidige waarde blijft behouden\n"
 
-#: src/utils.c:261 src/utils.c:266
+#: src/utils.c:300 src/utils.c:305
 #, c-format
 msgid ""
 "\n"
@@ -7897,39 +7729,34 @@ msgstr ""
 "%s\n"
 "\n"
 
-#: src/utils.c:411 src/utils.c:413
+#: src/utils.c:452 src/utils.c:454
 #, c-format
 msgid "Stop during freq loop, deadlock prevented: %s\n"
 msgstr "Stop tijdens frequentielus, deadlock voorkomen: %s\n"
 
-#: src/utils.c:639
+#: src/utils.c:744
 #, c-format
 msgid "applying an OpenMP budget of %d threads\n"
 msgstr "toepassen van een OpenMP-budget van %d threads\n"
 
-#: src/utils.c:654
+#: src/utils.c:759
 #, c-format
 msgid "%s[%d]: %f seconds\n"
 msgstr "%s[%d]: %f seconden\n"
 
-#: src/utils.c:679
-#, c-format
-msgid "xnec2c[%d]: %s: Failed to open file: %s\n"
-msgstr "xnec2c[%d]: %s: Kan bestand niet openen: %s\n"
-
-#: src/utils.c:1045
+#: src/utils.c:1224
 #, c-format
 msgid "  Backtrace:\n"
 msgstr "  Stacktrace:\n"
 
 # xnec2c-exempt: symbol
-#: src/utils.c:1047
+#: src/utils.c:1226
 #, c-format
 msgid "    %d. %s\n"
 msgstr ""
 
 # xnec2c-exempt: symbol
-#: src/utils.c:1074
+#: src/utils.c:1253
 #, c-format
 msgid "%s:\n"
 msgstr ""
@@ -8005,12 +7832,12 @@ msgstr ""
 msgid "Ground_Parameters():Error in ground parameters"
 msgstr "Ground_Parameters():Fout in grondparameters"
 
-#: src/xnec2c.c:746
+#: src/xnec2c.c:793
 #, c-format
 msgid "%.6f MHz: %f seconds. (%s)\n"
 msgstr "%.6f MHz: %f seconden. (%s)\n"
 
-#: src/xnec2c.c:1077
+#: src/xnec2c.c:1124
 #, c-format
 msgid ""
 "step %d raced: dispatched %.6f MHz, current %.6f MHz; will recalculate\n"
@@ -8018,107 +7845,107 @@ msgstr ""
 "stap %d racetoestand: verzonden %.6f MHz, huidig %.6f MHz; herberekening "
 "volgt\n"
 
-#: src/xnec2c.c:1205
+#: src/xnec2c.c:1283
 #, c-format
 msgid "child %d has invalid pipe fd during forked collect\n"
 msgstr "kindproces %d heeft ongeldige pipe-fd tijdens geforkt ophalen\n"
 
-#: src/xnec2c.c:1258
+#: src/xnec2c.c:1331
 #, c-format
 msgid "Failed to read data from forked child\n"
 msgstr "Kan gegevens van geforkt kindproces niet lezen\n"
 
-#: src/xnec2c.c:1532
+#: src/xnec2c.c:1600
 #, c-format
 msgid "nearest step %g MHz differs from requested %g MHz\n"
 msgstr "dichtstbijzijnde stap %g MHz verschilt van de gevraagde %g MHz\n"
 
-#: src/xnec2c.c:1536
+#: src/xnec2c.c:1604
 #, c-format
 msgid "post-sweep frequency set to %.4f MHz (VSWR %.2f)\n"
 msgstr "frequentie na de sweep ingesteld op %.4f MHz (VSWR %.2f)\n"
 
-#: src/xnec2c.c:1574
+#: src/xnec2c.c:1642
 #, c-format
 msgid "Frequency loop elapsed time: %f seconds. (%s)\n"
 msgstr "Verstreken tijd frequentielus: %f seconden. (%s)\n"
 
-#: src/xnec2c.c:1619
+#: src/xnec2c.c:1687
 #, c-format
 msgid "batch canvas %d drew no frame at %dx%d\n"
 msgstr "batchcanvas %d tekende geen frame op %dx%d\n"
 
-#: src/xnec2c.c:1748
+#: src/xnec2c.c:1816
 #, c-format
 msgid "radiation pattern PNG capture: no computed step for %s\n"
 msgstr "PNG-vastlegging stralingspatroon: geen berekende stap voor %s\n"
 
-#: src/xnec2c.c:1819
+#: src/xnec2c.c:1887
 #, c-format
 msgid "radiation pattern PNG capture failed for %s\n"
 msgstr "PNG-vastlegging stralingspatroon mislukt voor %s\n"
 
-#: src/xnec2c.c:1825
+#: src/xnec2c.c:1893
 #, c-format
 msgid "radiation pattern PNG save failed for %s: %s\n"
 msgstr "opslaan van PNG-stralingspatroon mislukt voor %s: %s\n"
 
-#: src/xnec2c.c:1830
+#: src/xnec2c.c:1898
 #, c-format
 msgid "wrote radiation pattern PNG: %s\n"
 msgstr "PNG-stralingspatroon weggeschreven: %s\n"
 
-#: src/xnec2c.c:1867
+#: src/xnec2c.c:1935
 #, c-format
 msgid "multiple radiation pattern PNG formats require a .png filename: %s\n"
 msgstr ""
 "meerdere PNG-formaten voor stralingspatroon vereisen een .png-bestandsnaam: "
 "%s\n"
 
-#: src/xnec2c.c:1924
+#: src/xnec2c.c:1992
 #, c-format
 msgid "--%s capture failed for %s\n"
 msgstr "--%s vastleggen mislukt voor %s\n"
 
-#: src/xnec2c.c:1928
+#: src/xnec2c.c:1996
 #, c-format
 msgid "--%s save failed for %s: %s\n"
 msgstr "--%s opslaan mislukt voor %s: %s\n"
 
-#: src/xnec2c.c:1933
+#: src/xnec2c.c:2001
 #, c-format
 msgid "--%s wrote %s\n"
 msgstr "--%s heeft %s geschreven\n"
 
-#: src/xnec2c.c:1974
+#: src/xnec2c.c:2042
 #, c-format
 msgid "--write-rdpat-png requires --batch\n"
 msgstr "--write-rdpat-png vereist --batch\n"
 
-#: src/xnec2c.c:1983
+#: src/xnec2c.c:2051
 #, c-format
 msgid "--%s requires --batch\n"
 msgstr "--%s vereist --batch\n"
 
-#: src/xnec2c.c:2063
+#: src/xnec2c.c:2131
 #, c-format
 msgid "sweep runs %d workers of %d threads each\n"
 msgstr "sweep voert %d werkers met elk %d threads uit\n"
 
-#: src/xnec2c.c:2355
+#: src/xnec2c.c:2425
 #, c-format
 msgid "failed to start Frequency_Loop_Thread\n"
 msgstr "starten van Frequency_Loop_Thread mislukt\n"
 
-#: src/xnec2c.c:2534
+#: src/xnec2c.c:2605
 msgid "Frequency Sweep"
 msgstr "Frequentiesweep"
 
-#: src/xnec2c.c:2535
+#: src/xnec2c.c:2606
 msgid "Recalculate the frequency sweep?"
 msgstr "Wilt u de frequentiesweep opnieuw berekenen?"
 
-#: src/xnec2c.c:2536
+#: src/xnec2c.c:2607
 #, c-format
 msgid ""
 "The sweep is calculated in full.  Running it again discards every calculated "
