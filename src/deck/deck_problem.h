@@ -5,6 +5,8 @@
 #ifndef __DECK_PROBLEM_H
 #define __DECK_PROBLEM_H
 
+#include <glib.h>
+
 /* Severity of a deck problem; deck_severity_rank() orders severities */
 typedef enum
 {
@@ -92,6 +94,7 @@ typedef enum
   DECK_READ_COUNT
 } deck_read_t;
 
+gboolean deck_card_at_row( deck_card_t card, deck_section_t section, int row );
 char *deck_card_label( deck_card_t at );
 deck_problems_t *deck_load_problems( void );
 void deck_problems_clear( deck_problems_t *list );

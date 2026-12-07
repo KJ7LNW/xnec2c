@@ -581,8 +581,7 @@ card_fields_mark( const deck_problems_t *list, deck_card_t card,
     const deck_problem_t *problem = &list->items[idx];
 
     /* Gather only the problems naming a field the card's editor shows */
-    if( (problem->card.section != card.section) ||
-        (problem->card.row != card.row) ||
+    if( !deck_card_at_row(problem->card, card.section, card.row) ||
         (problem->field == DECK_FIELD_NONE) ||
         (row->widget[problem->field] == NULL) )
       continue;
@@ -642,7 +641,7 @@ card_row_most_severe_problem( const deck_problems_t *list,
   {
     const deck_problem_t *problem = &list->items[idx];
 
-    if( (problem->card.section != section) || (problem->card.row != row) )
+    if( !deck_card_at_row(problem->card, section, row) )
       continue;
 
     /* Keep the most severe problem */

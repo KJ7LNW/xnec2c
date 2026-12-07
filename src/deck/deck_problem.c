@@ -15,6 +15,21 @@
 static deck_problems_t load_problems;
 
 /**
+ * deck_card_at_row() - report whether a card stands at a row of the NEC2
+ * editor's card lists
+ * @card: card tested
+ * @section: deck section whose card list holds the row
+ * @row: 0-based row
+ *
+ * Return: TRUE when @card names @row of @section's card list
+ */
+gboolean
+deck_card_at_row( deck_card_t card, deck_section_t section, int row )
+{
+  return( (card.section == section) && (card.row == row) );
+}
+
+/**
  * deck_problem_equal() - report whether two problems say the same thing
  * @a: problem
  * @b: problem
@@ -25,8 +40,7 @@ static gboolean
 deck_problem_equal( const deck_problem_t *a, const deck_problem_t *b )
 {
   return( (a->severity == b->severity) &&
-      (a->card.section == b->card.section) &&
-      (a->card.row == b->card.row) &&
+      deck_card_at_row(a->card, b->card.section, b->card.row) &&
       (a->card.line == b->card.line) &&
       (strcmp(a->card.mnemonic, b->card.mnemonic) == 0) &&
       (a->field == b->field) &&
