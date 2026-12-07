@@ -701,7 +701,7 @@ deck_card_appended_holds( deck_section_t section, const char *mnemonic )
   int idx = mem_array_count( card_rows );
 
   while( (idx > 0) &&
-      !((card_rows[idx - 1].card.line == 0) &&
+      !((!deck_card_has_line(card_rows[idx - 1].card)) &&
         (card_rows[idx - 1].card.section == section) &&
         (strcmp(card_rows[idx - 1].card.mnemonic, mnemonic) == 0)) )
     idx--;

@@ -96,6 +96,8 @@ typedef enum
 
 gboolean deck_card_at_row( deck_card_t card, deck_section_t section, int row );
 char *deck_card_label( deck_card_t at );
+gboolean deck_card_has_line( deck_card_t at );
+gchar *deck_card_location( const char *deck, deck_card_t at );
 deck_problems_t *deck_load_problems( void );
 void deck_problems_clear( deck_problems_t *list );
 int deck_problems_count( const deck_problems_t *list, deck_severity_t severity );

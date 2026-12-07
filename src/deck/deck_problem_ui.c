@@ -353,7 +353,7 @@ problem_pane_row_add( GtkListStore *store, const deck_problem_t *problem )
   gchar *line;
 
   /* Leave the line blank for a card a repair inserted, which has none */
-  if( problem->card.line > 0 )
+  if( deck_card_has_line(problem->card) )
     line = g_strdup_printf( "%d", problem->card.line );
   else
     line = g_strdup( "" );

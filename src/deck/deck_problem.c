@@ -85,6 +85,45 @@ deck_card_label( deck_card_t at )
 }
 
 /**
+ * deck_card_has_line() - report whether a card holds a physical deck line
+ * @at: card to test
+ *
+ * A card a repair inserted and a card list row added since the deck was listed
+ * hold line 0.
+ *
+ * Return: TRUE when @at holds a 1-based deck line
+ */
+gboolean
+deck_card_has_line( deck_card_t at )
+{
+  return( at.line > 0 );
+}
+
+/**
+ * deck_card_location() - compose the diagnostic prefix locating a card in a deck
+ * @deck: deck file name in the form the caller shows it
+ * @at: card to locate
+ *
+ * Return: "<deck>:<line>: ", or "<deck>: " when @at holds no deck line;
+ * released with g_free()
+ */
+gchar *
+deck_card_location( const char *deck, deck_card_t at )
+{
+  gchar *location;
+
+  if( deck_card_has_line(at) )
+    location = g_strdup_printf( "%s:%d: ", deck, at.line );
+  else
+  {
+    /* Locate a card holding no deck line by its deck alone */
+    location = g_strdup_printf( "%s: ", deck );
+  }
+
+  return( location );
+}
+
+/**
  * deck_problem_line() - compose the one-line log text naming a card
  * @at: card the line names
  * @text: message, possibly holding newlines
@@ -97,11 +136,8 @@ static gchar *
 deck_problem_line( deck_card_t at, const char *text )
 {
   gchar *folded = mesg_fold_line( g_strdup(text) );
-  gchar *location, *card, *line;
-
-  location = (at.line > 0)
-    ? g_strdup_printf( "%s:%d:", rc_config.input_file, at.line )
-    : g_strdup_printf( "%s:", rc_config.input_file );
+  gchar *location = deck_card_location( rc_config.input_file, at );
+  gchar *card, *line;
 
   /* Name the card after the location, as the problem pane names it */
   if( at.section == DECK_SECTION_NONE )
@@ -110,11 +146,11 @@ deck_problem_line( deck_card_t at, const char *text )
   {
     char *label = deck_card_label( at );
 
-    card = g_strdup_printf( " %s:", label );
+    card = g_strdup_printf( "%s: ", label );
     g_free( label );
   }
 
-  line = g_strdup_printf( "%s%s %s", location, card, folded );
+  line = g_strdup_printf( "%s%s%s", location, card, folded );
   g_free( card );
   g_free( location );
   g_free( folded );

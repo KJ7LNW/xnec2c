@@ -357,10 +357,10 @@ card_editor_title_set( GtkWidget *editor, GtkListStore *store, GtkTreeIter *iter
   gtk_tree_path_free( path );
 
   /* Deck file name and line, in the problem log lines' file:line form */
-  if( card.line > 0 )
+  if( deck_card_has_line(card) )
   {
     deck_name = g_path_get_basename( rc_config.input_file );
-    location = g_strdup_printf( "%s:%d: ", deck_name, card.line );
+    location = deck_card_location( deck_name, card );
     g_free( deck_name );
   }
   else
