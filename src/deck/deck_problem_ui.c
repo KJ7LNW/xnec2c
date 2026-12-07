@@ -78,12 +78,25 @@ typedef struct
   GString        *text;
 } field_problems_t;
 
-/* Icon a pane row shows for each severity */
-static const char *const severity_icon[DECK_SEVERITY_COUNT] =
+/* Presentation of one severity: the icon its pane rows and card editor fields
+ * show, the style class outlining a card editor field and the system theme
+ * color painting a card list row whose most severe problem has it */
+typedef struct
 {
-  [DECK_INFO]    = "dialog-information",
-  [DECK_WARNING] = "dialog-warning",
-  [DECK_ERROR]   = "dialog-error",
+  const char *icon;
+  const char *field_class;
+  const char *row_color;
+} severity_style_t;
+
+/* Presentation of each severity; information outlines no field and paints no
+ * row, so its class and color stay NULL */
+static const severity_style_t severity_styles[DECK_SEVERITY_COUNT] =
+{
+  [DECK_INFO]    = { .icon = "dialog-information" },
+  [DECK_WARNING] = { .icon = "dialog-warning", .field_class = "deck-warning",
+                     .row_color = "warning_color" },
+  [DECK_ERROR]   = { .icon = "dialog-error", .field_class = "deck-error",
+                     .row_color = "error_color" },
 };
 
 /* Shown text columns, left to right after the icon */
@@ -101,22 +114,6 @@ static const section_list_t section_lists[DECK_SECTION_COUNT] =
   [DECK_SECTION_COMMENT]  = { .view = &cmnt_treeview, .name_column = CMNT_COL_NAME },
   [DECK_SECTION_GEOMETRY] = { .view = &geom_treeview, .name_column = GEOM_COL_NAME },
   [DECK_SECTION_COMMAND]  = { .view = &cmnd_treeview, .name_column = CMND_COL_NAME },
-};
-
-/* Style class outlining a card editor field for each severity; information
- * takes its icon alone, so its class stays NULL */
-static const char *const severity_class[DECK_SEVERITY_COUNT] =
-{
-  [DECK_WARNING] = "deck-warning",
-  [DECK_ERROR]   = "deck-error",
-};
-
-/* System theme color painting a card list row whose most severe problem has
- * each severity; information paints no row, so its name stays NULL */
-static const char *const severity_row_color[DECK_SEVERITY_COUNT] =
-{
-  [DECK_WARNING] = "warning_color",
-  [DECK_ERROR]   = "error_color",
 };
 
 /* Fields each card editor shows its cards' fields in, NULL-mnemonic
@@ -295,7 +292,8 @@ problem_keys_compare( GtkTreeModel *model, GtkTreeIter *a, GtkTreeIter *b,
 
   /* Sort more severe problems first, then by section, then by row */
   if( first.severity != second.severity )
-    order = (gint)second.severity - (gint)first.severity;
+    order = deck_severity_rank( second.severity ) -
+      deck_severity_rank( first.severity );
   else if( first.section != second.section )
     order = (gint)first.section - (gint)second.section;
   else
@@ -361,7 +359,7 @@ problem_pane_row_add( GtkListStore *store, const deck_problem_t *problem )
     line = g_strdup( "" );
 
   gtk_list_store_insert_with_values( store, NULL, -1,
-      PROBLEM_COLUMN_ICON,     severity_icon[problem->severity],
+      PROBLEM_COLUMN_ICON,     severity_styles[problem->severity].icon,
       PROBLEM_COLUMN_CARD,     card,
       PROBLEM_COLUMN_LINE,     line,
       PROBLEM_COLUMN_TEXT,     text,
@@ -446,8 +444,9 @@ field_mark_clear( GtkWidget *field )
 
   for( severity = 0; severity < DECK_SEVERITY_COUNT; severity++ )
   {
-    if( severity_class[severity] == NULL ) continue;
-    gtk_style_context_remove_class( context, severity_class[severity] );
+    if( severity_styles[severity].field_class == NULL ) continue;
+    gtk_style_context_remove_class( context,
+        severity_styles[severity].field_class );
   }
 
   if( GTK_IS_ENTRY(field) )
@@ -514,9 +513,16 @@ field_problems_hold( field_problems_t *held, const deck_problem_t *problem )
   }
   else
   {
-    /* Keep the most severe problem's severity, deck_severity_t running least
-     * severe first, and append each text a blank line apart */
-    held->severity = MAX( held->severity, problem->severity );
+    /* Keep the most severe problem's severity and append each text a blank
+     * line apart */
+    if( deck_severity_rank(problem->severity) >
+        deck_severity_rank(held->severity) )
+      held->severity = problem->severity;
+    else
+    {
+      /* An earlier problem naming the field is at least as severe */
+    }
+
     g_string_append_printf( held->text, "\n\n%s", problem->text );
   }
 }
@@ -534,9 +540,9 @@ field_problems_hold( field_problems_t *held, const deck_problem_t *problem )
 static void
 field_mark( GtkWidget *field, deck_severity_t severity, const char *text )
 {
-  if( severity_class[severity] != NULL )
+  if( severity_styles[severity].field_class != NULL )
     gtk_style_context_add_class( gtk_widget_get_style_context(field),
-        severity_class[severity] );
+        severity_styles[severity].field_class );
   else
   {
     /* Information outlines nothing */
@@ -545,7 +551,7 @@ field_mark( GtkWidget *field, deck_severity_t severity, const char *text )
   if( GTK_IS_ENTRY(field) )
   {
     gtk_entry_set_icon_from_icon_name( GTK_ENTRY(field),
-        GTK_ENTRY_ICON_SECONDARY, severity_icon[severity] );
+        GTK_ENTRY_ICON_SECONDARY, severity_styles[severity].icon );
     gtk_entry_set_icon_tooltip_text( GTK_ENTRY(field),
         GTK_ENTRY_ICON_SECONDARY, text );
   }
@@ -639,9 +645,10 @@ card_row_most_severe_problem( const deck_problems_t *list,
     if( (problem->card.section != section) || (problem->card.row != row) )
       continue;
 
-    /* Keep the most severe problem, deck_severity_t running least severe
-     * first */
-    if( (found == NULL) || (problem->severity > found->severity) )
+    /* Keep the most severe problem */
+    if( (found == NULL) ||
+        (deck_severity_rank(problem->severity) >
+         deck_severity_rank(found->severity)) )
       found = problem;
     else
     {
@@ -669,7 +676,7 @@ card_row_color( const deck_problems_t *list, deck_section_t section, int row )
   const char *color = NULL;
 
   if( problem != NULL )
-    color = severity_row_color[problem->severity];
+    color = severity_styles[problem->severity].row_color;
   else
   {
     /* No problem names the row */

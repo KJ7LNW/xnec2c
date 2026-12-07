@@ -209,6 +209,41 @@ deck_problems_clear( deck_problems_t *list )
 }
 
 /**
+ * deck_severity_rank() - rank a deck problem severity
+ * @severity: severity ranked
+ *
+ * Ranks leave gaps, so a severity added between two takes a free rank.
+ *
+ * Return: a rank higher for a more severe problem
+ */
+int
+deck_severity_rank( deck_severity_t severity )
+{
+  int rank = 0;
+
+  switch( severity )
+  {
+    case DECK_INFO:
+      rank = 10;
+      break;
+
+    case DECK_WARNING:
+      rank = 20;
+      break;
+
+    case DECK_ERROR:
+      rank = 30;
+      break;
+
+    case DECK_SEVERITY_COUNT:
+      BUG( "deck problem severity %d holds no rank\n", (int)severity );
+      break;
+  }
+
+  return( rank );
+}
+
+/**
  * deck_problems_count() - count a problem list's entries of one severity
  * @list: problem list
  * @severity: severity to count

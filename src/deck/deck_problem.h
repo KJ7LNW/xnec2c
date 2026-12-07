@@ -5,7 +5,7 @@
 #ifndef __DECK_PROBLEM_H
 #define __DECK_PROBLEM_H
 
-/* Severity of a deck problem, least severe first */
+/* Severity of a deck problem; deck_severity_rank() orders severities */
 typedef enum
 {
   DECK_INFO,
@@ -96,6 +96,7 @@ char *deck_card_label( deck_card_t at );
 deck_problems_t *deck_load_problems( void );
 void deck_problems_clear( deck_problems_t *list );
 int deck_problems_count( const deck_problems_t *list, deck_severity_t severity );
+int deck_severity_rank( deck_severity_t severity );
 void deck_problem_add( deck_problems_t *list, deck_card_t at,
     deck_severity_t severity, deck_field_t field, const char *fmt, ... )
   __attribute__((format(printf, 5, 6)));
