@@ -738,7 +738,7 @@ datagn( void )
         /* An empty structure ends the geometry section; a listed error that
          * skipped the deck's geometry cards accounts for the emptiness */
         if( (data.n == 0) && (data.m == 0) &&
-            (deck_problems_count( deck_load_problems(), DECK_ERROR ) == 0) )
+            deck_problems_error_free( deck_load_problems() ) )
         {
           deck_report( DECK_ERROR, DECK_FIELD_NONE,
               _("No geometry data cards") );

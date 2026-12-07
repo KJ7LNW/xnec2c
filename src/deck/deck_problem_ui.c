@@ -869,7 +869,7 @@ deck_problem_ui_check_row( deck_section_t section, GtkTreeModel *model,
   card = card_of_row( section, model, iter );
   deck_check_card( &checked, card, &fields );
   card_marks_replace( &checked, card );
-  accepted = (deck_problems_count( &checked, DECK_ERROR ) == 0);
+  accepted = deck_problems_error_free( &checked );
   deck_problems_clear( &checked );
 
   return( accepted );

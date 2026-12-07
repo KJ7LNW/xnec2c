@@ -191,7 +191,7 @@ Open_Input_File( gpointer arg )
   ok = deck_text_open( rc_config.input_file ) &&
     Read_Comments() && Read_Geometry() &&
     Read_Commands() &&
-    (deck_problems_count( deck_load_problems(), DECK_ERROR ) == 0);
+    deck_problems_error_free( deck_load_problems() );
 
   /* Zero validity flags and invalidate the result set under lock so draw
    * and save handlers cannot observe stale fstep=1 paired with

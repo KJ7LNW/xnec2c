@@ -281,6 +281,21 @@ deck_problems_count( const deck_problems_t *list, deck_severity_t severity )
 }
 
 /**
+ * deck_problems_error_free() - tell whether a problem list holds no error
+ * @list: problem list
+ *
+ * An error in a deck's or a card's problem list rejects it; warnings and
+ * information leave it accepted.
+ *
+ * Return: TRUE when @list holds no entry of severity DECK_ERROR
+ */
+gboolean
+deck_problems_error_free( const deck_problems_t *list )
+{
+  return( deck_problems_count(list, DECK_ERROR) == 0 );
+}
+
+/**
  * deck_problem_add() - record a problem at a named card
  * @list: problem list receiving the problem
  * @at: card holding the problem's fault
