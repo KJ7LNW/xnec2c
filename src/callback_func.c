@@ -341,20 +341,9 @@ card_editor_title_base( GtkWidget *editor )
   void
 card_editor_title_set( GtkWidget *editor, GtkListStore *store, GtkTreeIter *iter )
 {
-  deck_card_t card = { .section = (store == geom_store)
-    ? DECK_SECTION_GEOMETRY : DECK_SECTION_COMMAND };
-  GtkTreePath *path;
-  gchar *mnemonic, *deck_name, *location, *label, *title;
+  deck_card_t card = card_of_row( GTK_TREE_MODEL(store), iter );
+  gchar *deck_name, *location, *label, *title;
   gint tag;
-
-  gtk_tree_model_get( GTK_TREE_MODEL(store), iter, GEOM_COL_NAME, &mnemonic,
-      (card.section == DECK_SECTION_GEOMETRY) ? GEOM_COL_LINE : CMND_COL_LINE,
-      &card.line, -1 );
-  g_strlcpy( card.mnemonic, mnemonic, sizeof(card.mnemonic) );
-  g_free( mnemonic );
-  path = gtk_tree_model_get_path( GTK_TREE_MODEL(store), iter );
-  card.row = gtk_tree_path_get_indices( path )[0];
-  gtk_tree_path_free( path );
 
   /* Deck file name and line, in the problem log lines' file:line form */
   if( deck_card_has_line(card) )

@@ -165,8 +165,7 @@ Set_Command_Data(
 
   /* Check the card the editor writes before it reaches the row */
   if( gtk_list_store_iter_is_valid(store, iter) )
-    written = deck_problem_ui_check_row( DECK_SECTION_COMMAND,
-        GTK_TREE_MODEL(store), iter, fields );
+    written = deck_problem_ui_check_row( GTK_TREE_MODEL(store), iter, fields );
   else BUG( "command card row missing after its insertion\n" );
 
   /* Format and set editor data to treeview (I1-I4 & F1-F6) */

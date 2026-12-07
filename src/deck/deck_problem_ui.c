@@ -51,8 +51,15 @@ typedef struct
 {
   GtkTreeView **view;
 
+  /* The list's store global */
+  GtkListStore **store;
+
   /* Store column holding each row's card mnemonic */
   int name_column;
+
+  /* Store column holding each row's deck line; negative for a list whose rows
+   * hold no deck line */
+  int line_column;
 } section_list_t;
 
 /* Card editor fields showing the card fields of one mnemonic's cards */
@@ -111,9 +118,12 @@ static const problem_text_column_t problem_text_columns[] =
 /* NEC2 editor card list holding each section's rows */
 static const section_list_t section_lists[DECK_SECTION_COUNT] =
 {
-  [DECK_SECTION_COMMENT]  = { .view = &cmnt_treeview, .name_column = CMNT_COL_NAME },
-  [DECK_SECTION_GEOMETRY] = { .view = &geom_treeview, .name_column = GEOM_COL_NAME },
-  [DECK_SECTION_COMMAND]  = { .view = &cmnd_treeview, .name_column = CMND_COL_NAME },
+  [DECK_SECTION_COMMENT]  = { .view = &cmnt_treeview, .store = &cmnt_store,
+                              .name_column = CMNT_COL_NAME, .line_column = -1 },
+  [DECK_SECTION_GEOMETRY] = { .view = &geom_treeview, .store = &geom_store,
+                              .name_column = GEOM_COL_NAME, .line_column = GEOM_COL_LINE },
+  [DECK_SECTION_COMMAND]  = { .view = &cmnd_treeview, .store = &cmnd_store,
+                              .name_column = CMND_COL_NAME, .line_column = CMND_COL_LINE },
 };
 
 /* Fields each card editor shows its cards' fields in, NULL-mnemonic
@@ -601,19 +611,19 @@ card_fields_mark( const deck_problems_t *list, deck_card_t card,
 
 /**
  * card_list_section() - name the deck section a NEC2 editor card list holds
- * @view: the card list
+ * @model: the card list's store
  *
- * Return: the list's section, DECK_SECTION_NONE for a view listing no section
+ * Return: the list's section, DECK_SECTION_NONE for a store listing no section
  */
 static deck_section_t
-card_list_section( GtkTreeView *view )
+card_list_section( GtkTreeModel *model )
 {
   deck_section_t found = DECK_SECTION_NONE;
   int section;
 
   for( section = 0; section < DECK_SECTION_COUNT; section++ )
   {
-    if( *section_lists[section].view != view ) continue;
+    if( GTK_TREE_MODEL(*section_lists[section].store) != model ) continue;
     found = (deck_section_t)section;
   }
 
@@ -687,11 +697,11 @@ card_row_color( const deck_problems_t *list, deck_section_t section, int row )
 /**
  * deck_problem_ui_card_row_paint() - paint a NEC2 editor card list cell's
  * background with the system theme color of its card's most severe problem
- * @column: the cell's column, whose tree view names the deck section
+ * @column: the cell's column, whose tree view's style names the row colors
  * @renderer: the cell's renderer
- * @model: the card list's store
+ * @model: the card list's store, which names the deck section
  * @iter: the cell's row
- * @_data: unused; the column's tree view and the row name the card
+ * @_data: unused; the store and the row name the card
  *
  * A cell data function of every card list column.  A row no problem names, a
  * row holding only information and a theme naming no such color paint no
@@ -703,7 +713,7 @@ deck_problem_ui_card_row_paint( GtkTreeViewColumn *column,
     gpointer _data )
 {
   GtkWidget *view = gtk_tree_view_column_get_tree_view( column );
-  deck_section_t section = card_list_section( GTK_TREE_VIEW(view) );
+  deck_section_t section = card_list_section( model );
   GtkTreePath *path;
   const char *color;
   GdkRGBA rgba;
@@ -742,27 +752,42 @@ card_lists_redraw( void )
 }
 
 /**
- * card_of_row() - name the card a NEC2 editor card list row holds
- * @section: deck section the row's list holds
- * @model: the list's store
+ * card_of_row() - read the card a NEC2 editor card list row holds
+ * @model: the list's store, which names the card's deck section
  * @iter: the row
  *
- * Return: the card, by section, row and mnemonic; its line stays 0, since the
- * editor's rows carry no line of the loaded deck
+ * Return: the card, by section, row, deck line and mnemonic; a comment row's
+ * card and a row added since the deck was listed hold line 0.  A store no
+ * card list holds gives a card of DECK_SECTION_NONE.
  */
-static deck_card_t
-card_of_row( deck_section_t section, GtkTreeModel *model, GtkTreeIter *iter )
+deck_card_t
+card_of_row( GtkTreeModel *model, GtkTreeIter *iter )
 {
-  deck_card_t card = { .section = section };
-  GtkTreePath *path = gtk_tree_model_get_path( model, iter );
+  deck_card_t card = { .section = card_list_section( model ) };
+  const section_list_t *list;
+  GtkTreePath *path;
   gchar *mnemonic;
 
+  if( card.section == DECK_SECTION_NONE )
+  {
+    BUG( "card row read from a store no NEC2 editor card list holds\n" );
+    return( card );
+  }
+
+  list = &section_lists[card.section];
+  path = gtk_tree_model_get_path( model, iter );
   card.row = gtk_tree_path_get_indices( path )[0];
   gtk_tree_path_free( path );
-  gtk_tree_model_get( model, iter,
-      section_lists[section].name_column, &mnemonic, -1 );
+  gtk_tree_model_get( model, iter, list->name_column, &mnemonic, -1 );
   g_strlcpy( card.mnemonic, mnemonic, sizeof(card.mnemonic) );
   g_free( mnemonic );
+
+  if( list->line_column >= 0 )
+    gtk_tree_model_get( model, iter, list->line_column, &card.line, -1 );
+  else
+  {
+    /* Comment rows hold no deck line, so their cards keep line 0 */
+  }
 
   return( card );
 }
@@ -804,24 +829,17 @@ card_marks_replace( const deck_problems_t *list, deck_card_t card )
 void
 deck_problem_ui_mark_selected( GtkTreeView *view )
 {
-  deck_section_t section = card_list_section( view );
   const card_field_widgets_t *row;
   GtkTreeModel *model;
   GtkTreeIter iter;
   deck_card_t card;
-
-  if( section == DECK_SECTION_NONE )
-  {
-    BUG( "card editor opened from a list holding no deck section\n" );
-    return;
-  }
 
   /* A list selecting no row opened no card editor */
   if( !gtk_tree_selection_get_selected(
         gtk_tree_view_get_selection(view), &model, &iter) )
     return;
 
-  card = card_of_row( section, model, &iter );
+  card = card_of_row( model, &iter );
   row = card_field_row( card.mnemonic );
 
   /* Mark only an open editor showing fields of the card's mnemonic */
@@ -840,8 +858,7 @@ deck_problem_ui_mark_selected( GtkTreeView *view )
  * deck_problem_ui_check_row() - check the fields a card editor writes to a
  * NEC2 editor card list row, and show what the checks found in the editor's
  * fields of the card
- * @section: deck section the row's list holds
- * @model: the list's store
+ * @model: the list's store, which names the row's deck section
  * @iter: the row, whose mnemonic names the card
  * @fields: the fields the editor writes; a check's repair stays in this copy,
  *          so the row keeps the values typed
@@ -852,21 +869,17 @@ deck_problem_ui_mark_selected( GtkTreeView *view )
  * Return: TRUE when no check finds an error, so the row may take the fields
  */
 gboolean
-deck_problem_ui_check_row( deck_section_t section, GtkTreeModel *model,
-    GtkTreeIter *iter, deck_card_fields_t fields )
+deck_problem_ui_check_row( GtkTreeModel *model, GtkTreeIter *iter,
+    deck_card_fields_t fields )
 {
+  deck_card_t card = card_of_row( model, iter );
   deck_problems_t checked = { .items = NULL };
   gboolean accepted;
-  deck_card_t card;
 
-  if( (section <= DECK_SECTION_NONE) || (section >= DECK_SECTION_COUNT) )
-  {
-    BUG( "card row checked in deck section %d, which no card list holds\n",
-        (int)section );
+  /* A row of no card list names no card to check */
+  if( card.section == DECK_SECTION_NONE )
     return( FALSE );
-  }
 
-  card = card_of_row( section, model, iter );
   deck_check_card( &checked, card, &fields );
   card_marks_replace( &checked, card );
   accepted = deck_problems_error_free( &checked );
@@ -1052,7 +1065,7 @@ on_nec2_card_treeview_event_after( GtkWidget *widget, GdkEvent *event,
     gpointer _data )
 {
   GtkTreeView *view = GTK_TREE_VIEW( widget );
-  deck_section_t section = card_list_section( view );
+  deck_section_t section;
   const deck_problem_t *problem;
   GtkTreeModel *model;
   GtkTreeIter iter;
@@ -1062,16 +1075,17 @@ on_nec2_card_treeview_event_after( GtkWidget *widget, GdkEvent *event,
   if( likely(!event_selects_row(event)) )
     return;
 
+  /* An input leaving no card row selected selects no clean row */
+  if( !gtk_tree_selection_get_selected(
+        gtk_tree_view_get_selection(view), &model, &iter) )
+    return;
+
+  section = card_list_section( model );
   if( section == DECK_SECTION_NONE )
   {
     BUG( "card row selected in a list holding no deck section\n" );
     return;
   }
-
-  /* An input leaving no card row selected selects no clean row */
-  if( !gtk_tree_selection_get_selected(
-        gtk_tree_view_get_selection(view), &model, &iter) )
-    return;
 
   path = gtk_tree_model_get_path( model, &iter );
   problem = card_row_most_severe_problem( deck_load_problems(), section,
