@@ -13,6 +13,7 @@ void deck_problem_ui_attach( void );
 void deck_problem_ui_refresh( void );
 void deck_problem_ui_mark_selected( GtkTreeView *view );
 deck_card_t card_of_row( GtkTreeModel *model, GtkTreeIter *iter );
+deck_card_t card_of_selected_row( GtkTreeView *view );
 gboolean deck_problem_ui_check_row( GtkTreeModel *model, GtkTreeIter *iter,
     deck_card_fields_t fields );
 void deck_problem_ui_card_row_paint( GtkTreeViewColumn *column,

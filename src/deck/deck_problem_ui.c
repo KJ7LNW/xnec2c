@@ -793,6 +793,28 @@ card_of_row( GtkTreeModel *model, GtkTreeIter *iter )
 }
 
 /**
+ * card_of_selected_row() - read the card a NEC2 editor card list's selected
+ * row holds
+ * @view: the card list
+ *
+ * Return: the card, as card_of_row() reads it; a list selecting no row gives
+ * a card of DECK_SECTION_NONE.
+ */
+deck_card_t
+card_of_selected_row( GtkTreeView *view )
+{
+  GtkTreeModel *model;
+  GtkTreeIter iter;
+
+  /* A list selecting no row holds no card */
+  if( !gtk_tree_selection_get_selected(
+        gtk_tree_view_get_selection(view), &model, &iter) )
+    return( (deck_card_t){ .section = DECK_SECTION_NONE } );
+
+  return( card_of_row(model, &iter) );
+}
+
+/**
  * card_marks_replace() - replace the marks of the open card editor fields
  * showing a card's fields with the marks of the problems a list names there
  * @list: problem list read
@@ -829,17 +851,13 @@ card_marks_replace( const deck_problems_t *list, deck_card_t card )
 void
 deck_problem_ui_mark_selected( GtkTreeView *view )
 {
+  deck_card_t card = card_of_selected_row( view );
   const card_field_widgets_t *row;
-  GtkTreeModel *model;
-  GtkTreeIter iter;
-  deck_card_t card;
 
   /* A list selecting no row opened no card editor */
-  if( !gtk_tree_selection_get_selected(
-        gtk_tree_view_get_selection(view), &model, &iter) )
+  if( card.section == DECK_SECTION_NONE )
     return;
 
-  card = card_of_row( model, &iter );
   row = card_field_row( card.mnemonic );
 
   /* Mark only an open editor showing fields of the card's mnemonic */
@@ -1064,33 +1082,20 @@ void
 on_nec2_card_treeview_event_after( GtkWidget *widget, GdkEvent *event,
     gpointer _data )
 {
-  GtkTreeView *view = GTK_TREE_VIEW( widget );
-  deck_section_t section;
+  deck_card_t card;
   const deck_problem_t *problem;
-  GtkTreeModel *model;
-  GtkTreeIter iter;
-  GtkTreePath *path;
 
   /* Most events are pointer motion, which selects no row */
   if( likely(!event_selects_row(event)) )
     return;
 
   /* An input leaving no card row selected selects no clean row */
-  if( !gtk_tree_selection_get_selected(
-        gtk_tree_view_get_selection(view), &model, &iter) )
+  card = card_of_selected_row( GTK_TREE_VIEW(widget) );
+  if( card.section == DECK_SECTION_NONE )
     return;
 
-  section = card_list_section( model );
-  if( section == DECK_SECTION_NONE )
-  {
-    BUG( "card row selected in a list holding no deck section\n" );
-    return;
-  }
-
-  path = gtk_tree_model_get_path( model, &iter );
-  problem = card_row_most_severe_problem( deck_load_problems(), section,
-      gtk_tree_path_get_indices(path)[0] );
-  gtk_tree_path_free( path );
+  problem = card_row_most_severe_problem( deck_load_problems(), card.section,
+      card.row );
 
   if( problem == NULL )
     gtk_tree_selection_unselect_all(

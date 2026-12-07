@@ -169,56 +169,50 @@ Delete_Event( gchar *mesg )
   gboolean
 Open_Editor( GtkTreeView *view )
 {
-  GtkTreeSelection *selection;
-  GtkTreeIter iter;
-  GtkTreeModel *model;
-  gchar *card;
+  deck_card_t card = card_of_selected_row( view );
   GtkWidget *button;
 
-  /* Find the selected treeview row */
-  selection = gtk_tree_view_get_selection( view );
-  if( !gtk_tree_selection_get_selected(selection, &model, &iter) )
+  /* A list selecting no row names no card */
+  if( card.section == DECK_SECTION_NONE )
     return( FALSE );
 
-  /* Get the "card" name from first column */
-  gtk_tree_model_get( model, &iter, 0, &card, -1);
-  size_t s = strlen( card ) + 1;
-
   /* Ignore cards from comments */
-  if( (strcmp(card, "CM") == 0) ||
-      (strcmp(card, "CE") == 0) )
+  if( (strcmp(card.mnemonic, "CM") == 0) ||
+      (strcmp(card.mnemonic, "CE") == 0) )
     return( TRUE );
 
   /* SY cards use a dedicated text editor (no glade button) */
-  if( strcmp(card, "SY") == 0 )
+  if( strcmp(card.mnemonic, "SY") == 0 )
   {
     Sy_Card_Editor( EDITOR_EDIT );
-    g_free(card);
     return( TRUE );
   }
 
   /* Some "cards" have common editors */
-  if( strcmp(card, "GC") == 0 )
-    Strlcpy( card, "GW", s );
-  else if( strcmp(card, "SC") == 0 )
-    Strlcpy( card, "SP", s );
-  else if( strcmp(card, "SM") == 0 )
-    Strlcpy( card, "SP", s );
-  else if( strcmp(card, "NH") == 0 )
-    Strlcpy( card, "NE", s );
-  else if( strcmp(card, "GE") == 0 )
+  if( strcmp(card.mnemonic, "GC") == 0 )
+    Strlcpy( card.mnemonic, "GW", sizeof(card.mnemonic) );
+  else if( strcmp(card.mnemonic, "SC") == 0 )
+    Strlcpy( card.mnemonic, "SP", sizeof(card.mnemonic) );
+  else if( strcmp(card.mnemonic, "SM") == 0 )
+    Strlcpy( card.mnemonic, "SP", sizeof(card.mnemonic) );
+  else if( strcmp(card.mnemonic, "NH") == 0 )
+    Strlcpy( card.mnemonic, "NE", sizeof(card.mnemonic) );
+  else if( strcmp(card.mnemonic, "GE") == 0 )
   {
     Gend_Editor( EDITOR_EDIT );
     return( TRUE );
   } /* EN Not editable */
-  else if( strcmp(card, "EN") == 0 )
+  else if( strcmp(card.mnemonic, "EN") == 0 )
     return( TRUE );
+  else
+  {
+    /* Every other card opens the editor its own mnemonic names */
+  }
 
   /* Send a "clicked" signal to the appropriate editor button */
-  card[0] = (gchar)tolower((int)card[0]);
-  card[1] = (gchar)tolower((int)card[1]);
-  button = Builder_Get_Object( nec2_editor_builder, card );
-  g_free(card);
+  card.mnemonic[0] = (gchar)tolower((int)card.mnemonic[0]);
+  card.mnemonic[1] = (gchar)tolower((int)card.mnemonic[1]);
+  button = Builder_Get_Object( nec2_editor_builder, card.mnemonic );
   if( button != NULL )
     g_signal_emit_by_name( button, "clicked" );
   else return( FALSE );
