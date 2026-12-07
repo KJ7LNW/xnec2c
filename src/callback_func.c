@@ -161,16 +161,22 @@ Delete_Event( gchar *mesg )
 
 /*-----------------------------------------------------------------------*/
 
-/* Open_Editor()
+/**
+ * Open_Editor() - open the card editor of a card list's selected row
+ * @view: NEC2 Editor card list holding the selected row
  *
- * Pops up an Editor window on user
- * right-click on a NEC2 Editor treeview
+ * Pops up the card editor the selected row's card names, on a user
+ * right-click on a NEC2 Editor treeview. SY and GE cards open their own
+ * editors; CM, CE and EN cards open nothing.
+ *
+ * Return: FALSE when @view selects no row or its card names no editor
+ * button, a blank or typed name included; TRUE otherwise.
  */
   gboolean
 Open_Editor( GtkTreeView *view )
 {
   deck_card_t card = card_of_selected_row( view );
-  GtkWidget *button;
+  GObject *button;
 
   /* A list selecting no row names no card */
   if( card.section == DECK_SECTION_NONE )
@@ -209,10 +215,12 @@ Open_Editor( GtkTreeView *view )
     /* Every other card opens the editor its own mnemonic names */
   }
 
-  /* Send a "clicked" signal to the appropriate editor button */
+  /* Send a "clicked" signal to the editor button the card names; a
+   * card naming no editor button, a blank or typed name included,
+   * opens nothing */
   card.mnemonic[0] = (gchar)tolower((int)card.mnemonic[0]);
   card.mnemonic[1] = (gchar)tolower((int)card.mnemonic[1]);
-  button = Builder_Get_Object( nec2_editor_builder, card.mnemonic );
+  button = gtk_builder_get_object( nec2_editor_builder, card.mnemonic );
   if( button != NULL )
     g_signal_emit_by_name( button, "clicked" );
   else return( FALSE );
