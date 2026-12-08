@@ -104,6 +104,7 @@ char *deck_card_label( deck_card_t at );
 gboolean deck_card_has_line( deck_card_t at );
 gchar *deck_card_location( const char *deck, deck_card_t at );
 deck_problems_t *deck_load_problems( void );
+deck_problems_t *deck_run_problems( void );
 void deck_problems_clear( deck_problems_t *list );
 int deck_problems_count( const deck_problems_t *list, deck_severity_t severity );
 gboolean deck_problems_error_free( const deck_problems_t *list );

@@ -14,6 +14,9 @@
 /* Problems the current load found */
 static deck_problems_t load_problems;
 
+/* Problems the current model's sweeps raised; the GTK main thread owns it */
+static deck_problems_t run_problems;
+
 /**
  * deck_card_same() - report whether two cards are one card of the load's card
  * table
@@ -242,6 +245,18 @@ deck_problems_t *
 deck_load_problems( void )
 {
   return( &load_problems );
+}
+
+/**
+ * deck_run_problems() - name the problem list of the current model's sweeps
+ *
+ * Return: the list each load and each full sweep start clear, which a faulted
+ * sweep step's error fills on the GTK main thread
+ */
+deck_problems_t *
+deck_run_problems( void )
+{
+  return( &run_problems );
 }
 
 /**

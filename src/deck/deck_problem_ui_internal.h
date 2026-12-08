@@ -49,12 +49,15 @@ typedef struct
   const char *row_color;
 } severity_style_t;
 
+/* Accessor naming one problem list the indicator and the pane show */
+typedef deck_problems_t *(*problem_list_get_t)( void );
+
 extern const severity_style_t severity_styles[DECK_SEVERITY_COUNT];
 extern const section_list_t section_lists[DECK_SECTION_COUNT];
 
 GtkTreeView *problem_pane_view( void );
 problem_keys_t problem_keys_read( GtkTreeModel *model, GtkTreeIter *iter );
-void problem_pane_refresh( const deck_problems_t *list );
+void problem_pane_refresh( const problem_list_get_t lists[] );
 const deck_problem_t *card_row_most_severe_problem(
     const deck_problems_t *list, deck_card_t card );
 void card_lists_redraw( void );

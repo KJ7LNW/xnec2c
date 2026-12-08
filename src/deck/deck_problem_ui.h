@@ -12,6 +12,7 @@
 
 void deck_problem_ui_attach( void );
 void deck_problem_ui_refresh( void );
+void deck_problem_ui_run_clear( void );
 void deck_problem_ui_mark_selected( GtkTreeView *view );
 deck_card_t card_of_row( GtkTreeModel *model, GtkTreeIter *iter );
 deck_card_t card_of_selected_row( GtkTreeView *view );

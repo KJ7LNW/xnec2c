@@ -186,6 +186,9 @@ Open_Input_File( gpointer arg )
   /* Start the load's problem list empty; this load owns it */
   deck_problems_clear( deck_load_problems() );
 
+  /* Drop the run problems of the model this load replaces */
+  deck_problems_clear( deck_run_problems() );
+
   /* Read input file, record failures; a file that fails to open is not
    * parsed, and a deck whose problem list holds an error is rejected */
   ok = deck_text_open( rc_config.input_file ) &&

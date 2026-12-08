@@ -1,10 +1,12 @@
 /*
  * deck_problem_ui.c - the main window's problem indicator, each severity's
- * presentation, and the refresh showing the current load's problems
+ * presentation, and the refresh showing the current load's and its sweeps'
+ * problems
  *
- * The indicator counts the current deck load's errors and warnings, as an
- * IDE's status bar counts a build's diagnostics.  The refresh also lists the
- * problems in the NEC2 editor's pane and repaints its card list rows.
+ * The indicator counts the current deck load's and its sweeps' errors and
+ * warnings, as an IDE's status bar counts a build's and a run's diagnostics.
+ * The refresh also lists the problems in the NEC2 editor's pane and repaints
+ * its card list rows.
  */
 
 #include "deck_problem_ui_internal.h"
@@ -21,27 +23,41 @@ const severity_style_t severity_styles[DECK_SEVERITY_COUNT] =
                      .row_color = "error_color" },
 };
 
+/* Problem lists the indicator counts and the pane shows: the current load's,
+ * then its sweeps' */
+static const problem_list_get_t shown_lists[] =
+{
+  deck_load_problems,
+  deck_run_problems,
+  NULL,
+};
+
 /**
- * problem_count_show() - show a problem list's count of one severity in an
+ * problem_count_show() - show the shown lists' count of one severity in an
  * indicator label
- * @list: problem list counted
  * @severity: severity counted
  * @label_id: builder id of the main window label showing the count
  */
 static void
-problem_count_show( const deck_problems_t *list, deck_severity_t severity,
-    const char *label_id )
+problem_count_show( deck_severity_t severity, const char *label_id )
 {
-  gchar *count = g_strdup_printf( "%d", deck_problems_count(list, severity) );
+  int total = 0;
+  int idx;
+  gchar *count;
 
+  for( idx = 0; shown_lists[idx] != NULL; idx++ )
+    total += deck_problems_count( shown_lists[idx](), severity );
+
+  count = g_strdup_printf( "%d", total );
   gtk_label_set_text( GTK_LABEL(
         Builder_Get_Object(main_window_builder, label_id)), count );
   g_free( count );
 }
 
 /**
- * deck_problem_ui_refresh() - show the current load's problems in the main
- * window's indicator, the NEC2 editor's pane and its card list row colors
+ * deck_problem_ui_refresh() - show the current load's and its sweeps' problems
+ * in the main window's indicator, the NEC2 editor's pane and its card list row
+ * colors
  *
  * The indicator shows from the first load on, so its zero counts report a
  * clean deck.  Open card editors keep their marks, which describe the values
@@ -50,15 +66,13 @@ problem_count_show( const deck_problems_t *list, deck_severity_t severity,
 void
 deck_problem_ui_refresh( void )
 {
-  const deck_problems_t *list = deck_load_problems();
-
-  problem_count_show( list, DECK_ERROR, "main_problem_error_label" );
-  problem_count_show( list, DECK_WARNING, "main_problem_warning_label" );
+  problem_count_show( DECK_ERROR, "main_problem_error_label" );
+  problem_count_show( DECK_WARNING, "main_problem_warning_label" );
   gtk_widget_show( Builder_Get_Object(main_window_builder, "main_problem_button") );
 
   if( nec2_edit_window != NULL )
   {
-    problem_pane_refresh( list );
+    problem_pane_refresh( shown_lists );
     card_lists_redraw();
   }
   else
@@ -66,6 +80,24 @@ deck_problem_ui_refresh( void )
     /* The pane and the card lists exist only in an open NEC2 editor, and
      * opening the editor refreshes the pane and draws the lists */
   }
+}
+
+/**
+ * deck_problem_ui_run_clear() - drop the current model's run problems and show
+ * the problem lists without them
+ *
+ * An empty run list leaves everything shown unchanged, so it refreshes nothing.
+ */
+void
+deck_problem_ui_run_clear( void )
+{
+  deck_problems_t *list = deck_run_problems();
+
+  if( mem_array_count(list->items) == 0 )
+    return;
+
+  deck_problems_clear( list );
+  deck_problem_ui_refresh();
 }
 
 /**

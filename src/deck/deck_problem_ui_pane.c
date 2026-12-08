@@ -193,23 +193,30 @@ problem_pane_row_add( GtkListStore *store, const deck_problem_t *problem )
 }
 
 /**
- * problem_pane_refresh() - list a problem list in the open NEC2 editor's pane
- * @list: problem list the pane shows
+ * problem_pane_refresh() - list problem lists in the open NEC2 editor's pane
+ * @lists: accessors of the problem lists the pane shows, NULL-terminated
  *
- * The pane shows only while @list holds problems.
+ * The pane shows only while @lists hold problems.
  */
 void
-problem_pane_refresh( const deck_problems_t *list )
+problem_pane_refresh( const problem_list_get_t lists[] )
 {
   GtkListStore *store =
     GTK_LIST_STORE( gtk_tree_view_get_model(problem_pane_view()) );
-  int idx;
+  int shown = 0;
+  int list_idx, idx;
 
   gtk_list_store_clear( store );
-  for( idx = 0; idx < mem_array_count(list->items); idx++ )
-    problem_pane_row_add( store, &list->items[idx] );
+  for( list_idx = 0; lists[list_idx] != NULL; list_idx++ )
+  {
+    const deck_problems_t *list = lists[list_idx]();
+
+    for( idx = 0; idx < mem_array_count(list->items); idx++ )
+      problem_pane_row_add( store, &list->items[idx] );
+    shown += mem_array_count( list->items );
+  }
 
   gtk_widget_set_visible(
       Builder_Get_Object(nec2_editor_builder, "nec2_problem_scrolledwindow"),
-      mem_array_count(list->items) > 0 );
+      shown > 0 );
 }

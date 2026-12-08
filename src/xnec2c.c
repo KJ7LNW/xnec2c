@@ -35,6 +35,7 @@
 #include "structure_ui.h"
 #include "window_lifecycle.h"
 #include "args.h"
+#include "deck/deck_problem_ui.h"
 
 #define BATCH_PNG_DEFAULT_PX 800
 
@@ -809,7 +810,15 @@ typedef struct
   struct timespec  t0;           /* Wall-clock start time */
   child_proc_t   **idle_stack;   /* LIFO stack of idle child pointers */
   int              idle_top;     /* Index of top entry; -1 = empty */
+  uint32_t         generation;   /* Model generation this sweep computes */
 } freq_loop_state_t;
+
+/* A faulted sweep step's error on its way to the GTK main thread */
+typedef struct
+{
+  uint32_t generation;            /* model generation the faulted sweep computed */
+  char     text[STOP_MESG_SIZE];  /* the step's first error */
+} freq_step_fault_report_t;
 
 /* Per-sweep state; released by the idle driver or Stop_Frequency_Loop(). */
 static freq_loop_state_t *floop_state = NULL;
@@ -1129,6 +1138,66 @@ freq_loop_validate_result( freq_loop_state_t *state, child_proc_t *child )
   return FALSE;
 }
 
+/**
+ * freq_step_fault_list() - list a faulted sweep step's error as a run problem
+ * @data: the freq_step_fault_report_t freq_step_fault_post() queued; freed here
+ *
+ * Runs on the GTK main thread, which owns every problem list.  The error of a
+ * model a later load replaced names nothing the deck holds now, so it reaches
+ * the log alone.  A batch run has no operator to read the list, so its run
+ * error ends the run.
+ */
+static void
+freq_step_fault_list( gpointer data )
+{
+  freq_step_fault_report_t *report = data;
+
+  if( report->generation != input_load_generation() )
+  {
+    /* Log the error of a replaced model, whose run problems its load dropped */
+    gchar *line = mesg_fold_line( g_strdup(report->text) );
+
+    pr_err( "%s\n", line );
+    g_free( line );
+  }
+  else
+  {
+    deck_problem_add( deck_run_problems(),
+        (deck_card_t){ .section = DECK_SECTION_NONE },
+        DECK_ERROR, DECK_FIELD_NONE, "%s", report->text );
+    deck_problem_ui_refresh();
+
+    if( rc_config.batch_mode != 0 )
+      xnec2c_queue_quit();
+    else
+    {
+      /* An operator reads the listed error */
+    }
+  }
+
+  mem_free( &report );
+}
+
+/**
+ * freq_step_fault_post() - hand a faulted sweep step's error to the GTK main
+ * thread
+ * @state: loop state naming the model generation its sweep computes
+ * @fstep: faulted sweep step
+ *
+ * Copies the error, since the step's fault record is rewritten when the step
+ * computes again.
+ */
+static void
+freq_step_fault_post( const freq_loop_state_t *state, int fstep )
+{
+  freq_step_fault_report_t *report = NULL;
+
+  mem_new( &report );
+  report->generation = state->generation;
+  g_strlcpy( report->text, step_fault[fstep].text, sizeof(report->text) );
+  g_idle_add_once( freq_step_fault_list, report );
+}
+
 /*
  * freq_loop_accept_result - take one collected step result into the sweep
  * @state: loop state; idle_stack updated
@@ -1137,8 +1206,8 @@ freq_loop_validate_result( freq_loop_state_t *state, child_proc_t *child )
  * A raced result returns the child through freq_loop_validate_result and
  * leaves its step for recalculation.  A result whose computation raised an
  * error leaves its step uncomputed, stops the sweep so the dispatch scan
- * never sends the step again, and reports the error through Stop(); every
- * other result marks its step computed.
+ * never sends the step again, and hands the error to the GTK main thread,
+ * which lists it as a run problem; every other result marks its step computed.
  */
 static void
 freq_loop_accept_result( freq_loop_state_t *state, child_proc_t *child )
@@ -1151,7 +1220,7 @@ freq_loop_accept_result( freq_loop_state_t *state, child_proc_t *child )
   if( step_fault[fstep].failed )
   {
     freq_sweep_stop_request();
-    Stop( ERR_STOP, "%s", step_fault[fstep].text );
+    freq_step_fault_post( state, fstep );
   }
   else
     save.fstep[fstep] = 1;
@@ -2260,8 +2329,9 @@ freq_loop_begin( int scan_lo )
   freq_loop_state_t *state = NULL;
 
   mem_new(&state);
-  state->idle_top = -1;
-  state->scan_lo  = scan_lo;
+  state->idle_top   = -1;
+  state->scan_lo    = scan_lo;
+  state->generation = input_load_generation();
   mem_array_alloc(&state->idle_stack, calc_data.num_jobs);
 
   freqplots_update_fscale_extents();
@@ -2441,7 +2511,8 @@ freq_loop_start_internal( int scan_lo )
  * freq_steps_invalidate_all - mark every sweep step for recomputation
  *
  * Emptying the step array is the one event that leaves no result retained,
- * so the sweep state is announced here rather than at each caller.
+ * so the sweep state is announced, and the run problems of the dropped results
+ * cleared, here rather than at each caller.
  *
  * Return: TRUE when the step array is present and carries steps
  */
@@ -2457,6 +2528,7 @@ freq_steps_invalidate_all( void )
   g_rec_mutex_unlock(&freq_data_lock);
 
   freq_sweep_results_clear();
+  deck_problem_ui_run_clear();
 
   return TRUE;
 }
