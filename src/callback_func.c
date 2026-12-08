@@ -37,17 +37,56 @@
 #include "deck/deck_text.h"
 #include "optimizers/opt_session.h"
 
-/* Card editor windows, NULL-terminated; each edits one NEC2 editor row
- * through a list store iterator it stores */
-static GtkWidget **const card_editor_windows[] =
+/* Card editors, ended by a row naming no window; each edits one NEC2 editor
+ * row through a list store iterator it stores. The GE editor opens through
+ * Gend_Editor(), which creates its own window, so its row names no card */
+static const card_editor_t card_editors[] =
 {
-  &wire_editor, &arc_editor, &helix_editor, &patch_editor, &reflect_editor,
-  &scale_editor, &cylinder_editor, &transform_editor, &gend_editor,
-  &excitation_command, &frequency_command, &ground_command, &ground2_command,
-  &loading_command, &network_command, &txline_command, &radiation_command,
-  &nearfield_command, &kernel_command, &intrange_command, &execute_command,
-  &zo_command,
-  NULL
+  { .mnemonic = "GW", .shared = { "GC" }, .window = &wire_editor,
+    .builder = &wire_editor_builder, .create = create_wire_editor, .edit = Wire_Editor },
+  { .mnemonic = "GA", .window = &arc_editor, .builder = &arc_editor_builder,
+    .create = create_arc_editor, .edit = Arc_Editor },
+  { .mnemonic = "GH", .window = &helix_editor, .builder = &helix_editor_builder,
+    .create = create_helix_editor, .edit = Helix_Editor },
+  { .mnemonic = "SP", .shared = { "SC", "SM" }, .window = &patch_editor,
+    .builder = &patch_editor_builder, .create = create_patch_editor, .edit = Patch_Editor },
+  { .mnemonic = "GX", .window = &reflect_editor, .builder = &reflect_editor_builder,
+    .create = create_reflect_editor, .edit = Reflect_Editor },
+  { .mnemonic = "GS", .window = &scale_editor, .builder = &scale_editor_builder,
+    .create = create_scale_editor, .edit = Scale_Editor },
+  { .mnemonic = "GR", .window = &cylinder_editor, .builder = &cylinder_editor_builder,
+    .create = create_cylinder_editor, .edit = Cylinder_Editor },
+  { .mnemonic = "GM", .window = &transform_editor, .builder = &transform_editor_builder,
+    .create = create_transform_editor, .edit = Transform_Editor },
+  { .window = &gend_editor, .builder = &gend_editor_builder, .edit = Gend_Editor },
+  { .mnemonic = "EX", .window = &excitation_command, .builder = &excitation_editor_builder,
+    .create = create_excitation_command, .edit = Excitation_Command },
+  { .mnemonic = "FR", .window = &frequency_command, .builder = &frequency_editor_builder,
+    .create = create_frequency_command, .edit = Frequency_Command },
+  { .mnemonic = "GN", .window = &ground_command, .builder = &ground_editor_builder,
+    .create = create_ground_command, .edit = Ground_Command },
+  { .mnemonic = "GD", .window = &ground2_command, .builder = &ground2_editor_builder,
+    .create = create_ground2_command, .edit = Ground2_Command },
+  { .mnemonic = "LD", .window = &loading_command, .builder = &loading_editor_builder,
+    .create = create_loading_command, .edit = Loading_Command },
+  { .mnemonic = "NT", .window = &network_command, .builder = &network_editor_builder,
+    .create = create_network_command, .edit = Network_Command },
+  { .mnemonic = "TL", .window = &txline_command, .builder = &txline_editor_builder,
+    .create = create_txline_command, .edit = Txline_Command },
+  { .mnemonic = "RP", .window = &radiation_command, .builder = &radiation_editor_builder,
+    .create = create_radiation_command, .edit = Radiation_Command },
+  { .mnemonic = "NE", .shared = { "NH" }, .window = &nearfield_command,
+    .builder = &nearfield_editor_builder, .create = create_nearfield_command,
+    .edit = Nearfield_Command },
+  { .mnemonic = "EK", .window = &kernel_command, .builder = &kernel_editor_builder,
+    .create = create_kernel_command, .edit = Kernel_Command },
+  { .mnemonic = "KH", .window = &intrange_command, .builder = &intrange_editor_builder,
+    .create = create_intrange_command, .edit = Intrange_Command },
+  { .mnemonic = "XQ", .window = &execute_command, .builder = &execute_editor_builder,
+    .create = create_execute_command, .edit = Execute_Command },
+  { .mnemonic = "Z0", .window = &zo_command, .builder = &zo_editor_builder,
+    .create = create_zo_command, .edit = Zo_Command },
+  { .window = NULL }
 };
 
 /* Object data key of a card editor window's glade title */
@@ -162,6 +201,52 @@ Delete_Event( gchar *mesg )
 /*-----------------------------------------------------------------------*/
 
 /**
+ * card_editor_edits() - report whether a card editor edits a card
+ * @editor: the card editor's card_editors[] row
+ * @mnemonic: the card's mnemonic as its row or card button names it
+ *
+ * The editor's own card matches in either letter case, as its card button's
+ * lowercase id names it; a card sharing the editor, eg GC, matches only in
+ * capitals.
+ *
+ * Return: TRUE when @editor edits the card
+ */
+  static gboolean
+card_editor_edits( const card_editor_t *editor, const char *mnemonic )
+{
+  gboolean edits = (editor->mnemonic != NULL) &&
+    (g_ascii_strcasecmp(editor->mnemonic, mnemonic) == 0);
+
+  for( size_t idx = 0; !edits && (editor->shared[idx] != NULL); idx++ )
+    edits = (strcmp(editor->shared[idx], mnemonic) == 0);
+
+  return( edits );
+} /* card_editor_edits() */
+
+/*-----------------------------------------------------------------------*/
+
+/**
+ * card_editor_of() - find the card editor a card opens
+ * @mnemonic: the card's mnemonic as its row or card button names it
+ *
+ * Return: the card editor's card_editors[] row; NULL for a card no card
+ * editor opens on, eg PQ, a blank or typed name, or GE, whose editor opens
+ * through Gend_Editor()
+ */
+  const card_editor_t *
+card_editor_of( const char *mnemonic )
+{
+  const card_editor_t *editor = card_editors;
+
+  while( (editor->window != NULL) && !card_editor_edits(editor, mnemonic) )
+    editor++;
+
+  return( (editor->window != NULL) ? editor : NULL );
+} /* card_editor_of() */
+
+/*-----------------------------------------------------------------------*/
+
+/**
  * Open_Editor() - open the card editor of a card list's selected row
  * @view: NEC2 Editor card list holding the selected row
  *
@@ -169,14 +254,13 @@ Delete_Event( gchar *mesg )
  * right-click on a NEC2 Editor treeview. SY and GE cards open their own
  * editors; CM, CE and EN cards open nothing.
  *
- * Return: FALSE when @view selects no row or its card names no editor
- * button, a blank or typed name included; TRUE otherwise.
+ * Return: FALSE when @view selects no row or its card names no card
+ * editor, a blank or typed name included; TRUE otherwise.
  */
   gboolean
 Open_Editor( GtkTreeView *view )
 {
   deck_card_t card = card_of_selected_row( view );
-  GObject *button;
 
   /* A list selecting no row names no card */
   if( card.section == DECK_SECTION_NONE )
@@ -194,65 +278,51 @@ Open_Editor( GtkTreeView *view )
     return( TRUE );
   }
 
-  /* Some "cards" have common editors */
-  if( strcmp(card.mnemonic, "GC") == 0 )
-    Strlcpy( card.mnemonic, "GW", sizeof(card.mnemonic) );
-  else if( strcmp(card.mnemonic, "SC") == 0 )
-    Strlcpy( card.mnemonic, "SP", sizeof(card.mnemonic) );
-  else if( strcmp(card.mnemonic, "SM") == 0 )
-    Strlcpy( card.mnemonic, "SP", sizeof(card.mnemonic) );
-  else if( strcmp(card.mnemonic, "NH") == 0 )
-    Strlcpy( card.mnemonic, "NE", sizeof(card.mnemonic) );
-  else if( strcmp(card.mnemonic, "GE") == 0 )
+  /* The GE editor creates its own window */
+  if( strcmp(card.mnemonic, "GE") == 0 )
   {
     Gend_Editor( EDITOR_EDIT );
     return( TRUE );
-  } /* EN Not editable */
-  else if( strcmp(card.mnemonic, "EN") == 0 )
-    return( TRUE );
-  else
-  {
-    /* Every other card opens the editor its own mnemonic names */
   }
 
-  /* Send a "clicked" signal to the editor button the card names; a
-   * card naming no editor button, a blank or typed name included,
-   * opens nothing */
-  card.mnemonic[0] = (gchar)tolower((int)card.mnemonic[0]);
-  card.mnemonic[1] = (gchar)tolower((int)card.mnemonic[1]);
-  button = gtk_builder_get_object( nec2_editor_builder, card.mnemonic );
-  if( button != NULL )
-    g_signal_emit_by_name( button, "clicked" );
-  else return( FALSE );
+  /* EN Not editable */
+  if( strcmp(card.mnemonic, "EN") == 0 )
+    return( TRUE );
 
-  return( TRUE );
+  /* Open the card editor the card names; a card naming none, a blank or
+   * typed name included, opens nothing */
+  return( Card_Clicked(card_editor_of(card.mnemonic), EDITOR_EDIT) );
 } /* Open_Editor() */
 
 /*-----------------------------------------------------------------------*/
 
-/* Card_Clicked()
+/**
+ * Card_Clicked() - open a card editor on a card
+ * @editor: the card editor's card_editors[] row, NULL for a card no card
+ *   editor opens on
+ * @action: EDITOR_NEW for a new card, EDITOR_EDIT for the card a card list's
+ *   selected row holds
  *
- * Performs actions needed when a "card" editor is to be opened
+ * An editor already open applies the card it holds first.
+ *
+ * Return: FALSE when @editor is NULL and nothing opens, TRUE otherwise
  */
-  void
-Card_Clicked(
-    GtkWidget **editor,
-    GtkBuilder **editor_builder,
-    GtkWidget *create_fun(GtkBuilder **),
-    void editor_fun(int),
-    int *editor_action )
+  gboolean
+Card_Clicked( const card_editor_t *editor, int action )
 {
+  if( editor == NULL )
+    return( FALSE );
 
-  if( *editor == NULL )
+  if( *editor->window == NULL )
   {
-    *editor = create_fun( editor_builder );
-    gtk_widget_show( *editor );
+    *editor->window = editor->create( editor->builder );
+    gtk_widget_show( *editor->window );
   }
-  else editor_fun( EDITOR_APPLY );
+  else editor->edit( EDITOR_APPLY );
 
-  editor_fun( *editor_action );
-  *editor_action = EDITOR_NEW;
+  editor->edit( action );
 
+  return( TRUE );
 }/* Card_Clicked() */
 
 /*-----------------------------------------------------------------------*/
@@ -514,9 +584,10 @@ card_editor_titles_follow_rows( GtkTreeModel *model, gint first, gint last )
 {
   GtkTreeRowReference *row;
 
-  for( size_t idx = 0; card_editor_windows[idx] != NULL; idx++ )
+  for( const card_editor_t *card_editor = card_editors;
+      card_editor->window != NULL; card_editor++ )
   {
-    GtkWidget *editor = *card_editor_windows[idx];
+    GtkWidget *editor = *card_editor->window;
 
     /* Only an open editor whose title names a row of this card list follows it */
     if( editor == NULL ) continue;
@@ -1307,8 +1378,8 @@ Gtk_Widget_Destroy( GtkWidget **widget )
   void
 card_editors_close( void )
 {
-  for( size_t idx = 0; card_editor_windows[idx] != NULL; idx++ )
-    Gtk_Widget_Destroy( card_editor_windows[idx] );
+  for( const card_editor_t *editor = card_editors; editor->window != NULL; editor++ )
+    Gtk_Widget_Destroy( editor->window );
 
 } /* card_editors_close() */
 

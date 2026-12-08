@@ -62,15 +62,11 @@ typedef struct
   int line_column;
 } section_list_t;
 
-/* Card editor fields showing the card fields of one mnemonic's cards */
+/* Card editor fields showing the card fields of one mnemonic's cards, in the
+ * card editor card_editor_of() names for the mnemonic */
 typedef struct
 {
   const char *mnemonic;
-
-  /* The card editor's window and builder globals, both NULL while the editor
-   * is closed; cards sharing an editor share both */
-  GtkWidget  **window;
-  GtkBuilder **builder;
 
   /* Builder id of the field showing each card field; NULL where the editor
    * shows a card field through no single field, eg a radio button set */
@@ -130,7 +126,7 @@ static const section_list_t section_lists[DECK_SECTION_COUNT] =
  * terminated */
 static const card_field_widgets_t card_field_widgets[] =
 {
-  { .mnemonic = "GW", .window = &wire_editor, .builder = &wire_editor_builder,
+  { .mnemonic = "GW",
     .widget = {
       [DECK_FIELD_I1] = "wire_tagnum_spinbutton",
       [DECK_FIELD_I2] = "wire_numseg_spinbutton",
@@ -143,12 +139,12 @@ static const card_field_widgets_t card_field_widgets[] =
       [DECK_FIELD_F7] = "wire_dia_spinbutton" } },
 
   /* A taper's GC card shows in the wire editor of the GW card it follows */
-  { .mnemonic = "GC", .window = &wire_editor, .builder = &wire_editor_builder,
+  { .mnemonic = "GC",
     .widget = {
       [DECK_FIELD_F1] = "wire_rlen_spinbutton",
       [DECK_FIELD_F2] = "wire_dia1_spinbutton",
       [DECK_FIELD_F3] = "wire_dian_spinbutton" } },
-  { .mnemonic = "GA", .window = &arc_editor, .builder = &arc_editor_builder,
+  { .mnemonic = "GA",
     .widget = {
       [DECK_FIELD_I1] = "arc_tagnum_spinbutton",
       [DECK_FIELD_I2] = "arc_numseg_spinbutton",
@@ -156,7 +152,7 @@ static const card_field_widgets_t card_field_widgets[] =
       [DECK_FIELD_F2] = "arc_end1_spinbutton",
       [DECK_FIELD_F3] = "arc_end2_spinbutton",
       [DECK_FIELD_F4] = "arc_dia_spinbutton" } },
-  { .mnemonic = "GH", .window = &helix_editor, .builder = &helix_editor_builder,
+  { .mnemonic = "GH",
     .widget = {
       [DECK_FIELD_I1] = "helix_tagnum_spinbutton",
       [DECK_FIELD_I2] = "helix_numseg_spinbutton",
@@ -167,8 +163,7 @@ static const card_field_widgets_t card_field_widgets[] =
       [DECK_FIELD_F5] = "helix_radxzhl_spinbutton",
       [DECK_FIELD_F6] = "helix_radyzhl_spinbutton",
       [DECK_FIELD_F7] = "helix_dia_spinbutton" } },
-  { .mnemonic = "EX", .window = &excitation_command,
-    .builder = &excitation_editor_builder,
+  { .mnemonic = "EX",
     .widget = {
       [DECK_FIELD_I2] = "excitation_i2_spinbutton",
       [DECK_FIELD_I3] = "excitation_i3_spinbutton",
@@ -181,16 +176,14 @@ static const card_field_widgets_t card_field_widgets[] =
 
   /* The frequency editor's end field shows the last frequency F2 states or
    * steps to */
-  { .mnemonic = "FR", .window = &frequency_command,
-    .builder = &frequency_editor_builder,
+  { .mnemonic = "FR",
     .widget = {
       [DECK_FIELD_F1] = "frequency_start_spinbutton",
       [DECK_FIELD_F2] = "frequency_end_spinbutton" } },
-  { .mnemonic = "GN", .window = &ground_command, .builder = &ground_editor_builder,
+  { .mnemonic = "GN",
     .widget = {
       [DECK_FIELD_I2] = "ground_nrad_spinbutton" } },
-  { .mnemonic = "RP", .window = &radiation_command,
-    .builder = &radiation_editor_builder,
+  { .mnemonic = "RP",
     .widget = {
       [DECK_FIELD_I2] = "radiation_i2_spinbutton",
       [DECK_FIELD_I3] = "radiation_i3_spinbutton",
@@ -200,7 +193,7 @@ static const card_field_widgets_t card_field_widgets[] =
       [DECK_FIELD_F4] = "radiation_f4_spinbutton",
       [DECK_FIELD_F5] = "radiation_f5_spinbutton",
       [DECK_FIELD_F6] = "radiation_f6_spinbutton" } },
-  { .mnemonic = "LD", .window = &loading_command, .builder = &loading_editor_builder,
+  { .mnemonic = "LD",
     .widget = {
       [DECK_FIELD_I2] = "loading_i2_spinbutton",
       [DECK_FIELD_I3] = "loading_i3_spinbutton",
@@ -208,7 +201,7 @@ static const card_field_widgets_t card_field_widgets[] =
       [DECK_FIELD_F1] = "loading_f1_spinbutton",
       [DECK_FIELD_F2] = "loading_f2_spinbutton",
       [DECK_FIELD_F3] = "loading_f3_spinbutton" } },
-  { .mnemonic = "NT", .window = &network_command, .builder = &network_editor_builder,
+  { .mnemonic = "NT",
     .widget = {
       [DECK_FIELD_I1] = "network_i1_spinbutton",
       [DECK_FIELD_I2] = "network_i2_spinbutton",
@@ -220,7 +213,7 @@ static const card_field_widgets_t card_field_widgets[] =
       [DECK_FIELD_F4] = "network_f4_spinbutton",
       [DECK_FIELD_F5] = "network_f5_spinbutton",
       [DECK_FIELD_F6] = "network_f6_spinbutton" } },
-  { .mnemonic = "TL", .window = &txline_command, .builder = &txline_editor_builder,
+  { .mnemonic = "TL",
     .widget = {
       [DECK_FIELD_I1] = "txline_i1_spinbutton",
       [DECK_FIELD_I2] = "txline_i2_spinbutton",
@@ -480,12 +473,13 @@ field_mark_clear( GtkWidget *field )
 static void
 card_row_marks_clear( const card_field_widgets_t *row )
 {
+  GtkBuilder *builder = *card_editor_of( row->mnemonic )->builder;
   int field;
 
   for( field = 0; field < DECK_FIELD_COUNT; field++ )
   {
     if( row->widget[field] == NULL ) continue;
-    field_mark_clear( Builder_Get_Object(*row->builder, row->widget[field]) );
+    field_mark_clear( Builder_Get_Object(builder, row->widget[field]) );
   }
 }
 
@@ -505,7 +499,8 @@ card_companion_marks_clear( const card_field_widgets_t *row )
 
   for( other = card_field_widgets; other->mnemonic != NULL; other++ )
   {
-    if( (other->window != row->window) || (other == row) ) continue;
+    if( (card_editor_of(other->mnemonic) != card_editor_of(row->mnemonic)) ||
+        (other == row) ) continue;
     card_row_marks_clear( other );
   }
 }
@@ -586,6 +581,7 @@ card_fields_mark( const deck_problems_t *list, deck_card_t card,
     const card_field_widgets_t *row )
 {
   field_problems_t held[DECK_FIELD_COUNT] = { 0 };
+  GtkBuilder *builder = *card_editor_of( row->mnemonic )->builder;
   int idx, field;
 
   for( idx = 0; idx < mem_array_count(list->items); idx++ )
@@ -605,7 +601,7 @@ card_fields_mark( const deck_problems_t *list, deck_card_t card,
   {
     if( held[field].text == NULL ) continue;
 
-    field_mark( Builder_Get_Object(*row->builder, row->widget[field]),
+    field_mark( Builder_Get_Object(builder, row->widget[field]),
         held[field].severity, held[field].text->str );
     g_string_free( held[field].text, TRUE );
   }
@@ -828,8 +824,20 @@ static const card_field_widgets_t *
 card_field_row_shown( const char *mnemonic )
 {
   const card_field_widgets_t *row = card_field_row( mnemonic );
+  const card_editor_t *editor;
 
-  return( ((row != NULL) && (*row->window != NULL)) ? row : NULL );
+  /* A mnemonic no row names has no fields to show */
+  if( row == NULL )
+    return( NULL );
+
+  editor = card_editor_of( row->mnemonic );
+  if( editor == NULL )
+  {
+    BUG( "card field row %s names no card editor\n", row->mnemonic );
+    return( NULL );
+  }
+
+  return( (*editor->window != NULL) ? row : NULL );
 }
 
 /**

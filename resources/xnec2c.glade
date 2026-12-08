@@ -5997,7 +5997,7 @@ When unchecked, Save writes the deck file without reloading the model.</property
                     <property name="can-focus">True</property>
                     <property name="receives-default">False</property>
                     <property name="hexpand">True</property>
-                    <signal name="clicked" handler="on_gw_clicked" swapped="no"/>
+                    <signal name="clicked" handler="on_card_button_clicked" swapped="no"/>
                   </object>
                   <packing>
                     <property name="left-attach">0</property>
@@ -6011,7 +6011,7 @@ When unchecked, Save writes the deck file without reloading the model.</property
                     <property name="can-focus">True</property>
                     <property name="receives-default">False</property>
                     <property name="hexpand">True</property>
-                    <signal name="clicked" handler="on_ga_clicked" swapped="no"/>
+                    <signal name="clicked" handler="on_card_button_clicked" swapped="no"/>
                   </object>
                   <packing>
                     <property name="left-attach">1</property>
@@ -6025,7 +6025,7 @@ When unchecked, Save writes the deck file without reloading the model.</property
                     <property name="can-focus">True</property>
                     <property name="receives-default">False</property>
                     <property name="hexpand">True</property>
-                    <signal name="clicked" handler="on_gh_clicked" swapped="no"/>
+                    <signal name="clicked" handler="on_card_button_clicked" swapped="no"/>
                   </object>
                   <packing>
                     <property name="left-attach">2</property>
@@ -6039,7 +6039,7 @@ When unchecked, Save writes the deck file without reloading the model.</property
                     <property name="can-focus">True</property>
                     <property name="receives-default">False</property>
                     <property name="hexpand">True</property>
-                    <signal name="clicked" handler="on_sp_clicked" swapped="no"/>
+                    <signal name="clicked" handler="on_card_button_clicked" swapped="no"/>
                   </object>
                   <packing>
                     <property name="left-attach">3</property>
@@ -6053,7 +6053,7 @@ When unchecked, Save writes the deck file without reloading the model.</property
                     <property name="can-focus">True</property>
                     <property name="receives-default">False</property>
                     <property name="hexpand">True</property>
-                    <signal name="clicked" handler="on_gr_clicked" swapped="no"/>
+                    <signal name="clicked" handler="on_card_button_clicked" swapped="no"/>
                   </object>
                   <packing>
                     <property name="left-attach">4</property>
@@ -6067,7 +6067,7 @@ When unchecked, Save writes the deck file without reloading the model.</property
                     <property name="can-focus">True</property>
                     <property name="receives-default">False</property>
                     <property name="hexpand">True</property>
-                    <signal name="clicked" handler="on_gm_clicked" swapped="no"/>
+                    <signal name="clicked" handler="on_card_button_clicked" swapped="no"/>
                   </object>
                   <packing>
                     <property name="left-attach">5</property>
@@ -6081,7 +6081,7 @@ When unchecked, Save writes the deck file without reloading the model.</property
                     <property name="can-focus">True</property>
                     <property name="receives-default">False</property>
                     <property name="hexpand">True</property>
-                    <signal name="clicked" handler="on_gx_clicked" swapped="no"/>
+                    <signal name="clicked" handler="on_card_button_clicked" swapped="no"/>
                   </object>
                   <packing>
                     <property name="left-attach">6</property>
@@ -6095,7 +6095,7 @@ When unchecked, Save writes the deck file without reloading the model.</property
                     <property name="can-focus">True</property>
                     <property name="receives-default">False</property>
                     <property name="hexpand">True</property>
-                    <signal name="clicked" handler="on_gs_clicked" swapped="no"/>
+                    <signal name="clicked" handler="on_card_button_clicked" swapped="no"/>
                   </object>
                   <packing>
                     <property name="left-attach">7</property>
@@ -6211,7 +6211,7 @@ When unchecked, Save writes the deck file without reloading the model.</property
                     <property name="can-focus">True</property>
                     <property name="receives-default">False</property>
                     <property name="hexpand">True</property>
-                    <signal name="clicked" handler="on_ex_clicked" swapped="no"/>
+                    <signal name="clicked" handler="on_card_button_clicked" swapped="no"/>
                   </object>
                   <packing>
                     <property name="left-attach">0</property>
@@ -6225,7 +6225,7 @@ When unchecked, Save writes the deck file without reloading the model.</property
                     <property name="can-focus">True</property>
                     <property name="receives-default">False</property>
                     <property name="hexpand">True</property>
-                    <signal name="clicked" handler="on_rp_clicked" swapped="no"/>
+                    <signal name="clicked" handler="on_card_button_clicked" swapped="no"/>
                   </object>
                   <packing>
                     <property name="left-attach">0</property>
@@ -6239,7 +6239,7 @@ When unchecked, Save writes the deck file without reloading the model.</property
                     <property name="can-focus">True</property>
                     <property name="receives-default">False</property>
                     <property name="hexpand">True</property>
-                    <signal name="clicked" handler="on_fr_clicked" swapped="no"/>
+                    <signal name="clicked" handler="on_card_button_clicked" swapped="no"/>
                   </object>
                   <packing>
                     <property name="left-attach">1</property>
@@ -6253,7 +6253,7 @@ When unchecked, Save writes the deck file without reloading the model.</property
                     <property name="can-focus">True</property>
                     <property name="receives-default">False</property>
                     <property name="hexpand">True</property>
-                    <signal name="clicked" handler="on_ne_clicked" swapped="no"/>
+                    <signal name="clicked" handler="on_card_button_clicked" swapped="no"/>
                   </object>
                   <packing>
                     <property name="left-attach">1</property>
@@ -6267,7 +6267,7 @@ When unchecked, Save writes the deck file without reloading the model.</property
                     <property name="can-focus">True</property>
                     <property name="receives-default">False</property>
                     <property name="hexpand">True</property>
-                    <signal name="clicked" handler="on_gn_clicked" swapped="no"/>
+                    <signal name="clicked" handler="on_card_button_clicked" swapped="no"/>
                   </object>
                   <packing>
                     <property name="left-attach">2</property>
@@ -6281,7 +6281,7 @@ When unchecked, Save writes the deck file without reloading the model.</property
                     <property name="can-focus">True</property>
                     <property name="receives-default">False</property>
                     <property name="hexpand">True</property>
-                    <signal name="clicked" handler="on_gd_clicked" swapped="no"/>
+                    <signal name="clicked" handler="on_card_button_clicked" swapped="no"/>
                   </object>
                   <packing>
                     <property name="left-attach">2</property>
@@ -6295,7 +6295,7 @@ When unchecked, Save writes the deck file without reloading the model.</property
                     <property name="can-focus">True</property>
                     <property name="receives-default">False</property>
                     <property name="hexpand">True</property>
-                    <signal name="clicked" handler="on_ld_clicked" swapped="no"/>
+                    <signal name="clicked" handler="on_card_button_clicked" swapped="no"/>
                   </object>
                   <packing>
                     <property name="left-attach">3</property>
@@ -6309,7 +6309,7 @@ When unchecked, Save writes the deck file without reloading the model.</property
                     <property name="can-focus">True</property>
                     <property name="receives-default">False</property>
                     <property name="hexpand">True</property>
-                    <signal name="clicked" handler="on_ek_clicked" swapped="no"/>
+                    <signal name="clicked" handler="on_card_button_clicked" swapped="no"/>
                   </object>
                   <packing>
                     <property name="left-attach">3</property>
@@ -6323,7 +6323,7 @@ When unchecked, Save writes the deck file without reloading the model.</property
                     <property name="can-focus">True</property>
                     <property name="receives-default">False</property>
                     <property name="hexpand">True</property>
-                    <signal name="clicked" handler="on_nt_clicked" swapped="no"/>
+                    <signal name="clicked" handler="on_card_button_clicked" swapped="no"/>
                   </object>
                   <packing>
                     <property name="left-attach">4</property>
@@ -6337,7 +6337,7 @@ When unchecked, Save writes the deck file without reloading the model.</property
                     <property name="can-focus">True</property>
                     <property name="receives-default">False</property>
                     <property name="hexpand">True</property>
-                    <signal name="clicked" handler="on_kh_clicked" swapped="no"/>
+                    <signal name="clicked" handler="on_card_button_clicked" swapped="no"/>
                   </object>
                   <packing>
                     <property name="left-attach">4</property>
@@ -6351,7 +6351,7 @@ When unchecked, Save writes the deck file without reloading the model.</property
                     <property name="can-focus">True</property>
                     <property name="receives-default">False</property>
                     <property name="hexpand">True</property>
-                    <signal name="clicked" handler="on_tl_clicked" swapped="no"/>
+                    <signal name="clicked" handler="on_card_button_clicked" swapped="no"/>
                   </object>
                   <packing>
                     <property name="left-attach">5</property>
@@ -6366,7 +6366,7 @@ When unchecked, Save writes the deck file without reloading the model.</property
                     <property name="can-focus">True</property>
                     <property name="receives-default">False</property>
                     <property name="hexpand">True</property>
-                    <signal name="clicked" handler="on_xq_clicked" swapped="no"/>
+                    <signal name="clicked" handler="on_card_button_clicked" swapped="no"/>
                   </object>
                   <packing>
                     <property name="left-attach">5</property>
@@ -6380,7 +6380,7 @@ When unchecked, Save writes the deck file without reloading the model.</property
                     <property name="can-focus">True</property>
                     <property name="receives-default">False</property>
                     <property name="hexpand">True</property>
-                    <signal name="clicked" handler="on_zo_clicked" swapped="no"/>
+                    <signal name="clicked" handler="on_card_button_clicked" swapped="no"/>
                   </object>
                   <packing>
                     <property name="left-attach">6</property>

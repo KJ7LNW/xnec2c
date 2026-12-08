@@ -24,26 +24,6 @@
 #include "input.h"
 #include "deck/deck_problem_ui.h"
 
-/* Card editor of a command card: the card's mnemonic, the editor's window,
- * NULL while it is closed, and the editor's function */
-typedef struct
-{
-  const char *mnemonic;
-  GtkWidget **window;
-  void (*editor)( int action );
-} command_card_editor_t;
-
-/* Editors of the command cards whose fields can name a tag, ended by a row
- * naming no mnemonic; CP, PQ and PT cards have no card editor */
-static const command_card_editor_t tag_card_editors[] =
-{
-  { .mnemonic = "EX", .window = &excitation_command, .editor = Excitation_Command },
-  { .mnemonic = "LD", .window = &loading_command, .editor = Loading_Command },
-  { .mnemonic = "NT", .window = &network_command, .editor = Network_Command },
-  { .mnemonic = "TL", .window = &txline_command, .editor = Txline_Command },
-  { .mnemonic = NULL }
-};
-
 static gboolean command_row_insert_missing( GtkTreeIter *iter, const gchar *name );
 
 /*------------------------------------------------------------------------*/
@@ -1508,25 +1488,22 @@ command_free_space_grounds_remove( void )
 /*------------------------------------------------------------------------*/
 
 /**
- * command_card_editor_quit() - close the card editor of a command card whose
- * fields can name a tag, discarding its unapplied edits
+ * command_card_editor_quit() - close the card editor of a command card,
+ * discarding its unapplied edits
  * @mnemonic: the card's mnemonic
  *
- * A card holding no card editor closes nothing.
+ * A card holding no card editor, eg CP, PQ or PT, closes nothing.
  */
   static void
 command_card_editor_quit( const gchar *mnemonic )
 {
-  const command_card_editor_t *row;
+  const card_editor_t *editor = card_editor_of( mnemonic );
 
-  for( row = tag_card_editors; row->mnemonic != NULL; row++ )
+  if( editor != NULL )
+    card_editor_quit( *editor->window, editor->edit );
+  else
   {
-    if( g_strcmp0( row->mnemonic, mnemonic ) == 0 )
-      card_editor_quit( *row->window, row->editor );
-    else
-    {
-      /* Another card's editor stays open */
-    }
+    /* The card has no card editor to close */
   }
 
 } /* command_card_editor_quit() */

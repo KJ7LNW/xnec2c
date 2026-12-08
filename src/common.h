@@ -1440,6 +1440,21 @@ typedef enum
   WINDOW_COUNT
 } window_t;
 
+/* Card editor: its own card, whose rows open it in either letter case and
+ * whose lowercase name is its card button's id; the cards sharing it, at most
+ * two, ended by NULL, whose rows open it written in capitals; its window and
+ * builder globals, both NULL while it is closed; its creator; and its
+ * function, taking an editor action */
+typedef struct
+{
+  const char  *mnemonic;
+  const char  *shared[3];
+  GtkWidget  **window;
+  GtkBuilder **builder;
+  GtkWidget *(*create)( GtkBuilder **builder );
+  void       (*edit)( int action );
+} card_editor_t;
+
 /* Function prototypes produced by cproto */
 /* calculations.c */
 void qdsrc(int is, complex double v, complex double *e);
@@ -1461,9 +1476,9 @@ void zint(double sigl, double rolam, complex double *zint);
 gboolean Save_Pixbuf(gpointer save_data);
 gboolean Nec2_Edit_Save(void);
 void Delete_Event(gchar *mesg);
+const card_editor_t *card_editor_of(const char *mnemonic);
 gboolean Open_Editor(GtkTreeView *view);
-void
-Card_Clicked(GtkWidget **editor, GtkBuilder **editor_builder, GtkWidget *create_fun(GtkBuilder **), void editor_fun(int), int *editor_action);
+gboolean Card_Clicked(const card_editor_t *editor, int action);
 void card_open_request_begin(GtkTreeView *view);
 void card_open_request_end(void);
 void card_editor_title_set(GtkWidget *editor, GtkListStore *store, GtkTreeIter *iter);
@@ -1625,27 +1640,7 @@ void on_wire_res_spinbutton_value_changed(GtkSpinButton *spinbutton, gpointer us
 void on_wire_cancel_button_clicked(GtkButton *button, gpointer user_data);
 void on_wire_apply_button_clicked(GtkButton *button, gpointer user_data);
 void on_wire_ok_button_clicked(GtkButton *button, gpointer user_data);
-void on_gw_clicked(GtkButton *button, gpointer user_data);
-void on_ga_clicked(GtkButton *button, gpointer user_data);
-void on_gh_clicked(GtkButton *button, gpointer user_data);
-void on_sp_clicked(GtkButton *button, gpointer user_data);
-void on_gr_clicked(GtkButton *button, gpointer user_data);
-void on_gm_clicked(GtkButton *button, gpointer user_data);
-void on_gx_clicked(GtkButton *button, gpointer user_data);
-void on_gs_clicked(GtkButton *button, gpointer user_data);
-void on_ex_clicked(GtkButton *button, gpointer user_data);
-void on_fr_clicked(GtkButton *button, gpointer user_data);
-void on_gn_clicked(GtkButton *button, gpointer user_data);
-void on_gd_clicked(GtkButton *button, gpointer user_data);
-void on_rp_clicked(GtkButton *button, gpointer user_data);
-void on_ld_clicked(GtkButton *button, gpointer user_data);
-void on_nt_clicked(GtkButton *button, gpointer user_data);
-void on_tl_clicked(GtkButton *button, gpointer user_data);
-void on_ne_clicked(GtkButton *button, gpointer user_data);
-void on_ek_clicked(GtkButton *button, gpointer user_data);
-void on_kh_clicked(GtkButton *button, gpointer user_data);
-void on_zo_clicked(GtkButton *button, gpointer user_data);
-void on_xq_clicked(GtkButton *button, gpointer user_data);
+void on_card_button_clicked(GtkButton *button, gpointer _user_data);
 void on_patch_data_spinbutton_value_changed(GtkSpinButton *spinbutton, gpointer user_data);
 void on_patch_new_button_clicked(GtkButton *button, gpointer user_data);
 void on_patch_cancel_button_clicked(GtkButton *button, gpointer user_data);

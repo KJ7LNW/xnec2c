@@ -47,9 +47,6 @@
 #include "opengl/opengl_msaa.h"
 #endif
 
-/* Action flag for NEC2 "card" editors */
-static int editor_action = EDITOR_NEW;
-
 
 /*-----------------------------------------------------------------------*/
 
@@ -2101,14 +2098,11 @@ on_nec2_cmnt_treeview_button_press_event(
   void
 open_card_editor( GtkTreeView *view )
 {
-  editor_action = EDITOR_EDIT;
-
   /* Hold the opened row while its editor applies the card it holds first;
    * card_open_request_end() releases it */
   card_open_request_begin( view );
   Open_Editor( view );
   card_open_request_end();
-  editor_action = EDITOR_NEW;
   deck_problem_ui_mark_selected( view );
 }
 
@@ -2350,234 +2344,25 @@ on_wire_ok_button_clicked(
 }
 
 
+/**
+ * on_card_button_clicked() - open a card editor on a new card
+ * @button: the NEC2 editor card button pressed, whose id is its card editor's
+ *   own card in lowercase, eg gw
+ * @_user_data: unused; the button's id names the card editor
+ */
   void
-on_gw_clicked(
+on_card_button_clicked(
     GtkButton       *button,
-    gpointer         user_data)
+    gpointer         _user_data)
 {
-  Card_Clicked(
-      &wire_editor, &wire_editor_builder,
-      create_wire_editor, Wire_Editor, &editor_action );
-}
+  const gchar *card = gtk_buildable_get_name( GTK_BUILDABLE(button) );
 
-
-  void
-on_ga_clicked(
-    GtkButton       *button,
-    gpointer         user_data)
-{
-  Card_Clicked(
-      &arc_editor, &arc_editor_builder,
-      create_arc_editor, Arc_Editor, &editor_action );
-}
-
-
-  void
-on_gh_clicked(
-    GtkButton       *button,
-    gpointer         user_data)
-{
-  Card_Clicked(
-      &helix_editor, &helix_editor_builder,
-      create_helix_editor, Helix_Editor, &editor_action );
-}
-
-
-  void
-on_sp_clicked(
-    GtkButton       *button,
-    gpointer         user_data)
-{
-  Card_Clicked(
-      &patch_editor, &patch_editor_builder,
-      create_patch_editor, Patch_Editor, &editor_action );
-}
-
-
-  void
-on_gr_clicked(
-    GtkButton       *button,
-    gpointer         user_data)
-{
-  Card_Clicked(
-      &cylinder_editor, &cylinder_editor_builder,
-      create_cylinder_editor, Cylinder_Editor, &editor_action );
-}
-
-
-  void
-on_gm_clicked(
-    GtkButton       *button,
-    gpointer         user_data)
-{
-  Card_Clicked(
-      &transform_editor, &transform_editor_builder,
-      create_transform_editor, Transform_Editor, &editor_action );
-}
-
-
-  void
-on_gx_clicked(
-    GtkButton       *button,
-    gpointer         user_data)
-{
-  Card_Clicked(
-      &reflect_editor, &reflect_editor_builder,
-      create_reflect_editor, Reflect_Editor, &editor_action );
-}
-
-
-  void
-on_gs_clicked(
-    GtkButton       *button,
-    gpointer         user_data)
-{
-  Card_Clicked(
-      &scale_editor, &scale_editor_builder,
-      create_scale_editor, Scale_Editor, &editor_action );
-}
-
-
-  void
-on_ex_clicked(
-    GtkButton       *button,
-    gpointer         user_data)
-{
-  Card_Clicked(
-      &excitation_command, &excitation_editor_builder,
-      create_excitation_command, Excitation_Command, &editor_action );
-}
-
-
-  void
-on_fr_clicked(
-    GtkButton       *button,
-    gpointer         user_data)
-{
-  Card_Clicked(
-      &frequency_command, &frequency_editor_builder,
-      create_frequency_command, Frequency_Command, &editor_action );
-}
-
-
-  void
-on_gn_clicked(
-    GtkButton       *button,
-    gpointer         user_data)
-{
-  Card_Clicked(
-      &ground_command, &ground_editor_builder,
-      create_ground_command, Ground_Command, &editor_action );
-}
-
-
-  void
-on_gd_clicked(
-    GtkButton       *button,
-    gpointer         user_data)
-{
-  Card_Clicked(
-      &ground2_command, &ground2_editor_builder,
-      create_ground2_command, Ground2_Command, &editor_action );
-}
-
-
-  void
-on_rp_clicked(
-    GtkButton       *button,
-    gpointer         user_data)
-{
-  Card_Clicked(
-      &radiation_command, &radiation_editor_builder,
-      create_radiation_command, Radiation_Command, &editor_action );
-}
-
-
-  void
-on_ld_clicked(
-    GtkButton       *button,
-    gpointer         user_data)
-{
-  Card_Clicked(
-      &loading_command, &loading_editor_builder,
-      create_loading_command, Loading_Command, &editor_action );
-}
-
-
-  void
-on_nt_clicked(
-    GtkButton       *button,
-    gpointer         user_data)
-{
-  Card_Clicked(
-      &network_command, &network_editor_builder,
-      create_network_command, Network_Command, &editor_action );
-}
-
-
-  void
-on_tl_clicked(
-    GtkButton       *button,
-    gpointer         user_data)
-{
-  Card_Clicked(
-      &txline_command, &txline_editor_builder,
-      create_txline_command, Txline_Command, &editor_action );
-}
-
-
-  void
-on_ne_clicked(
-    GtkButton       *button,
-    gpointer         user_data)
-{
-  Card_Clicked(
-      &nearfield_command, &nearfield_editor_builder,
-      create_nearfield_command, Nearfield_Command, &editor_action );
-}
-
-
-  void
-on_ek_clicked(
-    GtkButton       *button,
-    gpointer         user_data)
-{
-  Card_Clicked(
-      &kernel_command, &kernel_editor_builder,
-      create_kernel_command, Kernel_Command, &editor_action );
-}
-
-
-  void
-on_kh_clicked(
-    GtkButton       *button,
-    gpointer         user_data)
-{
-  Card_Clicked(
-      &intrange_command, &intrange_editor_builder,
-      create_intrange_command, Intrange_Command, &editor_action );
-}
-
-
-  void
-on_zo_clicked(
-    GtkButton       *button,
-    gpointer         user_data)
-{
-  Card_Clicked(
-      &zo_command, &zo_editor_builder,
-      create_zo_command, Zo_Command, &editor_action );
-}
-
-
-  void
-on_xq_clicked(
-    GtkButton       *button,
-    gpointer         user_data)
-{
-  Card_Clicked(
-      &execute_command, &execute_editor_builder,
-      create_execute_command, Execute_Command, &editor_action );
+  if( !Card_Clicked(card_editor_of(card), EDITOR_NEW) )
+    BUG( "on_card_button_clicked(): card button %s names no card editor\n", card );
+  else
+  {
+    /* The card editor opened on a new card */
+  }
 }
 
 
