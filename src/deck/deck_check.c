@@ -53,7 +53,7 @@ static deck_card_verdict_t check_frequency_range( deck_problems_t *list,
     deck_card_t at, deck_card_fields_t *card );
 static deck_card_verdict_t check_ground_radials( deck_problems_t *list,
     deck_card_t at, deck_card_fields_t *card );
-static deck_card_verdict_t check_load_tag_steps( deck_problems_t *list,
+static deck_card_verdict_t check_load( deck_problems_t *list,
     deck_card_t at, deck_card_fields_t *card );
 static deck_card_verdict_t check_line_impedance( deck_problems_t *list,
     deck_card_t at, deck_card_fields_t *card );
@@ -73,7 +73,7 @@ static const deck_card_check_t deck_card_checks[] =
   { .mnemonic = "GM", .check = check_move },
   { .mnemonic = "FR", .check = check_frequency_range },
   { .mnemonic = "GN", .check = check_ground_radials },
-  { .mnemonic = "LD", .check = check_load_tag_steps },
+  { .mnemonic = "LD", .check = check_load },
   { .mnemonic = "TL", .check = check_line_impedance },
   { .mnemonic = "RP", .check = check_pattern_request },
   { .mnemonic = NULL }
@@ -451,6 +451,57 @@ check_load_tag_steps( deck_problems_t *list, deck_card_t at, deck_card_fields_t 
   }
 
   return( DECK_CARD_ACCEPT );
+}
+
+/*-----------------------------------------------------------------------*/
+
+/**
+ * check_load_type() - check that an LD card names a load type NEC2 defines
+ * @list: problem list taking the failure
+ * @at: the card checked
+ * @card: the card's fields, I1 its load type: 0 to 5 a load, -1 the reset of
+ *        every earlier load, as load() reads it
+ *
+ * Return: DECK_CARD_SKIP for a load type outside -1 to 5, else DECK_CARD_ACCEPT
+ */
+  static deck_card_verdict_t
+check_load_type( deck_problems_t *list, deck_card_t at, const deck_card_fields_t *card )
+{
+  deck_card_verdict_t verdict;
+
+  if( (card->iv[0] < -1) || (card->iv[0] > 5) )
+  {
+    deck_problem_add( list, at, DECK_ERROR, DECK_FIELD_I1,
+        _("Improper load type chose") );
+    verdict = DECK_CARD_SKIP;
+  }
+  else
+    verdict = DECK_CARD_ACCEPT;
+
+  return( verdict );
+}
+
+/*-----------------------------------------------------------------------*/
+
+/**
+ * check_load() - check an LD card's load type and tag step range
+ * @list: problem list taking the failures
+ * @at: the card checked
+ * @card: the card's fields; check_load_tag_steps() runs a high to low range
+ *        forwards in place
+ *
+ * Both checks run, so a card failing both lists both problems.
+ *
+ * Return: check_load_type()'s verdict; the range check always accepts
+ */
+  static deck_card_verdict_t
+check_load( deck_problems_t *list, deck_card_t at, deck_card_fields_t *card )
+{
+  deck_card_verdict_t verdict = check_load_type( list, at, card );
+
+  check_load_tag_steps( list, at, card );
+
+  return( verdict );
 }
 
 /*-----------------------------------------------------------------------*/

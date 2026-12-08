@@ -1644,8 +1644,9 @@ Read_Commands( void )
             pr_warn("data fault on loading card no %d: itag step1 %d is greater than itag step2 %d\n",
                     zload.nload + 1, itmp3, itmp4);
 
-          /* Load the tag step range as its check runs it forwards; an I4 of 0
-           * ends the range at I3 */
+          /* Skip a card naming a load type NEC2 defines no load for, and load
+           * the tag step range as its check runs it forwards; an I4 of 0 ends
+           * the range at I3 */
           if( deck_check_card( deck_load_problems(), deck_card_current(),
                 &fields ) == DECK_CARD_SKIP )
             continue;
