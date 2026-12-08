@@ -79,6 +79,8 @@ deck_section_after( deck_section_t section, const char *mnemonic )
  * @end: offset Load_Line() leaves after reading the card
  * @section: section the card belongs to
  *
+ * Numbers the card by the card table position its append takes.
+ *
  * Return: the row, its structure element starts unmarked
  */
 static deck_card_row_t
@@ -88,6 +90,7 @@ deck_card_row_init( long end, deck_section_t section )
   {
     .end          = end,
     .card.section = section,
+    .card.number  = mem_array_count( card_rows ) + 1,
     .first        = { [DECK_ELEMENT_SEGMENT] = -1, [DECK_ELEMENT_PATCH] = -1 },
   };
 

@@ -56,6 +56,11 @@ typedef struct
   /* 1-based physical line; 0 for a card a repair inserted */
   int line;
 
+  /* 1-based position in the load's card table, naming the card across edits
+   * that move its editor row; 0 for a card no load listed, eg a row added
+   * since the listing */
+  int number;
+
   char mnemonic[3];
 } deck_card_t;
 
@@ -94,7 +99,7 @@ typedef enum
   DECK_READ_COUNT
 } deck_read_t;
 
-gboolean deck_card_at_row( deck_card_t card, deck_section_t section, int row );
+gboolean deck_card_same( deck_card_t a, deck_card_t b );
 char *deck_card_label( deck_card_t at );
 gboolean deck_card_has_line( deck_card_t at );
 gchar *deck_card_location( const char *deck, deck_card_t at );

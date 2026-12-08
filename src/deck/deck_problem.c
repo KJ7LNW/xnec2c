@@ -15,18 +15,19 @@
 static deck_problems_t load_problems;
 
 /**
- * deck_card_at_row() - report whether a card stands at a row of the NEC2
- * editor's card lists
- * @card: card tested
- * @section: deck section whose card list holds the row
- * @row: 0-based row
+ * deck_card_same() - report whether two cards are one card of the load's card
+ * table
+ * @a: card
+ * @b: card
  *
- * Return: TRUE when @card names @row of @section's card list
+ * A card's table position names it across edits moving its NEC2 editor row.
+ *
+ * Return: TRUE when @a and @b share their section and card table position
  */
 gboolean
-deck_card_at_row( deck_card_t card, deck_section_t section, int row )
+deck_card_same( deck_card_t a, deck_card_t b )
 {
-  return( (card.section == section) && (card.row == row) );
+  return( (a.section == b.section) && (a.number == b.number) );
 }
 
 /**
@@ -40,7 +41,7 @@ static gboolean
 deck_problem_equal( const deck_problem_t *a, const deck_problem_t *b )
 {
   return( (a->severity == b->severity) &&
-      deck_card_at_row(a->card, b->card.section, b->card.row) &&
+      deck_card_same(a->card, b->card) &&
       (a->card.line == b->card.line) &&
       (strcmp(a->card.mnemonic, b->card.mnemonic) == 0) &&
       (a->field == b->field) &&

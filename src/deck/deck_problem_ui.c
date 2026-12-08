@@ -18,7 +18,8 @@
 #include "../editors.h"
 
 /* Columns of the problem pane's store: the texts a row shows, then the
- * severity, section and row its order and activation read */
+ * severity, section and row its order reads and the card table position its
+ * reveal finds the card's row by */
 typedef enum
 {
   PROBLEM_COLUMN_ICON,
@@ -28,6 +29,7 @@ typedef enum
   PROBLEM_COLUMN_SEVERITY,
   PROBLEM_COLUMN_SECTION,
   PROBLEM_COLUMN_ROW,
+  PROBLEM_COLUMN_NUMBER,
   PROBLEM_COLUMN_COUNT
 } problem_column_t;
 
@@ -44,6 +46,7 @@ typedef struct
   deck_severity_t severity;
   deck_section_t  section;
   int             row;
+  int             number;
 } problem_keys_t;
 
 /* NEC2 editor card list holding one deck section's rows */
@@ -60,6 +63,9 @@ typedef struct
   /* Store column holding each row's deck line; negative for a list whose rows
    * hold no deck line */
   int line_column;
+
+  /* Store column holding each row's card table position */
+  int card_column;
 } section_list_t;
 
 /* Card editor fields showing the card fields of one mnemonic's cards, in the
@@ -115,11 +121,14 @@ static const problem_text_column_t problem_text_columns[] =
 static const section_list_t section_lists[DECK_SECTION_COUNT] =
 {
   [DECK_SECTION_COMMENT]  = { .view = &cmnt_treeview, .store = &cmnt_store,
-                              .name_column = CMNT_COL_NAME, .line_column = -1 },
+                              .name_column = CMNT_COL_NAME, .line_column = -1,
+                              .card_column = CMNT_COL_CARD },
   [DECK_SECTION_GEOMETRY] = { .view = &geom_treeview, .store = &geom_store,
-                              .name_column = GEOM_COL_NAME, .line_column = GEOM_COL_LINE },
+                              .name_column = GEOM_COL_NAME, .line_column = GEOM_COL_LINE,
+                              .card_column = GEOM_COL_CARD },
   [DECK_SECTION_COMMAND]  = { .view = &cmnd_treeview, .store = &cmnd_store,
-                              .name_column = CMND_COL_NAME, .line_column = CMND_COL_LINE },
+                              .name_column = CMND_COL_NAME, .line_column = CMND_COL_LINE,
+                              .card_column = CMND_COL_CARD },
 };
 
 /* Fields each card editor shows its cards' fields in, NULL-mnemonic
@@ -238,6 +247,7 @@ static GType problem_column_types[PROBLEM_COLUMN_COUNT] =
   [PROBLEM_COLUMN_SEVERITY] = G_TYPE_INT,
   [PROBLEM_COLUMN_SECTION]  = G_TYPE_INT,
   [PROBLEM_COLUMN_ROW]      = G_TYPE_INT,
+  [PROBLEM_COLUMN_NUMBER]   = G_TYPE_INT,
 };
 
 /**
@@ -262,18 +272,20 @@ problem_pane_view( void )
 static problem_keys_t
 problem_keys_read( GtkTreeModel *model, GtkTreeIter *iter )
 {
-  gint severity, section, row;
+  gint severity, section, row, number;
 
   gtk_tree_model_get( model, iter,
       PROBLEM_COLUMN_SEVERITY, &severity,
       PROBLEM_COLUMN_SECTION,  &section,
       PROBLEM_COLUMN_ROW,      &row,
+      PROBLEM_COLUMN_NUMBER,   &number,
       -1 );
 
   return( (problem_keys_t){
       .severity = (deck_severity_t)severity,
       .section  = (deck_section_t)section,
-      .row      = row } );
+      .row      = row,
+      .number   = number } );
 }
 
 /**
@@ -369,6 +381,7 @@ problem_pane_row_add( GtkListStore *store, const deck_problem_t *problem )
       PROBLEM_COLUMN_SEVERITY, problem->severity,
       PROBLEM_COLUMN_SECTION,  problem->card.section,
       PROBLEM_COLUMN_ROW,      problem->card.row,
+      PROBLEM_COLUMN_NUMBER,   problem->card.number,
       -1 );
 
   g_free( line );
@@ -572,7 +585,7 @@ field_mark( GtkWidget *field, deck_severity_t severity, const char *text )
  * card_fields_mark() - mark each field of a card's editor that a listed
  * problem names
  * @list: problem list read
- * @card: the card, by section and row
+ * @card: the card, by section and card table position
  * @row: the card_field_widgets[] row of the card's mnemonic, whose editor is
  *       open
  */
@@ -589,7 +602,7 @@ card_fields_mark( const deck_problems_t *list, deck_card_t card,
     const deck_problem_t *problem = &list->items[idx];
 
     /* Gather only the problems naming a field the card's editor shows */
-    if( !deck_card_at_row(problem->card, card.section, card.row) ||
+    if( !deck_card_same(problem->card, card) ||
         (problem->field == DECK_FIELD_NONE) ||
         (row->widget[problem->field] == NULL) )
       continue;
@@ -629,18 +642,16 @@ card_list_section( GtkTreeModel *model )
 }
 
 /**
- * card_row_most_severe_problem() - find the most severe problem naming a card
- * list row
+ * card_row_most_severe_problem() - find the most severe problem naming the
+ * card of a card list row
  * @list: problem list read
- * @section: the row's deck section
- * @row: 0-based row
+ * @card: the row's card
  *
- * Return: the first of the row's most severe problems, NULL for a row no
+ * Return: the first of the card's most severe problems, NULL for a card no
  * problem names
  */
 static const deck_problem_t *
-card_row_most_severe_problem( const deck_problems_t *list,
-    deck_section_t section, int row )
+card_row_most_severe_problem( const deck_problems_t *list, deck_card_t card )
 {
   const deck_problem_t *found = NULL;
   int idx;
@@ -649,7 +660,7 @@ card_row_most_severe_problem( const deck_problems_t *list,
   {
     const deck_problem_t *problem = &list->items[idx];
 
-    if( !deck_card_at_row(problem->card, section, row) )
+    if( !deck_card_same(problem->card, card) )
       continue;
 
     /* Keep the most severe problem */
@@ -669,17 +680,15 @@ card_row_most_severe_problem( const deck_problems_t *list,
 /**
  * card_row_color() - name the system theme color painting a card list row
  * @list: problem list read
- * @section: the row's deck section
- * @row: 0-based row
+ * @card: the row's card
  *
- * Return: the color name of the row's most severe problem, NULL for a row no
+ * Return: the color name of the card's most severe problem, NULL for a card no
  * problem names or whose most severe problem paints no row
  */
 static const char *
-card_row_color( const deck_problems_t *list, deck_section_t section, int row )
+card_row_color( const deck_problems_t *list, deck_card_t card )
 {
-  const deck_problem_t *problem =
-    card_row_most_severe_problem( list, section, row );
+  const deck_problem_t *problem = card_row_most_severe_problem( list, card );
   const char *color = NULL;
 
   if( problem != NULL )
@@ -711,21 +720,15 @@ deck_problem_ui_card_row_paint( GtkTreeViewColumn *column,
     gpointer _data )
 {
   GtkWidget *view = gtk_tree_view_column_get_tree_view( column );
-  deck_section_t section = card_list_section( model );
-  GtkTreePath *path;
+  deck_card_t card = card_of_row( model, iter );
   const char *color;
   GdkRGBA rgba;
 
-  if( section == DECK_SECTION_NONE )
-  {
-    BUG( "card row painted in a list holding no deck section\n" );
+  /* card_of_row() reported the store no card list holds */
+  if( card.section == DECK_SECTION_NONE )
     return;
-  }
 
-  path = gtk_tree_model_get_path( model, iter );
-  color = card_row_color( deck_load_problems(), section,
-      gtk_tree_path_get_indices(path)[0] );
-  gtk_tree_path_free( path );
+  color = card_row_color( deck_load_problems(), card );
 
   /* Paint the color the theme names, else clear the background a renderer
    * reused across rows carries from the row it drew before */
@@ -754,8 +757,9 @@ card_lists_redraw( void )
  * @model: the list's store, which names the card's deck section
  * @iter: the row
  *
- * Return: the card, by section, row, deck line and mnemonic; a comment row's
- * card and a row added since the deck was listed hold line 0.  A store no
+ * Return: the card, by section, row, deck line, card table position and
+ * mnemonic; a comment row's card and a row added since the deck was listed
+ * hold line 0, and an added row holds position 0.  A store no
  * card list holds gives a card of DECK_SECTION_NONE.
  */
 deck_card_t
@@ -776,7 +780,8 @@ card_of_row( GtkTreeModel *model, GtkTreeIter *iter )
   path = gtk_tree_model_get_path( model, iter );
   card.row = gtk_tree_path_get_indices( path )[0];
   gtk_tree_path_free( path );
-  gtk_tree_model_get( model, iter, list->name_column, &mnemonic, -1 );
+  gtk_tree_model_get( model, iter, list->name_column, &mnemonic,
+      list->card_column, &card.number, -1 );
   g_strlcpy( card.mnemonic, mnemonic, sizeof(card.mnemonic) );
   g_free( mnemonic );
 
@@ -1010,34 +1015,39 @@ event_selects_row( const GdkEvent *event )
 /**
  * problem_card_reveal() - select a card's row, put its card list's cursor on
  * it and scroll it into view
- * @view: NEC2 editor card list holding the row
- * @row: 0-based row
+ * @view: NEC2 editor card list holding the card
+ * @number: the card's card table position
  *
- * Return: TRUE when the card list holds the row, FALSE otherwise
+ * Return: TRUE when the card list holds a row listing the card, FALSE
+ * otherwise
  */
 static gboolean
-problem_card_reveal( GtkTreeView *view, int row )
+problem_card_reveal( GtkTreeView *view, int number )
 {
-  GtkTreePath *path = gtk_tree_path_new_from_indices( row, -1 );
+  GtkTreeModel *model = gtk_tree_view_get_model( view );
   GtkTreeIter iter;
-  gboolean held =
-    gtk_tree_model_get_iter( gtk_tree_view_get_model(view), &iter, path );
+  gboolean held = gtk_tree_model_get_iter_first( model, &iter );
 
-  /* Reveal only a row the card list still holds, since removing rows after
-   * the load leaves a problem naming a row the list lacks; the cursor lets
-   * the arrow keys move on from the revealed row */
+  /* Find the row listing the card, which edits since the load can have moved
+   * or removed */
+  while( held && (card_of_row(model, &iter).number != number) )
+    held = gtk_tree_model_iter_next( model, &iter );
+
+  /* Reveal only a row the card list still holds; the cursor lets the arrow
+   * keys move on from the revealed row */
   if( held )
   {
+    GtkTreePath *path = gtk_tree_model_get_path( model, &iter );
+
     gtk_tree_view_set_cursor( view, path, NULL, FALSE );
     gtk_tree_view_scroll_to_cell( view, path, NULL, FALSE, 0.0f, 0.0f );
+    gtk_tree_path_free( path );
     selected_treeview = view;
   }
   else
   {
     /* The next load lists the deck's rows again and refreshes the pane */
   }
-
-  gtk_tree_path_free( path );
 
   return( held );
 }
@@ -1058,7 +1068,7 @@ problem_row_reveal( GtkTreeModel *model, GtkTreeIter *iter )
 
   /* Reveal the card's row, unless the problem names no card */
   if( (keys.section != DECK_SECTION_NONE) &&
-      problem_card_reveal(*section_lists[keys.section].view, keys.row) )
+      problem_card_reveal(*section_lists[keys.section].view, keys.number) )
     revealed = *section_lists[keys.section].view;
   else
   {
@@ -1126,8 +1136,7 @@ on_nec2_card_treeview_event_after( GtkWidget *widget, GdkEvent *event,
   if( card.section == DECK_SECTION_NONE )
     return;
 
-  problem = card_row_most_severe_problem( deck_load_problems(), card.section,
-      card.row );
+  problem = card_row_most_severe_problem( deck_load_problems(), card );
 
   if( problem == NULL )
     gtk_tree_selection_unselect_all(

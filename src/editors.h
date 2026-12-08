@@ -94,8 +94,16 @@ enum CARDS
 {
   CMNT_COL_NAME = 0,
   CMNT_COL_COMMENT,
+
+  /* Card table position of the card listed (int, not displayed); 0 for a row
+   * added since the listing */
+  CMNT_COL_CARD,
+
   CMNT_NUM_COLS
 };
+
+/* Number of visible (display) comment columns: those ahead of the hidden ones */
+#define CMNT_NUM_VIS_COLS CMNT_COL_CARD
 
 /* Editor spinbuttons corresponding to int list columns */
 enum SPIN_COL_I
@@ -150,6 +158,10 @@ enum GEOM_CARD
    * added since the listing */
   GEOM_COL_LINE,
 
+  /* Card table position of the card listed (int, not displayed); 0 for a row
+   * added since the listing */
+  GEOM_COL_CARD,
+
   GEOM_NUM_COLS
 };
 
@@ -192,6 +204,10 @@ enum CMND_CARD
   /* Deck line the card was listed from (int, not displayed); 0 for a row
    * added since the listing */
   CMND_COL_LINE,
+
+  /* Card table position of the card listed (int, not displayed); 0 for a row
+   * added since the listing */
+  CMND_COL_CARD,
 
   CMND_NUM_COLS
 };

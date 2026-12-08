@@ -293,7 +293,7 @@ Insert_Expr_Columns(
 Create_List_Stores( void )
 {
   /* Comments column names */
-  char *cmnt_col_name[CMNT_NUM_COLS] =
+  char *cmnt_col_name[CMNT_NUM_VIS_COLS] =
   { _("Card"), _("Comments") };
 
   /* Geometry visible column names — shadow columns are data-only, not displayed */
@@ -310,11 +310,11 @@ Create_List_Stores( void )
 
   /* Create comments list store */
   cmnt_store = gtk_list_store_new(
-      CMNT_NUM_COLS, G_TYPE_STRING, G_TYPE_STRING );
+      CMNT_NUM_COLS, G_TYPE_STRING, G_TYPE_STRING, G_TYPE_INT );
 
   /* Create geometry data list store
    * Visible: Name(str), I1-I2(int), F1-F7(double)
-   * Shadow:  EI1-EI2(str), EF1-EF7(str), RAW(str), LINE(int) */
+   * Shadow:  EI1-EI2(str), EF1-EF7(str), RAW(str), LINE(int), CARD(int) */
   geom_store = gtk_list_store_new(
       GEOM_NUM_COLS, G_TYPE_STRING,
       G_TYPE_INT, G_TYPE_INT,
@@ -328,11 +328,11 @@ Create_List_Stores( void )
       G_TYPE_STRING, G_TYPE_STRING,
       G_TYPE_STRING,
       G_TYPE_STRING,
-      G_TYPE_INT );
+      G_TYPE_INT, G_TYPE_INT );
 
   /* Create control commands data list store
    * Visible: Name(str), I1-I4(int), F1-F6(double)
-   * Shadow:  EI1-EI4(str), EF1-EF6(str), RAW(str), LINE(int) */
+   * Shadow:  EI1-EI4(str), EF1-EF6(str), RAW(str), LINE(int), CARD(int) */
   cmnd_store = gtk_list_store_new(
       CMND_NUM_COLS, G_TYPE_STRING,
       G_TYPE_INT, G_TYPE_INT,
@@ -346,11 +346,11 @@ Create_List_Stores( void )
       G_TYPE_STRING, G_TYPE_STRING,
       G_TYPE_STRING, G_TYPE_STRING,
       G_TYPE_STRING,
-      G_TYPE_INT );
+      G_TYPE_INT, G_TYPE_INT );
 
-  /* Insert comment columns (plain text binding; no shadow columns) */
+  /* Insert visible comment columns (plain text binding; no shadow columns) */
   Insert_Columns(
-      cmnt_treeview, cmnt_store, CMNT_NUM_COLS, cmnt_col_name );
+      cmnt_treeview, cmnt_store, CMNT_NUM_VIS_COLS, cmnt_col_name );
 
   /* Insert visible geometry columns with expression-aware cell-data renderer */
   Insert_Expr_Columns(
@@ -616,13 +616,15 @@ List_Comments( void )
     ain[0] = g_ascii_toupper( ain[0] );
     ain[1] = g_ascii_toupper( ain[1] );
 
-    /* Append a comment row and fill in text if opening call */
+    /* Append a comment row and fill in text and card table position if
+     * opening call */
     if( !ret ) gtk_list_store_append( cmnt_store, &iter );
     gtk_list_store_set(
         cmnt_store, &iter,
         CMNT_COL_NAME, ain,
         CMNT_COL_COMMENT,
-        &line_buf[3], -1 );
+        &line_buf[3],
+        CMNT_COL_CARD, deck_card_current().number, -1 );
 
     /* Get new row if available */
     ret = gtk_tree_model_iter_next(
@@ -711,9 +713,11 @@ List_Geometry( void )
     gtk_list_store_set(geom_store, &iter,
         GEOM_COL_RAW, raw_text != NULL ? raw_text : "", -1);
 
-    /* Store the deck line the card was read from */
+    /* Store the deck line and card table position of the card read */
+    deck_card_t listed = deck_card_current();
     gtk_list_store_set( geom_store, &iter,
-        GEOM_COL_LINE, deck_card_current().line, -1 );
+        GEOM_COL_LINE, listed.line,
+        GEOM_COL_CARD, listed.number, -1 );
 
     /* Get new row if available */
     ret = gtk_tree_model_iter_next(
@@ -798,9 +802,11 @@ List_Commands( void )
     gtk_list_store_set(cmnd_store, &iter,
         CMND_COL_RAW, raw_text != NULL ? raw_text : "", -1);
 
-    /* Store the deck line the card was read from */
+    /* Store the deck line and card table position of the card read */
+    deck_card_t listed = deck_card_current();
     gtk_list_store_set( cmnd_store, &iter,
-        CMND_COL_LINE, deck_card_current().line, -1 );
+        CMND_COL_LINE, listed.line,
+        CMND_COL_CARD, listed.number, -1 );
 
     /* Get new row if available */
     ret = gtk_tree_model_iter_next(
@@ -1030,7 +1036,7 @@ Save_Treeview_Data( GtkTreeView *tree_view, int ncols, FILE *nec2_fp )
 
     for( idx = 1; idx < ncols; idx++ )
     {
-      if( ncols == CMNT_NUM_COLS )
+      if( ncols == CMNT_NUM_VIS_COLS )
       {
         gtk_tree_model_get( list_store, &iter, idx, &str_data, -1 );
         fprintf( nec2_fp, "%s", str_data );
@@ -1129,7 +1135,7 @@ Save_Nec2_Input_File( GtkWidget *treeview_window, char *nec2_file )
   locale_t prior_locale = numeric_locale_enter(FILE_NUMERIC_LOCALE);
 
   /* Save comments to file */
-  Save_Treeview_Data( cmnt_treeview, CMNT_NUM_COLS, nec2_fp );
+  Save_Treeview_Data( cmnt_treeview, CMNT_NUM_VIS_COLS, nec2_fp );
 
   /* Save geometry to file */
   Save_Treeview_Data( geom_treeview, GEOM_NUM_VIS_COLS, nec2_fp );
