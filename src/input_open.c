@@ -219,7 +219,8 @@ Open_Input_File( gpointer arg )
     /* A batch run has no operator to read the problems or dismiss the
      * editor, so its failed load ends the run; an interactive session
      * opens the editor on the rejected deck, or relists an open editor's
-     * rows in place so its selection and card editors survive. */
+     * rows in place so its selection and card editors survive; a deck
+     * that failed to open leaves the editor holding no row. */
     if( rc_config.batch_mode != 0 )
       xnec2c_queue_quit();
     else if( nec2_edit_window == NULL )

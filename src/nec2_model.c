@@ -861,18 +861,24 @@ Nec2_Input_File_Treeview( int action )
 
   } /* switch( action ) */
 
-  /* Rewind NEC2 input file; batch and fork paths close and null the handle */
-  if( input_fp != NULL )
+  /* A deck that failed to open holds no card to list, and Open_File()
+   * reported the failure, so the editor holds no row */
+  if( input_fp == NULL )
+    editor_stores_clear();
+  else
+  {
+    /* Rewind NEC2 input file */
     rewind( input_fp );
 
-  /*** List Comment cards ***/
-  List_Comments();
+    /*** List Comment cards ***/
+    List_Comments();
 
-  /*** List Geometry cards ***/
-  List_Geometry();
+    /*** List Geometry cards ***/
+    List_Geometry();
 
-  /*** Read Command cards ***/
-  List_Commands();
+    /*** Read Command cards ***/
+    List_Commands();
+  }
 
   return;
 } /* Nec2_Input_File_Treeview() */
