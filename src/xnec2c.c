@@ -36,6 +36,7 @@
 #include "window_lifecycle.h"
 #include "args.h"
 #include "deck/deck_problem_ui.h"
+#include "deck/deck_text.h"
 
 #define BATCH_PNG_DEFAULT_PX 800
 
@@ -686,16 +687,18 @@ freq_step_computing( void )
 
 /**
  * freq_step_fault_record() - void the computing step's result with an error
+ * @subject: structure part the error names
+ * @index: 0-based segment a FAULT_SUBJECT_SEGMENT error names
  * @mesg: error the step's computation raised
  *
- * Keeps the step's first error, which the sweep reports once it collects the
- * step; the step's result is void from that error on.
+ * Keeps the step's first error and the part it names, which the sweep reports
+ * once it collects the step; the step's result is void from that error on.
  *
  * Return: TRUE when @mesg became the step's recorded error, FALSE when the
  * step already holds one
  */
   gboolean
-freq_step_fault_record( const char *mesg )
+freq_step_fault_record( fault_subject_t subject, int index, const char *mesg )
 {
   freq_step_fault_t *fault = &step_fault[step_fault_slot];
 
@@ -704,6 +707,8 @@ freq_step_fault_record( const char *mesg )
     return( FALSE );
 
   fault->failed = TRUE;
+  fault->subject = subject;
+  fault->index = index;
   g_strlcpy( fault->text, mesg, sizeof(fault->text) );
   return( TRUE );
 }
@@ -816,8 +821,8 @@ typedef struct
 /* A faulted sweep step's error on its way to the GTK main thread */
 typedef struct
 {
-  uint32_t generation;            /* model generation the faulted sweep computed */
-  char     text[STOP_MESG_SIZE];  /* the step's first error */
+  uint32_t          generation;  /* model generation the faulted sweep computed */
+  freq_step_fault_t fault;       /* the step's fault record */
 } freq_step_fault_report_t;
 
 /* Per-sweep state; released by the idle driver or Stop_Frequency_Loop(). */
@@ -1142,10 +1147,11 @@ freq_loop_validate_result( freq_loop_state_t *state, child_proc_t *child )
  * freq_step_fault_list() - list a faulted sweep step's error as a run problem
  * @data: the freq_step_fault_report_t freq_step_fault_post() queued; freed here
  *
- * Runs on the GTK main thread, which owns every problem list.  The error of a
- * model a later load replaced names nothing the deck holds now, so it reaches
- * the log alone.  A batch run has no operator to read the list, so its run
- * error ends the run.
+ * Runs on the GTK main thread, which owns every problem list.  The error lists
+ * at the card holding the structure part it names, which the card table of
+ * the current model's load resolves.  The error of a model a later load
+ * replaced names nothing the deck holds now, so it reaches the log alone.  A
+ * batch run has no operator to read the list, so its run error ends the run.
  */
 static void
 freq_step_fault_list( gpointer data )
@@ -1155,7 +1161,7 @@ freq_step_fault_list( gpointer data )
   if( report->generation != input_load_generation() )
   {
     /* Log the error of a replaced model, whose run problems its load dropped */
-    gchar *line = mesg_fold_line( g_strdup(report->text) );
+    gchar *line = mesg_fold_line( g_strdup(report->fault.text) );
 
     pr_err( "%s\n", line );
     g_free( line );
@@ -1163,8 +1169,8 @@ freq_step_fault_list( gpointer data )
   else
   {
     deck_problem_add( deck_run_problems(),
-        (deck_card_t){ .section = DECK_SECTION_NONE },
-        DECK_ERROR, DECK_FIELD_NONE, "%s", report->text );
+        deck_card_of_fault( report->fault.subject, report->fault.index ),
+        DECK_ERROR, DECK_FIELD_NONE, "%s", report->fault.text );
     deck_problem_ui_refresh();
 
     if( rc_config.batch_mode != 0 )
@@ -1184,8 +1190,8 @@ freq_step_fault_list( gpointer data )
  * @state: loop state naming the model generation its sweep computes
  * @fstep: faulted sweep step
  *
- * Copies the error, since the step's fault record is rewritten when the step
- * computes again.
+ * Copies the step's fault record, which is rewritten when the step computes
+ * again.
  */
 static void
 freq_step_fault_post( const freq_loop_state_t *state, int fstep )
@@ -1194,7 +1200,7 @@ freq_step_fault_post( const freq_loop_state_t *state, int fstep )
 
   mem_new( &report );
   report->generation = state->generation;
-  g_strlcpy( report->text, step_fault[fstep].text, sizeof(report->text) );
+  report->fault = step_fault[fstep];
   g_idle_add_once( freq_step_fault_list, report );
 }
 

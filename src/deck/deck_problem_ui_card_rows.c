@@ -48,33 +48,38 @@ card_list_section( GtkTreeModel *model )
 /**
  * card_row_most_severe_problem() - find the most severe problem naming the
  * card of a card list row
- * @list: problem list read
+ * @lists: NULL-terminated accessors of the problem lists read
  * @card: the row's card
  *
  * Return: the first of the card's most severe problems, NULL for a card no
  * problem names
  */
 const deck_problem_t *
-card_row_most_severe_problem( const deck_problems_t *list, deck_card_t card )
+card_row_most_severe_problem( const problem_list_get_t lists[], deck_card_t card )
 {
   const deck_problem_t *found = NULL;
-  int idx;
+  int list_idx, idx;
 
-  for( idx = 0; idx < mem_array_count(list->items); idx++ )
+  for( list_idx = 0; lists[list_idx] != NULL; list_idx++ )
   {
-    const deck_problem_t *problem = &list->items[idx];
+    const deck_problems_t *list = lists[list_idx]();
 
-    if( !deck_card_same(problem->card, card) )
-      continue;
-
-    /* Keep the most severe problem */
-    if( (found == NULL) ||
-        (deck_severity_rank(problem->severity) >
-         deck_severity_rank(found->severity)) )
-      found = problem;
-    else
+    for( idx = 0; idx < mem_array_count(list->items); idx++ )
     {
-      /* An earlier problem of the row is at least as severe */
+      const deck_problem_t *problem = &list->items[idx];
+
+      if( !deck_card_same(problem->card, card) )
+        continue;
+
+      /* Keep the most severe problem */
+      if( (found == NULL) ||
+          (deck_severity_rank(problem->severity) >
+           deck_severity_rank(found->severity)) )
+        found = problem;
+      else
+      {
+        /* An earlier problem of the row is at least as severe */
+      }
     }
   }
 
@@ -83,16 +88,16 @@ card_row_most_severe_problem( const deck_problems_t *list, deck_card_t card )
 
 /**
  * card_row_color() - name the system theme color painting a card list row
- * @list: problem list read
+ * @lists: NULL-terminated accessors of the problem lists read
  * @card: the row's card
  *
  * Return: the color name of the card's most severe problem, NULL for a card no
  * problem names or whose most severe problem paints no row
  */
 static const char *
-card_row_color( const deck_problems_t *list, deck_card_t card )
+card_row_color( const problem_list_get_t lists[], deck_card_t card )
 {
-  const deck_problem_t *problem = card_row_most_severe_problem( list, card );
+  const deck_problem_t *problem = card_row_most_severe_problem( lists, card );
   const char *color = NULL;
 
   if( problem != NULL )
@@ -132,7 +137,7 @@ deck_problem_ui_card_row_paint( GtkTreeViewColumn *column,
   if( card.section == DECK_SECTION_NONE )
     return;
 
-  color = card_row_color( deck_load_problems(), card );
+  color = card_row_color( shown_lists, card );
 
   /* Paint the color the theme names, else clear the background a renderer
    * reused across rows carries from the row it drew before */

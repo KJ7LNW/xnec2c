@@ -107,7 +107,7 @@ rom2( double a, double b,
 
   if( s < 0.0)
   {
-    Stop( ERR_STOP, _("b less than a") );
+    freq_step_fault_raise( FAULT_SUBJECT_GROUND, 0, _("b less than a") );
   }
 
   ep= s/(1.0e4* nma);

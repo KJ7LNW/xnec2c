@@ -115,7 +115,8 @@ tbf( int i, int icap )
           else
           {
             pr_err("segment connection error for segment %5d\n", i);
-            Stop( ERR_STOP, _("Segment connection error in tbf()") );
+            freq_step_fault_raise( FAULT_SUBJECT_SEGMENT, i - 1,
+                _("Segment connection error in tbf()") );
           }
         }
 
@@ -1070,7 +1071,8 @@ sbf( int i, int is, double *aa, double *bb, double *cc )
           if( jcox == 0 )
           {
             pr_err("segment connection error for segment %d\n", i);
-            Stop( ERR_STOP, _("Segment connection error in sbf()") );
+            freq_step_fault_raise( FAULT_SUBJECT_SEGMENT, i - 1,
+                _("Segment connection error in sbf()") );
           }
           else continue;
         }
@@ -1288,7 +1290,8 @@ trio( int j )
       if( jcox == 0 )
       {
         pr_err("segment connection error for segment %5d\n", j);
-        Stop( ERR_STOP, _("Segment connection error in trio()") );
+        freq_step_fault_raise( FAULT_SUBJECT_SEGMENT, j - 1,
+            _("Segment connection error in trio()") );
       }
       else continue;
 

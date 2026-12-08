@@ -410,6 +410,27 @@ deck_geometry_close_ahead( FILE *stream, const deck_file_card_t *card )
 }
 
 /**
+ * deck_card_last() - name the last card of a mnemonic in a section
+ * @section: the section
+ * @mnemonic: the card's mnemonic
+ *
+ * Return: the last such card the card table holds; a card of section
+ * DECK_SECTION_NONE when it holds none
+ */
+static deck_card_t
+deck_card_last( deck_section_t section, const char *mnemonic )
+{
+  deck_card_t none = { .section = DECK_SECTION_NONE };
+  int idx = mem_array_count( card_rows );
+
+  while( (idx > 0) && !((card_rows[idx - 1].card.section == section) &&
+        (strcmp(card_rows[idx - 1].card.mnemonic, mnemonic) == 0)) )
+    idx--;
+
+  return( (idx > 0) ? card_rows[idx - 1].card : none );
+}
+
+/**
  * deck_section_closed() - report whether the repaired deck text closes a section
  * @section: the section
  *
@@ -418,14 +439,8 @@ deck_geometry_close_ahead( FILE *stream, const deck_file_card_t *card )
 static gboolean
 deck_section_closed( deck_section_t section )
 {
-  const char *closing = section_ends[section].close;
-  int idx = mem_array_count( card_rows );
-
-  while( (idx > 0) && !((card_rows[idx - 1].card.section == section) &&
-        (strcmp(card_rows[idx - 1].card.mnemonic, closing) == 0)) )
-    idx--;
-
-  return( idx > 0 );
+  return( deck_card_last(section, section_ends[section].close).section !=
+      DECK_SECTION_NONE );
 }
 
 /**
@@ -688,6 +703,47 @@ deck_card_of_element( deck_element_t kind, int index )
     idx--;
 
   return( (idx > 0) ? card_rows[idx - 1].card : none );
+}
+
+/**
+ * deck_card_of_fault() - name the card holding the structure part a run error
+ * names
+ * @subject: structure part the error names
+ * @index: 0-based segment a FAULT_SUBJECT_SEGMENT error names
+ *
+ * A segment names the geometry card that added it, the ground parameters the
+ * deck's last GN card, which sets the ground its sweep computes, and an error
+ * naming no part the GE card closing the structure.
+ *
+ * Return: the card; a card of section DECK_SECTION_NONE when the card table
+ * holds no such card
+ */
+deck_card_t
+deck_card_of_fault( fault_subject_t subject, int index )
+{
+  deck_card_t card = { .section = DECK_SECTION_NONE };
+
+  switch( subject )
+  {
+    case FAULT_SUBJECT_NONE:
+      card = deck_card_last( DECK_SECTION_GEOMETRY,
+          section_ends[DECK_SECTION_GEOMETRY].close );
+      break;
+
+    case FAULT_SUBJECT_SEGMENT:
+      card = deck_card_of_element( DECK_ELEMENT_SEGMENT, index );
+      break;
+
+    case FAULT_SUBJECT_GROUND:
+      card = deck_card_last( DECK_SECTION_COMMAND, "GN" );
+      break;
+
+    case FAULT_SUBJECT_COUNT:
+      BUG( "fault subject %d names no structure part\n", subject );
+      break;
+  }
+
+  return( card );
 }
 
 /**

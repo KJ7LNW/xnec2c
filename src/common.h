@@ -207,11 +207,22 @@ static inline int dl_feq_eps(double a, double b, double eps) { return fabs(a - b
 /* Capacity of the message Stop() formats and of the line it logs */
 #define STOP_MESG_SIZE 1024
 
+/* Structure part a frequency step's computation error names */
+typedef enum
+{
+  FAULT_SUBJECT_NONE,     /* the structure as a whole */
+  FAULT_SUBJECT_SEGMENT,  /* one wire segment, by its 0-based index */
+  FAULT_SUBJECT_GROUND,   /* the ground parameters */
+  FAULT_SUBJECT_COUNT
+} fault_subject_t;
+
 /* One frequency step's computation error, which voids the step's result */
 typedef struct
 {
   gboolean failed;                /* the step's computation raised an error */
   char     text[STOP_MESG_SIZE];  /* the first error the step raised */
+  fault_subject_t subject;        /* structure part the first error names */
+  int      index;                 /* 0-based segment a FAULT_SUBJECT_SEGMENT error names */
 } freq_step_fault_t;
 
 /* Text a readout shows while it holds no value */
@@ -2054,6 +2065,7 @@ void somnec(double epr, double sig, double fmhz);
 void fbar(complex double p, complex double *fbar);
 /* utils.c */
 int Stop(int err, const char *format, ...) __attribute__((format(printf, 2, 3)));
+void freq_step_fault_raise(fault_subject_t subject, int index, const char *mesg);
 int Notice(GtkButtonsType buttons, const char *title, const char *msg_fmt, ...) __attribute__((format(printf, 3, 4)));
 int Notice_Question(GtkButtonsType buttons, const char *title, const char *question, const char *msg_fmt, ...) __attribute__((format(printf, 4, 5)));
 gboolean Nec2_Save_Warn(const gchar *mesg);
@@ -2113,7 +2125,7 @@ void Near_Field_Pattern(void);
 void Frequency_Scale_Geometry(void);
 void New_Frequency(void);
 gboolean freq_step_computing(void);
-gboolean freq_step_fault_record(const char *mesg);
+gboolean freq_step_fault_record(fault_subject_t subject, int index, const char *mesg);
 
 gboolean Frequency_Loop(gpointer udata);
 void batch_finish_no_steps(void);

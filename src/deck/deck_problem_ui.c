@@ -23,9 +23,9 @@ const severity_style_t severity_styles[DECK_SEVERITY_COUNT] =
                      .row_color = "error_color" },
 };
 
-/* Problem lists the indicator counts and the pane shows: the current load's,
- * then its sweeps' */
-static const problem_list_get_t shown_lists[] =
+/* Problem lists the indicator counts, the pane shows and the card list rows
+ * paint: the current load's, then its sweeps' */
+const problem_list_get_t shown_lists[] =
 {
   deck_load_problems,
   deck_run_problems,

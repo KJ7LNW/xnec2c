@@ -462,22 +462,64 @@ stop_log_halt( int err, const char *mesg )
 }
 
 /**
- * stop_step_fault() - void the computing frequency step with an error
+ * step_fault_keep() - void the computing frequency step with an error
+ * @subject: structure part the error names
+ * @index: 0-based segment a FAULT_SUBJECT_SEGMENT error names
  * @err: log severity of an error the step already holds, as stop_log() takes it
  * @mesg: message, possibly holding newlines
  *
- * The step's first error travels with its result to the sweep driver, which
- * leaves the step uncomputed, stops the sweep and reports the error; a later
- * error of the same step logs here.
+ * The step's first error travels with its result and its subject to the
+ * sweep driver, which leaves the step uncomputed, stops the sweep and lists
+ * the error at the card holding @subject; a later error of the same step logs
+ * here.
+ */
+static void
+step_fault_keep( fault_subject_t subject, int index, int err, const char *mesg )
+{
+  /* The sweep driver reports the step's first error */
+  if( freq_step_fault_record( subject, index, mesg ) )
+    return;
+
+  stop_log( err, mesg );
+}
+
+/**
+ * stop_step_fault() - void the computing frequency step with an error naming
+ * no structure part
+ * @err: log severity of an error the step already holds, as stop_log() takes it
+ * @mesg: message, possibly holding newlines
+ *
+ * The stop_routes[] outcome of a Stop() raised inside a frequency step; its
+ * signature is the route outcome contract.
  */
 static void
 stop_step_fault( int err, const char *mesg )
 {
-  /* The sweep driver reports the step's first error */
-  if( freq_step_fault_record( mesg ) )
-    return;
+  step_fault_keep( FAULT_SUBJECT_NONE, 0, err, mesg );
+}
 
-  stop_log( err, mesg );
+/**
+ * freq_step_fault_raise() - void the computing frequency step with an error
+ * naming a structure part
+ * @subject: structure part the error names
+ * @index: 0-based segment a FAULT_SUBJECT_SEGMENT error names; 0 otherwise
+ * @mesg: translated message, possibly holding newlines
+ *
+ * The one call a core computation fault site makes; the step's first error
+ * lists at the card holding @subject once the sweep collects the step.
+ */
+void
+freq_step_fault_raise( fault_subject_t subject, int index, const char *mesg )
+{
+  /* Every core fault site runs inside New_Frequency()'s stages */
+  if( unlikely(!freq_step_computing()) )
+  {
+    BUG( "%s raised outside a frequency step\n", mesg );
+    Stop( ERR_STOP, "%s", mesg );
+    return;
+  }
+
+  step_fault_keep( subject, index, ERR_STOP, mesg );
 }
 
 /**

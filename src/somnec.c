@@ -299,7 +299,7 @@ hankel( complex double z,
   zms=creal( z*conj(z) );
   if(zms == 0.0)
   {
-    Stop( ERR_STOP, _("Hankel not valid for z = 0") );
+    freq_step_fault_raise( FAULT_SUBJECT_GROUND, 0, _("Hankel not valid for z = 0") );
   }
 
   ib=0;
@@ -804,7 +804,7 @@ gshank( complex double start, complex double dela,
   } /* for( intx = 1; intx <= maxh; intx++ ) */
 
   /* No convergence */
-  Stop( ERR_STOP, _("No convergence") );
+  freq_step_fault_raise( FAULT_SUBJECT_GROUND, 0, _("No convergence") );
   return;
 }
 

@@ -152,7 +152,7 @@ on_nec2_card_treeview_event_after( GtkWidget *widget, GdkEvent *event,
   if( card.section == DECK_SECTION_NONE )
     return;
 
-  problem = card_row_most_severe_problem( deck_load_problems(), card );
+  problem = card_row_most_severe_problem( shown_lists, card );
 
   if( problem == NULL )
     gtk_tree_selection_unselect_all(
