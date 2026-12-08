@@ -1,6 +1,7 @@
 /*
- * deck_problem_ui.h - the NEC2 editor's problem pane and the main window's
- * problem indicator
+ * deck_problem_ui.h - the deck problem surfaces: the main window's problem
+ * indicator, the NEC2 editor's problem pane and card list row colors, and the
+ * card editor field marks
  */
 
 #ifndef __DECK_PROBLEM_UI_H

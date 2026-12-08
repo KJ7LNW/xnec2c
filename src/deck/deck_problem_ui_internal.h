@@ -1,0 +1,62 @@
+/*
+ * deck_problem_ui_internal.h - definitions the problem indicator, the problem
+ * pane, the card editor field marks, the card list rows and the problem clicks
+ * share
+ */
+
+#ifndef __DECK_PROBLEM_UI_INTERNAL_H
+#define __DECK_PROBLEM_UI_INTERNAL_H
+
+#include <gtk/gtk.h>
+#include "deck_problem_ui.h"
+#include "deck_problem.h"
+
+/* Severity and card position one pane row holds */
+typedef struct
+{
+  deck_severity_t severity;
+  deck_section_t  section;
+  int             row;
+  int             number;
+} problem_keys_t;
+
+/* NEC2 editor card list holding one deck section's rows */
+typedef struct
+{
+  GtkTreeView **view;
+
+  /* The list's store global */
+  GtkListStore **store;
+
+  /* Store column holding each row's card mnemonic */
+  int name_column;
+
+  /* Store column holding each row's deck line; negative for a list whose rows
+   * hold no deck line */
+  int line_column;
+
+  /* Store column holding each row's card table position */
+  int card_column;
+} section_list_t;
+
+/* Presentation of one severity: the icon its pane rows and card editor fields
+ * show, the style class outlining a card editor field and the system theme
+ * color painting a card list row whose most severe problem has it */
+typedef struct
+{
+  const char *icon;
+  const char *field_class;
+  const char *row_color;
+} severity_style_t;
+
+extern const severity_style_t severity_styles[DECK_SEVERITY_COUNT];
+extern const section_list_t section_lists[DECK_SECTION_COUNT];
+
+GtkTreeView *problem_pane_view( void );
+problem_keys_t problem_keys_read( GtkTreeModel *model, GtkTreeIter *iter );
+void problem_pane_refresh( const deck_problems_t *list );
+const deck_problem_t *card_row_most_severe_problem(
+    const deck_problems_t *list, deck_card_t card );
+void card_lists_redraw( void );
+
+#endif
