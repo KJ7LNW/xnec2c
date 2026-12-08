@@ -1149,6 +1149,35 @@ Open_Nec2_Editor( int action )
 
 } /* Open_Nec2_Editor() */
 
+/**
+ * nec2_editor_open() - open the NEC2 editor on the loaded deck
+ *
+ * Opens a closed editor listing the loaded deck's cards, with its comment card
+ * list selected, and leaves an open editor and the card list its user selected
+ * as they are. While no deck is open the editor stays closed, and the refusal
+ * reports why.
+ */
+void
+nec2_editor_open( void )
+{
+  /* Abort if no open input file */
+  if( input_fp == NULL )
+  {
+    Stop( ERR_OK, _("No open NEC2 input file") );
+    return;
+  }
+
+  if( nec2_edit_window == NULL )
+  {
+    Open_Nec2_Editor( NEC2_EDITOR_RELOAD );
+    selected_treeview = cmnt_treeview;
+  }
+  else
+  {
+    /* An open editor keeps the card list its user selected */
+  }
+}
+
 /*-----------------------------------------------------------------------*/
 
 /* Nec2_Apply_Checkbuton()

@@ -412,13 +412,12 @@ Open_Input_File( gpointer arg )
   }
 
   /* Open NEC2 editor if there is a saved geometry state */
-  GtkMenuItem *menu_item;
   if( rc_config.nec2_edit_width &&
       rc_config.nec2_edit_height )
+    nec2_editor_open();
+  else
   {
-    menu_item = GTK_MENU_ITEM(
-        Builder_Get_Object(main_window_builder, "nec2_edit") );
-    gtk_menu_item_activate( menu_item );
+    /* No saved size: the editor opens when its user asks for it */
   }
 
 

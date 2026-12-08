@@ -105,15 +105,14 @@ deck_problem_ui_run_clear( void )
  * @_button: unused; one indicator exists
  * @_data: unused; the editor reads the load's problem list itself
  *
- * A closed editor opens through its menu item, whose handler reports why the
- * editor stays closed; an open one is raised.
+ * A closed editor opens through the editor's open routine, which reports why
+ * the editor stays closed; an open one is raised.
  */
 void
 on_main_problem_button_clicked( GtkButton *_button, gpointer _data )
 {
   if( nec2_edit_window == NULL )
-    gtk_menu_item_activate( GTK_MENU_ITEM(
-          Builder_Get_Object(main_window_builder, "nec2_edit")) );
+    nec2_editor_open();
   else
     gtk_window_present( GTK_WINDOW(nec2_edit_window) );
 }

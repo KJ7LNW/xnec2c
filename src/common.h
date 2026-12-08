@@ -1507,6 +1507,7 @@ extern const config_refresh_t structure_view_apply_refresh;
 GtkWidget *Open_Filechooser(GtkFileChooserAction action, char *pattern, char *prefix, char *filename, char *foldername);
 void Filechooser_Response(GtkDialog *dialog, gint response_id, int saveas_width, int saveas_height);
 void Open_Nec2_Editor(int action);
+void nec2_editor_open(void);
 gboolean Nec2_Apply_Checkbutton(void);
 void nec2_save_prompt_drop(void);
 void Gtk_Quit(void);

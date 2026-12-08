@@ -1773,16 +1773,8 @@ on_nec2_edit_activate(
     GtkMenuItem     *menuitem,
     gpointer         user_data)
 {
-  /* Abort if no open input file */
-  if( input_fp == NULL )
-  {
-    Stop( ERR_OK, _("No open NEC2 input file") );
-    return;
-  }
-
-  if( nec2_edit_window == NULL )
-    Open_Nec2_Editor( NEC2_EDITOR_RELOAD );
-  selected_treeview = cmnt_treeview;
+  /* Open the editor through the routine every opener of the editor shares */
+  nec2_editor_open();
 }
 
 
