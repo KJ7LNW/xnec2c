@@ -26,7 +26,6 @@
 #include "rdpattern_ui.h"
 #include "window_lifecycle.h"
 #include "deck/deck_problem_ui.h"
-#include "deck/deck_text.h"
 #include "anim/anim_dialog.h"
 #include "config_hooks.h"
 #include "rdpattern_noise_menu.h"
@@ -2180,13 +2179,9 @@ on_nec2_revert_clicked(
     GtkButton       *button,
     gpointer         user_data)
 {
-  /* Open NEC2 input file */
+  /* Reload the NEC2 input file into the editor */
   if( strlen(rc_config.input_file) == 0 ) return;
-  if( !deck_text_open( rc_config.input_file ) ) return;
   Nec2_Input_File_Treeview( NEC2_EDITOR_REVERT );
-
-  /* Show the problems the relisting reported into the load's list */
-  deck_problem_ui_refresh();
 }
 
 

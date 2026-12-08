@@ -835,10 +835,13 @@ Nec2_Input_File_Treeview( int action )
   switch( action )
   {
     case NEC2_EDITOR_REVERT: /* Revert editor to file contents */
-      /* Clear all tree view list stores */
+      /* Discard the editor's rows and reload the deck, whose load lists the
+       * deck's problems and its cards, so the editor, the file and the model
+       * agree */
       editor_stores_clear();
-      SetFlag( NEC2_EDIT_SAVE );
-      break;
+      ClearFlag( NEC2_EDIT_SAVE );
+      input_reload_now();
+      return;
 
     case NEC2_EDITOR_NEW: /* Create new default input file */
       /* If tree view stores are already
