@@ -417,7 +417,7 @@ deck_geometry_close_ahead( FILE *stream, const deck_file_card_t *card )
  * Return: the last such card the card table holds; a card of section
  * DECK_SECTION_NONE when it holds none
  */
-static deck_card_t
+deck_card_t
 deck_card_last( deck_section_t section, const char *mnemonic )
 {
   deck_card_t none = { .section = DECK_SECTION_NONE };

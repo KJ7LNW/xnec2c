@@ -1742,6 +1742,10 @@ freq_loop_finalize( freq_loop_state_t *state )
     /* Async: sync would deadlock if the optimizer queues
      * eval_apply_and_reload before this idle source is processed. */
     g_idle_add_once((GSourceOnceFunc)Write_Optimizer_Data, NULL);
+
+  /* List the antenna temperature cautions of the completed sweep's model on
+   * the GTK main thread, after the display step the idles above select */
+  g_idle_add_once((GSourceOnceFunc)gain_style_check_warnings, NULL);
 }
 
 /*-----------------------------------------------------------------------*/

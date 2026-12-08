@@ -25,7 +25,9 @@
 #include "themes/theme.h"
 #include "rdpattern_ui.h"
 #include "window_lifecycle.h"
+#include "deck/deck_problem.h"
 #include "deck/deck_problem_ui.h"
+#include "deck/deck_text.h"
 #include "anim/anim_dialog.h"
 #include "config_hooks.h"
 #include "rdpattern_noise_menu.h"
@@ -52,18 +54,18 @@
 static int saveas_width;
 static int saveas_height;
 
-/* One-shot flags for noise mode compatibility warnings */
-static gboolean noise_ground_warned = FALSE;
-static gboolean noise_offaxis_warned = FALSE;
-
 /*-----------------------------------------------------------------------*/
 
 /**
- * Check_Noise_Warnings() - emit one-shot Notice() dialogs when the
- * NEC model is incompatible with antenna temperature conventions.
+ * Check_Noise_Warnings() - list as run warnings the antenna temperature
+ * cautions a model raises
+ * @fstep: displayed sweep step, whose radiation pattern the beam caution reads
  *
- * Called when entering a noise gain style or when restoring one at
- * program start.
+ * A ground plane overcounts ground effects in Ta, listed at the GN card setting
+ * it, and the Ta convention assumes a beam in the XY plane, listed at the RP
+ * card whose theta step bounds the beam's offset.  Runs on the GTK main thread,
+ * which owns every problem list; a caution already listed lists once, since
+ * the run list drops an identical entry.
  */
   void
 Check_Noise_Warnings(int fstep)
@@ -72,33 +74,42 @@ Check_Noise_Warnings(int fstep)
     return;
 
   /* Ground plane detected */
-  if (!noise_ground_warned && gnd.ksymp == 2)
+  if (gnd.ksymp == 2)
   {
-    noise_ground_warned = TRUE;
-    Notice(GTK_BUTTONS_OK,
-        _("Antenna Temperature"),
+    deck_problem_add( deck_run_problems(),
+        deck_card_of_fault( FAULT_SUBJECT_GROUND, 0 ),
+        DECK_WARNING, DECK_FIELD_NONE,
         _("Ground plane detected in model. "
           "Ta results will overcount ground effects. "
           "Free-space models are standard for antenna "
           "temperature evaluation."));
+  }
+  else
+  {
+    /* Free space: Ta counts no ground */
   }
 
   /* Beam not in XY plane */
   int pol = calc_data.pol_type;
   double off_axis = fabs(
       rad_pattern[fstep].max_gain_tht[pol] - 90.0);
-  if (!noise_offaxis_warned && fpat.dth > 0.0
-      && off_axis > fpat.dth)
+  if (dl_fgt(fpat.dth, 0.0) && dl_fgt(off_axis, fpat.dth))
   {
-    noise_offaxis_warned = TRUE;
-    Notice(GTK_BUTTONS_OK,
-        _("Antenna Temperature"),
+    deck_problem_add( deck_run_problems(),
+        deck_card_last( DECK_SECTION_COMMAND, "RP" ),
+        DECK_WARNING, DECK_FIELD_NONE,
         _("Max gain at θ=%.0f° (%.0f° from XY plane). "
           "Convention assumes beam in XY plane with "
           "observation elevation set by spinbutton."),
         rad_pattern[fstep].max_gain_tht[pol],
         off_axis);
   }
+  else
+  {
+    /* The beam lies within one theta step of the XY plane */
+  }
+
+  deck_problem_ui_refresh();
 }
 
 /*-----------------------------------------------------------------------*/

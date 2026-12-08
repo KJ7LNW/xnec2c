@@ -610,8 +610,9 @@ const config_refresh_t Set_Gain_Style_refresh =
 
 /** gain_style_check_warnings - report noise-mode model compatibility
  *
- * This is the committed transition edge alone, so crossing the noise rows on
- * hover stays silent.
+ * Runs at the committed transition edge, never while hover crosses the noise
+ * rows, and at each sweep's completion, whose start cleared the run warnings
+ * it lists.
  */
   void
 gain_style_check_warnings( void )
