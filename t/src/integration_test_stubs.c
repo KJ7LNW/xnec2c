@@ -206,6 +206,14 @@ Stop(int err, const char *format, ...)
   return err;
 }
 
+/* Stub for the run fault call; the tests read only its text, so the
+ * fault subject and its index go unused */
+void
+freq_step_fault_raise(fault_subject_t _subject, int _index, const char *mesg)
+{
+  fprintf(stderr, "  [STUB] freq_step_fault_raise() called: %s\n", mesg);
+}
+
 /* Stub for Notice function */
 int
 Notice(GtkButtonsType buttons, const char *title, const char *msg_fmt, ...)
