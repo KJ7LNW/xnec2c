@@ -673,7 +673,7 @@ deck_card_elements_mark( int segments, int patches )
  * Return: the last marked card whose structure began at or before @index; a
  * card of section DECK_SECTION_NONE when no marked card added the element
  */
-deck_card_t
+static deck_card_t
 deck_card_of_element( deck_element_t kind, int index )
 {
   deck_card_t none = { .section = DECK_SECTION_NONE };
@@ -685,6 +685,32 @@ deck_card_of_element( deck_element_t kind, int index )
     idx--;
 
   return( (idx > 0) ? card_rows[idx - 1].card : none );
+}
+
+/**
+ * deck_element_report() - record a problem at the geometry card that added a structure element
+ * @kind: element kind, a wire segment or a surface patch
+ * @index: 0-based index of the faulty element among its kind
+ * @severity: problem severity
+ * @fmt: printf-style message format, translated by the caller
+ * @...: arguments matching @fmt
+ *
+ * An element fault names no card field, so the problem names the whole card.
+ */
+void
+deck_element_report( deck_element_t kind, int index, deck_severity_t severity,
+    const char *fmt, ... )
+{
+  va_list args;
+  gchar *text;
+
+  va_start( args, fmt );
+  text = g_strdup_vprintf( fmt, args );
+  va_end( args );
+
+  deck_problem_add( deck_load_problems(), deck_card_of_element(kind, index),
+      severity, DECK_FIELD_NONE, "%s", text );
+  g_free( text );
 }
 
 /**
