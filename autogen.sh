@@ -1190,10 +1190,10 @@ libtoolize_needed () {
 # Makefile.am includes doc/doc_assets.am, so automake reads it before any
 # make rule can write it; the Makefile.am rule rewrites it whenever the
 # manual changes.
-if ( cd "$PATH_TO_AUTOGEN" && scripts/doc/doc_assets_fragment.py doc/doc_assets.am ) ; then
+if ( cd "$PATH_TO_AUTOGEN" && scripts/doc/doc_assets_fragment.pl doc/doc_assets.am ) ; then
     $VERBOSE_ECHO "Generated doc/doc_assets.am from doc/xnec2c.html"
 else
-    $ECHO "ERROR: scripts/doc/doc_assets_fragment.py could not write doc/doc_assets.am"
+    $ECHO "ERROR: scripts/doc/doc_assets_fragment.pl could not write doc/doc_assets.am"
     exit 1
 fi
 
