@@ -140,11 +140,12 @@ dist_docimages_DATA += doc/images/web-heading.xcf
 
 # Ship and install every file the manual references. The generator reads that
 # membership from the manual, and automake re-reads the fragment whenever the
-# rule below rewrites it.
+# rule below rewrites it. A failing generator leaves a stub fragment that
+# builds and installs without those files and refuses make dist.
 include $(srcdir)/doc/doc_assets.am
 $(srcdir)/doc/doc_assets.am: $(srcdir)/doc/xnec2c.html $(srcdir)/scripts/doc/doc_assets_fragment.pl $(srcdir)/scripts/gallery/GalleryBundle.pm
-	$(AM_V_GEN)cd $(srcdir) && scripts/doc/doc_assets_fragment.pl doc/doc_assets.am
-EXTRA_DIST += scripts/doc/doc_assets_fragment.pl scripts/gallery/GalleryBundle.pm
+	$(AM_V_GEN)cd $(srcdir) && { scripts/doc/doc_assets_fragment.pl doc/doc_assets.am || scripts/doc/doc_assets_stub.sh doc/doc_assets.am $$?; }
+EXTRA_DIST += scripts/doc/doc_assets_fragment.pl scripts/doc/doc_assets_stub.sh scripts/gallery/GalleryBundle.pm
 
 # Mark the manual's working-tree changes against a git revision, write the
 # resulting page beside the manual so its image references resolve, and open it

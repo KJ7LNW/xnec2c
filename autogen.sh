@@ -1189,11 +1189,16 @@ libtoolize_needed () {
 ######################################
 # Makefile.am includes doc/doc_assets.am, so automake reads it before any
 # make rule can write it; the Makefile.am rule rewrites it whenever the
-# manual changes.
-if ( cd "$PATH_TO_AUTOGEN" && scripts/doc/doc_assets_fragment.pl doc/doc_assets.am ) ; then
+# manual changes. A failing generator leaves a stub fragment, so the build
+# proceeds without the manual's assets and make dist refuses the tree.
+( cd "$PATH_TO_AUTOGEN" && scripts/doc/doc_assets_fragment.pl doc/doc_assets.am )
+fragment_status=$?
+if [ $fragment_status -eq 0 ] ; then
     $VERBOSE_ECHO "Generated doc/doc_assets.am from doc/xnec2c.html"
+elif ( cd "$PATH_TO_AUTOGEN" && scripts/doc/doc_assets_stub.sh doc/doc_assets.am $fragment_status ) ; then
+    $VERBOSE_ECHO "Wrote a stub doc/doc_assets.am after the generator failed"
 else
-    $ECHO "ERROR: scripts/doc/doc_assets_fragment.pl could not write doc/doc_assets.am"
+    $ECHO "ERROR: scripts/doc/doc_assets_stub.sh could not write doc/doc_assets.am"
     exit 1
 fi
 
