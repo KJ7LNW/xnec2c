@@ -195,6 +195,19 @@ static const mathlib_benchmark_spec_t mathlib_benchmark_specs[MATHLIB_BENCHMARK_
 	[MATHLIB_BENCHMARK_THREADS]  = { .varied = MATHLIB_VARIED_THREADS, .single_job = TRUE, .shift = 1 },
 };
 
+static const char *mathlib_benchmark_refusal(void);
+
+/* Mathlib Benchmarks menu run items, each refused while no benchmark can run,
+ * ended by a row naming no item */
+static const menu_item_t mathlib_benchmark_items[] = {
+	{ .item_id = "main_mathlib_benchmark_parallel", .refusal = mathlib_benchmark_refusal },
+	{ .item_id = "main_mathlib_benchmark_single",   .refusal = mathlib_benchmark_refusal },
+	{ .item_id = "main_mathlib_benchmark_nlog2",    .refusal = mathlib_benchmark_refusal },
+	{ .item_id = "main_mathlib_benchmark_nj",       .refusal = mathlib_benchmark_refusal },
+	{ .item_id = "main_mathlib_benchmark_threads",  .refusal = mathlib_benchmark_refusal },
+	{ .item_id = NULL,                              .refusal = NULL }
+};
+
 mathlib_t *get_mathlib_by_id(const char *id)
 {
 	int i;
@@ -952,6 +965,36 @@ static void bench_append(char **text, const char *fmt, ...)
 	va_end(args);
 }
 
+/**
+ * mathlib_benchmark_refusal() - Name why no benchmark can run
+ *
+ * A benchmark needs no optimization holding the sweep, a loaded deck, and a
+ * library selected for benchmarking.
+ *
+ * Returns: the untranslated reason, NULL while a benchmark can run
+ */
+static const char *mathlib_benchmark_refusal(void)
+{
+	const char *refusal;
+	gboolean selected = FALSE;
+	int i;
+
+	for (i = 0; !selected && (i < num_mathlibs); i++)
+		selected = (mathlibs[i].benchmark != 0);
+
+	if (intermediate_redraws_suppressed())
+		refusal = N_("Benchmarks are disabled while optimization is activated.");
+	else if (calc_data.freq_loop_data == NULL)
+		refusal = N_("You must load a NEC2 input file before running benchmarks.");
+	else if (!selected)
+		refusal = N_("You must select at least one math library to benchmark");
+	else
+		// nothing holds the benchmark back
+		refusal = NULL;
+
+	return refusal;
+}
+
 void mathlib_benchmark(int slow)
 {
 	struct timespec start, end;
@@ -961,6 +1004,7 @@ void mathlib_benchmark(int slow)
 	const mathlib_benchmark_spec_t *spec;
 	const mathlib_varied_t *varied;
 	const char *threads_env;
+	const char *refusal;
 	int response;
 	char *m = NULL;
 	int i, best_count = 0;
@@ -986,17 +1030,10 @@ void mathlib_benchmark(int slow)
 		return;
 	}
 
-	if (intermediate_redraws_suppressed())
+	refusal = mathlib_benchmark_refusal();
+	if (refusal != NULL)
 	{
-		Notice(GTK_BUTTONS_OK, _("Mathlib Benchmark"),
-			_("Benchmarks are disabled while optimization is activated."));
-		return;
-	}
-
-	if (calc_data.freq_loop_data == NULL)
-	{
-		Notice(GTK_BUTTONS_OK, _("Mathlib Benchmark"),
-			_("You must load a NEC2 input file before running benchmarks."));
+		Notice(GTK_BUTTONS_OK, _("Mathlib Benchmark"), "%s", _(refusal));
 		return;
 	}
 
@@ -1004,24 +1041,6 @@ void mathlib_benchmark(int slow)
 		Notice(GTK_BUTTONS_OK, _("Mathlib Benchmark"),
 			_("Choosing a benchmark other than \"Single Job\" has no effect "
 			  "unless -j is specified on the command line."));
-
-
-	// Make sure a library is selected.  We assume if .benchmark=1 that the
-	// library is available.
-	for (i = 0; i < num_mathlibs; i++)
-	{
-		if (!mathlibs[i].benchmark)
-			continue;
-		else
-			break;
-	}
-
-	if (i == num_mathlibs)
-    {
-		Notice(GTK_BUTTONS_CLOSE, _("Mathlib Benchmark"),
-			_("You must select at least one math library to benchmark"));
-		return;
-	}
 
 	response = Notice_Question(GTK_BUTTONS_YES_NO, _("Mathlib Benchmark"),
 		 _("Run the benchmark now?"),
@@ -1174,6 +1193,13 @@ void mathlib_benchmark_nj(void)
 void mathlib_benchmark_threads(void)
 {
 	mathlib_benchmark(MATHLIB_BENCHMARK_THREADS);
+}
+
+/* GTK's show signal passes the opening menu and no data; the benchmark run
+ * items follow current state as the menu opens */
+void mathlib_benchmark_menu_show(GtkWidget *_menu, gpointer _user_data)
+{
+	menu_items_sync(main_window_builder, mathlib_benchmark_items);
 }
 
 void mathlib_lock_intel(const char *locked_id, int batch)

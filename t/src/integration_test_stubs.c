@@ -113,6 +113,13 @@ Gtk_Widget_Destroy(GtkWidget **widget)
 {
 }
 
+/* Stub for menu item sensitivity sync; the test builds no menus, so it
+ * reads neither the builder nor the item rows */
+void
+menu_items_sync(GtkBuilder *_builder, const menu_item_t *_items)
+{
+}
+
 /* Stub for per-frequency-step crnt buffer allocation */
 void
 Alloc_Crnt_Fstep_Buffers(int nfrq)

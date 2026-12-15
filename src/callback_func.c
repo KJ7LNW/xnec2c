@@ -1224,17 +1224,17 @@ nec2_editor_items_sync( void )
 }
 
 /**
- * save_items_sync() - Show whether each data save item of a menu can save
+ * menu_items_sync() - Show whether each action item of a menu can run
  * @builder: builder holding the menu's items
- * @items: the menu's save item rows, ended by a row naming no item
+ * @items: the menu's action item rows, ended by a row naming no item
  *
- * Disables each item, its tooltip naming why, while its save cannot run, and
- * enables it with no tooltip otherwise.
+ * Disables each item, its tooltip naming why, while its action cannot run,
+ * and enables it with no tooltip otherwise.
  */
 void
-save_items_sync( GtkBuilder *builder, const save_item_t *items )
+menu_items_sync( GtkBuilder *builder, const menu_item_t *items )
 {
-  for( const save_item_t *row = items; row->item_id != NULL; row++ )
+  for( const menu_item_t *row = items; row->item_id != NULL; row++ )
   {
     GtkWidget *item = Builder_Get_Object( builder, row->item_id );
     const char *refusal = row->refusal();

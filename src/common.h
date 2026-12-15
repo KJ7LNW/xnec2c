@@ -1466,13 +1466,13 @@ typedef struct
   void       (*edit)( int action );
 } card_editor_t;
 
-/* A menu item saving data: its builder id, and its query naming why the
- * save cannot run, NULL while it can */
+/* A menu item running an action: its builder id, and its query naming why
+ * the action cannot run, NULL while it can */
 typedef struct
 {
   const char *item_id;
   const char *(*refusal)( void );
-} save_item_t;
+} menu_item_t;
 
 /* Function prototypes produced by cproto */
 /* calculations.c */
@@ -1518,7 +1518,7 @@ void Open_Nec2_Editor(int action);
 void nec2_editor_open(void);
 void nec2_editor_item_sync(window_t type);
 void nec2_editor_items_sync(void);
-void save_items_sync(GtkBuilder *builder, const save_item_t *items);
+void menu_items_sync(GtkBuilder *builder, const menu_item_t *items);
 gboolean Nec2_Apply_Checkbutton(void);
 void nec2_save_prompt_drop(void);
 void Gtk_Quit(void);

@@ -63,7 +63,7 @@ static int saveas_height;
 
 /* Data save items of the frequency plots and main window File menus, each
  * list ended by a row naming no item */
-static const save_item_t freqplots_save_items[] =
+static const menu_item_t freqplots_save_items[] =
 {
   { .item_id = "freqplots_save_as_gnuplot",         .refusal = freqplots_data_save_refusal },
   { .item_id = "freqplots_save_as_csv",             .refusal = freqplots_data_save_refusal },
@@ -73,7 +73,7 @@ static const save_item_t freqplots_save_items[] =
   { .item_id = NULL,                                .refusal = NULL }
 };
 
-static const save_item_t main_save_items[] =
+static const menu_item_t main_save_items[] =
 {
   { .item_id = "struct_save_currents", .refusal = currents_save_refusal },
   { .item_id = NULL,                   .refusal = NULL }
@@ -458,7 +458,7 @@ on_main_file_menu_show(
     GtkWidget       *_menu,
     gpointer         _user_data)
 {
-  save_items_sync( main_window_builder, main_save_items );
+  menu_items_sync( main_window_builder, main_save_items );
 }
 
   void
@@ -1059,7 +1059,7 @@ on_freqplots_file_menu_show(
     GtkWidget       *_menu,
     gpointer         _user_data)
 {
-  save_items_sync( freqplots_window_builder, freqplots_save_items );
+  menu_items_sync( freqplots_window_builder, freqplots_save_items );
 }
 
   void
