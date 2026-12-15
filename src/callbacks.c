@@ -311,11 +311,12 @@ on_new_activate(
   /* Prompt user to save NEC2 data */
   if( Nec2_Edit_Save() ) return;
 
+  /* A new project holds no deck */
+  input_deck_close();
+
   /* Open editor window if needed */
   if( nec2_edit_window == NULL )
   {
-    Close_File( &input_fp );
-    nec2_editor_items_sync();
     Open_Nec2_Editor( NEC2_EDITOR_NEW );
   }
   else Nec2_Input_File_Treeview( NEC2_EDITOR_NEW );
@@ -1930,11 +1931,12 @@ on_nec2_save_dialog_response(
     /* Open a new NEC2 project */
     if( isFlagSet(OPEN_NEW_NEC2) )
     {
+      /* A new project holds no deck */
+      input_deck_close();
+
       /* Open editor window if needed */
       if( nec2_edit_window == NULL )
       {
-        Close_File( &input_fp );
-        nec2_editor_items_sync();
         Open_Nec2_Editor( NEC2_EDITOR_NEW );
       }
       else Nec2_Input_File_Treeview( NEC2_EDITOR_NEW );
@@ -1973,11 +1975,12 @@ on_nec2_save_dialog_response(
     /* Open a new NEC2 project */
     if( isFlagSet(OPEN_NEW_NEC2) )
     {
+      /* A new project holds no deck */
+      input_deck_close();
+
       /* Open editor window if needed */
       if( nec2_edit_window == NULL )
       {
-        Close_File( &input_fp );
-        nec2_editor_items_sync();
         Open_Nec2_Editor( NEC2_EDITOR_NEW );
       }
       else Nec2_Input_File_Treeview( NEC2_EDITOR_NEW );

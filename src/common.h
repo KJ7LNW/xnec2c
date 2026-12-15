@@ -1957,6 +1957,7 @@ void input_open_pending_free(void);
 void input_open_queue(void);
 void input_reload_now(void);
 void input_reload_queue(void);
+void input_deck_close(void);
 /* interface.c */
 GtkWidget *Builder_Get_Object(GtkBuilder *builder, const gchar *name);
 gboolean builder_radio_activate(GtkBuilder *builder, gchar *const *names, int count, int index);

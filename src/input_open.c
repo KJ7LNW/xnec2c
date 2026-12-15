@@ -120,6 +120,23 @@ input_load_release_failed( void )
   calculation_idle_announce();
 }
 
+/**
+ * input_deck_close() - Close the open deck and drop its problems
+ *
+ * A new project holds no deck: the deck's file closes, its load and run
+ * problem lists empty, the NEC2 editor items follow the closed file, and the
+ * main window indicator and the editor's pane show the emptied lists.
+ */
+  void
+input_deck_close( void )
+{
+  Close_File( &input_fp );
+  deck_problems_clear( deck_load_problems() );
+  deck_problems_clear( deck_run_problems() );
+  nec2_editor_items_sync();
+  deck_problem_ui_refresh();
+}
+
 /* Open_Input_File()
  *
  * Opens NEC2 input file
