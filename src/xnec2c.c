@@ -1690,7 +1690,8 @@ fmhz_save_apply_selection(void)
  * freq_loop_finalize - complete a finished sweep
  * @state: loop state (for elapsed-time calculation)
  *
- * Publishes the result set when the sweep covered every step, logs elapsed
+ * Publishes the result set and dumps its validation data tree when the sweep
+ * covered every step, logs elapsed
  * time, wakes the optimizer, and queues final UI updates.  No locks held on
  * entry.
  */
@@ -1702,16 +1703,18 @@ freq_loop_finalize( freq_loop_state_t *state )
   /* Only a sweep free to dispatch the whole range may claim a full result
    * set; a green-line start covers its own slot alone. */
   if( state->scan_lo == 0 )
+  {
     freq_sweep_results_publish();
+
+    /* Dump the validation data tree of the published result set when
+     * --write-validation-dir is set; no-op otherwise. */
+    Save_Validation_Tree();
+  }
   else
   {
     /* A narrowed sweep leaves the result condition it inherited, so a paused
      * sweep stays resumable across a green-line selection. */
   }
-
-  /* Dump the validation data tree when --write-validation-dir is set;
-   * no-op otherwise.  All per-fstep arrays are populated at this point. */
-  Save_Validation_Tree();
 
   clock_gettime(CLOCK_MONOTONIC, &end);
   pr_notice("Frequency loop elapsed time: %f seconds. (%s)\n",
