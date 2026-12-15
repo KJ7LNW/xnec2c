@@ -24,6 +24,57 @@
 #include "anim/near_field_anim.h"
 #include "touchstone.h"
 
+/* Name why each data save cannot run, for its disabled menu item's tooltip
+ * and the save's refusal */
+static const char *const save_sweep_incomplete_reason = N_("Cannot save: the frequency sweep is incomplete");
+static const char *const save_no_impedance_reason =
+	N_("Cannot save: S-parameters need a feedpoint impedance, which this excitation does not provide");
+
+/*-----------------------------------------------------------------------*/
+
+/**
+ * freqplots_data_save_refusal() - Name why the frequency plots data cannot be saved
+ *
+ * Return: the msgid naming the refusal, NULL while the sweep is complete
+ */
+const char *
+freqplots_data_save_refusal(void)
+{
+	return freq_sweep_complete() ? NULL : save_sweep_incomplete_reason;
+}
+
+/**
+ * touchstone_save_refusal() - Name why the Touchstone files cannot be saved
+ *
+ * Every layout writes S11 from the feedpoint impedance, and the two-port
+ * layouts reference S21 to it through the mismatch factor.  A completed sweep
+ * computes every step, so step zero reports impedance availability for the
+ * whole file.
+ *
+ * Return: the msgid naming the refusal, NULL while the files can be saved
+ */
+const char *
+touchstone_save_refusal(void)
+{
+	const char *refusal = freqplots_data_save_refusal();
+
+	return (refusal == NULL && !meas_has_impedance(0)) ? save_no_impedance_reason : refusal;
+}
+
+/**
+ * currents_save_refusal() - Name why the current frequency step's currents cannot be saved
+ *
+ * Every computed step holds its currents, so the selected step lacks them only
+ * while the sweep has not computed it.
+ *
+ * Return: the msgid naming the refusal, NULL while the step holds current data
+ */
+const char *
+currents_save_refusal(void)
+{
+	return CRNT_FSTEP_AVAILABLE(calc_data.freq_step) ? NULL : save_sweep_incomplete_reason;
+}
+
 /*-----------------------------------------------------------------------*/
 
 /* Save_FreqPlots_Gnuplot_Data()
@@ -38,9 +89,10 @@ void Save_FreqPlots_Gnuplot_Data(char *filename)
 	char buffer[80];
 
 	// Abort if plot data not available
-	if (!freq_sweep_complete())
+	const char *refusal = freqplots_data_save_refusal();
+	if (refusal != NULL)
 	{
-		Notice(GTK_BUTTONS_OK, _("Gnuplot Data"), _("Cannot save: the frequency sweep is incomplete"));
+		Notice(GTK_BUTTONS_OK, _("Gnuplot Data"), "%s", _(refusal));
 		return;
 	}
 
@@ -88,20 +140,10 @@ static void Save_FreqPlots_Touchstone(char *filename, touchstone_type_t type)
 	}
 
 	// Abort if plot data not available
-	if (!freq_sweep_complete())
+	const char *refusal = touchstone_save_refusal();
+	if (refusal != NULL)
 	{
-		Notice(GTK_BUTTONS_OK, _("Touchstone Data"), _("Cannot save: the frequency sweep is incomplete"));
-		return;
-	}
-
-	/* Every layout writes S11 from the feedpoint impedance, and the
-	 * two-port layouts reference S21 to it through the mismatch factor.
-	 * The completed sweep above computes every step, so step zero reports
-	 * impedance availability for the whole file. */
-	if (!meas_has_impedance(0))
-	{
-		Notice(GTK_BUTTONS_OK, _("Touchstone Data"),
-			_("Cannot save: S-parameters need a feedpoint impedance, which this excitation does not provide"));
+		Notice(GTK_BUTTONS_OK, _("Touchstone Data"), "%s", _(refusal));
 		return;
 	}
 
@@ -157,9 +199,10 @@ void Save_FreqPlots_CSV(char *filename)
 	FILE *fp = NULL;
 
 	// Abort if plot data not available
-	if (!freq_sweep_complete())
+	const char *refusal = freqplots_data_save_refusal();
+	if (refusal != NULL)
 	{
-		Notice(GTK_BUTTONS_OK, _("CSV Data"), _("Cannot save: the frequency sweep is incomplete"));
+		Notice(GTK_BUTTONS_OK, _("CSV Data"), "%s", _(refusal));
 		return;
 	}
 

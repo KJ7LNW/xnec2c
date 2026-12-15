@@ -39,7 +39,7 @@
 
 /* Name why the NEC2 editor cannot open, for the disabled menu items' tooltip
  * and the editor's refusal */
-static const char nec2_editor_no_deck_reason[] = N_("No open NEC2 input file");
+static const char *const nec2_editor_no_deck_reason = N_("No open NEC2 input file");
 
 /* Card editors, ended by a row naming no window; each edits one NEC2 editor
  * row through a list store iterator it stores. The GE editor opens through
@@ -1221,6 +1221,35 @@ nec2_editor_items_sync( void )
 {
   for( window_t type = MAIN_WINDOW; type < WINDOW_COUNT; type++ )
     nec2_editor_item_sync( type );
+}
+
+/**
+ * save_items_sync() - Show whether each data save item of a menu can save
+ * @builder: builder holding the menu's items
+ * @items: the menu's save item rows, ended by a row naming no item
+ *
+ * Disables each item, its tooltip naming why, while its save cannot run, and
+ * enables it with no tooltip otherwise.
+ */
+void
+save_items_sync( GtkBuilder *builder, const save_item_t *items )
+{
+  for( const save_item_t *row = items; row->item_id != NULL; row++ )
+  {
+    GtkWidget *item = Builder_Get_Object( builder, row->item_id );
+    const char *refusal = row->refusal();
+
+    if( refusal == NULL )
+    {
+      gtk_widget_set_sensitive( item, TRUE );
+      gtk_widget_set_tooltip_text( item, NULL );
+    }
+    else
+    {
+      gtk_widget_set_sensitive( item, FALSE );
+      gtk_widget_set_tooltip_text( item, _(refusal) );
+    }
+  }
 }
 
 /*-----------------------------------------------------------------------*/

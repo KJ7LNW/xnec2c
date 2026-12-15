@@ -54,6 +54,24 @@
 static int saveas_width;
 static int saveas_height;
 
+/* Data save items of the frequency plots and main window File menus, each
+ * list ended by a row naming no item */
+static const save_item_t freqplots_save_items[] =
+{
+  { .item_id = "freqplots_save_as_gnuplot",         .refusal = freqplots_data_save_refusal },
+  { .item_id = "freqplots_save_as_csv",             .refusal = freqplots_data_save_refusal },
+  { .item_id = "freqplots_save_as_s1p",             .refusal = touchstone_save_refusal },
+  { .item_id = "freqplots_save_as_s2p_max_gain",    .refusal = touchstone_save_refusal },
+  { .item_id = "freqplots_save_as_s2p_viewer_gain", .refusal = touchstone_save_refusal },
+  { .item_id = NULL,                                .refusal = NULL }
+};
+
+static const save_item_t main_save_items[] =
+{
+  { .item_id = "struct_save_currents", .refusal = currents_save_refusal },
+  { .item_id = NULL,                   .refusal = NULL }
+};
+
 /*-----------------------------------------------------------------------*/
 
 /**
@@ -424,6 +442,16 @@ on_struct_save_as_gnuplot_activate(
   file_chooser = Open_Filechooser( GTK_FILE_CHOOSER_ACTION_SAVE,
       "*.gplot", NULL, get_nec_filename_stem(newfn, "-structure.gplot", PATH_MAX),
       rc_config.working_dir );
+}
+
+/* GTK's show signal passes the opening menu and no data; the main window's
+ * File menu items follow current state as the menu opens */
+  void
+on_main_file_menu_show(
+    GtkWidget       *_menu,
+    gpointer         _user_data)
+{
+  save_items_sync( main_window_builder, main_save_items );
 }
 
   void
@@ -1000,6 +1028,16 @@ on_freqplots_save_as_activate(
       rc_config.working_dir );
 }
 
+
+/* GTK's show signal passes the opening menu and no data; the frequency plots
+ * File menu items follow current state as the menu opens */
+  void
+on_freqplots_file_menu_show(
+    GtkWidget       *_menu,
+    gpointer         _user_data)
+{
+  save_items_sync( freqplots_window_builder, freqplots_save_items );
+}
 
   void
 on_freqplots_save_as_gnuplot_activate(

@@ -9429,6 +9429,7 @@ Save NEC2 Editor data first?
                     <child type="submenu">
                       <object class="GtkMenu" id="menuitem5_menu">
                         <property name="can-focus">False</property>
+                        <signal name="show" handler="on_freqplots_file_menu_show" swapped="no"/>
                         <child>
                           <object class="GtkImageMenuItem" id="freqplots_new">
                             <property name="label">gtk-new</property>
@@ -10457,6 +10458,7 @@ See the "Validating a Model" section of the manual to read it beside the AGT tra
                     <child type="submenu">
                       <object class="GtkMenu" id="menuitem1_menu">
                         <property name="can-focus">False</property>
+                        <signal name="show" handler="on_main_file_menu_show" swapped="no"/>
                         <child>
                           <object class="GtkImageMenuItem" id="main_new">
                             <property name="label">gtk-new</property>

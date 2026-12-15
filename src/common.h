@@ -1466,6 +1466,14 @@ typedef struct
   void       (*edit)( int action );
 } card_editor_t;
 
+/* A menu item saving data: its builder id, and its query naming why the
+ * save cannot run, NULL while it can */
+typedef struct
+{
+  const char *item_id;
+  const char *(*refusal)( void );
+} save_item_t;
+
 /* Function prototypes produced by cproto */
 /* calculations.c */
 void qdsrc(int is, complex double v, complex double *e);
@@ -1510,6 +1518,7 @@ void Open_Nec2_Editor(int action);
 void nec2_editor_open(void);
 void nec2_editor_item_sync(window_t type);
 void nec2_editor_items_sync(void);
+void save_items_sync(GtkBuilder *builder, const save_item_t *items);
 gboolean Nec2_Apply_Checkbutton(void);
 void nec2_save_prompt_drop(void);
 void Gtk_Quit(void);
@@ -1931,6 +1940,9 @@ void Save_FreqPlots_S2P_Max_Gain(char *filename);
 void Save_FreqPlots_S2P_Viewer_Gain(char *filename);
 void Save_FreqPlots_CSV(char *filename);
 void Save_FreqPlots_Gnuplot_Data(char *filename);
+const char *freqplots_data_save_refusal(void);
+const char *touchstone_save_refusal(void);
+const char *currents_save_refusal(void);
 void Save_RadPattern_Gnuplot_Data(char *filename);
 void Save_RadPattern_CSV(char *filename);
 void Save_Struct_Gnuplot_Data(char *filename);
