@@ -298,6 +298,7 @@ static void add_goal_row(int meas_index, int enabled)
 	goal_row_list = g_list_append(goal_row_list, gr);
 	rebuild_grid_rows();
 	opt_ui_update_formula_and_values();
+	opt_ui_start_sync();
 }
 
 /*------------------------------------------------------------------------*/
@@ -384,6 +385,7 @@ static void on_goal_toggled(GtkToggleButton *togglebutton, gpointer user_data)
 	(void)user_data;
 
 	opt_ui_update_formula_and_values();
+	opt_ui_start_sync();
 }
 
 /*------------------------------------------------------------------------*/
@@ -587,5 +589,6 @@ static void on_remove_row_clicked(GtkButton *button, gpointer user_data)
 	destroy_goal_row(gr);
 	rebuild_grid_rows();
 	opt_ui_update_formula_and_values();
+	opt_ui_start_sync();
 	opt_file_save();
 }

@@ -48,6 +48,13 @@
 #include "opengl/opengl_msaa.h"
 #endif
 
+#ifndef HAVE_INOTIFY
+/* The optimizer output item's reason, shown by its tooltip and by the
+ * notice answering --optimize */
+static const char *const optimizer_output_no_inotify_reason =
+  N_("xnec2c was built without inotify support: the optimizer cannot be enabled.");
+#endif
+
 
 /*-----------------------------------------------------------------------*/
 
@@ -471,6 +478,21 @@ on_struct_save_currents_activate(
 }
 
 
+/**
+ * optimizer_output_item_init - disable the optimizer output item, naming why,
+ * in a build whose file watcher cannot start
+ */
+  void
+optimizer_output_item_init( void )
+{
+#ifndef HAVE_INOTIFY
+  GtkWidget *item = Builder_Get_Object( main_window_builder, "optimizer_output" );
+
+  gtk_widget_set_sensitive( item, FALSE );
+  gtk_widget_set_tooltip_text( item, _(optimizer_output_no_inotify_reason) );
+#endif
+}
+
   void
 on_optimizer_output_toggled(
     GtkMenuItem     *menuitem,
@@ -480,8 +502,9 @@ on_optimizer_output_toggled(
     if (!gtk_check_menu_item_get_active(GTK_CHECK_MENU_ITEM(menuitem)))
 		return;
 
-    Notice(GTK_BUTTONS_OK, _("xnec2c geometry optimizer"),
-        _("xnec2c was built without inotify support: the optimizer cannot be enabled."));
+    /* --optimize checks the item programmatically, past its disabled state */
+    Notice(GTK_BUTTONS_OK, _("xnec2c geometry optimizer"), "%s",
+        _(optimizer_output_no_inotify_reason));
     gtk_check_menu_item_set_active(GTK_CHECK_MENU_ITEM(menuitem), FALSE);
     return;
 #endif

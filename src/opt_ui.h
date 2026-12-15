@@ -37,6 +37,16 @@ void opt_ui_init(GtkBuilder *builder);
 void opt_ui_cleanup(void);
 
 /**
+ * opt_ui_start_sync - show whether Start can begin an optimization, naming why not
+ *
+ * Derives the Start button's sensitivity and tooltip from the optimizer's
+ * run state, the Opt-flagged symbols and the enabled fitness goals; each
+ * edge changing one of them calls it.  Does nothing while the panel is not
+ * built.
+ */
+void opt_ui_start_sync(void);
+
+/**
  * opt_ui_get_fitness_config - read current UI state into fitness config
  * @cfg: output config to populate
  */

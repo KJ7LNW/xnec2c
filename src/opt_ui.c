@@ -289,6 +289,9 @@ void opt_ui_init(GtkBuilder *builder)
 	on_algo_changed(GTK_COMBO_BOX(algo_combo), NULL);
 
 	opt_ui_update_formula_and_values();
+
+	/* Show whether Start can begin an optimization on the loaded state */
+	opt_ui_start_sync();
 }
 
 /*------------------------------------------------------------------------*/

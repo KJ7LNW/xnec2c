@@ -35,6 +35,164 @@ static gboolean opt_status_tick(gpointer user_data)
 }
 
 /**
+ * opt_vars_range_refusal - name the Opt-flagged variables whose min reaches their max
+ * @vars: Opt-flagged variables
+ * @num_vars: count of @vars
+ *
+ * Return: a translated reason the caller frees with g_free(), or NULL when
+ * every range is valid
+ */
+static gchar *opt_vars_range_refusal(const simple_var_t *vars, int num_vars)
+{
+	int bad = 0;
+	char bad_names[256];
+	gchar *refusal;
+
+	bad_names[0] = '\0';
+	for (int i = 0; i < num_vars; i++)
+	{
+		if (vars[i].min && vars[i].max)
+		{
+			double lo = gsl_vector_get(vars[i].min, 0);
+			double hi = gsl_vector_get(vars[i].max, 0);
+			if (lo >= hi)
+			{
+				if (bad > 0)
+				{
+					strncat(bad_names, ", ",
+						sizeof(bad_names) - strlen(bad_names) - 1);
+				}
+				strncat(bad_names, vars[i].name,
+					sizeof(bad_names) - strlen(bad_names) - 1);
+				bad++;
+			}
+		}
+	}
+
+	if (bad > 0)
+	{
+		/* xgettext:c-format */
+		refusal = g_strdup_printf(
+			_("%d variable(s) have min >= max: %s\n"
+			"Set different min and max values for each optimized variable."),
+			bad, bad_names);
+	}
+	else
+	{
+		/* Every flagged range is valid */
+		refusal = NULL;
+	}
+
+	return refusal;
+}
+
+/*------------------------------------------------------------------------*/
+
+/**
+ * opt_goals_refusal - name the missing enabled fitness goal
+ *
+ * Return: a translated reason the caller frees with g_free(), or NULL when
+ * a fitness goal is enabled
+ */
+static gchar *opt_goals_refusal(void)
+{
+	fitness_config_t fit_cfg;
+	gboolean have_goal = FALSE;
+	gchar *refusal;
+
+	opt_ui_get_fitness_config(&fit_cfg);
+	for (int g = 0; g < fit_cfg.num_obj && !have_goal; g++)
+	{
+		have_goal = fit_cfg.obj[g].enabled != 0;
+	}
+	fitness_config_free(&fit_cfg);
+
+	if (have_goal)
+	{
+		refusal = NULL;
+	}
+	else
+	{
+		refusal = g_strdup(_("No fitness goals are enabled.\n"
+			"Check at least one metric in the Fitness Goals grid."));
+	}
+
+	return refusal;
+}
+
+/*------------------------------------------------------------------------*/
+
+/**
+ * opt_start_refusal - name why the panel's state lets no optimization start
+ *
+ * Reads the Opt-flagged symbols and the enabled fitness goals as Start
+ * passes them to the optimizer, the symbols' refusal ahead of the goals'.
+ *
+ * Return: a translated reason the caller frees with g_free(), or NULL when
+ * an optimization can start
+ */
+static gchar *opt_start_refusal(void)
+{
+	simple_var_t *vars;
+	int num_vars;
+	gchar *refusal;
+
+	num_vars = sy_overrides_get_opt_vars(&vars);
+	if (num_vars == 0)
+	{
+		refusal = g_strdup(_("No variables are flagged for optimization.\n"
+			"Check the Opt column for variables to optimize."));
+	}
+	else
+	{
+		refusal = opt_vars_range_refusal(vars, num_vars);
+		sy_overrides_free_opt_vars(vars, num_vars);
+	}
+
+	if (refusal == NULL)
+	{
+		refusal = opt_goals_refusal();
+	}
+	else
+	{
+		/* The symbols' refusal names why */
+	}
+
+	return refusal;
+}
+
+/*------------------------------------------------------------------------*/
+
+/**
+ * opt_ui_start_sync - show whether Start can begin an optimization, naming why not
+ */
+void opt_ui_start_sync(void)
+{
+	gchar *refusal;
+
+	/* The SY overrides window holds no panel until opt_ui_init builds it */
+	if (start_button == NULL)
+	{
+		return;
+	}
+
+	if (opt_is_running())
+	{
+		/* Cancel ends the running optimization */
+		gtk_widget_set_sensitive(start_button, FALSE);
+	}
+	else
+	{
+		refusal = opt_start_refusal();
+		gtk_widget_set_sensitive(start_button, refusal == NULL);
+		gtk_widget_set_tooltip_text(start_button, refusal);
+		g_free(refusal);
+	}
+}
+
+/*------------------------------------------------------------------------*/
+
+/**
  * opt_finished - optimizer completion handler, the on_complete event
  *
  * Registered with opt_start and fired on the main thread when the worker
@@ -59,7 +217,7 @@ static void opt_finished(gpointer _u)
 	}
 
 	/* Optimization finished: update UI */
-	gtk_widget_set_sensitive(start_button, TRUE);
+	opt_ui_start_sync();
 	gtk_widget_set_sensitive(cancel_button, FALSE);
 	sy_overrides_apply_resume();
 	config_widget_set_sensitive(&calc_data.fmhz_save, TRUE);
@@ -121,6 +279,7 @@ void on_opt_start_clicked(GtkButton *button, gpointer user_data)
 	int stagnant_count;
 	double stagnant_tol;
 	int ret;
+	gchar *refusal;
 
 	(void)button;
 	(void)user_data;
@@ -130,79 +289,19 @@ void on_opt_start_clicked(GtkButton *button, gpointer user_data)
 		return;
 	}
 
-	/* Collect Opt-flagged variables */
-	num_vars = sy_overrides_get_opt_vars(&vars);
-	if (num_vars == 0)
+	/* Start stays disabled while a refusal stands, so only a programmatic
+	 * click meets one here */
+	refusal = opt_start_refusal();
+	if (refusal != NULL)
 	{
-		Notice(GTK_BUTTONS_OK, _("Optimization"),
-			_("No variables are flagged for optimization.\n"
-			"Check the Opt column for variables to optimize."));
+		Notice(GTK_BUTTONS_OK, _("Optimization"), "%s", refusal);
+		g_free(refusal);
 		return;
 	}
 
-	/* Check for zero-range variables (min >= max) */
-	{
-		int bad = 0;
-		char bad_names[256];
-
-		bad_names[0] = '\0';
-		for (int i = 0; i < num_vars; i++)
-		{
-			if (vars[i].min && vars[i].max)
-			{
-				double lo = gsl_vector_get(vars[i].min, 0);
-				double hi = gsl_vector_get(vars[i].max, 0);
-				if (lo >= hi)
-				{
-					if (bad > 0)
-					{
-						strncat(bad_names, ", ",
-							sizeof(bad_names) - strlen(bad_names) - 1);
-					}
-					strncat(bad_names, vars[i].name,
-						sizeof(bad_names) - strlen(bad_names) - 1);
-					bad++;
-				}
-			}
-		}
-		if (bad > 0)
-		{
-			Notice(GTK_BUTTONS_OK, _("Optimization"),
-				_("%d variable(s) have min >= max: %s\n"
-				"Set different min and max values for each optimized variable."),
-				bad, bad_names);
-			sy_overrides_free_opt_vars(vars, num_vars);
-			return;
-		}
-	}
-
-	/* Read fitness config from UI */
+	/* Collect Opt-flagged variables and the fitness config from the UI */
+	num_vars = sy_overrides_get_opt_vars(&vars);
 	opt_ui_get_fitness_config(&fit_cfg);
-
-	/* Verify at least one fitness goal is enabled */
-	{
-		int have_goal = 0;
-		int g;
-
-		for (g = 0; g < fit_cfg.num_obj; g++)
-		{
-			if (fit_cfg.obj[g].enabled)
-			{
-				have_goal = 1;
-				break;
-			}
-		}
-
-		if (!have_goal)
-		{
-			sy_overrides_free_opt_vars(vars, num_vars);
-			fitness_config_free(&fit_cfg);
-			Notice(GTK_BUTTONS_OK, _("Optimization"),
-				_("No fitness goals are enabled.\n"
-				"Check at least one metric in the Fitness Goals grid."));
-			return;
-		}
-	}
 
 	/* Persist all current overrides to .sy before starting */
 	sy_overrides_save_state();
@@ -282,7 +381,7 @@ void on_opt_start_clicked(GtkButton *button, gpointer user_data)
 
 	if (ret == 0)
 	{
-		gtk_widget_set_sensitive(start_button, FALSE);
+		opt_ui_start_sync();
 		gtk_widget_set_sensitive(cancel_button, TRUE);
 		sy_overrides_apply_suspend();
 		config_widget_set_sensitive(&calc_data.fmhz_save, FALSE);

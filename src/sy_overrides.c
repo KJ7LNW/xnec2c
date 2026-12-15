@@ -343,6 +343,9 @@ on_min_entry_changed(GtkEditable *editable, gpointer user_data)
   {
     /* Invalid input: adjustment unchanged */
   }
+
+  /* The min text bounds the range Start checks */
+  opt_ui_start_sync();
 }
 
 /*------------------------------------------------------------------------*/
@@ -369,6 +372,9 @@ on_max_entry_changed(GtkEditable *editable, gpointer user_data)
   {
     /* Invalid input: adjustment unchanged */
   }
+
+  /* The max text bounds the range Start checks */
+  opt_ui_start_sync();
 }
 
 /*------------------------------------------------------------------------*/
@@ -1256,6 +1262,9 @@ sy_overrides_refresh(void)
   if( collect_array->len == 0 )
   {
     g_ptr_array_free(collect_array, TRUE);
+
+    /* A deck holding no symbol gives Start nothing to optimize */
+    opt_ui_start_sync();
     return;
   }
 
@@ -1340,6 +1349,9 @@ sy_overrides_refresh(void)
 
   apply_visibility_filter();
   last_applied_hash = compute_override_hash();
+
+  /* The rebuilt rows decide whether Start has a symbol to optimize */
+  opt_ui_start_sync();
 }
 
 /*------------------------------------------------------------------------*/
@@ -1543,6 +1555,9 @@ on_opt_check_toggled(GtkToggleButton *button, gpointer user_data)
     set_row_sensitivity(row,
         gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(row->override_check)));
   }
+
+  /* The Opt flags decide whether Start has a symbol to optimize */
+  opt_ui_start_sync();
 }
 
 /*------------------------------------------------------------------------*/
