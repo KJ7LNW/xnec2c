@@ -1518,6 +1518,9 @@ gui_present( void )
   Set_Window_Geometry( main_window,
       rc_config.main_x, rc_config.main_y,
       rc_config.main_width, rc_config.main_height );
+
+  /* Show whether the NEC2 editor can open on the deck loaded at launch */
+  nec2_editor_item_sync( MAIN_WINDOW );
   gtk_widget_show( main_window );
 
   g_idle_add( Restore_Windows, NULL );

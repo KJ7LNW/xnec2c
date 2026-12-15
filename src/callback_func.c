@@ -37,6 +37,10 @@
 #include "deck/deck_text.h"
 #include "optimizers/opt_session.h"
 
+/* Name why the NEC2 editor cannot open, for the disabled menu items' tooltip
+ * and the editor's refusal */
+static const char nec2_editor_no_deck_reason[] = N_("No open NEC2 input file");
+
 /* Card editors, ended by a row naming no window; each edits one NEC2 editor
  * row through a list store iterator it stores. The GE editor opens through
  * Gend_Editor(), which creates its own window, so its row names no card */
@@ -1084,6 +1088,7 @@ Filechooser_Response(
       if( nec2_edit_window == NULL )
       {
         Close_File( &input_fp );
+        nec2_editor_items_sync();
         Open_Nec2_Editor( NEC2_EDITOR_NEW );
       }
       else Nec2_Input_File_Treeview( NEC2_EDITOR_NEW );
@@ -1163,7 +1168,7 @@ nec2_editor_open( void )
   /* Abort if no open input file */
   if( input_fp == NULL )
   {
-    Stop( ERR_OK, _("No open NEC2 input file") );
+    Stop( ERR_OK, "%s", _(nec2_editor_no_deck_reason) );
     return;
   }
 
@@ -1176,6 +1181,45 @@ nec2_editor_open( void )
   {
     /* An open editor keeps the card list its user selected */
   }
+}
+
+/**
+ * nec2_editor_item_sync() - Show whether a window's NEC2 editor item can open
+ * @type: window holding the menu item
+ *
+ * Disables the item, its tooltip naming why, while no deck is open, and
+ * enables it with no tooltip otherwise.  A window holding no builder holds no
+ * item to show.
+ */
+void
+nec2_editor_item_sync( window_t type )
+{
+  GtkWidget *item = window_nec2_edit_item( type );
+
+  if( item == NULL )
+    return;
+
+  if( input_fp == NULL )
+  {
+    gtk_widget_set_sensitive( item, FALSE );
+    gtk_widget_set_tooltip_text( item, _(nec2_editor_no_deck_reason) );
+  }
+  else
+  {
+    gtk_widget_set_sensitive( item, TRUE );
+    gtk_widget_set_tooltip_text( item, NULL );
+  }
+}
+
+/**
+ * nec2_editor_items_sync() - Show whether every window's NEC2 editor item can
+ * open, after the deck opens or closes
+ */
+void
+nec2_editor_items_sync( void )
+{
+  for( window_t type = MAIN_WINDOW; type < WINDOW_COUNT; type++ )
+    nec2_editor_item_sync( type );
 }
 
 /*-----------------------------------------------------------------------*/

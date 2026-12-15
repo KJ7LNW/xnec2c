@@ -108,13 +108,15 @@ calculation_idle_announce( void )
  * input_load_release_failed() - End a load that read no model
  *
  * Draws stay blocked until a load succeeds, while the released INPUT_PENDING
- * lets a later save, open, revert or file change load the deck again.
+ * lets a later save, open, revert or file change load the deck again.  The
+ * NEC2 editor items follow whether the rejected deck stayed open.
  */
   static void
 input_load_release_failed( void )
 {
   input_failed = TRUE;
   ClearFlag( INPUT_PENDING );
+  nec2_editor_items_sync();
   calculation_idle_announce();
 }
 
@@ -436,6 +438,9 @@ Open_Input_File( gpointer arg )
 
   /* Close symbol overrides window if no symbols defined */
   sy_overrides_close_if_empty();
+
+  /* Enable the NEC2 editor items for the loaded deck */
+  nec2_editor_items_sync();
 
   /* A load that started no sweep leaves the calculation idle */
   calculation_idle_announce();

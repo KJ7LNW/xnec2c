@@ -26,6 +26,7 @@
 gboolean window_is_open(window_t type);
 gboolean window_build(window_t type);
 GtkBuilder *window_builder(window_t type);
+GtkWidget *window_nec2_edit_item(window_t type);
 view_t *window_view(window_t type);
 void window_view_spins_bind(window_t type);
 void window_view_create(window_t type);

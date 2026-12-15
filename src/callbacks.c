@@ -315,6 +315,7 @@ on_new_activate(
   if( nec2_edit_window == NULL )
   {
     Close_File( &input_fp );
+    nec2_editor_items_sync();
     Open_Nec2_Editor( NEC2_EDITOR_NEW );
   }
   else Nec2_Input_File_Treeview( NEC2_EDITOR_NEW );
@@ -1933,6 +1934,7 @@ on_nec2_save_dialog_response(
       if( nec2_edit_window == NULL )
       {
         Close_File( &input_fp );
+        nec2_editor_items_sync();
         Open_Nec2_Editor( NEC2_EDITOR_NEW );
       }
       else Nec2_Input_File_Treeview( NEC2_EDITOR_NEW );
@@ -1975,6 +1977,7 @@ on_nec2_save_dialog_response(
       if( nec2_edit_window == NULL )
       {
         Close_File( &input_fp );
+        nec2_editor_items_sync();
         Open_Nec2_Editor( NEC2_EDITOR_NEW );
       }
       else Nec2_Input_File_Treeview( NEC2_EDITOR_NEW );

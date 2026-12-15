@@ -86,7 +86,8 @@ typedef struct
 /* Resources one window owns.  A window carrying no main-window menu item
  * leaves both menu members null, and a window presenting no rotatable view
  * leaves the view member null and its view_spec zeroed.  The main window,
- * which main() constructs, leaves the build member null. */
+ * which main() constructs, leaves the build member null.  Every window names
+ * the menu item opening the NEC2 editor in its nec2_edit_item member. */
 typedef struct
 {
   GtkWidget     **window;
@@ -96,6 +97,7 @@ typedef struct
   window_view_spec_t view_spec;
   const char     *menu_item;
   window_menu_handler_t menu_handler;
+  const char     *nec2_edit_item;
   void          (*build)(void);
   window_geom_ref_t geom;
   window_place_t  place;
@@ -125,6 +127,7 @@ static const window_desc_t window_desc[WINDOW_COUNT] =
             .handler =
               G_CALLBACK(on_main_zoom_spinbutton_value_changed) },
           .changed_cb = structure_view_changed_cb },
+      .nec2_edit_item = "nec2_edit",
       .geom = { .x = &rc_config.main_x, .y = &rc_config.main_y,
                 .width = &rc_config.main_width,
                 .height = &rc_config.main_height } },
@@ -132,6 +135,7 @@ static const window_desc_t window_desc[WINDOW_COUNT] =
     { .window = &freqplots_window, .builder = &freqplots_window_builder,
       .canvas = CANVAS_FREQPLOTS, .menu_item = "main_freqplots",
       .menu_handler = on_main_freqplots_activate,
+      .nec2_edit_item = "freqplots_nec2_edit",
       .build = freqplots_window_build,
       .geom = { .x = &rc_config.freqplots_x, .y = &rc_config.freqplots_y,
                 .width = &rc_config.freqplots_width,
@@ -157,6 +161,7 @@ static const window_desc_t window_desc[WINDOW_COUNT] =
           .changed_cb = rdpattern_view_changed_cb },
       .menu_item = "main_rdpattern",
       .menu_handler = on_main_rdpattern_activate,
+      .nec2_edit_item = "rdpattern_nec2_edit",
       .build = rdpattern_window_build,
       .geom = { .x = &rc_config.rdpattern_x, .y = &rc_config.rdpattern_y,
                 .width = &rc_config.rdpattern_width,
@@ -286,6 +291,26 @@ window_builder(window_t type)
   return( *row->builder );
 
 } /* window_builder() */
+
+/*-----------------------------------------------------------------------*/
+
+/**
+ * window_nec2_edit_item() - Name the menu item opening the NEC2 editor
+ * @type: window whose menu item is addressed
+ *
+ * Return: the menu item, or NULL while the window holds no builder.
+ */
+GtkWidget *
+window_nec2_edit_item(window_t type)
+{
+  const window_desc_t *row = window_row( type );
+
+  if( (row == NULL) || (*row->builder == NULL) )
+    return NULL;
+
+  return( Builder_Get_Object(*row->builder, row->nec2_edit_item) );
+
+} /* window_nec2_edit_item() */
 
 /*-----------------------------------------------------------------------*/
 
@@ -601,6 +626,9 @@ window_present(window_t type)
 
   if( *row->geom.x < 0 || *row->geom.y < 0 )
     window_default_origin( type, row->geom.x, row->geom.y );
+
+  /* Show whether the NEC2 editor can open on the current deck */
+  nec2_editor_item_sync( type );
 
   /* Request geometry and show after all structural mutations and
    * widget state restorations so sizing is the last layout operation */
