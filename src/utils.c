@@ -36,17 +36,43 @@
 #define NOTICE_WRAP_CHARS 80
 #define NOTICE_SCREEN_FRACTION 0.6
 
+/* Terminal form of a notice: its title, then its body */
+#define NOTICE_LOG_FORMAT "\n=== Notice: %s ===\n%s\n\n"
+
 /* Report of an err value outside ERR_OK and ERR_STOP, with the message it carried */
 #define STOP_ERR_INVALID "invalid err=%d: %s\n"
 
-/* One calling context's route through Stop(): the first row whose applies()
- * holds selects the outcome, and the sentinel row's outcome serves every other
- * context. */
+/* The kinds of message a route names an outcome for: a Stop() error and a
+ * Notice() */
+typedef enum
+{
+  MESSAGE_KIND_STOP,
+  MESSAGE_KIND_NOTICE,
+  MESSAGE_KIND_COUNT
+} message_kind_t;
+
+/* Where a route sends a notice: NOTICE_ROUTE_NONE, which a row omitting
+ * .notice holds, leaves the notice to the rows below; NOTICE_ROUTE_LOG writes
+ * it to the terminal alone, at error level; NOTICE_ROUTE_WINDOW writes it at
+ * notice level beside its window */
+typedef enum
+{
+  NOTICE_ROUTE_NONE,
+  NOTICE_ROUTE_LOG,
+  NOTICE_ROUTE_WINDOW,
+  NOTICE_ROUTE_COUNT
+} notice_route_t;
+
+/* One calling context's route for each kind of message: the first row whose
+ * applies() holds and which names an outcome for the message's kind selects
+ * that outcome, and the sentinel row's outcomes serve every other context.
+ * stop() logs or shows an error, and notice names where a notice goes. */
 typedef struct
 {
-  gboolean (*applies)( void );
-  void     (*outcome)( int err, const char *mesg );
-} stop_route_t;
+  gboolean       (*applies)( void );
+  void           (*stop)( int err, const char *mesg );
+  notice_route_t notice;
+} message_route_t;
 
 // The thread that initialized GTK, the one thread that calls it
 static GThread *gtk_thread;
@@ -61,24 +87,27 @@ static void stop_log_halt( int err, const char *mesg );
 static void stop_dialog( int err, const char *mesg );
 static void stop_step_fault( int err, const char *mesg );
 
-/* Routes in priority order: a frequency step computing on the calling thread
- * voids its result with the error, which its sweep reports once it collects
- * the step; a child process has no display, a batch run's load leaves ending
- * the run to the load's failure path, the rest of a batch run has no operator,
- * the sweep driver's body retires its sweep at its next step, an optimizer
- * evaluation would raise one dialog per point, and a thread other than GTK's
- * builds no window, so each of them logs; every other context, on the GTK
- * thread, shows the error dialog and leaves a running sweep running. */
-static const stop_route_t stop_routes[] =
+/* Routes in priority order.  An error: a frequency step computing on the
+ * calling thread voids its result with the error, which its sweep reports once
+ * it collects the step; a child process has no display, a batch run's load
+ * leaves ending the run to the load's failure path, the rest of a batch run has
+ * no operator, the sweep driver's body retires its sweep at its next step, an
+ * optimizer evaluation would raise one dialog per point, and a thread other
+ * than GTK's builds no window, so each of them logs; every other context, on
+ * the GTK thread, shows the error dialog and leaves a running sweep running.
+ * A notice: a batch run and a thread other than GTK's log it alone, and every
+ * other context logs it and shows its window; a row naming no notice outcome
+ * leaves the notice to the rows below it. */
+static const message_route_t message_routes[] =
 {
-  { .applies = freq_step_computing, .outcome = stop_step_fault },
-  { .applies = isChild,            .outcome = stop_log      },
-  { .applies = stop_in_batch_load, .outcome = stop_log      },
-  { .applies = stop_in_batch,      .outcome = stop_log_quit },
-  { .applies = freq_loop_driving,  .outcome = stop_log_halt },
-  { .applies = stop_in_optimizer,  .outcome = stop_log      },
-  { .applies = stop_off_gtk_thread, .outcome = stop_log     },
-  { .applies = NULL,               .outcome = stop_dialog   },
+  { .applies = freq_step_computing, .stop = stop_step_fault },
+  { .applies = isChild,             .stop = stop_log        },
+  { .applies = stop_in_batch_load,  .stop = stop_log        },
+  { .applies = stop_in_batch,       .stop = stop_log_quit,   .notice = NOTICE_ROUTE_LOG },
+  { .applies = freq_loop_driving,   .stop = stop_log_halt   },
+  { .applies = stop_in_optimizer,   .stop = stop_log        },
+  { .applies = stop_off_gtk_thread, .stop = stop_log,        .notice = NOTICE_ROUTE_LOG },
+  { .applies = NULL,                .stop = stop_dialog,     .notice = NOTICE_ROUTE_WINDOW },
 };
 
 /**
@@ -301,25 +330,84 @@ static gboolean gtk_thread_calling(void)
 }
 
 /**
+ * message_route_names() - report whether a route names an outcome for a kind
+ * of message
+ * @route: message_routes[] row
+ * @kind:  kind of the message raised
+ *
+ * Return: TRUE when @route names the outcome of a @kind message.
+ */
+static gboolean message_route_names(const message_route_t *route, message_kind_t kind)
+{
+	gboolean names = FALSE;
+
+	switch (kind)
+	{
+	case MESSAGE_KIND_STOP:
+		names = (route->stop != NULL);
+		break;
+	case MESSAGE_KIND_NOTICE:
+		names = (route->notice != NOTICE_ROUTE_NONE);
+		break;
+	case MESSAGE_KIND_COUNT:
+		BUG("no route outcome serves message kind %d\n", kind);
+		break;
+	}
+
+	return names;
+}
+
+/**
+ * message_route_select() - select the route of a message raised in the
+ * calling context
+ * @kind: kind of the message raised
+ *
+ * Return: the first message_routes[] row naming an outcome for @kind whose
+ * applies() holds, else the sentinel row, which names one for every kind.
+ */
+static const message_route_t *message_route_select(message_kind_t kind)
+{
+	const message_route_t *route = message_routes;
+
+	while ((route->applies != NULL) &&
+		!(message_route_names(route, kind) && route->applies()))
+		route++;
+
+	return route;
+}
+
+/**
  * notice_log() - write a notice to the terminal and report whether it may show
  * @title:   heading of the notice
  * @message: body text
  *
- * A notice raised in a batch run, or off the GTK thread, which alone may call
- * GTK, reaches the terminal alone, at error level.
+ * The calling context's message_routes[] row names where the notice goes: the
+ * terminal alone, at error level, in a batch run or off the GTK thread, which
+ * alone may call GTK, else the terminal at notice level beside its window.
  *
  * Return: TRUE when the notice may present a window as well.
  */
 static gboolean notice_log(const char *title, const char *message)
 {
-	gboolean on_screen = (gtk_thread_calling() && !rc_config.batch_mode);
+	notice_route_t notice_route = message_route_select(MESSAGE_KIND_NOTICE)->notice;
+	gboolean shown = FALSE;
 
-	if (on_screen)
-		pr_notice("\n=== Notice: %s ===\n%s\n\n", title, message);
-	else
-		pr_err("\n=== Notice: %s ===\n%s\n\n", title, message);
+	switch (notice_route)
+	{
+	case NOTICE_ROUTE_LOG:
+		pr_err(NOTICE_LOG_FORMAT, title, message);
+		break;
+	case NOTICE_ROUTE_WINDOW:
+		pr_notice(NOTICE_LOG_FORMAT, title, message);
+		shown = TRUE;
+		break;
+	case NOTICE_ROUTE_NONE:
+	case NOTICE_ROUTE_COUNT:
+		BUG("notice route %d names no destination: %s\n", notice_route, title);
+		break;
+	}
 
-	return on_screen;
+	return shown;
 }
 
 /**
@@ -587,8 +675,8 @@ step_fault_keep( fault_subject_t subject, int index, int err, const char *mesg )
  * @err: log severity of an error the step already holds, as stop_log() takes it
  * @mesg: message, possibly holding newlines
  *
- * The stop_routes[] outcome of a Stop() raised inside a frequency step; its
- * signature is the route outcome contract.
+ * The message_routes[] error outcome of a Stop() raised inside a frequency
+ * step; its signature is the route outcome contract.
  */
 static void
 stop_step_fault( int err, const char *mesg )
@@ -694,10 +782,10 @@ stop_in_optimizer( void )
 
 /**
  * stop_off_gtk_thread() - report whether a thread other than GTK's raises the
- * error
+ * message
  *
  * Return: TRUE off the thread gtk_thread_record() recorded, the one thread
- * that builds the error dialog
+ * that builds the error dialog and notice windows
  */
 static gboolean
 stop_off_gtk_thread( void )
@@ -712,8 +800,9 @@ stop_off_gtk_thread( void )
  * @format: printf-style message format
  * @...: arguments matching @format
  *
- * The first stop_routes[] row whose applies() holds selects the route, and
- * Stop() returns once that route has logged or shown the error.
+ * The first message_routes[] row naming an error outcome whose applies()
+ * holds selects the route, and Stop() returns once that route has logged or
+ * shown the error.
  *
  * Return: @err
  */
@@ -722,15 +811,12 @@ Stop( int err, const char *format, ... )
 {
   char mesg[STOP_MESG_SIZE];
   va_list args;
-  const stop_route_t *route = stop_routes;
 
   va_start(args, format);
   vsnprintf(mesg, sizeof(mesg), format, args);
   va_end(args);
 
-  while( (route->applies != NULL) && !route->applies() )
-    route++;
-  route->outcome( err, mesg );
+  message_route_select( MESSAGE_KIND_STOP )->stop( err, mesg );
 
   return( err );
 } /* Stop() */

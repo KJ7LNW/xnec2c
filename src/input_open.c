@@ -147,9 +147,9 @@ Open_Input_File( gpointer arg )
   static char prev_input_file[PATH_MAX] = "";
   gboolean ok, new;
 
-  /* Reject reentry while a load holds input_fp, so the Close_File below
-   * cannot null the handle mid-parse in a nested main loop, eg the modal
-   * run of a Notice() the parse raises. */
+  /* Reject reentry while a load holds INPUT_PENDING, so a load dispatched
+   * from a nested main loop this load runs, eg the event flush inside the
+   * Stop_Frequency_Loop() call below, starts no second load inside this one. */
   if( isFlagSet(INPUT_PENDING) )
     return( FALSE );
 
