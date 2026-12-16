@@ -848,8 +848,6 @@ Wire_Editor( int action )
     save_data = load_wire = FALSE;
   } /* Save on Apply, OK, or New with unapplied edits */
 
-  sy_errors_begin();
-
   /* Read int data from the wire editor; capture expression text if present */
   for( idi = SPIN_COL_I1; idi <= SPIN_COL_I2; idi++ )
   {
@@ -874,8 +872,6 @@ Wire_Editor( int action )
     else
       fv[idx] = gtk_spin_button_get_value( spin );
   }
-
-  sy_errors_end();
 
   /* The diameter fields give the cards' radii */
   fv[WIRE_DIA]  = diameter_field_radius( fv[WIRE_DIA], geom_edit_fexprs[WIRE_DIA] );
@@ -1341,8 +1337,6 @@ Patch_Editor( int action )
   }
   else /* Set int data from the patch editor (SM card); capture expressions */
   {
-    sy_errors_begin();
-
     for( idi = SPIN_COL_I1; idi <= SPIN_COL_I2; idi++ )
     {
       gdouble val = 0.0;
@@ -1353,8 +1347,6 @@ Patch_Editor( int action )
       iv[idi] = (gint)val;
     }
   }
-
-  sy_errors_begin();
 
   /* Read float data from the patch editor; capture expression text.
    * SP card: F1-F6 (PATCH_X1-PATCH_Z2) use geom_edit_fexprs.
@@ -1371,8 +1363,6 @@ Patch_Editor( int action )
         Builder_Get_Object(patch_editor_builder, fspin[idx-1]) );
     expr_edit_save_field(spin, &fv[idx], patch_sc_fexprs[idx-PATCH_X3], EXPR_FIELD_LEN);
   }
-
-  sy_errors_end();
 
   /* Save data to nec2 editor if appropriate */
   if( (action == EDITOR_APPLY) || ((action == EDITOR_NEW) && save_data) ||
@@ -1860,8 +1850,6 @@ Arc_Editor( int action )
     save_data = load_wire = FALSE;
   } /* Save on Apply, OK, or New with unapplied edits */
 
-  sy_errors_begin();
-
   /* Read int data from the arc editor; capture expression text */
   for( idi = SPIN_COL_I1; idi <= SPIN_COL_I2; idi++ )
   {
@@ -1880,8 +1868,6 @@ Arc_Editor( int action )
         Builder_Get_Object(arc_editor_builder, fspin[idx]) );
     expr_edit_save_field(spin, &fv[idx], geom_edit_fexprs[idx], EXPR_FIELD_LEN);
   }
-
-  sy_errors_end();
 
   fv[ARC_DIA] /= 2.0;
 
@@ -2142,8 +2128,6 @@ Helix_Editor( int action )
     save_data = load_wire = FALSE;
   } /* Save on Apply, OK, or New with unapplied edits */
 
-  sy_errors_begin();
-
   /*** Read int data from the helix editor; capture expression text ***/
   {
     gdouble val = 0.0;
@@ -2170,8 +2154,6 @@ Helix_Editor( int action )
     else
       fv[idx] = gtk_spin_button_get_value( spin );
   }
-
-  sy_errors_end();
 
   fv[HELIX_DIA] /= 2.0;
   helix_len = fv[SPIN_COL_F2];
@@ -2666,8 +2648,6 @@ Reflect_Editor( int action )
     ck *= 10;
   }
 
-  sy_errors_begin();
-
   /* Read tag inc from the reflect editor; capture expression text */
   {
     gdouble val = 0.0;
@@ -2677,8 +2657,6 @@ Reflect_Editor( int action )
     expr_edit_save_field(spin, &val, geom_edit_iexprs[SPIN_COL_I1], EXPR_FIELD_LEN);
     iv[SPIN_COL_I1] = (gint)val;
   }
-
-  sy_errors_end();
 
   busy = FALSE;
 
@@ -2829,8 +2807,6 @@ Scale_Editor( int action )
       return;
 
     case EDITOR_DATA: /* Some data changed in editor window */
-      sy_errors_begin();
-
       /* Read int data from the scale editor; capture expression text */
       for( idi = SPIN_COL_I1; idi <= SPIN_COL_I2; idi++ )
       {
@@ -2846,8 +2822,6 @@ Scale_Editor( int action )
       spin = GTK_SPIN_BUTTON( Builder_Get_Object(
             scale_editor_builder, "scale_factor_spinbutton") );
       expr_edit_save_field(spin, &scale, geom_edit_fexprs[0], EXPR_FIELD_LEN);
-
-      sy_errors_end();
 
       save_data = TRUE;
 
@@ -2978,8 +2952,6 @@ Cylinder_Editor( int action )
 
   } /* switch( action ) */
 
-  sy_errors_begin();
-
   /* Read int data from the cylinder editor; capture expression text */
   for( idi = SPIN_COL_I1; idi <= SPIN_COL_I2; idi++ )
   {
@@ -2990,8 +2962,6 @@ Cylinder_Editor( int action )
     expr_edit_save_field(spin, &val, geom_edit_iexprs[idi], EXPR_FIELD_LEN);
     iv[idi] = (gint)val;
   }
-
-  sy_errors_end();
 
   busy = FALSE;
 
@@ -3138,8 +3108,6 @@ Transform_Editor( int action )
 
   } /* switch( action ) */
 
-  sy_errors_begin();
-
   /* Read int data from the transform editor; capture expression text.
    * I1-I2 have shadow columns; I3 is stored in F7, no shadow column. */
   for( idi = SPIN_COL_I1; idi <= SPIN_COL_I3; idi++ )
@@ -3163,8 +3131,6 @@ Transform_Editor( int action )
         Builder_Get_Object(transform_editor_builder, fspin[idx]));
     expr_edit_save_field(spin, &fv[idx], geom_edit_fexprs[idx], EXPR_FIELD_LEN);
   }
-
-  sy_errors_end();
 
   fv[SPIN_COL_F7] = (gdouble)iv[SPIN_COL_I3];
 

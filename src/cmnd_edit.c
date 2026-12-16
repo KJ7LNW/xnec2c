@@ -115,6 +115,49 @@ Get_Command_Data(
 
 /*------------------------------------------------------------------------*/
 
+/**
+ * command_row_admit() - give a card holding no row its blank row, and check
+ * the fields a card editor writes to it
+ * @store: the command card list
+ * @iter: the card's row, which a card holding none gains
+ * @name: the card's mnemonic
+ * @fields: the fields the editor writes
+ *
+ * The card editor's fields show what the checks found, and a refused card's
+ * inserted row is removed again.
+ *
+ * Return: TRUE when the row may take the fields
+ */
+  static gboolean
+command_row_admit( GtkListStore *store, GtkTreeIter *iter, const gchar *name,
+    deck_card_fields_t fields )
+{
+  gboolean inserted, admitted = FALSE;
+
+  /* Give a card holding no row its blank row before the checks read it */
+  inserted = command_row_insert_missing( iter, name );
+
+  /* Check the card the editor writes before it reaches the row */
+  if( gtk_list_store_iter_is_valid(store, iter) )
+    admitted = deck_problem_ui_check_row( GTK_TREE_MODEL(store), iter, fields );
+  else BUG( "command card row missing after its insertion\n" );
+
+  if( !admitted && inserted )
+  {
+    /* A refused card leaves no row of its own behind */
+    card_row_discard( store, iter );
+  }
+  else
+  {
+    /* An admitted card keeps its row; an invalid row, or a card holding an
+     * error, keeps the row as it was */
+  }
+
+  return( admitted );
+}
+
+/*------------------------------------------------------------------------*/
+
 /* Set_Command_Data()
  *
  * Sets data into a command row once the card's checks find no error in
@@ -137,16 +180,11 @@ Set_Command_Data(
     .iv = { iv[0], iv[1], iv[2], iv[3] },
     .fv = { fv[0], fv[1], fv[2], fv[3], fv[4], fv[5] }
   };
-  gboolean inserted, written = FALSE;
+  gboolean written;
   gint idc;
 
-  /* Give a card holding no row its blank row before the checks read it */
-  inserted = command_row_insert_missing( iter, name );
-
   /* Check the card the editor writes before it reaches the row */
-  if( gtk_list_store_iter_is_valid(store, iter) )
-    written = deck_problem_ui_check_row( GTK_TREE_MODEL(store), iter, fields );
-  else BUG( "command card row missing after its insertion\n" );
+  written = command_row_admit( store, iter, name, fields );
 
   /* Format and set editor data to treeview (I1-I4 & F1-F6) */
   if( written )
@@ -174,14 +212,9 @@ Set_Command_Data(
 
     nec2_editor_mark_dirty();
   }
-  else if( inserted )
-  {
-    /* A refused card leaves no row of its own behind */
-    card_row_discard( store, iter );
-  }
   else
   {
-    /* An invalid row, or a card holding an error, keeps the row as it was */
+    /* A refused card left its row as it was, and no row of its own */
   }
 
   return( written );
@@ -523,8 +556,6 @@ Excitation_Command( int action )
 
   } /* switch( action ) */
 
-  sy_errors_begin();
-
   /* Read int data from the command editor; capture expression text */
   for( idi = SPIN_COL_I2; idi <= SPIN_COL_I3; idi++ )
   {
@@ -543,8 +574,6 @@ Excitation_Command( int action )
         Builder_Get_Object(excitation_editor_builder, fspin[idf]) );
     expr_edit_save_field(spin, &fv[idf], cmnd_edit_fexprs[idf], EXPR_FIELD_LEN);
   }
-
-  sy_errors_end();
 
   /* Set spin button labels */
   if( label )
@@ -701,8 +730,6 @@ Frequency_Command( int action )
     save_data  = FALSE;
   } /* Save on Apply, OK, or New with unapplied edits */
 
-  sy_errors_begin();
-
   /* Read int data from the command editor; capture expression text */
   {
     gdouble val = 0.0;
@@ -720,8 +747,6 @@ Frequency_Command( int action )
         Builder_Get_Object(frequency_editor_builder, fspin[idf]) );
     expr_edit_save_field(spin, &fv[idf], cmnd_edit_fexprs[idf], EXPR_FIELD_LEN);
   }
-
-  sy_errors_end();
 
   /* Respond to user action */
   switch( action )
@@ -1249,8 +1274,6 @@ Ground_Command( int action )
 
   /*** Calculate ground data ***/
 
-  sy_errors_begin();
-
   /* Read num of radials from the command editor; capture expression text */
   if( radl )
   {
@@ -1353,8 +1376,6 @@ Ground_Command( int action )
     } /* else of if( both ) */
 
   } /* else (Finite ground) */
-
-  sy_errors_end();
 
   /* Show/hide parts (frames) of editor as needed */
   if( show )
@@ -1726,8 +1747,6 @@ Ground2_Command( int action )
       return;
 
     case EDITOR_DATA: /* Some data changed in editor window */
-      sy_errors_begin();
-
       /* Read float data from the command editor; capture expression text */
       for( idf = SPIN_COL_F1; idf <= SPIN_COL_F4; idf++ )
       {
@@ -1735,8 +1754,6 @@ Ground2_Command( int action )
             Builder_Get_Object(ground2_editor_builder, fspin[idf]) );
         expr_edit_save_field(spin, &fv[idf], cmnd_edit_fexprs[idf], EXPR_FIELD_LEN);
       }
-
-      sy_errors_end();
 
       save_data = TRUE;
 
@@ -2052,8 +2069,6 @@ Radiation_Command( int action )
 
   } /* switch( action ) */
 
-  sy_errors_begin();
-
   /* Read int data from the command editor; capture expression text */
   for( idi = SPIN_COL_I2; idi <= SPIN_COL_I3; idi++ )
   {
@@ -2071,8 +2086,6 @@ Radiation_Command( int action )
         Builder_Get_Object(radiation_editor_builder, fspin[idf]) );
     expr_edit_save_field(spin, &fv[idf], cmnd_edit_fexprs[idf], EXPR_FIELD_LEN);
   }
-
-  sy_errors_end();
 
   /* Set labels according to wave/ground type */
   if( label )
@@ -2378,8 +2391,6 @@ Loading_Command( int action )
     label = FALSE;
   } /* if( label ) */
 
-  sy_errors_begin();
-
   /* Read int data from the command editor; capture expression text */
   for( idi = SPIN_COL_I2; idi <= SPIN_COL_I4; idi++ )
   {
@@ -2398,8 +2409,6 @@ Loading_Command( int action )
         Builder_Get_Object(loading_editor_builder, fspin[idf]) );
     expr_edit_save_field(spin, &fv[idf], cmnd_edit_fexprs[idf], EXPR_FIELD_LEN);
   }
-
-  sy_errors_end();
 
   /* Clear or convert parameters to right units for NEC2 */
   switch( iv[SPIN_COL_I1] ) /* Loading type */
@@ -2572,8 +2581,6 @@ Network_Command( int action )
 
   } /* switch( action ) */
 
-  sy_errors_begin();
-
   /* Read int data from the command editor; capture expression text */
   for( idi = SPIN_COL_I1; idi <= SPIN_COL_I4; idi++ )
   {
@@ -2592,8 +2599,6 @@ Network_Command( int action )
         Builder_Get_Object(network_editor_builder, fspin[idf]) );
     expr_edit_save_field(spin, &fv[idf], cmnd_edit_fexprs[idf], EXPR_FIELD_LEN);
   }
-
-  sy_errors_end();
 
   busy = FALSE;
 
@@ -2763,8 +2768,6 @@ Txline_Command( int action )
 
   } /* switch( action ) */
 
-  sy_errors_begin();
-
   /* Read int data from the command editor; capture expression text */
   for( idi = SPIN_COL_I1; idi <= SPIN_COL_I4; idi++ )
   {
@@ -2783,8 +2786,6 @@ Txline_Command( int action )
         Builder_Get_Object(txline_editor_builder, fspin[idf]) );
     expr_edit_save_field(spin, &fv[idf], cmnd_edit_fexprs[idf], EXPR_FIELD_LEN);
   }
-
-  sy_errors_end();
 
   /* Crossed line negates F1; clear expression since sign is modified */
   if( crossed )
@@ -3108,8 +3109,6 @@ Nearfield_Command( int action )
 
   } /* if( label ) */
 
-  sy_errors_begin();
-
   /* Read int data from the command editor; capture expression text */
   for( idi = SPIN_COL_I2; idi <= SPIN_COL_I4; idi++ )
   {
@@ -3128,8 +3127,6 @@ Nearfield_Command( int action )
         Builder_Get_Object(nearfield_editor_builder, fspin[idf]) );
     expr_edit_save_field(spin, &fv[idf], cmnd_edit_fexprs[idf], EXPR_FIELD_LEN);
   }
-
-  sy_errors_end();
 
   busy = FALSE;
 
@@ -3330,19 +3327,24 @@ Intrange_Command( int action )
   if( (action == EDITOR_APPLY) || ((action == EDITOR_NEW) && save_data) ||
       (action == EDITOR_OK) )
   {
-    /* Set KH card data, inserting its row when it holds none */
-    command_row_insert_missing( &iter_kh, "KH" );
-    if( gtk_list_store_iter_is_valid(cmnd_store, &iter_kh) )
-    {
-      /* Clear the row, an unreadable card's raw text included */
-      Zero_Store(cmnd_store, &iter_kh, CMND_NUM_COLS, CMND_COL_I1, -1);
+    deck_card_fields_t fields = { .fv = { kh } };
 
-      /* Set range data and the expression it carries */
-      gtk_list_store_set(
-          cmnd_store, &iter_kh, CMND_COL_F1, kh, -1 );
-      expr_edit_write_exprs( cmnd_store, &iter_kh, CMND_COL_EF1, kh_expr, 1 );
-      nec2_editor_mark_dirty();
+    /* Set KH card data, inserting its row when it holds none; a refused
+     * card keeps the editor open, its edits unapplied */
+    if( !command_row_admit(cmnd_store, &iter_kh, "KH", fields) )
+    {
+      save_data = busy = FALSE;
+      return;
     }
+
+    /* Clear the row, an unreadable card's raw text included */
+    Zero_Store(cmnd_store, &iter_kh, CMND_NUM_COLS, CMND_COL_I1, -1);
+
+    /* Set range data and the expression it carries */
+    gtk_list_store_set(
+        cmnd_store, &iter_kh, CMND_COL_F1, kh, -1 );
+    expr_edit_write_exprs( cmnd_store, &iter_kh, CMND_COL_EF1, kh_expr, 1 );
+    nec2_editor_mark_dirty();
     save_data = FALSE;
   } /* Save on Apply, OK, or New with unapplied edits */
 
@@ -3401,9 +3403,7 @@ Intrange_Command( int action )
   /* Get range data and its expression from editor */
   spin = GTK_SPIN_BUTTON( Builder_Get_Object
       (intrange_editor_builder, "intrange_wlen_spinbutton") );
-  sy_errors_begin();
   expr_edit_save_field( spin, &kh, kh_expr[0], EXPR_FIELD_LEN );
-  sy_errors_end();
 
   busy = FALSE;
 
@@ -3607,19 +3607,24 @@ Zo_Command( int action )
   if( (action == EDITOR_APPLY) || ((action == EDITOR_NEW) && save_data) ||
       (action == EDITOR_OK) )
   {
-    /* Set Z0 card data, inserting its row when it holds none */
-    command_row_insert_missing( &iter_zo, cmnd_mnemonic(Z0) );
-    if( gtk_list_store_iter_is_valid(cmnd_store, &iter_zo) )
-    {
-      /* Clear the row, an unreadable card's raw text included */
-      Zero_Store(cmnd_store, &iter_zo, CMND_NUM_COLS, CMND_COL_I1, -1);
+    deck_card_fields_t fields = { .iv = { zo } };
 
-      /* Set impedance data and the expression it carries */
-      gtk_list_store_set(
-          cmnd_store, &iter_zo, CMND_COL_I1, zo, -1 );
-      expr_edit_write_exprs( cmnd_store, &iter_zo, CMND_COL_EI1, zo_expr, 1 );
-      nec2_editor_mark_dirty();
+    /* Set Z0 card data, inserting its row when it holds none; a refused
+     * card keeps the editor open, its edits unapplied */
+    if( !command_row_admit(cmnd_store, &iter_zo, cmnd_mnemonic(Z0), fields) )
+    {
+      save_data = busy = FALSE;
+      return;
     }
+
+    /* Clear the row, an unreadable card's raw text included */
+    Zero_Store(cmnd_store, &iter_zo, CMND_NUM_COLS, CMND_COL_I1, -1);
+
+    /* Set impedance data and the expression it carries */
+    gtk_list_store_set(
+        cmnd_store, &iter_zo, CMND_COL_I1, zo, -1 );
+    expr_edit_write_exprs( cmnd_store, &iter_zo, CMND_COL_EI1, zo_expr, 1 );
+    nec2_editor_mark_dirty();
     save_data = FALSE;
   } /* Save on Apply, OK, or New with unapplied edits */
 
@@ -3675,9 +3680,7 @@ Zo_Command( int action )
   /* Get impedance data and its expression from editor */
   spin = GTK_SPIN_BUTTON(
       Builder_Get_Object(zo_editor_builder, "zo_spinbutton") );
-  sy_errors_begin();
   expr_edit_save_field( spin, &impedance, zo_expr[0], EXPR_FIELD_LEN );
-  sy_errors_end();
   zo = (gint)impedance;
 
   busy = FALSE;

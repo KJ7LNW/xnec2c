@@ -108,8 +108,8 @@ static gint sy_error_count = 0;
 /* sy_error_record()
  *
  * Records an expression error.  When accumulating (sy_error_depth > 0),
- * appends to the buffer for later display.  Otherwise calls Stop()
- * immediately as before.
+ * appends to the buffer its accumulation's owner reads through
+ * sy_errors_text() or discards.  Otherwise calls Stop() immediately.
  */
 static void
 sy_error_record(const char *format, ...)
@@ -154,32 +154,6 @@ sy_errors_begin(void)
   sy_error_depth++;
 }
 
-gboolean
-sy_errors_end(void)
-{
-  gboolean had_errors = FALSE;
-
-  if( sy_error_depth <= 0 )
-    return FALSE;
-
-  sy_error_depth--;
-
-  if( sy_error_depth == 0 )
-  {
-    if( sy_error_count > 0 )
-    {
-      had_errors = TRUE;
-      Stop(ERR_OK, "%s", sy_error_buf->str);
-    }
-
-    g_string_free(sy_error_buf, TRUE);
-    sy_error_buf = NULL;
-    sy_error_count = 0;
-  }
-
-  return had_errors;
-}
-
 void
 sy_errors_discard(void)
 {
@@ -212,6 +186,32 @@ sy_errors_text(void)
   }
 
   return sy_error_buf->str;
+}
+
+/**
+ * sy_evaluate_collect() - evaluate an expression inside its own error
+ * accumulation, so its messages reach the caller instead of a dialog
+ * @expr: expression text
+ * @result: the expression's value once it evaluates
+ *
+ * Return: NULL once @expr evaluates, else a newly allocated string holding
+ * the evaluator's messages a newline apart, which the caller frees
+ */
+gchar *
+sy_evaluate_collect(const gchar *expr, gdouble *result)
+{
+  gchar *messages = NULL;
+
+  sy_errors_begin();
+  if( !sy_evaluate(expr, result) )
+    messages = g_strchomp( g_strdup(sy_errors_text()) );
+  else
+  {
+    /* The expression evaluated, recording no message */
+  }
+  sy_errors_discard();
+
+  return messages;
 }
 
 /* Mathematical function implementations */

@@ -43,7 +43,8 @@ expr_edit_field_protected( const gchar *expr )
  * Called when GTK converts entry text to a numeric value (e.g. during
  * gtk_spin_button_update).  Evaluates expression text via sy_evaluate
  * so GTK receives the correct numeric value instead of a failed strtod
- * parse.  Returns FALSE for plain numbers to let GTK handle normally.
+ * parse.  A refused expression keeps its text and the field's value.
+ * Returns FALSE for plain numbers to let GTK handle normally.
  */
 static gint
 expr_spin_input_cb( GtkSpinButton *spin,
@@ -53,15 +54,19 @@ expr_spin_input_cb( GtkSpinButton *spin,
 
   if( sy_is_expression(text) )
   {
-    /* Suppress error dialogs during display-time evaluation;
-     * failures return GTK_INPUT_ERROR and GTK rejects the edit */
-    sy_errors_begin();
-    if( !sy_evaluate(text, new_val) )
+    gchar *messages = sy_evaluate_collect(text, new_val);
+
+    /* A refused expression keeps the field's value, so the field shows
+     * what was typed and its card check lists the evaluator's messages */
+    if( messages != NULL )
     {
-      sy_errors_discard();
-      return GTK_INPUT_ERROR;
+      *new_val = gtk_spin_button_get_value(spin);
+      g_free(messages);
     }
-    sy_errors_discard();
+    else
+    {
+      /* The expression's value is the field's new value */
+    }
 
     /* Update stored expression copy to match current entry text,
      * so the output handler displays the latest user-typed expression */
@@ -104,21 +109,20 @@ expr_spin_output_cb( GtkSpinButton *spin, gpointer data )
 
 /*------------------------------------------------------------------------*/
 
-/* expr_edit_write_field()
+/**
+ * expr_edit_field_attach() - let a spin button hold an SY expression
+ * @spin: a card editor field showing a card field
  *
- * Populates a spin button for display.  Connects GTK input/output signal
- * handlers once per widget to prevent gtk_spin_button_update from
- * destroying expression text via strtod.  When an expression is active,
- * switches to non-numeric mode and shows the expression text.  When
- * plain numeric, restores numeric mode and sets the value normally.
+ * Connects the input and output handlers once per widget, so the field
+ * evaluates typed expression text and shows it in place of its value, and
+ * turns numeric mode off, so the field takes an expression's characters.
  */
 void
-expr_edit_write_field( GtkSpinButton *spin,
-    gdouble value, const gchar *expr )
+expr_edit_field_attach( GtkSpinButton *spin )
 {
-  /* Connect input/output signal handlers once per widget */
   if( !g_object_get_data(G_OBJECT(spin), "expr-connected") )
   {
+    gtk_spin_button_set_numeric(spin, FALSE);
     g_signal_connect(spin, "input",
         G_CALLBACK(expr_spin_input_cb), NULL);
     g_signal_connect(spin, "output",
@@ -126,13 +130,32 @@ expr_edit_write_field( GtkSpinButton *spin,
     g_object_set_data(G_OBJECT(spin), "expr-connected",
         GINT_TO_POINTER(TRUE));
   }
+  else
+  {
+    /* An earlier call connected the handlers */
+  }
+}
+
+/*------------------------------------------------------------------------*/
+
+/* expr_edit_write_field()
+ *
+ * Populates a spin button for display.  Attaches its expression handlers
+ * through expr_edit_field_attach() to prevent gtk_spin_button_update from
+ * destroying expression text via strtod.  When an expression is active,
+ * shows the expression text.  When plain numeric, sets the value normally.
+ */
+void
+expr_edit_write_field( GtkSpinButton *spin,
+    gdouble value, const gchar *expr )
+{
+  expr_edit_field_attach(spin);
 
   if( expr_edit_field_protected(expr) )
   {
     /* Store a copy of expression text for the output handler */
     g_object_set_data_full(G_OBJECT(spin), "expr-text",
         g_strdup(expr), g_free);
-    gtk_spin_button_set_numeric(spin, FALSE);
     gtk_entry_set_text(GTK_ENTRY(spin), expr);
   }
   else
@@ -140,7 +163,6 @@ expr_edit_write_field( GtkSpinButton *spin,
     /* Clear stored expression; output handler will return FALSE
      * and let GTK format the numeric value normally */
     g_object_set_data(G_OBJECT(spin), "expr-text", NULL);
-    gtk_spin_button_set_numeric(spin, FALSE);
     gtk_spin_button_set_value(spin, value);
   }
 }
@@ -161,11 +183,14 @@ expr_edit_save_field( GtkSpinButton *spin,
 
   if( sy_is_expression(text) )
   {
-    if( !sy_evaluate(text, value) )
+    gchar *messages = sy_evaluate_collect(text, value);
+
+    if( messages != NULL )
     {
       /* Preserve the failed expression text so the user can see and fix it.
-       * Set numeric to zero as a safe default; caller handles error display
-       * via sy_errors_begin/sy_errors_end accumulation. */
+       * Set numeric to zero as a safe default; the card check lists the
+       * evaluator's messages at the field. */
+      g_free(messages);
       g_strlcpy(expr_out, text, sz);
       *value = 0.0;
       return FALSE;

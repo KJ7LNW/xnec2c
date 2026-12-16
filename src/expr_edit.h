@@ -44,14 +44,24 @@
 gboolean expr_edit_field_protected( const gchar *expr );
 
 /*
+ * expr_edit_field_attach - let a spin button hold an SY expression
+ * @spin:   a card editor field showing a card field
+ *
+ * Connects the input and output handlers once per widget, so the field
+ * evaluates typed expression text and shows it in place of its value, and
+ * turns numeric mode off, so the field takes an expression's characters.
+ */
+void expr_edit_field_attach( GtkSpinButton *spin );
+
+/*
  * expr_edit_write_field - populate a spin button for display
  * @spin:   spin button widget
  * @value:  evaluated numeric value
  * @expr:   shadow expression string ("" when field is plain numeric)
  *
- * When expr is non-empty, sets the spin button to non-numeric mode and
- * displays the expression text.  Spin button arrows are inert in this mode.
- * When expr is empty, restores numeric mode and sets the numeric value.
+ * Attaches the field's expression handlers through expr_edit_field_attach().
+ * When expr is non-empty, displays the expression text.  When expr is empty,
+ * sets the numeric value.
  */
 void expr_edit_write_field( GtkSpinButton *spin,
     gdouble value, const gchar *expr );

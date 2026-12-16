@@ -32,6 +32,7 @@
 #include "mem/mem_track.h"
 
 #include "sy_expr.h"
+#include "expr_edit.h"
 #include "deck/deck_problem.h"
 #include "deck/deck_problem_ui.h"
 #include "deck/deck_text.h"
@@ -301,6 +302,52 @@ Open_Editor( GtkTreeView *view )
 /*-----------------------------------------------------------------------*/
 
 /**
+ * card_fields_exprs_attach() - let each card editor field showing one
+ * mnemonic's card fields hold an SY expression
+ * @builder: the card editor's builder
+ * @mnemonic: a card mnemonic the editor shows
+ */
+  static void
+card_fields_exprs_attach( GtkBuilder *builder, const char *mnemonic )
+{
+  const char *const *ids = card_field_widget_ids( mnemonic );
+  deck_field_t field;
+
+  /* A card no field row names shows no card field */
+  if( ids == NULL )
+    return;
+
+  for( field = DECK_FIELD_I1; field < DECK_FIELD_COUNT; field++ )
+  {
+    if( ids[field] == NULL ) continue;
+    expr_edit_field_attach(
+        GTK_SPIN_BUTTON(Builder_Get_Object(builder, ids[field])) );
+  }
+}
+
+/*-----------------------------------------------------------------------*/
+
+/**
+ * card_editor_exprs_attach() - let a card editor's fields showing card fields
+ * hold SY expressions
+ * @editor: the card editor's card_editors[] row, its window built
+ *
+ * A card editor writes a card's fields only when it edits a card, so a new
+ * card's fields take expressions through handlers the window gains here.
+ */
+  static void
+card_editor_exprs_attach( const card_editor_t *editor )
+{
+  const char *const *shared;
+
+  card_fields_exprs_attach( *editor->builder, editor->mnemonic );
+  for( shared = editor->shared; *shared != NULL; shared++ )
+    card_fields_exprs_attach( *editor->builder, *shared );
+}
+
+/*-----------------------------------------------------------------------*/
+
+/**
  * Card_Clicked() - open a card editor on a card
  * @editor: the card editor's card_editors[] row, NULL for a card no card
  *   editor opens on
@@ -320,6 +367,7 @@ Card_Clicked( const card_editor_t *editor, int action )
   if( *editor->window == NULL )
   {
     *editor->window = editor->create( editor->builder );
+    card_editor_exprs_attach( editor );
     gtk_widget_show( *editor->window );
   }
   else editor->edit( EDITOR_APPLY );

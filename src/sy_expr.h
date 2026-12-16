@@ -112,19 +112,12 @@ guint sy_get_count(void);
 
 /* Begin accumulating expression errors instead of showing individual dialogs.
  * Nested calls increment a depth counter; errors accumulate until the
- * outermost sy_errors_end() is called.
+ * outermost sy_errors_discard() ends the accumulation.
  */
 void sy_errors_begin(void);
 
-/* End error accumulation and show a single consolidated dialog if any
- * errors were recorded.  Returns TRUE if errors occurred, FALSE if clean.
- * Only the outermost call (depth reaches zero) flushes the buffer.
- */
-gboolean sy_errors_end(void);
-
-/* Discard accumulated errors without showing a dialog.
- * Use in display paths where expression evaluation failures are expected
- * (e.g. GTK spinbutton input handlers) and should not interrupt the user.
+/* End the accumulation sy_errors_begin() opened, discarding the errors it
+ * holds; its owner reads them first through sy_errors_text().
  */
 void sy_errors_discard(void);
 
@@ -132,5 +125,11 @@ void sy_errors_discard(void);
  * or "" when none.  The text stays valid until the accumulation ends.
  */
 const char *sy_errors_text(void);
+
+/* Evaluate an expression inside its own error accumulation.  Returns NULL
+ * once it evaluates, else a newly allocated string holding the evaluator's
+ * messages a newline apart, which the caller frees.
+ */
+gchar *sy_evaluate_collect(const gchar *expr, gdouble *result);
 
 #endif

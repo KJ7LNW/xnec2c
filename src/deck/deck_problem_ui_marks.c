@@ -10,6 +10,7 @@
 
 #include "deck_problem_ui_internal.h"
 #include "../shared.h"
+#include "../sy_expr.h"
 
 /* Card editor fields showing the card fields of one mnemonic's cards, in the
  * card editor card_editor_of() names for the mnemonic */
@@ -71,6 +72,61 @@ static const card_field_widgets_t card_field_widgets[] =
       [DECK_FIELD_F5] = "helix_radxzhl_spinbutton",
       [DECK_FIELD_F6] = "helix_radyzhl_spinbutton",
       [DECK_FIELD_F7] = "helix_dia_spinbutton" } },
+
+  /* The patch editor shows an SP or SM card's corners and an SM card's
+   * patch counts, and the further corners of the SC card following it */
+  { .mnemonic = "SP",
+    .widget = {
+      [DECK_FIELD_F1] = "patch_x1_spinbutton",
+      [DECK_FIELD_F2] = "patch_y1_spinbutton",
+      [DECK_FIELD_F3] = "patch_z1_spinbutton",
+      [DECK_FIELD_F4] = "patch_x2_spinbutton",
+      [DECK_FIELD_F5] = "patch_y2_spinbutton",
+      [DECK_FIELD_F6] = "patch_z2_spinbutton" } },
+  { .mnemonic = "SM",
+    .widget = {
+      [DECK_FIELD_I1] = "patch_nx_spinbutton",
+      [DECK_FIELD_I2] = "patch_ny_spinbutton",
+      [DECK_FIELD_F1] = "patch_x1_spinbutton",
+      [DECK_FIELD_F2] = "patch_y1_spinbutton",
+      [DECK_FIELD_F3] = "patch_z1_spinbutton",
+      [DECK_FIELD_F4] = "patch_x2_spinbutton",
+      [DECK_FIELD_F5] = "patch_y2_spinbutton",
+      [DECK_FIELD_F6] = "patch_z2_spinbutton" } },
+  { .mnemonic = "SC",
+    .widget = {
+      [DECK_FIELD_F1] = "patch_x3_spinbutton",
+      [DECK_FIELD_F2] = "patch_y3_spinbutton",
+      [DECK_FIELD_F3] = "patch_z3_spinbutton",
+      [DECK_FIELD_F4] = "patch_x4_spinbutton",
+      [DECK_FIELD_F5] = "patch_y4_spinbutton",
+      [DECK_FIELD_F6] = "patch_z4_spinbutton" } },
+
+  /* The transform editor's start field shows F7, which holds a GM card's
+   * first tag */
+  { .mnemonic = "GM",
+    .widget = {
+      [DECK_FIELD_I1] = "transform_taginc_spinbutton",
+      [DECK_FIELD_I2] = "transform_new_spinbutton",
+      [DECK_FIELD_F1] = "transform_rx_spinbutton",
+      [DECK_FIELD_F2] = "transform_ry_spinbutton",
+      [DECK_FIELD_F3] = "transform_rz_spinbutton",
+      [DECK_FIELD_F4] = "transform_mx_spinbutton",
+      [DECK_FIELD_F5] = "transform_my_spinbutton",
+      [DECK_FIELD_F6] = "transform_mz_spinbutton",
+      [DECK_FIELD_F7] = "transform_start_spinbutton" } },
+  { .mnemonic = "GX",
+    .widget = {
+      [DECK_FIELD_I1] = "reflect_taginc_spinbutton" } },
+  { .mnemonic = "GS",
+    .widget = {
+      [DECK_FIELD_I1] = "scale_from_spinbutton",
+      [DECK_FIELD_I2] = "scale_to_spinbutton",
+      [DECK_FIELD_F1] = "scale_factor_spinbutton" } },
+  { .mnemonic = "GR",
+    .widget = {
+      [DECK_FIELD_I1] = "cylinder_taginc_spinbutton",
+      [DECK_FIELD_I2] = "cylinder_total_spinbutton" } },
   { .mnemonic = "EX",
     .widget = {
       [DECK_FIELD_I2] = "excitation_i2_spinbutton",
@@ -88,9 +144,19 @@ static const card_field_widgets_t card_field_widgets[] =
     .widget = {
       [DECK_FIELD_F1] = "frequency_start_spinbutton",
       [DECK_FIELD_F2] = "frequency_end_spinbutton" } },
+  /* The ground editor's other fields show GN's F3 to F6 or the GD card's
+   * fields as the radial count selects, so no fixed field shows them */
   { .mnemonic = "GN",
     .widget = {
-      [DECK_FIELD_I2] = "ground_nrad_spinbutton" } },
+      [DECK_FIELD_I2] = "ground_nrad_spinbutton",
+      [DECK_FIELD_F1] = "ground_diel1_spinbutton",
+      [DECK_FIELD_F2] = "ground_res1_spinbutton" } },
+  { .mnemonic = "GD",
+    .widget = {
+      [DECK_FIELD_F1] = "ground2_diel_spinbutton",
+      [DECK_FIELD_F2] = "ground2_res_spinbutton",
+      [DECK_FIELD_F3] = "ground2_dist_spinbutton",
+      [DECK_FIELD_F4] = "ground2_below_spinbutton" } },
   { .mnemonic = "RP",
     .widget = {
       [DECK_FIELD_I2] = "radiation_i2_spinbutton",
@@ -133,6 +199,36 @@ static const card_field_widgets_t card_field_widgets[] =
       [DECK_FIELD_F4] = "txline_f4_spinbutton",
       [DECK_FIELD_F5] = "txline_f5_spinbutton",
       [DECK_FIELD_F6] = "txline_f6_spinbutton" } },
+
+  /* The near field editor shows an NE or an NH card in the same fields */
+  { .mnemonic = "NE",
+    .widget = {
+      [DECK_FIELD_I2] = "nearfield_nx_spinbutton",
+      [DECK_FIELD_I3] = "nearfield_ny_spinbutton",
+      [DECK_FIELD_I4] = "nearfield_nz_spinbutton",
+      [DECK_FIELD_F1] = "nearfield_f1_spinbutton",
+      [DECK_FIELD_F2] = "nearfield_f2_spinbutton",
+      [DECK_FIELD_F3] = "nearfield_f3_spinbutton",
+      [DECK_FIELD_F4] = "nearfield_f4_spinbutton",
+      [DECK_FIELD_F5] = "nearfield_f5_spinbutton",
+      [DECK_FIELD_F6] = "nearfield_f6_spinbutton" } },
+  { .mnemonic = "NH",
+    .widget = {
+      [DECK_FIELD_I2] = "nearfield_nx_spinbutton",
+      [DECK_FIELD_I3] = "nearfield_ny_spinbutton",
+      [DECK_FIELD_I4] = "nearfield_nz_spinbutton",
+      [DECK_FIELD_F1] = "nearfield_f1_spinbutton",
+      [DECK_FIELD_F2] = "nearfield_f2_spinbutton",
+      [DECK_FIELD_F3] = "nearfield_f3_spinbutton",
+      [DECK_FIELD_F4] = "nearfield_f4_spinbutton",
+      [DECK_FIELD_F5] = "nearfield_f5_spinbutton",
+      [DECK_FIELD_F6] = "nearfield_f6_spinbutton" } },
+  { .mnemonic = "KH",
+    .widget = {
+      [DECK_FIELD_F1] = "intrange_wlen_spinbutton" } },
+  { .mnemonic = "Z0",
+    .widget = {
+      [DECK_FIELD_I1] = "zo_spinbutton" } },
   { .mnemonic = NULL },
 };
 
@@ -152,6 +248,22 @@ card_field_row( const char *mnemonic )
     row++;
 
   return( (row->mnemonic != NULL) ? row : NULL );
+}
+
+/**
+ * card_field_widget_ids() - name the card editor fields showing a mnemonic's
+ * card fields
+ * @mnemonic: card mnemonic
+ *
+ * Return: each card field's builder id, indexed by deck_field_t and NULL for
+ * a card field no single editor field shows; NULL for a card no row names
+ */
+const char *const *
+card_field_widget_ids( const char *mnemonic )
+{
+  const card_field_widgets_t *row = card_field_row( mnemonic );
+
+  return( (row != NULL) ? row->widget : NULL );
 }
 
 /**
@@ -328,6 +440,55 @@ card_fields_mark( const deck_problems_t *list, deck_card_t card,
 }
 
 /**
+ * card_field_exprs_check() - list each expression the evaluator refuses in
+ * the card editor fields showing a card's fields
+ * @list: problem list taking each refusal as an error at its field
+ * @card: the card, by section and card table position
+ * @row: the card_field_widgets[] row of the card's mnemonic, whose editor is
+ *       open
+ *
+ * A field keeps a refused expression's text, so the check reads what each
+ * field shows.
+ */
+static void
+card_field_exprs_check( deck_problems_t *list, deck_card_t card,
+    const card_field_widgets_t *row )
+{
+  GtkBuilder *builder = *card_editor_of( row->mnemonic )->builder;
+  deck_field_t field;
+
+  for( field = DECK_FIELD_I1; field < DECK_FIELD_COUNT; field++ )
+  {
+    const gchar *text;
+
+    if( row->widget[field] == NULL ) continue;
+
+    /* Only an expression's text holds what the evaluator can refuse */
+    text = gtk_entry_get_text(
+        GTK_ENTRY(Builder_Get_Object(builder, row->widget[field])) );
+    if( sy_is_expression(text) )
+    {
+      gdouble value;
+      gchar *messages = sy_evaluate_collect( text, &value );
+
+      if( messages != NULL )
+      {
+        deck_problem_add( list, card, DECK_ERROR, field, "%s", messages );
+        g_free( messages );
+      }
+      else
+      {
+        /* The field's expression evaluates */
+      }
+    }
+    else
+    {
+      /* GTK's numeric parse reads a field holding no expression */
+    }
+  }
+}
+
+/**
  * card_field_row_shown() - find the open card editor fields showing a
  * mnemonic's cards
  * @mnemonic: card mnemonic
@@ -416,8 +577,10 @@ deck_problem_ui_mark_selected( GtkTreeView *view )
  * @fields: the fields the editor writes; a check's repair stays in this copy,
  *          so the row keeps the values typed
  *
- * The fields the found problems name take their marks, and the card's other
- * fields lose theirs.  The load's problem list stays as its load left it.
+ * An open editor field showing an expression the evaluator refuses holds an
+ * error.  The fields the found problems name take their marks, and the card's
+ * other fields lose theirs.  The load's problem list stays as its load left
+ * it.
  *
  * Return: TRUE when no check finds an error, so the row may take the fields
  */
@@ -440,11 +603,12 @@ deck_problem_ui_check_row( GtkTreeModel *model, GtkTreeIter *iter,
   /* Mark only an open editor showing fields of the card's mnemonic */
   if( row != NULL )
   {
+    card_field_exprs_check( &checked, card, row );
     card_marks_replace( &checked, card, row );
   }
   else
   {
-    /* No open editor shows the card's fields, eg a GX or a GE card */
+    /* No open editor shows the card's fields, eg a GE card */
   }
   accepted = deck_problems_error_free( &checked );
   deck_problems_clear( &checked );
