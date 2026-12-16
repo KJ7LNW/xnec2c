@@ -287,14 +287,14 @@ endif
 #
 #   * We follow the Automake system of unconditionally "include"ing
 #     the dependency file into the Makefile, and then providing a make
-#     recipe to create the dependency file with dummy no-op content,
-#     so that "make" can actually work before running the compilation.
-#     We just copy Automake's way for that.
+#     recipe to create the dependency file.
 #
-#     The first compilation *will* happen when the *.c file must be
-#     generated, and then the dependency file will be updated to the
-#     actual dependency information as a side effect of that first
-#     build.
+#     Unlike Automake's dependency files, which compilation writes as
+#     a side effect, this one has its own rule writing the member list
+#     from the manifest.  The rule depends on the manifest and on
+#     Makefile.am, whose recipe sets the file's format, so GNU make
+#     remakes the file and restarts after a source change to either,
+#     eg a pull or branch switch changing how the file is written.
 #
 #   * Automake places dependency files into .deps aka $(DEPDIR).  We
 #     use the same principle, but use our own XNEC2C_DEPDIR variable
@@ -336,9 +336,6 @@ XNEC2C_DEPDIR = .xnec2c-deps
 
 DISTCLEANFILES += ./$(XNEC2C_DEPDIR)/xnec2c-resources.Pc
 include ./$(XNEC2C_DEPDIR)/xnec2c-resources.Pc
-./$(XNEC2C_DEPDIR)/xnec2c-resources.Pc:
-	@$(MKDIR_P) $(@D)
-	@: >>$@
 
 xnec2c_SOURCES += xnec2c-resources.c
 CLEANFILES     += xnec2c-resources.c
@@ -399,15 +396,21 @@ check-resource-deps: xnec2c-resources.c
 # xnec2c-resources.c as the rule target. The resource compiler's
 # --dependency-file names the manifest, not xnec2c-resources.c, as the target.
 # An empty rule per member lets a member leave the manifest without a
-# missing-prerequisite error.
-xnec2c-resources.c: $(XNEC2C_RESOURCE_MANIFEST)
-	@$(XNEC2C_RESOURCE_XML_LINT)
-	$(AM_V_GEN)$(GLIB_COMPILE_RESOURCES) --sourcedir=$(XNEC2C_RESOURCE_DIR) --target=xnec2c-resources.c --generate-source $(XNEC2C_RESOURCE_MANIFEST)
+# missing-prerequisite error. The manifest sets the member list and
+# Makefile.am sets the file's format, so a change to either rewrites it.
+./$(XNEC2C_DEPDIR)/xnec2c-resources.Pc: $(XNEC2C_RESOURCE_MANIFEST) $(srcdir)/Makefile.am
+	@$(MKDIR_P) $(@D)
 	@members=`$(XNEC2C_RESOURCE_MEMBERS)` || exit 1; \
 	{ echo xnec2c-resources.c: $$members; \
 	  for f in $$members; do echo; echo "$$f:"; done; \
-	} >./$(XNEC2C_DEPDIR)/xnec2c-resources.Pc-t && \
-	mv -f ./$(XNEC2C_DEPDIR)/xnec2c-resources.Pc-t ./$(XNEC2C_DEPDIR)/xnec2c-resources.Pc
+	} >$@-t && \
+	mv -f $@-t $@
+
+# Regenerate the resources when the manifest or any member the dependency
+# file lists changes.
+xnec2c-resources.c: $(XNEC2C_RESOURCE_MANIFEST)
+	@$(XNEC2C_RESOURCE_XML_LINT)
+	$(AM_V_GEN)$(GLIB_COMPILE_RESOURCES) --sourcedir=$(XNEC2C_RESOURCE_DIR) --target=xnec2c-resources.c --generate-source $(XNEC2C_RESOURCE_MANIFEST)
 
 # Do not dist the generated source file so that building from tarball
 # will use glib-compile-resources together with compatible libraries.
