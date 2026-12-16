@@ -118,19 +118,20 @@ Get_Command_Data(
 /**
  * command_row_admit() - give a card holding no row its blank row, and check
  * the fields a card editor writes to it
+ * @editor: the card editor writing the card
  * @store: the command card list
  * @iter: the card's row, which a card holding none gains
  * @name: the card's mnemonic
  * @fields: the fields the editor writes
  *
- * The card editor's fields show what the checks found, and a refused card's
+ * The editor's fields show what the checks found, and a refused card's
  * inserted row is removed again.
  *
  * Return: TRUE when the row may take the fields
  */
   static gboolean
-command_row_admit( GtkListStore *store, GtkTreeIter *iter, const gchar *name,
-    deck_card_fields_t fields )
+command_row_admit( const card_editor_t *editor, GtkListStore *store,
+    GtkTreeIter *iter, const gchar *name, deck_card_fields_t fields )
 {
   gboolean inserted, admitted = FALSE;
 
@@ -139,7 +140,8 @@ command_row_admit( GtkListStore *store, GtkTreeIter *iter, const gchar *name,
 
   /* Check the card the editor writes before it reaches the row */
   if( gtk_list_store_iter_is_valid(store, iter) )
-    admitted = deck_problem_ui_check_row( GTK_TREE_MODEL(store), iter, fields );
+    admitted = deck_problem_ui_check_row( editor, GTK_TREE_MODEL(store), iter,
+        fields );
   else BUG( "command card row missing after its insertion\n" );
 
   if( !admitted && inserted )
@@ -158,14 +160,79 @@ command_row_admit( GtkListStore *store, GtkTreeIter *iter, const gchar *name,
 
 /*------------------------------------------------------------------------*/
 
+/**
+ * command_card_fields() - gather the fields a command card editor writes
+ * @iv: the card's integer fields I1 to I4
+ * @fv: the card's float fields F1 to F6
+ *
+ * Return: the fields, as the card's checks read them
+ */
+  static deck_card_fields_t
+command_card_fields( const int *iv, const double *fv )
+{
+  deck_card_fields_t fields =
+  {
+    .iv = { iv[0], iv[1], iv[2], iv[3] },
+    .fv = { fv[0], fv[1], fv[2], fv[3], fv[4], fv[5] }
+  };
+
+  return( fields );
+}
+
+/*------------------------------------------------------------------------*/
+
+/**
+ * command_row_write() - write the fields a card's checks admitted to its
+ * command row
+ * @store: the command card list
+ * @iter: the card's row
+ * @iv: the card's integer fields I1 to I4
+ * @fv: the card's float fields F1 to F6
+ *
+ * Preserves existing shadow expression columns so that expressions loaded
+ * from file are not discarded when the card editor writes back unchanged
+ * fields.
+ */
+  static void
+command_row_write( GtkListStore *store, GtkTreeIter *iter, const int *iv,
+    const double *fv )
+{
+  gint idc;
+
+  /* Format and set editor data to treeview (I1-I4 & F1-F6) */
+  for( idc = CMND_COL_I1; idc <= CMND_COL_I4; idc++ )
+  {
+    gtk_list_store_set( store, iter, idc, iv[idc - CMND_COL_I1], -1 );
+  }
+
+  for( idc = CMND_COL_F1; idc <= CMND_COL_F6; idc++ )
+  {
+    gtk_list_store_set( store, iter, idc, fv[idc - CMND_COL_F1], -1 );
+  }
+
+  /* Re-write shadow expression columns from last Get_Command_Data() read.
+   * Card editors that use expr_edit_save_field() will have updated
+   * cmnd_edit_iexprs/cmnd_edit_fexprs before writing their rows. */
+  expr_edit_write_exprs(store, iter,
+      CMND_COL_EI1, cmnd_edit_iexprs, 4);
+  expr_edit_write_exprs(store, iter,
+      CMND_COL_EF1, cmnd_edit_fexprs, 6);
+
+  /* The fields now hold the card, replacing an unreadable card's raw text */
+  gtk_list_store_set( store, iter, CMND_COL_RAW, "", -1 );
+
+  nec2_editor_mark_dirty();
+
+} /* command_row_write() */
+
+/*------------------------------------------------------------------------*/
+
 /* Set_Command_Data()
  *
  * Sets data into a command row once the card's checks find no error in
- * it; the card editor's fields show what the checks found.  Preserves
- * existing shadow expression columns so that expressions loaded from file
- * are not discarded when the card editor writes back unchanged fields.
- * A card holding no row gains a blank row named name first, which a
- * refused write removes again.  Returns TRUE when the row took the data.
+ * it; the card editor's fields show what the checks found.  A card
+ * holding no row gains a blank row named name first, which a refused
+ * write removes again.  Returns TRUE when the row took the data.
  */
 
   static gboolean
@@ -175,43 +242,13 @@ Set_Command_Data(
     const gchar *name,
     int *iv, double *fv )
 {
-  deck_card_fields_t fields =
-  {
-    .iv = { iv[0], iv[1], iv[2], iv[3] },
-    .fv = { fv[0], fv[1], fv[2], fv[3], fv[4], fv[5] }
-  };
   gboolean written;
-  gint idc;
 
-  /* Check the card the editor writes before it reaches the row */
-  written = command_row_admit( store, iter, name, fields );
-
-  /* Format and set editor data to treeview (I1-I4 & F1-F6) */
+  /* Check the card its own card editor writes before it reaches the row */
+  written = command_row_admit( card_editor_of(name), store, iter, name,
+      command_card_fields(iv, fv) );
   if( written )
-  {
-    for( idc = CMND_COL_I1; idc <= CMND_COL_I4; idc++ )
-    {
-      gtk_list_store_set( store, iter, idc, iv[idc - CMND_COL_I1], -1 );
-    }
-
-    for( idc = CMND_COL_F1; idc <= CMND_COL_F6; idc++ )
-    {
-      gtk_list_store_set( store, iter, idc, fv[idc - CMND_COL_F1], -1 );
-    }
-
-    /* Re-write shadow expression columns from last Get_Command_Data() read.
-     * Card editors that use expr_edit_save_field() will have updated
-     * cmnd_edit_iexprs/cmnd_edit_fexprs before calling Set_Command_Data(). */
-    expr_edit_write_exprs(store, iter,
-        CMND_COL_EI1, cmnd_edit_iexprs, 4);
-    expr_edit_write_exprs(store, iter,
-        CMND_COL_EF1, cmnd_edit_fexprs, 6);
-
-    /* The fields now hold the card, replacing an unreadable card's raw text */
-    gtk_list_store_set( store, iter, CMND_COL_RAW, "", -1 );
-
-    nec2_editor_mark_dirty();
-  }
+    command_row_write( store, iter, iv, fv );
   else
   {
     /* A refused card left its row as it was, and no row of its own */
@@ -990,35 +1027,51 @@ Ground_Command( int action )
   if( (action == EDITOR_APPLY) || ((action == EDITOR_NEW) && save_data) ||
       (action == EDITOR_OK) )
   {
-    gboolean written;
+    const card_editor_t *editor = card_editor_of( "GN" );
+    gboolean held_gn, admitted;
 
-    /* Write GD only once GN took its data, so a refused GN leaves both
-     * cards unapplied */
-    written = Set_Command_Data( cmnd_store, &iter_gn, "GN", iv, fv );
-    if( written && both )
+    /* Admit GN, then the GD card a ground holding radials and a second
+     * medium writes after it, before writing either, so a refused card
+     * leaves both unapplied */
+    held_gn = gtk_list_store_iter_is_valid( cmnd_store, &iter_gn );
+    admitted = command_row_admit( editor, cmnd_store, &iter_gn, "GN",
+        command_card_fields(iv, fv) );
+    if( admitted && both )
     {
       /* A GD row the ground lacks lands after its GN row */
       card_row_select( cmnd_treeview, &iter_gn );
-      written = Set_Command_Data(
-          cmnd_store, &iter_gd, "GD", &iv[CMND_NUM_ICOLS], &fv[CMND_NUM_FCOLS] );
+      admitted = command_row_admit( editor, cmnd_store, &iter_gd, "GD",
+          command_card_fields(&iv[CMND_NUM_ICOLS], &fv[CMND_NUM_FCOLS]) );
+
+      /* A refused GD card leaves no row of a new ground's GN card behind */
+      if( !admitted && !held_gn )
+        card_row_discard( cmnd_store, &iter_gn );
+      else
+      {
+        /* An admitted GD card, or a GN card holding its row, keeps it */
+      }
     }
     else
     {
-      /* A refused GN, or a ground lacking radials or a second medium,
-       * writes no GD card */
+      /* A refused GN card leaves the ground's rows as they were, and a
+       * ground lacking radials or a second medium admits no GD card */
     }
 
     /* A refused card keeps the editor open, its edits unapplied */
-    if( !written )
+    if( !admitted )
     {
       save_data = busy = FALSE;
       return;
     }
 
+    command_row_write( cmnd_store, &iter_gn, iv, fv );
     if( both )
     {
+      command_row_write( cmnd_store, &iter_gd, &iv[CMND_NUM_ICOLS],
+          &fv[CMND_NUM_FCOLS] );
+
       /* Overwrite GD shadow columns with GD-specific expressions;
-       * Set_Command_Data wrote GN's cmnd_edit_fexprs which are wrong */
+       * command_row_write wrote GN's cmnd_edit_fexprs, which are wrong */
       expr_edit_write_exprs(cmnd_store, &iter_gd,
           CMND_COL_EF1, gd_fexprs, 4);
 
@@ -3331,7 +3384,8 @@ Intrange_Command( int action )
 
     /* Set KH card data, inserting its row when it holds none; a refused
      * card keeps the editor open, its edits unapplied */
-    if( !command_row_admit(cmnd_store, &iter_kh, "KH", fields) )
+    if( !command_row_admit(card_editor_of("KH"), cmnd_store, &iter_kh, "KH",
+          fields) )
     {
       save_data = busy = FALSE;
       return;
@@ -3611,7 +3665,8 @@ Zo_Command( int action )
 
     /* Set Z0 card data, inserting its row when it holds none; a refused
      * card keeps the editor open, its edits unapplied */
-    if( !command_row_admit(cmnd_store, &iter_zo, cmnd_mnemonic(Z0), fields) )
+    if( !command_row_admit(card_editor_of(cmnd_mnemonic(Z0)), cmnd_store,
+          &iter_zo, cmnd_mnemonic(Z0), fields) )
     {
       save_data = busy = FALSE;
       return;

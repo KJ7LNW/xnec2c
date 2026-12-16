@@ -9,6 +9,7 @@
 
 #include <gtk/gtk.h>
 #include "deck_check.h"
+#include "../common.h"
 
 void deck_problem_ui_attach( void );
 void deck_problem_ui_refresh( void );
@@ -16,9 +17,10 @@ void deck_problem_ui_run_clear( void );
 void deck_problem_ui_mark_selected( GtkTreeView *view );
 deck_card_t card_of_row( GtkTreeModel *model, GtkTreeIter *iter );
 deck_card_t card_of_selected_row( GtkTreeView *view );
-const char *const *card_field_widget_ids( const char *mnemonic );
-gboolean deck_problem_ui_check_row( GtkTreeModel *model, GtkTreeIter *iter,
-    deck_card_fields_t fields );
+const char *const *card_field_widget_ids( const card_editor_t *editor,
+    int index );
+gboolean deck_problem_ui_check_row( const card_editor_t *editor,
+    GtkTreeModel *model, GtkTreeIter *iter, deck_card_fields_t fields );
 void deck_problem_ui_card_row_paint( GtkTreeViewColumn *column,
     GtkCellRenderer *renderer, GtkTreeModel *model, GtkTreeIter *iter,
     gpointer data );

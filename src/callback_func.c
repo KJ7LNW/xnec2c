@@ -302,20 +302,16 @@ Open_Editor( GtkTreeView *view )
 /*-----------------------------------------------------------------------*/
 
 /**
- * card_fields_exprs_attach() - let each card editor field showing one
- * mnemonic's card fields hold an SY expression
+ * card_fields_exprs_attach() - let each card editor field one field row names
+ * hold an SY expression
  * @builder: the card editor's builder
- * @mnemonic: a card mnemonic the editor shows
+ * @ids: each card field's builder id, NULL for a card field no single editor
+ *       field shows
  */
   static void
-card_fields_exprs_attach( GtkBuilder *builder, const char *mnemonic )
+card_fields_exprs_attach( GtkBuilder *builder, const char *const *ids )
 {
-  const char *const *ids = card_field_widget_ids( mnemonic );
   deck_field_t field;
-
-  /* A card no field row names shows no card field */
-  if( ids == NULL )
-    return;
 
   for( field = DECK_FIELD_I1; field < DECK_FIELD_COUNT; field++ )
   {
@@ -338,11 +334,12 @@ card_fields_exprs_attach( GtkBuilder *builder, const char *mnemonic )
   static void
 card_editor_exprs_attach( const card_editor_t *editor )
 {
-  const char *const *shared;
+  const char *const *ids;
+  int index;
 
-  card_fields_exprs_attach( *editor->builder, editor->mnemonic );
-  for( shared = editor->shared; *shared != NULL; shared++ )
-    card_fields_exprs_attach( *editor->builder, *shared );
+  for( index = 0, ids = card_field_widget_ids(editor, 0); ids != NULL;
+      ids = card_field_widget_ids(editor, ++index) )
+    card_fields_exprs_attach( *editor->builder, ids );
 }
 
 /*-----------------------------------------------------------------------*/

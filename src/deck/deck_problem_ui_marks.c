@@ -12,11 +12,25 @@
 #include "../shared.h"
 #include "../sy_expr.h"
 
-/* Card editor fields showing the card fields of one mnemonic's cards, in the
- * card editor card_editor_of() names for the mnemonic */
+/* Toggle buttons one card_field_widgets_t guard names, at most two, ended by
+ * NULL */
+#define CARD_FIELD_TOGGLES 3
+
+/* Card editor fields showing the card fields of one mnemonic's cards in one
+ * card editor, while its toggle buttons show them; the rows an editor shows
+ * for one card at once name disjoint fields */
 typedef struct
 {
   const char *mnemonic;
+
+  /* Mnemonic opening the card editor showing the fields, NULL for the editor
+   * card_editor_of() names for the row's own mnemonic */
+  const char *editor;
+
+  /* Toggle buttons the fields show under, each active one checked and each
+   * inactive one unchecked */
+  const char *active[CARD_FIELD_TOGGLES];
+  const char *inactive[CARD_FIELD_TOGGLES];
 
   /* Builder id of the field showing each card field; NULL where the editor
    * shows a card field through no single field, eg a radio button set */
@@ -144,13 +158,40 @@ static const card_field_widgets_t card_field_widgets[] =
     .widget = {
       [DECK_FIELD_F1] = "frequency_start_spinbutton",
       [DECK_FIELD_F2] = "frequency_end_spinbutton" } },
-  /* The ground editor's other fields show GN's F3 to F6 or the GD card's
-   * fields as the radial count selects, so no fixed field shows them */
+
+  /* The ground editor shows a finite ground's first medium in GN's F1 and
+   * F2 */
   { .mnemonic = "GN",
+    .inactive = { "ground_perf_radiobutton", "ground_null_radiobutton" },
     .widget = {
-      [DECK_FIELD_I2] = "ground_nrad_spinbutton",
       [DECK_FIELD_F1] = "ground_diel1_spinbutton",
       [DECK_FIELD_F2] = "ground_res1_spinbutton" } },
+
+  /* It shows a radial screen in GN's I2, F3 and F4 */
+  { .mnemonic = "GN",
+    .active = { "ground_radl_checkbutton" },
+    .widget = {
+      [DECK_FIELD_I2] = "ground_nrad_spinbutton",
+      [DECK_FIELD_F3] = "ground_scrnrd_spinbutton",
+      [DECK_FIELD_F4] = "ground_diam_spinbutton" } },
+
+  /* It shows a second medium in GN's F3 to F6 on a ground lacking radials,
+   * and in the GD card following GN on a ground holding them */
+  { .mnemonic = "GN",
+    .active = { "ground_secmd_checkbutton" },
+    .inactive = { "ground_radl_checkbutton" },
+    .widget = {
+      [DECK_FIELD_F3] = "ground_diel2_spinbutton",
+      [DECK_FIELD_F4] = "ground_res2_spinbutton",
+      [DECK_FIELD_F5] = "ground_dist2_spinbutton",
+      [DECK_FIELD_F6] = "ground_below_spinbutton" } },
+  { .mnemonic = "GD", .editor = "GN",
+    .active = { "ground_radl_checkbutton", "ground_secmd_checkbutton" },
+    .widget = {
+      [DECK_FIELD_F1] = "ground_diel2_spinbutton",
+      [DECK_FIELD_F2] = "ground_res2_spinbutton",
+      [DECK_FIELD_F3] = "ground_dist2_spinbutton",
+      [DECK_FIELD_F4] = "ground_below_spinbutton" } },
   { .mnemonic = "GD",
     .widget = {
       [DECK_FIELD_F1] = "ground2_diel_spinbutton",
@@ -233,35 +274,131 @@ static const card_field_widgets_t card_field_widgets[] =
 };
 
 /**
- * card_field_row() - find the card editor fields showing a mnemonic's cards
- * @mnemonic: card mnemonic
+ * card_field_row_editor() - find the card editor showing a
+ * card_field_widgets[] row's fields
+ * @row: the row
  *
- * Return: the mnemonic's card_field_widgets[] row, NULL for a card no row
- * names
+ * Return: the editor's card_editors[] row, NULL when the row names no card
+ * editor
  */
-static const card_field_widgets_t *
-card_field_row( const char *mnemonic )
+static const card_editor_t *
+card_field_row_editor( const card_field_widgets_t *row )
 {
-  const card_field_widgets_t *row = card_field_widgets;
+  const card_editor_t *editor =
+    card_editor_of( (row->editor != NULL) ? row->editor : row->mnemonic );
 
-  while( (row->mnemonic != NULL) && (strcmp(row->mnemonic, mnemonic) != 0) )
-    row++;
+  if( editor == NULL )
+    BUG( "card field row %s names no card editor\n", row->mnemonic );
+  else
+  {
+    /* The row's editor shows its fields */
+  }
 
-  return( (row->mnemonic != NULL) ? row : NULL );
+  return( editor );
 }
 
 /**
- * card_field_widget_ids() - name the card editor fields showing a mnemonic's
- * card fields
- * @mnemonic: card mnemonic
+ * card_field_toggles_are() - check that each toggle button a list names holds
+ * one state
+ * @builder: the card editor's builder
+ * @ids: builder ids of the toggle buttons, ended by NULL
+ * @active: the state each button holds
+ *
+ * Return: TRUE when each named button holds @active, so an empty list holds
+ */
+static gboolean
+card_field_toggles_are( GtkBuilder *builder, const char *const *ids,
+    gboolean active )
+{
+  gboolean hold = TRUE;
+  int idx;
+
+  for( idx = 0; (idx < CARD_FIELD_TOGGLES) && (ids[idx] != NULL); idx++ )
+    hold &= ( gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(
+            Builder_Get_Object(builder, ids[idx]))) == active );
+
+  return( hold );
+}
+
+/**
+ * card_field_row_next() - find the next card_field_widgets[] row whose fields
+ * a card editor shows
+ * @row: the row the search starts at
+ * @editor: the card editor
+ *
+ * Return: the first row from @row on that @editor shows, NULL past the last
+ */
+static const card_field_widgets_t *
+card_field_row_next( const card_field_widgets_t *row,
+    const card_editor_t *editor )
+{
+  const card_field_widgets_t *next = row;
+
+  while( (next->mnemonic != NULL) && (card_field_row_editor(next) != editor) )
+    next++;
+
+  return( (next->mnemonic != NULL) ? next : NULL );
+}
+
+/**
+ * card_field_row_shows() - check that a card_field_widgets[] row's open card
+ * editor shows its fields for a card
+ * @row: the row, whose editor is open
+ * @mnemonic: the card's mnemonic
+ *
+ * Return: TRUE when the row names @mnemonic, each toggle button it names
+ * active is checked and each it names inactive unchecked
+ */
+static gboolean
+card_field_row_shows( const card_field_widgets_t *row, const char *mnemonic )
+{
+  GtkBuilder *builder = *card_field_row_editor( row )->builder;
+
+  return( (strcmp(row->mnemonic, mnemonic) == 0) &&
+      card_field_toggles_are(builder, row->active, TRUE) &&
+      card_field_toggles_are(builder, row->inactive, FALSE) );
+}
+
+/**
+ * card_field_row_next_shown() - find the next card_field_widgets[] row whose
+ * fields an open card editor shows for a card
+ * @row: the row the search starts at
+ * @editor: the card editor, whose window is open
+ * @mnemonic: the card's mnemonic
+ *
+ * Return: the first row from @row on that @editor shows for the card, NULL
+ * past the last
+ */
+static const card_field_widgets_t *
+card_field_row_next_shown( const card_field_widgets_t *row,
+    const card_editor_t *editor, const char *mnemonic )
+{
+  const card_field_widgets_t *next = card_field_row_next( row, editor );
+
+  while( (next != NULL) && !card_field_row_shows(next, mnemonic) )
+    next = card_field_row_next( next + 1, editor );
+
+  return( next );
+}
+
+/**
+ * card_field_widget_ids() - name the fields of one card_field_widgets[] row a
+ * card editor shows
+ * @editor: the card editor
+ * @index: the row's position among the editor's rows
  *
  * Return: each card field's builder id, indexed by deck_field_t and NULL for
- * a card field no single editor field shows; NULL for a card no row names
+ * a card field no single editor field shows; NULL past the editor's last row
  */
 const char *const *
-card_field_widget_ids( const char *mnemonic )
+card_field_widget_ids( const card_editor_t *editor, int index )
 {
-  const card_field_widgets_t *row = card_field_row( mnemonic );
+  const card_field_widgets_t *row =
+    card_field_row_next( card_field_widgets, editor );
+  int idx;
+
+  for( idx = 0; (idx < index) && (row != NULL); idx++ )
+    row = card_field_row_next( row + 1, editor );
 
   return( (row != NULL) ? row->widget : NULL );
 }
@@ -305,7 +442,7 @@ field_mark_clear( GtkWidget *field )
 static void
 card_row_marks_clear( const card_field_widgets_t *row )
 {
-  GtkBuilder *builder = *card_editor_of( row->mnemonic )->builder;
+  GtkBuilder *builder = *card_field_row_editor( row )->builder;
   int field;
 
   for( field = 0; field < DECK_FIELD_COUNT; field++ )
@@ -316,25 +453,31 @@ card_row_marks_clear( const card_field_widgets_t *row )
 }
 
 /**
- * card_companion_marks_clear() - clear the marks of every field the other
- * cards sharing a card's open editor name
- * @row: the card_field_widgets[] row of the card's mnemonic, whose editor is
- *       open
+ * card_editor_is_open() - check that a card editor's window is open
+ * @editor: the card editor's card_editors[] row, NULL for a card no card
+ *          editor opens on
  *
- * Cards sharing the editor, eg GW and GC, each name some of its fields; the
- * fields of the row's own mnemonic keep their marks.
+ * Return: TRUE when @editor names an open window
+ */
+static gboolean
+card_editor_is_open( const card_editor_t *editor )
+{
+  return( (editor != NULL) && (*editor->window != NULL) );
+}
+
+/**
+ * card_editor_marks_clear() - clear the marks of every field an open card
+ * editor shows card fields in
+ * @editor: the card editor, whose window is open
  */
 static void
-card_companion_marks_clear( const card_field_widgets_t *row )
+card_editor_marks_clear( const card_editor_t *editor )
 {
-  const card_field_widgets_t *other;
+  const card_field_widgets_t *row;
 
-  for( other = card_field_widgets; other->mnemonic != NULL; other++ )
-  {
-    if( (card_editor_of(other->mnemonic) != card_editor_of(row->mnemonic)) ||
-        (other == row) ) continue;
-    card_row_marks_clear( other );
-  }
+  for( row = card_field_row_next(card_field_widgets, editor); row != NULL;
+      row = card_field_row_next(row + 1, editor) )
+    card_row_marks_clear( row );
 }
 
 /**
@@ -413,7 +556,7 @@ card_fields_mark( const deck_problems_t *list, deck_card_t card,
     const card_field_widgets_t *row )
 {
   field_problems_t held[DECK_FIELD_COUNT] = { 0 };
-  GtkBuilder *builder = *card_editor_of( row->mnemonic )->builder;
+  GtkBuilder *builder = *card_field_row_editor( row )->builder;
   int idx, field;
 
   for( idx = 0; idx < mem_array_count(list->items); idx++ )
@@ -454,7 +597,7 @@ static void
 card_field_exprs_check( deck_problems_t *list, deck_card_t card,
     const card_field_widgets_t *row )
 {
-  GtkBuilder *builder = *card_editor_of( row->mnemonic )->builder;
+  GtkBuilder *builder = *card_field_row_editor( row )->builder;
   deck_field_t field;
 
   for( field = DECK_FIELD_I1; field < DECK_FIELD_COUNT; field++ )
@@ -489,50 +632,29 @@ card_field_exprs_check( deck_problems_t *list, deck_card_t card,
 }
 
 /**
- * card_field_row_shown() - find the open card editor fields showing a
- * mnemonic's cards
- * @mnemonic: card mnemonic
- *
- * Return: the mnemonic's card_field_widgets[] row, NULL when no row names the
- * mnemonic or its card editor is closed
- */
-static const card_field_widgets_t *
-card_field_row_shown( const char *mnemonic )
-{
-  const card_field_widgets_t *row = card_field_row( mnemonic );
-  const card_editor_t *editor;
-
-  /* A mnemonic no row names has no fields to show */
-  if( row == NULL )
-    return( NULL );
-
-  editor = card_editor_of( row->mnemonic );
-  if( editor == NULL )
-  {
-    BUG( "card field row %s names no card editor\n", row->mnemonic );
-    return( NULL );
-  }
-
-  return( (*editor->window != NULL) ? row : NULL );
-}
-
-/**
  * card_marks_replace() - replace the marks of a card's fields in its open card
  * editor with the marks of the problems a list names there
+ * @editor: the card editor, whose window is open
  * @list: problem list read
  * @card: the card, by section, row and mnemonic
- * @row: the card_field_widgets[] row of the card's mnemonic, whose editor is
- *       open
  *
- * Only the fields of the card's own mnemonic change, so a GC card's marks
- * leave those of the GW card sharing its editor standing.
+ * Only the fields the editor shows for the card's own mnemonic change, so a
+ * GC card's marks leave those of the GW card sharing its editor standing, and
+ * a field the editor's toggle buttons hide keeps its marks.
  */
 static void
-card_marks_replace( const deck_problems_t *list, deck_card_t card,
-    const card_field_widgets_t *row )
+card_marks_replace( const card_editor_t *editor, const deck_problems_t *list,
+    deck_card_t card )
 {
-  card_row_marks_clear( row );
-  card_fields_mark( list, card, row );
+  const card_field_widgets_t *row;
+
+  for( row = card_field_row_next_shown(card_field_widgets, editor,
+        card.mnemonic); row != NULL;
+      row = card_field_row_next_shown(row + 1, editor, card.mnemonic) )
+  {
+    card_row_marks_clear( row );
+    card_fields_mark( list, card, row );
+  }
 }
 
 /**
@@ -548,23 +670,23 @@ void
 deck_problem_ui_mark_selected( GtkTreeView *view )
 {
   deck_card_t card = card_of_selected_row( view );
-  const card_field_widgets_t *row;
+  const card_editor_t *editor;
 
   /* A list selecting no row opened no card editor */
   if( card.section == DECK_SECTION_NONE )
     return;
 
-  row = card_field_row_shown( card.mnemonic );
+  editor = card_editor_of( card.mnemonic );
 
-  /* Mark only an open editor showing fields of the card's mnemonic */
-  if( row != NULL )
+  /* Mark only the open editor the card opens */
+  if( card_editor_is_open(editor) )
   {
-    card_companion_marks_clear( row );
-    card_marks_replace( deck_load_problems(), card, row );
+    card_editor_marks_clear( editor );
+    card_marks_replace( editor, deck_load_problems(), card );
   }
   else
   {
-    /* No field shows the card, eg a GE or an SY card */
+    /* No editor shows the card, eg a GE or an SY card */
   }
 }
 
@@ -572,21 +694,24 @@ deck_problem_ui_mark_selected( GtkTreeView *view )
  * deck_problem_ui_check_row() - check the fields a card editor writes to a
  * NEC2 editor card list row, and show what the checks found in the editor's
  * fields of the card
+ * @editor: the card editor writing the card, NULL for a card no card editor
+ *          opens on, eg GE
  * @model: the list's store, which names the row's deck section
  * @iter: the row, whose mnemonic names the card
  * @fields: the fields the editor writes; a check's repair stays in this copy,
  *          so the row keeps the values typed
  *
- * An open editor field showing an expression the evaluator refuses holds an
- * error.  The fields the found problems name take their marks, and the card's
- * other fields lose theirs.  The load's problem list stays as its load left
- * it.
+ * A field the open editor shows for the card holding an expression the
+ * evaluator refuses holds an error; a field its toggle buttons hide holds
+ * none.  The fields the found problems name take their marks, and the card's
+ * other shown fields lose theirs.  The load's problem list stays as its load
+ * left it.
  *
  * Return: TRUE when no check finds an error, so the row may take the fields
  */
 gboolean
-deck_problem_ui_check_row( GtkTreeModel *model, GtkTreeIter *iter,
-    deck_card_fields_t fields )
+deck_problem_ui_check_row( const card_editor_t *editor, GtkTreeModel *model,
+    GtkTreeIter *iter, deck_card_fields_t fields )
 {
   deck_card_t card = card_of_row( model, iter );
   deck_problems_t checked = { .items = NULL };
@@ -598,13 +723,15 @@ deck_problem_ui_check_row( GtkTreeModel *model, GtkTreeIter *iter,
     return( FALSE );
 
   deck_check_card( &checked, card, &fields );
-  row = card_field_row_shown( card.mnemonic );
 
-  /* Mark only an open editor showing fields of the card's mnemonic */
-  if( row != NULL )
+  /* Mark only an open editor */
+  if( card_editor_is_open(editor) )
   {
-    card_field_exprs_check( &checked, card, row );
-    card_marks_replace( &checked, card, row );
+    for( row = card_field_row_next_shown(card_field_widgets, editor,
+          card.mnemonic); row != NULL;
+        row = card_field_row_next_shown(row + 1, editor, card.mnemonic) )
+      card_field_exprs_check( &checked, card, row );
+    card_marks_replace( editor, &checked, card );
   }
   else
   {
@@ -627,14 +754,13 @@ deck_problem_ui_check_row( GtkTreeModel *model, GtkTreeIter *iter,
 void
 deck_problem_ui_marks_clear( const char *mnemonic )
 {
-  const card_field_widgets_t *row = card_field_row_shown( mnemonic );
+  const card_editor_t *editor = card_editor_of( mnemonic );
 
-  if( row == NULL )
+  if( !card_editor_is_open(editor) )
   {
     BUG( "no open card editor shows the fields of %s cards\n", mnemonic );
     return;
   }
 
-  card_companion_marks_clear( row );
-  card_row_marks_clear( row );
+  card_editor_marks_clear( editor );
 }
