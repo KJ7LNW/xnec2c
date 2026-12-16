@@ -2146,6 +2146,7 @@ void Near_Field_Pattern(void);
 void Frequency_Scale_Geometry(void);
 void New_Frequency(void);
 gboolean freq_step_computing(void);
+gboolean freq_loop_driving(void);
 gboolean freq_step_fault_record(fault_subject_t subject, int index, const char *mesg);
 
 gboolean Frequency_Loop(gpointer udata);

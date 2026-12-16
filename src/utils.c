@@ -54,6 +54,7 @@ static GThread *gtk_thread;
 static gboolean stop_in_batch_load( void );
 static gboolean stop_in_batch( void );
 static gboolean stop_in_optimizer( void );
+static gboolean stop_off_gtk_thread( void );
 static void stop_log( int err, const char *mesg );
 static void stop_log_quit( int err, const char *mesg );
 static void stop_log_halt( int err, const char *mesg );
@@ -64,17 +65,19 @@ static void stop_step_fault( int err, const char *mesg );
  * voids its result with the error, which its sweep reports once it collects
  * the step; a child process has no display, a batch run's load leaves ending
  * the run to the load's failure path, the rest of a batch run has no operator,
- * a running sweep's driver retires at its next step, and an optimizer
- * evaluation would raise one dialog per point, so each of them logs; every
- * other context shows the error dialog. */
+ * the sweep driver's body retires its sweep at its next step, an optimizer
+ * evaluation would raise one dialog per point, and a thread other than GTK's
+ * builds no window, so each of them logs; every other context, on the GTK
+ * thread, shows the error dialog and leaves a running sweep running. */
 static const stop_route_t stop_routes[] =
 {
   { .applies = freq_step_computing, .outcome = stop_step_fault },
   { .applies = isChild,            .outcome = stop_log      },
   { .applies = stop_in_batch_load, .outcome = stop_log      },
   { .applies = stop_in_batch,      .outcome = stop_log_quit },
-  { .applies = freq_sweep_active,  .outcome = stop_log_halt },
+  { .applies = freq_loop_driving,  .outcome = stop_log_halt },
   { .applies = stop_in_optimizer,  .outcome = stop_log      },
+  { .applies = stop_off_gtk_thread, .outcome = stop_log     },
   { .applies = NULL,               .outcome = stop_dialog   },
 };
 
@@ -279,7 +282,8 @@ static void notice_add_question(GtkWidget *dialog, const char *question)
 /**
  * gtk_thread_record() - record the calling thread as the thread GTK runs on
  *
- * main() calls it on the thread that initializes GTK, ahead of every notice.
+ * main() calls it on the thread that initializes GTK, ahead of every notice
+ * and error report.
  */
 void gtk_thread_record(void)
 {
@@ -532,7 +536,7 @@ stop_log_quit( int err, const char *mesg )
 }
 
 /**
- * stop_log_halt() - log an error raised while a sweep runs and stop the sweep
+ * stop_log_halt() - log an error the sweep driver raises and stop the sweep
  * @err: ERR_STOP logs at critical severity, ERR_OK at error severity
  * @mesg: message, possibly holding newlines
  */
@@ -686,6 +690,19 @@ static gboolean
 stop_in_optimizer( void )
 {
   return( isFlagSet(SY_OPTIMIZER_ACTIVE) != 0 );
+}
+
+/**
+ * stop_off_gtk_thread() - report whether a thread other than GTK's raises the
+ * error
+ *
+ * Return: TRUE off the thread gtk_thread_record() recorded, the one thread
+ * that builds the error dialog
+ */
+static gboolean
+stop_off_gtk_thread( void )
+{
+  return( !gtk_thread_calling() );
 }
 
 /**

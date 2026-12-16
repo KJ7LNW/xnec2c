@@ -685,6 +685,23 @@ freq_step_computing( void )
   return( step_fault_slot >= 0 );
 }
 
+// Whether this thread runs the sweep driver's body, Frequency_Loop()
+static _Thread_local gboolean sweep_driving;
+
+/**
+ * freq_loop_driving() - report whether this thread runs the sweep driver's body
+ *
+ * The worker thread, the GTK thread's idle source under -P and a synchronous
+ * sweep's caller each run Frequency_Loop() as the sweep's driver.
+ *
+ * Return: TRUE inside Frequency_Loop() on the calling thread
+ */
+  gboolean
+freq_loop_driving( void )
+{
+  return( sweep_driving );
+}
+
 /**
  * freq_step_fault_record() - void the computing step's result with an error
  * @subject: structure part the error names
@@ -2401,6 +2418,25 @@ freq_loop_complete( void )
 /*-----------------------------------------------------------------------*/
 
 /**
+ * freq_loop_advance - run one pass of the sweep driver's body, marking the
+ * calling thread as the sweep's driver for that pass
+ * @state: sweep state the driver owns
+ *
+ * Return: Frequency_Loop()'s verdict, TRUE to request another pass
+ */
+static gboolean
+freq_loop_advance( freq_loop_state_t *state )
+{
+  gboolean more;
+
+  sweep_driving = TRUE;
+  more = Frequency_Loop( state );
+  sweep_driving = FALSE;
+
+  return( more );
+}
+
+/**
  * freq_loop_drive - iterate a sweep to completion and publish the outcome
  * @state: sweep state owned by the caller
  *
@@ -2409,7 +2445,7 @@ freq_loop_complete( void )
 static void
 freq_loop_drive( freq_loop_state_t *state )
 {
-  while( Frequency_Loop(state) );
+  while( freq_loop_advance(state) );
 
   freq_loop_complete();
 }
@@ -2443,7 +2479,7 @@ freq_loop_idle( gpointer udata )
   freq_loop_state_t **state = udata;
   gboolean source_status;
 
-  if( Frequency_Loop(*state) )
+  if( freq_loop_advance(*state) )
   {
     source_status = G_SOURCE_CONTINUE;
   }
