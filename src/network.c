@@ -647,13 +647,6 @@ load( int *ldtyp, int *ldtag, int *ldtagf, int *ldtagt,
       return;
     } /* if( istep > zload.nload) */
 
-    /* NEC2 defines load types 0 to 5, and type -1 resets the loads */
-    if( (ldtyp[istepx] > 5) || (ldtyp[istepx] < -1) )
-    {
-      pr_err("improper load type chosen, requested type is %d\n", ldtyp[istepx]);
-      Stop( ERR_STOP, _("Improper load type chose") );
-    }
-
     /* search segments for proper itags */
     ldtags= ldtag[istepx];
     jump= ldtyp[istepx]+1;

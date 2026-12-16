@@ -773,34 +773,12 @@ isegno( int itagi, int mx)
 {
   int iseg;
 
-  if( mx <= 0)
-  {
-    pr_err("check data, parameter specifying segment: position in a group of equal tags must not be zero\n");
-    Stop( ERR_OK, _("Parameter specifying segment\n"
-          "position in a group of equal tags is zero") );
-    return( -1 );
-  }
-
   if( itagi == 0)
-  {
     iseg = mx;
-    return( iseg );
-  }
+  else
+    iseg = segment_of_tag( itagi, mx );
 
-  iseg = segment_of_tag( itagi, mx );
-  if( iseg > 0 )
-    return( iseg );
-
-  pr_err("no segment has an itag of %d\n", itagi);
-
-  char error_msg[256];
-  snprintf(error_msg, sizeof(error_msg),
-           _("Segment tag number error: No segment found with tag %d.\n"
-             "You are referencing an unknown tag or segment in a control card.\n"
-             "Valid tags in your geometry are those assigned to GW/GA/GH/SP cards."), itagi);
-  Stop(ERR_OK, "%s", error_msg);
-
-  return( -1 );
+  return( iseg );
 }
 
 /*-----------------------------------------------------------------------*/
