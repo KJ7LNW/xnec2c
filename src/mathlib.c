@@ -881,7 +881,7 @@ void init_mathlib_menu(void)
 
 void mathlib_help(void)
 {
-	Notice(GTK_BUTTONS_OK, _("Mathlib Help"), "%s",
+	notice_show(_("Mathlib Help"), "%s",
 		_("Accelerated math libraries such as ATLAS, OpenBLAS and Intel MKL can speed up xnec2c EM simulations "
 		"if available on your platform. Library detection details are available in the terminal.\n"
 		"\n"
@@ -917,7 +917,7 @@ void mathlib_help(void)
 
 void mathlib_benchmark_help(void)
 {
-	Notice(GTK_BUTTONS_OK, _("Mathlib Benchmark Help"),
+	notice_show(_("Mathlib Benchmark Help"),
 		_(
 		"Jobs are forked and run in parallel by xnec2c, "
 		"whereas threads are used by the mathlib implementation to parallelize the linear "
@@ -1231,7 +1231,7 @@ void mathlib_benchmark(int slow)
 	else
 		bench_append(&m, _("\nNo result found?  This is a bug."));
 
-	Notice(GTK_BUTTONS_OK, _("Mathlib Benchmark"), "%s", m);
+	notice_show(_("Mathlib Benchmark"), "%s", m);
 
 	mem_free(&m);
 }

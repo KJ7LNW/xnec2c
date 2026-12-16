@@ -274,6 +274,61 @@ static void notice_add_question(GtkWidget *dialog, const char *question)
 }
 
 /**
+ * notice_log() - write a notice to the terminal and report whether it may show
+ * @title:   heading of the notice
+ * @message: body text
+ *
+ * A notice raised in a batch run, or while another thread holds
+ * freq_data_lock, reaches the terminal alone, at error level.
+ *
+ * Return: TRUE when the notice may present a window as well.
+ */
+static gboolean notice_log(const char *title, const char *message)
+{
+	gboolean locked = FALSE;
+	gboolean on_screen;
+
+	if (!g_rec_mutex_trylock(&freq_data_lock))
+		locked = TRUE;
+	else
+		g_rec_mutex_unlock(&freq_data_lock);
+
+	on_screen = (!locked && !rc_config.batch_mode);
+
+	if (on_screen)
+		pr_notice("\n=== Notice: %s ===\n%s\n\n", title, message);
+	else
+		pr_err("\n=== Notice: %s ===\n%s\n\n", title, message);
+
+	return on_screen;
+}
+
+/**
+ * notice_dialog_new() - build a notice dialog holding its body and prompt
+ * @buttons:  button set the dialog offers
+ * @title:    heading of the dialog
+ * @question: prompt the buttons answer, NULL when the notice only informs
+ * @message:  body text
+ *
+ * Return: the dialog, not yet shown.
+ */
+static GtkWidget *notice_dialog_new(GtkButtonsType buttons, const char *title,
+	const char *question, const char *message)
+{
+	GtkWidget *notice = gtk_message_dialog_new(GTK_WINDOW(main_window),
+		0, GTK_MESSAGE_INFO,
+		buttons,
+		"%s", title);
+
+	gtk_window_set_title(GTK_WINDOW(notice), title);
+
+	notice_add_message_body(notice, message);
+	notice_add_question(notice, question);
+
+	return notice;
+}
+
+/**
  * notice_run() - present one notice and report the button pressed
  * @buttons:  button set the dialog offers
  * @title:    heading of the dialog
@@ -288,32 +343,13 @@ static int notice_run(GtkButtonsType buttons, const char *title,
 {
 	GtkWidget *notice;
 	int response;
-	int locked = 0;
 
-	if (!g_rec_mutex_trylock(&freq_data_lock))
-		locked = 1;
-	else
-		g_rec_mutex_unlock(&freq_data_lock);
-
-	if (locked || rc_config.batch_mode)
-	{
-		pr_err("\n=== Notice: %s ===\n%s\n\n", title, message);
-
+	if (!notice_log(title, message))
 		return 0;
-	}
 
-	pr_notice("\n=== Notice: %s ===\n%s\n\n", title, message);
+	notice = notice_dialog_new(buttons, title, question, message);
 
-	notice = gtk_message_dialog_new(GTK_WINDOW(main_window),
-		GTK_DIALOG_MODAL, GTK_MESSAGE_INFO,
-		buttons,
-		"%s", title);
-
-	gtk_window_set_title(GTK_WINDOW(notice), title);
-
-	notice_add_message_body(notice, message);
-	notice_add_question(notice, question);
-
+	gtk_window_set_modal(GTK_WINDOW(notice), TRUE);
 	gtk_widget_show_all(notice);
 
 	response = gtk_dialog_run(GTK_DIALOG(notice));
@@ -385,6 +421,49 @@ int Notice_Question(GtkButtonsType buttons, const char *title,
 	va_end(args);
 
 	return response;
+}
+
+/**
+ * notice_window_show() - present a notice in a window the user reads while working on
+ * @title:   heading of the window
+ * @message: body text
+ *
+ * The window is non-modal and the call returns at once; its OK button
+ * closes it.
+ */
+static void notice_window_show(const char *title, const char *message)
+{
+	GtkWidget *notice;
+
+	if (!notice_log(title, message))
+		return;
+
+	notice = notice_dialog_new(GTK_BUTTONS_OK, title, NULL, message);
+
+	g_signal_connect_swapped(notice, "response", G_CALLBACK(gtk_widget_destroy), notice);
+	gtk_widget_show_all(notice);
+}
+
+/**
+ * notice_show() - present a requested text in a non-modal window
+ * @title:   heading of the window
+ * @msg_fmt: printf-style format string of the body
+ *
+ * Serves texts the user asked for, such as help and reports, which the user
+ * reads beside the work they concern.
+ */
+void notice_show(const char *title, const char *msg_fmt, ...)
+{
+	va_list args;
+	char *message;
+
+	va_start(args, msg_fmt);
+	message = notice_format_message(msg_fmt, args);
+	va_end(args);
+
+	notice_window_show(title, message);
+
+	mem_free(&message);
 }
 
 /*------------------------------------------------------------------------*/

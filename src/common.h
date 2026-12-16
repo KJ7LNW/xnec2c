@@ -2087,6 +2087,7 @@ int Stop(int err, const char *format, ...) __attribute__((format(printf, 2, 3)))
 void freq_step_fault_raise(fault_subject_t subject, int index, const char *mesg);
 int Notice(GtkButtonsType buttons, const char *title, const char *msg_fmt, ...) __attribute__((format(printf, 3, 4)));
 int Notice_Question(GtkButtonsType buttons, const char *title, const char *question, const char *msg_fmt, ...) __attribute__((format(printf, 4, 5)));
+void notice_show(const char *title, const char *msg_fmt, ...) __attribute__((format(printf, 2, 3)));
 gboolean Nec2_Save_Warn(const gchar *mesg);
 int Load_Line(char *buff, FILE *pfile);
 int xnec2c_num_procs(void);

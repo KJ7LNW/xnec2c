@@ -236,6 +236,20 @@ Notice(GtkButtonsType buttons, const char *title, const char *msg_fmt, ...)
   return 0;
 }
 
+/* Stub for notice_show function */
+void
+notice_show(const char *title, const char *msg_fmt, ...)
+{
+  char message[1024];
+  va_list args;
+
+  va_start(args, msg_fmt);
+  vsnprintf(message, sizeof(message), msg_fmt, args);
+  va_end(args);
+
+  printf("  [STUB] notice_show() called: %s - %s\n", title, message);
+}
+
 /* Backtrace symbol required by the linked src/mem.c; the allocator
  * itself comes from mem.c for parity with production. */
 void
