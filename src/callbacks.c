@@ -61,8 +61,11 @@ static const char *const optimizer_output_no_inotify_reason =
 static int saveas_width;
 static int saveas_height;
 
-/* Data save items of the frequency plots and main window File menus, each
- * list ended by a row naming no item */
+static const char *optimizer_output_refusal( void );
+static const char *optimizer_output_hint( void );
+
+/* Action items of the frequency plots and main window File menus, each list
+ * ended by a row naming no item */
 static const menu_item_t freqplots_save_items[] =
 {
   { .item_id = "freqplots_save_as_gnuplot",         .refusal = freqplots_data_save_refusal },
@@ -73,9 +76,11 @@ static const menu_item_t freqplots_save_items[] =
   { .item_id = NULL,                                .refusal = NULL }
 };
 
-static const menu_item_t main_save_items[] =
+static const menu_item_t main_file_items[] =
 {
   { .item_id = "struct_save_currents", .refusal = currents_save_refusal },
+  { .item_id = "optimizer_output",     .refusal = optimizer_output_refusal,
+    .hint = optimizer_output_hint },
   { .item_id = NULL,                   .refusal = NULL }
 };
 
@@ -451,6 +456,45 @@ on_struct_save_as_gnuplot_activate(
       rc_config.working_dir );
 }
 
+/**
+ * optimizer_output_refusal() - Name why the optimizer output cannot start
+ *
+ * Return: the translated reason in a build whose file watcher cannot start,
+ * NULL otherwise
+ */
+  static const char *
+optimizer_output_refusal( void )
+{
+#ifndef HAVE_INOTIFY
+  return _(optimizer_output_no_inotify_reason);
+#else
+  return NULL;
+#endif
+}
+
+/**
+ * optimizer_output_hint() - Advise that the optimizer output writes no file
+ *
+ * Return: the translated advice while no optimizer file is selected for
+ * writing, NULL otherwise
+ */
+  static const char *
+optimizer_output_hint( void )
+{
+  const char *hint;
+
+  if( opt_have_files_to_save() )
+    // the selected files name what the optimizer output writes
+    hint = NULL;
+  else
+    hint = _("No files are selected for writing. "
+        "However, xnec2c will still reload and recalculate the input file on "
+        "modification when triggered by inotify."
+        "Select files for writing in \"File->Optimization Settings\".");
+
+  return hint;
+}
+
 /* GTK's show signal passes the opening menu and no data; the main window's
  * File menu items follow current state as the menu opens */
   void
@@ -458,7 +502,7 @@ on_main_file_menu_show(
     GtkWidget       *_menu,
     gpointer         _user_data)
 {
-  menu_items_sync( main_window_builder, main_save_items );
+  menu_items_sync( main_window_builder, main_file_items );
 }
 
   void
@@ -478,21 +522,6 @@ on_struct_save_currents_activate(
 }
 
 
-/**
- * optimizer_output_item_init - disable the optimizer output item, naming why,
- * in a build whose file watcher cannot start
- */
-  void
-optimizer_output_item_init( void )
-{
-#ifndef HAVE_INOTIFY
-  GtkWidget *item = Builder_Get_Object( main_window_builder, "optimizer_output" );
-
-  gtk_widget_set_sensitive( item, FALSE );
-  gtk_widget_set_tooltip_text( item, _(optimizer_output_no_inotify_reason) );
-#endif
-}
-
   void
 on_optimizer_output_toggled(
     GtkMenuItem     *menuitem,
@@ -504,7 +533,7 @@ on_optimizer_output_toggled(
 
     /* --optimize checks the item programmatically, past its disabled state */
     Notice(GTK_BUTTONS_OK, _("xnec2c geometry optimizer"), "%s",
-        _(optimizer_output_no_inotify_reason));
+        optimizer_output_refusal());
     gtk_check_menu_item_set_active(GTK_CHECK_MENU_ITEM(menuitem), FALSE);
     return;
 #endif
@@ -524,10 +553,7 @@ on_optimizer_output_toggled(
 
     if (!opt_have_files_to_save())
     {
-        Notice(GTK_BUTTONS_OK, _("Xnec2c Optimizer"), _("No files are selected for writing. "
-            "However, xnec2c will still reload and recalculate the input file on "
-            "modification when triggered by inotify."
-            "Select files for writing in \"File->Optimization Settings\"."));
+        Notice(GTK_BUTTONS_OK, _("Xnec2c Optimizer"), "%s", optimizer_output_hint());
     }
 
     // Start the inotify watcher that reloads the engine on file change

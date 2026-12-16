@@ -1519,9 +1519,6 @@ gui_present( void )
       rc_config.main_x, rc_config.main_y,
       rc_config.main_width, rc_config.main_height );
 
-  /* Show whether the optimizer output item can start the file watcher */
-  optimizer_output_item_init();
-
   /* Show whether the NEC2 editor can open on the deck loaded at launch */
   nec2_editor_item_sync( MAIN_WINDOW );
   gtk_widget_show( main_window );

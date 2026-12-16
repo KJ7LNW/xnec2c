@@ -1228,8 +1228,8 @@ nec2_editor_items_sync( void )
  * @builder: builder holding the menu's items
  * @items: the menu's action item rows, ended by a row naming no item
  *
- * Disables each item, its tooltip naming why, while its action cannot run,
- * and enables it with no tooltip otherwise.
+ * Disables each item, its tooltip naming why, while its action cannot run;
+ * otherwise enables it, its tooltip showing the row's advice or none.
  */
 void
 menu_items_sync( GtkBuilder *builder, const menu_item_t *items )
@@ -1239,16 +1239,14 @@ menu_items_sync( GtkBuilder *builder, const menu_item_t *items )
     GtkWidget *item = Builder_Get_Object( builder, row->item_id );
     const char *refusal = row->refusal();
 
-    if( refusal == NULL )
-    {
-      gtk_widget_set_sensitive( item, TRUE );
-      gtk_widget_set_tooltip_text( item, NULL );
-    }
+    gtk_widget_set_sensitive( item, refusal == NULL );
+    if( refusal != NULL )
+      gtk_widget_set_tooltip_text( item, refusal );
+    else if( row->hint != NULL )
+      gtk_widget_set_tooltip_text( item, row->hint() );
     else
-    {
-      gtk_widget_set_sensitive( item, FALSE );
-      gtk_widget_set_tooltip_text( item, _(refusal) );
-    }
+      // a row naming no advice query shows no tooltip while its action can run
+      gtk_widget_set_tooltip_text( item, NULL );
   }
 }
 

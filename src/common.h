@@ -1466,12 +1466,15 @@ typedef struct
   void       (*edit)( int action );
 } card_editor_t;
 
-/* A menu item running an action: its builder id, and its query naming why
- * the action cannot run, NULL while it can */
+/* A menu item running an action: its builder id, its query naming why the
+ * action cannot run, NULL while it can, and its optional query advising on
+ * the action while it can run, NULL while no advice applies; each query
+ * returns translated text */
 typedef struct
 {
   const char *item_id;
   const char *(*refusal)( void );
+  const char *(*hint)( void );
 } menu_item_t;
 
 /* Function prototypes produced by cproto */
@@ -1561,7 +1564,6 @@ void on_main_save_activate(GtkMenuItem *menuitem, gpointer user_data);
 void on_main_save_as_activate(GtkMenuItem *menuitem, gpointer user_data);
 void on_struct_save_as_gnuplot_activate(GtkMenuItem *menuitem, gpointer user_data);
 void on_optimizer_output_toggled(GtkMenuItem *menuitem, gpointer user_data);
-void optimizer_output_item_init(void);
 void on_quit_activate(GtkMenuItem *menuitem, gpointer user_data);
 void on_main_rdpattern_activate(GtkMenuItem *menuitem, gpointer user_data);
 void on_main_freqplots_activate(GtkMenuItem *menuitem, gpointer user_data);

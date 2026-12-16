@@ -35,12 +35,12 @@ static const char *const save_no_impedance_reason =
 /**
  * freqplots_data_save_refusal() - Name why the frequency plots data cannot be saved
  *
- * Return: the msgid naming the refusal, NULL while the sweep is complete
+ * Return: the translated reason, NULL while the sweep is complete
  */
 const char *
 freqplots_data_save_refusal(void)
 {
-	return freq_sweep_complete() ? NULL : save_sweep_incomplete_reason;
+	return freq_sweep_complete() ? NULL : _(save_sweep_incomplete_reason);
 }
 
 /**
@@ -51,14 +51,14 @@ freqplots_data_save_refusal(void)
  * computes every step, so step zero reports impedance availability for the
  * whole file.
  *
- * Return: the msgid naming the refusal, NULL while the files can be saved
+ * Return: the translated reason, NULL while the files can be saved
  */
 const char *
 touchstone_save_refusal(void)
 {
 	const char *refusal = freqplots_data_save_refusal();
 
-	return (refusal == NULL && !meas_has_impedance(0)) ? save_no_impedance_reason : refusal;
+	return (refusal == NULL && !meas_has_impedance(0)) ? _(save_no_impedance_reason) : refusal;
 }
 
 /**
@@ -67,12 +67,12 @@ touchstone_save_refusal(void)
  * Every computed step holds its currents, so the selected step lacks them only
  * while the sweep has not computed it.
  *
- * Return: the msgid naming the refusal, NULL while the step holds current data
+ * Return: the translated reason, NULL while the step holds current data
  */
 const char *
 currents_save_refusal(void)
 {
-	return CRNT_FSTEP_AVAILABLE(calc_data.freq_step) ? NULL : save_sweep_incomplete_reason;
+	return CRNT_FSTEP_AVAILABLE(calc_data.freq_step) ? NULL : _(save_sweep_incomplete_reason);
 }
 
 /*-----------------------------------------------------------------------*/
@@ -92,7 +92,7 @@ void Save_FreqPlots_Gnuplot_Data(char *filename)
 	const char *refusal = freqplots_data_save_refusal();
 	if (refusal != NULL)
 	{
-		Notice(GTK_BUTTONS_OK, _("Gnuplot Data"), "%s", _(refusal));
+		Notice(GTK_BUTTONS_OK, _("Gnuplot Data"), "%s", refusal);
 		return;
 	}
 
@@ -143,7 +143,7 @@ static void Save_FreqPlots_Touchstone(char *filename, touchstone_type_t type)
 	const char *refusal = touchstone_save_refusal();
 	if (refusal != NULL)
 	{
-		Notice(GTK_BUTTONS_OK, _("Touchstone Data"), "%s", _(refusal));
+		Notice(GTK_BUTTONS_OK, _("Touchstone Data"), "%s", refusal);
 		return;
 	}
 
@@ -202,7 +202,7 @@ void Save_FreqPlots_CSV(char *filename)
 	const char *refusal = freqplots_data_save_refusal();
 	if (refusal != NULL)
 	{
-		Notice(GTK_BUTTONS_OK, _("CSV Data"), "%s", _(refusal));
+		Notice(GTK_BUTTONS_OK, _("CSV Data"), "%s", refusal);
 		return;
 	}
 

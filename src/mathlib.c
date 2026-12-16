@@ -196,15 +196,21 @@ static const mathlib_benchmark_spec_t mathlib_benchmark_specs[MATHLIB_BENCHMARK_
 };
 
 static const char *mathlib_benchmark_refusal(void);
+static const char *mathlib_threads_benchmark_refusal(void);
+static const char *mathlib_benchmark_jobs_hint(void);
 
 /* Mathlib Benchmarks menu run items, each refused while no benchmark can run,
- * ended by a row naming no item */
+ * the job count walks advising while they run one job, ended by a row naming
+ * no item */
 static const menu_item_t mathlib_benchmark_items[] = {
-	{ .item_id = "main_mathlib_benchmark_parallel", .refusal = mathlib_benchmark_refusal },
+	{ .item_id = "main_mathlib_benchmark_parallel", .refusal = mathlib_benchmark_refusal,
+	  .hint = mathlib_benchmark_jobs_hint },
 	{ .item_id = "main_mathlib_benchmark_single",   .refusal = mathlib_benchmark_refusal },
-	{ .item_id = "main_mathlib_benchmark_nlog2",    .refusal = mathlib_benchmark_refusal },
-	{ .item_id = "main_mathlib_benchmark_nj",       .refusal = mathlib_benchmark_refusal },
-	{ .item_id = "main_mathlib_benchmark_threads",  .refusal = mathlib_benchmark_refusal },
+	{ .item_id = "main_mathlib_benchmark_nlog2",    .refusal = mathlib_benchmark_refusal,
+	  .hint = mathlib_benchmark_jobs_hint },
+	{ .item_id = "main_mathlib_benchmark_nj",       .refusal = mathlib_benchmark_refusal,
+	  .hint = mathlib_benchmark_jobs_hint },
+	{ .item_id = "main_mathlib_benchmark_threads",  .refusal = mathlib_threads_benchmark_refusal },
 	{ .item_id = NULL,                              .refusal = NULL }
 };
 
@@ -729,6 +735,25 @@ void set_mathlib_interactive(GtkWidget *widget, mathlib_t *lib)
 	update_mathlib_selection(rc_config.mathlib_id, lib->id);
 }
 
+/**
+ * mathlib_batch_hint() - Advise that a batch library choice waits for forked jobs
+ *
+ * Return: the translated advice while xnec2c runs no forked jobs, NULL otherwise
+ */
+static const char *mathlib_batch_hint(void)
+{
+	const char *hint;
+
+	if (FORKED)
+		// forked jobs compute with the batch library chosen
+		hint = NULL;
+	else
+		hint = _("Selecting a batched math library has no effect unless -j is specified on the command line. "
+			"(However, this selection will be saved for next time xnec2c is opened.)\n");
+
+	return hint;
+}
+
 // Set batch mathlib, this will only be used by child processes so
 // don't close and reopen the mathlib:
 void set_mathlib_batch(GtkWidget *widget, mathlib_t *lib)
@@ -743,9 +768,7 @@ void set_mathlib_batch(GtkWidget *widget, mathlib_t *lib)
 	}
 
 	if (!FORKED)
-		Notice(GTK_BUTTONS_OK, _("Batch Math Library"),
-			_("Selecting a batched math library has no effect unless -j is specified on the command line. "
-			"(However, this selection will be saved for next time xnec2c is opened.)\n"));
+		Notice(GTK_BUTTONS_OK, _("Batch Math Library"), "%s", mathlib_batch_hint());
 
 	update_mathlib_selection(rc_config.mathlib_batch_id, lib->id);
 }
@@ -807,6 +830,10 @@ void init_mathlib_menu(void)
 	GtkWidget *interactive_menu = Builder_Get_Object(main_window_builder, "main_mathlib_interactive_menu_menu");
 	GtkWidget *batch_menu = Builder_Get_Object(main_window_builder, "main_mathlib_batch_menu_menu");
 	GtkWidget *benchmark_menu = Builder_Get_Object(main_window_builder, "main_mathlib_benchmark_select_menu_menu");
+
+	/* The Batch submenu advises on its choice beside it */
+	gtk_widget_set_tooltip_text(Builder_Get_Object(main_window_builder, "main_mathlib_batch_menu"),
+		mathlib_batch_hint());
 
 	int libidx;
 	for (libidx = 0; libidx < num_mathlibs; libidx++)
@@ -971,7 +998,7 @@ static void bench_append(char **text, const char *fmt, ...)
  * A benchmark needs no optimization holding the sweep, a loaded deck, and a
  * library selected for benchmarking.
  *
- * Returns: the untranslated reason, NULL while a benchmark can run
+ * Returns: the translated reason, NULL while a benchmark can run
  */
 static const char *mathlib_benchmark_refusal(void)
 {
@@ -983,16 +1010,67 @@ static const char *mathlib_benchmark_refusal(void)
 		selected = (mathlibs[i].benchmark != 0);
 
 	if (intermediate_redraws_suppressed())
-		refusal = N_("Benchmarks are disabled while optimization is activated.");
+		refusal = _("Benchmarks are disabled while optimization is activated.");
 	else if (calc_data.freq_loop_data == NULL)
-		refusal = N_("You must load a NEC2 input file before running benchmarks.");
+		refusal = _("You must load a NEC2 input file before running benchmarks.");
 	else if (!selected)
-		refusal = N_("You must select at least one math library to benchmark");
+		refusal = _("You must select at least one math library to benchmark");
 	else
 		// nothing holds the benchmark back
 		refusal = NULL;
 
 	return refusal;
+}
+
+/**
+ * mathlib_threads_benchmark_refusal() - Name why no thread count benchmark can run
+ *
+ * An exported thread-count variable states the count of every library that
+ * honors it, so each pass would measure the same count.  xnec2c never changes
+ * its environment, so the reason naming the variable is interned once.
+ *
+ * Returns: the translated reason, NULL while a thread count benchmark can run
+ */
+static const char *mathlib_threads_benchmark_refusal(void)
+{
+	const char *threads_env = mathlib_threads_env_conflict();
+	const char *refusal;
+	char *text = NULL;
+
+	if (threads_env != NULL)
+	{
+		bench_append(&text,
+			_("%s=%s states the thread count of every library that honors it, "
+			  "so a thread benchmark measures the same count on every pass.  "
+			  "Unset it and restart to benchmark thread counts."),
+			threads_env, getenv(threads_env));
+		refusal = g_intern_string(text);
+		mem_free(&text);
+	}
+	else
+		// no exported count holds the walk back
+		refusal = mathlib_benchmark_refusal();
+
+	return refusal;
+}
+
+/**
+ * mathlib_benchmark_jobs_hint() - Advise that a job count walk runs one job
+ *
+ * Returns: the translated advice while xnec2c runs one job, NULL otherwise
+ */
+static const char *mathlib_benchmark_jobs_hint(void)
+{
+	const char *hint;
+
+	if (calc_data.num_jobs == 1)
+		hint = _("Choosing a benchmark other than \"Single Job\" has no effect "
+			 "unless -j is specified on the command line.");
+	else
+		// the walk's passes vary the forked job count
+		hint = NULL;
+
+	return hint;
 }
 
 void mathlib_benchmark(int slow)
@@ -1003,7 +1081,6 @@ void mathlib_benchmark(int slow)
 	mathlib_t *best_mathlib = NULL, *active_mathlib = NULL;
 	const mathlib_benchmark_spec_t *spec;
 	const mathlib_varied_t *varied;
-	const char *threads_env;
 	const char *refusal;
 	int response;
 	char *m = NULL;
@@ -1018,29 +1095,18 @@ void mathlib_benchmark(int slow)
 
 	spec = &mathlib_benchmark_specs[slow];
 	varied = &mathlib_varied[spec->varied];
-	threads_env = mathlib_threads_env_conflict();
+	/* A walked thread count reaches a library only while no exported count
+	 * states it */
+	if (varied->needs_setter)
+		refusal = mathlib_threads_benchmark_refusal();
+	else
+		refusal = mathlib_benchmark_refusal();
 
-	if (varied->needs_setter && threads_env != NULL)
-	{
-		Notice(GTK_BUTTONS_OK, _("Mathlib Benchmark"),
-			_("%s=%s states the thread count of every library that honors it, "
-			  "so a thread benchmark measures the same count on every pass.  "
-			  "Unset it and restart to benchmark thread counts."),
-			threads_env, getenv(threads_env));
-		return;
-	}
-
-	refusal = mathlib_benchmark_refusal();
 	if (refusal != NULL)
 	{
-		Notice(GTK_BUTTONS_OK, _("Mathlib Benchmark"), "%s", _(refusal));
+		Notice(GTK_BUTTONS_OK, _("Mathlib Benchmark"), "%s", refusal);
 		return;
 	}
-
-	if (calc_data.num_jobs == 1 && !spec->single_job)
-		Notice(GTK_BUTTONS_OK, _("Mathlib Benchmark"),
-			_("Choosing a benchmark other than \"Single Job\" has no effect "
-			  "unless -j is specified on the command line."));
 
 	response = Notice_Question(GTK_BUTTONS_YES_NO, _("Mathlib Benchmark"),
 		 _("Run the benchmark now?"),
