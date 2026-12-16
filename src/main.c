@@ -92,6 +92,9 @@ main (int argc, char *argv[])
   sigaction( SIGTERM, &sa_new, NULL );
   sigaction( SIGABRT, &sa_new, NULL );
 
+  /* Notices test their caller against the thread that initializes GTK */
+  gtk_thread_record();
+
   /* Use the non-fatal initializer so informational options such as
    * --help and --version remain usable without a display (e.g. when
    * DISPLAY and WAYLAND_DISPLAY are both unset).  A missing display is

@@ -48,6 +48,9 @@ typedef struct
   void     (*outcome)( int err, const char *mesg );
 } stop_route_t;
 
+// The thread that initialized GTK, the one thread that calls it
+static GThread *gtk_thread;
+
 static gboolean stop_in_batch_load( void );
 static gboolean stop_in_batch( void );
 static gboolean stop_in_optimizer( void );
@@ -274,26 +277,38 @@ static void notice_add_question(GtkWidget *dialog, const char *question)
 }
 
 /**
+ * gtk_thread_record() - record the calling thread as the thread GTK runs on
+ *
+ * main() calls it on the thread that initializes GTK, ahead of every notice.
+ */
+void gtk_thread_record(void)
+{
+	gtk_thread = g_thread_self();
+}
+
+/**
+ * gtk_thread_calling() - report whether the calling thread is the GTK thread
+ *
+ * Return: TRUE on the thread gtk_thread_record() recorded
+ */
+static gboolean gtk_thread_calling(void)
+{
+	return (g_thread_self() == gtk_thread);
+}
+
+/**
  * notice_log() - write a notice to the terminal and report whether it may show
  * @title:   heading of the notice
  * @message: body text
  *
- * A notice raised in a batch run, or while another thread holds
- * freq_data_lock, reaches the terminal alone, at error level.
+ * A notice raised in a batch run, or off the GTK thread, which alone may call
+ * GTK, reaches the terminal alone, at error level.
  *
  * Return: TRUE when the notice may present a window as well.
  */
 static gboolean notice_log(const char *title, const char *message)
 {
-	gboolean locked = FALSE;
-	gboolean on_screen;
-
-	if (!g_rec_mutex_trylock(&freq_data_lock))
-		locked = TRUE;
-	else
-		g_rec_mutex_unlock(&freq_data_lock);
-
-	on_screen = (!locked && !rc_config.batch_mode);
+	gboolean on_screen = (gtk_thread_calling() && !rc_config.batch_mode);
 
 	if (on_screen)
 		pr_notice("\n=== Notice: %s ===\n%s\n\n", title, message);
