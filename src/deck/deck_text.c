@@ -10,7 +10,6 @@
 
 #include <errno.h>
 #include <stdarg.h>
-#include <unistd.h>
 #include "deck_mnemonic.h"
 #include "deck_text.h"
 #include "../shared.h"
@@ -567,8 +566,10 @@ deck_text_open( char *path )
   input_fp = fmemopen( NULL, deck_text_size(cards), "w+" );
   if( input_fp == NULL )
   {
-    Stop( ERR_STOP, _("xnec2c[%d]: %s: Failed to open file: %s\n"),
-        getpid(), path, strerror(errno) );
+    /* The stream's size counts at least its null byte, so only its buffer
+     * allocation fails */
+    BUG( "memory stream for the repaired deck text of %s failed to open: %s\n",
+        path, strerror(errno) );
   }
   else
   {
