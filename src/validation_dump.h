@@ -25,8 +25,9 @@ void validation_dump_force_config(void);
  * Save_Validation_Tree - write all NEC engine data structures to CSV files
  *
  * Writes one CSV file per structure type under the directory set by
- * validation_dump_set_dir().  No-ops if the directory was not set or
- * the result set is not published.  Gated by freq_data_lock.
+ * validation_dump_set_dir(), dumping the full result set its caller has
+ * just published.  No-ops if the directory was not set.  Gated by
+ * freq_data_lock.
  */
 void Save_Validation_Tree(void);
 

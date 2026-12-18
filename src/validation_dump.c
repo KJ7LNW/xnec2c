@@ -616,12 +616,6 @@ void Save_Validation_Tree(void)
 	if (validation_dir == NULL)
 		return;
 
-	if (!freq_sweep_complete())
-	{
-		Notice(GTK_BUTTONS_OK, _("Validation Tree"), _("Cannot save: frequency loop not done"));
-		return;
-	}
-
 	if (mkdir(validation_dir, 0755) < 0 && errno != EEXIST)
 	{
 		Notice(GTK_BUTTONS_OK, _("Validation Tree"), _("Cannot create output directory"));

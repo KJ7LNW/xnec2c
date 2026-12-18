@@ -2184,7 +2184,8 @@ batch_capture_and_quit(gpointer user_data)
 void
 batch_finish_no_steps( void )
 {
-  /* Sweep is trivially complete; gates Save_Validation_Tree's dump. */
+  /* Publish the zero-step sweep's trivially full result set the outputs
+   * below write. */
   freq_sweep_results_publish();
 
   Save_Validation_Tree();
