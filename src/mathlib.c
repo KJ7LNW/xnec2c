@@ -1180,8 +1180,12 @@ void mathlib_benchmark(int slow)
 			clock_gettime(CLOCK_MONOTONIC, &end);
 
 			if (!swept)
-				pr_err("Benchmark sweep did not run: FR_cards=%d steps_total=%d\n",
-					calc_data.FR_cards, calc_data.steps_total);
+				pr_err("Benchmark sweep did not run: FR_cards=%d steps_total=%d sweep=%s\n",
+					calc_data.FR_cards, calc_data.steps_total, freq_sweep_state_name());
+			else
+			{
+				// the benchmark sweep ran to completion
+			}
 
 			double elapsed = (end.tv_sec + (double)end.tv_nsec/1e9) - (start.tv_sec + (double)start.tv_nsec/1e9);
 

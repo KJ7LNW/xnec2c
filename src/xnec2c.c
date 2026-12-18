@@ -2561,14 +2561,16 @@ freq_loop_start_internal( int scan_lo )
  *
  * Emptying the step array is the one event that leaves no result retained,
  * so the sweep state is announced, and the run problems of the dropped results
- * cleared, here rather than at each caller.
+ * cleared, here rather than at each caller.  A sweep a driver owns keeps its
+ * steps and state, since its driver alone writes them until it retires.
  *
- * Return: TRUE when the step array is present and carries steps
+ * Return: TRUE when the step array is present, carries steps and no driver
+ * owns the sweep
  */
 static gboolean
 freq_steps_invalidate_all( void )
 {
-  if( save.fstep == NULL || calc_data.steps_total < 1 )
+  if( save.fstep == NULL || calc_data.steps_total < 1 || freq_sweep_active() )
     return FALSE;
 
   g_rec_mutex_lock(&freq_data_lock);
@@ -2584,6 +2586,9 @@ freq_steps_invalidate_all( void )
 
 /**
  * Start_Frequency_Loop - invalidate all steps and start a full sweep
+ *
+ * Return: TRUE when the sweep started, FALSE when the deck carries no sweep
+ * or a driver owns the running one
  */
 gboolean
 Start_Frequency_Loop( void )
@@ -2600,7 +2605,8 @@ Start_Frequency_Loop( void )
  * The sweep runs inline rather than through the thread or idle driver, so the
  * call returns only once the sweep has finished and its state is released.
  *
- * Return: TRUE when a sweep ran, FALSE when the deck carries no sweep
+ * Return: TRUE when a sweep ran, FALSE when the deck carries no sweep or a
+ * start the retirement's event flush dispatched owns the sweep
  */
 gboolean
 freq_loop_run_sync( void )
@@ -2610,14 +2616,18 @@ freq_loop_run_sync( void )
   if( !freq_loop_deck_ready() )
     return FALSE;
 
-  if( !freq_steps_invalidate_all() )
-    return FALSE;
-
   /* Retire a driver-owned sweep so this call owns the only sweep state; the
    * GTK flush inside Stop_Frequency_Loop stays out of the sync sweep's own
    * start and end transitions. */
   if(freq_sweep_active())
     Stop_Frequency_Loop();
+  else
+  {
+    /* No driver owns the sweep. */
+  }
+
+  if( !freq_steps_invalidate_all() )
+    return FALSE;
 
   state = freq_loop_begin( 0 );
 

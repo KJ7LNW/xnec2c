@@ -158,6 +158,13 @@ freq_loop_run_sync(void)
   return FALSE;
 }
 
+/* Stub for the sweep state's diagnostic name; no sweep runs in the test */
+const char *
+freq_sweep_state_name(void)
+{
+  return "idle";
+}
+
 /* Stub for the prompting notice; declines so the benchmark never starts */
 int
 Notice_Question(GtkButtonsType buttons, const char *title,
