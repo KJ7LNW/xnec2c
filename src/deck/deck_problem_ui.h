@@ -24,6 +24,7 @@ gboolean deck_problem_ui_check_row( const card_editor_t *editor,
 void deck_problem_ui_card_row_paint( GtkTreeViewColumn *column,
     GtkCellRenderer *renderer, GtkTreeModel *model, GtkTreeIter *iter,
     gpointer data );
+void field_mark( GtkWidget *field, deck_severity_t severity, const char *text );
 void deck_problem_ui_marks_clear( const char *mnemonic );
 void on_nec2_problem_treeview_row_activated( GtkTreeView *view,
     GtkTreePath *path, GtkTreeViewColumn *column, gpointer data );

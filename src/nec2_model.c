@@ -25,6 +25,26 @@
 #include "deck/deck_text.h"
 #include "optimizers/opt_session.h"
 
+/**
+ * struct cell_refusal - a card list cell edit the evaluator refused, whose
+ * cell reopens its editor holding the refused text
+ * @view: the card list holding the cell
+ * @column: the cell's column
+ * @renderer: the cell's renderer
+ * @row: the cell's row, which a relisted store invalidates
+ * @text: the refused text
+ * @messages: the evaluator's messages, a newline apart
+ */
+typedef struct cell_refusal
+{
+  GtkTreeView         *view;
+  GtkTreeViewColumn   *column;
+  GtkCellRenderer     *renderer;
+  GtkTreeRowReference *row;
+  gchar               *text;
+  gchar               *messages;
+} cell_refusal_t;
+
 /* Idle source of the queued save and apply of committed edits; 0 while none waits */
 static guint nec2_editor_apply_source;
 
@@ -884,6 +904,108 @@ Nec2_Input_File_Treeview( int action )
 
 /*------------------------------------------------------------------------*/
 
+/**
+ * cell_refusal_free() - release a refused card list cell edit's record
+ * @data: the cell_refusal_t record
+ */
+static void
+cell_refusal_free( gpointer data )
+{
+  cell_refusal_t *refusal = data;
+
+  mem_free( &refusal->messages );
+  mem_free( &refusal->text );
+  gtk_tree_row_reference_free( refusal->row );
+  g_object_unref( refusal->renderer );
+  g_object_unref( refusal->column );
+  g_object_unref( refusal->view );
+  mem_free( &refusal );
+}
+
+/**
+ * cell_refusal_show() - reopen a refused card list cell's editor holding the
+ * refused text, outlined with the evaluator's messages
+ * @data: the cell_refusal_t record cell_refusal_reopen() queued
+ *
+ * A store relisted or a card list destroyed since the refusal holds no row
+ * for the edit, whose card stays as it was, so nothing reopens.
+ *
+ * Return: G_SOURCE_REMOVE, since a refusal reopens its cell once
+ */
+static gboolean
+cell_refusal_show( gpointer data )
+{
+  const cell_refusal_t *refusal = data;
+  GtkTreePath *path;
+  GtkCellEditable *editable;
+
+  if( !gtk_tree_row_reference_valid(refusal->row) ||
+      (gtk_tree_view_get_model(refusal->view) !=
+       gtk_tree_row_reference_get_model(refusal->row)) )
+    return( G_SOURCE_REMOVE );
+
+  /* Start editing the cell as a click on it does, then give its entry the
+   * refused text and the messages */
+  path = gtk_tree_row_reference_get_path( refusal->row );
+  gtk_tree_view_set_cursor_on_cell( refusal->view, path, refusal->column,
+      refusal->renderer, TRUE );
+  gtk_tree_path_free( path );
+
+  editable = gtk_cell_area_get_edit_widget(
+      gtk_cell_layout_get_area(GTK_CELL_LAYOUT(refusal->column)) );
+  if( GTK_IS_ENTRY(editable) )
+  {
+    gtk_entry_set_text( GTK_ENTRY(editable), refusal->text );
+    field_mark( GTK_WIDGET(editable), DECK_ERROR, refusal->messages );
+  }
+  else
+  {
+    BUG( "refused card list cell editing started no entry\n" );
+  }
+
+  return( G_SOURCE_REMOVE );
+}
+
+/**
+ * cell_refusal_reopen() - reopen a card list cell's editor holding an
+ * expression the evaluator refused, once the refused editing ends
+ * @view: the card list holding the cell
+ * @renderer: the cell's renderer, naming its column
+ * @model: the card list's store
+ * @iter: the cell's row
+ * @text: the refused text
+ * @messages: the evaluator's messages, a newline apart
+ *
+ * The edited signal fires inside the refused editor's editing-done emission,
+ * which removes that editor once the signal returns, so the reopen waits for
+ * the main loop's next idle turn.
+ */
+static void
+cell_refusal_reopen( GtkTreeView *view, GtkCellRenderer *renderer,
+    GtkTreeModel *model, GtkTreeIter *iter, const gchar *text,
+    const gchar *messages )
+{
+  cell_refusal_t *refusal = NULL;
+  GtkTreePath *path = gtk_tree_model_get_path( model, iter );
+
+  mem_new( &refusal );
+  *refusal = (cell_refusal_t){
+    .view     = g_object_ref( view ),
+    .column   = g_object_ref( gtk_tree_view_get_column(view,
+        GPOINTER_TO_INT(g_object_get_data(G_OBJECT(renderer), "column"))) ),
+    .renderer = g_object_ref( renderer ),
+    .row      = gtk_tree_row_reference_new( model, path ),
+    .text     = mem_strdup( text ),
+    .messages = mem_strdup( messages ),
+  };
+  gtk_tree_path_free( path );
+
+  g_idle_add_full( G_PRIORITY_DEFAULT_IDLE, cell_refusal_show, refusal,
+      cell_refusal_free );
+}
+
+/*------------------------------------------------------------------------*/
+
 /* cell_edited_callback()
  *
  * Text cell edited callback
@@ -947,8 +1069,9 @@ cell_edited_callback(
         {
           /* Expression: store evaluated numeric value + preserve text in shadow */
           gdouble eval = 0.0;
+          gchar *messages = sy_evaluate_collect( new_text, &eval );
 
-          if( sy_evaluate(new_text, &eval) )
+          if( messages == NULL )
           {
             if( is_ifield )
               gtk_list_store_set(store, &iter, column, (gint)eval, -1);
@@ -959,8 +1082,11 @@ cell_edited_callback(
           }
           else
           {
-            /* sy_evaluate already recorded the error via sy_error_record;
-             * do not save invalid expression to the store */
+            /* A refused expression leaves the cell's card as it was, and its
+             * cell reopens holding the typed text and the messages */
+            cell_refusal_reopen( GTK_TREE_VIEW(user_data), cell, model, &iter,
+                new_text, messages );
+            g_free( messages );
             return;
           }
         }

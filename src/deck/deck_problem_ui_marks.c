@@ -510,8 +510,8 @@ field_problems_hold( field_problems_t *held, const deck_problem_t *problem )
 }
 
 /**
- * field_mark() - outline a card editor field and give it the icon of its
- * problems
+ * field_mark() - outline a card editor field or a card list cell's editing
+ * entry and give it the icon of its problems
  * @field: the field's widget
  * @severity: the most severe problem naming the field
  * @text: every problem text naming the field
@@ -519,7 +519,7 @@ field_problems_hold( field_problems_t *held, const deck_problem_t *problem )
  * Information takes the icon alone.  An entry's icon tooltip holds @text,
  * while the widget's own tooltip keeps describing the field.
  */
-static void
+void
 field_mark( GtkWidget *field, deck_severity_t severity, const char *text )
 {
   if( severity_styles[severity].field_class != NULL )
