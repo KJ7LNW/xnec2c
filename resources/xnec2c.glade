@@ -6166,6 +6166,7 @@ When unchecked, Save writes the deck file without reloading the model.</property
                     <signal name="button-press-event" handler="on_nec2_geom_treeview_button_press_event" swapped="no"/>
                     <signal name="event-after" handler="on_nec2_card_treeview_event_after" swapped="no"/>
                     <signal name="key-press-event" handler="on_nec2_geom_treeview_key_press_event" swapped="no"/>
+                    <signal name="row-activated" handler="on_nec2_card_treeview_row_activated" swapped="no"/>
                     <child internal-child="selection">
                       <object class="GtkTreeSelection"/>
                     </child>
@@ -6451,6 +6452,7 @@ When unchecked, Save writes the deck file without reloading the model.</property
                     <signal name="button-press-event" handler="on_nec2_cmnd_treeview_button_press_event" swapped="no"/>
                     <signal name="event-after" handler="on_nec2_card_treeview_event_after" swapped="no"/>
                     <signal name="key-press-event" handler="on_nec2_cmnd_treeview_key_press_event" swapped="no"/>
+                    <signal name="row-activated" handler="on_nec2_card_treeview_row_activated" swapped="no"/>
                     <child internal-child="selection">
                       <object class="GtkTreeSelection"/>
                     </child>

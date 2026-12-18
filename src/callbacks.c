@@ -2197,6 +2197,30 @@ open_card_editor( GtkTreeView *view )
 }
 
 
+/**
+ * on_nec2_card_treeview_row_activated() - open the card editor of an activated
+ * card list row
+ * @view: NEC2 editor card list holding the activated row
+ * @_path: unused; the activation selects its row first, which names the card
+ * @_column: unused; every column of a row names the same card
+ * @_data: unused; the list's section and selected row name the card
+ *
+ * GtkTreeView activates a row, on Enter or a double click, only where the
+ * activated cell starts no edit: a card whose text its fields cannot hold, eg
+ * an SY card, whose cells edit nothing.  The signal's handler opens the card's
+ * editor as a right click does.
+ */
+  void
+on_nec2_card_treeview_row_activated(
+    GtkTreeView       *view,
+    GtkTreePath       *_path,
+    GtkTreeViewColumn *_column,
+    gpointer           _data )
+{
+  open_card_editor( view );
+}
+
+
   gboolean
 on_nec2_geom_treeview_button_press_event(
     GtkWidget       *widget,

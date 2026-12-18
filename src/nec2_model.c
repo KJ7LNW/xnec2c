@@ -168,7 +168,8 @@ typedef struct
  *
  * Unified cell-data function for geometry and command treeview columns.
  *   - Raw rows (raw_col non-empty, an SY or unreadable card): name column
- *     shows the raw text, rest blank.
+ *     shows the raw text, rest blank, and no cell edits, since the raw column
+ *     alone holds the card's text; activating the row opens its card editor.
  *   - Shadow expression column non-empty: display expression text.
  *   - Otherwise: render stored numeric value.
  * Every cell takes its row's problem background first.
@@ -187,8 +188,12 @@ expr_cell_data_func( GtkTreeViewColumn *col, GtkCellRenderer *renderer,
   deck_problem_ui_card_row_paint( col, renderer, model, iter, NULL );
 
   gtk_tree_model_get(model, iter, info->raw_col, &raw, -1);
+  gboolean raw_row = (raw != NULL) && (raw[0] != '\0');
 
-  if( raw != NULL && raw[0] != '\0' )
+  /* A raw row's cells edit nothing; every other row's cells edit its fields */
+  g_object_set( renderer, "editable", !raw_row, NULL );
+
+  if( unlikely(raw_row) )
   {
     /* Raw row: name column shows the raw text, numeric columns blank */
     if( info->vis_col == 0 )
@@ -276,7 +281,6 @@ Insert_Expr_Columns(
   for( idx = 0; idx < ncols; idx++ )
   {
     renderer = gtk_cell_renderer_text_new();
-    g_object_set(renderer, "editable", TRUE, NULL);
     g_signal_connect( renderer, "edited",
         (GCallback)cell_edited_callback, view );
     g_object_set_data( G_OBJECT(renderer),
