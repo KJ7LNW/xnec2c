@@ -1114,6 +1114,12 @@ Read_Geometry( void )
   matpar.imat=0;
   data.n = data.m = 0;
 
+  /* Clear the card-presence flags and the near field selection for each
+   * parse, so a deck rejected in its geometry section holds no content of
+   * the deck it replaces; Read_Commands' card handlers set them */
+  ClearFlag( ENABLE_RDPAT | ENABLE_NEAREH | ENABLE_EXCITN );
+  fpat.nfeh = 0;
+
   if( !datagn() )
   {
     /* Keep symbol table alive so editors can still display
@@ -1331,10 +1337,6 @@ Read_Commands( void )
     netcx.neq2 = 0;
   }
 
-  /* Card-presence flags: cleared here so Read_Commands is the single
-   * owner; each card handler below re-sets when the card is parsed. */
-  ClearFlag( ENABLE_RDPAT | ENABLE_NEAREH | ENABLE_EXCITN );
-
   /* default values for input parameters and flags */
   calc_data.rkh = 1.0;
   calc_data.iexk = 0;
@@ -1343,7 +1345,6 @@ Read_Commands( void )
   fpat.dth   = 0.0;
   fpat.thets = 0.0;
   fpat.ixtyp = 0;
-  fpat.nfeh  = 0;
   fpat.nrx   = 0;
   fpat.nry   = 0;
   fpat.nrz   = 0;
