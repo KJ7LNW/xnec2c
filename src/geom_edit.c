@@ -3341,15 +3341,16 @@ geometry_ground_flag_clear( void )
 
 /*------------------------------------------------------------------------*/
 
-/* Sy_Card_Editor()
- *
- * Edits an SY card's raw definition text via a programmatic dialog.
- * SY cards can appear in either the geometry or command section;
- * the editor determines which treeview holds the selected row.
+/**
+ * Sy_Card_Editor() - edit an SY card's definition text in a modal dialog
+ * @view: the geometry or command card list holding the SY card, since an SY
+ *        card can stand in either section
+ * @action: EDITOR_EDIT edits @view's selected row; EDITOR_NEW inserts an SY
+ *          row after @view's leading SY rows and edits it, removing it again
+ *          when the dialog is cancelled
  */
-
   void
-Sy_Card_Editor( int action )
+Sy_Card_Editor( GtkTreeView *view, int action )
 {
   GtkTreeSelection *selection;
   GtkTreeIter iter, sibling;
@@ -3359,31 +3360,44 @@ Sy_Card_Editor( int action )
   gboolean new_row = FALSE;
 
   if( action != EDITOR_EDIT && action != EDITOR_NEW )
+  {
+    BUG( "Sy_Card_Editor(): the action is neither EDITOR_EDIT nor EDITOR_NEW\n" );
     return;
+  }
 
-  /* For EDITOR_NEW, insert a new SY row in the appropriate store */
+  /* Resolve the store and columns of the card list holding the SY card */
+  if( view == geom_treeview )
+  {
+    store    = geom_store;
+    raw_col  = GEOM_COL_RAW;
+    name_col = GEOM_COL_NAME;
+  }
+  else if( view == cmnd_treeview )
+  {
+    store    = cmnd_store;
+    raw_col  = CMND_COL_RAW;
+    name_col = CMND_COL_NAME;
+  }
+  else
+  {
+    BUG( "Sy_Card_Editor(): the card list holds no geometry or command cards\n" );
+    return;
+  }
+  selection = gtk_tree_view_get_selection( view );
+
+  /* An edit opens on the card list's selected row, which holds its SY card */
+  if( (action == EDITOR_EDIT) &&
+      !gtk_tree_selection_get_selected(selection, NULL, &iter) )
+  {
+    BUG( "Sy_Card_Editor(): the SY card's list selects no row\n" );
+    return;
+  }
+
+  /* For EDITOR_NEW, insert a new SY row in the card list's store */
   if( action == EDITOR_NEW )
   {
-    if( selected_treeview == geom_treeview )
-    {
-      store    = geom_store;
-      raw_col  = GEOM_COL_RAW;
-      name_col = GEOM_COL_NAME;
-    }
-    else if( selected_treeview == cmnd_treeview )
-    {
-      store    = cmnd_store;
-      raw_col  = CMND_COL_RAW;
-      name_col = CMND_COL_NAME;
-    }
-    else
-    {
-      return;
-    }
-
     /* Insert after last consecutive SY row at top of section,
      * or prepend if no SY rows exist */
-    selection = gtk_tree_view_get_selection( selected_treeview );
     {
       GtkTreeIter scan;
       gboolean have_sy = FALSE;
@@ -3428,26 +3442,8 @@ Sy_Card_Editor( int action )
   }
   else
   {
-    /* EDITOR_EDIT: determine which treeview has the selected SY row */
-    selection = gtk_tree_view_get_selection(geom_treeview);
-    if( gtk_tree_selection_get_selected(selection, NULL, &iter) )
-    {
-      store = geom_store;
-      raw_col = GEOM_COL_RAW;
-    }
-    else
-    {
-      selection = gtk_tree_view_get_selection(cmnd_treeview);
-      if( gtk_tree_selection_get_selected(selection, NULL, &iter) )
-      {
-        store = cmnd_store;
-        raw_col = CMND_COL_RAW;
-      }
-    }
+    /* EDITOR_EDIT edits the selected row the precondition above read */
   }
-
-  if( store == NULL )
-    return;
 
   /* Read current SY definition text */
   gtk_tree_model_get(GTK_TREE_MODEL(store), &iter, raw_col, &raw, -1);
@@ -3455,8 +3451,7 @@ Sy_Card_Editor( int action )
   /* Build a dialog with a text entry for the SY definition */
   GtkWidget *dialog = gtk_dialog_new_with_buttons(
       _("SY Card Editor"),
-      GTK_WINDOW(gtk_widget_get_toplevel(GTK_WIDGET(
-              store == geom_store ? geom_treeview : cmnd_treeview))),
+      GTK_WINDOW(gtk_widget_get_toplevel(GTK_WIDGET(view))),
       GTK_DIALOG_MODAL | GTK_DIALOG_DESTROY_WITH_PARENT,
       _("_Cancel"), GTK_RESPONSE_CANCEL,
       _("_Apply"), GTK_RESPONSE_ACCEPT,

@@ -279,7 +279,7 @@ Open_Editor( GtkTreeView *view )
   /* SY cards use a dedicated text editor (no glade button) */
   if( strcmp(card.mnemonic, "SY") == 0 )
   {
-    Sy_Card_Editor( EDITOR_EDIT );
+    Sy_Card_Editor( view, EDITOR_EDIT );
     return( TRUE );
   }
 

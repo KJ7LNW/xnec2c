@@ -2487,7 +2487,7 @@ on_sy_geom_clicked(
     gpointer         user_data)
 {
   selected_treeview = geom_treeview;
-  Sy_Card_Editor( EDITOR_NEW );
+  Sy_Card_Editor( geom_treeview, EDITOR_NEW );
 }
 
 
@@ -2502,7 +2502,7 @@ on_sy_cmnd_clicked(
     gpointer         user_data)
 {
   selected_treeview = cmnd_treeview;
-  Sy_Card_Editor( EDITOR_NEW );
+  Sy_Card_Editor( cmnd_treeview, EDITOR_NEW );
 }
 
 

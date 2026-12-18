@@ -1919,7 +1919,7 @@ void Transform_Editor(int action);
 void Gend_Editor(int action);
 void geometry_ground_flag_clear(void);
 gboolean wire_card_named(const gchar *name);
-void Sy_Card_Editor(int action);
+void Sy_Card_Editor(GtkTreeView *view, int action);
 gboolean Check_Card_Name(GtkListStore *store, GtkTreeIter *iter, gboolean next, const gchar *name);
 gboolean card_row_seek(GtkListStore *store, GtkTreeIter *iter, const gchar *name);
 gboolean Give_Up(gboolean *busy, GtkWidget *widget);
