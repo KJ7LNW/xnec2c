@@ -585,23 +585,22 @@ List_Comments( void )
   /* Keep reading till the CE card or the end of the file */
   do
   {
-    /* Read a line from input file; the end of the file appends no row
-     * and ends the listing */
+    /* Read a line from input file; deck_text_open() closes the comments
+     * with a CE card, so the end of the file reached first is a defect,
+     * appending no row and ending the listing */
     if( Load_Line(line_buf, input_fp) == EOF )
     {
-      Stop( ERR_OK, _("List_Comments():\n"
-            "Error reading input file\n"
-            "Unexpected EOF (End of File)") );
+      BUG( "comment listing reached the end of the repaired deck before its CE card\n" );
       eof = TRUE;
       continue;
     }
 
-    /* Check for short or missing CM or CE and fix */
+    /* Each CM and CE card holds its two-character mnemonic, so a shorter
+     * line is a defect, listed under a placeholder mnemonic */
     if( strlen(line_buf) < 2 )
     {
-      Stop( ERR_OK, _("List_Comments():\n"
-            "Error reading input file\n"
-            "Comment mnemonic short or missing") );
+      BUG( "comment listing read a %zu-character line holding no mnemonic\n",
+          strlen(line_buf) );
       Strlcpy( line_buf, "XX ", sizeof(line_buf) );
     }
 

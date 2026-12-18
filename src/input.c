@@ -136,8 +136,8 @@ input_data_free( void )
 /* Read_Comments()
  *
  * Reads CM comment cards from input file through the CE card, which
- * deck_text_open() inserts when the deck lacks it; each failure lists a
- * deck error for a stream ending or breaking mid-read
+ * deck_text_open() inserts when the deck lacks it; a stream ending or
+ * holding another card before that CE card reports a defect
  */
   gboolean
 Read_Comments( void )
@@ -155,11 +155,11 @@ Read_Comments( void )
   /* Look for CM or CE card */
   do
   {
-    /* read a line from input file */
+    /* read a line from input file; deck_text_open() closes the comments
+     * with a CE card, so the end of the file reached first is a defect */
     if( Load_Line(line_buf, input_fp) == EOF )
     {
-      deck_report( DECK_ERROR, DECK_FIELD_NONE, _("Error reading Comments\n"
-            "Unexpected EOF (End of File)") );
+      BUG( "comment reader reached the end of the repaired deck before its CE card\n" );
       return( FALSE );
     }
 
@@ -169,23 +169,23 @@ Read_Comments( void )
     if( (line_buf[1] > 0x60) && (line_buf[1] < 0x79) )
        line_buf[1] = (char)toupper( (int)line_buf[1] );
 
-    /* Check that comment line is not short */
+    /* Check that comment line is not short; each CM and CE card holds its
+     * two-character mnemonic, so a shorter line is a defect */
     if( strlen(line_buf) < 2 )
     {
-      deck_report( DECK_ERROR, DECK_FIELD_NONE, _("Error reading Comments\n"
-            "Comment mnemonic short or missing") );
+      BUG( "comment reader read a %zu-character line holding no mnemonic\n",
+          strlen(line_buf) );
       return( FALSE );
     }
 
     /* separate card's id mnemonic */
     Strlcpy( ain, line_buf, sizeof(ain) );
 
-    /* Check for incorrect mnemonic */
+    /* Check for incorrect mnemonic; deck_text_open() writes only CM cards
+     * ahead of the CE card, so another mnemonic is a defect */
     if( (strcmp(ain, "CM") != 0) && (strcmp(ain, "CE") != 0) )
     {
-      deck_report( DECK_ERROR, DECK_FIELD_NONE, _("Read_Comments():\n"
-            " Error reading input file\n"
-            "Comment mnemonic incorrect") );
+      BUG( "comment reader read a %s card among the repaired deck's comments\n", ain );
       return( FALSE );
     }
 

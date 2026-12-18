@@ -816,9 +816,12 @@ deck_repair_append( deck_section_t section, const char *mnemonic,
   gchar *text;
   int idx;
 
-  /* No deck is open after a failed open, which Open_File() reported */
+  /* Each caller parses an open deck, so a closed one is a defect */
   if( input_fp == NULL )
+  {
+    BUG( "%s card repair reached with no deck open\n", mnemonic );
     return;
+  }
 
   /* The NEC2 editor's re-listing of the deck reaches its end again, after
    * the open's first read appended the card and logged the repair */
