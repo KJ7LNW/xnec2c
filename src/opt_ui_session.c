@@ -179,15 +179,17 @@ void opt_ui_start_sync(void)
 	if (opt_is_running())
 	{
 		/* Cancel ends the running optimization */
-		gtk_widget_set_sensitive(start_button, FALSE);
+		refusal = g_strdup(_("An optimization is running.\n"
+			"Wait for it to finish or press Cancel Optimization."));
 	}
 	else
 	{
 		refusal = opt_start_refusal();
-		gtk_widget_set_sensitive(start_button, refusal == NULL);
-		gtk_widget_set_tooltip_text(start_button, refusal);
-		g_free(refusal);
 	}
+
+	gtk_widget_set_sensitive(start_button, refusal == NULL);
+	gtk_widget_set_tooltip_text(start_button, refusal);
+	g_free(refusal);
 }
 
 /*------------------------------------------------------------------------*/
