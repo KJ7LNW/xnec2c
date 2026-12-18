@@ -749,7 +749,7 @@ static const char *mathlib_batch_hint(void)
 		hint = NULL;
 	else
 		hint = _("Selecting a batched math library has no effect unless -j is specified on the command line. "
-			"(However, this selection will be saved for next time xnec2c is opened.)\n");
+			"(However, this selection will be saved for next time xnec2c is opened.)");
 
 	return hint;
 }
@@ -766,9 +766,6 @@ void set_mathlib_batch(GtkWidget *widget, mathlib_t *lib)
 		BUG("lib == NULL\n");
 		return;
 	}
-
-	if (!FORKED)
-		Notice(GTK_BUTTONS_OK, _("Batch Math Library"), "%s", mathlib_batch_hint());
 
 	update_mathlib_selection(rc_config.mathlib_batch_id, lib->id);
 }

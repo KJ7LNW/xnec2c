@@ -489,7 +489,7 @@ optimizer_output_hint( void )
   else
     hint = _("No files are selected for writing. "
         "However, xnec2c will still reload and recalculate the input file on "
-        "modification when triggered by inotify."
+        "modification when triggered by inotify. "
         "Select files for writing in \"File->Optimization Settings\".");
 
   return hint;
@@ -550,11 +550,6 @@ on_optimizer_output_toggled(
     // Do an initial write in case the optimizer is waiting for the .csv:
     if (freq_sweep_complete())
         Write_Optimizer_Data();
-
-    if (!opt_have_files_to_save())
-    {
-        Notice(GTK_BUTTONS_OK, _("Xnec2c Optimizer"), "%s", optimizer_output_hint());
-    }
 
     // Start the inotify watcher that reloads the engine on file change
     optimizer_output_start();
