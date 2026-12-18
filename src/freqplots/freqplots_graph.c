@@ -132,13 +132,6 @@ Draw_Graph(
 
   /* Calculate points to plot */
   mem_array_alloc(&points, nval);
-  if( points == NULL )
-  {
-    pr_err("memory allocation for points failed\n");
-    Stop( ERR_OK, _("Draw_Graph():"
-          "Memory allocation for points failed") );
-    return;
-  }
 
   int min_idx = 0, max_idx = 0;
   for( idx = 0; idx < nval; idx++ )

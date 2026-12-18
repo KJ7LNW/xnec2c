@@ -316,15 +316,7 @@ Ground_Parameters( void )
       {
         somnec( save.epsr, save.sig, calc_data.freq_mhz );
         gnd.frati =( epsc - 1.0) / ( epsc + 1.0);
-        if( cabs(( ggrid.epscf - epsc) / epsc) >= 1.0e-3 )
-        {
-          pr_err("complex dielectric constant from file: %12.5E%+12.5Ej, requested: %12.5E%+12.5Ej\n",
-                 creal(ggrid.epscf), cimag(ggrid.epscf),
-				 creal(epsc), cimag(epsc));
-          Stop( ERR_STOP, _("Ground_Parameters():"
-                "Error in ground parameters") );
-        }
-      } /* if( gnd.iperf != 2) */
+      } /* if( gnd.iperf == 2) */
     } /* if( gnd.iperf != 1) */
     else
     {

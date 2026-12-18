@@ -560,14 +560,6 @@ Plot_Graph_Smith(
   /* Calculate points to plot */
   mem_array_alloc(&points, nc);
 
-  if( points == NULL )
-  {
-    pr_err("memory allocation for points failed\n");
-    Stop( ERR_OK, _("Draw_Graph():"
-          "Memory allocation for points failed") );
-    return;
-  }
-
   for( idx = 0; idx < nc; idx++ )
   {
     Calculate_Smith( fa[idx], fb[idx], calc_data.zo, &re, &im );
