@@ -659,10 +659,18 @@ List_Comments( void )
   /* Remove rows a longer earlier deck left after this deck's last card */
   editor_rows_remove_from( cmnt_store, &iter, ret );
 
-  /* Select the first row */
-  ret = gtk_tree_model_get_iter_first(
-      GTK_TREE_MODEL(cmnt_store), &iter );
-  if( ret ) gtk_tree_selection_select_iter( selection, &iter );
+  /* A relist in place keeps the row its user selected; a listing holding
+   * no selected row selects its first row */
+  if( gtk_tree_selection_get_selected(selection, NULL, NULL) )
+  {
+    /* The selected row survives the relist */
+  }
+  else if( gtk_tree_model_get_iter_first(GTK_TREE_MODEL(cmnt_store), &iter) )
+    gtk_tree_selection_select_iter( selection, &iter );
+  else
+  {
+    /* A comment list holding no row has none to select */
+  }
 
 } /* List_Comments() */
 

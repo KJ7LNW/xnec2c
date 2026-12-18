@@ -1931,6 +1931,7 @@ on_nec2_editor_destroy(
   cmnt_store = NULL;
   geom_store = NULL;
   cmnd_store = NULL;
+  selected_treeview = NULL;
   nec2_edit_window = NULL;
   g_object_unref( nec2_editor_builder );
   nec2_editor_builder = NULL;
@@ -2147,7 +2148,6 @@ on_nec2_row_remv_clicked(
   nec2_editor_mark_dirty();
   card_editors_close();
   gtk_list_store_remove( GTK_LIST_STORE(model), &iter );
-  selected_treeview = NULL;
 }
 
 
