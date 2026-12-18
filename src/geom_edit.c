@@ -3600,10 +3600,11 @@ Give_Up( gboolean *busy, GtkWidget *widget )
   if( *busy ) return( TRUE );
   *busy = TRUE;
 
-  /* Abort if NEC2 editor window is closed */
+  /* Abort if NEC2 editor window is closed, which on_nec2_editor_destroy()
+   * rules out by closing every card editor before it clears the window */
   if( nec2_edit_window == NULL )
   {
-    Stop( ERR_OK, _("NEC2 editor window not open") );
+    BUG( "Give_Up(): a card editor ran while the NEC2 editor window is closed\n" );
     Gtk_Widget_Destroy( &widget );
     *busy = FALSE;
     return( TRUE );
