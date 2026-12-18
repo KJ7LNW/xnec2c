@@ -312,8 +312,7 @@ show_animate_dialog(void)
 }
 
 /* Both menu entries reach the one dialog, whose controls carry the classes
- * the model admits; the near-field quantity is validated where playback
- * starts, so opening the controls selects no single class. */
+ * the model admits, so opening the controls selects no single class. */
   void
 on_animate_dialog_activate(
     GtkMenuItem     *_menuitem,

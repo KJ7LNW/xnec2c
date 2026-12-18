@@ -288,11 +288,6 @@ on_animation_applybutton_clicked(
     GtkButton       *_button,
     gpointer         _user_data)
 {
-  /* Validate near-field setup only when no structure content can animate */
-  if( !anim_domain_available(ANIM_DOMAIN_STRUCTURE) &&
-      rdpat_ehfield_active() && !Validate_Nearfield_Animation() )
-    return;
-
   playback_running = TRUE;
   anim_phase_slider_sync_sensitivity();
   update_animation_parameters();

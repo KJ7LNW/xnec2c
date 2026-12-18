@@ -201,34 +201,6 @@ anim_class_phase_capable(anim_class_t cls)
 }
 
 /**
- * anim_domain_available() - Report content held by one presentation domain
- * @domain: presentation domain routing classes to canvases
- *
- * Folds the classes the registry binds to @domain, so a caller asking about
- * one window reads class truth rather than restating model state.
- */
-  gboolean
-anim_domain_available(anim_domain_t domain)
-{
-  gboolean available = FALSE;
-  anim_class_t cls;
-
-  if( domain < ANIM_DOMAIN_STRUCTURE || domain >= ANIM_DOMAIN_COUNT )
-  {
-    BUG("Animation domain %d lies outside [0, %d)\n",
-        domain, ANIM_DOMAIN_COUNT);
-    return FALSE;
-  }
-
-  for( cls = ANIM_CLASS_STRUCTURE_SEGMENT;
-       cls < ANIM_CLASS_COUNT && !available; cls++ )
-    available = (anim_class_rows[cls].domain == domain)
-        && anim_class_available(cls);
-
-  return available;
-}
-
-/**
  * anim_any_available() - Report whether any class holds authoritative content
  *
  * Phase dependence stays out because the selections that carry phase live

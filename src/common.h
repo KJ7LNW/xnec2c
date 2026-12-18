@@ -1875,7 +1875,6 @@ void Project_on_Screen(view_t *v, double x, double y, double z, double *xs, doub
      && rad_pattern[(fs)].min_gain != NULL)
 
 /* rdpattern_ui.c */
-gboolean Validate_Nearfield_Animation(void);
 double Scale_Gain_Resolved(double gain, int fstep, int idx,
     double t_sky, double t_earth);
 double Polarization_Factor(int pol_type, int fstep, int idx);

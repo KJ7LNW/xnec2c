@@ -82,15 +82,6 @@ gboolean anim_class_available(anim_class_t cls);
 gboolean anim_class_active(anim_class_t cls);
 
 /**
- * anim_domain_available() - Report content held by one presentation domain
- * @domain: presentation domain routing classes to canvases
- *
- * Folds the classes the registry binds to @domain, so a caller asking about
- * one window reads class truth rather than restating model state.
- */
-gboolean anim_domain_available(anim_domain_t domain);
-
-/**
  * anim_any_available() - Report whether any class holds authoritative content
  *
  * Folds content alone, without presentation, phase dependence, or liveness,

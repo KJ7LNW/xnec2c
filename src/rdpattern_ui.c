@@ -34,16 +34,6 @@
 #include "opengl/opengl_rdpattern.h"
 #endif
 
-/* Constants for display layout */
-
-
-
-static const char *nearfield_animation_error_msg =
-  N_("Animation requires near field data.\n\n"
-     "E-field animation: Add NE card to NEC file\n"
-     "H-field animation: Add NH card to NEC file\n"
-     "Poynting vector: Add both NE and NH cards");
-
 /*-----------------------------------------------------------------------*/
 
 /**
@@ -393,36 +383,6 @@ Update_Rdpattern_UI(void)
 
 } /* Update_Rdpattern_UI() */
 
-
-/*-----------------------------------------------------------------------*/
-gboolean
-Validate_Nearfield_Animation( void )
-{
-  if( ((draw_efield_active() || draw_poynting_active()) && !(fpat.nfeh & NEAR_EFIELD)) ||
-      ((draw_hfield_active() || draw_poynting_active()) && !(fpat.nfeh & NEAR_HFIELD)) )
-  {
-    Notice( GTK_BUTTONS_OK, _("Near Field Animation"), "%s",
-        _(nearfield_animation_error_msg) );
-    return( FALSE );
-  }
-
-  int fstep = calc_data.freq_step;
-  if( !NF_FSTEP_AVAILABLE(fstep) )
-  {
-    Notice( GTK_BUTTONS_OK, _("Near Field Animation"), "%s",
-        _(nearfield_animation_error_msg) );
-    return( FALSE );
-  }
-
-  if( near_field_fstep[fstep].points == NULL )
-  {
-    Notice( GTK_BUTTONS_OK, _("Near Field Animation"), "%s",
-        _(nearfield_animation_error_msg) );
-    return( FALSE );
-  }
-
-  return( TRUE );
-}
 
 /*-----------------------------------------------------------------------*/
 
