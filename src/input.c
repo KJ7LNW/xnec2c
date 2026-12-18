@@ -1095,8 +1095,7 @@ Read_Geometry( void )
   /* Initialize symbol table for SY card support */
   if( !sy_init() )
   {
-    pr_err("Failed to initialize symbol table\n");
-    Stop( ERR_OK, _("Failed to initialize symbol table") );
+    BUG( "symbol table setup failed\n" );
     return( FALSE );
   }
 
