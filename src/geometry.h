@@ -27,5 +27,6 @@
 
 /* Function prototypes */
 gboolean verify_segments(void);
+void verify_segment_limits(void);
 
 #endif

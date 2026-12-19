@@ -1666,11 +1666,16 @@ verify_relative_lengths(void)
   return retval;
 }
 
-/* Check segment lengths relative to wavelength */
-static gboolean
-verify_wavelength_limits(double wavelength)
+/* Check segment lengths relative to the wavelength of the highest frequency
+ * the deck sweeps, given in MHz */
+static void
+verify_wavelength_limits(double highest_mhz)
 {
-  gboolean retval = TRUE;
+  /* A deck sweeping no positive frequency has no wavelength to judge by */
+  if( !dl_fgt(highest_mhz, 0.0) )
+    return;
+
+  double wavelength = CVEL / highest_mhz;
   deck_element_faults_t *too_short = deck_element_faults_new( DECK_ELEMENT_SEGMENT,
       DECK_WARNING, DECK_PART_SUBDIVISION );
   deck_element_faults_t *too_long = deck_element_faults_new( DECK_ELEMENT_SEGMENT,
@@ -1689,13 +1694,11 @@ verify_wavelength_limits(double wavelength)
       deck_element_fault_add( too_short, i,
           _("Segment %d is %.2e wavelengths long at the highest frequency, under the 0.001 minimum, so its similar current components lose numerical accuracy"),
           i + 1, seg_lambda );
-      retval = FALSE;
     }
     else if (seg_lambda > 0.1) {
       deck_element_fault_add( too_long, i,
           _("Segment %d is %.3f wavelengths long at the highest frequency, over the 0.1 maximum, so segment spacing limits the current's sampling"),
           i + 1, seg_lambda );
-      retval = FALSE;
     }
     else if (seg_lambda > 0.05) {
       deck_element_fault_add( coarse, i,
@@ -1707,14 +1710,12 @@ verify_wavelength_limits(double wavelength)
   deck_element_faults_report( &too_short );
   deck_element_faults_report( &too_long );
   deck_element_faults_report( &coarse );
-  return retval;
 }
 
 /* Check segment length/radius ratios */
-static gboolean
+static void
 verify_kernel_limits(void)
 {
-  gboolean retval = TRUE;
   deck_element_faults_t *invalid = deck_element_faults_new( DECK_ELEMENT_SEGMENT,
       DECK_WARNING, DECK_PART_SUBDIVISION );
   deck_element_faults_t *inaccurate = deck_element_faults_new( DECK_ELEMENT_SEGMENT,
@@ -1733,7 +1734,6 @@ verify_kernel_limits(void)
         deck_element_fault_add( invalid, i,
             _("Segment %d has a length to radius ratio of %.1f, under the thin-wire kernel's 2.0 minimum, so its field error far exceeds 1%%"),
             i + 1, delta_a );
-        retval = FALSE;
       }
       else if (delta_a < 8.0) {
         deck_element_fault_add( inaccurate, i,
@@ -1747,7 +1747,6 @@ verify_kernel_limits(void)
         deck_element_fault_add( invalid, i,
             _("Segment %d has a length to radius ratio of %.1f, under the extended thin-wire kernel's 0.5 minimum, so its field error far exceeds 1%%"),
             i + 1, delta_a );
-        retval = FALSE;
       }
       else if (delta_a < 2.0) {
         deck_element_fault_add( inaccurate, i,
@@ -1759,7 +1758,6 @@ verify_kernel_limits(void)
 
   deck_element_faults_report( &invalid );
   deck_element_faults_report( &inaccurate );
-  return retval;
 }
 
 /* Main verification function that calls individual test functions */
@@ -1781,25 +1779,28 @@ verify_kernel_limits(void)
 
   retval &= verify_relative_lengths();
 
-  /* Check kernel limits - independent of frequency */
-  retval &= verify_kernel_limits();
-
-  if (calc_data.FR_cards == 0) {
-    pr_debug("skipping frequency-dependent checks - no frequency data\n");
-    return retval;
-  }
-
-  /* Get shortest wavelength from highest frequency */
-  double wavelength = CVEL;
-  for (int i = 0; i < calc_data.FR_cards; i++) {
-    double max_freq = calc_data.freq_loop_data[i].max_freq;
-    if (max_freq > 0.0)
-      wavelength = fmin(wavelength, CVEL/(max_freq * 1e6));
-  }
-
-  retval &= verify_wavelength_limits(wavelength);
-
   return retval;
+}
+
+/**
+ * verify_segment_limits() - list each segment too long or too short for the
+ * deck's highest frequency, or too thick for its kernel
+ *
+ * Reads the kernel the deck's EK card selects and the frequencies its FR cards
+ * sweep, so it runs once the command section is read.
+ */
+void
+verify_segment_limits(void)
+{
+  double highest_mhz = 0.0;
+
+  verify_kernel_limits();
+
+  /* Judge segment lengths at the shortest wavelength the deck sweeps */
+  for (int i = 0; i < calc_data.FR_cards; i++)
+    highest_mhz = fmax(highest_mhz, calc_data.freq_loop_data[i].max_freq);
+
+  verify_wavelength_limits(highest_mhz);
 }
 
 /* subroutine wire generates segment geometry */

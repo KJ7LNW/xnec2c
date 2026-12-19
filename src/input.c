@@ -536,6 +536,20 @@ geometry_continuation_read( const char *continuation, int *i1, int *i2,
 
 /*-----------------------------------------------------------------------*/
 
+/**
+ * segment_checks_enabled() - report whether this parse checks its segments
+ *
+ * Return: TRUE in the parent's parse unless --skip-verify turned the checks
+ * off; a forked child's parse leaves them to the parent
+ */
+  static gboolean
+segment_checks_enabled( void )
+{
+  return( !CHILD && !rc_config.skip_verify_segments );
+}
+
+/*-----------------------------------------------------------------------*/
+
 /* datagn is the main routine for input of geometry data. */
   static gboolean
 datagn( void )
@@ -775,7 +789,7 @@ datagn( void )
         }
 
         /* Verify segment lengths and check for overlapping segments */
-        if( !CHILD && !rc_config.skip_verify_segments )
+        if( segment_checks_enabled() )
         {
           if( !verify_segments() )
           {
@@ -1974,6 +1988,15 @@ Read_Commands( void )
      * default before the per-step arrays below size themselves. */
     if( calc_data.FR_cards == 0 )
       freq_default_card();
+
+    /* Judge segments by this deck's kernel and highest frequency, known once
+     * its EK and FR cards are read */
+    if( segment_checks_enabled() )
+      verify_segment_limits();
+    else
+    {
+      /* A forked child's parse and a --skip-verify parse leave segments unchecked */
+    }
 
     /* Per-fstep outer arrays are an invariant of the frequency loop,
      * independent of the RP/NE cards; freq_fields_xfer indexes them
