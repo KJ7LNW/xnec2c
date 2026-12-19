@@ -22,6 +22,9 @@
 
 #include <glib.h>
 
+/* Size of a buffer holding a symbol table key, its terminator included */
+#define SY_NAME_LEN 64
+
 /* Get bounds for a symbol
  * name: symbol name
  * min: pointer to store minimum value
@@ -85,6 +88,23 @@ void sy_foreach(sy_foreach_func func, gpointer user_data);
  * Returns: TRUE on success, FALSE if symbol not found
  */
 gboolean sy_set_override(const gchar *name, gdouble override_value, gboolean active);
+
+/* Read the active override superseding a symbol's definition
+ * name: symbol name
+ * override_value: pointer to store the value computed in place of the definition
+ * defined_value: pointer to store the value the symbol's definition gives
+ * Returns: TRUE when an active override supersedes the definition, FALSE when
+ * none does or the symbol is not found
+ */
+gboolean sy_get_override(const gchar *name, gdouble *override_value,
+    gdouble *defined_value);
+
+/* Normalize a symbol name to the uppercase key the symbol table holds it by
+ * name: symbol name as written
+ * upper_name: buffer receiving the key, truncated to its size
+ * size: size of upper_name, SY_NAME_LEN holding any key the table stores
+ */
+void sy_normalize_name(const gchar *name, gchar *upper_name, gsize size);
 
 /* Set bounds for a symbol
  * name: symbol name

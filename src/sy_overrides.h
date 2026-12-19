@@ -32,6 +32,10 @@ void sy_overrides_show(void);
 /* Hide the symbol overrides window */
 void sy_overrides_hide(void);
 
+/* Open the symbol overrides window focused on the box holding a symbol's
+ * override on */
+void sy_overrides_symbol_focus(const gchar *symbol);
+
 /* Refresh the symbol overrides display from symbol table */
 void sy_overrides_refresh(void);
 

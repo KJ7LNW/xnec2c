@@ -38,7 +38,9 @@ deck_card_same( deck_card_t a, deck_card_t b )
  * @a: problem
  * @b: problem
  *
- * Return: TRUE when severity, card, field and text all match
+ * Interned subjects match by address.
+ *
+ * Return: TRUE when severity, card, field, text, target and subject all match
  */
 static gboolean
 deck_problem_equal( const deck_problem_t *a, const deck_problem_t *b )
@@ -48,7 +50,9 @@ deck_problem_equal( const deck_problem_t *a, const deck_problem_t *b )
       (a->card.line == b->card.line) &&
       (strcmp(a->card.mnemonic, b->card.mnemonic) == 0) &&
       (a->field == b->field) &&
-      (strcmp(a->text, b->text) == 0) );
+      (strcmp(a->text, b->text) == 0) &&
+      (a->target == b->target) &&
+      (a->subject == b->subject) );
 }
 
 /**
@@ -193,29 +197,22 @@ deck_problem_log( deck_severity_t severity, const char *line )
 /**
  * deck_problem_vrecord() - record a problem once and log it
  * @list: problem list receiving the problem
- * @at: card the problem names
- * @severity: problem severity
- * @field: card field the problem names
+ * @found: the problem's severity, card, field and target, its text unset
  * @fmt: printf-style message format
  * @args: arguments matching @fmt
  *
  * The log records a new problem's line once, at its severity's console level.
  */
 static void
-deck_problem_vrecord( deck_problems_t *list, deck_card_t at,
-    deck_severity_t severity, deck_field_t field, const char *fmt,
-    va_list args )
+deck_problem_vrecord( deck_problems_t *list, const deck_problem_t *found,
+    const char *fmt, va_list args )
 {
   gchar *text = g_strdup_vprintf( fmt, args );
-  deck_problem_t problem =
-  {
-    .severity = severity,
-    .card     = at,
-    .field    = field,
-    .text     = text,
-  };
+  deck_problem_t problem = *found;
   gchar *line;
   int count;
+
+  problem.text = text;
 
   /* List a problem once, though the NEC2 editor's re-reading of the deck
    * reports it again */
@@ -230,8 +227,8 @@ deck_problem_vrecord( deck_problems_t *list, deck_card_t at,
   list->items[count] = problem;
   list->items[count].text = mem_strdup( text );
 
-  line = deck_problem_line( at, text );
-  deck_problem_log( severity, line );
+  line = deck_problem_line( problem.card, text );
+  deck_problem_log( problem.severity, line );
   g_free( line );
   g_free( text );
 }
@@ -363,7 +360,9 @@ deck_problem_add( deck_problems_t *list, deck_card_t at,
   va_list args;
 
   va_start( args, fmt );
-  deck_problem_vrecord( list, at, severity, field, fmt, args );
+  deck_problem_vrecord( list,
+      &(deck_problem_t){ .severity = severity, .card = at, .field = field },
+      fmt, args );
   va_end( args );
 }
 
@@ -381,8 +380,36 @@ deck_report( deck_severity_t severity, deck_field_t field,
   va_list args;
 
   va_start( args, fmt );
-  deck_problem_vrecord( &load_problems, deck_card_current(),
-      severity, field, fmt, args );
+  deck_problem_vrecord( &load_problems,
+      &(deck_problem_t){ .severity = severity, .card = deck_card_current(),
+        .field = field },
+      fmt, args );
+  va_end( args );
+}
+
+/**
+ * deck_report_target() - record, at the card the parser read last, a problem
+ * whose activation opens a window listing its subject outside the card
+ * @severity: problem severity
+ * @target: window the problem's activation opens
+ * @subject: name the window lists the subject by, eg a symbol
+ * @fmt: printf-style message format, translated by the caller
+ * @...: arguments matching @fmt
+ *
+ * The problem names no card field, since its target lies outside the card.
+ */
+void
+deck_report_target( deck_severity_t severity, deck_target_t target,
+    const char *subject, const char *fmt, ... )
+{
+  va_list args;
+
+  va_start( args, fmt );
+  deck_problem_vrecord( &load_problems,
+      &(deck_problem_t){ .severity = severity, .card = deck_card_current(),
+        .field = DECK_FIELD_NONE, .target = target,
+        .subject = g_intern_string(subject) },
+      fmt, args );
   va_end( args );
 }
 

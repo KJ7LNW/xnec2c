@@ -250,6 +250,10 @@ Open_Input_File( gpointer arg )
     /* Show the rejected deck's problems */
     deck_problem_ui_refresh();
 
+    /* List the symbols the rejected deck defined, so the window holds each
+     * symbol an override problem in the pane names */
+    sy_overrides_refresh();
+
     /* Release the load once the editor listing is done */
     input_load_release_failed();
     return( FALSE );
@@ -455,6 +459,10 @@ Open_Input_File( gpointer arg )
 
   /* Close symbol overrides window if no symbols defined */
   sy_overrides_close_if_empty();
+
+  /* List every symbol the deck defined in an open window, those its command
+   * section defines included, as the pane lists their override problems */
+  sy_overrides_refresh();
 
   /* Enable the NEC2 editor items for the loaded deck */
   nec2_editor_items_sync();

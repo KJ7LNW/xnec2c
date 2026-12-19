@@ -52,7 +52,6 @@
 #include "prerender/prerender_rdpattern.h"
 #include "prerender/prerender_color.h"
 #include "geometry.h"
-#include "sy_overrides.h"
 #include "utils.h"
 #include "sy_expr.h"
 #include "deck/deck_check.h"
@@ -382,6 +381,30 @@ void readgm_reset_count(void)
 
 /*-----------------------------------------------------------------------*/
 
+/**
+ * sy_override_report() - list the override superseding a symbol the SY card
+ * read last defines
+ * @name: symbol the card defines
+ *
+ * An active override, which Symbol Overrides holds and an optimizer run leaves
+ * on each symbol it searched, computes in place of the card's value at every
+ * load; the information problem names both values, and its activation opens
+ * Symbol Overrides at the symbol.
+ */
+static void
+sy_override_report( const char *name )
+{
+  gdouble override_value, defined_value;
+
+  /* A symbol no active override supersedes computes its card's value */
+  if( !sy_get_override(name, &override_value, &defined_value) )
+    return;
+
+  deck_report_target( DECK_INFO, DECK_TARGET_SYMBOL_OVERRIDE, name,
+      _("%s: Symbol Overrides computes %g in place of this card's %g"),
+      name, override_value, defined_value );
+}
+
 /* parse_sy_card()
  *
  * Parse SY card line content and define symbols
@@ -459,6 +482,8 @@ parse_sy_card(const char *line_content)
       pr_err("SY card: symbol definition failed for %s=%s\n", name, expr);
       return;
     }
+
+    sy_override_report( name );
 
     if( comma != NULL )
       p = comma + 1;
@@ -1160,9 +1185,6 @@ Read_Geometry( void )
       save.ztemp[j]  = data.patches[idx].pz;
       save.bitemp[j] = data.patches[idx].pbi;
     }
-
-  /* Refresh SY overrides window if visible */
-  sy_overrides_refresh();
 
   return( TRUE );
 } /* Read_Geometry() */

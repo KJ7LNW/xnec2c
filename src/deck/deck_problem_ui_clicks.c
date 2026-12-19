@@ -3,12 +3,24 @@
  * the NEC2 editor's card lists
  *
  * A click on a pane row selects its card's row in the card lists, activating
- * the row opens the card's editor focused on the problem's field, and
- * selecting a card row no problem names clears the pane's selection.
+ * the row opens its target, the card's editor focused on the problem's field
+ * or Symbol Overrides focused on the problem's symbol, and selecting a card
+ * row no problem names clears the pane's selection.
  */
 
 #include "deck_problem_ui_internal.h"
 #include "../shared.h"
+#include "../sy_overrides.h"
+
+static void card_field_open( const problem_keys_t *keys );
+static void symbol_override_open( const problem_keys_t *keys );
+
+/* Opener of each target a pane row's activation opens */
+static const problem_opener_t problem_openers[DECK_TARGET_COUNT] =
+{
+  [DECK_TARGET_CARD_FIELD]      = { .open = card_field_open },
+  [DECK_TARGET_SYMBOL_OVERRIDE] = { .open = symbol_override_open },
+};
 
 /**
  * event_selects_row() - tell whether a tree view's input event can select
@@ -162,21 +174,59 @@ on_nec2_card_treeview_event_after( GtkWidget *widget, GdkEvent *event,
 }
 
 /**
- * on_nec2_problem_treeview_row_activated() - open the card editor of the card
- * a problem pane row names, focused on the problem's field
+ * card_field_open() - open the card editor of the card a problem pane row
+ * names, focused on the problem's field
+ * @keys: the keys of the activated pane row
+ *
+ * The card's row is revealed first, as one click reveals it.
+ */
+static void
+card_field_open( const problem_keys_t *keys )
+{
+  GtkTreeView *card_list = problem_row_reveal( *keys );
+
+  /* Open the revealed card's editor at the problem's field */
+  if( card_list != NULL )
+  {
+    open_card_editor( card_list );
+    selected_card_field_focus( card_list, keys->field );
+  }
+  else
+  {
+    /* No card row exists to select, so no card editor opens */
+  }
+}
+
+/**
+ * symbol_override_open() - open Symbol Overrides focused on the override of
+ * the symbol a problem pane row names
+ * @keys: the keys of the activated pane row
+ *
+ * Serves the openers' one signature.  The SY card's editor stays closed, since
+ * the override supersedes the card's edits; one click on the row reveals the
+ * card.
+ */
+static void
+symbol_override_open( const problem_keys_t *keys )
+{
+  sy_overrides_symbol_focus( keys->subject );
+}
+
+/**
+ * on_nec2_problem_treeview_row_activated() - open the target a problem pane
+ * row names
  * @view: the problem pane
  * @path: activated row
  * @_column: unused; every column of a row names the same problem
- * @_data: unused; the row holds the card and field it names
+ * @_data: unused; the row holds the target it names
  *
- * The card's row is revealed first, as one click reveals it.
+ * Enter and a double click activate a row.
  */
 void
 on_nec2_problem_treeview_row_activated( GtkTreeView *view, GtkTreePath *path,
     GtkTreeViewColumn *_column, gpointer _data )
 {
   GtkTreeModel *model = gtk_tree_view_get_model( view );
-  GtkTreeView *card_list;
   GtkTreeIter iter;
   problem_keys_t keys;
 
@@ -187,16 +237,10 @@ on_nec2_problem_treeview_row_activated( GtkTreeView *view, GtkTreePath *path,
   }
 
   keys = problem_keys_read( model, &iter );
-  card_list = problem_row_reveal( keys );
 
-  /* Open the revealed card's editor at the problem's field */
-  if( card_list != NULL )
-  {
-    open_card_editor( card_list );
-    selected_card_field_focus( card_list, keys.field );
-  }
+  if( unlikely((unsigned int)keys.target >= DECK_TARGET_COUNT) )
+    BUG( "problem pane row names target %d, which no opener opens\n",
+        (int)keys.target );
   else
-  {
-    /* No card row exists to select, so no card editor opens */
-  }
+    problem_openers[keys.target].open( &keys );
 }

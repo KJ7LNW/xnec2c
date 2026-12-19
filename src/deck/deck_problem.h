@@ -44,6 +44,16 @@ typedef enum
   DECK_FIELD_COUNT
 } deck_field_t;
 
+/* Target a problem's activation opens: its card's editor at the field it
+ * names, the zero value every card problem holds, or a window listing the
+ * problem's subject outside the card */
+typedef enum
+{
+  DECK_TARGET_CARD_FIELD,
+  DECK_TARGET_SYMBOL_OVERRIDE,
+  DECK_TARGET_COUNT
+} deck_target_t;
+
 /* Position of one card in the deck and in the NEC2 editor */
 typedef struct
 {
@@ -70,6 +80,13 @@ typedef struct
   deck_severity_t severity;
   deck_card_t     card;
   deck_field_t    field;
+
+  /* Target the problem's activation opens */
+  deck_target_t   target;
+
+  /* Interned name of the target's subject, eg a symbol, matched by address
+   * and never released; NULL for a card field */
+  const char     *subject;
 
   /* Translated message with its newlines; a managed string */
   char *text;
@@ -114,6 +131,9 @@ void deck_problem_add( deck_problems_t *list, deck_card_t at,
   __attribute__((format(printf, 5, 6)));
 void deck_report( deck_severity_t severity, deck_field_t field,
     const char *fmt, ... ) __attribute__((format(printf, 3, 4)));
+void deck_report_target( deck_severity_t severity, deck_target_t target,
+    const char *subject, const char *fmt, ... )
+  __attribute__((format(printf, 4, 5)));
 void deck_repair_log( deck_card_t at, const char *fmt, ... )
   __attribute__((format(printf, 2, 3)));
 

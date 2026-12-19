@@ -1161,6 +1161,12 @@ sy_overrides_init(void)
     return FALSE;
   }
 
+  /* Scroll the listing to each widget taking focus, a row's box the problem
+   * pane focuses included */
+  gtk_container_set_focus_vadjustment(GTK_CONTAINER(content_grid),
+      gtk_scrolled_window_get_vadjustment(GTK_SCROLLED_WINDOW(
+          Builder_Get_Object(sy_overrides_builder, "sy_overrides_scroll"))));
+
   /* Initialize rows array */
   rows = g_ptr_array_new();
 
@@ -1238,6 +1244,145 @@ sy_overrides_hide(void)
 {
   if( sy_overrides_window != NULL )
     gtk_widget_hide(sy_overrides_window);
+}
+
+/*------------------------------------------------------------------------*/
+
+/**
+ * sy_row_of_symbol() - find the row listing a symbol
+ * @symbol: symbol name as a card writes it
+ *
+ * Return: the row listing @symbol, or NULL when the window lists none
+ */
+static sy_row_t *
+sy_row_of_symbol(const gchar *symbol)
+{
+  gchar key[SY_NAME_LEN];
+  sy_row_t *found = NULL;
+  guint i;
+
+  /* A window whose build failed holds no rows */
+  if( rows == NULL )
+    return NULL;
+
+  /* Rows carry the symbol table's keys */
+  sy_normalize_name(symbol, key, sizeof(key));
+
+  for( i = 0; (found == NULL) && (i < rows->len); i++ )
+  {
+    sy_row_t *row = g_ptr_array_index(rows, i);
+
+    if( strcmp(row->name, key) == 0 )
+      found = row;
+    else
+    {
+      /* The row lists another symbol */
+    }
+  }
+
+  return found;
+}
+
+/*------------------------------------------------------------------------*/
+
+/**
+ * sy_row_section_expand() - expand the section listing a row and show its rows
+ * @row: row to show
+ *
+ * Writes the expander programmatically, so its handler is blocked across the
+ * write and the section's rows are shown here.
+ */
+static void
+sy_row_section_expand(const sy_row_t *row)
+{
+  GtkWidget *expander = row->is_calculated ? calc_expander : input_expander;
+
+  SIGNAL_BLOCK(expander, on_expander_notify_expanded);
+  gtk_expander_set_expanded(GTK_EXPANDER(expander), TRUE);
+  SIGNAL_UNBLOCK(expander, on_expander_notify_expanded);
+
+  apply_visibility_filter();
+}
+
+/*------------------------------------------------------------------------*/
+
+/**
+ * sy_row_override_holder() - name the box holding a row's override on
+ * @row: row listing the symbol
+ *
+ * Return: the Opt box while Opt holds the override box checked and
+ * insensitive, the override box otherwise
+ */
+static GtkWidget *
+sy_row_override_holder(const sy_row_t *row)
+{
+  GtkWidget *holder;
+
+  if( gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(row->opt_check)) )
+    holder = row->opt_check;
+  else
+    holder = row->override_check;
+
+  return holder;
+}
+
+/*------------------------------------------------------------------------*/
+
+/**
+ * sy_overrides_open() - open the window as its menu item does
+ *
+ * Checks the item programmatically, so its handler is blocked across the
+ * write; a window already shown keeps its rows and the edits they hold.
+ */
+static void
+sy_overrides_open(void)
+{
+  GtkWidget *menu_item;
+
+  /* A shown window stays as its user left it */
+  if( (sy_overrides_window != NULL) && gtk_widget_get_visible(sy_overrides_window) )
+    return;
+
+  menu_item = Builder_Get_Object(main_window_builder, "show_sy_overrides");
+  SIGNAL_BLOCK(menu_item, on_show_sy_overrides_activate);
+  gtk_check_menu_item_set_active(GTK_CHECK_MENU_ITEM(menu_item), TRUE);
+  SIGNAL_UNBLOCK(menu_item, on_show_sy_overrides_activate);
+
+  sy_overrides_show();
+}
+
+/*------------------------------------------------------------------------*/
+
+/**
+ * sy_overrides_symbol_focus() - open the window focused on the box holding a
+ * symbol's override on
+ * @symbol: symbol name as a card writes it
+ *
+ * Expands the section listing the symbol and focuses its override box, or its
+ * Opt box while Opt holds the override on, toggling neither.  The focus
+ * outline shows, which a window raised by a pointer press leaves hidden.
+ */
+void
+sy_overrides_symbol_focus(const gchar *symbol)
+{
+  sy_row_t *row;
+
+  sy_overrides_open();
+  row = sy_row_of_symbol(symbol);
+
+  if( row == NULL )
+  {
+    /* A window listed while a load rebuilds the symbol table can lack it */
+    pr_warn("Symbol Overrides lists no symbol %s, so no override box takes focus\n",
+        symbol);
+  }
+  else
+  {
+    sy_row_section_expand(row);
+    gtk_window_present(GTK_WINDOW(sy_overrides_window));
+    gtk_window_set_focus_visible(GTK_WINDOW(sy_overrides_window), TRUE);
+    gtk_widget_grab_focus(sy_row_override_holder(row));
+  }
 }
 
 /*------------------------------------------------------------------------*/
@@ -1713,7 +1858,6 @@ void
 sy_overrides_set_opt_results(const simple_var_t *vars, int num_vars)
 {
   int v;
-  guint i;
   sy_row_t *row;
 
   if( rows == NULL || vars == NULL )
@@ -1728,16 +1872,13 @@ sy_overrides_set_opt_results(const simple_var_t *vars, int num_vars)
       continue;
     }
 
-    /* Find matching row by name */
-    for( i = 0; i < rows->len; i++ )
+    row = sy_row_of_symbol(vars[v].name);
+    if( row != NULL )
+      set_entry_value(GTK_ENTRY(row->override_entry),
+          gsl_vector_get(vars[v].values, 0));
+    else
     {
-      row = g_ptr_array_index(rows, i);
-      if( g_strcmp0(row->name, vars[v].name) == 0 )
-      {
-        set_entry_value(GTK_ENTRY(row->override_entry),
-            gsl_vector_get(vars[v].values, 0));
-        break;
-      }
+      /* The window no longer lists the result's symbol */
     }
   }
 }

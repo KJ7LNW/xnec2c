@@ -406,7 +406,7 @@ static inline gboolean is_sy_sign(gchar c) {
  * Rationale: 4nec2 specification requires case-insensitive symbol and function names
  * for compatibility with existing antenna modeling files
  */
-static void
+void
 sy_normalize_name(const gchar *name, gchar *upper_name, gsize size)
 {
   gchar *temp;
@@ -1409,6 +1409,45 @@ sy_set_override(const gchar *name, gdouble override_value, gboolean active)
   val->override_value = override_value;
   val->override_active = active;
   return TRUE;
+}
+
+/**
+ * sy_get_override() - read the active override superseding a symbol's
+ * definition
+ * @name: symbol name, matched case-insensitively
+ * @override_value: receives the value computed in place of the definition
+ * @defined_value: receives the value the symbol's definition gives
+ *
+ * Return: TRUE when an active override supersedes the definition; FALSE when
+ * none does or the table holds no @name, leaving both values unwritten
+ */
+gboolean
+sy_get_override(const gchar *name, gdouble *override_value,
+    gdouble *defined_value)
+{
+  gchar upper_name[SY_NAME_LEN];
+  const sy_value_t *val;
+  gboolean active;
+
+  if( symbol_table == NULL || name == NULL )
+    return FALSE;
+
+  sy_normalize_name(name, upper_name, sizeof(upper_name));
+  val = (const sy_value_t *)g_hash_table_lookup(symbol_table, upper_name);
+
+  if( (val != NULL) && val->override_active )
+  {
+    *override_value = val->override_value;
+    *defined_value = val->value;
+    active = TRUE;
+  }
+  else
+  {
+    // Leave both values unwritten: no override supersedes the definition
+    active = FALSE;
+  }
+
+  return active;
 }
 
 gboolean

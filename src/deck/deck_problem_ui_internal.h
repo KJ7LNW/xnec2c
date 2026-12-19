@@ -11,7 +11,8 @@
 #include "deck_problem_ui.h"
 #include "deck_problem.h"
 
-/* Severity, card position and card field one pane row holds */
+/* Severity, card position, card field and activation target one pane row
+ * holds */
 typedef struct
 {
   deck_severity_t severity;
@@ -19,7 +20,20 @@ typedef struct
   int             row;
   int             number;
   deck_field_t    field;
+
+  /* Target the row's activation opens */
+  deck_target_t   target;
+
+  /* Interned name of the target's subject; NULL for a card field */
+  const char     *subject;
 } problem_keys_t;
+
+/* Opener of one activation target, reading the keys it needs from the
+ * activated row's */
+typedef struct
+{
+  void (*open)( const problem_keys_t *keys );
+} problem_opener_t;
 
 /* NEC2 editor card list holding one deck section's rows */
 typedef struct
