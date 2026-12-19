@@ -1146,15 +1146,26 @@ etmns( double p1, double p2, double p3, double p4,
 
 /*-----------------------------------------------------------------------*/
 
-/* subroutine to factor a matrix into a unit lower triangular matrix */
-/* and an upper triangular matrix using the gauss-doolittle algorithm */
-/* presented on pages 411-416 of a. ralston--a first course in */
-/* numerical analysis.  comments below refer to comments in ralstons */
-/* text.    (matrix transposed.) */
-
+/**
+ * factr_gauss_elim - factor a matrix by Gauss-Doolittle elimination
+ * @n: order of the matrix
+ * @a: column-major matrix, overwritten by its unit lower triangular
+ *     factor below the diagonal and its upper triangular factor U on
+ *     and above it
+ * @ip: receives the 1-based row each pivot step swaps in
+ * @ndim: leading dimension of @a
+ *
+ * Factors @a using the gauss-doolittle algorithm presented on pages
+ * 411-416 of a. ralston--a first course in numerical analysis.
+ * comments below refer to comments in ralstons text.
+ *
+ * Returns: 0, or the 1-based column of the first exactly zero pivot,
+ * which leaves U singular, as zgetrf reports
+ */
 int factr_gauss_elim( int n, complex double *a, int *ip, int ndim)
 {
   int r, rm1, rp1, pj, pr, iflg, k, j, jp1, i;
+  int info = 0;
   double dmax, elmag;
   complex double arj, *scm = NULL;
   mem_array_alloc(&scm, data.np2m);
@@ -1225,14 +1236,27 @@ int factr_gauss_elim( int n, complex double *a, int *ip, int ndim)
     a[r+r*ndim]= scm[pr];
     scm[pr]= scm[r];
 
-    /* step 5 */
-    if( rp1 < n)
+    /*
+     * step 5: an exactly zero pivot leaves the multipliers below it
+     * unscaled, and the first one names U singular at its 1-based
+     * column, as zgetrf reports
+     */
+    if( unlikely( (fpclassify( creal(a[r+r*ndim]) ) == FP_ZERO) &&
+          (fpclassify( cimag(a[r+r*ndim]) ) == FP_ZERO) ) )
     {
-      arj=1.0/ a[r+r*ndim];
-
-      for( i = rp1; i < n; i++ )
-        a[i+r*ndim]= scm[i]* arj;
+      arj= 1.0;
+      if( info == 0 )
+        info= rp1;
+      else
+      {
+        /* An earlier column already names U singular */
+      }
     }
+    else
+      arj= 1.0/ a[r+r*ndim];
+
+    for( i = rp1; i < n; i++ )
+      a[i+r*ndim]= scm[i]* arj;
 
     if( iflg == TRUE )
     {
@@ -1244,7 +1268,7 @@ int factr_gauss_elim( int n, complex double *a, int *ip, int ndim)
 
   mem_array_free(&scm);
 
-  return 0;
+  return info;
 }
 
 int factr( int n, complex double *a, int *ip, int ndim)
