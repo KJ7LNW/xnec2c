@@ -1265,14 +1265,24 @@ int factr( int n, complex double *a, int *ip, int ndim)
 
   int32_t info = zgetrf (CblasColMajor, (int32_t)n, (int32_t)n, (void*) a, (int32_t)ndim, ip);
   
-  if (info != 0) {
+  if( info > 0 )
+  {
     /*
       The factorization has been completed, but the factor U is exactly singular,
-      and division by zero will occur if it is used to solve a system of equations. 
+      and division by zero will occur if it is used to solve a system of equations.
     */
-    pr_err("LU Decomposition Failed: %d\n", info);
+    freq_step_fault_raise( FAULT_SUBJECT_NONE, 0,
+        _("The interaction matrix is singular, so this frequency step has no "
+          "solution; look for coincident segments or conflicting network "
+          "cards") );
   }
-  
+  else if( info < 0 )
+    BUG( "zgetrf argument %d is illegal\n", (int)-info );
+  else
+  {
+    /* The factorization succeeded */
+  }
+
   return info;
 }
 

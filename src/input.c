@@ -67,7 +67,7 @@ static int readgm_line_count = 0;
 
 /* Forward declarations for internal helper functions */
 static void parse_sy_card(const char *line_content);
-static gboolean validate_card_characters(const char *line_buf, int start_idx, int len, const char *card_type);
+static gboolean validate_card_characters(const char *line_buf, int start_idx, int len);
 static gboolean parse_field_with_expression(const char **line_ptr, char **endptr, double *result,
     const char *context, char *expr_out);
 
@@ -209,14 +209,40 @@ Read_Comments( void )
 
 /*-----------------------------------------------------------------------*/
 
+/**
+ * card_spurious_char_report() - list a spurious character as an error at the
+ * card being read
+ * @spurious: the character
+ * @column: its 1-based column on the card
+ *
+ * A byte outside printable ASCII shows as its value, keeping the listed text
+ * valid UTF-8.
+ */
+static void
+card_spurious_char_report( char spurious, int column )
+{
+  gchar shown[8];
+
+  if( g_ascii_isprint(spurious) )
+    g_snprintf( shown, sizeof(shown), "'%c'", spurious );
+  else
+    g_snprintf( shown, sizeof(shown), "0x%02X", (unsigned int)(guchar)spurious );
+
+  deck_report( DECK_ERROR, DECK_FIELD_NONE,
+      _("Spurious character %s at column %d; delete it"), shown, column );
+}
+
+/*-----------------------------------------------------------------------*/
+
 /* validate_card_characters()
  *
  * Validates characters in NEC2 card data fields
  * Accepts numeric values and expression syntax (for SY card support)
- * Logs the first spurious character it finds; its caller reports the card
+ * Lists the first spurious character it finds as an error at the card being
+ * read
  */
 static gboolean
-validate_card_characters(const char *line_buf, int start_idx, int len, const char *card_type)
+validate_card_characters(const char *line_buf, int start_idx, int len)
 {
   int idx;
 
@@ -249,8 +275,7 @@ validate_card_characters(const char *line_buf, int start_idx, int len, const cha
       continue;
     else
     {
-      pr_err("%s data card error: Spurious character '%c' at column %d\n",
-          card_type, line_buf[idx], idx + 1);
+      card_spurious_char_report( line_buf[idx], idx + 1 );
       return FALSE;
     }
   }
@@ -1266,7 +1291,16 @@ freq_default_card( void )
   fld->delta_freq = 0.0;
 
   if( !CHILD )
-    pr_notice("No FR card: computing one step at the NEC-2 default %g MHz\n", freq_default_mhz);
+    deck_problem_add( deck_load_problems(),
+        (deck_card_t){ .section = DECK_SECTION_NONE }, DECK_INFO,
+        DECK_FIELD_NONE,
+        _("No FR card sets a frequency, so xnec2c computes one step at the "
+          "NEC-2 default %g MHz; add an FR card to set the frequencies"),
+        freq_default_mhz );
+  else
+  {
+    /* The parent's load lists the deck's problems */
+  }
 }
 
 /*------------------------------------------------------------------------*/
@@ -1463,7 +1497,9 @@ Read_Commands( void )
         if( deck_check_tag_refs( deck_load_problems(), deck_card_current(),
               &fields ) == DECK_CARD_SKIP )
           continue;
-        pr_warn("CP card is ignored: coupling calculation not implemented\n");
+        deck_report( DECK_WARNING, DECK_FIELD_NONE,
+            _("Coupling calculation is not implemented, so xnec2c ignores "
+              "this card; remove it") );
         continue; /* continue card input loop */
 
       case EK: /* "ek" card,  extended thin wire kernel option */
@@ -1563,7 +1599,13 @@ Read_Commands( void )
         if( freq_card_is_duplicate( itmp1, itmp2, tmp1, tmp2 ) )
         {
           if( !CHILD )
-            pr_notice("Skipping duplicate FR card at %g MHz\n", tmp1);
+            deck_report( DECK_INFO, DECK_FIELD_NONE,
+                _("Duplicate FR card at %g MHz skipped: an earlier FR card "
+                  "sweeps the same frequencies; remove one of them"), tmp1 );
+          else
+          {
+            /* The parent's load lists the deck's problems */
+          }
           continue;
         }
 
@@ -1668,12 +1710,6 @@ Read_Commands( void )
       case LD: /* "ld" card, loading parameters */
         {
           int idx, nseg;
-
-          /* Log the faulty card's number and tag steps, which its listed
-           * problem omits */
-          if( (itmp4 != 0) && (itmp4 < itmp3) )
-            pr_warn("data fault on loading card no %d: itag step1 %d is greater than itag step2 %d\n",
-                    zload.nload + 1, itmp3, itmp4);
 
           /* Skip a card naming a load type NEC2 defines no load for, and load
            * the tag step range as its check runs it forwards; an I4 of 0 ends
@@ -1868,11 +1904,15 @@ Read_Commands( void )
         if( deck_check_tag_refs( deck_load_problems(), deck_card_current(),
               &fields ) == DECK_CARD_SKIP )
           continue;
-        pr_warn("PQ and PT cards are ignored: printing to file not implemented\n");
+        deck_report( DECK_WARNING, DECK_FIELD_NONE,
+            _("Printing to a file is not implemented, so xnec2c ignores "
+              "this card; remove it") );
         continue; /* continue card input loop */
 
       case PL: /* "pl" plot card ignored, plotting to file not supported */
-        pr_warn("PL card is ignored: plotting to file not supported\n");
+        deck_report( DECK_WARNING, DECK_FIELD_NONE,
+            _("Plotting to a file is not implemented, so xnec2c ignores "
+              "this card; remove it") );
         continue; /* continue card input loop */
 
       case RP: /* "rp" card, standard observation angle parameters */
@@ -2212,14 +2252,11 @@ readmn( char *mn, int *i1, int *i2, int *i3, int *i4,
     return( DECK_READ_OK );
   }
 
-  /* Validate characters in command card data; the validator logs the
-   * spurious character, the card's problem is listed here, and the card
-   * text after the mnemonic stays for its NEC2 editor row */
-  if( !validate_card_characters(line_buf, 2, len, "command") )
+  /* Validate characters in command card data; the validator lists the
+   * card's problem, and the card text after the mnemonic stays for its NEC2
+   * editor row */
+  if( !validate_card_characters(line_buf, 2, len) )
   {
-    deck_report( DECK_ERROR, DECK_FIELD_NONE,
-        _("Data card error\n"
-          "Spurious character in card") );
     Strlcpy(raw_text_buffer_cmnd, line_buf + 2, sizeof(raw_text_buffer_cmnd));
     mem_free(&startptr);
     return( DECK_READ_SKIP );
@@ -2452,11 +2489,8 @@ readgm( char *gm, int *i1, int *i2, double *x1,
 
   /* Validate characters in geometry card data; an unreadable card's text
    * after the mnemonic stays for its NEC2 editor row */
-  if( !validate_card_characters(line_buf, 2, len, "geometry") )
+  if( !validate_card_characters(line_buf, 2, len) )
   {
-    deck_report( DECK_ERROR, DECK_FIELD_NONE,
-        _("Data card error\n"
-          "Spurious character in card") );
     Strlcpy(raw_text_buffer, line_buf + 2, sizeof(raw_text_buffer));
     mem_free(&startptr);
     return( DECK_READ_SKIP );

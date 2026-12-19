@@ -8,6 +8,9 @@
 #include "deck_check.h"
 #include "../shared.h"
 
+/* Segment count above which a card's structure matrix outgrows host memory */
+#define SEGMENT_COUNT_LARGE 1000000
+
 /* Checks of one card mnemonic: its check lists each failure at the card, may
  * repair a field in place, and returns the card's verdict */
 typedef struct
@@ -145,8 +148,15 @@ Tag_Seg_Error( deck_problems_t *list, deck_card_t at, deck_card_fields_t *card )
     card->iv[1] = 1;
   }
 
-  if( segs > 1000000 )
-    pr_warn("warning - number of segments is greater than 1000000\n");
+  if( segs > SEGMENT_COUNT_LARGE )
+    deck_problem_add( list, at, DECK_WARNING, DECK_FIELD_I2,
+        _("Segment count %d is above %d; a structure matrix this large needs "
+          "terabytes of memory, so reduce the segment count"),
+        segs, SEGMENT_COUNT_LARGE );
+  else
+  {
+    /* A segment count up to the bound fits a host's memory */
+  }
 
   return( verdict );
 }
@@ -444,8 +454,9 @@ check_load_tag_steps( deck_problems_t *list, deck_card_t at, deck_card_fields_t 
     int first = card->iv[2];
 
     deck_problem_add( list, at, DECK_WARNING, DECK_FIELD_I4,
-        _("Data fault on loading card\n"
-          "itag step1 is greater than itag step2") );
+        _("First segment %d is greater than last segment %d; xnec2c swaps "
+          "the two and loads the range between them"),
+        first, card->iv[3] );
     card->iv[2] = card->iv[3];
     card->iv[3] = first;
   }
