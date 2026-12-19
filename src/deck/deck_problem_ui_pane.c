@@ -9,8 +9,8 @@
 #include "../shared.h"
 
 /* Columns of the problem pane's store: the texts a row shows, then the
- * severity, section and row its order reads and the card table position its
- * reveal finds the card's row by */
+ * severity, section and row its order reads, the card table position its
+ * reveal finds the card's row by and the card field its activation focuses */
 typedef enum
 {
   PROBLEM_COLUMN_ICON,
@@ -21,6 +21,7 @@ typedef enum
   PROBLEM_COLUMN_SECTION,
   PROBLEM_COLUMN_ROW,
   PROBLEM_COLUMN_NUMBER,
+  PROBLEM_COLUMN_FIELD,
   PROBLEM_COLUMN_COUNT
 } problem_column_t;
 
@@ -51,6 +52,7 @@ static GType problem_column_types[PROBLEM_COLUMN_COUNT] =
   [PROBLEM_COLUMN_SECTION]  = G_TYPE_INT,
   [PROBLEM_COLUMN_ROW]      = G_TYPE_INT,
   [PROBLEM_COLUMN_NUMBER]   = G_TYPE_INT,
+  [PROBLEM_COLUMN_FIELD]    = G_TYPE_INT,
 };
 
 /**
@@ -66,7 +68,8 @@ problem_pane_view( void )
 }
 
 /**
- * problem_keys_read() - read the severity and card position a pane row holds
+ * problem_keys_read() - read the severity, card position and card field a pane
+ * row holds
  * @model: the pane's store
  * @iter: row to read
  *
@@ -75,20 +78,22 @@ problem_pane_view( void )
 problem_keys_t
 problem_keys_read( GtkTreeModel *model, GtkTreeIter *iter )
 {
-  gint severity, section, row, number;
+  gint severity, section, row, number, field;
 
   gtk_tree_model_get( model, iter,
       PROBLEM_COLUMN_SEVERITY, &severity,
       PROBLEM_COLUMN_SECTION,  &section,
       PROBLEM_COLUMN_ROW,      &row,
       PROBLEM_COLUMN_NUMBER,   &number,
+      PROBLEM_COLUMN_FIELD,    &field,
       -1 );
 
   return( (problem_keys_t){
       .severity = (deck_severity_t)severity,
       .section  = (deck_section_t)section,
       .row      = row,
-      .number   = number } );
+      .number   = number,
+      .field    = (deck_field_t)field } );
 }
 
 /**
@@ -185,6 +190,7 @@ problem_pane_row_add( GtkListStore *store, const deck_problem_t *problem )
       PROBLEM_COLUMN_SECTION,  problem->card.section,
       PROBLEM_COLUMN_ROW,      problem->card.row,
       PROBLEM_COLUMN_NUMBER,   problem->card.number,
+      PROBLEM_COLUMN_FIELD,    problem->field,
       -1 );
 
   g_free( line );

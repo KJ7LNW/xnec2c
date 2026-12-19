@@ -691,6 +691,49 @@ deck_problem_ui_mark_selected( GtkTreeView *view )
 }
 
 /**
+ * selected_card_field_focus() - focus the card editor field showing one field
+ * of the card a card list's selected row holds
+ * @view: NEC2 editor card list whose selected row opened its card editor
+ * @field: card field to focus, DECK_FIELD_NONE for the whole card
+ *
+ * The editor's window comes to the front and shows the focus outline keyboard
+ * input shows, though a double click opened it.  A card field no field the
+ * editor shows holds, eg one a radio button set shows or a toggle button
+ * hides, leaves the focus where the editor's opening put it.
+ */
+void
+selected_card_field_focus( GtkTreeView *view, deck_field_t field )
+{
+  deck_card_t card = card_of_selected_row( view );
+  const card_editor_t *editor = card_editor_of( card.mnemonic );
+  const card_field_widgets_t *row;
+
+  /* A problem naming the whole card, or a card no open editor shows, eg a GE
+   * or an SY card, names no field to focus */
+  if( (field == DECK_FIELD_NONE) || !card_editor_is_open(editor) )
+    return;
+
+  /* Find the shown row holding a field for the card field */
+  row = card_field_row_next_shown( card_field_widgets, editor, card.mnemonic );
+  while( (row != NULL) && (row->widget[field] == NULL) )
+    row = card_field_row_next_shown( row + 1, editor, card.mnemonic );
+
+  if( row != NULL )
+  {
+    GtkWindow *window = GTK_WINDOW( *editor->window );
+
+    gtk_window_present( window );
+    gtk_window_set_focus_visible( window, TRUE );
+    gtk_widget_grab_focus(
+        Builder_Get_Object(*editor->builder, row->widget[field]) );
+  }
+  else
+  {
+    /* No field the editor shows holds the card field */
+  }
+}
+
+/**
  * deck_problem_ui_check_row() - check the fields a card editor writes to a
  * NEC2 editor card list row, and show what the checks found in the editor's
  * fields of the card

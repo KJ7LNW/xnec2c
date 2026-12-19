@@ -3,8 +3,8 @@
  * the NEC2 editor's card lists
  *
  * A click on a pane row selects its card's row in the card lists, activating
- * the row opens the card's editor, and selecting a card row no problem names
- * clears the pane's selection.
+ * the row opens the card's editor focused on the problem's field, and
+ * selecting a card row no problem names clears the pane's selection.
  */
 
 #include "deck_problem_ui_internal.h"
@@ -70,16 +70,14 @@ problem_card_reveal( GtkTreeView *view, int number )
 
 /**
  * problem_row_reveal() - reveal the card row a problem pane row names
- * @model: the problem pane's store
- * @iter: the problem's pane row
+ * @keys: the keys of the problem's pane row
  *
  * Return: the card list revealing the row, NULL when the problem names no
  * card or its card list lacks the row
  */
 static GtkTreeView *
-problem_row_reveal( GtkTreeModel *model, GtkTreeIter *iter )
+problem_row_reveal( problem_keys_t keys )
 {
-  problem_keys_t keys = problem_keys_read( model, iter );
   GtkTreeView *revealed = NULL;
 
   /* Reveal the card's row, unless the problem names no card */
@@ -118,7 +116,7 @@ on_nec2_problem_treeview_event_after( GtkWidget *widget, GdkEvent *event,
 
   if( gtk_tree_selection_get_selected(
         gtk_tree_view_get_selection(GTK_TREE_VIEW(widget)), &model, &iter) )
-    problem_row_reveal( model, &iter );
+    problem_row_reveal( problem_keys_read(model, &iter) );
   else
   {
     /* The input left no problem selected, eg a key press in an empty pane */
@@ -165,11 +163,11 @@ on_nec2_card_treeview_event_after( GtkWidget *widget, GdkEvent *event,
 
 /**
  * on_nec2_problem_treeview_row_activated() - open the card editor of the card
- * a problem pane row names
+ * a problem pane row names, focused on the problem's field
  * @view: the problem pane
  * @path: activated row
  * @_column: unused; every column of a row names the same problem
- * @_data: unused; the row holds the card it names
+ * @_data: unused; the row holds the card and field it names
  *
  * The card's row is revealed first, as one click reveals it.
  */
@@ -180,6 +178,7 @@ on_nec2_problem_treeview_row_activated( GtkTreeView *view, GtkTreePath *path,
   GtkTreeModel *model = gtk_tree_view_get_model( view );
   GtkTreeView *card_list;
   GtkTreeIter iter;
+  problem_keys_t keys;
 
   if( !gtk_tree_model_get_iter(model, &iter, path) )
   {
@@ -187,11 +186,15 @@ on_nec2_problem_treeview_row_activated( GtkTreeView *view, GtkTreePath *path,
     return;
   }
 
-  card_list = problem_row_reveal( model, &iter );
+  keys = problem_keys_read( model, &iter );
+  card_list = problem_row_reveal( keys );
 
-  /* Open the revealed card's editor */
+  /* Open the revealed card's editor at the problem's field */
   if( card_list != NULL )
+  {
     open_card_editor( card_list );
+    selected_card_field_focus( card_list, keys.field );
+  }
   else
   {
     /* No card row exists to select, so no card editor opens */

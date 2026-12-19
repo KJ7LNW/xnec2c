@@ -11,13 +11,14 @@
 #include "deck_problem_ui.h"
 #include "deck_problem.h"
 
-/* Severity and card position one pane row holds */
+/* Severity, card position and card field one pane row holds */
 typedef struct
 {
   deck_severity_t severity;
   deck_section_t  section;
   int             row;
   int             number;
+  deck_field_t    field;
 } problem_keys_t;
 
 /* NEC2 editor card list holding one deck section's rows */
@@ -62,5 +63,6 @@ void problem_pane_refresh( const problem_list_get_t lists[] );
 const deck_problem_t *card_row_most_severe_problem(
     const problem_list_get_t lists[], deck_card_t card );
 void card_lists_redraw( void );
+void selected_card_field_focus( GtkTreeView *view, deck_field_t field );
 
 #endif
