@@ -812,6 +812,96 @@ agt_efficiency( const agt_result_t *agt )
 
 /*-----------------------------------------------------------------------*/
 
+/**
+ * agt_lossless_bound() - Give the largest average gain a grid's directions admit
+ * @agt: average power gain accumulated over one pattern grid
+ *
+ * A lossless antenna radiating only into the covered directions spreads its
+ * 4π of total gain over the covered solid angle.
+ *
+ * Return: the inverse of the covered sphere fraction; NAN when the grid covers
+ * no solid angle.
+ */
+  double
+agt_lossless_bound( const agt_result_t *agt )
+{
+  return 1.0 / agt_coverage( agt );
+
+} /* agt_lossless_bound() */
+
+/*-----------------------------------------------------------------------*/
+
+/**
+ * agt_bound_exceeded() - Test whether an average gain exceeds its lossless bound
+ * @agt: average power gain accumulated over one pattern grid
+ *
+ * A one percent margin absorbs the grid quadrature's error, so only directions
+ * sampled twice or a modeling error in the geometry exceed it.
+ *
+ * Return: TRUE when the average gain exceeds its bound beyond the margin;
+ * FALSE otherwise, a grid covering no solid angle included.
+ */
+  gboolean
+agt_bound_exceeded( const agt_result_t *agt )
+{
+  const double quadrature_margin = 1.01;
+
+  return dl_fgt( agt->avg_gain, agt_lossless_bound( agt ) * quadrature_margin );
+
+} /* agt_bound_exceeded() */
+
+/*-----------------------------------------------------------------------*/
+
+/**
+ * agt_sweep_excess() - Count a sweep's steps whose average gain exceeds its
+ * lossless bound
+ *
+ * Reads every step holding a computed pattern; the caller holds
+ * freq_data_lock.
+ *
+ * Return: how many steps hold a computed pattern, how many of them exceed,
+ * and the first exceeding step's frequency and average gain record, each NAN
+ * when no step exceeds.
+ */
+  agt_sweep_excess_t
+agt_sweep_excess( void )
+{
+  agt_sweep_excess_t excess = {
+    .first_mhz = NAN,
+    .first     = { .avg_gain = NAN, .solid_angle = NAN },
+  };
+
+  for( int fs = 0; fs < calc_data.steps_total; fs++ )
+  {
+    if( !save.fstep[fs] || !RDPAT_FSTEP_AVAILABLE(fs) )
+      continue;
+
+    excess.computed++;
+    if( agt_bound_exceeded(&rad_pattern[fs].agt) )
+    {
+      if( excess.exceeding == 0 )
+      {
+        excess.first_mhz = save.freq[fs];
+        excess.first     = rad_pattern[fs].agt;
+      }
+      else
+      {
+        /* An earlier step holds the first exceeding values */
+      }
+      excess.exceeding++;
+    }
+    else
+    {
+      /* The step's average gain stays within its lossless bound */
+    }
+  }
+
+  return excess;
+
+} /* agt_sweep_excess() */
+
+/*-----------------------------------------------------------------------*/
+
 /* compute radiation pattern, gain, normalized gain */
   void
 rdpat( void )
@@ -1077,16 +1167,7 @@ rdpat( void )
     double avg_gain_dbi = 10.0 * log10(pint);
 
     /* Efficiency: ratio of actual gain to theoretical maximum */
-    double expected_gain = (4.0 * M_PI) / total_omega;
     double efficiency_pct = agt_efficiency( &rad_pattern[fstep].agt );
-
-    /* Warn if gain exceeds expected: indicates RP theta/phi ranges sampling
-     * directions twice, or a geometry modeling error */
-    if( pint > expected_gain * 1.01 )
-    {
-      pr_warn(_("Average gain %.4f exceeds expected %.4f; check RP theta/phi ranges or model geometry\n"),
-          pint, expected_gain);
-    }
 
     pr_notice(_("Average gain: %.4f (%.2f dBi), efficiency: %.1f%%, solid angle: %.4f * pi sr\n"),
         pint, avg_gain_dbi, efficiency_pct, total_omega / M_PI);

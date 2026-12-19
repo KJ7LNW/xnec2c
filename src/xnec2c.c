@@ -1758,6 +1758,10 @@ freq_loop_finalize( freq_loop_state_t *state )
   /* List the antenna temperature cautions of the completed sweep's model on
    * the GTK main thread, after the display step the idles above select */
   g_idle_add_once((GSourceOnceFunc)gain_style_check_warnings, NULL);
+
+  /* List at the RP card the steps whose average gain exceeds its lossless
+   * bound, on the GTK main thread ahead of a batch run's capture and quit */
+  g_idle_add_once((GSourceOnceFunc)average_gain_check_warnings, NULL);
 }
 
 /*-----------------------------------------------------------------------*/
