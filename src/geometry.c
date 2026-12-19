@@ -50,6 +50,24 @@
 /* Threshold for skipping O(n²) overlap check on large models */
 #define SEGMENT_OVERLAP_THRESHOLD 1000
 
+/* Problem text of a segment end below the ground plane, which both end
+ * checks of a segment list */
+/* xgettext:c-format */
+static const char *const segment_below_ground_text =
+  N_("Segment %d extends below the ground plane at z = 0; raise its ends to "
+     "z = 0 or above");
+
+/* Problem texts of an element a plane of symmetry holds, which the check of
+ * each reflection axis lists */
+/* xgettext:c-format */
+static const char *const segment_symmetry_text =
+  N_("Segment %d lies in or crosses a plane of symmetry; keep it on one "
+     "side, touching the plane at one end at most");
+
+/* xgettext:c-format */
+static const char *const patch_symmetry_text =
+  N_("Patch %d lies in a plane of symmetry; move its center off that plane");
+
 /* Calculate Manhattan distance between points */
 static inline double
 calc_manhattan_distance(double x1, double y1, double z1,
@@ -325,11 +343,9 @@ conect( int ignd )
       {
         if( zi1 <= -slen)
         {
-          pr_err("geometry data error: segment %d extends below ground\n", iz);
           deck_element_report( DECK_ELEMENT_SEGMENT, i, DECK_ERROR,
               DECK_PART_POSITION,
-              _("Geometry data error\n"
-                "Segment extends below ground") );
+              _(segment_below_ground_text), i + 1 );
           return( FALSE );
         }
 
@@ -375,11 +391,9 @@ conect( int ignd )
       {
         if( zi2 <= -slen)
         {
-          pr_err("geometry data error: segment %d extends below ground\n", iz);
           deck_element_report( DECK_ELEMENT_SEGMENT, i, DECK_ERROR,
               DECK_PART_POSITION,
-              _("Geometry data error\n"
-                "Segment extends below ground") );
+              _(segment_below_ground_text), i + 1 );
           return( FALSE );
         }
 
@@ -387,11 +401,10 @@ conect( int ignd )
         {
           if(data.segments[i].icon1 == iz )
           {
-            pr_err("geometry data error: segment %d lies in ground plane\n", iz);
             deck_element_report( DECK_ELEMENT_SEGMENT, i, DECK_ERROR,
                 DECK_PART_POSITION,
-                _("Geometry data error\n"
-                  "Segment lies in ground plane") );
+                _("Segment %d lies in the ground plane at z = 0; raise an "
+                  "end above the ground"), i + 1 );
             return( FALSE );
           }
 
@@ -533,12 +546,10 @@ conect( int ignd )
             segj.maxcon = ic+1;
             if (segj.maxcon > data.n*(data.n-1))
             {
-              pr_err("Segment connection count exceeds a full mesh, which is unlikely: data.n=%ld segj.maxcon=%lu\n",
-                (long)data.n, (long)segj.maxcon);
 	      deck_element_report( DECK_ELEMENT_SEGMENT, j, DECK_ERROR,
 	          DECK_PART_POSITION,
-	          _("Segment connection count exceeds a full mesh, which is unlikely!\n"
-	            "Check for overlapping or nearly-connected segments\n") );
+	          _("Segment %d connects to more segments than a full mesh allows; "
+	            "look for overlapping or nearly connected segments"), j + 1 );
 	      return FALSE;
             }
             mem_array_realloc(&segj.jco, segj.maxcon);
@@ -1158,11 +1169,9 @@ reflc( int ix, int iy, int iz, int iti, int nop )
 
           if( (fabs(e1)+fabs(e2) <= 1.0e-5) || (e1*e2 < -1.0e-6) )
           {
-            pr_err("geometry data error: segment %d lies in plane of symmetry\n", i + 1);
             deck_element_report( DECK_ELEMENT_SEGMENT, i, DECK_ERROR,
                 DECK_PART_POSITION,
-                _("Geometry data error\n"
-                  "Segment lies in plane of symmetry") );
+                _(segment_symmetry_text), i + 1 );
             return( FALSE );
           }
 
@@ -1197,11 +1206,9 @@ reflc( int ix, int iy, int iz, int iti, int nop )
           nx = i+data.m;
           if( fabs(data.patches[i].pz) <= 1.0e-10)
           {
-            pr_err("geometry data error: patch %d lies in plane of symmetry\n", i + 1);
             deck_element_report( DECK_ELEMENT_PATCH, i, DECK_ERROR,
                 DECK_PART_POSITION,
-                _("Geometry data error\n"
-                  "Patch lies in plane of symmetry") );
+                _(patch_symmetry_text), i + 1 );
             return( FALSE );
           }
 
@@ -1239,11 +1246,9 @@ reflc( int ix, int iy, int iz, int iti, int nop )
 
           if( (fabs(e1)+fabs(e2) <= 1.0e-5) || (e1*e2 < -1.0e-6) )
           {
-            pr_err("geometry data error: segment %d lies in plane of symmetry\n", i + 1);
             deck_element_report( DECK_ELEMENT_SEGMENT, i, DECK_ERROR,
                 DECK_PART_POSITION,
-                _("Geometry data error\n"
-                  "Segment lies in plane of symmetry") );
+                _(segment_symmetry_text), i + 1 );
             return( FALSE );
           }
 
@@ -1278,11 +1283,9 @@ reflc( int ix, int iy, int iz, int iti, int nop )
           nx= i+data.m;
           if( fabs(data.patches[i].py) <= 1.0e-10)
           {
-            pr_err("geometry data error: patch %d lies in plane of symmetry\n", i + 1);
             deck_element_report( DECK_ELEMENT_PATCH, i, DECK_ERROR,
                 DECK_PART_POSITION,
-                _("Geometry data error\n"
-                  "Patch lies in plane of symmetry") );
+                _(patch_symmetry_text), i + 1 );
             return( FALSE );
           }
 
@@ -1321,11 +1324,9 @@ reflc( int ix, int iy, int iz, int iti, int nop )
 
         if( (fabs(e1)+fabs(e2) <= 1.0e-5) || (e1*e2 < -1.0e-6) )
         {
-          pr_err("geometry data error: segment %d lies in plane of symmetry\n", i + 1);
           deck_element_report( DECK_ELEMENT_SEGMENT, i, DECK_ERROR,
               DECK_PART_POSITION,
-              _("Geometry data error\n"
-                "Segment lies in plane of symmetry") );
+              _(segment_symmetry_text), i + 1 );
           return( FALSE );
         }
 
@@ -1357,11 +1358,9 @@ reflc( int ix, int iy, int iz, int iti, int nop )
       nx= i+data.m;
       if( fabs(data.patches[i].px) <= 1.0e-10)
       {
-        pr_err("geometry data error: patch %d lies in plane of symmetry\n", i + 1);
         deck_element_report( DECK_ELEMENT_PATCH, i, DECK_ERROR,
             DECK_PART_POSITION,
-            _("Geometry data error\n"
-              "Patch lies in plane of symmetry") );
+            _(patch_symmetry_text), i + 1 );
         return( FALSE );
       }
 

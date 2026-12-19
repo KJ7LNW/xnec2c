@@ -2099,7 +2099,7 @@ void somnec(double epr, double sig, double fmhz);
 void fbar(complex double p, complex double *fbar);
 /* utils.c */
 int Stop(int err, const char *format, ...) __attribute__((format(printf, 2, 3)));
-void freq_step_fault_raise(fault_subject_t subject, int index, const char *mesg);
+void freq_step_fault_raise(fault_subject_t subject, int index, const char *fmt, ...) __attribute__((format(printf, 3, 4)));
 int Notice(GtkButtonsType buttons, const char *title, const char *msg_fmt, ...) __attribute__((format(printf, 3, 4)));
 int Notice_Question(GtkButtonsType buttons, const char *title, const char *question, const char *msg_fmt, ...) __attribute__((format(printf, 4, 5)));
 void notice_show(const char *title, const char *msg_fmt, ...) __attribute__((format(printf, 2, 3)));

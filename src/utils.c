@@ -689,23 +689,32 @@ stop_step_fault( int err, const char *mesg )
  * naming a structure part
  * @subject: structure part the error names
  * @index: 0-based segment a FAULT_SUBJECT_SEGMENT error names; 0 otherwise
- * @mesg: translated message, possibly holding newlines
+ * @fmt: printf-style format of the translated message
+ * @...: arguments matching @fmt
  *
  * The one call a core computation fault site makes; the step's first error
  * lists at the card holding @subject once the sweep collects the step.
  */
 void
-freq_step_fault_raise( fault_subject_t subject, int index, const char *mesg )
+freq_step_fault_raise( fault_subject_t subject, int index, const char *fmt, ... )
 {
+  va_list args;
+  gchar *mesg;
+
+  va_start( args, fmt );
+  mesg = g_strdup_vprintf( fmt, args );
+  va_end( args );
+
   /* Every core fault site runs inside New_Frequency()'s stages */
   if( unlikely(!freq_step_computing()) )
   {
     BUG( "%s raised outside a frequency step\n", mesg );
     Stop( ERR_STOP, "%s", mesg );
-    return;
   }
+  else
+    step_fault_keep( subject, index, ERR_STOP, mesg );
 
-  step_fault_keep( subject, index, ERR_STOP, mesg );
+  g_free( mesg );
 }
 
 /**

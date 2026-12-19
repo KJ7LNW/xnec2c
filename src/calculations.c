@@ -45,6 +45,13 @@
 #include "calculations.h"
 #include "shared.h"
 
+/* Problem text of a segment whose junction connections disagree, which each
+ * basis function setup lists */
+/* xgettext:c-format */
+static const char *const segment_connection_text =
+  N_("Segment %d connection error: a segment joined at one of its ends does "
+     "not join back; make the segment ends meeting there coincide");
+
 /*-------------------------------------------------------------------*/
 
 /* compute basis function i */
@@ -114,9 +121,8 @@ tbf( int i, int icap )
             continue;
           else
           {
-            pr_err("segment connection error for segment %5d\n", i);
             freq_step_fault_raise( FAULT_SUBJECT_SEGMENT, i - 1,
-                _("Segment connection error in tbf()") );
+                _(segment_connection_text), i );
           }
         }
 
@@ -1070,9 +1076,8 @@ sbf( int i, int is, double *aa, double *bb, double *cc )
         {
           if( jcox == 0 )
           {
-            pr_err("segment connection error for segment %d\n", i);
             freq_step_fault_raise( FAULT_SUBJECT_SEGMENT, i - 1,
-                _("Segment connection error in sbf()") );
+                _(segment_connection_text), i );
           }
           else continue;
         }
@@ -1289,9 +1294,8 @@ trio( int j )
 
       if( jcox == 0 )
       {
-        pr_err("segment connection error for segment %5d\n", j);
         freq_step_fault_raise( FAULT_SUBJECT_SEGMENT, j - 1,
-            _("Segment connection error in trio()") );
+            _(segment_connection_text), j );
       }
       else continue;
 
