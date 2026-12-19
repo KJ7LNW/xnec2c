@@ -54,6 +54,24 @@ typedef struct
   deck_field_t         field;
 } deck_element_part_field_t;
 
+/* Text of the first fault and count of faulty elements of one card a check
+ * found at fault */
+typedef struct
+{
+  deck_card_t  card;
+  gchar       *text;
+  int          count;
+} deck_card_faults_t;
+
+/* Faults one element check found, grouped by the card creating each element */
+struct deck_element_faults
+{
+  deck_element_t       kind;
+  deck_severity_t      severity;
+  deck_element_part_t  part;
+  deck_card_faults_t  *cards;
+};
+
 /* CE closes the comments, GE the geometry and EN the commands; cards after
  * EN stay in the command section, where the parser stops reading */
 static const deck_section_end_t section_ends[DECK_SECTION_COUNT] =
@@ -67,7 +85,8 @@ static const deck_section_end_t section_ends[DECK_SECTION_COUNT] =
  * naming no mnemonic; a part no row names for a card names the whole card.
  * The position field is the first end's or corner's X on GW, SP and SM cards,
  * the first end's angle on GA, the length on GH, and on GM the X translation
- * placing its copies */
+ * placing its copies; the subdivision field is the segment count of GW, GA
+ * and GH */
 static const deck_element_part_field_t element_part_fields[] =
 {
   { .mnemonic = "GW", .part = DECK_PART_POSITION, .field = DECK_FIELD_F1 },
@@ -76,7 +95,20 @@ static const deck_element_part_field_t element_part_fields[] =
   { .mnemonic = "GM", .part = DECK_PART_POSITION, .field = DECK_FIELD_F4 },
   { .mnemonic = "SP", .part = DECK_PART_POSITION, .field = DECK_FIELD_F1 },
   { .mnemonic = "SM", .part = DECK_PART_POSITION, .field = DECK_FIELD_F1 },
+  { .mnemonic = "GW", .part = DECK_PART_SUBDIVISION, .field = DECK_FIELD_I2 },
+  { .mnemonic = "GA", .part = DECK_PART_SUBDIVISION, .field = DECK_FIELD_I2 },
+  { .mnemonic = "GH", .part = DECK_PART_SUBDIVISION, .field = DECK_FIELD_I2 },
   { .mnemonic = NULL }
+};
+
+/* Problem text naming how many elements of one card fail a check, after the
+ * text of the card's first fault */
+static const char *const element_fault_counts[DECK_ELEMENT_COUNT] =
+{
+  /* xgettext:c-format */
+  [DECK_ELEMENT_SEGMENT] = N_("%s; segments of this card failing this check: %d"),
+  /* xgettext:c-format */
+  [DECK_ELEMENT_PATCH]   = N_("%s; patches of this card failing this check: %d"),
 };
 
 /* Cards of the deck input_fp holds, in stream order; a managed array */
@@ -792,6 +824,22 @@ element_part_field( const char *mnemonic, deck_element_part_t part )
 }
 
 /**
+ * element_problem_record() - record a problem at the card field holding one
+ * part of a card's elements
+ * @card: card that added the faulty elements
+ * @severity: problem severity
+ * @part: part of the elements at fault, DECK_PART_NONE for whole elements
+ * @text: problem text
+ */
+static void
+element_problem_record( deck_card_t card, deck_severity_t severity,
+    deck_element_part_t part, const char *text )
+{
+  deck_problem_add( deck_load_problems(), card, severity,
+      element_part_field(card.mnemonic, part), "%s", text );
+}
+
+/**
  * deck_element_report() - record a problem at the geometry card that added a structure element
  * @kind: element kind, a wire segment or a surface patch
  * @index: 0-based index of the faulty element among its kind
@@ -815,9 +863,106 @@ deck_element_report( deck_element_t kind, int index, deck_severity_t severity,
   text = g_strdup_vprintf( fmt, args );
   va_end( args );
 
-  deck_problem_add( deck_load_problems(), card, severity,
-      element_part_field(card.mnemonic, part), "%s", text );
+  element_problem_record( card, severity, part, text );
   g_free( text );
+}
+
+/**
+ * deck_element_faults_new() - start collecting the faults one element check finds
+ * @kind: element kind the check judges
+ * @severity: severity of each problem the collection lists
+ * @part: part of the elements at fault, DECK_PART_NONE for whole elements
+ *
+ * Return: an empty collection, which deck_element_faults_report() lists and frees
+ */
+deck_element_faults_t *
+deck_element_faults_new( deck_element_t kind, deck_severity_t severity,
+    deck_element_part_t part )
+{
+  deck_element_faults_t *faults = NULL;
+
+  mem_new( &faults );
+  *faults = (deck_element_faults_t){ .kind = kind, .severity = severity,
+    .part = part };
+
+  return( faults );
+}
+
+/**
+ * deck_element_fault_add() - add one faulty element to a check's collection
+ * @faults: the check's fault collection
+ * @index: 0-based index of the faulty element among its kind
+ * @fmt: printf-style fault text, translated by the caller
+ * @...: arguments matching @fmt
+ *
+ * The first faulty element of each card keeps its text; later ones of that
+ * card add to its count.
+ */
+void
+deck_element_fault_add( deck_element_faults_t *faults, int index,
+    const char *fmt, ... )
+{
+  deck_card_t card = deck_card_of_element( faults->kind, index );
+  int count = mem_array_count( faults->cards );
+  int found = count - 1;
+
+  /* Search from the newest card, since a check visits a card's elements in turn */
+  while( (found >= 0) && !deck_card_same(faults->cards[found].card, card) )
+    found--;
+
+  if( found >= 0 )
+    faults->cards[found].count++;
+  else
+  {
+    va_list args;
+
+    /* A card's first faulty element keeps its text */
+    mem_array_realloc( &faults->cards, count + 1 );
+    va_start( args, fmt );
+    faults->cards[count] = (deck_card_faults_t){ .card = card,
+      .text = g_strdup_vprintf(fmt, args), .count = 1 };
+    va_end( args );
+  }
+}
+
+/**
+ * deck_element_faults_report() - list one problem per card a check found at
+ * fault, then free the collection
+ * @faults: the check's fault collection, set to NULL once freed
+ *
+ * Each problem gives its card's first fault and, when more of that card's
+ * elements fail, how many fail in all.
+ */
+void
+deck_element_faults_report( deck_element_faults_t **faults )
+{
+  deck_element_faults_t *collection = *faults;
+  int count = mem_array_count( collection->cards );
+
+  for( int idx = 0; idx < count; idx++ )
+  {
+    deck_card_faults_t *entry = &collection->cards[idx];
+
+    if( entry->count > 1 )
+    {
+      gchar *text = g_strdup_printf( _(element_fault_counts[collection->kind]),
+          entry->text, entry->count );
+
+      element_problem_record( entry->card, collection->severity,
+          collection->part, text );
+      g_free( text );
+    }
+    else
+    {
+      /* A card holding one faulty element needs no count */
+      element_problem_record( entry->card, collection->severity,
+          collection->part, entry->text );
+    }
+    g_free( entry->text );
+  }
+
+  mem_array_free( &collection->cards );
+  mem_free( faults );
 }
 
 /**

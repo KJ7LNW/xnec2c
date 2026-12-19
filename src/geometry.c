@@ -1480,6 +1480,9 @@ static gboolean
 verify_self_connections(void)
 {
   gboolean retval = TRUE;
+  deck_element_faults_t *faults = deck_element_faults_new( DECK_ELEMENT_SEGMENT,
+      DECK_WARNING, DECK_PART_SUBDIVISION );
+
   for (int i = 0; i < data.n; i++) {
     double slen = calc_connection_threshold(data.segments[i].x1,
                                             data.segments[i].y1,
@@ -1494,26 +1497,14 @@ verify_self_connections(void)
                                          data.segments[i].y2,
                                          data.segments[i].z2);
     if (sep <= slen) {
-      static int last_tag = -1;
-      static int msg_count = 0;
-      if (data.segments[i].itag != last_tag) {
-        last_tag = data.segments[i].itag;
-        msg_count = 0;
-      }
-      if (msg_count < 3) {
-        pr_warn("tag=%d/seg=%d: endpoint distance=%.3e is too close (below connection threshold=%.3e); segment will connect to itself\n",
-          data.segments[i].itag, i+1, sep, slen);
-        msg_count++;
-      }
-      else if (msg_count == 3) {
-        pr_warn("tag=%d: suppressing additional self-connection warnings\n",
-                data.segments[i].itag);
-        msg_count++;
-      }
+      deck_element_fault_add( faults, i,
+          _("Segment %d connects to itself: its ends lie %.3e m apart, within the junction tolerance of %.3e m"),
+          i + 1, sep, slen );
       retval = FALSE;
-      segment_geometry_warn( i );
     }
   }
+
+  deck_element_faults_report( &faults );
   return retval;
 }
 
@@ -1627,6 +1618,9 @@ static gboolean
 verify_relative_lengths(void)
 {
   gboolean retval = TRUE;
+  deck_element_faults_t *faults = deck_element_faults_new( DECK_ELEMENT_SEGMENT,
+      DECK_WARNING, DECK_PART_SUBDIVISION );
+
   for (int i = 0; i < data.n; i++) {
     double xi = data.segments[i].x2 - data.segments[i].x1;
     double yi = data.segments[i].y2 - data.segments[i].y1;
@@ -1658,30 +1652,17 @@ verify_relative_lengths(void)
         if (gap_would_connect(calc_closest_end_gap(&data.segments[i], &data.segments[j]),
                               fmax(slen_i, slen_j))) {
           
-          static int last_tag = -1;
-          static int msg_count = 0;
-          if (data.segments[i].itag != last_tag) {
-            last_tag = data.segments[i].itag;
-            msg_count = 0;
-          }
-          if (msg_count < 3) {
-            pr_warn("tag=%d/seg=%d: length=%.3e is too short (and close enough) to tag=%d/seg=%d length=%.3e that connection detection may fail or short\n",
-              data.segments[i].itag, i+1, seg_len, data.segments[j].itag, j+1,
-              other_len);
-            msg_count++;
-          }
-          else if (msg_count == 3) {
-            pr_warn("tag=%d: suppressing additional connection detection may fail or short warnings\n",
-                    data.segments[i].itag);
-            msg_count++;
-          }
+          deck_element_fault_add( faults, i,
+              _("Segment %d, %.3e m long, is under 1%% of the %.3e m length of segment %d near it, so their junction can be missed or shorted"),
+              i + 1, seg_len, other_len, j + 1 );
           retval = FALSE;
-          segment_geometry_warn( i );
           break;
         }
       }
     }
   }
+
+  deck_element_faults_report( &faults );
   return retval;
 }
 
@@ -1690,6 +1671,13 @@ static gboolean
 verify_wavelength_limits(double wavelength)
 {
   gboolean retval = TRUE;
+  deck_element_faults_t *too_short = deck_element_faults_new( DECK_ELEMENT_SEGMENT,
+      DECK_WARNING, DECK_PART_SUBDIVISION );
+  deck_element_faults_t *too_long = deck_element_faults_new( DECK_ELEMENT_SEGMENT,
+      DECK_WARNING, DECK_PART_SUBDIVISION );
+  deck_element_faults_t *coarse = deck_element_faults_new( DECK_ELEMENT_SEGMENT,
+      DECK_INFO, DECK_PART_SUBDIVISION );
+
   for (int i = 0; i < data.n; i++) {
     double xi = data.segments[i].x2 - data.segments[i].x1;
     double yi = data.segments[i].y2 - data.segments[i].y1;
@@ -1698,64 +1686,27 @@ verify_wavelength_limits(double wavelength)
     double seg_lambda = seg_len / wavelength;
 
     if (seg_lambda < 0.001) {
-      static int last_tag_short = -1;
-      static int msg_count_short = 0;
-      if (data.segments[i].itag != last_tag_short) {
-        last_tag_short = data.segments[i].itag;
-        msg_count_short = 0;
-      }
-      if (msg_count_short < 3) {
-        pr_err("tag=%d/seg=%d: length/wavelength ratio of %.3f < 0.001; similarity of current components leads to numerical inaccuracies (min=0.001, fine=0.05, recommended <= 0.1)\n",
-          data.segments[i].itag, i+1, seg_lambda);
-        msg_count_short++;
-      }
-      else if (msg_count_short == 3) {
-        pr_err("tag=%d: suppressing additional short wavelength ratio errors\n",
-               data.segments[i].itag);
-        msg_count_short++;
-      }
+      deck_element_fault_add( too_short, i,
+          _("Segment %d is %.2e wavelengths long at the highest frequency, under the 0.001 minimum, so its similar current components lose numerical accuracy"),
+          i + 1, seg_lambda );
       retval = FALSE;
-      segment_geometry_warn( i );
     }
     else if (seg_lambda > 0.1) {
-      static int last_tag_long = -1;
-      static int msg_count_long = 0;
-      if (data.segments[i].itag != last_tag_long) {
-        last_tag_long = data.segments[i].itag;
-        msg_count_long = 0;
-      }
-      if (msg_count_long < 3) {
-        pr_warn("tag=%d/seg=%d: length/wavelength ratio of %.3f > 0.1; current sampling resolution limited by segment spacing (min=0.001, fine=0.05, recommended <= 0.1)\n",
-          data.segments[i].itag, i+1, seg_lambda);
-        msg_count_long++;
-      }
-      else if (msg_count_long == 3) {
-        pr_warn("tag=%d: suppressing additional long wavelength ratio warnings\n",
-                data.segments[i].itag);
-        msg_count_long++;
-      }
+      deck_element_fault_add( too_long, i,
+          _("Segment %d is %.3f wavelengths long at the highest frequency, over the 0.1 maximum, so segment spacing limits the current's sampling"),
+          i + 1, seg_lambda );
       retval = FALSE;
-      segment_geometry_warn( i );
     }
     else if (seg_lambda > 0.05) {
-      static int last_tag_info = -1;
-      static int msg_count_info = 0;
-      if (data.segments[i].itag != last_tag_info) {
-        last_tag_info = data.segments[i].itag;
-        msg_count_info = 0;
-      }
-      if (msg_count_info < 3) {
-        pr_info("tag=%d/seg=%d: length/wavelength ratio of %.3f > 0.05; shorter segments increase accuracy in regions of rapid current change (min=0.001, fine=0.05, recommended <=0.1)\n",
-          data.segments[i].itag, i+1, seg_lambda);
-        msg_count_info++;
-      }
-      else if (msg_count_info == 3) {
-        pr_info("tag=%d: suppressing additional accuracy improvement suggestions\n",
-                data.segments[i].itag);
-        msg_count_info++;
-      }
+      deck_element_fault_add( coarse, i,
+          _("Segment %d is %.3f wavelengths long at the highest frequency, over 0.05; shorter segments raise accuracy where the current changes fast"),
+          i + 1, seg_lambda );
     }
   }
+
+  deck_element_faults_report( &too_short );
+  deck_element_faults_report( &too_long );
+  deck_element_faults_report( &coarse );
   return retval;
 }
 
@@ -1764,6 +1715,11 @@ static gboolean
 verify_kernel_limits(void)
 {
   gboolean retval = TRUE;
+  deck_element_faults_t *invalid = deck_element_faults_new( DECK_ELEMENT_SEGMENT,
+      DECK_WARNING, DECK_PART_SUBDIVISION );
+  deck_element_faults_t *inaccurate = deck_element_faults_new( DECK_ELEMENT_SEGMENT,
+      DECK_INFO, DECK_PART_SUBDIVISION );
+
   for (int i = 0; i < data.n; i++) {
     double xi = data.segments[i].x2 - data.segments[i].x1;
     double yi = data.segments[i].y2 - data.segments[i].y1;
@@ -1774,86 +1730,35 @@ verify_kernel_limits(void)
     if (!calc_data.iexk)
     {
       if (delta_a < 2.0) {
-        static int last_tag_std_err = -1;
-        static int msg_count_std_err = 0;
-        if (data.segments[i].itag != last_tag_std_err) {
-          last_tag_std_err = data.segments[i].itag;
-          msg_count_std_err = 0;
-        }
-          if (msg_count_std_err < 3) {
-            pr_err("tag=%d/seg=%d: length/radius ratio of %.1f < 2.0; standard thin-wire kernel field error exceeds 1%% by a large margin (min=2.0, 1%%accurate=8.0)\n",
-              data.segments[i].itag, i+1, delta_a);
-            msg_count_std_err++;
-          }
-          else if (msg_count_std_err == 3) {
-            pr_err("tag=%d: suppressing additional standard kernel ratio errors\n",
-                   data.segments[i].itag);
-            msg_count_std_err++;
-          }
+        deck_element_fault_add( invalid, i,
+            _("Segment %d has a length to radius ratio of %.1f, under the thin-wire kernel's 2.0 minimum, so its field error far exceeds 1%%"),
+            i + 1, delta_a );
         retval = FALSE;
-        segment_geometry_warn( i );
       }
       else if (delta_a < 8.0) {
-        static int last_tag_std_warn = -1;
-        static int msg_count_std_warn = 0;
-        if (data.segments[i].itag != last_tag_std_warn) {
-          last_tag_std_warn = data.segments[i].itag;
-          msg_count_std_warn = 0;
-        }
-          if (msg_count_std_warn < 3) {
-            pr_warn("tag=%d/seg=%d: length/radius ratio of %.1f < 8.0; standard thin-wire kernel field error exceeds 1%% (min=2.0, 1%%accurate=8.0)\n",
-              data.segments[i].itag, i+1, delta_a);
-            msg_count_std_warn++;
-          }
-          else if (msg_count_std_warn == 3) {
-            pr_warn("tag=%d: suppressing additional standard kernel ratio warnings\n",
-                    data.segments[i].itag);
-            msg_count_std_warn++;
-          }
+        deck_element_fault_add( inaccurate, i,
+            _("Segment %d has a length to radius ratio of %.1f, under the 8.0 the thin-wire kernel needs for a field error within 1%%"),
+            i + 1, delta_a );
       }
     }
     else
     {
       if (delta_a < 0.5) {
-        static int last_tag_ext_err = -1;
-        static int msg_count_ext_err = 0;
-        if (data.segments[i].itag != last_tag_ext_err) {
-          last_tag_ext_err = data.segments[i].itag;
-          msg_count_ext_err = 0;
-        }
-          if (msg_count_ext_err < 3) {
-            pr_err("tag=%d/seg=%d: length/radius ratio of %.1f < 0.5; extended thin-wire kernel field error exceeds 1%% by a large margin (min=0.5, 1%%accurate=2.0)\n",
-              data.segments[i].itag, i+1, delta_a);
-            msg_count_ext_err++;
-          }
-          else if (msg_count_ext_err == 3) {
-            pr_err("tag=%d: suppressing additional extended kernel ratio errors\n",
-                   data.segments[i].itag);
-            msg_count_ext_err++;
-          }
+        deck_element_fault_add( invalid, i,
+            _("Segment %d has a length to radius ratio of %.1f, under the extended thin-wire kernel's 0.5 minimum, so its field error far exceeds 1%%"),
+            i + 1, delta_a );
         retval = FALSE;
-        segment_geometry_warn( i );
       }
       else if (delta_a < 2.0) {
-        static int last_tag_ext_warn = -1;
-        static int msg_count_ext_warn = 0;
-        if (data.segments[i].itag != last_tag_ext_warn) {
-          last_tag_ext_warn = data.segments[i].itag;
-          msg_count_ext_warn = 0;
-        }
-          if (msg_count_ext_warn < 3) {
-            pr_warn("tag=%d/seg=%d: length/radius ratio of %.1f < 2.0; extended thin-wire kernel field error exceeds 1%% (min=0.5, 1%%accurate=2.0)\n",
-              data.segments[i].itag, i+1, delta_a);
-            msg_count_ext_warn++;
-          }
-          else if (msg_count_ext_warn == 3) {
-            pr_warn("tag=%d: suppressing additional extended kernel ratio warnings\n",
-                    data.segments[i].itag);
-            msg_count_ext_warn++;
-          }
+        deck_element_fault_add( inaccurate, i,
+            _("Segment %d has a length to radius ratio of %.1f, under the 2.0 the extended thin-wire kernel needs for a field error within 1%%"),
+            i + 1, delta_a );
       }
     }
   }
+
+  deck_element_faults_report( &invalid );
+  deck_element_faults_report( &inaccurate );
   return retval;
 }
 
