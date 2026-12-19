@@ -327,6 +327,7 @@ conect( int ignd )
         {
           pr_err("geometry data error: segment %d extends below ground\n", iz);
           deck_element_report( DECK_ELEMENT_SEGMENT, i, DECK_ERROR,
+              DECK_PART_POSITION,
               _("Geometry data error\n"
                 "Segment extends below ground") );
           return( FALSE );
@@ -376,6 +377,7 @@ conect( int ignd )
         {
           pr_err("geometry data error: segment %d extends below ground\n", iz);
           deck_element_report( DECK_ELEMENT_SEGMENT, i, DECK_ERROR,
+              DECK_PART_POSITION,
               _("Geometry data error\n"
                 "Segment extends below ground") );
           return( FALSE );
@@ -387,6 +389,7 @@ conect( int ignd )
           {
             pr_err("geometry data error: segment %d lies in ground plane\n", iz);
             deck_element_report( DECK_ELEMENT_SEGMENT, i, DECK_ERROR,
+                DECK_PART_POSITION,
                 _("Geometry data error\n"
                   "Segment lies in ground plane") );
             return( FALSE );
@@ -533,6 +536,7 @@ conect( int ignd )
               pr_err("Segment connection count exceeds a full mesh, which is unlikely: data.n=%ld segj.maxcon=%lu\n",
                 (long)data.n, (long)segj.maxcon);
 	      deck_element_report( DECK_ELEMENT_SEGMENT, j, DECK_ERROR,
+	          DECK_PART_POSITION,
 	          _("Segment connection count exceeds a full mesh, which is unlikely!\n"
 	            "Check for overlapping or nearly-connected segments\n") );
 	      return FALSE;
@@ -1048,6 +1052,7 @@ patch(
         if( s1x <= 0.9998)
         {
           deck_element_report( DECK_ELEMENT_PATCH, mi, DECK_ERROR,
+              DECK_PART_POSITION,
               _("Corners of quadrilateral\n"
                 "patch do not lie in a plane") );
           return( FALSE );
@@ -1155,6 +1160,7 @@ reflc( int ix, int iy, int iz, int iti, int nop )
           {
             pr_err("geometry data error: segment %d lies in plane of symmetry\n", i + 1);
             deck_element_report( DECK_ELEMENT_SEGMENT, i, DECK_ERROR,
+                DECK_PART_POSITION,
                 _("Geometry data error\n"
                   "Segment lies in plane of symmetry") );
             return( FALSE );
@@ -1193,6 +1199,7 @@ reflc( int ix, int iy, int iz, int iti, int nop )
           {
             pr_err("geometry data error: patch %d lies in plane of symmetry\n", i + 1);
             deck_element_report( DECK_ELEMENT_PATCH, i, DECK_ERROR,
+                DECK_PART_POSITION,
                 _("Geometry data error\n"
                   "Patch lies in plane of symmetry") );
             return( FALSE );
@@ -1234,6 +1241,7 @@ reflc( int ix, int iy, int iz, int iti, int nop )
           {
             pr_err("geometry data error: segment %d lies in plane of symmetry\n", i + 1);
             deck_element_report( DECK_ELEMENT_SEGMENT, i, DECK_ERROR,
+                DECK_PART_POSITION,
                 _("Geometry data error\n"
                   "Segment lies in plane of symmetry") );
             return( FALSE );
@@ -1272,6 +1280,7 @@ reflc( int ix, int iy, int iz, int iti, int nop )
           {
             pr_err("geometry data error: patch %d lies in plane of symmetry\n", i + 1);
             deck_element_report( DECK_ELEMENT_PATCH, i, DECK_ERROR,
+                DECK_PART_POSITION,
                 _("Geometry data error\n"
                   "Patch lies in plane of symmetry") );
             return( FALSE );
@@ -1314,6 +1323,7 @@ reflc( int ix, int iy, int iz, int iti, int nop )
         {
           pr_err("geometry data error: segment %d lies in plane of symmetry\n", i + 1);
           deck_element_report( DECK_ELEMENT_SEGMENT, i, DECK_ERROR,
+              DECK_PART_POSITION,
               _("Geometry data error\n"
                 "Segment lies in plane of symmetry") );
           return( FALSE );
@@ -1349,6 +1359,7 @@ reflc( int ix, int iy, int iz, int iti, int nop )
       {
         pr_err("geometry data error: patch %d lies in plane of symmetry\n", i + 1);
         deck_element_report( DECK_ELEMENT_PATCH, i, DECK_ERROR,
+            DECK_PART_POSITION,
             _("Geometry data error\n"
               "Patch lies in plane of symmetry") );
         return( FALSE );
@@ -1455,7 +1466,8 @@ segment_geometry_warn( int segment )
 {
   /* Report the title and body as one warning; the marker keeps the body's
    * c-format translation check */
-  deck_element_report( DECK_ELEMENT_SEGMENT, segment, DECK_WARNING, "%s%s",
+  deck_element_report( DECK_ELEMENT_SEGMENT, segment, DECK_WARNING,
+      DECK_PART_NONE, "%s%s",
       _("Probable invalid segment geometry.\n"),
       /* xgettext:c-format */
       _("Invalid segment geometry.\n"

@@ -46,6 +46,14 @@ typedef struct
   deck_section_t  next;
 } deck_section_end_t;
 
+/* Card field holding one part of the elements a geometry card adds */
+typedef struct
+{
+  const char          *mnemonic;
+  deck_element_part_t  part;
+  deck_field_t         field;
+} deck_element_part_field_t;
+
 /* CE closes the comments, GE the geometry and EN the commands; cards after
  * EN stay in the command section, where the parser stops reading */
 static const deck_section_end_t section_ends[DECK_SECTION_COUNT] =
@@ -53,6 +61,22 @@ static const deck_section_end_t section_ends[DECK_SECTION_COUNT] =
   [DECK_SECTION_COMMENT]  = { .close = "CE", .next = DECK_SECTION_GEOMETRY },
   [DECK_SECTION_GEOMETRY] = { .close = "GE", .next = DECK_SECTION_COMMAND  },
   [DECK_SECTION_COMMAND]  = { .close = "EN", .next = DECK_SECTION_COMMAND  },
+};
+
+/* Fields holding each element part per geometry mnemonic, ended by a row
+ * naming no mnemonic; a part no row names for a card names the whole card.
+ * The position field is the first end's or corner's X on GW, SP and SM cards,
+ * the first end's angle on GA, the length on GH, and on GM the X translation
+ * placing its copies */
+static const deck_element_part_field_t element_part_fields[] =
+{
+  { .mnemonic = "GW", .part = DECK_PART_POSITION, .field = DECK_FIELD_F1 },
+  { .mnemonic = "GA", .part = DECK_PART_POSITION, .field = DECK_FIELD_F2 },
+  { .mnemonic = "GH", .part = DECK_PART_POSITION, .field = DECK_FIELD_F2 },
+  { .mnemonic = "GM", .part = DECK_PART_POSITION, .field = DECK_FIELD_F4 },
+  { .mnemonic = "SP", .part = DECK_PART_POSITION, .field = DECK_FIELD_F1 },
+  { .mnemonic = "SM", .part = DECK_PART_POSITION, .field = DECK_FIELD_F1 },
+  { .mnemonic = NULL }
 };
 
 /* Cards of the deck input_fp holds, in stream order; a managed array */
@@ -748,19 +772,42 @@ deck_card_of_fault( fault_subject_t subject, int index )
 }
 
 /**
+ * element_part_field() - name the card field holding one part of the
+ * elements a geometry card adds
+ * @mnemonic: mnemonic of the card that added the elements
+ * @part: element part a fault names
+ *
+ * Return: the field, DECK_FIELD_NONE for a part no field of the card holds
+ */
+static deck_field_t
+element_part_field( const char *mnemonic, deck_element_part_t part )
+{
+  const deck_element_part_field_t *row = element_part_fields;
+
+  while( (row->mnemonic != NULL) &&
+      !((row->part == part) && (strcmp(row->mnemonic, mnemonic) == 0)) )
+    row++;
+
+  return( (row->mnemonic != NULL) ? row->field : DECK_FIELD_NONE );
+}
+
+/**
  * deck_element_report() - record a problem at the geometry card that added a structure element
  * @kind: element kind, a wire segment or a surface patch
  * @index: 0-based index of the faulty element among its kind
  * @severity: problem severity
+ * @part: part of the element at fault, DECK_PART_NONE for the whole element
  * @fmt: printf-style message format, translated by the caller
  * @...: arguments matching @fmt
  *
- * An element fault names no card field, so the problem names the whole card.
+ * The problem names the card field holding @part, or the whole card for a
+ * part none of the card's fields holds.
  */
 void
 deck_element_report( deck_element_t kind, int index, deck_severity_t severity,
-    const char *fmt, ... )
+    deck_element_part_t part, const char *fmt, ... )
 {
+  deck_card_t card = deck_card_of_element( kind, index );
   va_list args;
   gchar *text;
 
@@ -768,8 +815,8 @@ deck_element_report( deck_element_t kind, int index, deck_severity_t severity,
   text = g_strdup_vprintf( fmt, args );
   va_end( args );
 
-  deck_problem_add( deck_load_problems(), deck_card_of_element(kind, index),
-      severity, DECK_FIELD_NONE, "%s", text );
+  deck_problem_add( deck_load_problems(), card, severity,
+      element_part_field(card.mnemonic, part), "%s", text );
   g_free( text );
 }
 

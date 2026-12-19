@@ -822,6 +822,7 @@ datagn( void )
               pr_err("segment data error: tag=%d si=%f, bi=%f\n",
                      i + 1, data.segments[i].si, data.segments[i].bi);
               deck_element_report( DECK_ELEMENT_SEGMENT, i, DECK_ERROR,
+                  DECK_PART_POSITION,
                   _("Segment data error, zero-length line?  See console.") );
               return( FALSE );
             }
