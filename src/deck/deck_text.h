@@ -43,6 +43,8 @@ deck_element_faults_t *deck_element_faults_new( deck_element_t kind,
     deck_severity_t severity, deck_element_part_t part );
 void deck_element_fault_add( deck_element_faults_t *faults, int index,
     const char *fmt, ... ) __attribute__((format(printf, 3, 4)));
+void deck_element_pair_fault_add( deck_element_faults_t *faults, int index,
+    int partner, const char *fmt, ... ) __attribute__((format(printf, 4, 5)));
 void deck_element_faults_report( deck_element_faults_t **faults );
 void deck_repair_append( deck_section_t section, const char *mnemonic,
     const char *fmt, ... ) __attribute__((format(printf, 3, 4)));

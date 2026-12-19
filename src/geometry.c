@@ -1454,27 +1454,6 @@ reflc( int ix, int iy, int iz, int iti, int nop )
 
 /*-----------------------------------------------------------------------*/
 
-/**
- * segment_geometry_warn() - list the invalid geometry warning at a segment's card
- * @segment: 0-based index of the segment a verify check found at fault
- *
- * Lists the warning at the geometry card that added @segment; deck_problem_add()
- * drops a repeat, so a card holding several faulty segments lists one warning.
- */
-static void
-segment_geometry_warn( int segment )
-{
-  /* Report the title and body as one warning; the marker keeps the body's
-   * c-format translation check */
-  deck_element_report( DECK_ELEMENT_SEGMENT, segment, DECK_WARNING,
-      DECK_PART_NONE, "%s%s",
-      _("Probable invalid segment geometry.\n"),
-      /* xgettext:c-format */
-      _("Invalid segment geometry.\n"
-        "See warnings in the console for detail.\n"
-        "Trying to continue...") );
-}
-
 /* Check if any segments would connect to themselves */
 static gboolean
 verify_self_connections(void)
@@ -1508,56 +1487,94 @@ verify_self_connections(void)
   return retval;
 }
 
+/**
+ * segments_coincide() - report whether two segments share both ends
+ * @earlier: segment whose connection threshold judges the ends
+ * @later: segment compared with @earlier
+ *
+ * Return: TRUE when both ends of @later lie within @earlier's connection
+ * threshold of the ends of @earlier, in either orientation
+ */
+static gboolean
+segments_coincide( const wire_segment_t *earlier, const wire_segment_t *later )
+{
+  double slen = calc_connection_threshold(earlier->x1, earlier->y1, earlier->z1,
+                                          earlier->x2, earlier->y2, earlier->z2);
+  gboolean same_ends =
+    points_would_connect(earlier->x1, earlier->y1, earlier->z1,
+                         later->x1, later->y1, later->z1, slen) &&
+    points_would_connect(earlier->x2, earlier->y2, earlier->z2,
+                         later->x2, later->y2, later->z2, slen);
+  gboolean reversed_ends =
+    points_would_connect(earlier->x1, earlier->y1, earlier->z1,
+                         later->x2, later->y2, later->z2, slen) &&
+    points_would_connect(earlier->x2, earlier->y2, earlier->z2,
+                         later->x1, later->y1, later->z1, slen);
+
+  return( same_ends || reversed_ends );
+}
+
 /* Check for segment pairs sharing both endpoints, in either orientation */
 static gboolean
 verify_coincident_segments(void)
 {
   gboolean retval = TRUE;
-  for (int i = 0; i < data.n; i++) {
-    double slen = calc_connection_threshold(data.segments[i].x1,
-                                            data.segments[i].y1,
-                                            data.segments[i].z1,
-                                            data.segments[i].x2,
-                                            data.segments[i].y2,
-                                            data.segments[i].z2);
+  deck_element_faults_t *faults = deck_element_faults_new( DECK_ELEMENT_SEGMENT,
+      DECK_WARNING, DECK_PART_POSITION );
 
-    /* Visit each pair once, from its lower segment */
-    for (int j = i + 1; j < data.n; j++) {
-      gboolean same_ends =
-        points_would_connect(data.segments[i].x1, data.segments[i].y1, data.segments[i].z1,
-                             data.segments[j].x1, data.segments[j].y1, data.segments[j].z1, slen) &&
-        points_would_connect(data.segments[i].x2, data.segments[i].y2, data.segments[i].z2,
-                             data.segments[j].x2, data.segments[j].y2, data.segments[j].z2, slen);
-      gboolean reversed_ends =
-        points_would_connect(data.segments[i].x1, data.segments[i].y1, data.segments[i].z1,
-                             data.segments[j].x2, data.segments[j].y2, data.segments[j].z2, slen) &&
-        points_would_connect(data.segments[i].x2, data.segments[i].y2, data.segments[i].z2,
-                             data.segments[j].x1, data.segments[j].y1, data.segments[j].z1, slen);
-      if (!same_ends && !reversed_ends)
-        continue;
+  /* List each segment at its card against the first earlier segment it
+   * coincides with */
+  for (int j = 0; j < data.n; j++) {
+    int i = 0;
 
-      static int last_tag = -1;
-      static int msg_count = 0;
-      if (data.segments[i].itag != last_tag) {
-        last_tag = data.segments[i].itag;
-        msg_count = 0;
-      }
-      if (msg_count < 3) {
-        pr_warn("tag=%d/seg=%d: coincides with tag=%d/seg=%d; NEC2 cannot separate the currents of coincident segments\n",
-          data.segments[i].itag, i+1, data.segments[j].itag, j+1);
-        msg_count++;
-      }
-      else if (msg_count == 3) {
-        pr_warn("tag=%d: suppressing additional coincident segment warnings\n",
-                data.segments[i].itag);
-        msg_count++;
-      }
-      retval = FALSE;
-      segment_geometry_warn( i );
-      segment_geometry_warn( j );
-    }
+    while ((i < j) && !segments_coincide(&data.segments[i], &data.segments[j]))
+      i++;
+    if (i == j)
+      continue;
+
+    deck_element_pair_fault_add( faults, j, i,
+        _("Segment %d coincides with segment %d, so NEC2 cannot separate their currents"),
+        j + 1, i + 1 );
+    retval = FALSE;
   }
+
+  deck_element_faults_report( &faults );
   return retval;
+}
+
+/**
+ * segments_junction_threshold() - give the end gap within which conect()
+ * joins two segments
+ * @a: one segment
+ * @b: the other segment
+ *
+ * Return: the larger of the two segments' connection thresholds, since
+ * conect() links an end from each segment whose own threshold reaches it
+ */
+static double
+segments_junction_threshold( const wire_segment_t *a, const wire_segment_t *b )
+{
+  return fmax(calc_connection_threshold(a->x1, a->y1, a->z1, a->x2, a->y2, a->z2),
+              calc_connection_threshold(b->x1, b->y1, b->z1, b->x2, b->y2, b->z2));
+}
+
+/**
+ * segments_near_miss() - report whether two segments' closest ends lie beyond
+ * their junction threshold, inside the near-miss window
+ * @a: one segment
+ * @b: the other segment
+ *
+ * Return: TRUE when conect() leaves the ends unconnected although their gap
+ * lies within NEAR_MISS_JUNCTION_MULTIPLE times the junction threshold
+ */
+static gboolean
+segments_near_miss( const wire_segment_t *a, const wire_segment_t *b )
+{
+  double threshold = segments_junction_threshold( a, b );
+  double gap = calc_closest_end_gap( a, b );
+
+  return( !gap_would_connect(gap, threshold) &&
+      !dl_fgt(gap, NEAR_MISS_JUNCTION_MULTIPLE * threshold) );
 }
 
 /* Check for segment pairs whose closest ends lie beyond the connection threshold, inside the near-miss window */
@@ -1565,51 +1582,28 @@ static gboolean
 verify_near_miss_junctions(void)
 {
   gboolean retval = TRUE;
-  for (int i = 0; i < data.n; i++) {
-    double slen_i = calc_connection_threshold(data.segments[i].x1,
-                                              data.segments[i].y1,
-                                              data.segments[i].z1,
-                                              data.segments[i].x2,
-                                              data.segments[i].y2,
-                                              data.segments[i].z2);
+  deck_element_faults_t *faults = deck_element_faults_new( DECK_ELEMENT_SEGMENT,
+      DECK_WARNING, DECK_PART_POSITION );
 
-    /* Visit each pair once, from its lower segment */
-    for (int j = i + 1; j < data.n; j++) {
-      double slen_j = calc_connection_threshold(data.segments[j].x1,
-                                                data.segments[j].y1,
-                                                data.segments[j].z1,
-                                                data.segments[j].x2,
-                                                data.segments[j].y2,
-                                                data.segments[j].z2);
+  /* List each segment at its card against the first earlier segment whose
+   * end it nearly meets */
+  for (int j = 0; j < data.n; j++) {
+    int i = 0;
 
-      /* Take the larger threshold, since conect() links an end from each segment whose own threshold reaches it */
-      double threshold = fmax(slen_i, slen_j);
-      double gap = calc_closest_end_gap(&data.segments[i], &data.segments[j]);
-      if (gap_would_connect(gap, threshold) || (gap > NEAR_MISS_JUNCTION_MULTIPLE * threshold))
-        continue;
+    while ((i < j) && !segments_near_miss(&data.segments[i], &data.segments[j]))
+      i++;
+    if (i == j)
+      continue;
 
-      static int last_tag = -1;
-      static int msg_count = 0;
-      if (data.segments[i].itag != last_tag) {
-        last_tag = data.segments[i].itag;
-        msg_count = 0;
-      }
-      if (msg_count < 3) {
-        pr_warn("tag=%d/seg=%d: end gap=%.3e to tag=%d/seg=%d lies beyond connection threshold=%.3e but within %gx of it; NEC2 leaves these ends unconnected\n",
-          data.segments[i].itag, i+1, gap, data.segments[j].itag, j+1,
-          threshold, NEAR_MISS_JUNCTION_MULTIPLE);
-        msg_count++;
-      }
-      else if (msg_count == 3) {
-        pr_warn("tag=%d: suppressing additional near-miss junction warnings\n",
-                data.segments[i].itag);
-        msg_count++;
-      }
-      retval = FALSE;
-      segment_geometry_warn( i );
-      segment_geometry_warn( j );
-    }
+    deck_element_pair_fault_add( faults, j, i,
+        _("An end of segment %d lies %.3e m from an end of segment %d, beyond the junction tolerance of %.3e m but within %g times it, so NEC2 leaves these ends unconnected"),
+        j + 1, calc_closest_end_gap(&data.segments[i], &data.segments[j]), i + 1,
+        segments_junction_threshold(&data.segments[i], &data.segments[j]),
+        NEAR_MISS_JUNCTION_MULTIPLE );
+    retval = FALSE;
   }
+
+  deck_element_faults_report( &faults );
   return retval;
 }
 

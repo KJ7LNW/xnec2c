@@ -788,16 +788,10 @@ datagn( void )
           return( FALSE );
         }
 
-        /* Verify segment lengths and check for overlapping segments */
+        /* Verify segment lengths and check for overlapping segments; each
+         * fault lists as a problem row, which logs its own console line */
         if( segment_checks_enabled() )
-        {
-          if( !verify_segments() )
-          {
-            pr_warn("Probable invalid segment geometry (see above)\n");
-          }
-          else
-            pr_info("verify_segments() passed\n");
-        }
+          verify_segments();
 
         if( !conect(itg) ) return( FALSE );
 
