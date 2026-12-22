@@ -97,6 +97,13 @@ static const step_message_t step_messages[STEP_MSG_COUNT] =
       "%s° of 90° for antenna temperature"),
     .digits   = { 4, 4 },
   },
+  [STEP_MSG_GAIN_EXCESS] =
+  {
+    .severity = DECK_WARNING,
+    /* xgettext:c-format */
+    .format   = N_("Average gain above lossless bound: is %s, expected at most %s"),
+    .digits   = { 5, 5 },
+  },
 };
 
 /**

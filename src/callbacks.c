@@ -142,48 +142,6 @@ Check_Noise_Warnings(int fstep)
 
 /*-----------------------------------------------------------------------*/
 
-/**
- * average_gain_check_warnings() - list at the RP card a sweep whose average
- * gain exceeds what a lossless antenna reaches over the card's ranges
- *
- * Names the first such step's gain, frequency and bound, and how many steps
- * holding a computed pattern exceed, so the card lists one row per sweep.
- * Runs on the GTK main thread at each sweep's completion, whose start cleared
- * the run warnings it lists.
- */
-  void
-average_gain_check_warnings( void )
-{
-  if( isFlagClear(ENABLE_RDPAT) )
-    return;
-
-  g_rec_mutex_lock(&freq_data_lock);
-  agt_sweep_excess_t excess = agt_sweep_excess();
-  g_rec_mutex_unlock(&freq_data_lock);
-
-  if( excess.exceeding > 0 )
-  {
-    deck_locus_report( deck_run_problems(),
-        (deck_locus_t){ .kind = DECK_LOCUS_PATTERN }, DECK_WARNING,
-        _("Average gain %.4f at %.3f MHz exceeds %.4f, the most a lossless "
-          "antenna averages over this card's theta and phi ranges, in %d of "
-          "%d frequency steps; check the ranges for directions sampled "
-          "twice, or the geometry for a modeling error"),
-        excess.first.avg_gain, excess.first_mhz,
-        agt_lossless_bound(&excess.first), excess.exceeding,
-        excess.computed );
-  }
-  else
-  {
-    /* Every computed step stays within its bound */
-  }
-
-  deck_problem_ui_refresh();
-
-} /* average_gain_check_warnings() */
-
-/*-----------------------------------------------------------------------*/
-
 
 char *get_nec_filename_stem(char *dst, char *newext, size_t maxlen)
 {

@@ -1371,17 +1371,6 @@ typedef struct
   double solid_angle;
 } agt_result_t;
 
-/* A sweep's steps whose average gain exceeds its lossless bound: how many
- * steps hold a computed pattern, how many of them exceed, and the first
- * exceeding step's frequency in MHz and average gain record */
-typedef struct
-{
-  int computed;
-  int exceeding;
-  double first_mhz;
-  agt_result_t first;
-} agt_sweep_excess_t;
-
 /* Radiation pattern data */
 typedef struct
 {
@@ -1602,7 +1591,6 @@ void on_rdpattern_save_activate(GtkMenuItem *menuitem, gpointer user_data);
 void on_rdpattern_save_as_activate(GtkMenuItem *menuitem, gpointer user_data);
 void on_rdpattern_save_as_gnuplot_activate(GtkMenuItem *menuitem, gpointer user_data);
 void Check_Noise_Warnings(int fstep);
-void average_gain_check_warnings(void);
 void opengl_set_renderer(gboolean enable);
 const struct render_engine_s *render_engine_by_name(const char *name);
 void render_engine_request_apply(void);
@@ -2069,9 +2057,6 @@ void freqplots_marker_show(void);
 double Polarized_Gain(int pol_type, int fstep, int idx);
 double agt_coverage(const agt_result_t *agt);
 double agt_efficiency(const agt_result_t *agt);
-double agt_lossless_bound(const agt_result_t *agt);
-gboolean agt_bound_exceeded(const agt_result_t *agt);
-agt_sweep_excess_t agt_sweep_excess(void);
 void rdpat(void);
 /* rc_config.c */
 gboolean Create_Default_Config(void);

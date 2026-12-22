@@ -229,6 +229,13 @@ freq_step_diag_raise(const step_diag_t *diag)
       (int)diag->msg);
 }
 
+/* Stub for the step record's error test; the tests compute no step */
+gboolean
+step_diags_failed(const freq_step_diags_t *_diags)
+{
+  return FALSE;
+}
+
 /* Stub for Notice function */
 int
 Notice(GtkButtonsType buttons, const char *title, const char *msg_fmt, ...)
