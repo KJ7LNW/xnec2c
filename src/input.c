@@ -1169,7 +1169,7 @@ datagn( void )
         if( deck_check_card( deck_load_problems(), card, &fields ) == DECK_CARD_SKIP ) continue;
         ns  = fields.iv[1];
         zw1 = fields.fv[2];
-        if( !arc(itg, ns, xw1, yw1, zw1, xw2) ) return( FALSE );
+        arc(itg, ns, xw1, yw1, zw1, xw2);
         continue;
 
       case SC: /* "sc" card */

@@ -120,12 +120,22 @@ calc_closest_end_gap(const wire_segment_t *seg_a, const wire_segment_t *seg_b)
 
 /*-------------------------------------------------------------------*/
 
-/* arc generates segment geometry data for an arc of ns segments */
-  gboolean
+/**
+ * arc() - generate segment geometry data for an arc of ns segments, centered on
+ * the origin in the XZ plane
+ * @itg: tag of each segment
+ * @ns: number of segments, at least 1
+ * @rada: radius of the arc in meters
+ * @ang1: angle of the arc's first end in degrees
+ * @ang2: angle of the arc's last end in degrees
+ * @rad: radius of the wire in meters
+ */
+  void
 arc( int itg, int ns, double rada,
     double ang1, double ang2, double rad )
 {
-  int ist;
+  int ist, i;
+  double ang, dang, xs1, xs2, zs1, zs2;
 
   ist= data.n;
   data.n += ns;
@@ -133,51 +143,31 @@ arc( int itg, int ns, double rada,
   data.mp= data.m;
   data.ipsym=0;
 
-  if( ns < 1)
+  mem_array_realloc(&data.segments, (data.n + data.m));
+
+  ang= ang1* TORAD;
+  dang=( ang2- ang1)* TORAD/ ns;
+  xs1= rada* cos( ang);
+  zs1= rada* sin( ang);
+
+  for( i = ist; i < data.n; i++ )
   {
-    deck_report( DECK_ERROR, DECK_FIELD_NONE, _("Number of segments < 1") );
-    return( FALSE );
-  }
+    ang += dang;
+    xs2= rada* cos( ang);
+    zs2= rada* sin( ang);
+    data.segments[i].x1 = xs1;
 
-  if( !dl_fgt(fabs(ang2 - ang1), ARC_SPAN_MAX_DEG) )
-  {
-    int i;
-    double ang, dang, xs1, xs2, zs1, zs2;
-    mem_array_realloc(&data.segments, (data.n + data.m));
+    data.segments[i].y1=0.0;
+    data.segments[i].z1 = zs1;
+    data.segments[i].x2 = xs2;
+    data.segments[i].y2=0.0;
+    data.segments[i].z2 = zs2;
+    xs1= xs2;
+    zs1= zs2;
+    data.segments[i].bi = rad;
+    data.segments[i].itag = itg;
 
-    ang= ang1* TORAD;
-    dang=( ang2- ang1)* TORAD/ ns;
-    xs1= rada* cos( ang);
-    zs1= rada* sin( ang);
-
-    for( i = ist; i < data.n; i++ )
-    {
-      ang += dang;
-      xs2= rada* cos( ang);
-      zs2= rada* sin( ang);
-      data.segments[i].x1 = xs1;
-
-      data.segments[i].y1=0.0;
-      data.segments[i].z1 = zs1;
-      data.segments[i].x2 = xs2;
-      data.segments[i].y2=0.0;
-      data.segments[i].z2 = zs2;
-      xs1= xs2;
-      zs1= zs2;
-      data.segments[i].bi = rad;
-      data.segments[i].itag = itg;
-
-    } /* for( i = ist; i < data.n; i++ ) */
-
-  } /* if( !dl_fgt(fabs(ang2 - ang1), ARC_SPAN_MAX_DEG) ) */
-  else
-  {
-    deck_report( DECK_ERROR, DECK_FIELD_NONE,
-        _("Arc angle exceeds 360 degrees") );
-    return( FALSE );
-  }
-
-  return( TRUE );
+  } /* for( i = ist; i < data.n; i++ ) */
 }
 
 /*-----------------------------------------------------------------------*/

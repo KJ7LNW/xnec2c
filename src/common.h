@@ -1948,7 +1948,7 @@ void Remove_Row(GtkListStore *store, GtkTreeIter *iter);
 void card_row_forget(GtkTreeIter *iter);
 void card_row_select(GtkTreeView *view, GtkTreeIter *iter);
 /* geometry.c */
-gboolean arc(int itg, int ns, double rada, double ang1, double ang2, double rad);
+void arc(int itg, int ns, double rada, double ang1, double ang2, double rad);
 gboolean conect(int ignd);
 void helix(double tsp, double hl, double a1, double b1, double a2, double b2, double rad, int ns, int itg);
 int isegno(int itagi, int mx);
