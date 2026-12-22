@@ -781,6 +781,53 @@ segment_of_tag( int tag, int nth )
 
 /*-----------------------------------------------------------------------*/
 
+/**
+ * segment_tag_count() - count the segments carrying a tag
+ * @tag: tag number the segments carry
+ *
+ * Return: the number of segments carrying @tag
+ */
+  int
+segment_tag_count( int tag )
+{
+  int count = 0;
+
+  for( int idx = 0; idx < data.n; idx++ )
+    count += (data.segments[idx].itag == tag) ? 1 : 0;
+
+  return( count );
+}
+
+/*-----------------------------------------------------------------------*/
+
+/**
+ * segment_tag_range() - find the lowest and highest tag the segments carry
+ *
+ * A zero tag leaves its segment untagged, so it enters neither end.
+ *
+ * Return: the two tags, both 0 when no segment carries one
+ */
+  segment_tag_range_t
+segment_tag_range( void )
+{
+  segment_tag_range_t range = { .lowest = 0, .highest = 0 };
+
+  for( int idx = 0; idx < data.n; idx++ )
+  {
+    int tag = data.segments[idx].itag;
+
+    if( tag == 0 ) continue;
+
+    /* The first tagged segment starts both ends */
+    range.lowest  = (range.lowest == 0) ? tag : MIN( range.lowest, tag );
+    range.highest = (range.highest == 0) ? tag : MAX( range.highest, tag );
+  }
+
+  return( range );
+}
+
+/*-----------------------------------------------------------------------*/
+
 /* isegno returns the segment number of the mth segment having the */
 /* tag number itagi.  if itagi=0 segment number m is returned. */
   int

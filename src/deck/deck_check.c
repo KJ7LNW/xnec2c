@@ -135,23 +135,21 @@ Tag_Seg_Error( deck_problems_t *list, deck_card_t at, deck_card_fields_t *card )
   if( tag < 0 )
   {
     deck_problem_add( list, at, DECK_ERROR, DECK_FIELD_I1,
-        _("Geometry data error\n"
-          "Tag number is negative") );
+        _("Tag number (ITG) negative: is %d, must be at least 0"), tag );
     verdict = DECK_CARD_SKIP;
   }
 
   if( segs <= 0 )
   {
     deck_problem_add( list, at, DECK_WARNING, DECK_FIELD_I2,
-        _("Geometry data error\n"
-          "Number of segments is less than 1") );
+        _("Segment count (NS) too small: is %d, must be at least 1"), segs );
     card->iv[1] = 1;
   }
 
   if( segs > SEGMENT_COUNT_LARGE )
     deck_problem_add( list, at, DECK_WARNING, DECK_FIELD_I2,
-        _("Segment count %d is above %d; a structure matrix this large needs "
-          "terabytes of memory, so reduce the segment count"),
+        _("Segment count (NS) too large: is %d, expected at most %d, as its "
+          "matrix needs terabytes"),
         segs, SEGMENT_COUNT_LARGE );
   else
   {
@@ -182,7 +180,8 @@ check_arc( deck_problems_t *list, deck_card_t at, deck_card_fields_t *card )
   if( dl_fgt(fabs(span), ARC_SPAN_MAX_DEG) )
   {
     deck_problem_add( list, at, DECK_WARNING, DECK_FIELD_F3,
-        _("Arc angle exceeds 360 degrees") );
+        _("Arc span too large: is %g°, must be at most %g°"),
+        fabs(span), ARC_SPAN_MAX_DEG );
     card->fv[2] = card->fv[1] + copysign( ARC_SPAN_MAX_DEG, span );
   }
 
@@ -207,16 +206,22 @@ check_taper_radii( deck_problems_t *list, deck_card_t at, deck_card_fields_t *ca
   if( (card->fv[1] == 0.0) || (card->fv[2] == 0.0) )
   {
     deck_field_t field;
+    const char *text;
 
     /* Name the first radius that is zero; past the guard, a nonzero first
      * radius leaves the last one zero */
     if( card->fv[1] == 0.0 )
+    {
       field = DECK_FIELD_F2;
+      text  = _("First taper radius (RAD1) missing: is 0, must be above 0");
+    }
     else
+    {
       field = DECK_FIELD_F3;
+      text  = _("Last taper radius (RAD2) missing: is 0, must be above 0");
+    }
 
-    deck_problem_add( list, at, DECK_ERROR, field,
-        _("Geometry GC data card error") );
+    deck_problem_add( list, at, DECK_ERROR, field, "%s", text );
     verdict = DECK_CARD_SKIP;
   }
   else
@@ -240,8 +245,7 @@ check_taper_radii( deck_problems_t *list, deck_card_t at, deck_card_fields_t *ca
 check_ngf_card( deck_problems_t *list, deck_card_t at, deck_card_fields_t *_card )
 {
   deck_problem_add( list, at, DECK_WARNING, DECK_FIELD_NONE,
-      _("\"GF\" card (NGF solution)\n"
-        "is not supported") );
+      _("GF card unsupported: xnec2c computes no NGF solution, remove the card") );
   return( DECK_CARD_SKIP );
 }
 
@@ -269,7 +273,8 @@ check_move( deck_problems_t *list, deck_card_t at, deck_card_fields_t *card )
   {
     /* The card starts its move at a tag no segment carries */
     deck_problem_add( list, at, DECK_ERROR, DECK_FIELD_F7,
-        _("Move GM data card error") );
+        _("First tag moved (ITS) not found: is %d, and no card above this one "
+          "creates it"), its );
     verdict = DECK_CARD_SKIP;
   }
   else
@@ -345,32 +350,14 @@ deck_fr_stepping( const deck_card_fields_t *card )
 /*-----------------------------------------------------------------------*/
 
 /**
- * frequency_range_report() - list an FR card whose range ends at or below its
- * start
- * @list: problem list taking the problem
- * @at: the card listed
- * @severity: DECK_WARNING for a range its check swapped, DECK_ERROR for a range
- *            the load skips
- *
- * The problem names F2, which states the range's end or the step reaching it.
- */
-  static void
-frequency_range_report( deck_problems_t *list, deck_card_t at, deck_severity_t severity )
-{
-  deck_problem_add( list, at, severity, DECK_FIELD_F2,
-      _("Max frequency <= Min frequency in FR card\n"
-        "Please check FR card data and correct") );
-}
-
-/*-----------------------------------------------------------------------*/
-
-/**
  * check_frequency_range() - check that an FR card's range ends above its start
  * @list: problem list taking the failure
  * @at: the card checked
  * @card: the card's fields, I1 its stepping form, F1 its first frequency and,
  *        for the range forms 2 and 3, F2 its last; a range given high to low is
  *        swapped in place to run from its low end
+ *
+ * Each problem names F2, which states the range's end or the step reaching it.
  *
  * Return: DECK_CARD_SKIP when a card sweeping more than one frequency, its
  * range swapped, still ends at or below its first frequency, else
@@ -387,15 +374,20 @@ check_frequency_range( deck_problems_t *list, deck_card_t at, deck_card_fields_t
   {
     double first = card->fv[0];
 
+    deck_problem_add( list, at, DECK_WARNING, DECK_FIELD_F2,
+        _("Frequency range reversed: is %g to %g MHz, expected lowest first, "
+          "so xnec2c swaps them"), first, card->fv[1] );
+
     /* Sweep a range given high to low from its low end */
     card->fv[0] = card->fv[1];
     card->fv[1] = first;
-    frequency_range_report( list, at, DECK_WARNING );
     verdict = DECK_CARD_ACCEPT;
   }
   else if( (stepping.freq_steps > 1) && (stepping.max_freq <= card->fv[0]) )
   {
-    frequency_range_report( list, at, DECK_ERROR );
+    deck_problem_add( list, at, DECK_ERROR, DECK_FIELD_F2,
+        _("Last frequency too low: is %g MHz, must be above the first "
+          "frequency, %g MHz"), stepping.max_freq, card->fv[0] );
     verdict = DECK_CARD_SKIP;
   }
   else
@@ -424,8 +416,8 @@ check_ground_radials( deck_problems_t *list, deck_card_t at, deck_card_fields_t 
   if( (card->iv[1] > 0) && (card->iv[0] == 2) )
   {
     deck_problem_add( list, at, DECK_ERROR, DECK_FIELD_I2,
-        _("radial wire g.s. approximation\n"
-          "may not be used with Sommerfeld ground option") );
+        _("Radial wire count (NRADL) too large: is %d, must be 0 over "
+          "Sommerfeld ground (IPERF 2)"), card->iv[1] );
     verdict = DECK_CARD_SKIP;
   }
   else
@@ -454,8 +446,8 @@ check_load_tag_steps( deck_problems_t *list, deck_card_t at, deck_card_fields_t 
     int first = card->iv[2];
 
     deck_problem_add( list, at, DECK_WARNING, DECK_FIELD_I4,
-        _("First segment %d is greater than last segment %d; xnec2c swaps "
-          "the two and loads the range between them"),
+        _("Segment range reversed: is %d to %d, expected lowest first, so "
+          "xnec2c swaps them"),
         first, card->iv[3] );
     card->iv[2] = card->iv[3];
     card->iv[3] = first;
@@ -483,7 +475,8 @@ check_load_type( deck_problems_t *list, deck_card_t at, const deck_card_fields_t
   if( (card->iv[0] < -1) || (card->iv[0] > 5) )
   {
     deck_problem_add( list, at, DECK_ERROR, DECK_FIELD_I1,
-        _("Improper load type chose") );
+        _("Load type (LDTYP) unknown: is %d, must be from -1 to 5"),
+        card->iv[0] );
     verdict = DECK_CARD_SKIP;
   }
   else
@@ -533,8 +526,8 @@ check_line_impedance( deck_problems_t *list, deck_card_t at, deck_card_fields_t 
   if( card->fv[0] == 0.0 )
   {
     deck_problem_add( list, at, DECK_ERROR, DECK_FIELD_F1,
-        _("Transmission Line impedance = 0\n"
-          "is not valid. Please correct NT or TL card") );
+        _("Line impedance (ZC) missing: is 0 Ω, must be nonzero, negative for "
+          "a crossed line") );
     verdict = DECK_CARD_SKIP;
   }
   else
@@ -552,19 +545,19 @@ check_line_impedance( deck_problems_t *list, deck_card_t at, deck_card_fields_t 
  * @at: the card checked
  * @card: the card's fields
  * @field: DECK_FIELD_I2, the theta angle count, or DECK_FIELD_I3, the phi count
- * @text: translated information naming the count
+ * @fmt: translated information format naming the count and taking its value
  */
   static void
 pattern_count_default( deck_problems_t *list, deck_card_t at,
-    deck_card_fields_t *card, deck_field_t field, const char *text )
+    deck_card_fields_t *card, deck_field_t field, const char *fmt )
 {
   int *count = &card->iv[field - DECK_FIELD_I1];
 
   /* A count of one angle or more computes as given */
   if( *count >= 1 ) return;
 
+  deck_problem_add( list, at, DECK_INFO, field, fmt, *count );
   *count = 1;
-  deck_problem_add( list, at, DECK_INFO, field, "%s", text );
 }
 
 /*-----------------------------------------------------------------------*/
@@ -589,16 +582,20 @@ check_pattern_request( deck_problems_t *list, deck_card_t at, deck_card_fields_t
   if( card->iv[0] == 1 )
   {
     deck_problem_add( list, at, DECK_WARNING, DECK_FIELD_I1,
-        _("Surface wave option (I1=1)\n"
-          "of RP command not implemented") );
+        _("Surface wave mode (I1) unsupported: is 1, expected 0 or 2 to 6, so "
+          "xnec2c skips this card") );
     verdict = DECK_CARD_SKIP;
   }
   else
   {
     pattern_count_default( list, at, card, DECK_FIELD_I2,
-        _("NTH below 1; computing one theta angle") );
+        /* xgettext:c-format */
+        _("Theta angle count (NTH) too small: is %d, expected at least 1, "
+          "computing 1") );
     pattern_count_default( list, at, card, DECK_FIELD_I3,
-        _("NPH below 1; computing one phi angle") );
+        /* xgettext:c-format */
+        _("Phi angle count (NPH) too small: is %d, expected at least 1, "
+          "computing 1") );
     verdict = DECK_CARD_ACCEPT;
   }
 
@@ -731,6 +728,32 @@ tag_ref_missing_field( const deck_tag_ref_t *ref, const deck_card_fields_t *card
 /*-----------------------------------------------------------------------*/
 
 /**
+ * tag_missing_report() - list a tag reference naming a tag no segment carries
+ * @list: problem list taking the problem
+ * @at: the card holding the reference
+ * @field: the card's field naming the tag
+ * @tag: the tag the field names
+ */
+  static void
+tag_missing_report( deck_problems_t *list, deck_card_t at, deck_field_t field, int tag )
+{
+  segment_tag_range_t carried = segment_tag_range();
+
+  if( carried.lowest != 0 )
+    deck_problem_add( list, at, DECK_ERROR, field,
+        _("Tag %d not found: lowest geometry tag is %d, highest is %d"),
+        tag, carried.lowest, carried.highest );
+  else
+  {
+    /* The structure holds untagged segments, patches or nothing */
+    deck_problem_add( list, at, DECK_ERROR, field,
+        _("Tag %d not found: the geometry holds no tagged segment"), tag );
+  }
+}
+
+/*-----------------------------------------------------------------------*/
+
+/**
  * tag_ref_check() - check one tag reference a card holds
  * @list: problem list taking a failure
  * @at: the card checked
@@ -768,8 +791,8 @@ tag_ref_check( deck_problems_t *list, deck_card_t at, const deck_tag_ref_t *ref,
   {
     /* The reference's position lies below every position its card names */
     deck_problem_add( list, at, DECK_ERROR, ref->segment,
-        _("Parameter specifying segment\n"
-          "position in a group of equal tags is zero") );
+        _("Segment position too small: is %d, must be at least %d"),
+        segment, ref->position_min );
     verdict = DECK_CARD_SKIP;
   }
   else if( missing == DECK_FIELD_NONE )
@@ -777,14 +800,19 @@ tag_ref_check( deck_problems_t *list, deck_card_t at, const deck_tag_ref_t *ref,
     /* The reference names segments its tag carries, or none by tag */
     verdict = DECK_CARD_ACCEPT;
   }
+  else if( missing == ref->tag )
+  {
+    /* No segment carries the reference's tag */
+    tag_missing_report( list, at, missing, tag );
+    verdict = DECK_CARD_SKIP;
+  }
   else
   {
-    /* The reference names a segment no wire carries */
+    /* The reference names a position past its tag's segments */
     deck_problem_add( list, at, DECK_ERROR, missing,
-        _("Segment tag number error: No segment found with tag %d.\n"
-          "You are referencing an unknown tag or segment in a control card.\n"
-          "Valid tags in your geometry are those assigned to GW/GA/GH/SP cards."),
-        tag );
+        _("Segment position too large: is %d, must be at most %d, the segment "
+          "count of tag %d"),
+        card_int_field( card, missing ), segment_tag_count( tag ), tag );
     verdict = DECK_CARD_SKIP;
   }
 
