@@ -34,6 +34,82 @@ deck_card_same( deck_card_t a, deck_card_t b )
 }
 
 /**
+ * deck_spans_join() - report whether two spans form one
+ * @a: span
+ * @b: span
+ *
+ * Return: TRUE when @a and @b overlap or no place stands between them
+ */
+gboolean
+deck_spans_join( const deck_span_t *a, const deck_span_t *b )
+{
+  return( (b->first <= a->last + 1) && (a->first <= b->last + 1) );
+}
+
+/**
+ * deck_span_widen() - extend a span over another it joins
+ * @span: span extended
+ * @other: span joining it
+ */
+void
+deck_span_widen( deck_span_t *span, const deck_span_t *other )
+{
+  span->first = MIN( span->first, other->first );
+  span->last = MAX( span->last, other->last );
+}
+
+/**
+ * deck_value_ranges_init() - start each value's range at one place's values
+ * @ranges: ranges set, one per value
+ * @values: the place's values, in order
+ * @digits: significant digits each value shows, ended by 0
+ */
+void
+deck_value_ranges_init( deck_value_range_t *ranges, const double *values,
+    const int *digits )
+{
+  for( int idx = 0; digits[idx] > 0; idx++ )
+    ranges[idx] = (deck_value_range_t){ .low = values[idx], .high = values[idx] };
+}
+
+/**
+ * deck_value_ranges_widen() - extend each value's range over another's
+ * @ranges: ranges extended, one per value
+ * @others: ranges of the same values
+ * @digits: significant digits each value shows, ended by 0
+ */
+void
+deck_value_ranges_widen( deck_value_range_t *ranges,
+    const deck_value_range_t *others, const int *digits )
+{
+  for( int idx = 0; digits[idx] > 0; idx++ )
+  {
+    ranges[idx].low = fmin( ranges[idx].low, others[idx].low );
+    ranges[idx].high = fmax( ranges[idx].high, others[idx].high );
+  }
+}
+
+/**
+ * deck_value_range_text() - show a value's lowest and highest
+ * @range: the value's range
+ * @digits: significant digits each end shows
+ *
+ * Return: both ends, or one when they read the same; released with g_free()
+ */
+gchar *
+deck_value_range_text( const deck_value_range_t *range, int digits )
+{
+  gchar *low = g_strdup_printf( "%.*g", digits, range->low );
+  gchar *high = g_strdup_printf( "%.*g", digits, range->high );
+  gchar *text = (strcmp(low, high) == 0) ? g_strdup( low ) :
+    g_strdup_printf( "%s–%s", low, high );
+
+  g_free( low );
+  g_free( high );
+  return( text );
+}
+
+/**
  * deck_problem_equal() - report whether two problems say the same thing
  * @a: problem
  * @b: problem
@@ -217,6 +293,95 @@ deck_problem_log( deck_severity_t severity, const char *line )
 }
 
 /**
+ * deck_problem_print() - print a listed problem's console line
+ * @problem: listed problem
+ */
+void
+deck_problem_print( const deck_problem_t *problem )
+{
+  gchar *line = deck_problem_line( problem->card, problem->text );
+
+  deck_problem_log( problem->severity, line );
+  g_free( line );
+}
+
+/**
+ * deck_problem_release() - release what a listed problem owns
+ * @elem: listed problem, as mem_array_resize() passes an element it drops
+ */
+static void
+deck_problem_release( void *elem )
+{
+  deck_problem_t *problem = elem;
+
+  mem_free( &problem->text );
+  mem_free( &problem->steps );
+}
+
+/**
+ * deck_problem_insert() - list a problem at a row of its list
+ * @list: problem list receiving the problem
+ * @row: 0-based row the problem takes, up to the list's count
+ * @problem: the problem's severity, card, field and target, its text and steps
+ * unset
+ *
+ * Return: the listed problem, whose text the caller sets; valid until the list
+ * next changes
+ */
+deck_problem_t *
+deck_problem_insert( deck_problems_t *list, int row,
+    const deck_problem_t *problem )
+{
+  int count = mem_array_count( list->items );
+
+  mem_array_realloc( &list->items, count + 1 );
+  memmove( &list->items[row + 1], &list->items[row],
+      (size_t)(count - row) * sizeof(*list->items) );
+  list->items[row] = *problem;
+
+  return( &list->items[row] );
+}
+
+/**
+ * deck_problem_remove() - drop one problem from its list
+ * @list: problem list
+ * @row: 0-based row of the problem
+ */
+void
+deck_problem_remove( deck_problems_t *list, int row )
+{
+  int count = mem_array_count( list->items );
+  deck_problem_t dropped = list->items[row];
+
+  /* Move the problem last, where the shrink releases it */
+  memmove( &list->items[row], &list->items[row + 1],
+      (size_t)(count - row - 1) * sizeof(*list->items) );
+  list->items[count - 1] = dropped;
+  mem_array_resize( &list->items, count - 1, deck_problem_release );
+}
+
+/**
+ * deck_problem_text_set() - replace a listed problem's text
+ * @problem: listed problem
+ * @fmt: printf-style message format, translated by the caller
+ * @...: arguments matching @fmt
+ */
+void
+deck_problem_text_set( deck_problem_t *problem, const char *fmt, ... )
+{
+  va_list args;
+  gchar *text;
+
+  va_start( args, fmt );
+  text = deck_message_vformat( fmt, args );
+  va_end( args );
+
+  mem_free( &problem->text );
+  problem->text = mem_strdup( text );
+  g_free( text );
+}
+
+/**
  * deck_problem_vrecord() - record a problem once and log it
  * @list: problem list receiving the problem
  * @found: the problem's severity, card, field and target, its text unset
@@ -231,8 +396,7 @@ deck_problem_vrecord( deck_problems_t *list, const deck_problem_t *found,
 {
   gchar *text = deck_message_vformat( fmt, args );
   deck_problem_t problem = *found;
-  gchar *line;
-  int count;
+  deck_problem_t *listed;
 
   problem.text = text;
 
@@ -244,14 +408,9 @@ deck_problem_vrecord( deck_problems_t *list, const deck_problem_t *found,
     return;
   }
 
-  count = mem_array_count( list->items );
-  mem_array_realloc( &list->items, count + 1 );
-  list->items[count] = problem;
-  list->items[count].text = mem_strdup( text );
-
-  line = deck_problem_line( problem.card, text );
-  deck_problem_log( problem.severity, line );
-  g_free( line );
+  listed = deck_problem_insert( list, mem_array_count(list->items), found );
+  listed->text = mem_strdup( text );
+  deck_problem_print( listed );
   g_free( text );
 }
 
@@ -288,7 +447,7 @@ deck_problems_clear( deck_problems_t *list )
   int idx;
 
   for( idx = 0; idx < mem_array_count(list->items); idx++ )
-    mem_free( &list->items[idx].text );
+    deck_problem_release( &list->items[idx] );
 
   mem_array_free( &list->items );
 }

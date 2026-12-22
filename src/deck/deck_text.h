@@ -32,6 +32,14 @@ typedef struct
 /* Range of segments one check lists as one problem */
 typedef struct deck_segment_fault deck_segment_fault_t;
 
+/* Card and field a structure location resolves to */
+typedef struct
+{
+  deck_card_t  card;
+  deck_field_t field;
+} deck_address_t;
+
+deck_address_t deck_locus_resolve( deck_locus_t locus );
 gboolean deck_text_open( char *path );
 deck_card_t deck_card_current( void );
 gboolean deck_card_unread( void );

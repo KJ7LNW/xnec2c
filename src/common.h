@@ -2156,6 +2156,7 @@ void New_Frequency(void);
 gboolean freq_step_computing(void);
 gboolean freq_loop_driving(void);
 void freq_step_diag_raise(const step_diag_t *diag);
+int freq_step_card(int fstep);
 
 gboolean Frequency_Loop(gpointer udata);
 void batch_finish_no_steps(void);

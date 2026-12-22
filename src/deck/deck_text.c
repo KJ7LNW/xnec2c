@@ -63,29 +63,15 @@ typedef struct
   const char     *mnemonic;
 } deck_locus_kind_row_t;
 
-/* Card and field a structure location resolves to */
-typedef struct
-{
-  deck_card_t  card;
-  deck_field_t field;
-} deck_address_t;
-
-/* Contiguous segments of one tag that one card creates, first and last by
- * position within the tag, from 1 */
+/* Contiguous segments of one tag that one card creates */
 typedef struct
 {
   deck_card_t card;
   int         tag;
-  int         first;
-  int         last;
-} deck_segment_span_t;
 
-/* Lowest and highest of one value over the segments a problem covers */
-typedef struct
-{
-  double low;
-  double high;
-} deck_value_range_t;
+  /* Positions within the tag, from 1 */
+  deck_span_t positions;
+} deck_segment_span_t;
 
 /* Range of segments one check lists as one problem */
 struct deck_segment_fault
@@ -820,7 +806,7 @@ element_part_field( const char *mnemonic, deck_element_part_t part )
  * holding its part, DECK_FIELD_NONE for a part no field of the card holds; a
  * card of section DECK_SECTION_NONE when the card table holds no such card
  */
-static deck_address_t
+deck_address_t
 deck_locus_resolve( deck_locus_t locus )
 {
   deck_address_t address = { .card.section = DECK_SECTION_NONE,
@@ -885,7 +871,8 @@ deck_segment_span( int index )
   return( (deck_segment_span_t){
       .card = deck_locus_resolve( (deck_locus_t){
         .kind = DECK_LOCUS_SEGMENT, .index = index } ).card,
-      .tag = data.segments[index].itag, .first = position, .last = position } );
+      .tag = data.segments[index].itag,
+      .positions = { .first = position, .last = position } } );
 }
 
 /**
@@ -900,19 +887,7 @@ static gboolean
 deck_segment_spans_join( const deck_segment_span_t *a, const deck_segment_span_t *b )
 {
   return( deck_card_same(a->card, b->card) && (a->tag == b->tag) &&
-      (b->first <= a->last + 1) && (a->first <= b->last + 1) );
-}
-
-/**
- * deck_segment_span_widen() - extend a span over another it joins
- * @span: span extended
- * @other: span joining it
- */
-static void
-deck_segment_span_widen( deck_segment_span_t *span, const deck_segment_span_t *other )
-{
-  span->first = MIN( span->first, other->first );
-  span->last = MAX( span->last, other->last );
+      deck_spans_join(&a->positions, &b->positions) );
 }
 
 /**
@@ -939,16 +914,9 @@ deck_segment_faults_join( const deck_segment_fault_t *a, const deck_segment_faul
 static void
 deck_segment_fault_widen( deck_segment_fault_t *fault, const deck_segment_fault_t *other )
 {
-  deck_segment_span_widen( &fault->span, &other->span );
-  deck_segment_span_widen( &fault->partner, &other->partner );
-
-  for( int idx = 0; fault->check->digits[idx] > 0; idx++ )
-  {
-    deck_value_range_t *value = &fault->values[idx];
-
-    value->low = fmin( value->low, other->values[idx].low );
-    value->high = fmax( value->high, other->values[idx].high );
-  }
+  deck_span_widen( &fault->span.positions, &other->span.positions );
+  deck_span_widen( &fault->partner.positions, &other->partner.positions );
+  deck_value_ranges_widen( fault->values, other->values, fault->check->digits );
 }
 
 /**
@@ -966,9 +934,7 @@ deck_segment_fault_init( const deck_segment_check_t *check, int index,
   deck_segment_fault_t fault = { .check = check, .index = index,
     .span = deck_segment_span( index ) };
 
-  for( int idx = 0; check->digits[idx] > 0; idx++ )
-    fault.values[idx] = (deck_value_range_t){
-      .low = values[idx], .high = values[idx] };
+  deck_value_ranges_init( fault.values, values, check->digits );
 
   return( fault );
 }
@@ -1060,7 +1026,7 @@ deck_segment_fault_compare( const void *a, const void *b )
     (left->check > right->check) - (left->check < right->check),
     left->span.card.number - right->span.card.number,
     (left->span.tag > right->span.tag) - (left->span.tag < right->span.tag),
-    left->span.first - right->span.first,
+    left->span.positions.first - right->span.positions.first,
   };
   size_t idx = 0;
 
@@ -1079,15 +1045,16 @@ deck_segment_fault_compare( const void *a, const void *b )
 static gchar *
 deck_segment_span_text( const deck_segment_span_t *span )
 {
+  const deck_span_t *positions = &span->positions;
   gchar *text;
 
-  if( span->first == span->last )
-    text = g_strdup_printf( _("tag %d segment %d"), span->tag, span->first );
+  if( positions->first == positions->last )
+    text = g_strdup_printf( _("tag %d segment %d"), span->tag, positions->first );
   else
   {
     /* Name a range by both its ends */
     text = g_strdup_printf( _("tag %d segments %d–%d"), span->tag,
-        span->first, span->last );
+        positions->first, positions->last );
   }
 
   return( text );
@@ -1106,8 +1073,8 @@ deck_segment_subject_text( const deck_segment_span_t *span )
   gchar *segments = deck_segment_span_text( span );
   gchar *text;
 
-  if( (span->first == 1) && (span->last > 1) &&
-      (span->last == segment_tag_count(span->tag)) )
+  if( (span->positions.first == 1) && (span->positions.last > 1) &&
+      (span->positions.last == segment_tag_count(span->tag)) )
     text = g_strdup_printf( _("%s (all)"), segments );
   else
   {
@@ -1133,7 +1100,7 @@ deck_segment_partner_text( const deck_segment_span_t *partner )
   gchar *segments, *text;
 
   /* A segment's position within its tag starts from 1 */
-  if( partner->first == 0 ) return( NULL );
+  if( partner->positions.first == 0 ) return( NULL );
 
   segments = deck_segment_span_text( partner );
   if( deck_card_has_line(partner->card) )
@@ -1153,26 +1120,6 @@ deck_segment_partner_text( const deck_segment_span_t *partner )
 }
 
 /**
- * deck_value_range_text() - show a value's lowest and highest
- * @range: the value's range
- * @digits: significant digits each end shows
- *
- * Return: both ends, or one when they read the same; released with g_free()
- */
-static gchar *
-deck_value_range_text( const deck_value_range_t *range, int digits )
-{
-  gchar *low = g_strdup_printf( "%.*g", digits, range->low );
-  gchar *high = g_strdup_printf( "%.*g", digits, range->high );
-  gchar *text = (strcmp(low, high) == 0) ? g_strdup( low ) :
-    g_strdup_printf( "%s–%s", low, high );
-
-  g_free( low );
-  g_free( high );
-  return( text );
-}
-
-/**
  * deck_segment_fault_text() - compose the problem text of a range
  * @fault: range of faulty segments
  *
@@ -1182,7 +1129,8 @@ static gchar *
 deck_segment_fault_text( const deck_segment_fault_t *fault )
 {
   const deck_segment_check_t *check = fault->check;
-  gboolean single = (fault->span.first == fault->span.last) ||
+  gboolean single =
+    (fault->span.positions.first == fault->span.positions.last) ||
     (check->range == NULL);
 
   /* Strings the check's text takes: the segments, their partners when the check

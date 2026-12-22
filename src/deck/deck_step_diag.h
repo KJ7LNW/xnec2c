@@ -22,7 +22,10 @@
  *   structure holds
  * STEP_MSG_INTERNAL - none
  * STEP_MSG_UNLISTED - diagnostics the step's record had no slot for, which
- *   the record's reader raises and no computation does */
+ *   the record's reader raises and no computation does
+ * STEP_MSG_BEAM_OFF_AXIS - theta of the peak gain and its largest expected
+ *   offset from 90, both in degrees, which the antenna temperature check
+ *   raises from a computed pattern and no computation does */
 typedef enum
 {
   STEP_MSG_JOINT_ONE_WAY,
@@ -31,6 +34,7 @@ typedef enum
   STEP_MSG_LOAD_UNMATCHED,
   STEP_MSG_INTERNAL,
   STEP_MSG_UNLISTED,
+  STEP_MSG_BEAM_OFF_AXIS,
   STEP_MSG_COUNT
 } step_msg_t;
 
@@ -61,8 +65,11 @@ typedef struct
 void step_diags_add( freq_step_diags_t *diags, const step_diag_t *diag );
 gboolean step_diags_failed( const freq_step_diags_t *diags );
 gboolean step_diags_empty( const freq_step_diags_t *diags );
-void step_diags_report( deck_problems_t *list, const freq_step_diags_t *diags,
+void step_diag_report( deck_problems_t *list, const step_diag_t *diag, int fstep,
     double freq_mhz );
+void step_diags_report( deck_problems_t *list, const freq_step_diags_t *diags,
+    int fstep, double freq_mhz );
+void step_ranges_print( deck_problems_t *list );
 void step_diags_log( const freq_step_diags_t *diags, double freq_mhz );
 
 #endif

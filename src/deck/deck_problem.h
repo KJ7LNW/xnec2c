@@ -111,7 +111,25 @@ typedef struct
   char mnemonic[3];
 } deck_card_t;
 
-/* One problem a deck load found */
+/* Contiguous places a problem covers, both ends included: a tag's segments by
+ * position, or a sweep's frequency steps by index */
+typedef struct
+{
+  int first;
+  int last;
+} deck_span_t;
+
+/* Lowest and highest of one value over the places a problem covers */
+typedef struct
+{
+  double low;
+  double high;
+} deck_value_range_t;
+
+/* Frequency steps a run problem covers, which deck_step_diag.c alone reads */
+typedef struct deck_step_range deck_step_range_t;
+
+/* One problem a deck load or a sweep found */
 typedef struct
 {
   deck_severity_t severity;
@@ -127,9 +145,14 @@ typedef struct
 
   /* Translated one-line message; a managed string */
   char *text;
+
+  /* Sweep steps the row covers, a managed object; NULL for a problem no range
+   * of sweep steps holds */
+  deck_step_range_t *steps;
 } deck_problem_t;
 
-/* Problems one load found, in the order found */
+/* Problems one load or its sweeps found, in the order found, except that the
+ * rows of one run problem stand in step order */
 typedef struct
 {
   /* Managed array; its header holds the count */
@@ -163,7 +186,20 @@ void deck_problems_clear( deck_problems_t *list );
 int deck_problems_count( const deck_problems_t *list, deck_severity_t severity );
 gboolean deck_problems_error_free( const deck_problems_t *list );
 int deck_severity_rank( deck_severity_t severity );
+gboolean deck_spans_join( const deck_span_t *a, const deck_span_t *b );
+void deck_span_widen( deck_span_t *span, const deck_span_t *other );
+void deck_value_ranges_init( deck_value_range_t *ranges, const double *values,
+    const int *digits );
+void deck_value_ranges_widen( deck_value_range_t *ranges,
+    const deck_value_range_t *others, const int *digits );
+gchar *deck_value_range_text( const deck_value_range_t *range, int digits );
 void deck_problem_log( deck_severity_t severity, const char *line );
+void deck_problem_print( const deck_problem_t *problem );
+deck_problem_t *deck_problem_insert( deck_problems_t *list, int row,
+    const deck_problem_t *problem );
+void deck_problem_remove( deck_problems_t *list, int row );
+void deck_problem_text_set( deck_problem_t *problem, const char *fmt, ... )
+  __attribute__((format(printf, 2, 3)));
 void deck_problem_add( deck_problems_t *list, deck_card_t at,
     deck_severity_t severity, deck_field_t field, const char *fmt, ... )
   __attribute__((format(printf, 5, 6)));

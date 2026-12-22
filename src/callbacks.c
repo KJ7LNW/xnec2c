@@ -94,8 +94,9 @@ static const menu_item_t main_file_items[] =
  * A ground plane overcounts ground effects in Ta, listed at the GN card setting
  * it, and the Ta convention assumes a beam in the XY plane, listed at the RP
  * card whose theta step bounds the beam's offset.  Runs on the GTK main thread,
- * which owns every problem list; a caution already listed lists once, since
- * the run list drops an identical entry.
+ * which owns every problem list.  The ground caution lists once, since the run
+ * list drops an identical entry, and the beam caution joins the row of the
+ * frequency steps beside its own.
  */
   void
 Check_Noise_Warnings(int fstep)
@@ -122,12 +123,14 @@ Check_Noise_Warnings(int fstep)
       rad_pattern[fstep].max_gain_tht[pol] - 90.0);
   if (dl_fgt(fpat.dth, 0.0) && dl_fgt(off_axis, fpat.dth))
   {
-    deck_locus_report( deck_run_problems(),
-        (deck_locus_t){ .kind = DECK_LOCUS_PATTERN }, DECK_WARNING,
-        _("Beam outside XY plane: gain peaks at θ = %.0f°, expected within "
-          "%g° of 90° for antenna temperature"),
-        rad_pattern[fstep].max_gain_tht[pol],
-        fpat.dth);
+    step_diag_report( deck_run_problems(),
+        &(step_diag_t){ .msg = STEP_MSG_BEAM_OFF_AXIS,
+          .locus = { .kind = DECK_LOCUS_PATTERN },
+          .values = { rad_pattern[fstep].max_gain_tht[pol], fpat.dth } },
+        fstep, save.freq[fstep] );
+
+    /* No sweep's end follows a gain style change, so print the changed row */
+    step_ranges_print( deck_run_problems() );
   }
   else
   {

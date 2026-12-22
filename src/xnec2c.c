@@ -824,6 +824,7 @@ typedef struct
 typedef struct
 {
   uint32_t          generation;  /* model generation the sweep computed */
+  int               fstep;       /* the step's index */
   double            freq_mhz;    /* the step's frequency */
   freq_step_diags_t diags;       /* the step's record */
 } freq_step_report_t;
@@ -1024,6 +1025,30 @@ freq_step_update_ui_idle_force( gpointer p )
 }
 
 /**
+ * freq_step_card - name the FR card sweeping a step
+ * @fstep: 0-based sweep step
+ *
+ * Each card's steps stand together, in card order, as freq_populate_steps()
+ * lays them out.
+ *
+ * Return: 0-based index of the card among the deck's FR cards
+ */
+int
+freq_step_card( int fstep )
+{
+  int card = 0;
+  int end = calc_data.freq_loop_data[0].freq_steps;
+
+  while( (card + 1 < calc_data.FR_cards) && (fstep >= end) )
+  {
+    card++;
+    end += calc_data.freq_loop_data[card].freq_steps;
+  }
+
+  return( card );
+}
+
+/**
  * freq_populate_steps - pre-compute save.freq[] from FR card parameters
  *
  * Fills save.freq[0..steps_total-1] with frequencies derived from each
@@ -1166,11 +1191,16 @@ freq_step_diags_list( gpointer data )
     step_diags_log( &report->diags, report->freq_mhz );
   else
   {
-    step_diags_report( deck_run_problems(), &report->diags, report->freq_mhz );
+    step_diags_report( deck_run_problems(), &report->diags, report->fstep,
+        report->freq_mhz );
     deck_problem_ui_refresh();
 
     if( (rc_config.batch_mode != 0) && step_diags_failed(&report->diags) )
+    {
+      /* The quit can precede the sweep's end, which prints the changed rows */
+      step_ranges_print( deck_run_problems() );
       xnec2c_queue_quit();
+    }
     else
     {
       /* An operator reads the listed problems, and warnings leave a batch run
@@ -1200,9 +1230,23 @@ freq_step_diags_post( const freq_loop_state_t *state, int fstep )
 
   mem_new( &report );
   report->generation = state->generation;
+  report->fstep = fstep;
   report->freq_mhz = save.freq[fstep];
   report->diags = step_diags[fstep];
   g_idle_add_once( freq_step_diags_list, report );
+}
+
+/**
+ * freq_run_rows_print() - print the run problem rows an ended sweep changed
+ * @_data: unused; one run problem list exists
+ *
+ * Runs on the GTK main thread, which owns every problem list, from an idle
+ * source queued behind those listing the sweep's last steps.
+ */
+static void
+freq_run_rows_print( gpointer _data )
+{
+  step_ranges_print( deck_run_problems() );
 }
 
 /*
@@ -2372,6 +2416,9 @@ freq_loop_complete( void )
 {
   gboolean stopped = freq_sweep_stopping();
 
+  /* Print the changed run problem rows ahead of a batch run's quit */
+  g_idle_add_once( freq_run_rows_print, NULL );
+
   switch( stopped )
   {
     case TRUE:
@@ -2687,6 +2734,9 @@ Stop_Frequency_Loop( void )
     gboolean draining = (floop_state != NULL);
     while( draining && children_dispatched() )
       draining = freq_loop_collect_pending( floop_state );
+
+    /* A stopped idle driver never reaches freq_loop_complete() */
+    g_idle_add_once( freq_run_rows_print, NULL );
 
     freq_loop_state_free(&floop_state);
     freq_sweep_run_end();
