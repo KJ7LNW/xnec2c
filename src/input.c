@@ -229,7 +229,38 @@ card_spurious_char_report( char spurious, int column )
     g_snprintf( shown, sizeof(shown), "0x%02X", (unsigned int)(guchar)spurious );
 
   deck_report( DECK_ERROR, DECK_FIELD_NONE,
-      _("Spurious character %s at column %d; delete it"), shown, column );
+      _("Spurious character %s: column %d, delete it"), shown, column );
+}
+
+/*-----------------------------------------------------------------------*/
+
+/**
+ * card_name_short_report() - list a line too short to hold a card name as an
+ * error at the card being read
+ * @length: count of characters the line holds ahead of its inline comment
+ */
+static void
+card_name_short_report( int length )
+{
+  deck_report( DECK_ERROR, DECK_FIELD_NONE,
+      _("Card name incomplete: holds %d of its 2 letters, a line must start "
+        "with a card name"), length );
+}
+
+/*-----------------------------------------------------------------------*/
+
+/**
+ * card_unknown_report() - list a card neither section knows as an error at the
+ * card being read
+ *
+ * The listed problem's card label shows the name.
+ */
+static void
+card_unknown_report( void )
+{
+  deck_report( DECK_ERROR, DECK_FIELD_NONE,
+      _("Card name unknown: xnec2c reads no geometry or command card of this "
+        "name") );
 }
 
 /*-----------------------------------------------------------------------*/
@@ -427,7 +458,7 @@ sy_override_report( const char *name )
     return;
 
   deck_report_target( DECK_INFO, DECK_TARGET_SYMBOL_OVERRIDE, name,
-      _("%s: Symbol Overrides computes %g in place of this card's %g"),
+      _("Symbol %s overridden: Symbol Overrides sets %g, this card sets %g"),
       name, override_value, defined_value );
 }
 
@@ -448,9 +479,13 @@ parse_sy_card(const char *line_content)
   gchar *definition;
   gboolean defined;
 
+  /* 1-based position on the card of the definition being read */
+  int ordinal = 0;
+
   if( line_content == NULL )
   {
-    deck_report( DECK_ERROR, DECK_FIELD_NONE, _("SY card: no line content available") );
+    deck_report( DECK_ERROR, DECK_FIELD_NONE,
+        _("Symbol definition missing: the card is empty, must hold name=value") );
     return;
   }
 
@@ -464,10 +499,13 @@ parse_sy_card(const char *line_content)
     if( *p == '\0' )
       break;
 
+    ordinal++;
     eq = strchr(p, '=');
     if( eq == NULL )
     {
-      deck_report( DECK_ERROR, DECK_FIELD_NONE, _("SY card: missing '=' in definition") );
+      deck_report( DECK_ERROR, DECK_FIELD_NONE,
+          _("Symbol definition %d incomplete: holds no =, must be name=value"),
+          ordinal );
       return;
     }
 
@@ -578,6 +616,88 @@ segment_checks_enabled( void )
 
 /*-----------------------------------------------------------------------*/
 
+/**
+ * card_field_below() - list a geometry card's integer field holding less than
+ * its minimum
+ * @at: the card holding the field
+ * @field: the field
+ * @value: the value the field holds
+ * @minimum: the least value the field takes
+ * @fmt: translated error format naming the field and taking @value, then
+ *       @minimum
+ *
+ * Return: TRUE when @value lies below @minimum, its error listed at @at
+ */
+  static gboolean
+card_field_below( deck_card_t at, deck_field_t field, int value, int minimum,
+    const char *fmt )
+{
+  gboolean below = (value < minimum);
+
+  if( below )
+    deck_problem_add( deck_load_problems(), at, DECK_ERROR, field, fmt,
+        value, minimum );
+  else
+  {
+    /* The field holds a value its card takes */
+  }
+
+  return( below );
+}
+
+/*-----------------------------------------------------------------------*/
+
+/**
+ * symmetry_fields_below() - list the negative fields of a card reflecting or
+ * rotating the structure
+ * @at: the GX or GR card
+ * @tag_increment: the card's I1 field
+ * @copies: the card's I2 field
+ * @copies_fmt: translated error format naming what I2 states and taking its
+ *              value, then its minimum
+ *
+ * Return: TRUE when either field is negative, each such field listed
+ */
+  static gboolean
+symmetry_fields_below( deck_card_t at, int tag_increment, int copies,
+    const char *copies_fmt )
+{
+  gboolean tag_below = card_field_below( at, DECK_FIELD_I1, tag_increment, 0,
+      /* xgettext:c-format */
+      _("Tag increment (ITI) negative: is %d, must be at least %d") );
+  gboolean copies_below = card_field_below( at, DECK_FIELD_I2, copies, 0,
+      copies_fmt );
+
+  return( tag_below || copies_below );
+}
+
+/*-----------------------------------------------------------------------*/
+
+/**
+ * patch_first_field_set() - list a patch card's first field holding a value
+ * @at: the SP card, or the SC card chained after another patch
+ * @value: the value its I1 field holds
+ *
+ * Return: TRUE when the field NEC-2 leaves blank holds @value, listed at @at
+ */
+  static gboolean
+patch_first_field_set( deck_card_t at, int value )
+{
+  gboolean set = (value != 0);
+
+  if( set )
+    deck_problem_add( deck_load_problems(), at, DECK_ERROR, DECK_FIELD_I1,
+        _("First field (I1) not blank: is %d, must be 0 on this card"), value );
+  else
+  {
+    /* The field is blank, or holds the 0 a blank field reads as */
+  }
+
+  return( set );
+}
+
+/*-----------------------------------------------------------------------*/
+
 /* datagn is the main routine for input of geometry data. */
   static gboolean
 datagn( void )
@@ -671,8 +791,8 @@ datagn( void )
           /* List a GC card no taper continues, which the read skipped */
           if( gc_read == DECK_READ_OK )
             deck_report( DECK_ERROR, DECK_FIELD_NONE,
-                _("GC card follows a GW card\n"
-                  "with non-zero wire radius") );
+                _("GC card unexpected: GW line %d sets radius %g m, a taper "
+                  "requires radius 0"), card.line, rad );
           else
           {
             /* No GC card follows the wire */
@@ -684,9 +804,9 @@ datagn( void )
         else if( gc_read == DECK_READ_SKIP )
         {
           deck_problem_add( deck_load_problems(), card,
-              DECK_ERROR, DECK_FIELD_NONE,
-              _("Geometry data error\n"
-                "No GC card for tapered wire") );
+              DECK_ERROR, DECK_FIELD_F7,
+              _("Wire radius (RAD) missing: is 0, must be above 0 unless a "
+                "readable GC card follows") );
           continue;
         }
         else
@@ -715,18 +835,17 @@ datagn( void )
       /* A GC card reaching its own case followed no wire reading it ahead */
       case GC:
         deck_report( DECK_ERROR, DECK_FIELD_NONE,
-            _("No GW card before GC card") );
+            _("GC card unexpected: follows no readable GW card, a taper must "
+              "directly follow its wire") );
         continue;
 
         /* reflect structure along x,y, or z */
         /* axes or rotate to form cylinder.  */
       case GX: /* "gx" card */
-        if( (ns < 0) || (itg < 0) )
-        {
-          deck_report( DECK_ERROR, DECK_FIELD_NONE,
-              _("Geometry GX data card error") );
+        if( symmetry_fields_below( card, itg, ns,
+              /* xgettext:c-format */
+              _("Reflection digits (I2) negative: is %d, must be at least %d") ) )
           continue;
-        }
 
         iy= ns/10;
         iz= ns- iy*10;
@@ -745,12 +864,10 @@ datagn( void )
         continue;
 
       case GR: /* "gr" card */
-        if( (ns < 0) || (itg < 0) )
-        {
-          deck_report( DECK_ERROR, DECK_FIELD_NONE,
-              _("Geometry GR data card error") );
+        if( symmetry_fields_below( card, itg, ns,
+              /* xgettext:c-format */
+              _("Cylinder copy count (I2) negative: is %d, must be at least %d") ) )
           continue;
-        }
 
         ix=-1;
         iz = 0;
@@ -806,7 +923,8 @@ datagn( void )
             deck_problems_error_free( deck_load_problems() ) )
         {
           deck_report( DECK_ERROR, DECK_FIELD_NONE,
-              _("No geometry data cards") );
+              _("Structure empty: no card above GE creates a wire or patch, at "
+                "least one must") );
           return( FALSE );
         }
         else if( (data.n == 0) && (data.m == 0) )
@@ -895,12 +1013,23 @@ datagn( void )
       case GM:
         {
           int tgf = (int)(rad + 0.5);
-          if( (tgf < 0) || (ns < 0) || (rad < 0.0) )
+          gboolean copies_below = card_field_below( card, DECK_FIELD_I2, ns, 0,
+              /* xgettext:c-format */
+              _("Copy count (NRPT) negative: is %d, must be at least %d") );
+
+          /* A first tag past the integer range rounds to a negative tag */
+          gboolean first_tag_outside = (tgf < 0) || (rad < 0.0);
+
+          if( first_tag_outside )
+            deck_report( DECK_ERROR, DECK_FIELD_F7,
+                _("First tag moved (ITS) out of range: is %g, must be from 0 "
+                  "to %d"), rad, G_MAXINT );
+          else
           {
-            deck_report( DECK_ERROR, DECK_FIELD_NONE,
-                _("Move GM data card error") );
-            continue;
+            /* ITS rounds to a tag number, or to 0 for the whole structure */
           }
+
+          if( copies_below || first_tag_outside ) continue;
           if( deck_check_card( deck_load_problems(), card, &fields ) == DECK_CARD_SKIP ) continue;
           xw1= xw1* TORAD;
           yw1= yw1* TORAD;
@@ -924,8 +1053,11 @@ datagn( void )
               break;
 
             case DECK_READ_SKIP:
+              /* ns holds the card's patch shape plus one */
               deck_problem_add( deck_load_problems(), card,
-                  DECK_ERROR, DECK_FIELD_NONE, _("Patch data error") );
+                  DECK_ERROR, DECK_FIELD_NONE,
+                  _("SC card missing: patch shape (NS) is %d, so a readable SC "
+                    "card must follow"), ns - 1 );
               continue;
 
             case DECK_READ_FAIL:
@@ -954,9 +1086,10 @@ datagn( void )
                 &dummy, &dummy, &dummy, &dummy, &dummy) )
           {
             case DECK_READ_OK:
+              /* ns holds the card's patch shape plus one */
               deck_report( DECK_ERROR, DECK_FIELD_NONE,
-                  _("SC card follows an SP card\n"
-                    "with arbitrary patch type") );
+                  _("SC card unexpected: SP line %d sets patch shape (NS) %d, "
+                    "which takes no SC card"), card.line, ns - 1 );
               break;
 
             case DECK_READ_SKIP:
@@ -975,12 +1108,7 @@ datagn( void )
           yw2= yw2* TORAD;
         }
 
-        if( itg != 0)
-        {
-          deck_problem_add( deck_load_problems(), card,
-              DECK_ERROR, DECK_FIELD_NONE, _("Patch data card error") );
-          continue;
-        }
+        if( patch_first_field_set(card, itg) ) continue;
 
         if( (ns == 2) || (ns == 4) )
           isct=1;
@@ -1001,7 +1129,9 @@ datagn( void )
 
           case DECK_READ_SKIP:
             deck_problem_add( deck_load_problems(), card,
-                DECK_ERROR, DECK_FIELD_NONE, _("Patch data card error") );
+                DECK_ERROR, DECK_FIELD_NONE,
+                _("SC card missing: an SM surface needs its third corner, so a "
+                  "readable SC card must follow") );
             continue;
 
           case DECK_READ_FAIL:
@@ -1019,11 +1149,15 @@ datagn( void )
           z4= zw1+ z3- zw2;
         }
 
-        if( (itg < 1) || (ns < 1) )
         {
-          deck_problem_add( deck_load_problems(), card,
-              DECK_ERROR, DECK_FIELD_NONE, _("Patch data card error") );
-          continue;
+          gboolean nx_below = card_field_below( card, DECK_FIELD_I1, itg, 1,
+              /* xgettext:c-format */
+              _("Patch count (NX) too small: is %d, must be at least %d") );
+          gboolean ny_below = card_field_below( card, DECK_FIELD_I2, ns, 1,
+              /* xgettext:c-format */
+              _("Patch count (NY) too small: is %d, must be at least %d") );
+
+          if( nx_below || ny_below ) continue;
         }
 
         if( !patch(itg, ns, xw1, yw1, zw1, xw2,
@@ -1041,16 +1175,30 @@ datagn( void )
       case SC: /* "sc" card */
         if( isct == 0)
         {
-          deck_report( DECK_ERROR, DECK_FIELD_NONE, _("Patch data card error") );
+          deck_report( DECK_ERROR, DECK_FIELD_NONE,
+              _("SC card unexpected: continues no patch above it, only SP "
+                "shapes (NS) 1 and 3 chain SC cards") );
           continue;
         }
 
         ns++;
 
-        if( (itg != 0) || ((ns != 2) && (ns != 4)) )
         {
-          deck_report( DECK_ERROR, DECK_FIELD_NONE, _("Patch data card error") );
-          continue;
+          gboolean first_field_set = patch_first_field_set( card, itg );
+
+          /* ns holds the card's patch shape plus one */
+          gboolean shape_unknown = (ns != 2) && (ns != 4);
+
+          if( shape_unknown )
+            deck_report( DECK_ERROR, DECK_FIELD_I2,
+                _("Patch shape (NS) unknown: is %d, must be 1 or 3 on a chained "
+                  "SC card"), ns - 1 );
+          else
+          {
+            /* The card chains a rectangular or a quadrilateral patch */
+          }
+
+          if( first_field_set || shape_unknown ) continue;
         }
 
         xs1= x4;
@@ -1100,7 +1248,9 @@ datagn( void )
         continue;
 
       case CT: /* Ignore in-data comments (NEC4 compatibility) */
-        deck_report( DECK_WARNING, DECK_FIELD_NONE, _("Ignoring CM card in geometry") );
+        deck_report( DECK_WARNING, DECK_FIELD_NONE,
+            _("CT comment ignored: xnec2c reads comments from the CM cards above "
+              "the geometry") );
         continue;
 
       case SY_GEOM: /* "sy" card, symbolic variable definition */
@@ -1119,13 +1269,13 @@ datagn( void )
         if( is_command_mnemonic( gm ) )
         {
           deck_report( DECK_ERROR, DECK_FIELD_NONE,
-              _("Command card in geometry section") );
+              _("GE card missing: %s is a command card, the geometry must end "
+                "with a GE card"), gm );
           return( FALSE );
         }
         else
         {
-          deck_report( DECK_ERROR, DECK_FIELD_NONE,
-              _("Unrecognized geometry card") );
+          card_unknown_report();
           continue;
         }
 
@@ -1290,8 +1440,8 @@ freq_default_card( void )
     deck_problem_add( deck_load_problems(),
         (deck_card_t){ .section = DECK_SECTION_NONE }, DECK_INFO,
         DECK_FIELD_NONE,
-        _("No FR card sets a frequency, so xnec2c computes one step at the "
-          "NEC-2 default %g MHz; add an FR card to set the frequencies"),
+        _("FR card missing: no card sets a frequency, so xnec2c computes %g "
+          "MHz, the NEC-2 default"),
         freq_default_mhz );
   else
   {
@@ -1355,8 +1505,8 @@ pattern_theta_ground_clamp( deck_card_t rp_card )
   if( dl_fgt(fpat.thets, THETA_GROUND_MAX_DEG) )
   {
     deck_problem_add( deck_load_problems(), rp_card, DECK_ERROR, DECK_FIELD_F1,
-        _("Theta > 90 deg. with ground specified\n"
-          "Please check RP card data and correct") );
+        _("Theta start (THETS) too large: is %g°, must be at most %g° over "
+          "ground"), fpat.thets, THETA_GROUND_MAX_DEG );
   }
   else
   {
@@ -1364,8 +1514,9 @@ pattern_theta_ground_clamp( deck_card_t rp_card )
      * its increment is positive: keep the angles up to the horizon */
     fpat.nth = (int)floor( (THETA_GROUND_MAX_DEG + DL_EPS - fpat.thets) / fpat.dth ) + 1;
     deck_problem_add( deck_load_problems(), rp_card, DECK_WARNING, DECK_FIELD_I2,
-        _("Theta > 90 deg with ground specified\n"
-          "Please check RP card data and correct") );
+        _("Theta range too large: ends at %g°, expected at most %g° over "
+          "ground, so xnec2c drops the rest"),
+        theta_last, THETA_GROUND_MAX_DEG );
   }
 }
 
@@ -1379,19 +1530,16 @@ pattern_theta_ground_clamp( deck_card_t rp_card )
   gboolean
 Read_Commands( void )
 {
-  char ain[3], notice[128];
+  char ain[3];
   double tmp1, tmp2, tmp3, tmp4, tmp5, tmp6;
   int
-    mpcnt, itmp1, itmp2, itmp3, itmp4,
+    itmp1, itmp2, itmp3, itmp4,
     ain_num;   /* My addition, ain mnemonic as a number */
 
   /* RP card whose angles the pattern holds, for the theta check */
   deck_card_t rp_card = { .section = DECK_SECTION_NONE };
 
-  /* Initializations etc from original fortran code */
-  mpcnt = 0;
-
-  /* Matrix parameters */
+  /* Initializations etc from original fortran code, matrix parameters first */
   if( matpar.imat == 0)
   {
     netcx.neq  = data.n+2*data.m;
@@ -1445,8 +1593,6 @@ Read_Commands( void )
         ain, &itmp1, &itmp2, &itmp3, &itmp4,
         &tmp1, &tmp2, &tmp3, &tmp4, &tmp5, &tmp6 );
 
-    mpcnt++;
-
     /* Skip a card readmn listed as unreadable; end the section at an
      * unreadable card the load's problem list holds no entry for */
     switch( card_read )
@@ -1494,8 +1640,8 @@ Read_Commands( void )
               &fields ) == DECK_CARD_SKIP )
           continue;
         deck_report( DECK_WARNING, DECK_FIELD_NONE,
-            _("Coupling calculation is not implemented, so xnec2c ignores "
-              "this card; remove it") );
+            _("CP card unsupported: xnec2c computes no antenna coupling, remove "
+              "the card") );
         continue; /* continue card input loop */
 
       case EK: /* "ek" card,  extended thin wire kernel option */
@@ -1596,8 +1742,8 @@ Read_Commands( void )
         {
           if( !CHILD )
             deck_report( DECK_INFO, DECK_FIELD_NONE,
-                _("Duplicate FR card at %g MHz skipped: an earlier FR card "
-                  "sweeps the same frequencies; remove one of them"), tmp1 );
+                _("FR card repeated: an earlier FR card sweeps the same steps "
+                  "from %g MHz, so xnec2c skips this one"), tmp1 );
           else
           {
             /* The parent's load lists the deck's problems */
@@ -1666,7 +1812,11 @@ Read_Commands( void )
 
         if (itmp1 == -1 && gnd.gpflag != 0)
         {
-            deck_report(DECK_ERROR, DECK_FIELD_NONE, _("Fix the GE/GN cards:\nThe GE card specifies that a ground is present, but the GN indicates otherwise."));
+            /* Only a GE card the deck holds sets a ground, so it has a line */
+            deck_report(DECK_ERROR, DECK_FIELD_I1,
+                _("Ground mismatch: GE line %d sets a ground, this GN card sets "
+                  "free space (IPERF -1)"),
+                deck_card_last(DECK_SECTION_GEOMETRY, "GE").line);
             continue;
         }
 
@@ -1854,9 +2004,10 @@ Read_Commands( void )
           if( ((iseg1 = isegno(itmp1, itmp2)) < 0) ||
               ((iseg2 = isegno(itmp3, itmp4)) < 0) )
           {
-            deck_report( DECK_ERROR, DECK_FIELD_NONE,
-              _("Segment number\n"
-                "error in NT or TL card") );
+            /* deck_check_tag_refs() accepts a card once both its ends name a
+             * segment */
+            BUG( "%s card passed its tag checks, but tag %d segment %d or tag %d "
+                "segment %d names no segment\n", ain, itmp1, itmp2, itmp3, itmp4 );
             continue;
           }
 
@@ -1901,14 +2052,14 @@ Read_Commands( void )
               &fields ) == DECK_CARD_SKIP )
           continue;
         deck_report( DECK_WARNING, DECK_FIELD_NONE,
-            _("Printing to a file is not implemented, so xnec2c ignores "
-              "this card; remove it") );
+            _("%s card unsupported: xnec2c writes no printed report, remove the "
+              "card"), ain );
         continue; /* continue card input loop */
 
       case PL: /* "pl" plot card ignored, plotting to file not supported */
         deck_report( DECK_WARNING, DECK_FIELD_NONE,
-            _("Plotting to a file is not implemented, so xnec2c ignores "
-              "this card; remove it") );
+            _("PL card unsupported: xnec2c writes no NEC-2 plot file, remove the "
+              "card") );
         continue; /* continue card input loop */
 
       case RP: /* "rp" card, standard observation angle parameters */
@@ -2000,12 +2151,11 @@ Read_Commands( void )
         /* separate a geometry card misplaced in the command section from
          * a mnemonic recognized by neither section */
         if( is_geometry_mnemonic( ain ) )
-          snprintf(notice, sizeof(notice)-1, "%s: %s (mpcnt=%d)\n",
-              _("Geometry card in command section"), ain, mpcnt);
+          deck_report( DECK_ERROR, DECK_FIELD_NONE,
+              _("%s card misplaced: stands among the command cards, must stand "
+                "above the GE card"), ain );
         else
-          snprintf(notice, sizeof(notice)-1, "%s: %s (mpcnt=%d)\n",
-              _("Unrecognized command card"), ain, mpcnt);
-        deck_report(DECK_ERROR, DECK_FIELD_NONE, "%s", notice);
+          card_unknown_report();
         continue;
     } /* switch( ain_num ) */
 
@@ -2091,9 +2241,6 @@ Read_Commands( void )
     /* Symbol table persists for UI access after file load */
     return( TRUE );
   } /* while( TRUE ) */
-
-  deck_report(DECK_ERROR, DECK_FIELD_NONE, _("Unexpected exit from while loop"));
-  return( FALSE );
 
 } /* Read_Commands() */
 
@@ -2198,9 +2345,7 @@ readmn( char *mn, int *i1, int *i2, int *i3, int *i4,
   {
     Strlcpy( mn, "EN", 3 );
     deck_repair_append( DECK_SECTION_COMMAND, "EN",
-        _("Command data card error\n"
-          "Unexpected EOF while reading input file\n"
-          "Appending a default EN card") );
+        _("EN card added: the deck ended inside the command section") );
     mem_free(&startptr);
     return( DECK_READ_OK );
   }
@@ -2215,9 +2360,7 @@ readmn( char *mn, int *i1, int *i2, int *i3, int *i4,
   if( len < 2 )
   {
     Strlcpy( mn, "XX", 3 );
-    deck_report( DECK_ERROR, DECK_FIELD_NONE,
-        _("Command data card error\n"
-          "Mnemonic code too short or missing") );
+    card_name_short_report( len );
     mem_free(&startptr);
     return( DECK_READ_SKIP );
   }
@@ -2441,9 +2584,7 @@ readgm( char *gm, int *i1, int *i2, double *x1,
   {
     Strlcpy( gm, "GE", 3 );
     deck_repair_append( DECK_SECTION_GEOMETRY, "GE",
-        _("Geometry data card error\n"
-          "Unexpected EOF while reading input file\n"
-          "Appending a default GE card") );
+        _("GE card added: the deck ended inside the geometry section") );
     mem_free(&startptr);
     return( DECK_READ_OK );
   }
@@ -2458,9 +2599,7 @@ readgm( char *gm, int *i1, int *i2, double *x1,
   if( len < 2 )
   {
     Strlcpy( gm, "XX", 3 );
-    deck_report( DECK_ERROR, DECK_FIELD_NONE,
-        _("Geometry data card error\n"
-          "Card's mnemonic code too short or missing") );
+    card_name_short_report( len );
     mem_free(&startptr);
     return( DECK_READ_SKIP );
   }

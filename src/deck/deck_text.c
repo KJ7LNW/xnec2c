@@ -362,11 +362,11 @@ deck_comment_move_log( deck_card_t moved, deck_section_t left )
   switch( left )
   {
     case DECK_SECTION_GEOMETRY:
-      deck_repair_log( moved, _("Moved CM card from the geometry into the comments") );
+      deck_repair_log( moved, _("CM card moved to the comments: stood among the geometry cards") );
       break;
 
     case DECK_SECTION_COMMAND:
-      deck_repair_log( moved, _("Moved CM card from the commands into the comments") );
+      deck_repair_log( moved, _("CM card moved to the comments: stood among the command cards") );
       break;
 
     case DECK_SECTION_NONE:
@@ -453,7 +453,7 @@ deck_comments_repair( FILE *stream, const deck_file_card_t *cards )
     deck_card_row_append( stream, &cards[end] );
   else
     deck_repair_log( deck_card_row_append(stream, &inserted),
-        _("Comments lacked their CE card; inserted one") );
+        _("CE card added: the comments ended without one") );
 
   return( first );
 }
@@ -479,7 +479,7 @@ deck_geometry_close_ahead( FILE *stream, const deck_file_card_t *card )
 
   ge = deck_close_card( DECK_SECTION_GEOMETRY );
   deck_repair_log( deck_card_row_append(stream, &ge),
-      _("Command card in geometry section") );
+      _("GE card added: a command card followed the geometry cards without one") );
 }
 
 /**
@@ -527,16 +527,12 @@ deck_section_close_log( deck_card_t appended )
   {
     case DECK_SECTION_GEOMETRY:
       deck_repair_log( appended,
-          _("Geometry data card error\n"
-            "Unexpected EOF while reading input file\n"
-            "Appending a default GE card") );
+          _("GE card added: the deck ended inside the geometry section") );
       break;
 
     case DECK_SECTION_COMMAND:
       deck_repair_log( appended,
-          _("Command data card error\n"
-            "Unexpected EOF while reading input file\n"
-            "Appending a default EN card") );
+          _("EN card added: the deck ended inside the command section") );
       break;
 
     case DECK_SECTION_NONE:
