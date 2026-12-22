@@ -51,6 +51,7 @@ xnec2c_SOURCES = \
     deck/deck_problem_ui_card_rows.c deck/deck_problem_ui_clicks.c \
     deck/deck_problem_ui_internal.h deck/deck_problem_ui_marks.c \
     deck/deck_problem_ui_pane.c \
+    deck/deck_step_diag.c deck/deck_step_diag.h \
     deck/deck_text.c deck/deck_text.h \
     matrix.c        matrix.h \
     ui_style.c      ui_style.h \

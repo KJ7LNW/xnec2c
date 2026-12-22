@@ -732,9 +732,9 @@ load( int *ldtyp, int *ldtag, int *ldtagf, int *ldtagt,
 
     if( ichk == 0 )
     {
-      Stop( ERR_STOP, _("Load (LD) matches no segment: sets tag %d segments %d "
-            "to %d, the structure holds %d segments"),
-          ldtags, ldtagf[istepx], ldtagt[istepx], data.n );
+      freq_step_diag_raise( &(step_diag_t){ .msg = STEP_MSG_LOAD_UNMATCHED,
+          .locus = { .kind = DECK_LOCUS_STRUCTURE },
+          .values = { ldtags, ldtagf[istepx], ldtagt[istepx], data.n } } );
     }
 
   } /* while( TRUE ) */

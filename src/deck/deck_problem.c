@@ -193,7 +193,7 @@ deck_problem_line( deck_card_t at, const char *text )
  * @severity: problem severity
  * @line: the problem's one-line log text
  */
-static void
+void
 deck_problem_log( deck_severity_t severity, const char *line )
 {
   switch( severity )
@@ -269,8 +269,8 @@ deck_load_problems( void )
 /**
  * deck_run_problems() - name the problem list of the current model's sweeps
  *
- * Return: the list each load and each full sweep start clear, which a faulted
- * sweep step's error fills on the GTK main thread
+ * Return: the list each load and each full sweep start clear, which each sweep
+ * step's errors and warnings fill on the GTK main thread
  */
 deck_problems_t *
 deck_run_problems( void )

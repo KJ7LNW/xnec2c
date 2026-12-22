@@ -58,6 +58,7 @@
 #include "config/config_refresh.h"
 #include "config/widget/config_widget_scope.h"
 #include "deck/deck_problem.h"
+#include "deck/deck_step_diag.h"
 
 // Define GSourceOnceFunc if compiling against an older version of GLIB:
 #if GLIB_VERSION_CUR_STABLE < G_ENCODE_VERSION(2,74)
@@ -206,14 +207,6 @@ static inline int dl_feq_eps(double a, double b, double eps) { return fabs(a - b
 
 /* Capacity of the message Stop() formats and of the line it logs */
 #define STOP_MESG_SIZE 1024
-
-/* One frequency step's computation error, which voids the step's result */
-typedef struct
-{
-  gboolean failed;                /* the step's computation raised an error */
-  char     text[STOP_MESG_SIZE];  /* the first error the step raised */
-  deck_locus_t locus;             /* structure location the first error names */
-} freq_step_fault_t;
 
 /* Text a readout shows while it holds no value */
 #define READOUT_PLACEHOLDER "—"
@@ -2100,7 +2093,6 @@ void somnec(double epr, double sig, double fmhz);
 void fbar(complex double p, complex double *fbar);
 /* utils.c */
 int Stop(int err, const char *format, ...) __attribute__((format(printf, 2, 3)));
-void freq_step_fault_raise(deck_locus_t locus, const char *fmt, ...) __attribute__((format(printf, 2, 3)));
 int Notice(GtkButtonsType buttons, const char *title, const char *msg_fmt, ...) __attribute__((format(printf, 3, 4)));
 int Notice_Question(GtkButtonsType buttons, const char *title, const char *question, const char *msg_fmt, ...) __attribute__((format(printf, 4, 5)));
 void notice_show(const char *title, const char *msg_fmt, ...) __attribute__((format(printf, 2, 3)));
@@ -2163,7 +2155,7 @@ void Frequency_Scale_Geometry(void);
 void New_Frequency(void);
 gboolean freq_step_computing(void);
 gboolean freq_loop_driving(void);
-gboolean freq_step_fault_record(deck_locus_t locus, const char *mesg);
+void freq_step_diag_raise(const step_diag_t *diag);
 
 gboolean Frequency_Loop(gpointer udata);
 void batch_finish_no_steps(void);

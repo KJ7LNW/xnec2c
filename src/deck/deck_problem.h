@@ -163,6 +163,7 @@ void deck_problems_clear( deck_problems_t *list );
 int deck_problems_count( const deck_problems_t *list, deck_severity_t severity );
 gboolean deck_problems_error_free( const deck_problems_t *list );
 int deck_severity_rank( deck_severity_t severity );
+void deck_problem_log( deck_severity_t severity, const char *line );
 void deck_problem_add( deck_problems_t *list, deck_card_t at,
     deck_severity_t severity, deck_field_t field, const char *fmt, ... )
   __attribute__((format(printf, 5, 6)));

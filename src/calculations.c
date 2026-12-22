@@ -55,11 +55,9 @@
   static void
 segment_connection_fault( int idx )
 {
-  freq_step_fault_raise(
-      (deck_locus_t){ .kind = DECK_LOCUS_SEGMENT, .index = idx },
-      _("Segment joined one way: tag %d segment %d joins one that does not "
-        "join back, their ends must coincide"),
-      data.segments[idx].itag, segment_tag_position( idx ) );
+  freq_step_diag_raise( &(step_diag_t){ .msg = STEP_MSG_JOINT_ONE_WAY,
+      .locus = { .kind = DECK_LOCUS_SEGMENT, .index = idx },
+      .values = { data.segments[idx].itag, segment_tag_position( idx ) } } );
 }
 
 /*-------------------------------------------------------------------*/

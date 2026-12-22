@@ -88,8 +88,8 @@ static void stop_dialog( int err, const char *mesg );
 static void stop_step_fault( int err, const char *mesg );
 
 /* Routes in priority order.  An error: a frequency step computing on the
- * calling thread voids its result with the error, which its sweep reports once
- * it collects the step; a child process has no display, a batch run's load
+ * calling thread voids its result and reports a program bug, as a deck's errors
+ * raise diagnostics there; a child process has no display, a batch run's load
  * leaves ending the run to the load's failure path, the rest of a batch run has
  * no operator, the sweep driver's body retires its sweep at its next step, an
  * optimizer evaluation would raise one dialog per point, and a thread other
@@ -648,71 +648,24 @@ stop_log_halt( int err, const char *mesg )
 }
 
 /**
- * step_fault_keep() - void the computing frequency step with an error
- * @locus: structure location the error names
- * @err: log severity of an error the step already holds, as stop_log() takes it
- * @mesg: message, possibly holding newlines
- *
- * The step's first error travels with its result and its location to the
- * sweep driver, which leaves the step uncomputed, stops the sweep and lists
- * the error at the card holding @locus; a later error of the same step logs
- * here.
- */
-static void
-step_fault_keep( deck_locus_t locus, int err, const char *mesg )
-{
-  /* The sweep driver reports the step's first error */
-  if( freq_step_fault_record( locus, mesg ) )
-    return;
-
-  stop_log( err, mesg );
-}
-
-/**
- * stop_step_fault() - void the computing frequency step with an error naming
- * no structure part
- * @err: log severity of an error the step already holds, as stop_log() takes it
+ * stop_step_fault() - void the computing frequency step over a program bug
+ * @_err: log severity, unused since a program bug logs at its own level
  * @mesg: message, possibly holding newlines
  *
  * The message_routes[] error outcome of a Stop() raised inside a frequency
- * step; its signature is the route outcome contract.
+ * step; its signature is the route outcome contract.  The step's record holds
+ * no text, so the log alone carries @mesg.
  */
 static void
-stop_step_fault( int err, const char *mesg )
+stop_step_fault( int _err, const char *mesg )
 {
-  step_fault_keep( (deck_locus_t){ .kind = DECK_LOCUS_STRUCTURE }, err, mesg );
-}
+  gchar *line = mesg_fold_line( g_strdup(mesg) );
 
-/**
- * freq_step_fault_raise() - void the computing frequency step with an error
- * naming a structure location
- * @locus: structure location the error names
- * @fmt: printf-style format of the translated message
- * @...: arguments matching @fmt
- *
- * The one call a core computation fault site makes; the step's first error
- * lists at the card holding @locus once the sweep collects the step.
- */
-void
-freq_step_fault_raise( deck_locus_t locus, const char *fmt, ... )
-{
-  va_list args;
-  gchar *mesg;
+  BUG( "Stop() inside a frequency step: %s\n", line );
+  g_free( line );
 
-  va_start( args, fmt );
-  mesg = g_strdup_vprintf( fmt, args );
-  va_end( args );
-
-  /* Every core fault site runs inside New_Frequency()'s stages */
-  if( unlikely(!freq_step_computing()) )
-  {
-    BUG( "%s raised outside a frequency step\n", mesg );
-    Stop( ERR_STOP, "%s", mesg );
-  }
-  else
-    step_fault_keep( locus, ERR_STOP, mesg );
-
-  g_free( mesg );
+  freq_step_diag_raise( &(step_diag_t){ .msg = STEP_MSG_INTERNAL,
+      .locus = { .kind = DECK_LOCUS_STRUCTURE } } );
 }
 
 /**

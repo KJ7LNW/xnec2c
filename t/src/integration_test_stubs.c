@@ -220,18 +220,13 @@ Stop(int err, const char *format, ...)
   return err;
 }
 
-/* Stub for the run fault call; the tests read only its text, so the
- * fault's location goes unused */
+/* Stub for the step diagnostic call; the tests link no message table, so it
+ * names the message by its number */
 void
-freq_step_fault_raise(deck_locus_t _locus, const char *fmt, ...)
+freq_step_diag_raise(const step_diag_t *diag)
 {
-  va_list args;
-
-  va_start(args, fmt);
-  fprintf(stderr, "  [STUB] freq_step_fault_raise() called: ");
-  vfprintf(stderr, fmt, args);
-  fprintf(stderr, "\n");
-  va_end(args);
+  fprintf(stderr, "  [STUB] freq_step_diag_raise() called: message %d\n",
+      (int)diag->msg);
 }
 
 /* Stub for Notice function */

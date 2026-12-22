@@ -662,9 +662,9 @@ Near_Field_Pattern( void )
 
 /*-----------------------------------------------------------------------*/
 
-/* Frequency step whose fault record a Stop() raised on this thread fills;
+/* Frequency step whose record the diagnostics raised on this thread fill;
  * -1 outside New_Frequency()'s stages */
-static _Thread_local int step_fault_slot = -1;
+static _Thread_local int step_diag_slot = -1;
 
 /**
  * freq_step_computing() - report whether this thread computes a frequency step
@@ -674,7 +674,7 @@ static _Thread_local int step_fault_slot = -1;
   gboolean
 freq_step_computing( void )
 {
-  return( step_fault_slot >= 0 );
+  return( step_diag_slot >= 0 );
 }
 
 // Whether this thread runs the sweep driver's body, Frequency_Loop()
@@ -695,29 +695,24 @@ freq_loop_driving( void )
 }
 
 /**
- * freq_step_fault_record() - void the computing step's result with an error
- * @locus: structure location the error names
- * @mesg: error the step's computation raised
+ * freq_step_diag_raise() - raise an error or a warning of the computing step
+ * @diag: message, structure location and values, its count unset
  *
- * Keeps the step's first error and its location, which the sweep reports
- * once it collects the step; the step's result is void from that error on.
- *
- * Return: TRUE when @mesg became the step's recorded error, FALSE when the
- * step already holds one
+ * The one call a core computation site makes.  The diagnostic joins the
+ * step's record, which travels with the step's result to the sweep driver and
+ * lists at the card holding the location; an error voids the step's result.
  */
-  gboolean
-freq_step_fault_record( deck_locus_t locus, const char *mesg )
+  void
+freq_step_diag_raise( const step_diag_t *diag )
 {
-  freq_step_fault_t *fault = &step_fault[step_fault_slot];
+  /* Every core site runs inside New_Frequency()'s stages */
+  if( unlikely(!freq_step_computing()) )
+  {
+    BUG( "step message %d raised outside a frequency step\n", (int)diag->msg );
+    return;
+  }
 
-  /* A later error of a voided step: the caller logs it */
-  if( fault->failed )
-    return( FALSE );
-
-  fault->failed = TRUE;
-  fault->locus = locus;
-  g_strlcpy( fault->text, mesg, sizeof(fault->text) );
-  return( TRUE );
+  step_diags_add( &step_diags[step_diag_slot], diag );
 }
 
 /* New_Frequency()
@@ -745,10 +740,10 @@ New_Frequency( void )
 
   g_rec_mutex_lock(&freq_data_lock);
 
-  /* Route a Stop() the stages below raise on this thread into this step's
-   * fault record, which voids the step's result */
-  step_fault[calc_data.freq_step].failed = FALSE;
-  step_fault_slot = calc_data.freq_step;
+  /* Empty this step's record and route the diagnostics the stages below raise
+   * on this thread into it; an error among them voids the step's result */
+  step_diags[calc_data.freq_step] = (freq_step_diags_t){ 0 };
+  step_diag_slot = calc_data.freq_step;
 
   // Only show this if you manually change frequencies:
   clock_gettime(CLOCK_MONOTONIC, &start);
@@ -788,12 +783,12 @@ New_Frequency( void )
    * these functions. */
   struct_colors_fill_fstep( calc_data.freq_step );
 
-  step_fault_slot = -1;
+  step_diag_slot = -1;
 
   if( !CHILD )
   {
     if( save.fstep != NULL && calc_data.freq_step >= 0 &&
-        !step_fault[calc_data.freq_step].failed )
+        !step_diags_failed(&step_diags[calc_data.freq_step]) )
       save.fstep[calc_data.freq_step] = 1;
   }
 
@@ -825,12 +820,13 @@ typedef struct
   uint32_t         generation;   /* Model generation this sweep computes */
 } freq_loop_state_t;
 
-/* A faulted sweep step's error on its way to the GTK main thread */
+/* A sweep step's errors and warnings on their way to the GTK main thread */
 typedef struct
 {
-  uint32_t          generation;  /* model generation the faulted sweep computed */
-  freq_step_fault_t fault;       /* the step's fault record */
-} freq_step_fault_report_t;
+  uint32_t          generation;  /* model generation the sweep computed */
+  double            freq_mhz;    /* the step's frequency */
+  freq_step_diags_t diags;       /* the step's record */
+} freq_step_report_t;
 
 /* Per-sweep state; released by the idle driver or Stop_Frequency_Loop(). */
 static freq_loop_state_t *floop_state = NULL;
@@ -1151,39 +1147,34 @@ freq_loop_validate_result( freq_loop_state_t *state, child_proc_t *child )
 }
 
 /**
- * freq_step_fault_list() - list a faulted sweep step's error as a run problem
- * @data: the freq_step_fault_report_t freq_step_fault_post() queued; freed here
+ * freq_step_diags_list() - list a sweep step's errors and warnings as run
+ * problems
+ * @data: the freq_step_report_t freq_step_diags_post() queued; freed here
  *
- * Runs on the GTK main thread, which owns every problem list.  The error lists
+ * Runs on the GTK main thread, which owns every problem list.  Each one lists
  * at the card holding the structure part it names, which the card table of
- * the current model's load resolves.  The error of a model a later load
- * replaced names nothing the deck holds now, so it reaches the log alone.  A
- * batch run has no operator to read the list, so its run error ends the run.
+ * the current model's load resolves.  Those of a model a later load replaced
+ * name nothing the deck holds now, so they reach the log alone.  A batch run
+ * has no operator to read the list, so its run error ends the run.
  */
 static void
-freq_step_fault_list( gpointer data )
+freq_step_diags_list( gpointer data )
 {
-  freq_step_fault_report_t *report = data;
+  freq_step_report_t *report = data;
 
   if( report->generation != input_load_generation() )
-  {
-    /* Log the error of a replaced model, whose run problems its load dropped */
-    gchar *line = mesg_fold_line( g_strdup(report->fault.text) );
-
-    pr_err( "%s\n", line );
-    g_free( line );
-  }
+    step_diags_log( &report->diags, report->freq_mhz );
   else
   {
-    deck_locus_report( deck_run_problems(), report->fault.locus, DECK_ERROR,
-        "%s", report->fault.text );
+    step_diags_report( deck_run_problems(), &report->diags, report->freq_mhz );
     deck_problem_ui_refresh();
 
-    if( rc_config.batch_mode != 0 )
+    if( (rc_config.batch_mode != 0) && step_diags_failed(&report->diags) )
       xnec2c_queue_quit();
     else
     {
-      /* An operator reads the listed error */
+      /* An operator reads the listed problems, and warnings leave a batch run
+       * computing */
     }
   }
 
@@ -1191,23 +1182,27 @@ freq_step_fault_list( gpointer data )
 }
 
 /**
- * freq_step_fault_post() - hand a faulted sweep step's error to the GTK main
- * thread
+ * freq_step_diags_post() - hand a sweep step's errors and warnings to the GTK
+ * main thread
  * @state: loop state naming the model generation its sweep computes
- * @fstep: faulted sweep step
+ * @fstep: collected sweep step
  *
- * Copies the step's fault record, which is rewritten when the step computes
- * again.
+ * Copies the step's record, which is rewritten when the step computes again.
  */
 static void
-freq_step_fault_post( const freq_loop_state_t *state, int fstep )
+freq_step_diags_post( const freq_loop_state_t *state, int fstep )
 {
-  freq_step_fault_report_t *report = NULL;
+  freq_step_report_t *report = NULL;
+
+  /* Most steps raise nothing */
+  if( likely(step_diags_empty(&step_diags[fstep])) )
+    return;
 
   mem_new( &report );
   report->generation = state->generation;
-  report->fault = step_fault[fstep];
-  g_idle_add_once( freq_step_fault_list, report );
+  report->freq_mhz = save.freq[fstep];
+  report->diags = step_diags[fstep];
+  g_idle_add_once( freq_step_diags_list, report );
 }
 
 /*
@@ -1217,9 +1212,10 @@ freq_step_fault_post( const freq_loop_state_t *state, int fstep )
  *
  * A raced result returns the child through freq_loop_validate_result and
  * leaves its step for recalculation.  A result whose computation raised an
- * error leaves its step uncomputed, stops the sweep so the dispatch scan
- * never sends the step again, and hands the error to the GTK main thread,
- * which lists it as a run problem; every other result marks its step computed.
+ * error leaves its step uncomputed and stops the sweep so the dispatch scan
+ * never sends the step again; every other result marks its step computed.  The
+ * errors and warnings of either go to the GTK main thread, which lists them as
+ * run problems.
  */
 static void
 freq_loop_accept_result( freq_loop_state_t *state, child_proc_t *child )
@@ -1229,13 +1225,12 @@ freq_loop_accept_result( freq_loop_state_t *state, child_proc_t *child )
   if( !freq_loop_validate_result( state, child ) )
     return;
 
-  if( step_fault[fstep].failed )
-  {
+  if( step_diags_failed(&step_diags[fstep]) )
     freq_sweep_stop_request();
-    freq_step_fault_post( state, fstep );
-  }
   else
     save.fstep[fstep] = 1;
+
+  freq_step_diags_post( state, fstep );
 
   child->assigned_step = -1;
   idle_stack_push( state, child );
