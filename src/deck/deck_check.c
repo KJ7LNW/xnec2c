@@ -350,27 +350,41 @@ deck_fr_stepping( const deck_card_fields_t *card )
 /*-----------------------------------------------------------------------*/
 
 /**
- * check_frequency_range() - check that an FR card's range ends above its start
+ * check_frequency_range() - check that an FR card sweeps upward from above 0 MHz
  * @list: problem list taking the failure
  * @at: the card checked
  * @card: the card's fields, I1 its stepping form, F1 its first frequency and,
  *        for the range forms 2 and 3, F2 its last; a range given high to low is
  *        swapped in place to run from its low end
  *
- * Each problem names F2, which states the range's end or the step reaching it.
+ * A frequency at or below 0 MHz names the field holding it; every other problem
+ * names F2, which states the range's end or the step reaching it.
  *
- * Return: DECK_CARD_SKIP when a card sweeping more than one frequency, its
- * range swapped, still ends at or below its first frequency, else
- * DECK_CARD_ACCEPT
+ * Return: DECK_CARD_SKIP when a card's sweep reaches 0 MHz or below, or a card
+ * sweeping more than one frequency, its range swapped, still ends at or below
+ * its first frequency, else DECK_CARD_ACCEPT
  */
   static deck_card_verdict_t
 check_frequency_range( deck_problems_t *list, deck_card_t at, deck_card_fields_t *card )
 {
   gboolean range_form = (card->iv[0] == 2) || (card->iv[0] == 3);
+  gboolean reversed = range_form && FREQ_LT(card->fv[1], card->fv[0]);
   deck_fr_stepping_t stepping = deck_fr_stepping( card );
+
+  /* A range given high to low holds its lowest frequency in F2 */
+  double lowest = reversed ? card->fv[1] : card->fv[0];
+  deck_field_t lowest_field = reversed ? DECK_FIELD_F2 : DECK_FIELD_F1;
   deck_card_verdict_t verdict;
 
-  if( range_form && FREQ_LT(card->fv[1], card->fv[0]) )
+  if( FREQ_LE(lowest, 0.0) )
+  {
+    /* A segment's length in wavelengths takes its frequency's sign, and the
+     * field integrations never finish over a negative length */
+    deck_problem_add( list, at, DECK_ERROR, lowest_field,
+        _("Frequency too low: is %g MHz, must be above 0 MHz"), lowest );
+    verdict = DECK_CARD_SKIP;
+  }
+  else if( reversed )
   {
     double first = card->fv[0];
 
@@ -382,6 +396,16 @@ check_frequency_range( deck_problems_t *list, deck_card_t at, deck_card_fields_t
     card->fv[0] = card->fv[1];
     card->fv[1] = first;
     verdict = DECK_CARD_ACCEPT;
+  }
+  else if( (stepping.freq_steps > 1) && (stepping.ifreq == 1) &&
+      dl_flt(stepping.delta_freq, 0.0) )
+  {
+    /* Every second step of a negative multiplier lies below 0 MHz; a reversed
+     * range, its multiplier computed ahead of its swap, is judged above */
+    deck_problem_add( list, at, DECK_ERROR, DECK_FIELD_F2,
+        _("Frequency multiplier negative: is %g, must be above 1"),
+        stepping.delta_freq );
+    verdict = DECK_CARD_SKIP;
   }
   else if( (stepping.freq_steps > 1) && (stepping.max_freq <= card->fv[0]) )
   {

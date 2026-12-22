@@ -105,16 +105,20 @@ rom2( double a, double b,
   ze= b;
   s= b- a;
 
-  if( s < 0.0)
+  for( i = 0; i < n; i++ )
+    sum[i]=CPLX_00;
+
+  if( unlikely(s < 0.0) )
   {
-    freq_step_fault_raise( FAULT_SUBJECT_GROUND, 0, _("b less than a") );
+    /* The limits are a segment's ends about its center, which every frequency
+     * above 0 MHz keeps in order; the integration below runs upward and never
+     * passes a lower end */
+    BUG( "rom2() limits reversed by %g wavelengths\n", s );
+    return;
   }
 
   ep= s/(1.0e4* nma);
   zend= ze- ep;
-
-  for( i = 0; i < n; i++ )
-    sum[i]=CPLX_00;
 
   ns= nx;
   nt=0;

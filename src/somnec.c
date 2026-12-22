@@ -297,9 +297,13 @@ hankel( complex double z,
   } /* if( ! init ) */
 
   zms=creal( z*conj(z) );
-  if(zms == 0.0)
+  if( unlikely(zms == 0.0) )
   {
-    freq_step_fault_raise( FAULT_SUBJECT_GROUND, 0, _("Hankel not valid for z = 0") );
+    /* Every contour evlua() integrates in Hankel form stays off the origin */
+    BUG( "hankel() evaluated at z = 0, where it has no value\n" );
+    *h0=CPLX_00;
+    *h0p=CPLX_00;
+    return;
   }
 
   ib=0;
@@ -803,8 +807,12 @@ gshank( complex double start, complex double dela,
 
   } /* for( intx = 1; intx <= maxh; intx++ ) */
 
-  /* No convergence */
-  freq_step_fault_raise( FAULT_SUBJECT_GROUND, 0, _("No convergence") );
+  /* No convergence within MAXH steps; the reflection coefficient ground
+   * computes no Sommerfeld integral */
+  freq_step_fault_raise( FAULT_SUBJECT_GROUND, 0,
+      _("Sommerfeld ground did not converge: dielectric constant is %.4g, "
+        "conductivity %.4g S/m, IPERF 0 avoids this integral"),
+      save.epsr, save.sig );
   return;
 }
 

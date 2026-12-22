@@ -109,10 +109,8 @@ Check_Noise_Warnings(int fstep)
     deck_problem_add( deck_run_problems(),
         deck_card_of_fault( FAULT_SUBJECT_GROUND, 0 ),
         DECK_WARNING, DECK_FIELD_NONE,
-        _("Ground plane detected in model. "
-          "Ta results will overcount ground effects. "
-          "Free-space models are standard for antenna "
-          "temperature evaluation."));
+        _("Antenna temperature (Ta) overcounts ground: the model sets a "
+          "ground, expected free space"));
   }
   else
   {
@@ -128,11 +126,10 @@ Check_Noise_Warnings(int fstep)
     deck_problem_add( deck_run_problems(),
         deck_card_last( DECK_SECTION_COMMAND, "RP" ),
         DECK_WARNING, DECK_FIELD_NONE,
-        _("Max gain at θ=%.0f° (%.0f° from XY plane). "
-          "Convention assumes beam in XY plane with "
-          "observation elevation set by spinbutton."),
+        _("Beam outside XY plane: gain peaks at θ = %.0f°, expected within "
+          "%g° of 90° for antenna temperature"),
         rad_pattern[fstep].max_gain_tht[pol],
-        off_axis);
+        fpat.dth);
   }
   else
   {

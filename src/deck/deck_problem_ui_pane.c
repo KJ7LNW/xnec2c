@@ -184,7 +184,6 @@ static void
 problem_pane_row_add( GtkListStore *store, const deck_problem_t *problem )
 {
   char *card = deck_card_label( problem->card );
-  char *text = mesg_fold_line( g_strdup(problem->text) );
   gchar *line;
 
   /* Leave the line blank for a card a repair inserted, which has none */
@@ -197,7 +196,7 @@ problem_pane_row_add( GtkListStore *store, const deck_problem_t *problem )
       PROBLEM_COLUMN_ICON,     severity_styles[problem->severity].icon,
       PROBLEM_COLUMN_CARD,     card,
       PROBLEM_COLUMN_LINE,     line,
-      PROBLEM_COLUMN_TEXT,     text,
+      PROBLEM_COLUMN_TEXT,     problem->text,
       PROBLEM_COLUMN_SEVERITY, problem->severity,
       PROBLEM_COLUMN_SECTION,  problem->card.section,
       PROBLEM_COLUMN_ROW,      problem->card.row,
@@ -208,7 +207,6 @@ problem_pane_row_add( GtkListStore *store, const deck_problem_t *problem )
       -1 );
 
   g_free( line );
-  g_free( text );
   g_free( card );
 }
 

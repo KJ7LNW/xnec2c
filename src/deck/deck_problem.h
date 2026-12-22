@@ -88,7 +88,7 @@ typedef struct
    * and never released; NULL for a card field */
   const char     *subject;
 
-  /* Translated message with its newlines; a managed string */
+  /* Translated one-line message; a managed string */
   char *text;
 } deck_problem_t;
 

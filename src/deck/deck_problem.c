@@ -132,9 +132,33 @@ deck_card_location( const char *deck, deck_card_t at )
 }
 
 /**
+ * deck_message_vformat() - format a problem or repair message as one line
+ * @fmt: printf-style message format
+ * @args: arguments matching @fmt
+ *
+ * The problem pane and the console each show a message on one line, so a
+ * message holding a line break is a program bug, reported and folded.
+ *
+ * Return: the one-line message; released with g_free()
+ */
+static gchar *
+deck_message_vformat( const char *fmt, va_list args )
+{
+  gchar *text = g_strdup_vprintf( fmt, args );
+
+  if( unlikely(strchr(text, '\n') != NULL) )
+  {
+    mesg_fold_line( text );
+    BUG( "deck message holds a line break: %s\n", text );
+  }
+
+  return( text );
+}
+
+/**
  * deck_problem_line() - compose the one-line log text naming a card
  * @at: card the line names
- * @text: message, possibly holding newlines
+ * @text: one-line message
  *
  * Return: "<deck path>:<line>: <MN> <row>: <text>", omitting the line of an
  * inserted card, or "<deck path>: <text>" when @at names no card; released
@@ -143,7 +167,6 @@ deck_card_location( const char *deck, deck_card_t at )
 static gchar *
 deck_problem_line( deck_card_t at, const char *text )
 {
-  gchar *folded = mesg_fold_line( g_strdup(text) );
   gchar *location = deck_card_location( rc_config.input_file, at );
   gchar *card, *line;
 
@@ -158,10 +181,9 @@ deck_problem_line( deck_card_t at, const char *text )
     g_free( label );
   }
 
-  line = g_strdup_printf( "%s%s%s", location, card, folded );
+  line = g_strdup_printf( "%s%s%s", location, card, text );
   g_free( card );
   g_free( location );
-  g_free( folded );
 
   return( line );
 }
@@ -207,7 +229,7 @@ static void
 deck_problem_vrecord( deck_problems_t *list, const deck_problem_t *found,
     const char *fmt, va_list args )
 {
-  gchar *text = g_strdup_vprintf( fmt, args );
+  gchar *text = deck_message_vformat( fmt, args );
   deck_problem_t problem = *found;
   gchar *line;
   int count;
@@ -428,7 +450,7 @@ deck_repair_log( deck_card_t at, const char *fmt, ... )
   gchar *text, *line;
 
   va_start( args, fmt );
-  text = g_strdup_vprintf( fmt, args );
+  text = deck_message_vformat( fmt, args );
   va_end( args );
 
   line = deck_problem_line( at, text );

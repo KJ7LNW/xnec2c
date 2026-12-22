@@ -1296,9 +1296,8 @@ int factr( int n, complex double *a, int *ip, int ndim)
       and division by zero will occur if it is used to solve a system of equations.
     */
     freq_step_fault_raise( FAULT_SUBJECT_NONE, 0,
-        _("The interaction matrix is singular, so this frequency step has no "
-          "solution; look for coincident segments or conflicting network "
-          "cards") );
+        _("Matrix singular: coincident segments or conflicting network cards "
+          "cause this") );
   }
   else if( info < 0 )
     BUG( "zgetrf argument %d is illegal\n", (int)-info );

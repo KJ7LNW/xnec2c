@@ -45,12 +45,21 @@
 #include "calculations.h"
 #include "shared.h"
 
-/* Problem text of a segment whose junction connections disagree, which each
- * basis function setup lists */
-/* xgettext:c-format */
-static const char *const segment_connection_text =
-  N_("Segment %d connection error: a segment joined at one of its ends does "
-     "not join back; make the segment ends meeting there coincide");
+/*-------------------------------------------------------------------*/
+
+/**
+ * segment_connection_fault() - void the computing frequency step over a
+ * segment joined to one that does not join back
+ * @idx: 0-based index of the segment
+ */
+  static void
+segment_connection_fault( int idx )
+{
+  freq_step_fault_raise( FAULT_SUBJECT_SEGMENT, idx,
+      _("Segment joined one way: tag %d segment %d joins one that does not "
+        "join back, their ends must coincide"),
+      data.segments[idx].itag, segment_tag_position( idx ) );
+}
 
 /*-------------------------------------------------------------------*/
 
@@ -121,8 +130,7 @@ tbf( int i, int icap )
             continue;
           else
           {
-            freq_step_fault_raise( FAULT_SUBJECT_SEGMENT, i - 1,
-                _(segment_connection_text), i );
+            segment_connection_fault( i - 1 );
           }
         }
 
@@ -1076,8 +1084,7 @@ sbf( int i, int is, double *aa, double *bb, double *cc )
         {
           if( jcox == 0 )
           {
-            freq_step_fault_raise( FAULT_SUBJECT_SEGMENT, i - 1,
-                _(segment_connection_text), i );
+            segment_connection_fault( i - 1 );
           }
           else continue;
         }
@@ -1294,8 +1301,7 @@ trio( int j )
 
       if( jcox == 0 )
       {
-        freq_step_fault_raise( FAULT_SUBJECT_SEGMENT, j - 1,
-            _(segment_connection_text), j );
+        segment_connection_fault( j - 1 );
       }
       else continue;
 

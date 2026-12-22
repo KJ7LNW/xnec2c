@@ -732,9 +732,9 @@ load( int *ldtyp, int *ldtag, int *ldtagf, int *ldtagt,
 
     if( ichk == 0 )
     {
-      pr_err("loading data card error, no segment has an itag = %d\n", ldtags);
-      Stop( ERR_STOP, _("Loading data card\n"
-            "Tag number mismatch error") );
+      Stop( ERR_STOP, _("Load (LD) matches no segment: sets tag %d segments %d "
+            "to %d, the structure holds %d segments"),
+          ldtags, ldtagf[istepx], ldtagt[istepx], data.n );
     }
 
   } /* while( TRUE ) */
