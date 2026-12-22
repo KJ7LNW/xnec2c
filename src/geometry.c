@@ -74,6 +74,140 @@
 #define KERNEL_EXTENDED_RATIO_MIN      0.5
 #define KERNEL_EXTENDED_RATIO_ACCURATE 2.0
 
+/* Segment checks listing their faults through segment_checks[]; the problems one
+ * verify pass finds list in this order */
+enum
+{
+  SEGMENT_CHECK_COINCIDENT,
+  SEGMENT_CHECK_NEAR_MISS,
+  SEGMENT_CHECK_NEIGHBOR,
+  SEGMENT_CHECK_LENGTH_MIN,
+  SEGMENT_CHECK_LENGTH_MAX,
+  SEGMENT_CHECK_LENGTH_FINE,
+  SEGMENT_CHECK_THIN_MIN,
+  SEGMENT_CHECK_EXTENDED_MIN,
+  SEGMENT_CHECK_THIN_ACCURATE,
+  SEGMENT_CHECK_EXTENDED_ACCURATE,
+  SEGMENT_CHECK_COUNT
+};
+
+/* Severity, faulty part, text and value digits of each segment check */
+static const deck_segment_check_t segment_checks[SEGMENT_CHECK_COUNT] =
+{
+  [SEGMENT_CHECK_COINCIDENT] =
+  {
+    .severity = DECK_WARNING,
+    .part     = DECK_PART_POSITION,
+    /* xgettext:c-format */
+    .single   = N_("Segments coincide: %s with %s"),
+  },
+  [SEGMENT_CHECK_NEAR_MISS] =
+  {
+    .severity = DECK_WARNING,
+    .part     = DECK_PART_POSITION,
+    /* xgettext:c-format */
+    .single   = N_("Segment ends nearly meet: are %3$s m apart, NEC2 joins ends "
+      "within %4$s m, %1$s and %2$s"),
+    .digits   = { 4, 4 },
+  },
+  [SEGMENT_CHECK_NEIGHBOR] =
+  {
+    .severity = DECK_WARNING,
+    .part     = DECK_PART_SUBDIVISION,
+    /* xgettext:c-format */
+    .single   = N_("Segment too short beside neighbor: %1$s is %3$s m, expected "
+      "at least %4$s m, %5$s%% of %2$s"),
+    /* xgettext:c-format */
+    .range    = N_("Segment too short beside neighbor: %1$s are %3$s m, expected "
+      "at least %4$s m, %5$s%% of %2$s"),
+    .digits   = { 4, 4, 4 },
+  },
+  [SEGMENT_CHECK_LENGTH_MIN] =
+  {
+    .severity = DECK_WARNING,
+    .part     = DECK_PART_SUBDIVISION,
+    /* xgettext:c-format */
+    .single   = N_("Segment too short: %s is %s m, expected at least %s m (%s λ) "
+      "at %s MHz"),
+    /* xgettext:c-format */
+    .range    = N_("Segment too short: %s are %s m, expected at least %s m (%s λ) "
+      "at %s MHz"),
+    .digits   = { 4, 4, 4, 6 },
+  },
+  [SEGMENT_CHECK_LENGTH_MAX] =
+  {
+    .severity = DECK_WARNING,
+    .part     = DECK_PART_SUBDIVISION,
+    /* xgettext:c-format */
+    .single   = N_("Segment too long: %s is %s m, expected at most %s m (%s λ) "
+      "at %s MHz"),
+    /* xgettext:c-format */
+    .range    = N_("Segment too long: %s are %s m, expected at most %s m (%s λ) "
+      "at %s MHz"),
+    .digits   = { 4, 4, 4, 6 },
+  },
+  [SEGMENT_CHECK_LENGTH_FINE] =
+  {
+    .severity = DECK_INFO,
+    .part     = DECK_PART_SUBDIVISION,
+    /* xgettext:c-format */
+    .single   = N_("Segment long for fast-changing current: %s is %s m, expected "
+      "at most %s m (%s λ) at %s MHz"),
+    /* xgettext:c-format */
+    .range    = N_("Segment long for fast-changing current: %s are %s m, expected "
+      "at most %s m (%s λ) at %s MHz"),
+    .digits   = { 4, 4, 4, 6 },
+  },
+  [SEGMENT_CHECK_THIN_MIN] =
+  {
+    .severity = DECK_WARNING,
+    .part     = DECK_PART_SUBDIVISION,
+    /* xgettext:c-format */
+    .single   = N_("Segment too thick for thin-wire kernel: %s has length/radius "
+      "%s, expected at least %s, or %s with an EK card"),
+    /* xgettext:c-format */
+    .range    = N_("Segment too thick for thin-wire kernel: %s have length/radius "
+      "%s, expected at least %s, or %s with an EK card"),
+    .digits   = { 4, 4, 4 },
+  },
+  [SEGMENT_CHECK_EXTENDED_MIN] =
+  {
+    .severity = DECK_WARNING,
+    .part     = DECK_PART_SUBDIVISION,
+    /* xgettext:c-format */
+    .single   = N_("Segment too thick for extended kernel: %s has length/radius "
+      "%s, expected at least %s"),
+    /* xgettext:c-format */
+    .range    = N_("Segment too thick for extended kernel: %s have length/radius "
+      "%s, expected at least %s"),
+    .digits   = { 4, 4 },
+  },
+  [SEGMENT_CHECK_THIN_ACCURATE] =
+  {
+    .severity = DECK_INFO,
+    .part     = DECK_PART_SUBDIVISION,
+    /* xgettext:c-format */
+    .single   = N_("Thin-wire kernel imprecise: %s has length/radius %s, expected "
+      "at least %s, or %s with an EK card, for error within 1%%"),
+    /* xgettext:c-format */
+    .range    = N_("Thin-wire kernel imprecise: %s have length/radius %s, expected "
+      "at least %s, or %s with an EK card, for error within 1%%"),
+    .digits   = { 4, 4, 4 },
+  },
+  [SEGMENT_CHECK_EXTENDED_ACCURATE] =
+  {
+    .severity = DECK_INFO,
+    .part     = DECK_PART_SUBDIVISION,
+    /* xgettext:c-format */
+    .single   = N_("Extended kernel imprecise: %s has length/radius %s, expected "
+      "at least %s for error within 1%%"),
+    /* xgettext:c-format */
+    .range    = N_("Extended kernel imprecise: %s have length/radius %s, expected "
+      "at least %s for error within 1%%"),
+    .digits   = { 4, 4 },
+  },
+};
+
 /**
  * segment_below_ground_report() - list a segment end below the ground plane
  * @idx: 0-based index of the segment
@@ -1609,8 +1743,7 @@ static gboolean
 verify_coincident_segments(void)
 {
   gboolean retval = TRUE;
-  deck_element_faults_t *faults = deck_element_faults_new( DECK_LOCUS_SEGMENT,
-      DECK_WARNING, DECK_PART_POSITION );
+  deck_segment_fault_t *faults = NULL;
 
   /* List each segment at its card against the first earlier segment it
    * coincides with */
@@ -1622,14 +1755,12 @@ verify_coincident_segments(void)
     if (i == j)
       continue;
 
-    deck_element_pair_fault_add( faults, j, i,
-        _("Segments coincide: tag %d segment %d with tag %d segment %d"),
-        data.segments[j].itag, segment_tag_position( j ),
-        data.segments[i].itag, segment_tag_position( i ) );
+    deck_segment_pair_fault_add( &faults,
+        &segment_checks[SEGMENT_CHECK_COINCIDENT], j, i, NULL );
     retval = FALSE;
   }
 
-  deck_element_faults_report( &faults );
+  deck_segment_faults_report( &faults );
   return retval;
 }
 
@@ -1673,8 +1804,7 @@ static gboolean
 verify_near_miss_junctions(void)
 {
   gboolean retval = TRUE;
-  deck_element_faults_t *faults = deck_element_faults_new( DECK_LOCUS_SEGMENT,
-      DECK_WARNING, DECK_PART_POSITION );
+  deck_segment_fault_t *faults = NULL;
 
   /* List each segment at its card against the first earlier segment whose
    * end it nearly meets */
@@ -1686,16 +1816,14 @@ verify_near_miss_junctions(void)
     if (i == j)
       continue;
 
-    deck_element_pair_fault_add( faults, j, i,
-        _("Segment ends nearly meet: are %.4g m apart, NEC2 joins ends within %.4g m, tag %d segment %d and tag %d segment %d"),
-        calc_closest_end_gap(&data.segments[i], &data.segments[j]),
-        segments_junction_threshold(&data.segments[i], &data.segments[j]),
-        data.segments[j].itag, segment_tag_position( j ),
-        data.segments[i].itag, segment_tag_position( i ) );
+    deck_segment_pair_fault_add( &faults,
+        &segment_checks[SEGMENT_CHECK_NEAR_MISS], j, i, (double[]){
+          calc_closest_end_gap(&data.segments[i], &data.segments[j]),
+          segments_junction_threshold(&data.segments[i], &data.segments[j]) } );
     retval = FALSE;
   }
 
-  deck_element_faults_report( &faults );
+  deck_segment_faults_report( &faults );
   return retval;
 }
 
@@ -1704,8 +1832,7 @@ static gboolean
 verify_relative_lengths(void)
 {
   gboolean retval = TRUE;
-  deck_element_faults_t *faults = deck_element_faults_new( DECK_LOCUS_SEGMENT,
-      DECK_WARNING, DECK_PART_SUBDIVISION );
+  deck_segment_fault_t *faults = NULL;
 
   for (int i = 0; i < data.n; i++) {
     double xi = data.segments[i].x2 - data.segments[i].x1;
@@ -1738,11 +1865,10 @@ verify_relative_lengths(void)
         if (gap_would_connect(calc_closest_end_gap(&data.segments[i], &data.segments[j]),
                               fmax(slen_i, slen_j))) {
           
-          deck_element_fault_add( faults, i,
-              _("Segment too short beside neighbor: tag %d segment %d is %.4g m, expected at least %.4g m, %g%% of tag %d segment %d"),
-              data.segments[i].itag, segment_tag_position( i ), seg_len,
-              other_len * SEGMENT_NEIGHBOR_RATIO_MIN, SEGMENT_NEIGHBOR_RATIO_MIN * 100.0,
-              data.segments[j].itag, segment_tag_position( j ) );
+          deck_segment_pair_fault_add( &faults,
+              &segment_checks[SEGMENT_CHECK_NEIGHBOR], i, j,
+              (double[]){ seg_len, other_len * SEGMENT_NEIGHBOR_RATIO_MIN,
+                SEGMENT_NEIGHBOR_RATIO_MIN * 100.0 } );
           retval = FALSE;
           break;
         }
@@ -1750,7 +1876,7 @@ verify_relative_lengths(void)
     }
   }
 
-  deck_element_faults_report( &faults );
+  deck_segment_faults_report( &faults );
   return retval;
 }
 
@@ -1764,12 +1890,7 @@ verify_wavelength_limits(double highest_mhz)
     return;
 
   double wavelength = CVEL / highest_mhz;
-  deck_element_faults_t *too_short = deck_element_faults_new( DECK_LOCUS_SEGMENT,
-      DECK_WARNING, DECK_PART_SUBDIVISION );
-  deck_element_faults_t *too_long = deck_element_faults_new( DECK_LOCUS_SEGMENT,
-      DECK_WARNING, DECK_PART_SUBDIVISION );
-  deck_element_faults_t *coarse = deck_element_faults_new( DECK_LOCUS_SEGMENT,
-      DECK_INFO, DECK_PART_SUBDIVISION );
+  deck_segment_fault_t *faults = NULL;
 
   for (int i = 0; i < data.n; i++) {
     double xi = data.segments[i].x2 - data.segments[i].x1;
@@ -1779,38 +1900,30 @@ verify_wavelength_limits(double highest_mhz)
     double seg_lambda = seg_len / wavelength;
 
     if (dl_flt(seg_lambda, SEGMENT_LAMBDA_MIN)) {
-      deck_element_fault_add( too_short, i,
-          _("Segment too short: tag %d segment %d is %.4g m, expected at least %.4g m (%g λ) at %.6g MHz"),
-          data.segments[i].itag, segment_tag_position( i ), seg_len,
-          SEGMENT_LAMBDA_MIN * wavelength, SEGMENT_LAMBDA_MIN, highest_mhz );
+      deck_segment_fault_add( &faults, &segment_checks[SEGMENT_CHECK_LENGTH_MIN], i,
+          (double[]){ seg_len, SEGMENT_LAMBDA_MIN * wavelength,
+            SEGMENT_LAMBDA_MIN, highest_mhz } );
     }
     else if (dl_fgt(seg_lambda, SEGMENT_LAMBDA_MAX)) {
-      deck_element_fault_add( too_long, i,
-          _("Segment too long: tag %d segment %d is %.4g m, expected at most %.4g m (%g λ) at %.6g MHz"),
-          data.segments[i].itag, segment_tag_position( i ), seg_len,
-          SEGMENT_LAMBDA_MAX * wavelength, SEGMENT_LAMBDA_MAX, highest_mhz );
+      deck_segment_fault_add( &faults, &segment_checks[SEGMENT_CHECK_LENGTH_MAX], i,
+          (double[]){ seg_len, SEGMENT_LAMBDA_MAX * wavelength,
+            SEGMENT_LAMBDA_MAX, highest_mhz } );
     }
     else if (dl_fgt(seg_lambda, SEGMENT_LAMBDA_FINE)) {
-      deck_element_fault_add( coarse, i,
-          _("Segment long for fast-changing current: tag %d segment %d is %.4g m, expected at most %.4g m (%g λ) at %.6g MHz"),
-          data.segments[i].itag, segment_tag_position( i ), seg_len,
-          SEGMENT_LAMBDA_FINE * wavelength, SEGMENT_LAMBDA_FINE, highest_mhz );
+      deck_segment_fault_add( &faults, &segment_checks[SEGMENT_CHECK_LENGTH_FINE], i,
+          (double[]){ seg_len, SEGMENT_LAMBDA_FINE * wavelength,
+            SEGMENT_LAMBDA_FINE, highest_mhz } );
     }
   }
 
-  deck_element_faults_report( &too_short );
-  deck_element_faults_report( &too_long );
-  deck_element_faults_report( &coarse );
+  deck_segment_faults_report( &faults );
 }
 
 /* Check segment length/radius ratios */
 static void
 verify_kernel_limits(void)
 {
-  deck_element_faults_t *invalid = deck_element_faults_new( DECK_LOCUS_SEGMENT,
-      DECK_WARNING, DECK_PART_SUBDIVISION );
-  deck_element_faults_t *inaccurate = deck_element_faults_new( DECK_LOCUS_SEGMENT,
-      DECK_INFO, DECK_PART_SUBDIVISION );
+  deck_segment_fault_t *faults = NULL;
 
   for (int i = 0; i < data.n; i++) {
     double xi = data.segments[i].x2 - data.segments[i].x1;
@@ -1822,37 +1935,29 @@ verify_kernel_limits(void)
     if (!calc_data.iexk)
     {
       if (dl_flt(delta_a, KERNEL_THIN_RATIO_MIN)) {
-        deck_element_fault_add( invalid, i,
-            _("Segment too thick for thin-wire kernel: tag %d segment %d has length/radius %.4g, expected at least %g, or %g with an EK card"),
-            data.segments[i].itag, segment_tag_position( i ), delta_a,
-            KERNEL_THIN_RATIO_MIN, KERNEL_EXTENDED_RATIO_MIN );
+        deck_segment_fault_add( &faults, &segment_checks[SEGMENT_CHECK_THIN_MIN], i,
+            (double[]){ delta_a, KERNEL_THIN_RATIO_MIN, KERNEL_EXTENDED_RATIO_MIN } );
       }
       else if (dl_flt(delta_a, KERNEL_THIN_RATIO_ACCURATE)) {
-        deck_element_fault_add( inaccurate, i,
-            _("Thin-wire kernel imprecise: tag %d segment %d has length/radius %.4g, expected at least %g, or %g with an EK card, for error within 1%%"),
-            data.segments[i].itag, segment_tag_position( i ), delta_a,
-            KERNEL_THIN_RATIO_ACCURATE, KERNEL_EXTENDED_RATIO_ACCURATE );
+        deck_segment_fault_add( &faults, &segment_checks[SEGMENT_CHECK_THIN_ACCURATE], i,
+            (double[]){ delta_a, KERNEL_THIN_RATIO_ACCURATE,
+              KERNEL_EXTENDED_RATIO_ACCURATE } );
       }
     }
     else
     {
       if (dl_flt(delta_a, KERNEL_EXTENDED_RATIO_MIN)) {
-        deck_element_fault_add( invalid, i,
-            _("Segment too thick for extended kernel: tag %d segment %d has length/radius %.4g, expected at least %g"),
-            data.segments[i].itag, segment_tag_position( i ), delta_a,
-            KERNEL_EXTENDED_RATIO_MIN );
+        deck_segment_fault_add( &faults, &segment_checks[SEGMENT_CHECK_EXTENDED_MIN], i,
+            (double[]){ delta_a, KERNEL_EXTENDED_RATIO_MIN } );
       }
       else if (dl_flt(delta_a, KERNEL_EXTENDED_RATIO_ACCURATE)) {
-        deck_element_fault_add( inaccurate, i,
-            _("Extended kernel imprecise: tag %d segment %d has length/radius %.4g, expected at least %g for error within 1%%"),
-            data.segments[i].itag, segment_tag_position( i ), delta_a,
-            KERNEL_EXTENDED_RATIO_ACCURATE );
+        deck_segment_fault_add( &faults, &segment_checks[SEGMENT_CHECK_EXTENDED_ACCURATE], i,
+            (double[]){ delta_a, KERNEL_EXTENDED_RATIO_ACCURATE } );
       }
     }
   }
 
-  deck_element_faults_report( &invalid );
-  deck_element_faults_report( &inaccurate );
+  deck_segment_faults_report( &faults );
 }
 
 /* Main verification function that calls individual test functions */

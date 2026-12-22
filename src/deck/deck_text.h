@@ -9,8 +9,28 @@
 #include "deck_problem.h"
 #include "../common.h"
 
-/* Faults one element check found, grouped by the card creating each element */
-typedef struct deck_element_faults deck_element_faults_t;
+/* Most values a segment check's text gives */
+#define DECK_SEGMENT_CHECK_VALUES 4
+
+/* What one segment geometry check lists: the severity and the faulty part of
+ * its problems, and their text */
+typedef struct
+{
+  deck_severity_t      severity;
+  deck_element_part_t  part;
+
+  /* Text for one segment, and text for a range of them, NULL when the first
+   * reads for both.  Each takes strings: the faulty segments, the segments they
+   * fail against when the check compares pairs, then the check's values */
+  const char          *single;
+  const char          *range;
+
+  /* Significant digits each value shows, ended by 0 */
+  int                  digits[DECK_SEGMENT_CHECK_VALUES + 1];
+} deck_segment_check_t;
+
+/* Range of segments one check lists as one problem */
+typedef struct deck_segment_fault deck_segment_fault_t;
 
 gboolean deck_text_open( char *path );
 deck_card_t deck_card_current( void );
@@ -20,13 +40,12 @@ deck_card_t deck_card_last( deck_section_t section, const char *mnemonic );
 void deck_locus_report( deck_problems_t *list, deck_locus_t locus,
     deck_severity_t severity, const char *fmt, ... )
   __attribute__((format(printf, 4, 5)));
-deck_element_faults_t *deck_element_faults_new( deck_locus_kind_t kind,
-    deck_severity_t severity, deck_element_part_t part );
-void deck_element_fault_add( deck_element_faults_t *faults, int index,
-    const char *fmt, ... ) __attribute__((format(printf, 3, 4)));
-void deck_element_pair_fault_add( deck_element_faults_t *faults, int index,
-    int partner, const char *fmt, ... ) __attribute__((format(printf, 4, 5)));
-void deck_element_faults_report( deck_element_faults_t **faults );
+void deck_segment_fault_add( deck_segment_fault_t **faults,
+    const deck_segment_check_t *check, int index, const double *values );
+void deck_segment_pair_fault_add( deck_segment_fault_t **faults,
+    const deck_segment_check_t *check, int index, int partner,
+    const double *values );
+void deck_segment_faults_report( deck_segment_fault_t **faults );
 void deck_repair_append( deck_section_t section, const char *mnemonic,
     const char *fmt, ... ) __attribute__((format(printf, 3, 4)));
 void deck_card_table_free( void );

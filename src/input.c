@@ -65,6 +65,20 @@ static const double freq_default_mhz = CVEL;
 // For use if you need to pr_debug based on line number in readgm()
 static int readgm_line_count = 0;
 
+/* Check of a wire's length and radius, whose fault rejects the deck */
+static const deck_segment_check_t segment_extent_check =
+{
+  .severity = DECK_ERROR,
+  .part     = DECK_PART_POSITION,
+  /* xgettext:c-format */
+  .single   = N_("Segment lacks length or radius: %s is %s m long with radius "
+    "%s m, both must be above 0 m"),
+  /* xgettext:c-format */
+  .range    = N_("Segment lacks length or radius: %s are %s m long with radius "
+    "%s m, both must be above 0 m"),
+  .digits   = { 4, 4 },
+};
+
 /* Forward declarations for internal helper functions */
 static void parse_sy_card(const char *line_content);
 static gboolean validate_card_characters(const char *line_buf, int start_idx, int len);
@@ -945,8 +959,7 @@ datagn( void )
         {
           /* Wires of no length or radius, which reject the deck once each card
            * creating one is listed */
-          deck_element_faults_t *faults = deck_element_faults_new(
-              DECK_LOCUS_SEGMENT, DECK_ERROR, DECK_PART_POSITION );
+          deck_segment_fault_t *faults = NULL;
           gboolean refused = FALSE;
 
           /* Segments already allocated; compute derived fields */
@@ -977,17 +990,14 @@ datagn( void )
 
             if( (data.segments[i].si <= 1.0e-20) || (data.segments[i].bi <= 0.0) )
             {
-              deck_element_fault_add( faults, i,
-                  _("Segment lacks length or radius: tag %d segment %d is "
-                    "%.4g m long with radius %.4g m, both must be above 0 m"),
-                  data.segments[i].itag, segment_tag_position( i ),
-                  data.segments[i].si, data.segments[i].bi );
+              deck_segment_fault_add( &faults, &segment_extent_check, i,
+                  (double[]){ data.segments[i].si, data.segments[i].bi } );
               refused = TRUE;
             }
 
           } /* for( i = 0; i < data.n; i++ ) */
 
-          deck_element_faults_report( &faults );
+          deck_segment_faults_report( &faults );
           if( refused ) return( FALSE );
 
         } /* if( data.n != 0) */
