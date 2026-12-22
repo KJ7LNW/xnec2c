@@ -943,6 +943,12 @@ datagn( void )
 
         if( data.n != 0)
         {
+          /* Wires of no length or radius, which reject the deck once each card
+           * creating one is listed */
+          deck_element_faults_t *faults = deck_element_faults_new(
+              DECK_ELEMENT_SEGMENT, DECK_ERROR, DECK_PART_POSITION );
+          gboolean refused = FALSE;
+
           /* Segments already allocated; compute derived fields */
           for( i = 0; i < data.n; i++ )
           {
@@ -971,15 +977,18 @@ datagn( void )
 
             if( (data.segments[i].si <= 1.0e-20) || (data.segments[i].bi <= 0.0) )
             {
-              deck_element_report( DECK_ELEMENT_SEGMENT, i, DECK_ERROR,
-                  DECK_PART_POSITION,
-                  _("Segment %d has length %.3e m and radius %.3e m; give it "
-                    "distinct end points and a positive radius"),
-                  i + 1, data.segments[i].si, data.segments[i].bi );
-              return( FALSE );
+              deck_element_fault_add( faults, i,
+                  _("Segment lacks length or radius: tag %d segment %d is "
+                    "%.4g m long with radius %.4g m, both must be above 0 m"),
+                  data.segments[i].itag, segment_tag_position( i ),
+                  data.segments[i].si, data.segments[i].bi );
+              refused = TRUE;
             }
 
           } /* for( i = 0; i < data.n; i++ ) */
+
+          deck_element_faults_report( &faults );
+          if( refused ) return( FALSE );
 
         } /* if( data.n != 0) */
 

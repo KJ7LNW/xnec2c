@@ -50,23 +50,80 @@
 /* Threshold for skipping O(n²) overlap check on large models */
 #define SEGMENT_OVERLAP_THRESHOLD 1000
 
-/* Problem text of a segment end below the ground plane, which both end
- * checks of a segment list */
-/* xgettext:c-format */
-static const char *const segment_below_ground_text =
-  N_("Segment %d extends below the ground plane at z = 0; raise its ends to "
-     "z = 0 or above");
+/* Cosine of the tilt between a quadrilateral patch's halves at or below which
+ * its corners lie in no one plane */
+#define PATCH_FLAT_COSINE 0.9998
 
-/* Problem texts of an element a plane of symmetry holds, which the check of
- * each reflection axis lists */
-/* xgettext:c-format */
-static const char *const segment_symmetry_text =
-  N_("Segment %d lies in or crosses a plane of symmetry; keep it on one "
-     "side, touching the plane at one end at most");
+/* Segment length, as a part of a joined neighbor's, below which their junction
+ * can be missed or shorted */
+#define SEGMENT_NEIGHBOR_RATIO_MIN 0.01
 
-/* xgettext:c-format */
-static const char *const patch_symmetry_text =
-  N_("Patch %d lies in a plane of symmetry; move its center off that plane");
+/* Segment lengths in wavelengths of the highest frequency: below the minimum
+ * similar current components lose numerical accuracy, above the maximum
+ * segment spacing limits the current's sampling, and above the fine length
+ * accuracy falls where the current changes fast */
+#define SEGMENT_LAMBDA_MIN  0.001
+#define SEGMENT_LAMBDA_FINE 0.05
+#define SEGMENT_LAMBDA_MAX  0.1
+
+/* Segment length to radius ratios of the thin-wire and extended thin-wire
+ * kernels: below the minimum the field error far exceeds 1%, and from the
+ * accurate ratio up it stays within 1% */
+#define KERNEL_THIN_RATIO_MIN          2.0
+#define KERNEL_THIN_RATIO_ACCURATE     8.0
+#define KERNEL_EXTENDED_RATIO_MIN      0.5
+#define KERNEL_EXTENDED_RATIO_ACCURATE 2.0
+
+/**
+ * segment_below_ground_report() - list a segment end below the ground plane
+ * @idx: 0-based index of the segment
+ * @z: height of the end in meters
+ */
+static void
+segment_below_ground_report( int idx, double z )
+{
+  deck_element_report( DECK_ELEMENT_SEGMENT, idx, DECK_ERROR,
+      DECK_PART_POSITION,
+      _("Segment below ground: tag %d segment %d reaches z = %.4g m, must be "
+        "at least 0 m"),
+      data.segments[idx].itag, segment_tag_position( idx ), z );
+}
+
+/**
+ * segment_mirror_report() - list a segment a reflection's mirror plane holds
+ * or cuts
+ * @idx: 0-based index of the segment
+ * @axis: name of the axis the reflection reverses
+ * @end1: first end's coordinate along @axis in meters
+ * @end2: second end's coordinate along @axis in meters
+ */
+static void
+segment_mirror_report( int idx, const char *axis, double end1, double end2 )
+{
+  deck_element_report( DECK_ELEMENT_SEGMENT, idx, DECK_ERROR,
+      DECK_PART_POSITION,
+      _("Segment in or across mirror plane: tag %d segment %d runs %s = %.4g "
+        "to %.4g m, must stay on one side"),
+      data.segments[idx].itag, segment_tag_position( idx ), axis, end1, end2 );
+}
+
+/**
+ * patch_mirror_report() - list a patch whose center a reflection's mirror
+ * plane holds
+ * @idx: 0-based index of the patch
+ * @axis: name of the axis the reflection reverses
+ *
+ * A patch carries no tag, so its center names it.
+ */
+static void
+patch_mirror_report( int idx, const char *axis )
+{
+  deck_element_report( DECK_ELEMENT_PATCH, idx, DECK_ERROR,
+      DECK_PART_POSITION,
+      _("Patch center in mirror plane: is at (%.4g, %.4g, %.4g) m, its %s must "
+        "not be 0"),
+      data.patches[idx].px, data.patches[idx].py, data.patches[idx].pz, axis );
+}
 
 /* Calculate Manhattan distance between points */
 static inline double
@@ -333,9 +390,7 @@ conect( int ignd )
       {
         if( zi1 <= -slen)
         {
-          deck_element_report( DECK_ELEMENT_SEGMENT, i, DECK_ERROR,
-              DECK_PART_POSITION,
-              _(segment_below_ground_text), i + 1 );
+          segment_below_ground_report( i, zi1 );
           return( FALSE );
         }
 
@@ -381,9 +436,7 @@ conect( int ignd )
       {
         if( zi2 <= -slen)
         {
-          deck_element_report( DECK_ELEMENT_SEGMENT, i, DECK_ERROR,
-              DECK_PART_POSITION,
-              _(segment_below_ground_text), i + 1 );
+          segment_below_ground_report( i, zi2 );
           return( FALSE );
         }
 
@@ -393,8 +446,9 @@ conect( int ignd )
           {
             deck_element_report( DECK_ELEMENT_SEGMENT, i, DECK_ERROR,
                 DECK_PART_POSITION,
-                _("Segment %d lies in the ground plane at z = 0; raise an "
-                  "end above the ground"), i + 1 );
+                _("Segment lies in the ground: tag %d segment %d has both "
+                  "ends at z = 0 m, one end must be above 0 m"),
+                data.segments[i].itag, segment_tag_position( i ) );
             return( FALSE );
           }
 
@@ -538,8 +592,10 @@ conect( int ignd )
             {
 	      deck_element_report( DECK_ELEMENT_SEGMENT, j, DECK_ERROR,
 	          DECK_PART_POSITION,
-	          _("Segment %d connects to more segments than a full mesh allows; "
-	            "look for overlapping or nearly connected segments"), j + 1 );
+	          _("Segment connections too many: tag %d segment %d holds %d, must "
+	            "be at most %d, overlapping segments cause this"),
+	          data.segments[j].itag, segment_tag_position( j ), ic,
+	          data.n*(data.n-1) - 1 );
 	      return FALSE;
             }
             mem_array_realloc(&segj.jco, segj.maxcon);
@@ -772,6 +828,27 @@ segment_of_tag( int tag, int nth )
 /*-----------------------------------------------------------------------*/
 
 /**
+ * segment_tag_tally() - count the segments carrying a tag among the
+ * structure's leading segments
+ * @tag: tag number the segments carry
+ * @leading: number of segments to search, from the structure's first
+ *
+ * Return: the number of those segments carrying @tag
+ */
+static int
+segment_tag_tally( int tag, int leading )
+{
+  int count = 0;
+
+  for( int idx = 0; idx < leading; idx++ )
+    count += (data.segments[idx].itag == tag) ? 1 : 0;
+
+  return( count );
+}
+
+/*-----------------------------------------------------------------------*/
+
+/**
  * segment_tag_count() - count the segments carrying a tag
  * @tag: tag number the segments carry
  *
@@ -780,12 +857,7 @@ segment_of_tag( int tag, int nth )
   int
 segment_tag_count( int tag )
 {
-  int count = 0;
-
-  for( int idx = 0; idx < data.n; idx++ )
-    count += (data.segments[idx].itag == tag) ? 1 : 0;
-
-  return( count );
+  return( segment_tag_tally( tag, data.n ) );
 }
 
 /*-----------------------------------------------------------------------*/
@@ -831,6 +903,25 @@ isegno( int itagi, int mx)
     iseg = segment_of_tag( itagi, mx );
 
   return( iseg );
+}
+
+/*-----------------------------------------------------------------------*/
+
+/**
+ * segment_tag_position() - give a segment's position as a deck card names it
+ * @idx: 0-based index of the segment
+ *
+ * Inverts isegno(): a nonzero tag counts the segments carrying it, while tag 0
+ * names a segment by its number in the structure.
+ *
+ * Return: the segment's position under its tag, from 1
+ */
+  int
+segment_tag_position( int idx )
+{
+  int tag = data.segments[idx].itag;
+
+  return( (tag == 0) ? (idx + 1) : segment_tag_tally( tag, idx + 1 ) );
 }
 
 /*-----------------------------------------------------------------------*/
@@ -1097,12 +1188,14 @@ patch(
         data.patches[mi].pbi=.5*( xa+ xst);
         s1x=( xnv* xn2+ ynv* yn2+ znv* zn2)/ xst;
 
-        if( s1x <= 0.9998)
+        if( s1x <= PATCH_FLAT_COSINE)
         {
+          /* Rounding can carry the cosine of opposed halves past -1 */
           deck_element_report( DECK_ELEMENT_PATCH, mi, DECK_ERROR,
               DECK_PART_POSITION,
-              _("Corners of quadrilateral\n"
-                "patch do not lie in a plane") );
+              _("Quadrilateral patch not flat: its halves tilt %.4g° apart, "
+                "must be at most %.4g°"),
+              acos( fmax(s1x, -1.0) ) * TODEG, acos( PATCH_FLAT_COSINE ) * TODEG );
           return( FALSE );
         }
 
@@ -1206,9 +1299,7 @@ reflc( int ix, int iy, int iz, int iti, int nop )
 
           if( (fabs(e1)+fabs(e2) <= 1.0e-5) || (e1*e2 < -1.0e-6) )
           {
-            deck_element_report( DECK_ELEMENT_SEGMENT, i, DECK_ERROR,
-                DECK_PART_POSITION,
-                _(segment_symmetry_text), i + 1 );
+            segment_mirror_report( i, "z", e1, e2 );
             return( FALSE );
           }
 
@@ -1243,9 +1334,7 @@ reflc( int ix, int iy, int iz, int iti, int nop )
           nx = i+data.m;
           if( fabs(data.patches[i].pz) <= 1.0e-10)
           {
-            deck_element_report( DECK_ELEMENT_PATCH, i, DECK_ERROR,
-                DECK_PART_POSITION,
-                _(patch_symmetry_text), i + 1 );
+            patch_mirror_report( i, "z" );
             return( FALSE );
           }
 
@@ -1283,9 +1372,7 @@ reflc( int ix, int iy, int iz, int iti, int nop )
 
           if( (fabs(e1)+fabs(e2) <= 1.0e-5) || (e1*e2 < -1.0e-6) )
           {
-            deck_element_report( DECK_ELEMENT_SEGMENT, i, DECK_ERROR,
-                DECK_PART_POSITION,
-                _(segment_symmetry_text), i + 1 );
+            segment_mirror_report( i, "y", e1, e2 );
             return( FALSE );
           }
 
@@ -1320,9 +1407,7 @@ reflc( int ix, int iy, int iz, int iti, int nop )
           nx= i+data.m;
           if( fabs(data.patches[i].py) <= 1.0e-10)
           {
-            deck_element_report( DECK_ELEMENT_PATCH, i, DECK_ERROR,
-                DECK_PART_POSITION,
-                _(patch_symmetry_text), i + 1 );
+            patch_mirror_report( i, "y" );
             return( FALSE );
           }
 
@@ -1361,9 +1446,7 @@ reflc( int ix, int iy, int iz, int iti, int nop )
 
         if( (fabs(e1)+fabs(e2) <= 1.0e-5) || (e1*e2 < -1.0e-6) )
         {
-          deck_element_report( DECK_ELEMENT_SEGMENT, i, DECK_ERROR,
-              DECK_PART_POSITION,
-              _(segment_symmetry_text), i + 1 );
+          segment_mirror_report( i, "x", e1, e2 );
           return( FALSE );
         }
 
@@ -1395,9 +1478,7 @@ reflc( int ix, int iy, int iz, int iti, int nop )
       nx= i+data.m;
       if( fabs(data.patches[i].px) <= 1.0e-10)
       {
-        deck_element_report( DECK_ELEMENT_PATCH, i, DECK_ERROR,
-            DECK_PART_POSITION,
-            _(patch_symmetry_text), i + 1 );
+        patch_mirror_report( i, "x" );
         return( FALSE );
       }
 
@@ -1490,39 +1571,6 @@ reflc( int ix, int iy, int iz, int iti, int nop )
 
 /*-----------------------------------------------------------------------*/
 
-/* Check if any segments would connect to themselves */
-static gboolean
-verify_self_connections(void)
-{
-  gboolean retval = TRUE;
-  deck_element_faults_t *faults = deck_element_faults_new( DECK_ELEMENT_SEGMENT,
-      DECK_WARNING, DECK_PART_SUBDIVISION );
-
-  for (int i = 0; i < data.n; i++) {
-    double slen = calc_connection_threshold(data.segments[i].x1,
-                                            data.segments[i].y1,
-                                            data.segments[i].z1,
-                                            data.segments[i].x2,
-                                            data.segments[i].y2,
-                                            data.segments[i].z2);
-    double sep = calc_manhattan_distance(data.segments[i].x1,
-                                         data.segments[i].y1,
-                                         data.segments[i].z1,
-                                         data.segments[i].x2,
-                                         data.segments[i].y2,
-                                         data.segments[i].z2);
-    if (sep <= slen) {
-      deck_element_fault_add( faults, i,
-          _("Segment %d connects to itself: its ends lie %.3e m apart, within the junction tolerance of %.3e m"),
-          i + 1, sep, slen );
-      retval = FALSE;
-    }
-  }
-
-  deck_element_faults_report( &faults );
-  return retval;
-}
-
 /**
  * segments_coincide() - report whether two segments share both ends
  * @earlier: segment whose connection threshold judges the ends
@@ -1569,8 +1617,9 @@ verify_coincident_segments(void)
       continue;
 
     deck_element_pair_fault_add( faults, j, i,
-        _("Segment %d coincides with segment %d, so NEC2 cannot separate their currents"),
-        j + 1, i + 1 );
+        _("Segments coincide: tag %d segment %d with tag %d segment %d"),
+        data.segments[j].itag, segment_tag_position( j ),
+        data.segments[i].itag, segment_tag_position( i ) );
     retval = FALSE;
   }
 
@@ -1632,10 +1681,11 @@ verify_near_miss_junctions(void)
       continue;
 
     deck_element_pair_fault_add( faults, j, i,
-        _("An end of segment %d lies %.3e m from an end of segment %d, beyond the junction tolerance of %.3e m but within %g times it, so NEC2 leaves these ends unconnected"),
-        j + 1, calc_closest_end_gap(&data.segments[i], &data.segments[j]), i + 1,
+        _("Segment ends nearly meet: are %.4g m apart, NEC2 joins ends within %.4g m, tag %d segment %d and tag %d segment %d"),
+        calc_closest_end_gap(&data.segments[i], &data.segments[j]),
         segments_junction_threshold(&data.segments[i], &data.segments[j]),
-        NEAR_MISS_JUNCTION_MULTIPLE );
+        data.segments[j].itag, segment_tag_position( j ),
+        data.segments[i].itag, segment_tag_position( i ) );
     retval = FALSE;
   }
 
@@ -1663,7 +1713,7 @@ verify_relative_lengths(void)
       double yj = data.segments[j].y2 - data.segments[j].y1;
       double zj = data.segments[j].z2 - data.segments[j].z1;
       double other_len = sqrt(xj*xj + yj*yj + zj*zj);
-      if (seg_len < other_len * 0.01) {
+      if (dl_flt(seg_len / other_len, SEGMENT_NEIGHBOR_RATIO_MIN)) {
         /* Calculate connection thresholds for both segments */
         double slen_i = calc_connection_threshold(data.segments[i].x1,
                                                   data.segments[i].y1,
@@ -1683,8 +1733,10 @@ verify_relative_lengths(void)
                               fmax(slen_i, slen_j))) {
           
           deck_element_fault_add( faults, i,
-              _("Segment %d, %.3e m long, is under 1%% of the %.3e m length of segment %d near it, so their junction can be missed or shorted"),
-              i + 1, seg_len, other_len, j + 1 );
+              _("Segment too short beside neighbor: tag %d segment %d is %.4g m, expected at least %.4g m, %g%% of tag %d segment %d"),
+              data.segments[i].itag, segment_tag_position( i ), seg_len,
+              other_len * SEGMENT_NEIGHBOR_RATIO_MIN, SEGMENT_NEIGHBOR_RATIO_MIN * 100.0,
+              data.segments[j].itag, segment_tag_position( j ) );
           retval = FALSE;
           break;
         }
@@ -1720,20 +1772,23 @@ verify_wavelength_limits(double highest_mhz)
     double seg_len = sqrt(xi*xi + yi*yi + zi*zi);
     double seg_lambda = seg_len / wavelength;
 
-    if (seg_lambda < 0.001) {
+    if (dl_flt(seg_lambda, SEGMENT_LAMBDA_MIN)) {
       deck_element_fault_add( too_short, i,
-          _("Segment %d is %.2e wavelengths long at the highest frequency, under the 0.001 minimum, so its similar current components lose numerical accuracy"),
-          i + 1, seg_lambda );
+          _("Segment too short: tag %d segment %d is %.4g m, expected at least %.4g m (%g λ) at %.6g MHz"),
+          data.segments[i].itag, segment_tag_position( i ), seg_len,
+          SEGMENT_LAMBDA_MIN * wavelength, SEGMENT_LAMBDA_MIN, highest_mhz );
     }
-    else if (seg_lambda > 0.1) {
+    else if (dl_fgt(seg_lambda, SEGMENT_LAMBDA_MAX)) {
       deck_element_fault_add( too_long, i,
-          _("Segment %d is %.3f wavelengths long at the highest frequency, over the 0.1 maximum, so segment spacing limits the current's sampling"),
-          i + 1, seg_lambda );
+          _("Segment too long: tag %d segment %d is %.4g m, expected at most %.4g m (%g λ) at %.6g MHz"),
+          data.segments[i].itag, segment_tag_position( i ), seg_len,
+          SEGMENT_LAMBDA_MAX * wavelength, SEGMENT_LAMBDA_MAX, highest_mhz );
     }
-    else if (seg_lambda > 0.05) {
+    else if (dl_fgt(seg_lambda, SEGMENT_LAMBDA_FINE)) {
       deck_element_fault_add( coarse, i,
-          _("Segment %d is %.3f wavelengths long at the highest frequency, over 0.05; shorter segments raise accuracy where the current changes fast"),
-          i + 1, seg_lambda );
+          _("Segment long for fast-changing current: tag %d segment %d is %.4g m, expected at most %.4g m (%g λ) at %.6g MHz"),
+          data.segments[i].itag, segment_tag_position( i ), seg_len,
+          SEGMENT_LAMBDA_FINE * wavelength, SEGMENT_LAMBDA_FINE, highest_mhz );
     }
   }
 
@@ -1760,28 +1815,32 @@ verify_kernel_limits(void)
 
     if (!calc_data.iexk)
     {
-      if (delta_a < 2.0) {
+      if (dl_flt(delta_a, KERNEL_THIN_RATIO_MIN)) {
         deck_element_fault_add( invalid, i,
-            _("Segment %d has a length to radius ratio of %.1f, under the thin-wire kernel's 2.0 minimum, so its field error far exceeds 1%%"),
-            i + 1, delta_a );
+            _("Segment too thick for thin-wire kernel: tag %d segment %d has length/radius %.4g, expected at least %g, or %g with an EK card"),
+            data.segments[i].itag, segment_tag_position( i ), delta_a,
+            KERNEL_THIN_RATIO_MIN, KERNEL_EXTENDED_RATIO_MIN );
       }
-      else if (delta_a < 8.0) {
+      else if (dl_flt(delta_a, KERNEL_THIN_RATIO_ACCURATE)) {
         deck_element_fault_add( inaccurate, i,
-            _("Segment %d has a length to radius ratio of %.1f, under the 8.0 the thin-wire kernel needs for a field error within 1%%"),
-            i + 1, delta_a );
+            _("Thin-wire kernel imprecise: tag %d segment %d has length/radius %.4g, expected at least %g, or %g with an EK card, for error within 1%%"),
+            data.segments[i].itag, segment_tag_position( i ), delta_a,
+            KERNEL_THIN_RATIO_ACCURATE, KERNEL_EXTENDED_RATIO_ACCURATE );
       }
     }
     else
     {
-      if (delta_a < 0.5) {
+      if (dl_flt(delta_a, KERNEL_EXTENDED_RATIO_MIN)) {
         deck_element_fault_add( invalid, i,
-            _("Segment %d has a length to radius ratio of %.1f, under the extended thin-wire kernel's 0.5 minimum, so its field error far exceeds 1%%"),
-            i + 1, delta_a );
+            _("Segment too thick for extended kernel: tag %d segment %d has length/radius %.4g, expected at least %g"),
+            data.segments[i].itag, segment_tag_position( i ), delta_a,
+            KERNEL_EXTENDED_RATIO_MIN );
       }
-      else if (delta_a < 2.0) {
+      else if (dl_flt(delta_a, KERNEL_EXTENDED_RATIO_ACCURATE)) {
         deck_element_fault_add( inaccurate, i,
-            _("Segment %d has a length to radius ratio of %.1f, under the 2.0 the extended thin-wire kernel needs for a field error within 1%%"),
-            i + 1, delta_a );
+            _("Extended kernel imprecise: tag %d segment %d has length/radius %.4g, expected at least %g for error within 1%%"),
+            data.segments[i].itag, segment_tag_position( i ), delta_a,
+            KERNEL_EXTENDED_RATIO_ACCURATE );
       }
     }
   }
@@ -1794,7 +1853,6 @@ verify_kernel_limits(void)
   gboolean verify_segments(void)
 {
   gboolean retval = TRUE;
-  retval &= verify_self_connections();
 
   if (data.n > SEGMENT_OVERLAP_THRESHOLD && !rc_config.force_verify_segments) {
     pr_warn("Skipping overlap check for %d segments (use --force-verify to enable)\n", data.n);

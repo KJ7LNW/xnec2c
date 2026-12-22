@@ -1953,6 +1953,7 @@ gboolean conect(int ignd);
 void helix(double tsp, double hl, double a1, double b1, double a2, double b2, double rad, int ns, int itg);
 int isegno(int itagi, int mx);
 int segment_of_tag(int tag, int nth);
+int segment_tag_position(int idx);
 int segment_tag_count(int tag);
 segment_tag_range_t segment_tag_range(void);
 gboolean move(double rox, double roy, double roz, double xs, double ys, double zs, int its, int nrpt, int itgi);

@@ -28,15 +28,6 @@ typedef struct
   int         first[DECK_ELEMENT_COUNT];
 } deck_card_row_t;
 
-/* Problem texts an element kind's check appends after a card's first fault
- * text: how many elements of the card fail the check, and the card and line
- * creating the earlier element a pair fault lies against */
-typedef struct
-{
-  const char *failing_count;
-  const char *pair_partner;
-} element_kind_texts_t;
-
 /* One card of the deck file: its text as Load_Line() returns it, the offset
  * Load_Line() leaves after reading it, its physical line and its capitalized
  * mnemonic */
@@ -110,23 +101,14 @@ static const deck_element_part_field_t element_part_fields[] =
   { .mnemonic = NULL }
 };
 
-/* Problem texts of each element kind */
-static const element_kind_texts_t element_kind_texts[DECK_ELEMENT_COUNT] =
+/* Problem text of each element kind giving a card's first fault text and how
+ * many of the card's elements fail the check */
+static const char *const element_failing_counts[DECK_ELEMENT_COUNT] =
 {
-  [DECK_ELEMENT_SEGMENT] =
-  {
-    /* xgettext:c-format */
-    .failing_count = N_("%s; segments of this card failing this check: %d"),
-    /* xgettext:c-format */
-    .pair_partner  = N_("%s; segment %d belongs to %s at line %d"),
-  },
-  [DECK_ELEMENT_PATCH] =
-  {
-    /* xgettext:c-format */
-    .failing_count = N_("%s; patches of this card failing this check: %d"),
-    /* xgettext:c-format */
-    .pair_partner  = N_("%s; patch %d belongs to %s at line %d"),
-  },
+  /* xgettext:c-format */
+  [DECK_ELEMENT_SEGMENT] = N_("%s; segments of this card failing this check: %d"),
+  /* xgettext:c-format */
+  [DECK_ELEMENT_PATCH]   = N_("%s; patches of this card failing this check: %d"),
 };
 
 /* Cards of the deck input_fp holds, in stream order; a managed array */
@@ -946,7 +928,8 @@ deck_element_fault_add( deck_element_faults_t *faults, int index,
  * @index: 0-based index of the faulty element among its kind
  * @partner: 0-based index of the earlier element of that kind the fault lies
  * against
- * @fmt: printf-style fault text naming both elements, translated by the caller
+ * @fmt: printf-style fault text naming both elements, @partner last, translated
+ * by the caller
  * @...: arguments matching @fmt
  *
  * The fault lists at the card creating @index, as a compiler reports a
@@ -967,12 +950,8 @@ deck_element_pair_fault_add( deck_element_faults_t *faults, int index,
 
   if( deck_card_has_line(partner_card) )
   {
-    char *label = deck_card_label( partner_card );
-
-    deck_element_fault_add( faults, index,
-        _(element_kind_texts[faults->kind].pair_partner),
-        text, partner + 1, label, partner_card.line );
-    g_free( label );
+    deck_element_fault_add( faults, index, _("%s (%s line %d)"),
+        text, partner_card.mnemonic, partner_card.line );
   }
   else
   {
@@ -1003,7 +982,7 @@ deck_element_faults_report( deck_element_faults_t **faults )
 
     if( entry->count > 1 )
     {
-      gchar *text = g_strdup_printf( _(element_kind_texts[collection->kind].failing_count),
+      gchar *text = g_strdup_printf( _(element_failing_counts[collection->kind]),
           entry->text, entry->count );
 
       element_problem_record( entry->card, collection->severity,
