@@ -92,6 +92,7 @@ cmss( int j1, int j2, int im1, int im2,
       jj2 = jj1+1;
 
       dataj.s= data.patches[jl].pbi;
+      dataj.isrc= jl;
       dataj.xj= data.patches[jl].px;
       dataj.yj= data.patches[jl].py;
       dataj.zj= data.patches[jl].pz;
@@ -166,6 +167,7 @@ cmws( int j, int i1, int i2, complex double *cmx,
 
   j--;
   dataj.s= data.segments[j].si;
+  dataj.isrc= j;
   dataj.b= data.segments[j].bi;
   dataj.xj= data.segments[j].x;
   dataj.yj= data.segments[j].y;
@@ -283,6 +285,7 @@ cmww( int j, int i1, int i2, complex double *cmx,
   jx = j;
   j--;
   dataj.s= data.segments[j].si;
+  dataj.isrc= j;
   dataj.b= data.segments[j].bi;
   dataj.xj= data.segments[j].x;
   dataj.yj= data.segments[j].y;
@@ -707,6 +710,7 @@ cmsw( int j1, int j2, int i1, int i2, complex double *cmx,
         dataj.yj= data.patches[js].py;
         dataj.zj= data.patches[js].pz;
         dataj.s= data.patches[js].pbi;
+        dataj.isrc= js;
 
         /* ground loop */
         for( ip = 1; ip <= gnd.ksymp; ip++ )

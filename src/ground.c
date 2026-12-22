@@ -236,7 +236,7 @@ rom2( double a, double b,
 
       } /* if( ns < nma) */
 
-      pr_err("step size limited at z = %12.5E\n", z);
+      source_integration_warn();
 
     } /* if( tr > rx) */
 

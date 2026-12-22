@@ -2,9 +2,10 @@
  * deck_step_diag.c - errors and warnings one frequency step's computation raises
  *
  * The process computing a step fills its record with numbers alone; the GTK
- * main thread turns each one into a run problem.  One row covers each range of
- * contiguous steps raising a message at one structure location, naming the
- * range's frequencies and the lowest and highest of each value.
+ * main thread turns them into run problems.  One row covers each range of
+ * contiguous steps raising a message over the same contiguous segments, or at
+ * one other structure location, naming the range's frequencies and the lowest
+ * and highest of each value.
  */
 
 #include "deck_step_diag.h"
@@ -22,20 +23,24 @@ typedef struct
   int              digits[STEP_DIAG_VALUES + 1];
 } step_message_t;
 
-/* Contiguous sweep steps of one FR card that raised one message at one
- * structure location, listed as one run problem */
+/* Contiguous sweep steps of one FR card that raised one message over the same
+ * segments, or at one other structure location, listed as one run problem */
 struct deck_step_range
 {
-  step_msg_t         msg;
-  deck_locus_t       locus;
+  step_msg_t          msg;
+
+  /* The location raising it, the lowest one of a range of segments, and the
+   * segments covered, none for a location naming no segment */
+  deck_locus_t        locus;
+  deck_segment_span_t segments;
 
   /* Steps by 0-based index */
-  deck_span_t        span;
+  deck_span_t         span;
 
-  deck_value_range_t values[STEP_DIAG_VALUES];
+  deck_value_range_t  values[STEP_DIAG_VALUES];
 
   /* The console holds a line showing the row's text as it stands */
-  gboolean           printed;
+  gboolean            printed;
 };
 
 /* Test of a listed range against another range */
@@ -103,6 +108,14 @@ static const step_message_t step_messages[STEP_MSG_COUNT] =
     /* xgettext:c-format */
     .format   = N_("Average gain above lossless bound: is %s, expected at most %s"),
     .digits   = { 5, 5 },
+  },
+  [STEP_MSG_INTEGRAL_UNCONVERGED] =
+  {
+    .severity = DECK_WARNING,
+    /* xgettext:c-format */
+    .format   = N_("Field integral did not converge: a wire, field point or ground is "
+      "too close to tag %s segment %s"),
+    .digits   = { 10, 10 },
   },
 };
 
@@ -194,7 +207,7 @@ step_diags_add( freq_step_diags_t *diags, const step_diag_t *diag )
 
 /**
  * step_range_init() - give the range holding one step's diagnostic
- * @diag: diagnostic
+ * @diag: diagnostic the current model raised
  * @fstep: step that raised it
  *
  * Return: the range, no console line showing it
@@ -203,6 +216,7 @@ static deck_step_range_t
 step_range_init( const step_diag_t *diag, int fstep )
 {
   deck_step_range_t range = { .msg = diag->msg, .locus = diag->locus,
+    .segments = deck_locus_segments( diag->locus ),
     .span = { .first = fstep, .last = fstep } };
 
   deck_value_ranges_init( range.values, diag->values,
@@ -214,11 +228,19 @@ step_range_init( const step_diag_t *diag, int fstep )
 /**
  * step_range_widen() - extend a range over another it joins
  * @range: range extended
- * @other: range joining it
+ * @other: range joining it, by its steps or by its segments
  */
 static void
 step_range_widen( deck_step_range_t *range, const deck_step_range_t *other )
 {
+  if( other->segments.positions.first < range->segments.positions.first )
+    range->locus = other->locus;
+  else
+  {
+    /* The range's location already names the lowest segment */
+  }
+
+  deck_span_widen( &range->segments.positions, &other->segments.positions );
   deck_span_widen( &range->span, &other->span );
   deck_value_ranges_widen( range->values, other->values,
       step_messages[range->msg].digits );
@@ -229,13 +251,97 @@ step_range_widen( deck_step_range_t *range, const deck_step_range_t *other )
  * @listed: range
  * @range: range
  *
- * Return: TRUE when both raised one message at one structure location
+ * Return: TRUE when both raised one message over the same segments, or at one
+ * other structure location
  */
 static gboolean
 step_ranges_same( const deck_step_range_t *listed, const deck_step_range_t *range )
 {
   return( (listed->msg == range->msg) &&
-      step_locus_same(&listed->locus, &range->locus) );
+      step_locus_same(&listed->locus, &range->locus) &&
+      (listed->segments.positions.last == range->segments.positions.last) );
+}
+
+/**
+ * step_ranges_neighbor() - report whether two ranges of one step cover
+ * neighboring segments
+ * @a: range
+ * @b: range
+ *
+ * Return: TRUE when both raised one message at one part of segments that one
+ * card creates under one tag, with none between them
+ */
+static gboolean
+step_ranges_neighbor( const deck_step_range_t *a, const deck_step_range_t *b )
+{
+  return( (a->msg == b->msg) && (a->locus.kind == b->locus.kind) &&
+      (a->locus.part == b->locus.part) &&
+      (a->segments.positions.first > 0) &&
+      deck_segment_spans_join(&a->segments, &b->segments) );
+}
+
+/**
+ * step_ranges_neighbor_seek() - find a step's first range neighboring another
+ * @ranges: ranges of the step
+ * @count: number of @ranges
+ * @idx: range the search starts at
+ * @range: range tested against
+ *
+ * Return: the range's index, or @count when none from @idx on neighbors @range
+ */
+static int
+step_ranges_neighbor_seek( const deck_step_range_t *ranges, int count, int idx,
+    const deck_step_range_t *range )
+{
+  while( (idx < count) && !step_ranges_neighbor(&ranges[idx], range) )
+    idx++;
+
+  return( idx );
+}
+
+/**
+ * step_ranges_gather() - add a diagnostic to the ranges of its step
+ * @ranges: ranges of the step, holding room for one more
+ * @count: number of @ranges
+ * @diag: diagnostic
+ * @fstep: the step
+ *
+ * A diagnostic naming a segment widens the range its segment neighbors,
+ * whatever order the step raised them in; every other one adds a range.
+ *
+ * Return: the number of ranges the step now holds
+ */
+static int
+step_ranges_gather( deck_step_range_t *ranges, int count,
+    const step_diag_t *diag, int fstep )
+{
+  deck_step_range_t range = step_range_init( diag, fstep );
+  int idx = step_ranges_neighbor_seek( ranges, count, 0, &range );
+
+  if( idx == count )
+    ranges[count++] = range;
+  else
+  {
+    int next;
+
+    step_range_widen( &ranges[idx], &range );
+
+    /* A segment standing between two ranges joins them */
+    next = step_ranges_neighbor_seek( ranges, count, idx + 1, &ranges[idx] );
+    if( next < count )
+    {
+      step_range_widen( &ranges[idx], &ranges[next] );
+      count--;
+      memmove( &ranges[next], &ranges[next + 1],
+          (size_t)(count - next) * sizeof(*ranges) );
+    }
+    else
+    {
+      /* No other range reaches the segment */
+    }
+  }
+
+  return( count );
 }
 
 /**
@@ -458,15 +564,45 @@ step_ranges_print( deck_problems_t *list )
 }
 
 /**
- * step_diag_report() - list one diagnostic of a frequency step as a problem
+ * step_range_report() - list a range of one frequency step as a problem
  * @list: problem list receiving it
- * @diag: diagnostic
- * @fstep: step that raised it
+ * @range: range covering the step alone
  * @freq_mhz: frequency of the step
  *
  * A sweep step joins the row its steps reach.  The slot past the sweep holds
  * whichever frequency the user selected last, so each of its frequencies lists
  * as its own row.
+ */
+static void
+step_range_report( deck_problems_t *list, const deck_step_range_t *range,
+    double freq_mhz )
+{
+  if( range->span.first < calc_data.steps_total )
+  {
+    int row = step_range_seek( list, 0, step_ranges_join, range );
+
+    if( row < mem_array_count(list->items) )
+      step_range_extend( list, row, range );
+    else
+      step_range_insert( list, range );
+  }
+  else
+  {
+    /* List the selected frequency alone */
+    gchar *text = step_range_text( range, freq_mhz, freq_mhz );
+
+    deck_locus_report( list, range->locus, step_messages[range->msg].severity,
+        "%s", text );
+    g_free( text );
+  }
+}
+
+/**
+ * step_diag_report() - list one diagnostic of a frequency step as a problem
+ * @list: problem list receiving it
+ * @diag: diagnostic
+ * @fstep: step that raised it
+ * @freq_mhz: frequency of the step
  */
 void
 step_diag_report( deck_problems_t *list, const step_diag_t *diag, int fstep,
@@ -474,24 +610,7 @@ step_diag_report( deck_problems_t *list, const step_diag_t *diag, int fstep,
 {
   deck_step_range_t range = step_range_init( diag, fstep );
 
-  if( fstep < calc_data.steps_total )
-  {
-    int row = step_range_seek( list, 0, step_ranges_join, &range );
-
-    if( row < mem_array_count(list->items) )
-      step_range_extend( list, row, &range );
-    else
-      step_range_insert( list, &range );
-  }
-  else
-  {
-    /* List the selected frequency alone */
-    gchar *text = step_range_text( &range, freq_mhz, freq_mhz );
-
-    deck_locus_report( list, diag->locus, step_messages[diag->msg].severity,
-        "%s", text );
-    g_free( text );
-  }
+  step_range_report( list, &range, freq_mhz );
 }
 
 /**
@@ -518,13 +637,16 @@ step_diags_item( const freq_step_diags_t *diags, int idx )
  * @fstep: the step
  * @freq_mhz: frequency of the step
  *
- * Each diagnostic lists at the card holding its structure location, and the
- * diagnostics the record had no slot for list as one counted warning.
+ * Each diagnostic lists at the card holding its structure location, those of
+ * neighboring segments as one row, and the diagnostics the record had no slot
+ * for list as one counted warning.
  */
 void
 step_diags_report( deck_problems_t *list, const freq_step_diags_t *diags,
     int fstep, double freq_mhz )
 {
+  deck_step_range_t ranges[STEP_DIAG_SLOTS + 1];
+  int count = 0;
   int idx;
 
   for( idx = 0; idx <= STEP_DIAG_SLOTS; idx++ )
@@ -533,8 +655,11 @@ step_diags_report( deck_problems_t *list, const freq_step_diags_t *diags,
 
     if( diag.count == 0 ) continue;
 
-    step_diag_report( list, &diag, fstep, freq_mhz );
+    count = step_ranges_gather( ranges, count, &diag, fstep );
   }
+
+  for( idx = 0; idx < count; idx++ )
+    step_range_report( list, &ranges[idx], freq_mhz );
 }
 
 /**
@@ -558,9 +683,11 @@ step_diags_log( const freq_step_diags_t *diags, double freq_mhz )
 
     if( diag.count == 0 ) continue;
 
-    /* The step's index names nothing in the model now loaded, and one step's
-     * text shows its frequency alone */
-    range = step_range_init( &diag, 0 );
+    /* The step's index and the location name nothing in the model now loaded,
+     * and one step's text shows its values and frequency alone */
+    range = (deck_step_range_t){ .msg = diag.msg };
+    deck_value_ranges_init( range.values, diag.values,
+        step_messages[diag.msg].digits );
     text = step_range_text( &range, freq_mhz, freq_mhz );
     deck_problem_log( step_messages[diag.msg].severity, text );
     g_free( text );

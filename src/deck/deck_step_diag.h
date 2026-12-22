@@ -27,7 +27,9 @@
  *   offset from 90, both in degrees, which the antenna temperature check
  *   raises from a computed pattern and no computation does
  * STEP_MSG_GAIN_EXCESS - average gain, largest average gain a lossless antenna
- *   reaches over the pattern's directions */
+ *   reaches over the pattern's directions
+ * STEP_MSG_INTEGRAL_UNCONVERGED - tag of the source segment, its position
+ *   within the tag */
 typedef enum
 {
   STEP_MSG_JOINT_ONE_WAY,
@@ -38,6 +40,7 @@ typedef enum
   STEP_MSG_UNLISTED,
   STEP_MSG_BEAM_OFF_AXIS,
   STEP_MSG_GAIN_EXCESS,
+  STEP_MSG_INTEGRAL_UNCONVERGED,
   STEP_MSG_COUNT
 } step_msg_t;
 

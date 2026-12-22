@@ -46,7 +46,8 @@ typedef struct
   deck_section_t  next;
 } deck_section_end_t;
 
-/* Card field holding one part of the elements a geometry card adds */
+/* Card field holding one part of the elements a geometry card adds, or of the
+ * field points a near field card computes */
 typedef struct
 {
   const char          *mnemonic;
@@ -61,17 +62,10 @@ typedef struct
    * mnemonic lists at the geometry card that added its element */
   deck_section_t  section;
   const char     *mnemonic;
+
+  /* The location's index names a wire segment */
+  gboolean        segment;
 } deck_locus_kind_row_t;
-
-/* Contiguous segments of one tag that one card creates */
-typedef struct
-{
-  deck_card_t card;
-  int         tag;
-
-  /* Positions within the tag, from 1 */
-  deck_span_t positions;
-} deck_segment_span_t;
 
 /* Range of segments one check lists as one problem */
 struct deck_segment_fault
@@ -99,12 +93,12 @@ static const deck_section_end_t section_ends[DECK_SECTION_COUNT] =
   [DECK_SECTION_COMMAND]  = { .close = "EN", .next = DECK_SECTION_COMMAND  },
 };
 
-/* Fields holding each element part per geometry mnemonic, ended by a row
- * naming no mnemonic; a part no row names for a card names the whole card.
+/* Fields holding each element part per mnemonic, ended by a row naming no
+ * mnemonic; a part no row names for a card names the whole card.
  * The position field is the first end's or corner's X on GW, SP and SM cards,
- * the first end's angle on GA, the length on GH, and on GM the X translation
- * placing its copies; the subdivision field is the segment count of GW, GA
- * and GH */
+ * the first end's angle on GA, the length on GH, on GM the X translation
+ * placing its copies, and on NE and NH the first field point's X or radius;
+ * the subdivision field is the segment count of GW, GA and GH */
 static const deck_element_part_field_t element_part_fields[] =
 {
   { .mnemonic = "GW", .part = DECK_PART_POSITION, .field = DECK_FIELD_F1 },
@@ -113,6 +107,8 @@ static const deck_element_part_field_t element_part_fields[] =
   { .mnemonic = "GM", .part = DECK_PART_POSITION, .field = DECK_FIELD_F4 },
   { .mnemonic = "SP", .part = DECK_PART_POSITION, .field = DECK_FIELD_F1 },
   { .mnemonic = "SM", .part = DECK_PART_POSITION, .field = DECK_FIELD_F1 },
+  { .mnemonic = "NE", .part = DECK_PART_POSITION, .field = DECK_FIELD_F1 },
+  { .mnemonic = "NH", .part = DECK_PART_POSITION, .field = DECK_FIELD_F1 },
   { .mnemonic = "GW", .part = DECK_PART_SUBDIVISION, .field = DECK_FIELD_I2 },
   { .mnemonic = "GA", .part = DECK_PART_SUBDIVISION, .field = DECK_FIELD_I2 },
   { .mnemonic = "GH", .part = DECK_PART_SUBDIVISION, .field = DECK_FIELD_I2 },
@@ -120,15 +116,19 @@ static const deck_element_part_field_t element_part_fields[] =
 };
 
 /* Card each kind of structure location lists at: the GE card closes the
- * structure, and the last GN and RP cards set the ground and the pattern a
- * sweep computes */
+ * structure, and the last GN, RP, NE and NH cards set the ground, the pattern
+ * and the near fields a sweep computes */
 static const deck_locus_kind_row_t locus_kinds[DECK_LOCUS_COUNT] =
 {
   [DECK_LOCUS_STRUCTURE] = { .section = DECK_SECTION_GEOMETRY, .mnemonic = "GE" },
-  [DECK_LOCUS_SEGMENT]   = { .section = DECK_SECTION_GEOMETRY },
+  [DECK_LOCUS_SEGMENT]   = { .section = DECK_SECTION_GEOMETRY, .segment = TRUE },
   [DECK_LOCUS_PATCH]     = { .section = DECK_SECTION_GEOMETRY },
   [DECK_LOCUS_GROUND]    = { .section = DECK_SECTION_COMMAND, .mnemonic = "GN" },
   [DECK_LOCUS_PATTERN]   = { .section = DECK_SECTION_COMMAND, .mnemonic = "RP" },
+  [DECK_LOCUS_NEAR_E]    = { .section = DECK_SECTION_COMMAND, .mnemonic = "NE",
+    .segment = TRUE },
+  [DECK_LOCUS_NEAR_H]    = { .section = DECK_SECTION_COMMAND, .mnemonic = "NH",
+    .segment = TRUE },
 };
 
 /* Cards of the deck input_fp holds, in stream order; a managed array */
@@ -780,9 +780,9 @@ deck_card_of_element( deck_locus_kind_t kind, int index )
 
 /**
  * element_part_field() - name the card field holding one part of the
- * elements a geometry card adds
- * @mnemonic: mnemonic of the card that added the elements
- * @part: element part a fault names
+ * elements a geometry card adds or of the points a near field card computes
+ * @mnemonic: mnemonic of the card
+ * @part: part a fault names
  *
  * Return: the field, DECK_FIELD_NONE for a part no field of the card holds
  */
@@ -799,6 +799,30 @@ element_part_field( const char *mnemonic, deck_element_part_t part )
 }
 
 /**
+ * deck_locus_kind_row() - give the row of a kind of structure location
+ * @kind: location kind
+ *
+ * A run fault's location crosses the child pipe, so the kind is checked.
+ *
+ * Return: the kind's row, NULL for a value naming no kind
+ */
+static const deck_locus_kind_row_t *
+deck_locus_kind_row( deck_locus_kind_t kind )
+{
+  const deck_locus_kind_row_t *row = NULL;
+
+  if( likely((unsigned int)kind < DECK_LOCUS_COUNT) )
+    row = &locus_kinds[kind];
+  else
+  {
+    /* Damaged pipe data or a producer's bad value */
+    BUG( "location kind %d names no structure part\n", (int)kind );
+  }
+
+  return( row );
+}
+
+/**
  * deck_locus_resolve() - name the card and field holding a structure location
  * @locus: structure location a problem names
  *
@@ -811,16 +835,10 @@ deck_locus_resolve( deck_locus_t locus )
 {
   deck_address_t address = { .card.section = DECK_SECTION_NONE,
     .field = DECK_FIELD_NONE };
-  const deck_locus_kind_row_t *row;
+  const deck_locus_kind_row_t *row = deck_locus_kind_row( locus.kind );
 
-  /* A run fault's location crosses the child pipe, so check it names a row */
-  if( unlikely((unsigned int)locus.kind >= DECK_LOCUS_COUNT) )
-  {
-    BUG( "location kind %d names no structure part\n", (int)locus.kind );
-    return( address );
-  }
+  if( unlikely(row == NULL) ) return( address );
 
-  row = &locus_kinds[locus.kind];
   address.card = (row->mnemonic != NULL) ?
     deck_card_last( row->section, row->mnemonic ) :
     deck_card_of_element( locus.kind, locus.index );
@@ -876,6 +894,36 @@ deck_segment_span( int index )
 }
 
 /**
+ * deck_locus_segments() - give the span holding the segment a structure
+ * location names
+ * @locus: structure location
+ *
+ * A run fault's location crosses the child pipe, so the index is checked.
+ *
+ * Return: the segment's creating card and tag, both ends at its position within
+ * the tag; positions 0 for a location naming no segment
+ */
+deck_segment_span_t
+deck_locus_segments( deck_locus_t locus )
+{
+  const deck_locus_kind_row_t *row = deck_locus_kind_row( locus.kind );
+  deck_segment_span_t span = { .card.section = DECK_SECTION_NONE };
+
+  if( (row == NULL) || !row->segment ) return( span );
+
+  if( likely((locus.index >= 0) && (locus.index < data.n)) )
+    span = deck_segment_span( locus.index );
+  else
+  {
+    /* Damaged pipe data or a producer's bad value */
+    BUG( "segment index %d lies outside the structure's %d segments\n",
+        locus.index, data.n );
+  }
+
+  return( span );
+}
+
+/**
  * deck_segment_spans_join() - report whether two spans form one
  * @a: span
  * @b: span
@@ -883,7 +931,7 @@ deck_segment_span( int index )
  * Return: TRUE when one card creates both under one tag and no segment of the
  * tag stands between them
  */
-static gboolean
+gboolean
 deck_segment_spans_join( const deck_segment_span_t *a, const deck_segment_span_t *b )
 {
   return( deck_card_same(a->card, b->card) && (a->tag == b->tag) &&

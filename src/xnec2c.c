@@ -648,10 +648,16 @@ Near_Field_Pattern( void )
   mem_array_zero( near_field_fstep[calc_data.freq_step].points );
 
   if( fpat.nfeh & NEAR_EFIELD )
+  {
+    calc_data.stage = FREQ_STAGE_NEAR_E;
     nfpat(0);
+  }
 
   if( fpat.nfeh & NEAR_HFIELD )
+  {
+    calc_data.stage = FREQ_STAGE_NEAR_H;
     nfpat(1);
+  }
 
   /* Local-compute publication point: both field passes have finished
    * writing this step's slot */
@@ -744,6 +750,9 @@ New_Frequency( void )
    * on this thread into it; an error among them voids the step's result */
   step_diags[calc_data.freq_step] = (freq_step_diags_t){ 0 };
   step_diag_slot = calc_data.freq_step;
+
+  /* A step that computed a near field leaves its stage behind */
+  calc_data.stage = FREQ_STAGE_STRUCTURE;
 
   // Only show this if you manually change frequencies:
   clock_gettime(CLOCK_MONOTONIC, &start);

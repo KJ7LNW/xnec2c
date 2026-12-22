@@ -854,6 +854,9 @@ typedef struct
     eyc,
     ezc;
 
+  /* 0-based index of the source element among the segments or the patches */
+  int isrc;
+
 } dataj_t;
 
 /* common  /fpat/ */
@@ -1282,6 +1285,17 @@ typedef struct {
 	config_widget_scope_t port_scope;
 } freqplots_view_t;
 
+/* Computation a frequency step runs: the structure and its radiation pattern,
+ * the zero value, or the near electric or magnetic field its NE or NH card
+ * asks for */
+typedef enum
+{
+  FREQ_STAGE_STRUCTURE,
+  FREQ_STAGE_NEAR_E,
+  FREQ_STAGE_NEAR_H,
+  FREQ_STAGE_COUNT
+} freq_stage_t;
+
 /* My addition, struct to hold data needed
  * to execute various calculations requested
  * by commands like EX, RP, NH, NE etc.
@@ -1323,6 +1337,9 @@ typedef struct
     FR_cards,     /* Number of FR cards in input file */
     freq_step,    /* Frequency step in frequency loop */
     steps_total;  /* Total number of frequency steps */
+
+  /* Computation the current frequency step runs */
+  freq_stage_t stage;
 
   double
     fmhz_save,  /* Selected display and green-line frequency */
@@ -1476,6 +1493,7 @@ double db10(double x);
 double db20(double x);
 void intrp(double x, double y, complex double *f1, complex double *f2, complex double *f3, complex double *f4);
 void intx(double el1, double el2, double b, int ij, double *sgr, double *sgi);
+void source_integration_warn(void);
 int min(int a, int b);
 void test(double f1r, double f2r, double *tr, double f1i, double f2i, double *ti, double dmin);
 void trio(int j);

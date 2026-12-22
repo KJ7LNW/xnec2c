@@ -45,6 +45,35 @@
 #include "calculations.h"
 #include "shared.h"
 
+/* Location kind a warning about the source segment lists at while each stage
+ * of a frequency step runs */
+static const deck_locus_kind_t stage_locus_kinds[FREQ_STAGE_COUNT] =
+{
+  [FREQ_STAGE_STRUCTURE] = DECK_LOCUS_SEGMENT,
+  [FREQ_STAGE_NEAR_E]    = DECK_LOCUS_NEAR_E,
+  [FREQ_STAGE_NEAR_H]    = DECK_LOCUS_NEAR_H,
+};
+
+/*-------------------------------------------------------------------*/
+
+/**
+ * source_integration_warn() - warn that an integral over the source segment
+ * reached its smallest step without converging
+ *
+ * The computation goes on from the integral's last estimate.  The warning
+ * lists at the card creating the source segment while the structure computes,
+ * and at the NE or NH card while its near field does.
+ */
+  void
+source_integration_warn( void )
+{
+  freq_step_diag_raise( &(step_diag_t){ .msg = STEP_MSG_INTEGRAL_UNCONVERGED,
+      .locus = { .kind = stage_locus_kinds[calc_data.stage],
+        .index = dataj.isrc, .part = DECK_PART_POSITION },
+      .values = { data.segments[dataj.isrc].itag,
+        segment_tag_position( dataj.isrc ) } } );
+}
+
 /*-------------------------------------------------------------------*/
 
 /**
@@ -306,6 +335,7 @@ void qdsrc( int is, complex double v, complex double *e )
     j= segj.jco[jx]-1;
     jp1 = j+1;
     dataj.s= data.segments[j].si;
+    dataj.isrc= j;
     dataj.b= data.segments[j].bi;
     dataj.xj= data.segments[j].x;
     dataj.yj= data.segments[j].y;
@@ -920,7 +950,7 @@ void intx( double el1, double el2, double b,
     {
       nt=0;
       if( ns >= nma)
-        pr_err("step size limited at z= %10.5f\n", z);
+        source_integration_warn();
       else
       {
         /* halve step size */

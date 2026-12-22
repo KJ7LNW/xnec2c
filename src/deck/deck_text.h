@@ -39,7 +39,20 @@ typedef struct
   deck_field_t field;
 } deck_address_t;
 
+/* Contiguous segments of one tag that one card creates */
+typedef struct
+{
+  deck_card_t card;
+  int         tag;
+
+  /* Positions within the tag, from 1; 0 for a span holding no segment */
+  deck_span_t positions;
+} deck_segment_span_t;
+
 deck_address_t deck_locus_resolve( deck_locus_t locus );
+deck_segment_span_t deck_locus_segments( deck_locus_t locus );
+gboolean deck_segment_spans_join( const deck_segment_span_t *a,
+    const deck_segment_span_t *b );
 gboolean deck_text_open( char *path );
 deck_card_t deck_card_current( void );
 gboolean deck_card_unread( void );

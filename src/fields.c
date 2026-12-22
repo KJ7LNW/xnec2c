@@ -935,7 +935,7 @@ hfk( double el1, double el2, double rhk,
       nt=0;
       if( ns >= nma)
       {
-        pr_err("step size limited at z= %10.5f", z);
+        source_integration_warn();
       }
       else
       {
@@ -1245,6 +1245,7 @@ nefld( double xob, double yob,
     {
       ix = i+1;
       dataj.s= data.segments[i].si;
+      dataj.isrc= i;
       dataj.b= data.segments[i].bi;
       dataj.xj= data.segments[i].x;
       dataj.yj= data.segments[i].y;
@@ -1381,6 +1382,7 @@ nefld( double xob, double yob,
   for( i = 0; i < data.m; i++ )
   {
     dataj.s= data.patches[i].pbi;
+    dataj.isrc= i;
     dataj.xj= data.patches[i].px;
     dataj.yj= data.patches[i].py;
     dataj.zj= data.patches[i].pz;
@@ -1457,6 +1459,7 @@ nhfld( double xob, double yob,
     for( i = 0; i < data.n; i++ )
     {
       dataj.s= data.segments[i].si;
+      dataj.isrc= i;
       dataj.b= data.segments[i].bi;
       dataj.xj= data.segments[i].x;
       dataj.yj= data.segments[i].y;
@@ -1482,6 +1485,7 @@ nhfld( double xob, double yob,
   for( i = 0; i < data.m; i++ )
   {
     dataj.s= data.patches[i].pbi;
+    dataj.isrc= i;
     dataj.xj= data.patches[i].px;
     dataj.yj= data.patches[i].py;
     dataj.zj= data.patches[i].pz;

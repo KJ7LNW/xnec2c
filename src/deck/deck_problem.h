@@ -55,8 +55,8 @@ typedef enum
 } deck_target_t;
 
 /* Kind of structure location a problem lies at: the structure as a whole, the
- * zero value, one wire segment, one surface patch, the ground parameters or
- * the radiation pattern */
+ * zero value, one wire segment, one surface patch, the ground parameters, the
+ * radiation pattern, or the near electric or magnetic field */
 typedef enum
 {
   DECK_LOCUS_STRUCTURE,
@@ -64,12 +64,14 @@ typedef enum
   DECK_LOCUS_PATCH,
   DECK_LOCUS_GROUND,
   DECK_LOCUS_PATTERN,
+  DECK_LOCUS_NEAR_E,
+  DECK_LOCUS_NEAR_H,
   DECK_LOCUS_COUNT
 } deck_locus_kind_t;
 
-/* Part of a structure element a problem names: where the element lies, or how
- * finely its card divides it; DECK_PART_NONE, the zero value, for a problem no
- * single part holds */
+/* Part of a structure element or near field a problem names: where the element
+ * or the first field point lies, or how finely its card divides the element;
+ * DECK_PART_NONE, the zero value, for a problem no single part holds */
 typedef enum
 {
   DECK_PART_NONE,
@@ -84,8 +86,8 @@ typedef struct
 {
   deck_locus_kind_t kind;
 
-  /* 0-based index of a segment or patch among its kind; 0 for a kind naming
-   * no element */
+  /* 0-based index of a segment or patch among its kind, or of the segment
+   * whose near field the problem concerns; 0 for a kind naming no element */
   int index;
 
   deck_element_part_t part;
