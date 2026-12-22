@@ -56,7 +56,8 @@
 segment_connection_fault( int idx )
 {
   freq_step_diag_raise( &(step_diag_t){ .msg = STEP_MSG_JOINT_ONE_WAY,
-      .locus = { .kind = DECK_LOCUS_SEGMENT, .index = idx },
+      .locus = { .kind = DECK_LOCUS_SEGMENT, .index = idx,
+        .part = DECK_PART_POSITION },
       .values = { data.segments[idx].itag, segment_tag_position( idx ) } } );
 }
 
