@@ -82,8 +82,9 @@
 static void
 segment_below_ground_report( int idx, double z )
 {
-  deck_element_report( DECK_ELEMENT_SEGMENT, idx, DECK_ERROR,
-      DECK_PART_POSITION,
+  deck_locus_report( deck_load_problems(),
+      (deck_locus_t){ .kind = DECK_LOCUS_SEGMENT, .index = idx,
+        .part = DECK_PART_POSITION }, DECK_ERROR,
       _("Segment below ground: tag %d segment %d reaches z = %.4g m, must be "
         "at least 0 m"),
       data.segments[idx].itag, segment_tag_position( idx ), z );
@@ -100,8 +101,9 @@ segment_below_ground_report( int idx, double z )
 static void
 segment_mirror_report( int idx, const char *axis, double end1, double end2 )
 {
-  deck_element_report( DECK_ELEMENT_SEGMENT, idx, DECK_ERROR,
-      DECK_PART_POSITION,
+  deck_locus_report( deck_load_problems(),
+      (deck_locus_t){ .kind = DECK_LOCUS_SEGMENT, .index = idx,
+        .part = DECK_PART_POSITION }, DECK_ERROR,
       _("Segment in or across mirror plane: tag %d segment %d runs %s = %.4g "
         "to %.4g m, must stay on one side"),
       data.segments[idx].itag, segment_tag_position( idx ), axis, end1, end2 );
@@ -118,8 +120,9 @@ segment_mirror_report( int idx, const char *axis, double end1, double end2 )
 static void
 patch_mirror_report( int idx, const char *axis )
 {
-  deck_element_report( DECK_ELEMENT_PATCH, idx, DECK_ERROR,
-      DECK_PART_POSITION,
+  deck_locus_report( deck_load_problems(),
+      (deck_locus_t){ .kind = DECK_LOCUS_PATCH, .index = idx,
+        .part = DECK_PART_POSITION }, DECK_ERROR,
       _("Patch center in mirror plane: is at (%.4g, %.4g, %.4g) m, its %s must "
         "not be 0"),
       data.patches[idx].px, data.patches[idx].py, data.patches[idx].pz, axis );
@@ -444,8 +447,9 @@ conect( int ignd )
         {
           if(data.segments[i].icon1 == iz )
           {
-            deck_element_report( DECK_ELEMENT_SEGMENT, i, DECK_ERROR,
-                DECK_PART_POSITION,
+            deck_locus_report( deck_load_problems(),
+                (deck_locus_t){ .kind = DECK_LOCUS_SEGMENT, .index = i,
+                  .part = DECK_PART_POSITION }, DECK_ERROR,
                 _("Segment lies in the ground: tag %d segment %d has both "
                   "ends at z = 0 m, one end must be above 0 m"),
                 data.segments[i].itag, segment_tag_position( i ) );
@@ -590,8 +594,9 @@ conect( int ignd )
             segj.maxcon = ic+1;
             if (segj.maxcon > data.n*(data.n-1))
             {
-	      deck_element_report( DECK_ELEMENT_SEGMENT, j, DECK_ERROR,
-	          DECK_PART_POSITION,
+	      deck_locus_report( deck_load_problems(),
+	          (deck_locus_t){ .kind = DECK_LOCUS_SEGMENT, .index = j,
+	            .part = DECK_PART_POSITION }, DECK_ERROR,
 	          _("Segment connections too many: tag %d segment %d holds %d, must "
 	            "be at most %d, overlapping segments cause this"),
 	          data.segments[j].itag, segment_tag_position( j ), ic,
@@ -1191,8 +1196,9 @@ patch(
         if( s1x <= PATCH_FLAT_COSINE)
         {
           /* Rounding can carry the cosine of opposed halves past -1 */
-          deck_element_report( DECK_ELEMENT_PATCH, mi, DECK_ERROR,
-              DECK_PART_POSITION,
+          deck_locus_report( deck_load_problems(),
+              (deck_locus_t){ .kind = DECK_LOCUS_PATCH, .index = mi,
+                .part = DECK_PART_POSITION }, DECK_ERROR,
               _("Quadrilateral patch not flat: its halves tilt %.4g° apart, "
                 "must be at most %.4g°"),
               acos( fmax(s1x, -1.0) ) * TODEG, acos( PATCH_FLAT_COSINE ) * TODEG );
@@ -1603,7 +1609,7 @@ static gboolean
 verify_coincident_segments(void)
 {
   gboolean retval = TRUE;
-  deck_element_faults_t *faults = deck_element_faults_new( DECK_ELEMENT_SEGMENT,
+  deck_element_faults_t *faults = deck_element_faults_new( DECK_LOCUS_SEGMENT,
       DECK_WARNING, DECK_PART_POSITION );
 
   /* List each segment at its card against the first earlier segment it
@@ -1667,7 +1673,7 @@ static gboolean
 verify_near_miss_junctions(void)
 {
   gboolean retval = TRUE;
-  deck_element_faults_t *faults = deck_element_faults_new( DECK_ELEMENT_SEGMENT,
+  deck_element_faults_t *faults = deck_element_faults_new( DECK_LOCUS_SEGMENT,
       DECK_WARNING, DECK_PART_POSITION );
 
   /* List each segment at its card against the first earlier segment whose
@@ -1698,7 +1704,7 @@ static gboolean
 verify_relative_lengths(void)
 {
   gboolean retval = TRUE;
-  deck_element_faults_t *faults = deck_element_faults_new( DECK_ELEMENT_SEGMENT,
+  deck_element_faults_t *faults = deck_element_faults_new( DECK_LOCUS_SEGMENT,
       DECK_WARNING, DECK_PART_SUBDIVISION );
 
   for (int i = 0; i < data.n; i++) {
@@ -1758,11 +1764,11 @@ verify_wavelength_limits(double highest_mhz)
     return;
 
   double wavelength = CVEL / highest_mhz;
-  deck_element_faults_t *too_short = deck_element_faults_new( DECK_ELEMENT_SEGMENT,
+  deck_element_faults_t *too_short = deck_element_faults_new( DECK_LOCUS_SEGMENT,
       DECK_WARNING, DECK_PART_SUBDIVISION );
-  deck_element_faults_t *too_long = deck_element_faults_new( DECK_ELEMENT_SEGMENT,
+  deck_element_faults_t *too_long = deck_element_faults_new( DECK_LOCUS_SEGMENT,
       DECK_WARNING, DECK_PART_SUBDIVISION );
-  deck_element_faults_t *coarse = deck_element_faults_new( DECK_ELEMENT_SEGMENT,
+  deck_element_faults_t *coarse = deck_element_faults_new( DECK_LOCUS_SEGMENT,
       DECK_INFO, DECK_PART_SUBDIVISION );
 
   for (int i = 0; i < data.n; i++) {
@@ -1801,9 +1807,9 @@ verify_wavelength_limits(double highest_mhz)
 static void
 verify_kernel_limits(void)
 {
-  deck_element_faults_t *invalid = deck_element_faults_new( DECK_ELEMENT_SEGMENT,
+  deck_element_faults_t *invalid = deck_element_faults_new( DECK_LOCUS_SEGMENT,
       DECK_WARNING, DECK_PART_SUBDIVISION );
-  deck_element_faults_t *inaccurate = deck_element_faults_new( DECK_ELEMENT_SEGMENT,
+  deck_element_faults_t *inaccurate = deck_element_faults_new( DECK_LOCUS_SEGMENT,
       DECK_INFO, DECK_PART_SUBDIVISION );
 
   for (int i = 0; i < data.n; i++) {

@@ -221,9 +221,9 @@ Stop(int err, const char *format, ...)
 }
 
 /* Stub for the run fault call; the tests read only its text, so the
- * fault subject and its index go unused */
+ * fault's location goes unused */
 void
-freq_step_fault_raise(fault_subject_t _subject, int _index, const char *fmt, ...)
+freq_step_fault_raise(deck_locus_t _locus, const char *fmt, ...)
 {
   va_list args;
 

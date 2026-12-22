@@ -106,9 +106,8 @@ Check_Noise_Warnings(int fstep)
   /* Ground plane detected */
   if (gnd.ksymp == 2)
   {
-    deck_problem_add( deck_run_problems(),
-        deck_card_of_fault( FAULT_SUBJECT_GROUND, 0 ),
-        DECK_WARNING, DECK_FIELD_NONE,
+    deck_locus_report( deck_run_problems(),
+        (deck_locus_t){ .kind = DECK_LOCUS_GROUND }, DECK_WARNING,
         _("Antenna temperature (Ta) overcounts ground: the model sets a "
           "ground, expected free space"));
   }
@@ -123,9 +122,8 @@ Check_Noise_Warnings(int fstep)
       rad_pattern[fstep].max_gain_tht[pol] - 90.0);
   if (dl_fgt(fpat.dth, 0.0) && dl_fgt(off_axis, fpat.dth))
   {
-    deck_problem_add( deck_run_problems(),
-        deck_card_last( DECK_SECTION_COMMAND, "RP" ),
-        DECK_WARNING, DECK_FIELD_NONE,
+    deck_locus_report( deck_run_problems(),
+        (deck_locus_t){ .kind = DECK_LOCUS_PATTERN }, DECK_WARNING,
         _("Beam outside XY plane: gain peaks at θ = %.0f°, expected within "
           "%g° of 90° for antenna temperature"),
         rad_pattern[fstep].max_gain_tht[pol],
@@ -162,9 +160,8 @@ average_gain_check_warnings( void )
 
   if( excess.exceeding > 0 )
   {
-    deck_problem_add( deck_run_problems(),
-        deck_card_last( DECK_SECTION_COMMAND, "RP" ),
-        DECK_WARNING, DECK_FIELD_NONE,
+    deck_locus_report( deck_run_problems(),
+        (deck_locus_t){ .kind = DECK_LOCUS_PATTERN }, DECK_WARNING,
         _("Average gain %.4f at %.3f MHz exceeds %.4f, the most a lossless "
           "antenna averages over this card's theta and phi ranges, in %d of "
           "%d frequency steps; check the ranges for directions sampled "

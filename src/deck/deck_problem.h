@@ -54,6 +54,43 @@ typedef enum
   DECK_TARGET_COUNT
 } deck_target_t;
 
+/* Kind of structure location a problem lies at: the structure as a whole, the
+ * zero value, one wire segment, one surface patch, the ground parameters or
+ * the radiation pattern */
+typedef enum
+{
+  DECK_LOCUS_STRUCTURE,
+  DECK_LOCUS_SEGMENT,
+  DECK_LOCUS_PATCH,
+  DECK_LOCUS_GROUND,
+  DECK_LOCUS_PATTERN,
+  DECK_LOCUS_COUNT
+} deck_locus_kind_t;
+
+/* Part of a structure element a problem names: where the element lies, or how
+ * finely its card divides it; DECK_PART_NONE, the zero value, for a problem no
+ * single part holds */
+typedef enum
+{
+  DECK_PART_NONE,
+  DECK_PART_POSITION,
+  DECK_PART_SUBDIVISION,
+  DECK_PART_COUNT
+} deck_element_part_t;
+
+/* Structure location a problem lies at, which deck_locus_report() resolves to
+ * a card and field */
+typedef struct
+{
+  deck_locus_kind_t kind;
+
+  /* 0-based index of a segment or patch among its kind; 0 for a kind naming
+   * no element */
+  int index;
+
+  deck_element_part_t part;
+} deck_locus_t;
+
 /* Position of one card in the deck and in the NEC2 editor */
 typedef struct
 {

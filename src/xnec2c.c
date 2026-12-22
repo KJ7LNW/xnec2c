@@ -696,18 +696,17 @@ freq_loop_driving( void )
 
 /**
  * freq_step_fault_record() - void the computing step's result with an error
- * @subject: structure part the error names
- * @index: 0-based segment a FAULT_SUBJECT_SEGMENT error names
+ * @locus: structure location the error names
  * @mesg: error the step's computation raised
  *
- * Keeps the step's first error and the part it names, which the sweep reports
+ * Keeps the step's first error and its location, which the sweep reports
  * once it collects the step; the step's result is void from that error on.
  *
  * Return: TRUE when @mesg became the step's recorded error, FALSE when the
  * step already holds one
  */
   gboolean
-freq_step_fault_record( fault_subject_t subject, int index, const char *mesg )
+freq_step_fault_record( deck_locus_t locus, const char *mesg )
 {
   freq_step_fault_t *fault = &step_fault[step_fault_slot];
 
@@ -716,8 +715,7 @@ freq_step_fault_record( fault_subject_t subject, int index, const char *mesg )
     return( FALSE );
 
   fault->failed = TRUE;
-  fault->subject = subject;
-  fault->index = index;
+  fault->locus = locus;
   g_strlcpy( fault->text, mesg, sizeof(fault->text) );
   return( TRUE );
 }
@@ -1177,9 +1175,8 @@ freq_step_fault_list( gpointer data )
   }
   else
   {
-    deck_problem_add( deck_run_problems(),
-        deck_card_of_fault( report->fault.subject, report->fault.index ),
-        DECK_ERROR, DECK_FIELD_NONE, "%s", report->fault.text );
+    deck_locus_report( deck_run_problems(), report->fault.locus, DECK_ERROR,
+        "%s", report->fault.text );
     deck_problem_ui_refresh();
 
     if( rc_config.batch_mode != 0 )

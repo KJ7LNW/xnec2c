@@ -55,7 +55,8 @@
   static void
 segment_connection_fault( int idx )
 {
-  freq_step_fault_raise( FAULT_SUBJECT_SEGMENT, idx,
+  freq_step_fault_raise(
+      (deck_locus_t){ .kind = DECK_LOCUS_SEGMENT, .index = idx },
       _("Segment joined one way: tag %d segment %d joins one that does not "
         "join back, their ends must coincide"),
       data.segments[idx].itag, segment_tag_position( idx ) );

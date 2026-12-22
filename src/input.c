@@ -946,7 +946,7 @@ datagn( void )
           /* Wires of no length or radius, which reject the deck once each card
            * creating one is listed */
           deck_element_faults_t *faults = deck_element_faults_new(
-              DECK_ELEMENT_SEGMENT, DECK_ERROR, DECK_PART_POSITION );
+              DECK_LOCUS_SEGMENT, DECK_ERROR, DECK_PART_POSITION );
           gboolean refused = FALSE;
 
           /* Segments already allocated; compute derived fields */

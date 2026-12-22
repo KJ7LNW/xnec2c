@@ -649,21 +649,20 @@ stop_log_halt( int err, const char *mesg )
 
 /**
  * step_fault_keep() - void the computing frequency step with an error
- * @subject: structure part the error names
- * @index: 0-based segment a FAULT_SUBJECT_SEGMENT error names
+ * @locus: structure location the error names
  * @err: log severity of an error the step already holds, as stop_log() takes it
  * @mesg: message, possibly holding newlines
  *
- * The step's first error travels with its result and its subject to the
+ * The step's first error travels with its result and its location to the
  * sweep driver, which leaves the step uncomputed, stops the sweep and lists
- * the error at the card holding @subject; a later error of the same step logs
+ * the error at the card holding @locus; a later error of the same step logs
  * here.
  */
 static void
-step_fault_keep( fault_subject_t subject, int index, int err, const char *mesg )
+step_fault_keep( deck_locus_t locus, int err, const char *mesg )
 {
   /* The sweep driver reports the step's first error */
-  if( freq_step_fault_record( subject, index, mesg ) )
+  if( freq_step_fault_record( locus, mesg ) )
     return;
 
   stop_log( err, mesg );
@@ -681,22 +680,21 @@ step_fault_keep( fault_subject_t subject, int index, int err, const char *mesg )
 static void
 stop_step_fault( int err, const char *mesg )
 {
-  step_fault_keep( FAULT_SUBJECT_NONE, 0, err, mesg );
+  step_fault_keep( (deck_locus_t){ .kind = DECK_LOCUS_STRUCTURE }, err, mesg );
 }
 
 /**
  * freq_step_fault_raise() - void the computing frequency step with an error
- * naming a structure part
- * @subject: structure part the error names
- * @index: 0-based segment a FAULT_SUBJECT_SEGMENT error names; 0 otherwise
+ * naming a structure location
+ * @locus: structure location the error names
  * @fmt: printf-style format of the translated message
  * @...: arguments matching @fmt
  *
  * The one call a core computation fault site makes; the step's first error
- * lists at the card holding @subject once the sweep collects the step.
+ * lists at the card holding @locus once the sweep collects the step.
  */
 void
-freq_step_fault_raise( fault_subject_t subject, int index, const char *fmt, ... )
+freq_step_fault_raise( deck_locus_t locus, const char *fmt, ... )
 {
   va_list args;
   gchar *mesg;
@@ -712,7 +710,7 @@ freq_step_fault_raise( fault_subject_t subject, int index, const char *fmt, ... 
     Stop( ERR_STOP, "%s", mesg );
   }
   else
-    step_fault_keep( subject, index, ERR_STOP, mesg );
+    step_fault_keep( locus, ERR_STOP, mesg );
 
   g_free( mesg );
 }

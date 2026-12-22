@@ -809,7 +809,7 @@ gshank( complex double start, complex double dela,
 
   /* No convergence within MAXH steps; the reflection coefficient ground
    * computes no Sommerfeld integral */
-  freq_step_fault_raise( FAULT_SUBJECT_GROUND, 0,
+  freq_step_fault_raise( (deck_locus_t){ .kind = DECK_LOCUS_GROUND },
       _("Sommerfeld ground did not converge: dielectric constant is %.4g, "
         "conductivity %.4g S/m, IPERF 0 avoids this integral"),
       save.epsr, save.sig );

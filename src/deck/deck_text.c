@@ -23,9 +23,9 @@ typedef struct
   long        end;
   deck_card_t card;
 
-  /* Index of the first segment and patch the card adds; -1 for a card the
-   * geometry parser has not read at its loop */
-  int         first[DECK_ELEMENT_COUNT];
+  /* Index of the first segment and patch the card adds, by location kind; -1
+   * for a card the geometry parser has not read at its loop */
+  int         first[DECK_LOCUS_COUNT];
 } deck_card_row_t;
 
 /* One card of the deck file: its text as Load_Line() returns it, the offset
@@ -54,19 +54,39 @@ typedef struct
   deck_field_t         field;
 } deck_element_part_field_t;
 
+/* Card a problem at one kind of structure location lists at */
+typedef struct
+{
+  /* The deck's last card of the mnemonic in the section; a kind naming no
+   * mnemonic lists at the geometry card that added its element */
+  deck_section_t  section;
+  const char     *mnemonic;
+
+  /* Problem text giving a card's first fault text and how many of the card's
+   * elements fail the check; NULL for a kind naming no element */
+  const char     *failing_count;
+} deck_locus_kind_row_t;
+
+/* Card and field a structure location resolves to */
+typedef struct
+{
+  deck_card_t  card;
+  deck_field_t field;
+} deck_address_t;
+
 /* Text of the first fault and count of faulty elements of one card a check
  * found at fault */
 typedef struct
 {
-  deck_card_t  card;
-  gchar       *text;
-  int          count;
+  deck_address_t  address;
+  gchar          *text;
+  int             count;
 } deck_card_faults_t;
 
 /* Faults one element check found, grouped by the card creating each element */
 struct deck_element_faults
 {
-  deck_element_t       kind;
+  deck_locus_kind_t    kind;
   deck_severity_t      severity;
   deck_element_part_t  part;
   deck_card_faults_t  *cards;
@@ -101,14 +121,26 @@ static const deck_element_part_field_t element_part_fields[] =
   { .mnemonic = NULL }
 };
 
-/* Problem text of each element kind giving a card's first fault text and how
- * many of the card's elements fail the check */
-static const char *const element_failing_counts[DECK_ELEMENT_COUNT] =
+/* Card each kind of structure location lists at: the GE card closes the
+ * structure, and the last GN and RP cards set the ground and the pattern a
+ * sweep computes */
+static const deck_locus_kind_row_t locus_kinds[DECK_LOCUS_COUNT] =
 {
-  /* xgettext:c-format */
-  [DECK_ELEMENT_SEGMENT] = N_("%s; segments of this card failing this check: %d"),
-  /* xgettext:c-format */
-  [DECK_ELEMENT_PATCH]   = N_("%s; patches of this card failing this check: %d"),
+  [DECK_LOCUS_STRUCTURE] = { .section = DECK_SECTION_GEOMETRY, .mnemonic = "GE" },
+  [DECK_LOCUS_SEGMENT]   =
+  {
+    .section       = DECK_SECTION_GEOMETRY,
+    /* xgettext:c-format */
+    .failing_count = N_("%s; segments of this card failing this check: %d"),
+  },
+  [DECK_LOCUS_PATCH]     =
+  {
+    .section       = DECK_SECTION_GEOMETRY,
+    /* xgettext:c-format */
+    .failing_count = N_("%s; patches of this card failing this check: %d"),
+  },
+  [DECK_LOCUS_GROUND]    = { .section = DECK_SECTION_COMMAND, .mnemonic = "GN" },
+  [DECK_LOCUS_PATTERN]   = { .section = DECK_SECTION_COMMAND, .mnemonic = "RP" },
 };
 
 /* Cards of the deck input_fp holds, in stream order; a managed array */
@@ -146,7 +178,7 @@ deck_card_row_init( long end, deck_section_t section )
     .end          = end,
     .card.section = section,
     .card.number  = mem_array_count( card_rows ) + 1,
-    .first        = { [DECK_ELEMENT_SEGMENT] = -1, [DECK_ELEMENT_PATCH] = -1 },
+    .first        = { [DECK_LOCUS_SEGMENT] = -1, [DECK_LOCUS_PATCH] = -1 },
   };
 
   return( row );
@@ -731,8 +763,8 @@ deck_card_elements_mark( int segments, int patches )
   }
   else
   {
-    card_rows[idx].first[DECK_ELEMENT_SEGMENT] = segments;
-    card_rows[idx].first[DECK_ELEMENT_PATCH] = patches;
+    card_rows[idx].first[DECK_LOCUS_SEGMENT] = segments;
+    card_rows[idx].first[DECK_LOCUS_PATCH] = patches;
   }
 }
 
@@ -745,7 +777,7 @@ deck_card_elements_mark( int segments, int patches )
  * card of section DECK_SECTION_NONE when no marked card added the element
  */
 static deck_card_t
-deck_card_of_element( deck_element_t kind, int index )
+deck_card_of_element( deck_locus_kind_t kind, int index )
 {
   deck_card_t none = { .section = DECK_SECTION_NONE };
   int idx = mem_array_count( card_rows );
@@ -756,47 +788,6 @@ deck_card_of_element( deck_element_t kind, int index )
     idx--;
 
   return( (idx > 0) ? card_rows[idx - 1].card : none );
-}
-
-/**
- * deck_card_of_fault() - name the card holding the structure part a run error
- * names
- * @subject: structure part the error names
- * @index: 0-based segment a FAULT_SUBJECT_SEGMENT error names
- *
- * A segment names the geometry card that added it, the ground parameters the
- * deck's last GN card, which sets the ground its sweep computes, and an error
- * naming no part the GE card closing the structure.
- *
- * Return: the card; a card of section DECK_SECTION_NONE when the card table
- * holds no such card
- */
-deck_card_t
-deck_card_of_fault( fault_subject_t subject, int index )
-{
-  deck_card_t card = { .section = DECK_SECTION_NONE };
-
-  switch( subject )
-  {
-    case FAULT_SUBJECT_NONE:
-      card = deck_card_last( DECK_SECTION_GEOMETRY,
-          section_ends[DECK_SECTION_GEOMETRY].close );
-      break;
-
-    case FAULT_SUBJECT_SEGMENT:
-      card = deck_card_of_element( DECK_ELEMENT_SEGMENT, index );
-      break;
-
-    case FAULT_SUBJECT_GROUND:
-      card = deck_card_last( DECK_SECTION_COMMAND, "GN" );
-      break;
-
-    case FAULT_SUBJECT_COUNT:
-      BUG( "fault subject %d names no structure part\n", subject );
-      break;
-  }
-
-  return( card );
 }
 
 /**
@@ -820,38 +811,52 @@ element_part_field( const char *mnemonic, deck_element_part_t part )
 }
 
 /**
- * element_problem_record() - record a problem at the card field holding one
- * part of a card's elements
- * @card: card that added the faulty elements
- * @severity: problem severity
- * @part: part of the elements at fault, DECK_PART_NONE for whole elements
- * @text: problem text
+ * deck_locus_resolve() - name the card and field holding a structure location
+ * @locus: structure location a problem names
+ *
+ * Return: the card its kind's locus_kinds[] row names and the card's field
+ * holding its part, DECK_FIELD_NONE for a part no field of the card holds; a
+ * card of section DECK_SECTION_NONE when the card table holds no such card
  */
-static void
-element_problem_record( deck_card_t card, deck_severity_t severity,
-    deck_element_part_t part, const char *text )
+static deck_address_t
+deck_locus_resolve( deck_locus_t locus )
 {
-  deck_problem_add( deck_load_problems(), card, severity,
-      element_part_field(card.mnemonic, part), "%s", text );
+  deck_address_t address = { .card.section = DECK_SECTION_NONE,
+    .field = DECK_FIELD_NONE };
+  const deck_locus_kind_row_t *row;
+
+  /* A run fault's location crosses the child pipe, so check it names a row */
+  if( unlikely((unsigned int)locus.kind >= DECK_LOCUS_COUNT) )
+  {
+    BUG( "location kind %d names no structure part\n", (int)locus.kind );
+    return( address );
+  }
+
+  row = &locus_kinds[locus.kind];
+  address.card = (row->mnemonic != NULL) ?
+    deck_card_last( row->section, row->mnemonic ) :
+    deck_card_of_element( locus.kind, locus.index );
+  address.field = element_part_field( address.card.mnemonic, locus.part );
+
+  return( address );
 }
 
 /**
- * deck_element_report() - record a problem at the geometry card that added a structure element
- * @kind: element kind, a wire segment or a surface patch
- * @index: 0-based index of the faulty element among its kind
+ * deck_locus_report() - record a problem at the card holding a structure location
+ * @list: problem list receiving the problem
+ * @locus: structure location the problem lies at
  * @severity: problem severity
- * @part: part of the element at fault, DECK_PART_NONE for the whole element
  * @fmt: printf-style message format, translated by the caller
  * @...: arguments matching @fmt
  *
- * The problem names the card field holding @part, or the whole card for a
- * part none of the card's fields holds.
+ * The problem names the card field holding the location's part, or the whole
+ * card for a part none of the card's fields holds.
  */
 void
-deck_element_report( deck_element_t kind, int index, deck_severity_t severity,
-    deck_element_part_t part, const char *fmt, ... )
+deck_locus_report( deck_problems_t *list, deck_locus_t locus,
+    deck_severity_t severity, const char *fmt, ... )
 {
-  deck_card_t card = deck_card_of_element( kind, index );
+  deck_address_t address = deck_locus_resolve( locus );
   va_list args;
   gchar *text;
 
@@ -859,7 +864,7 @@ deck_element_report( deck_element_t kind, int index, deck_severity_t severity,
   text = g_strdup_vprintf( fmt, args );
   va_end( args );
 
-  element_problem_record( card, severity, part, text );
+  deck_problem_add( list, address.card, severity, address.field, "%s", text );
   g_free( text );
 }
 
@@ -872,7 +877,7 @@ deck_element_report( deck_element_t kind, int index, deck_severity_t severity,
  * Return: an empty collection, which deck_element_faults_report() lists and frees
  */
 deck_element_faults_t *
-deck_element_faults_new( deck_element_t kind, deck_severity_t severity,
+deck_element_faults_new( deck_locus_kind_t kind, deck_severity_t severity,
     deck_element_part_t part )
 {
   deck_element_faults_t *faults = NULL;
@@ -898,12 +903,14 @@ void
 deck_element_fault_add( deck_element_faults_t *faults, int index,
     const char *fmt, ... )
 {
-  deck_card_t card = deck_card_of_element( faults->kind, index );
+  deck_address_t address = deck_locus_resolve( (deck_locus_t){
+      .kind = faults->kind, .index = index, .part = faults->part } );
   int count = mem_array_count( faults->cards );
   int found = count - 1;
 
   /* Search from the newest card, since a check visits a card's elements in turn */
-  while( (found >= 0) && !deck_card_same(faults->cards[found].card, card) )
+  while( (found >= 0) &&
+      !deck_card_same(faults->cards[found].address.card, address.card) )
     found--;
 
   if( found >= 0 )
@@ -915,7 +922,7 @@ deck_element_fault_add( deck_element_faults_t *faults, int index,
     /* A card's first faulty element keeps its text */
     mem_array_realloc( &faults->cards, count + 1 );
     va_start( args, fmt );
-    faults->cards[count] = (deck_card_faults_t){ .card = card,
+    faults->cards[count] = (deck_card_faults_t){ .address = address,
       .text = g_strdup_vprintf(fmt, args), .count = 1 };
     va_end( args );
   }
@@ -940,7 +947,8 @@ void
 deck_element_pair_fault_add( deck_element_faults_t *faults, int index,
     int partner, const char *fmt, ... )
 {
-  deck_card_t partner_card = deck_card_of_element( faults->kind, partner );
+  deck_card_t partner_card = deck_locus_resolve( (deck_locus_t){
+      .kind = faults->kind, .index = partner } ).card;
   va_list args;
   gchar *text;
 
@@ -982,18 +990,19 @@ deck_element_faults_report( deck_element_faults_t **faults )
 
     if( entry->count > 1 )
     {
-      gchar *text = g_strdup_printf( _(element_failing_counts[collection->kind]),
+      gchar *text = g_strdup_printf(
+          _(locus_kinds[collection->kind].failing_count),
           entry->text, entry->count );
 
-      element_problem_record( entry->card, collection->severity,
-          collection->part, text );
+      deck_problem_add( deck_load_problems(), entry->address.card,
+          collection->severity, entry->address.field, "%s", text );
       g_free( text );
     }
     else
     {
       /* A card holding one faulty element needs no count */
-      element_problem_record( entry->card, collection->severity,
-          collection->part, entry->text );
+      deck_problem_add( deck_load_problems(), entry->address.card,
+          collection->severity, entry->address.field, "%s", entry->text );
     }
     g_free( entry->text );
   }
