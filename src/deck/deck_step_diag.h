@@ -11,7 +11,7 @@
 #define STEP_DIAG_SLOTS 16
 
 // Most values one message's text shows
-#define STEP_DIAG_VALUES 4
+#define STEP_DIAG_VALUES 5
 
 /* Messages a frequency step raises, each naming its step_messages[] row, and
  * the values each one's text shows in order:
@@ -29,7 +29,11 @@
  * STEP_MSG_GAIN_EXCESS - average gain, largest average gain a lossless antenna
  *   reaches over the pattern's directions
  * STEP_MSG_INTEGRAL_UNCONVERGED - tag of the source segment, its position
- *   within the tag */
+ *   within the tag
+ * STEP_MSG_PIVOT_SEGMENT - pivot magnitude, smallest magnitude expected, tag,
+ *   segment position within the tag
+ * STEP_MSG_PIVOT_PATCH - pivot magnitude, smallest magnitude expected, x, y
+ *   and z of the patch's center in meters */
 typedef enum
 {
   STEP_MSG_JOINT_ONE_WAY,
@@ -41,6 +45,8 @@ typedef enum
   STEP_MSG_BEAM_OFF_AXIS,
   STEP_MSG_GAIN_EXCESS,
   STEP_MSG_INTEGRAL_UNCONVERGED,
+  STEP_MSG_PIVOT_SEGMENT,
+  STEP_MSG_PIVOT_PATCH,
   STEP_MSG_COUNT
 } step_msg_t;
 

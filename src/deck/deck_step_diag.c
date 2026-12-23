@@ -117,6 +117,23 @@ static const step_message_t step_messages[STEP_MSG_COUNT] =
       "too close to tag %s segment %s"),
     .digits   = { 10, 10 },
   },
+  [STEP_MSG_PIVOT_SEGMENT] =
+  {
+    .severity = DECK_WARNING,
+    /* xgettext:c-format */
+    .format   = N_("Matrix nearly singular: pivot is %s, expected at least %s, first "
+      "seen at tag %s segment %s, nearly coincident wires or patches cause this"),
+    .digits   = { 3, 3, 10, 10 },
+  },
+  [STEP_MSG_PIVOT_PATCH] =
+  {
+    .severity = DECK_WARNING,
+    /* xgettext:c-format */
+    .format   = N_("Matrix nearly singular: pivot is %s, expected at least %s, first "
+      "seen at the patch centered at (%s, %s, %s) m, nearly coincident wires or "
+      "patches cause this"),
+    .digits   = { 3, 3, 4, 4, 4 },
+  },
 };
 
 /**
@@ -414,14 +431,14 @@ step_range_text( const deck_step_range_t *range, double low_mhz, double high_mhz
   gchar *args[STEP_DIAG_VALUES] = { NULL };
   gchar *detail, *text;
 
-  _Static_assert( G_N_ELEMENTS(args) == 4,
+  _Static_assert( G_N_ELEMENTS(args) == 5,
       "the format call below passes each string of args" );
 
   for( int idx = 0; message->digits[idx] > 0; idx++ )
     args[idx] = deck_value_range_text( &range->values[idx], message->digits[idx] );
 
   detail = g_strdup_printf( _(message->format),
-      args[0], args[1], args[2], args[3] );
+      args[0], args[1], args[2], args[3], args[4] );
 
   if( span->first == span->last )
     text = g_strdup_printf( _("%s, at %.3f MHz"), detail, low_mhz );

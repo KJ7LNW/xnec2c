@@ -46,6 +46,9 @@
 #include "shared.h"
 #include "mathlib.h"
 
+// Smallest pivot magnitude expected of a structure matrix's factors
+#define PIVOT_MAG_MIN 1.0e-5
+
 /*-------------------------------------------------------------------*/
 
 /* cmss computes matrix elements for surface-surface interactions. */
@@ -1168,7 +1171,7 @@ etmns( double p1, double p2, double p3, double p4,
  */
 int factr_gauss_elim( int n, complex double *a, int *ip, int ndim)
 {
-  int r, rm1, rp1, pj, pr, iflg, k, j, jp1, i;
+  int r, rm1, rp1, pj, pr, k, j, jp1, i;
   int info = 0;
   double dmax, elmag;
   complex double arj, *scm = NULL;
@@ -1180,7 +1183,6 @@ int factr_gauss_elim( int n, complex double *a, int *ip, int ndim)
   // and OpenBLAS calls need it too.  See the for(i,j) nested loop at the
   // top of factr().
 
-  iflg=FALSE;
   /* step 1 */
   for( r = 0; r < n; r++ )
   {
@@ -1233,9 +1235,6 @@ int factr_gauss_elim( int n, complex double *a, int *ip, int ndim)
       }
     } /* if( rp1 < n) */
 
-    if( dmax < 1.0e-10)
-      iflg=TRUE;
-
     pr= ip[r]-1;
     a[r+r*ndim]= scm[pr];
     scm[pr]= scm[r];
@@ -1261,12 +1260,6 @@ int factr_gauss_elim( int n, complex double *a, int *ip, int ndim)
 
     for( i = rp1; i < n; i++ )
       a[i+r*ndim]= scm[i]* arj;
-
-    if( iflg == TRUE )
-    {
-      pr_err("pivot(%d)= %16.8E\n", r, dmax);
-      iflg=FALSE;
-    }
 
   } /* for( r=0; r < n; r++ ) */
 
@@ -1334,10 +1327,73 @@ static double lu_diag_ratio( int n, const complex double *a, int ndim )
   return (fpclassify( hi ) == FP_ZERO) ? 0.0 : lo/ hi;
 }
 
+/**
+ * weak_pivot_seek() - find the first near-zero pivot of a factored block
+ * @n: order of the block
+ * @a: column-major factored block, its pivots on the diagonal
+ * @ndim: leading dimension of @a
+ *
+ * A pivot that is not a number is no near-zero one.
+ *
+ * Return: the pivot's 0-based column, or @n when every pivot reaches
+ * PIVOT_MAG_MIN
+ */
+static int
+weak_pivot_seek( int n, const complex double *a, int ndim )
+{
+  int col = 0;
+
+  while( (col < n) && !dl_flt( cabs( a[col+col*ndim] ), PIVOT_MAG_MIN ) )
+    col++;
+
+  return( col );
+}
+
+/**
+ * weak_pivot_report() - warn when a structure matrix block is nearly singular
+ * @n: order of the block
+ * @a: column-major factored block, its pivots on the diagonal
+ * @ndim: leading dimension of @a
+ *
+ * The block's first data.np columns hold the currents of the first symmetry
+ * cell's segments, and each pair after them the two tangential currents of one
+ * of its patches.  The first near-zero pivot shows where the block turned
+ * nearly singular, so the warning lists at the card creating that element.
+ */
+static void
+weak_pivot_report( int n, const complex double *a, int ndim )
+{
+  int col = weak_pivot_seek( n, a, ndim );
+
+  if( col < data.np )
+    freq_step_diag_raise( &(step_diag_t){ .msg = STEP_MSG_PIVOT_SEGMENT,
+        .locus = { .kind = DECK_LOCUS_SEGMENT, .index = col,
+          .part = DECK_PART_POSITION },
+        .values = { cabs( a[col+col*ndim] ), PIVOT_MAG_MIN,
+          data.segments[col].itag, segment_tag_position( col ) } } );
+  else if( col < n )
+  {
+    int idx = (col - data.np)/ 2;
+
+    /* The template keeps each patch's center in meters behind the segments' */
+    freq_step_diag_raise( &(step_diag_t){ .msg = STEP_MSG_PIVOT_PATCH,
+        .locus = { .kind = DECK_LOCUS_PATCH, .index = idx,
+          .part = DECK_PART_POSITION },
+        .values = { cabs( a[col+col*ndim] ), PIVOT_MAG_MIN,
+          save.xtemp[data.n+idx], save.ytemp[data.n+idx],
+          save.ztemp[data.n+idx] } } );
+  }
+  else
+  {
+    /* Every pivot reaches PIVOT_MAG_MIN */
+  }
+}
+
 /* factrs, for symmetric structure, transforms submatricies to form */
 /* matricies of the symmetric modes and calls routine to factor */
 /* matricies.  if no symmetry, the routine is called to factor the */
 /* complete matrix. */
+/* Each factored block warns of its first near-zero pivot. */
 /* Returns the smallest pivot ratio over the factored blocks. */
   double
 factrs( int np, int nrow, complex double *a, int *ip )
@@ -1349,7 +1405,13 @@ factrs( int np, int nrow, complex double *a, int *ip )
   for( kk = 0; kk < smat.nop; kk++ )
   {
     ka= kk* np;
-    factr( np, &a[ka], &ip[ka], nrow );
+    if( factr( np, &a[ka], &ip[ka], nrow ) == 0 )
+      weak_pivot_report( np, &a[ka], nrow );
+    else
+    {
+      /* factr() reported the block it failed to factor */
+    }
+
     ratio = fmin( ratio, lu_diag_ratio( np, &a[ka], nrow ) );
   }
 
