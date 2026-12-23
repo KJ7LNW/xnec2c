@@ -778,8 +778,38 @@ tag_missing_report( deck_problems_t *list, deck_card_t at, deck_field_t field, i
 /*-----------------------------------------------------------------------*/
 
 /**
+ * tag_absolute_report() - list a segment a card chooses by its number in the
+ * whole structure
+ * @list: problem list taking the problem
+ * @at: the card holding the reference
+ * @field: the card's field holding the zero tag
+ * @segment: the segment's number in the structure, from 1
+ */
+  static void
+tag_absolute_report( deck_problems_t *list, deck_card_t at, deck_field_t field, int segment )
+{
+  int idx = segment - 1;
+
+  if( (idx < data.n) && (data.segments[idx].itag != 0) )
+    deck_problem_add( list, at, DECK_WARNING, field,
+        _("Segment chosen without a tag: segment %d of the whole structure is "
+          "tag %d segment %d, expected that tag, as added wires shift the count"),
+        segment, data.segments[idx].itag, segment_tag_position( idx ) );
+  else
+  {
+    /* No tag names an untagged wire's segment or a number past the last one */
+    deck_problem_add( list, at, DECK_WARNING, field,
+        _("Segment chosen without a tag: segment %d counts through the whole "
+          "structure, expected a tagged wire, as added wires shift the count"),
+        segment );
+  }
+}
+
+/*-----------------------------------------------------------------------*/
+
+/**
  * tag_ref_check() - check one tag reference a card holds
- * @list: problem list taking a failure
+ * @list: problem list taking a failure or a zero tag's warning
  * @at: the card checked
  * @ref: the reference's fields
  * @card: the card's fields
@@ -804,11 +834,8 @@ tag_ref_check( deck_problems_t *list, deck_card_t at, const deck_tag_ref_t *ref,
 
   if( (tag == 0) && (segment > 0) )
   {
-    /* Note a segment selected by absolute position */
-    pr_warn("%s card: tag 0 selects segment %d by absolute position in the"
-        " structure, not within a tagged wire; give the wire a tag number and"
-        " reference the segment within that tag unless absolute positioning is"
-        " intended\n", at.mnemonic, segment);
+    /* List a segment selected by absolute position */
+    tag_absolute_report( list, at, ref->tag, segment );
     verdict = DECK_CARD_ACCEPT;
   }
   else if( segment < ref->position_min )
