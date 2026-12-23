@@ -21,6 +21,7 @@
 #define EDITORS_H       1
 
 #include "common.h"
+#include "deck/deck_check.h"
 
 #define CMND_NUM_FCOLS 6
 #define CMND_NUM_ICOLS 4
@@ -291,6 +292,36 @@ enum GH_CARD
   HELIX_NTURN,
   HELIX_RES
 };
+
+/* Card list a card editor writes to: its view, its store, and the routine
+ * giving a card holding no row a blank one, which returns TRUE when it
+ * inserted the row */
+typedef struct
+{
+  GtkTreeView  *view;
+  GtkListStore *store;
+  gboolean    (*row_insert_missing)( GtkTreeIter *iter, const gchar *name );
+} card_list_t;
+
+/* One card a card editor's Apply writes */
+typedef struct
+{
+  /* The card's row, naming none for a card that gains one; NULL ends a list
+   * of cards */
+  GtkTreeIter *iter;
+
+  /* Mnemonic the write gives the card, which can differ from its row's */
+  const gchar *name;
+
+  /* Fields the editor writes */
+  deck_card_fields_t fields;
+
+  /* TRUE once card_rows_admit() inserted the card's row */
+  gboolean inserted;
+} card_write_t;
+
+gboolean card_rows_admit( const card_editor_t *editor, const card_list_t *list,
+    card_write_t *cards );
 
 #endif
 

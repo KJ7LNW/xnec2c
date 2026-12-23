@@ -1465,7 +1465,8 @@ typedef enum
  * whose lowercase name is its card button's id; the cards sharing it, at most
  * two, ended by NULL, whose rows open it written in capitals; its window and
  * builder globals, both NULL while it is closed; its creator; and its
- * function, taking an editor action */
+ * function, taking an editor action and returning FALSE when it carried the
+ * action out on no card, since a check refused the card it holds */
 typedef struct
 {
   const char  *mnemonic;
@@ -1473,7 +1474,7 @@ typedef struct
   GtkWidget  **window;
   GtkBuilder **builder;
   GtkWidget *(*create)( GtkBuilder **builder );
-  void       (*edit)( int action );
+  gboolean   (*edit)( int action );
 } card_editor_t;
 
 /* A menu item running an action: its builder id, its query naming why the
@@ -1563,7 +1564,7 @@ void Draw_Colorcode(cairo_t *cr);
 void draw_colorcode_projected(cairo_t *cr);
 void Gtk_Widget_Destroy(GtkWidget **widget);
 void card_editors_close(void);
-void card_editor_quit(GtkWidget *editor, void editor_fun(int));
+void card_editor_quit(GtkWidget *editor, gboolean editor_fun(int));
 /* callbacks.c */
 gboolean on_window_configure_event(GtkWidget *widget, GdkEventConfigure *event, gpointer user_data);
 void on_main_window_destroy(GObject *object, gpointer user_data);
@@ -1658,7 +1659,7 @@ gboolean on_nec2_geom_treeview_button_press_event(GtkWidget *widget, GdkEventBut
 gboolean on_nec2_geom_treeview_key_press_event(GtkWidget *widget, GdkEventKey *event, gpointer user_data);
 gboolean on_nec2_cmnd_treeview_button_press_event(GtkWidget *widget, GdkEventButton *event, gpointer user_data);
 gboolean on_nec2_cmnd_treeview_key_press_event(GtkWidget *widget, GdkEventKey *event, gpointer user_data);
-void open_card_editor(GtkTreeView *view);
+gboolean open_card_editor(GtkTreeView *view);
 void on_nec2_card_treeview_row_activated(GtkTreeView *view, GtkTreePath *_path, GtkTreeViewColumn *_column, gpointer _data);
 void on_nec2_revert_clicked(GtkButton *button, gpointer user_data);
 void on_nec2_save_dialog_response(GtkDialog *dialog, gint response_id, gpointer user_data);
@@ -1851,21 +1852,21 @@ void on_rdpattern_zoom_spinbutton_value_changed(GtkSpinButton *spinbutton, gpoin
 gboolean on_freqplots_drawingarea_scroll_event(GtkWidget *widget, GdkEvent *event, gpointer user_data);
 gboolean on_escape_key_press_event(GtkWidget *widget, GdkEventKey *event, gpointer user_data);
 /* cmnd_edit.c */
-void Excitation_Command(int action);
-void Frequency_Command(int action);
-void Ground_Command(int action);
+gboolean Excitation_Command(int action);
+gboolean Frequency_Command(int action);
+gboolean Ground_Command(int action);
 void command_free_space_grounds_remove(void);
 void command_tags_rename(int old_tag, int new_tag);
-void Ground2_Command(int action);
-void Radiation_Command(int action);
-void Loading_Command(int action);
-void Network_Command(int action);
-void Txline_Command(int action);
-void Nearfield_Command(int action);
-void Kernel_Command(int action);
-void Intrange_Command(int action);
-void Execute_Command(int action);
-void Zo_Command(int action);
+gboolean Ground2_Command(int action);
+gboolean Radiation_Command(int action);
+gboolean Loading_Command(int action);
+gboolean Network_Command(int action);
+gboolean Txline_Command(int action);
+gboolean Nearfield_Command(int action);
+gboolean Kernel_Command(int action);
+gboolean Intrange_Command(int action);
+gboolean Execute_Command(int action);
+gboolean Zo_Command(int action);
 /* cairo/cairo_project.c */
 void Set_Gdk_Segment(Segment_t *segm, view_t *v, double scale, double x1, double y1, double z1, double x2, double y2, double z2, float *z_mid_out);
 void Project_on_Screen(view_t *v, double x, double y, double z, double *xs, double *ys, float *zs);
@@ -1919,15 +1920,15 @@ void unere(double xob, double yob, double zob);
 void Child_Process(int num_child);
 int Get_Freq_Data(int idx, int fstep);
 /* geom_edit.c */
-void Wire_Editor(int action);
-void Patch_Editor(int action);
-void Arc_Editor(int action);
-void Helix_Editor(int action);
-void Reflect_Editor(int action);
-void Scale_Editor(int action);
-void Cylinder_Editor(int action);
-void Transform_Editor(int action);
-void Gend_Editor(int action);
+gboolean Wire_Editor(int action);
+gboolean Patch_Editor(int action);
+gboolean Arc_Editor(int action);
+gboolean Helix_Editor(int action);
+gboolean Reflect_Editor(int action);
+gboolean Scale_Editor(int action);
+gboolean Cylinder_Editor(int action);
+gboolean Transform_Editor(int action);
+gboolean Gend_Editor(int action);
 void geometry_ground_flag_clear(void);
 gboolean wire_card_named(const gchar *name);
 void Sy_Card_Editor(GtkTreeView *view, int action);

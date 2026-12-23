@@ -107,11 +107,18 @@ static const card_field_widgets_t card_field_widgets[] =
       [DECK_FIELD_F4] = "patch_x2_spinbutton",
       [DECK_FIELD_F5] = "patch_y2_spinbutton",
       [DECK_FIELD_F6] = "patch_z2_spinbutton" } },
+
+  /* It shows none of an SC card's corners for an arbitrary patch, and the
+   * fourth for a quadrilateral patch alone */
   { .mnemonic = "SC",
+    .inactive = { "patch_arbitrary_radiobutton" },
     .widget = {
       [DECK_FIELD_F1] = "patch_x3_spinbutton",
       [DECK_FIELD_F2] = "patch_y3_spinbutton",
-      [DECK_FIELD_F3] = "patch_z3_spinbutton",
+      [DECK_FIELD_F3] = "patch_z3_spinbutton" } },
+  { .mnemonic = "SC",
+    .active = { "patch_quadrilateral_radiobutton" },
+    .widget = {
       [DECK_FIELD_F4] = "patch_x4_spinbutton",
       [DECK_FIELD_F5] = "patch_y4_spinbutton",
       [DECK_FIELD_F6] = "patch_z4_spinbutton" } },
@@ -208,7 +215,10 @@ static const card_field_widgets_t card_field_widgets[] =
       [DECK_FIELD_F4] = "radiation_f4_spinbutton",
       [DECK_FIELD_F5] = "radiation_f5_spinbutton",
       [DECK_FIELD_F6] = "radiation_f6_spinbutton" } },
+
+  /* The loading editor hides its fields for a card clearing every load */
   { .mnemonic = "LD",
+    .inactive = { "loading_null_radiobutton" },
     .widget = {
       [DECK_FIELD_I2] = "loading_i2_spinbutton",
       [DECK_FIELD_I3] = "loading_i3_spinbutton",
@@ -740,7 +750,8 @@ selected_card_field_focus( GtkTreeView *view, deck_field_t field )
  * @editor: the card editor writing the card, NULL for a card no card editor
  *          opens on, eg GE
  * @model: the list's store, which names the row's deck section
- * @iter: the row, whose mnemonic names the card
+ * @iter: the row
+ * @name: mnemonic the write gives the card, eg SM over the row of an SP card
  * @fields: the fields the editor writes; a check's repair stays in this copy,
  *          so the row keeps the values typed
  *
@@ -754,7 +765,7 @@ selected_card_field_focus( GtkTreeView *view, deck_field_t field )
  */
 gboolean
 deck_problem_ui_check_row( const card_editor_t *editor, GtkTreeModel *model,
-    GtkTreeIter *iter, deck_card_fields_t fields )
+    GtkTreeIter *iter, const gchar *name, deck_card_fields_t fields )
 {
   deck_card_t card = card_of_row( model, iter );
   deck_problems_t checked = { .items = NULL };
@@ -765,6 +776,8 @@ deck_problem_ui_check_row( const card_editor_t *editor, GtkTreeModel *model,
   if( card.section == DECK_SECTION_NONE )
     return( FALSE );
 
+  /* Check the card the write leaves in the row */
+  Strlcpy( card.mnemonic, name, sizeof(card.mnemonic) );
   deck_check_card( &checked, card, &fields );
 
   /* Mark only an open editor */

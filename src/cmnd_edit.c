@@ -116,46 +116,24 @@ Get_Command_Data(
 /*------------------------------------------------------------------------*/
 
 /**
- * command_row_admit() - give a card holding no row its blank row, and check
- * the fields a card editor writes to it
- * @editor: the card editor writing the card
- * @store: the command card list
- * @iter: the card's row, which a card holding none gains
- * @name: the card's mnemonic
- * @fields: the fields the editor writes
+ * command_rows_admit() - admit every command card one Apply writes, or none
+ * @editor: the card editor writing the cards
+ * @cards: the cards in deck order, ended by a NULL row
  *
- * The editor's fields show what the checks found, and a refused card's
- * inserted row is removed again.
- *
- * Return: TRUE when the row may take the fields
+ * Return: TRUE when every row may take its card's fields, as
+ * card_rows_admit() returns
  */
   static gboolean
-command_row_admit( const card_editor_t *editor, GtkListStore *store,
-    GtkTreeIter *iter, const gchar *name, deck_card_fields_t fields )
+command_rows_admit( const card_editor_t *editor, card_write_t *cards )
 {
-  gboolean inserted, admitted = FALSE;
-
-  /* Give a card holding no row its blank row before the checks read it */
-  inserted = command_row_insert_missing( iter, name );
-
-  /* Check the card the editor writes before it reaches the row */
-  if( gtk_list_store_iter_is_valid(store, iter) )
-    admitted = deck_problem_ui_check_row( editor, GTK_TREE_MODEL(store), iter,
-        fields );
-  else BUG( "command card row missing after its insertion\n" );
-
-  if( !admitted && inserted )
+  const card_list_t list =
   {
-    /* A refused card leaves no row of its own behind */
-    card_row_discard( store, iter );
-  }
-  else
-  {
-    /* An admitted card keeps its row; an invalid row, or a card holding an
-     * error, keeps the row as it was */
-  }
+    .view  = cmnd_treeview,
+    .store = cmnd_store,
+    .row_insert_missing = command_row_insert_missing
+  };
 
-  return( admitted );
+  return( card_rows_admit( editor, &list, cards ) );
 }
 
 /*------------------------------------------------------------------------*/
@@ -242,11 +220,15 @@ Set_Command_Data(
     const gchar *name,
     int *iv, double *fv )
 {
+  card_write_t cards[] =
+  {
+    { .iter = iter, .name = name, .fields = command_card_fields( iv, fv ) },
+    { .iter = NULL }
+  };
   gboolean written;
 
   /* Check the card its own card editor writes before it reaches the row */
-  written = command_row_admit( card_editor_of(name), store, iter, name,
-      command_card_fields(iv, fv) );
+  written = command_rows_admit( card_editor_of(name), cards );
   if( written )
     command_row_write( store, iter, iv, fv );
   else
@@ -376,7 +358,7 @@ Set_Labels(
  * Edits the Excitation command (EX card) parameters
  */
 
-  void
+  gboolean
 Excitation_Command( int action )
 {
   /* For looking up spinbuttons/toggles */
@@ -449,7 +431,7 @@ Excitation_Command( int action )
 
 
   /* Block callbacks. (Should be a better way to do this) */
-  if( Give_Up( &busy, excitation_command) ) return;
+  if( Give_Up( &busy, excitation_command) ) return( FALSE );
 
   /* Quit if forced quit flag set (treeview row removed) */
   if( isFlagSet(EDITOR_QUIT) )
@@ -457,7 +439,7 @@ Excitation_Command( int action )
     ClearFlag( EDITOR_QUIT );
     save_data = busy = FALSE;
     Gtk_Widget_Destroy( &excitation_command );
-    return;
+    return( TRUE );
   }
 
   /* Save data to nec2 editor if appropriate */
@@ -467,8 +449,9 @@ Excitation_Command( int action )
     /* A refused card keeps the editor open, its edits unapplied */
     if( !Set_Command_Data( cmnd_store, &iter_ex, "EX", iv, fv ) )
     {
-      save_data = busy = FALSE;
-      return;
+      save_data = TRUE;
+      busy = FALSE;
+      return( FALSE );
     }
     save_data  = FALSE;
   } /* Save on Apply, OK, or New with unapplied edits */
@@ -554,7 +537,7 @@ Excitation_Command( int action )
       /* Remove card(s) */
       Remove_Row( cmnd_store, &iter_ex );
       save_data = busy = FALSE;
-      return;
+      return( TRUE );
 
     case COMMAND_RDBUTTON: /* Radio button toggled in editor window */
       /* Find active excitation type radio button */
@@ -698,6 +681,7 @@ Excitation_Command( int action )
     /* Other actions leave the editor open */
   }
 
+  return( TRUE );
 } /* Excitation_Command() */
 
 /*------------------------------------------------------------------------*/
@@ -707,7 +691,7 @@ Excitation_Command( int action )
  * Edits the Frequency command (FR card) parameters
  */
 
-  void
+  gboolean
 Frequency_Command( int action )
 {
   /* For looking up spinbuttons */
@@ -743,7 +727,7 @@ Frequency_Command( int action )
 
 
   /* Block callbacks. (Should be a better way to do this) */
-  if( Give_Up( &busy, frequency_command) ) return;
+  if( Give_Up( &busy, frequency_command) ) return( FALSE );
 
   /* Quit if forced quit flag set (treeview row removed) */
   if( isFlagSet(EDITOR_QUIT) )
@@ -751,7 +735,7 @@ Frequency_Command( int action )
     ClearFlag( EDITOR_QUIT );
     save_data = busy = FALSE;
     Gtk_Widget_Destroy( &frequency_command );
-    return;
+    return( TRUE );
   }
 
   /* Save data to nec2 editor if appropriate */
@@ -761,8 +745,9 @@ Frequency_Command( int action )
     /* A refused card keeps the editor open, its edits unapplied */
     if( !Set_Command_Data( cmnd_store, &iter_fr, "FR", iv, fv ) )
     {
-      save_data = busy = FALSE;
-      return;
+      save_data = TRUE;
+      busy = FALSE;
+      return( FALSE );
     }
     save_data  = FALSE;
   } /* Save on Apply, OK, or New with unapplied edits */
@@ -864,7 +849,7 @@ Frequency_Command( int action )
       /* Remove card(s) */
       Remove_Row( cmnd_store, &iter_fr );
       save_data = busy = FALSE;
-      return;
+      return( TRUE );
 
     case COMMAND_RDBUTTON: /* Radio button toggled in editor window */
       /* Set frequency stepping type */
@@ -928,6 +913,7 @@ Frequency_Command( int action )
     /* Other actions leave the editor open */
   }
 
+  return( TRUE );
 } /* Frequency_Command() */
 
 /*------------------------------------------------------------------------*/
@@ -956,7 +942,7 @@ ground_gd_row_remove( GtkTreeIter *iter_gd )
  * Edits the Ground command (GN card) parameters
  */
 
-  void
+  gboolean
 Ground_Command( int action )
 {
   /* For looking up spinbuttons/togglebuttons */
@@ -1012,7 +998,7 @@ Ground_Command( int action )
          busy = FALSE; /* Block callbacks. Must be a better way to do this? */
 
   /* Block callbacks. (Should be a better way to do this) */
-  if( Give_Up( &busy, ground_command) ) return;
+  if( Give_Up( &busy, ground_command) ) return( FALSE );
 
   /* Quit if forced quit flag set (treeview row removed) */
   if( isFlagSet(EDITOR_QUIT) )
@@ -1020,48 +1006,31 @@ Ground_Command( int action )
     ClearFlag( EDITOR_QUIT );
     save_data = busy = FALSE;
     Gtk_Widget_Destroy( &ground_command );
-    return;
+    return( TRUE );
   }
 
   /* Save data to nec2 editor if appropriate */
   if( (action == EDITOR_APPLY) || ((action == EDITOR_NEW) && save_data) ||
       (action == EDITOR_OK) )
   {
-    const card_editor_t *editor = card_editor_of( "GN" );
-    gboolean held_gn, admitted;
-
     /* Admit GN, then the GD card a ground holding radials and a second
      * medium writes after it, before writing either, so a refused card
      * leaves both unapplied */
-    held_gn = gtk_list_store_iter_is_valid( cmnd_store, &iter_gn );
-    admitted = command_row_admit( editor, cmnd_store, &iter_gn, "GN",
-        command_card_fields(iv, fv) );
-    if( admitted && both )
+    card_write_t cards[] =
     {
-      /* A GD row the ground lacks lands after its GN row */
-      card_row_select( cmnd_treeview, &iter_gn );
-      admitted = command_row_admit( editor, cmnd_store, &iter_gd, "GD",
-          command_card_fields(&iv[CMND_NUM_ICOLS], &fv[CMND_NUM_FCOLS]) );
-
-      /* A refused GD card leaves no row of a new ground's GN card behind */
-      if( !admitted && !held_gn )
-        card_row_discard( cmnd_store, &iter_gn );
-      else
-      {
-        /* An admitted GD card, or a GN card holding its row, keeps it */
-      }
-    }
-    else
-    {
-      /* A refused GN card leaves the ground's rows as they were, and a
-       * ground lacking radials or a second medium admits no GD card */
-    }
+      { .iter = &iter_gn, .name = "GN",
+        .fields = command_card_fields( iv, fv ) },
+      { .iter = (both ? &iter_gd : NULL), .name = "GD",
+        .fields = command_card_fields( &iv[CMND_NUM_ICOLS], &fv[CMND_NUM_FCOLS] ) },
+      { .iter = NULL }
+    };
 
     /* A refused card keeps the editor open, its edits unapplied */
-    if( !admitted )
+    if( !command_rows_admit( card_editor_of("GN"), cards ) )
     {
-      save_data = busy = FALSE;
-      return;
+      save_data = TRUE;
+      busy = FALSE;
+      return( FALSE );
     }
 
     command_row_write( cmnd_store, &iter_gn, iv, fv );
@@ -1265,7 +1234,7 @@ Ground_Command( int action )
       Remove_Row( cmnd_store, &iter_gn );
       ground_gd_row_remove( &iter_gd );
       save_data = busy = FALSE;
-      return;
+      return( TRUE );
 
     case COMMAND_RDBUTTON: /* Radio button toggled */
       /* Find active radio button */
@@ -1510,6 +1479,7 @@ Ground_Command( int action )
     /* Other actions leave the editor open */
   }
 
+  return( TRUE );
 } /* Ground_Command() */
 
 /*------------------------------------------------------------------------*/
@@ -1696,7 +1666,7 @@ command_tags_rename( int old_tag, int new_tag )
  * Edits the 2nd medium Ground command (GD card) parameters
  */
 
-  void
+  gboolean
 Ground2_Command( int action )
 {
   /* For looking up spinbuttons */
@@ -1731,7 +1701,7 @@ Ground2_Command( int action )
 
 
   /* Block callbacks. (Should be a better way to do this) */
-  if( Give_Up( &busy, ground2_command) ) return;
+  if( Give_Up( &busy, ground2_command) ) return( FALSE );
 
   /* Quit if forced quit flag set (treeview row removed) */
   if( isFlagSet(EDITOR_QUIT) )
@@ -1739,7 +1709,7 @@ Ground2_Command( int action )
     ClearFlag( EDITOR_QUIT );
     save_data = busy = FALSE;
     Gtk_Widget_Destroy( &ground2_command );
-    return;
+    return( TRUE );
   }
 
   /* Save data to nec2 editor if appropriate */
@@ -1749,8 +1719,9 @@ Ground2_Command( int action )
     /* A refused card keeps the editor open, its edits unapplied */
     if( !Set_Command_Data( cmnd_store, &iter_gd, "GD", iv, fv ) )
     {
-      save_data = busy = FALSE;
-      return;
+      save_data = TRUE;
+      busy = FALSE;
+      return( FALSE );
     }
     save_data  = FALSE;
   } /* Save on Apply, OK, or New with unapplied edits */
@@ -1797,7 +1768,7 @@ Ground2_Command( int action )
       card_editor_quit( ground_command, Ground_Command );
       Remove_Row( cmnd_store, &iter_gd );
       save_data = busy = FALSE;
-      return;
+      return( TRUE );
 
     case EDITOR_DATA: /* Some data changed in editor window */
       /* Read float data from the command editor; capture expression text */
@@ -1822,6 +1793,7 @@ Ground2_Command( int action )
     /* Other actions leave the editor open */
   }
 
+  return( TRUE );
 } /* Ground2_Command() */
 
 /*------------------------------------------------------------------------*/
@@ -1831,7 +1803,7 @@ Ground2_Command( int action )
  * Edits the Radiation command (RP card) parameters
  */
 
-  void
+  gboolean
 Radiation_Command( int action )
 {
   /* For looking up spin/togle buttons */
@@ -1934,7 +1906,7 @@ Radiation_Command( int action )
 
 
   /* Block callbacks. (Should be a better way to do this) */
-  if( Give_Up( &busy, radiation_command) ) return;
+  if( Give_Up( &busy, radiation_command) ) return( FALSE );
 
   /* Quit if forced quit flag set (treeview row removed) */
   if( isFlagSet(EDITOR_QUIT) )
@@ -1942,7 +1914,7 @@ Radiation_Command( int action )
     ClearFlag( EDITOR_QUIT );
     save_data = busy = FALSE;
     Gtk_Widget_Destroy( &radiation_command );
-    return;
+    return( TRUE );
   }
 
   /* Save data to nec2 editor if appropriate */
@@ -1952,8 +1924,9 @@ Radiation_Command( int action )
     /* A refused card keeps the editor open, its edits unapplied */
     if( !Set_Command_Data( cmnd_store, &iter_rp, "RP", iv, fv ) )
     {
-      save_data = busy = FALSE;
-      return;
+      save_data = TRUE;
+      busy = FALSE;
+      return( FALSE );
     }
     save_data  = FALSE;
   } /* Save on Apply, OK, or New with unapplied edits */
@@ -2051,7 +2024,7 @@ Radiation_Command( int action )
       /* Remove card(s) */
       Remove_Row( cmnd_store, &iter_rp );
       save_data = busy = FALSE;
-      return;
+      return( TRUE );
 
     case COMMAND_RDBUTTON: /* Radio button toggled */
       /* Test wave/ground type radio buttons */
@@ -2189,6 +2162,7 @@ Radiation_Command( int action )
     /* Other actions leave the editor open */
   }
 
+  return( TRUE );
 } /* Radiation_Command() */
 
 /*------------------------------------------------------------------------*/
@@ -2198,7 +2172,7 @@ Radiation_Command( int action )
  * Edits the Loading command (LD card) parameters
  */
 
-  void
+  gboolean
 Loading_Command( int action )
 {
   /* For looking up spinbuttons/togglebuttons */
@@ -2263,7 +2237,7 @@ Loading_Command( int action )
 
 
   /* Block callbacks. (Should be a better way to do this) */
-  if( Give_Up( &busy, loading_command) ) return;
+  if( Give_Up( &busy, loading_command) ) return( FALSE );
 
   /* Quit if forced quit flag set (treeview row removed) */
   if( isFlagSet(EDITOR_QUIT) )
@@ -2271,7 +2245,7 @@ Loading_Command( int action )
     ClearFlag( EDITOR_QUIT );
     save_data = busy = FALSE;
     Gtk_Widget_Destroy( &loading_command );
-    return;
+    return( TRUE );
   }
 
   /* Save data to nec2 editor if appropriate */
@@ -2281,8 +2255,9 @@ Loading_Command( int action )
     /* A refused card keeps the editor open, its edits unapplied */
     if( !Set_Command_Data( cmnd_store, &iter_ld, "LD", iv, fv ) )
     {
-      save_data = busy = FALSE;
-      return;
+      save_data = TRUE;
+      busy = FALSE;
+      return( FALSE );
     }
     save_data  = FALSE;
   } /* Save on Apply, OK, or New with unapplied edits */
@@ -2357,7 +2332,7 @@ Loading_Command( int action )
       /* Remove card(s) */
       Remove_Row( cmnd_store, &iter_ld );
       save_data = busy = FALSE;
-      return;
+      return( TRUE );
 
     case COMMAND_RDBUTTON: /* Radio button toggled */
       /* Find active radio button */
@@ -2504,6 +2479,7 @@ Loading_Command( int action )
     /* Other actions leave the editor open */
   }
 
+  return( TRUE );
 } /* Loading_Command() */
 
 /*------------------------------------------------------------------------*/
@@ -2513,7 +2489,7 @@ Loading_Command( int action )
  * Edits the Network command (NT card) parameters
  */
 
-  void
+  gboolean
 Network_Command( int action )
 {
   /* For looking up spinbuttons */
@@ -2558,7 +2534,7 @@ Network_Command( int action )
 
 
   /* Block callbacks. (Should be a better way to do this) */
-  if( Give_Up( &busy, network_command) ) return;
+  if( Give_Up( &busy, network_command) ) return( FALSE );
 
   /* Quit if forced quit flag set (treeview row removed) */
   if( isFlagSet(EDITOR_QUIT) )
@@ -2566,7 +2542,7 @@ Network_Command( int action )
     ClearFlag( EDITOR_QUIT );
     save_data = busy = FALSE;
     Gtk_Widget_Destroy( &network_command );
-    return;
+    return( TRUE );
   }
 
   /* Save data to nec2 editor if appropriate */
@@ -2576,8 +2552,9 @@ Network_Command( int action )
     /* A refused card keeps the editor open, its edits unapplied */
     if( !Set_Command_Data( cmnd_store, &iter_nt, "NT", iv, fv ) )
     {
-      save_data = busy = FALSE;
-      return;
+      save_data = TRUE;
+      busy = FALSE;
+      return( FALSE );
     }
     save_data  = FALSE;
   } /* Save on Apply, OK, or New with unapplied edits */
@@ -2627,7 +2604,7 @@ Network_Command( int action )
       /* Remove card(s) */
       Remove_Row( cmnd_store, &iter_nt );
       save_data = busy = FALSE;
-      return;
+      return( TRUE );
 
     case EDITOR_DATA: /* Some data changed in editor window */
       save_data = TRUE;
@@ -2663,6 +2640,7 @@ Network_Command( int action )
     /* Other actions leave the editor open */
   }
 
+  return( TRUE );
 } /* Network_Command() */
 
 /*------------------------------------------------------------------------*/
@@ -2672,7 +2650,7 @@ Network_Command( int action )
  * Edits the Transmission Line command (TL card) parameters
  */
 
-  void
+  gboolean
 Txline_Command( int action )
 {
   /* For looking up spinbuttons */
@@ -2718,7 +2696,7 @@ Txline_Command( int action )
 
 
   /* Block callbacks. (Should be a better way to do this) */
-  if( Give_Up( &busy, txline_command) ) return;
+  if( Give_Up( &busy, txline_command) ) return( FALSE );
 
   /* Quit if forced quit flag set (treeview row removed) */
   if( isFlagSet(EDITOR_QUIT) )
@@ -2726,7 +2704,7 @@ Txline_Command( int action )
     ClearFlag( EDITOR_QUIT );
     save_data = busy = FALSE;
     Gtk_Widget_Destroy( &txline_command );
-    return;
+    return( TRUE );
   }
 
   /* Save data to nec2 editor if appropriate */
@@ -2736,8 +2714,9 @@ Txline_Command( int action )
     /* A refused card keeps the editor open, its edits unapplied */
     if( !Set_Command_Data( cmnd_store, &iter_tl, "TL", iv, fv ) )
     {
-      save_data = busy = FALSE;
-      return;
+      save_data = TRUE;
+      busy = FALSE;
+      return( FALSE );
     }
     save_data = FALSE;
   } /* Save on Apply, OK, or New with unapplied edits */
@@ -2805,7 +2784,7 @@ Txline_Command( int action )
       /* Remove card(s) */
       Remove_Row( cmnd_store, &iter_tl );
       save_data = busy = FALSE;
-      return;
+      return( TRUE );
 
     case COMMAND_CKBUTTON: /* Check button toggled */
       if( gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(Builder_Get_Object(
@@ -2857,6 +2836,7 @@ Txline_Command( int action )
     /* Other actions leave the editor open */
   }
 
+  return( TRUE );
 } /* Txline_Command() */
 
 /*------------------------------------------------------------------------*/
@@ -2866,7 +2846,7 @@ Txline_Command( int action )
  * Edits the Nearfield command (NE/NF card) parameters
  */
 
-  void
+  gboolean
 Nearfield_Command( int action )
 {
   /* For looking up spin/toggle buttons */
@@ -2931,7 +2911,7 @@ Nearfield_Command( int action )
 
 
   /* Block callbacks. (Should be a better way to do this) */
-  if( Give_Up(&busy, nearfield_command) ) return;
+  if( Give_Up(&busy, nearfield_command) ) return( FALSE );
 
   /* Quit if forced quit flag set (treeview row removed) */
   if( isFlagSet(EDITOR_QUIT) )
@@ -2939,7 +2919,7 @@ Nearfield_Command( int action )
     ClearFlag( EDITOR_QUIT );
     save_data = busy = FALSE;
     Gtk_Widget_Destroy( &nearfield_command );
-    return;
+    return( TRUE );
   }
 
   /* Save data to nec2 editor if appropriate */
@@ -2973,8 +2953,9 @@ Nearfield_Command( int action )
     /* A refused card keeps the editor open, its edits unapplied */
     if( !written )
     {
-      save_data = busy = FALSE;
-      return;
+      save_data = TRUE;
+      busy = FALSE;
+      return( FALSE );
     }
 
     /* A near field the editor no longer requests keeps no row */
@@ -3089,7 +3070,7 @@ Nearfield_Command( int action )
       Remove_Row( cmnd_store, &iter_ne );
       Remove_Row( cmnd_store, &iter_nh );
       save_data = busy = FALSE;
-      return;
+      return( TRUE );
 
     case NEARFIELD_NE_CKBUTTON: /* E-field check button toggled */
       /* The NE row follows the E field check button once a save accepts it */
@@ -3191,6 +3172,7 @@ Nearfield_Command( int action )
     /* Other actions leave the editor open */
   }
 
+  return( TRUE );
 } /* Nearfield_Command() */
 
 /*------------------------------------------------------------------------*/
@@ -3200,7 +3182,7 @@ Nearfield_Command( int action )
  * Edits the Kernel command (EK card) parameters
  */
 
-  void
+  gboolean
 Kernel_Command( int action )
 {
   /* For testing check button */
@@ -3226,7 +3208,7 @@ Kernel_Command( int action )
     busy      = FALSE; /* Block callbacks. Must be a better way to do this? */
 
   /* Block callbacks. (Should be a better way to do this) */
-  if( Give_Up( &busy, kernel_command) ) return;
+  if( Give_Up( &busy, kernel_command) ) return( FALSE );
 
   /* Quit if forced quit flag set (treeview row removed) */
   if( isFlagSet(EDITOR_QUIT) )
@@ -3234,7 +3216,7 @@ Kernel_Command( int action )
     ClearFlag( EDITOR_QUIT );
     save_data = busy = FALSE;
     Gtk_Widget_Destroy( &kernel_command );
-    return;
+    return( TRUE );
   }
 
   /* Save data to nec2 editor if appropriate */
@@ -3309,7 +3291,7 @@ Kernel_Command( int action )
       /* Remove card(s) */
       Remove_Row( cmnd_store, &iter_ek );
       save_data = busy = FALSE;
-      return;
+      return( TRUE );
 
     case COMMAND_CKBUTTON: /* Some check button changed in editor window */
       /* Set kernel status according to checkbutton */
@@ -3333,6 +3315,7 @@ Kernel_Command( int action )
     /* Other actions leave the editor open */
   }
 
+  return( TRUE );
 } /* Kernel_Command() */
 
 /*------------------------------------------------------------------------*/
@@ -3342,7 +3325,7 @@ Kernel_Command( int action )
  * Edits the Interaction Approx Range command (KH card) parameters
  */
 
-  void
+  gboolean
 Intrange_Command( int action )
 {
   /* For looking up spinbuttons */
@@ -3365,7 +3348,7 @@ Intrange_Command( int action )
     busy      = FALSE; /* Block callbacks. Must be a better way to do this? */
 
   /* Block callbacks. (Should be a better way to do this) */
-  if( Give_Up( &busy, intrange_command) ) return;
+  if( Give_Up( &busy, intrange_command) ) return( FALSE );
 
   /* Quit if forced quit flag set (treeview row removed) */
   if( isFlagSet(EDITOR_QUIT) )
@@ -3373,22 +3356,26 @@ Intrange_Command( int action )
     ClearFlag( EDITOR_QUIT );
     save_data = busy = FALSE;
     Gtk_Widget_Destroy( &intrange_command );
-    return;
+    return( TRUE );
   }
 
   /* Save data to nec2 editor if appropriate */
   if( (action == EDITOR_APPLY) || ((action == EDITOR_NEW) && save_data) ||
       (action == EDITOR_OK) )
   {
-    deck_card_fields_t fields = { .fv = { kh } };
+    card_write_t cards[] =
+    {
+      { .iter = &iter_kh, .name = "KH", .fields = { .fv = { kh } } },
+      { .iter = NULL }
+    };
 
     /* Set KH card data, inserting its row when it holds none; a refused
      * card keeps the editor open, its edits unapplied */
-    if( !command_row_admit(card_editor_of("KH"), cmnd_store, &iter_kh, "KH",
-          fields) )
+    if( !command_rows_admit( card_editor_of("KH"), cards ) )
     {
-      save_data = busy = FALSE;
-      return;
+      save_data = TRUE;
+      busy = FALSE;
+      return( FALSE );
     }
 
     /* Clear the row, an unreadable card's raw text included */
@@ -3447,7 +3434,7 @@ Intrange_Command( int action )
       /* Remove card(s) */
       Remove_Row( cmnd_store, &iter_kh );
       save_data = busy = FALSE;
-      return;
+      return( TRUE );
 
     case EDITOR_DATA: /* Some data changed in editor window */
       save_data = TRUE;
@@ -3469,6 +3456,7 @@ Intrange_Command( int action )
     /* Other actions leave the editor open */
   }
 
+  return( TRUE );
 } /* Intrange_Command() */
 
 /*------------------------------------------------------------------------*/
@@ -3478,7 +3466,7 @@ Intrange_Command( int action )
  * Edits the Execute command (XQ card) parameters
  */
 
-  void
+  gboolean
 Execute_Command( int action )
 {
   /* For reading/writing to XQ row */
@@ -3510,7 +3498,7 @@ Execute_Command( int action )
 
 
   /* Block callbacks. (Should be a better way to do this) */
-  if( Give_Up( &busy, execute_command) ) return;
+  if( Give_Up( &busy, execute_command) ) return( FALSE );
 
   /* Quit if forced quit flag set (treeview row removed) */
   if( isFlagSet(EDITOR_QUIT) )
@@ -3518,7 +3506,7 @@ Execute_Command( int action )
     ClearFlag( EDITOR_QUIT );
     save_data = busy = FALSE;
     Gtk_Widget_Destroy( &execute_command );
-    return;
+    return( TRUE );
   }
 
   /* Save data to nec2 editor if appropriate */
@@ -3588,7 +3576,7 @@ Execute_Command( int action )
       /* Remove card(s) */
       Remove_Row( cmnd_store, &iter_xq );
       save_data = busy = FALSE;
-      return;
+      return( TRUE );
 
     case COMMAND_RDBUTTON: /* Radio button toggled */
       /* Get active radio button in command editor */
@@ -3611,6 +3599,7 @@ Execute_Command( int action )
     /* Other actions leave the editor open */
   }
 
+  return( TRUE );
 } /* Execute_Command() */
 
 /*------------------------------------------------------------------------*/
@@ -3620,7 +3609,7 @@ Execute_Command( int action )
  * Edits the Transmission Line Zo Command (ZO card) parameters
  */
 
-  void
+  gboolean
 Zo_Command( int action )
 {
   /* For looking up spinbuttons */
@@ -3646,7 +3635,7 @@ Zo_Command( int action )
     busy      = FALSE; /* Block callbacks. Must be a better way to do this? */
 
   /* Block callbacks. (Should be a better way to do this) */
-  if( Give_Up( &busy, zo_command) ) return;
+  if( Give_Up( &busy, zo_command) ) return( FALSE );
 
   /* Quit if forced quit flag set (treeview row removed) */
   if( isFlagSet(EDITOR_QUIT) )
@@ -3654,22 +3643,27 @@ Zo_Command( int action )
     ClearFlag( EDITOR_QUIT );
     save_data = busy = FALSE;
     Gtk_Widget_Destroy( &zo_command );
-    return;
+    return( TRUE );
   }
 
   /* Save data to nec2 editor if appropriate */
   if( (action == EDITOR_APPLY) || ((action == EDITOR_NEW) && save_data) ||
       (action == EDITOR_OK) )
   {
-    deck_card_fields_t fields = { .iv = { zo } };
+    card_write_t cards[] =
+    {
+      { .iter = &iter_zo, .name = cmnd_mnemonic(Z0),
+        .fields = { .iv = { zo } } },
+      { .iter = NULL }
+    };
 
     /* Set Z0 card data, inserting its row when it holds none; a refused
      * card keeps the editor open, its edits unapplied */
-    if( !command_row_admit(card_editor_of(cmnd_mnemonic(Z0)), cmnd_store,
-          &iter_zo, cmnd_mnemonic(Z0), fields) )
+    if( !command_rows_admit( card_editor_of(cmnd_mnemonic(Z0)), cards ) )
     {
-      save_data = busy = FALSE;
-      return;
+      save_data = TRUE;
+      busy = FALSE;
+      return( FALSE );
     }
 
     /* Clear the row, an unreadable card's raw text included */
@@ -3725,7 +3719,7 @@ Zo_Command( int action )
       /* Remove card(s) */
       Remove_Row( cmnd_store, &iter_zo );
       save_data = busy = FALSE;
-      return;
+      return( TRUE );
 
     case EDITOR_DATA: /* Some data changed in editor window */
       save_data = TRUE;
@@ -3748,6 +3742,7 @@ Zo_Command( int action )
     /* Other actions leave the editor open */
   }
 
+  return( TRUE );
 } /* Zo_Command() */
 
 /*------------------------------------------------------------------------*/

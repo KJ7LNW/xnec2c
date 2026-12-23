@@ -259,8 +259,9 @@ card_editor_of( const char *mnemonic )
  * right-click on a NEC2 Editor treeview. SY and GE cards open their own
  * editors; CM, CE and EN cards open nothing.
  *
- * Return: FALSE when @view selects no row or its card names no card
- * editor, a blank or typed name included; TRUE otherwise.
+ * Return: FALSE when @view selects no row, its card names no card editor, a
+ * blank or typed name included, or the editor keeps a card it refused; TRUE
+ * otherwise.
  */
   gboolean
 Open_Editor( GtkTreeView *view )
@@ -345,33 +346,60 @@ card_editor_exprs_attach( const card_editor_t *editor )
 /*-----------------------------------------------------------------------*/
 
 /**
+ * card_editor_edits_drop() - discard a card editor's unapplied edits, closing
+ * its window when open
+ * @editor_fun: the card editor's function, which applies nothing when it finds
+ *   EDITOR_QUIT set
+ */
+  static void
+card_editor_edits_drop( gboolean editor_fun(int) )
+{
+  SetFlag( EDITOR_QUIT );
+  editor_fun( EDITOR_APPLY );
+
+  /* A busy card editor returns before reading the flag */
+  ClearFlag( EDITOR_QUIT );
+
+} /* card_editor_edits_drop() */
+
+/*-----------------------------------------------------------------------*/
+
+/**
  * Card_Clicked() - open a card editor on a card
  * @editor: the card editor's card_editors[] row, NULL for a card no card
  *   editor opens on
  * @action: EDITOR_NEW for a new card, EDITOR_EDIT for the card a card list's
  *   selected row holds
  *
- * An editor already open applies the card it holds first.
+ * An editor already open applies the card it holds first, and one whose card
+ * is refused keeps it, its typed values and its marks, coming to the front.
  *
- * Return: FALSE when @editor is NULL and nothing opens, TRUE otherwise
+ * Return: TRUE when the editor opened on the card; FALSE when @editor is NULL
+ * or the editor keeps the card it refused
  */
   gboolean
 Card_Clicked( const card_editor_t *editor, int action )
 {
+  gboolean opened = TRUE;
+
   if( editor == NULL )
     return( FALSE );
 
   if( *editor->window == NULL )
   {
+    /* The edits a closed window left unapplied belong to no open card */
+    card_editor_edits_drop( editor->edit );
     *editor->window = editor->create( editor->builder );
     card_editor_exprs_attach( editor );
     gtk_widget_show( *editor->window );
   }
-  else editor->edit( EDITOR_APPLY );
+  else opened = editor->edit( EDITOR_APPLY );
 
-  editor->edit( action );
+  if( opened )
+    editor->edit( action );
+  else gtk_window_present( GTK_WINDOW(*editor->window) );
 
-  return( TRUE );
+  return( opened );
 }/* Card_Clicked() */
 
 /*-----------------------------------------------------------------------*/
@@ -1540,18 +1568,14 @@ card_editors_close( void )
  *   nothing, when it finds EDITOR_QUIT set
  */
   void
-card_editor_quit( GtkWidget *editor, void editor_fun(int) )
+card_editor_quit( GtkWidget *editor, gboolean editor_fun(int) )
 {
-  SetFlag( EDITOR_QUIT );
   if( editor != NULL )
-    editor_fun( EDITOR_APPLY );
+    card_editor_edits_drop( editor_fun );
   else
   {
     /* A closed card editor holds no card row */
   }
-
-  /* A busy card editor returns before reading the flag */
-  ClearFlag( EDITOR_QUIT );
 
 } /* card_editor_quit() */
 

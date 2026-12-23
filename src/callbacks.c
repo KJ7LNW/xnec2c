@@ -2182,16 +2182,29 @@ on_nec2_cmnt_treeview_button_press_event(
  * The opened editor edits the row's card, each of its fields holding a
  * problem the load listed marked with that problem; editor buttons pressed
  * later open new cards.
+ *
+ * Return: FALSE when no editor opened on the row's card, an editor keeping
+ * the card it refused included, as Open_Editor() returns
  */
-  void
+  gboolean
 open_card_editor( GtkTreeView *view )
 {
+  gboolean opened;
+
   /* Hold the opened row while its editor applies the card it holds first;
    * card_open_request_end() releases it */
   card_open_request_begin( view );
-  Open_Editor( view );
+  opened = Open_Editor( view );
   card_open_request_end();
-  deck_problem_ui_mark_selected( view );
+
+  if( opened )
+    deck_problem_ui_mark_selected( view );
+  else
+  {
+    /* An editor keeping the card it refused keeps that card's marks */
+  }
+
+  return( opened );
 }
 
 
@@ -2464,13 +2477,12 @@ on_card_button_clicked(
     gpointer         _user_data)
 {
   const gchar *card = gtk_buildable_get_name( GTK_BUILDABLE(button) );
+  const card_editor_t *editor = card_editor_of( card );
 
-  if( !Card_Clicked(card_editor_of(card), EDITOR_NEW) )
-    BUG( "on_card_button_clicked(): card button %s names no card editor\n", card );
-  else
-  {
-    /* The card editor opened on a new card */
-  }
+  /* An open editor whose card is refused keeps it instead of a new card */
+  if( editor != NULL )
+    Card_Clicked( editor, EDITOR_NEW );
+  else BUG( "on_card_button_clicked(): card button %s names no card editor\n", card );
 }
 
 

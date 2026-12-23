@@ -186,14 +186,12 @@ card_field_open( const problem_keys_t *keys )
   GtkTreeView *card_list = problem_row_reveal( *keys );
 
   /* Open the revealed card's editor at the problem's field */
-  if( card_list != NULL )
-  {
-    open_card_editor( card_list );
+  if( (card_list != NULL) && open_card_editor(card_list) )
     selected_card_field_focus( card_list, keys->field );
-  }
   else
   {
-    /* No card row exists to select, so no card editor opens */
+    /* No card row exists to select, or the open editor keeps a card it
+     * refused, so no editor holds the problem's card */
   }
 }
 
