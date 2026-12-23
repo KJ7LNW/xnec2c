@@ -285,8 +285,8 @@ step_ranges_same( const deck_step_range_t *listed, const deck_step_range_t *rang
  * @a: range
  * @b: range
  *
- * Return: TRUE when both raised one message at one part of segments that one
- * card creates under one tag, with none between them
+ * Return: TRUE when both raised one message at one part of segments that the
+ * same cards built under one tag, with none between them
  */
 static gboolean
 step_ranges_neighbor( const deck_step_range_t *a, const deck_step_range_t *b )
@@ -429,7 +429,7 @@ step_range_text( const deck_step_range_t *range, double low_mhz, double high_mhz
   const step_message_t *message = &step_messages[range->msg];
   const deck_span_t *span = &range->span;
   gchar *args[STEP_DIAG_VALUES] = { NULL };
-  gchar *detail, *text;
+  gchar *stated, *detail, *text;
 
   _Static_assert( G_N_ELEMENTS(args) == 5,
       "the format call below passes each string of args" );
@@ -437,8 +437,12 @@ step_range_text( const deck_step_range_t *range, double low_mhz, double high_mhz
   for( int idx = 0; message->digits[idx] > 0; idx++ )
     args[idx] = deck_value_range_text( &range->values[idx], message->digits[idx] );
 
-  detail = g_strdup_printf( _(message->format),
+  stated = g_strdup_printf( _(message->format),
       args[0], args[1], args[2], args[3], args[4] );
+
+  /* The cards that copied a faulty element stand ahead of the frequencies */
+  detail = deck_locus_text( range->locus, stated );
+  g_free( stated );
 
   if( span->first == span->last )
     text = g_strdup_printf( _("%s, at %.3f MHz"), detail, low_mhz );
@@ -606,10 +610,11 @@ step_range_report( deck_problems_t *list, const deck_step_range_t *range,
   else
   {
     /* List the selected frequency alone */
+    deck_address_t address = deck_locus_resolve( range->locus );
     gchar *text = step_range_text( range, freq_mhz, freq_mhz );
 
-    deck_locus_report( list, range->locus, step_messages[range->msg].severity,
-        "%s", text );
+    deck_problem_add( list, address.card, step_messages[range->msg].severity,
+        address.field, "%s", text );
     g_free( text );
   }
 }

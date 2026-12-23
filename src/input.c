@@ -69,7 +69,7 @@ static int readgm_line_count = 0;
 static const deck_segment_check_t segment_extent_check =
 {
   .severity = DECK_ERROR,
-  .part     = DECK_PART_POSITION,
+  .part     = DECK_PART_EXTENT,
   /* xgettext:c-format */
   .single   = N_("Segment lacks length or radius: %s is %s m long with radius "
     "%s m, both must be above 0 m"),

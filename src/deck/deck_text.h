@@ -39,17 +39,23 @@ typedef struct
   deck_field_t field;
 } deck_address_t;
 
-/* Contiguous segments of one tag that one card creates */
+/* Contiguous segments of one tag that one card creates, or that the same cards
+ * copy from segments one card creates */
 typedef struct
 {
+  /* Card that set the part of the segments a problem names */
   deck_card_t card;
   int         tag;
+
+  /* 0-based index of one of the segments, whose copy chain they all share */
+  int         index;
 
   /* Positions within the tag, from 1; 0 for a span holding no segment */
   deck_span_t positions;
 } deck_segment_span_t;
 
 deck_address_t deck_locus_resolve( deck_locus_t locus );
+gchar *deck_locus_text( deck_locus_t locus, const char *detail );
 deck_segment_span_t deck_locus_segments( deck_locus_t locus );
 gboolean deck_segment_spans_join( const deck_segment_span_t *a,
     const deck_segment_span_t *b );

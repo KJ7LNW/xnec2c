@@ -70,13 +70,15 @@ typedef enum
 } deck_locus_kind_t;
 
 /* Part of a structure element or near field a problem names: where the element
- * or the first field point lies, or how finely its card divides the element;
- * DECK_PART_NONE, the zero value, for a problem no single part holds */
+ * or the first field point lies, how finely its card divides the element, or
+ * whether the element has any length and radius; DECK_PART_NONE, the zero
+ * value, for a problem no single part holds */
 typedef enum
 {
   DECK_PART_NONE,
   DECK_PART_POSITION,
   DECK_PART_SUBDIVISION,
+  DECK_PART_EXTENT,
   DECK_PART_COUNT
 } deck_element_part_t;
 
