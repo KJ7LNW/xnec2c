@@ -767,6 +767,30 @@ deck_card_elements_mark( int segments, int patches )
 }
 
 /**
+ * deck_card_elements_shift() - move the cards' marks past elements inserted
+ * into the structure
+ * @kind: element kind, a wire segment or a surface patch
+ * @index: 0-based index of the element the inserted ones follow
+ * @count: number of elements inserted
+ *
+ * The inserted elements belong to the card that added the element at @index, so
+ * its mark stays, as does the negative mark of a card the geometry parser has
+ * not read at its loop.
+ */
+void
+deck_card_elements_shift( deck_locus_kind_t kind, int index, int count )
+{
+  int idx;
+
+  for( idx = mem_array_count( card_rows ) - 1; idx >= 0; idx-- )
+  {
+    if( card_rows[idx].first[kind] <= index ) continue;
+
+    card_rows[idx].first[kind] += count;
+  }
+}
+
+/**
  * deck_element_row() - find the geometry card that added a structure element
  * @kind: element kind, a wire segment or a surface patch
  * @index: 0-based index of the element among its kind

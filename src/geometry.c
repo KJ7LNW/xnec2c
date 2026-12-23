@@ -401,6 +401,9 @@ subph( int nx, int ny )
         ((data.patches[ix].icopy > nx) ? 3 : 0);
     }
 
+    /* Keep each card's mark on the first patch the card adds */
+    deck_card_elements_shift( DECK_LOCUS_PATCH, nx-1, 3 );
+
   } /* if( (ny == 0) || (nx != m) ) */
 
   /* divide patch for connection */

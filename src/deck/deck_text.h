@@ -63,6 +63,7 @@ gboolean deck_text_open( char *path );
 deck_card_t deck_card_current( void );
 gboolean deck_card_unread( void );
 void deck_card_elements_mark( int segments, int patches );
+void deck_card_elements_shift( deck_locus_kind_t kind, int index, int count );
 deck_card_t deck_card_last( deck_section_t section, const char *mnemonic );
 void deck_locus_report( deck_problems_t *list, deck_locus_t locus,
     deck_severity_t severity, const char *fmt, ... )
