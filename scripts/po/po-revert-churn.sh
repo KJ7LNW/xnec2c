@@ -48,7 +48,9 @@ index_form=$(git -C "$root" show ":$rel" | normalize_po_refs /dev/stdin)
 tree_form=$(normalize_po_refs "$file")
 
 if [ "$index_form" = "$tree_form" ]; then
-    git -C "$root" checkout -- "$rel"
+    # checkout-index without -u writes the file and leaves the index unlocked,
+    # so a git process holding index.lock never fails the restore.
+    git -C "$root" checkout-index --force -- "$rel"
     echo "  reverted (churn-only): $rel"
 fi
 
