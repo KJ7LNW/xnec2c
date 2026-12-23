@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xnec2c 4.4.18\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 10:57-0800\n"
+"POT-Creation-Date: 2026-12-22 19:40-0800\n"
 "PO-Revision-Date: 2026-07-11 10:31-0700\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -59,16 +59,16 @@ msgstr "Tangan Kiri"
 msgid "Animated"
 msgstr "A_nimasi"
 
-#: resources/animate.glade:114 resources/xnec2c.glade:11114
+#: resources/animate.glade:114 resources/xnec2c.glade:11119
 msgid "_Reference Phase"
 msgstr "Fasa _Rujukan"
 
-#: resources/animate.glade:125 resources/xnec2c.glade:11125
+#: resources/animate.glade:125 resources/xnec2c.glade:11130
 msgid "_LIC Texture"
 msgstr "Tekstur _LIC"
 
-#: resources/animate.glade:136 resources/xnec2c.glade:11136
-#: resources/xnec2c.glade:12395
+#: resources/animate.glade:136 resources/xnec2c.glade:11141
+#: resources/xnec2c.glade:12400
 msgid "_Wireframe"
 msgstr "Rangka _Wayar"
 
@@ -77,16 +77,15 @@ msgstr "Rangka _Wayar"
 msgid "Static"
 msgstr "Statik"
 
-#: resources/animate.glade:161 resources/xnec2c.glade:11161
+#: resources/animate.glade:161 resources/xnec2c.glade:11166
 msgid "Polarization _Axis"
 msgstr "Paksi _Polarisasi"
 
-#: resources/animate.glade:172 resources/xnec2c.glade:11172
+#: resources/animate.glade:172 resources/xnec2c.glade:11177
 msgid "Peak _Magnitude"
 msgstr "_Magnitud Puncak"
 
-#: resources/animate.glade:185 src/rdpattern_ui.c:404 src/rdpattern_ui.c:412
-#: src/rdpattern_ui.c:419
+#: resources/animate.glade:185
 msgid "Near Field Animation"
 msgstr "Animasi Medan Dekat"
 
@@ -144,7 +143,7 @@ msgstr "Tiada (geometri)"
 msgid "Show the bare structure geometry with no quantity coloring."
 msgstr "Papar geometri struktur telanjang tanpa pewarnaan kuantiti."
 
-#: resources/animate.glade:498 resources/xnec2c.glade:11279
+#: resources/animate.glade:498 resources/xnec2c.glade:11284
 msgid "Currents"
 msgstr "Arus"
 
@@ -152,7 +151,7 @@ msgstr "Arus"
 msgid "Animate current magnitude and direction along the wires."
 msgstr "Animasikan magnitud dan arah arus di sepanjang wayar."
 
-#: resources/animate.glade:515 resources/xnec2c.glade:11294
+#: resources/animate.glade:515 resources/xnec2c.glade:11299
 msgid "Charges"
 msgstr "Cas"
 
@@ -539,8 +538,8 @@ msgstr ""
 "10^(−R/20) dipotong ke warna dasar."
 
 # xnec2c-exempt: notation
-#: resources/settings/color_settings.glade:285 resources/xnec2c.glade:11819
-#: resources/xnec2c.glade:13176
+#: resources/settings/color_settings.glade:285 resources/xnec2c.glade:11824
+#: resources/xnec2c.glade:13181
 msgid "dB"
 msgstr ""
 
@@ -837,7 +836,7 @@ msgid "Radiation Pattern"
 msgstr "Corak sinaran"
 
 #: resources/settings/opengl_settings.glade:289
-#: resources/settings/opengl_settings.glade:363 resources/xnec2c.glade:7379
+#: resources/settings/opengl_settings.glade:363 resources/xnec2c.glade:7381
 msgid "Surface"
 msgstr "Permukaan"
 
@@ -915,8 +914,8 @@ msgstr "_Tutup"
 msgid "Symbol Overrides"
 msgstr "Pengatasan Simbol"
 
-#: resources/sy_overrides.glade:82 src/opt_ui_session.c:137
-#: src/opt_ui_session.c:170 src/opt_ui_session.c:200 src/opt_ui_session.c:301
+#: resources/sy_overrides.glade:82 src/opt_ui_session.c:299
+#: src/opt_ui_session.c:402
 msgid "Optimization"
 msgstr "Pengoptimuman"
 
@@ -1016,11 +1015,11 @@ msgstr ""
 "Secara automatik menggunakan perubahan dan memuat semula model selepas "
 "kelewatan 300ms"
 
-#: resources/sy_overrides.glade:714 src/geom_edit.c:3496
+#: resources/sy_overrides.glade:714 src/geom_edit.c:3457
 msgid "_Apply"
 msgstr "_Guna"
 
-#: resources/sy_overrides.glade:729 src/geom_edit.c:3495
+#: resources/sy_overrides.glade:729 src/geom_edit.c:3456
 msgid "_Cancel"
 msgstr "_Batal"
 
@@ -1072,21 +1071,21 @@ msgid "Arc Element (GA card)"
 msgstr "Unsur Lengkok (kad GA)"
 
 #: resources/xnec2c.glade:134 resources/xnec2c.glade:1131
-#: resources/xnec2c.glade:3558 resources/xnec2c.glade:14893 src/cmnd_edit.c:579
+#: resources/xnec2c.glade:3558 resources/xnec2c.glade:14898 src/cmnd_edit.c:624
 msgid "Tag Number"
 msgstr "Nombor Tag"
 
-#: resources/xnec2c.glade:147 resources/xnec2c.glade:14988
+#: resources/xnec2c.glade:147 resources/xnec2c.glade:14993
 msgid "No. Segments"
 msgstr "Bil. Segmen"
 
 #: resources/xnec2c.glade:160 resources/xnec2c.glade:3584
-#: resources/xnec2c.glade:15084
+#: resources/xnec2c.glade:15089
 msgid "Segs % lambda"
 msgstr "Segmen % lambda"
 
 #: resources/xnec2c.glade:173 resources/xnec2c.glade:3597
-#: resources/xnec2c.glade:15180
+#: resources/xnec2c.glade:15185
 msgid "Wire Diameter"
 msgstr "Diameter Wayar"
 
@@ -1103,7 +1102,7 @@ msgid "End 2 Angle"
 msgstr "Sudut Hujung 2"
 
 #: resources/xnec2c.glade:300 resources/xnec2c.glade:3794
-#: resources/xnec2c.glade:15245 src/cmnd_edit.c:2393
+#: resources/xnec2c.glade:15250 src/cmnd_edit.c:2435
 msgid "Conductivity S/m"
 msgstr "Kekonduksian S/m"
 
@@ -1117,11 +1116,11 @@ msgstr "Data Lengkok Wayar"
 #: resources/xnec2c.glade:2642 resources/xnec2c.glade:3328
 #: resources/xnec2c.glade:4128 resources/xnec2c.glade:4327
 #: resources/xnec2c.glade:4488 resources/xnec2c.glade:5020
-#: resources/xnec2c.glade:5656 resources/xnec2c.glade:7133
-#: resources/xnec2c.glade:8040 resources/xnec2c.glade:9046
-#: resources/xnec2c.glade:9326 resources/xnec2c.glade:13586
-#: resources/xnec2c.glade:14099 resources/xnec2c.glade:14698
-#: resources/xnec2c.glade:15534 resources/xnec2c.glade:15734
+#: resources/xnec2c.glade:5656 resources/xnec2c.glade:7135
+#: resources/xnec2c.glade:8042 resources/xnec2c.glade:9048
+#: resources/xnec2c.glade:9328 resources/xnec2c.glade:13591
+#: resources/xnec2c.glade:14104 resources/xnec2c.glade:14703
+#: resources/xnec2c.glade:15539 resources/xnec2c.glade:15739
 msgid "Delete Card"
 msgstr "Padam Kad"
 
@@ -1129,7 +1128,7 @@ msgstr "Padam Kad"
 msgid "Cylindrical Structure (GR card)"
 msgstr "Struktur Silinder (kad GR)"
 
-#: resources/xnec2c.glade:568 resources/xnec2c.glade:9226
+#: resources/xnec2c.glade:568 resources/xnec2c.glade:9228
 msgid "Tag Number Increment"
 msgstr "Tokokan Nombor Tag"
 
@@ -1193,7 +1192,7 @@ msgstr "Galangan Segmen Sumber"
 msgid "Print Control"
 msgstr "Kawalan Cetakan"
 
-#: resources/xnec2c.glade:1144 src/cmnd_edit.c:580
+#: resources/xnec2c.glade:1144 src/cmnd_edit.c:625
 msgid "Segment Number"
 msgstr "Nombor Segmen"
 
@@ -1423,8 +1422,8 @@ msgid "5.00"
 msgstr ""
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:3672 resources/xnec2c.glade:11852
-#: resources/xnec2c.glade:13052
+#: resources/xnec2c.glade:3672 resources/xnec2c.glade:11857
+#: resources/xnec2c.glade:13057
 msgid "1"
 msgstr ""
 
@@ -1482,7 +1481,7 @@ msgstr "Jejari dalam Y (B2)"
 msgid "GH Card"
 msgstr "Kad GH"
 
-#: resources/xnec2c.glade:4201 resources/xnec2c.glade:15608
+#: resources/xnec2c.glade:4201 resources/xnec2c.glade:15613
 msgid "Interaction Approx Range (KH Card)"
 msgstr "Julat Anggaran Interaksi (Kad KH)"
 
@@ -1600,8 +1599,8 @@ msgid "NX"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:5336 resources/xnec2c.glade:11309
-#: resources/xnec2c.glade:12587
+#: resources/xnec2c.glade:5336 resources/xnec2c.glade:11314
+#: resources/xnec2c.glade:12592
 msgid "X"
 msgstr ""
 
@@ -1616,8 +1615,8 @@ msgid "NY"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:5431 resources/xnec2c.glade:11324
-#: resources/xnec2c.glade:12602
+#: resources/xnec2c.glade:5431 resources/xnec2c.glade:11329
+#: resources/xnec2c.glade:12607
 msgid "Y"
 msgstr ""
 
@@ -1632,8 +1631,8 @@ msgid "NZ"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:5526 resources/xnec2c.glade:11339
-#: resources/xnec2c.glade:12617
+#: resources/xnec2c.glade:5526 resources/xnec2c.glade:11344
+#: resources/xnec2c.glade:12622
 msgid "Z"
 msgstr ""
 
@@ -1667,7 +1666,7 @@ msgstr ""
 msgid "File Save"
 msgstr "Simpan Fail"
 
-#: resources/xnec2c.glade:5968 src/nec2_model.c:297
+#: resources/xnec2c.glade:5968 src/nec2_model.c:321
 msgid "Comments"
 msgstr "Komen"
 
@@ -1703,7 +1702,7 @@ msgstr "Pantul"
 msgid "Scale"
 msgstr "Skala"
 
-#: resources/xnec2c.glade:6107 resources/xnec2c.glade:6392
+#: resources/xnec2c.glade:6107 resources/xnec2c.glade:6393
 msgid "Add Var (SY)"
 msgstr "Tambah Pemboleh Ubah (SY)"
 
@@ -1711,77 +1710,77 @@ msgstr "Tambah Pemboleh Ubah (SY)"
 msgid "Edit Geometry Data"
 msgstr "Sunting Data Geometri"
 
-#: resources/xnec2c.glade:6182
+#: resources/xnec2c.glade:6183
 msgid "Geometry"
 msgstr "Geometri"
 
-#: resources/xnec2c.glade:6209
+#: resources/xnec2c.glade:6210
 msgid "Excitation"
 msgstr "Pengujaan"
 
-#: resources/xnec2c.glade:6223
+#: resources/xnec2c.glade:6224
 msgid "Radiation"
 msgstr "Sinaran"
 
-#: resources/xnec2c.glade:6237
+#: resources/xnec2c.glade:6238
 msgid "Frequency"
 msgstr "Frekuensi"
 
-#: resources/xnec2c.glade:6251
+#: resources/xnec2c.glade:6252
 msgid "Near Fields"
 msgstr "Medan Dekat"
 
-#: resources/xnec2c.glade:6265
+#: resources/xnec2c.glade:6266
 msgid "Ground (GN)"
 msgstr "Bumi (GN)"
 
-#: resources/xnec2c.glade:6279
+#: resources/xnec2c.glade:6280
 msgid "Ground (GD)"
 msgstr "Bumi (GD)"
 
-#: resources/xnec2c.glade:6293
+#: resources/xnec2c.glade:6294
 msgid "Loading"
 msgstr "Beban"
 
 # xnec2c-exempt: loanword
-#: resources/xnec2c.glade:6307
+#: resources/xnec2c.glade:6308
 msgid "Kernel"
 msgstr ""
 
-#: resources/xnec2c.glade:6321
+#: resources/xnec2c.glade:6322
 msgid "Network"
 msgstr "Rangkaian"
 
-#: resources/xnec2c.glade:6335
+#: resources/xnec2c.glade:6336
 msgid "Interaction"
 msgstr "Interaksi"
 
-#: resources/xnec2c.glade:6349
+#: resources/xnec2c.glade:6350
 msgid "Transm. Line"
 msgstr "Talian Penghantaran"
 
-#: resources/xnec2c.glade:6364
+#: resources/xnec2c.glade:6365
 msgid "Execute"
 msgstr "Laksana"
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:6378
+#: resources/xnec2c.glade:6379
 msgid "Z₀"
 msgstr ""
 
-#: resources/xnec2c.glade:6412
+#: resources/xnec2c.glade:6413
 msgid "Edit Control Commands"
 msgstr "Sunting Arahan Kawalan"
 
-#: resources/xnec2c.glade:6467
+#: resources/xnec2c.glade:6469
 msgid "Commands"
 msgstr "Arahan"
 
-#: resources/xnec2c.glade:6514
+#: resources/xnec2c.glade:6516
 msgid "Unsaved Data"
 msgstr "Data Belum Disimpan"
 
-#: resources/xnec2c.glade:6590
+#: resources/xnec2c.glade:6592
 msgid ""
 "Unsaved data in NEC2 Editor.\n"
 "Save NEC2 Editor data first?\n"
@@ -1789,384 +1788,384 @@ msgstr ""
 "Data belum disimpan dalam Editor NEC2.\n"
 "Simpan data Editor NEC2 dahulu?\n"
 
-#: resources/xnec2c.glade:6689
+#: resources/xnec2c.glade:6691
 msgid "Network Command (NT Card)"
 msgstr "Arahan Rangkaian (Kad NT)"
 
-#: resources/xnec2c.glade:6718
+#: resources/xnec2c.glade:6720
 msgid "Tag Number, Port 1  "
 msgstr "Nombor Tag, Port 1  "
 
-#: resources/xnec2c.glade:6749
+#: resources/xnec2c.glade:6751
 msgid "Tag Number, Port 2  "
 msgstr "Nombor Tag, Port 2  "
 
-#: resources/xnec2c.glade:6780
+#: resources/xnec2c.glade:6782
 msgid "Segment Num, Port 1"
 msgstr "Nombor Segmen, Port 1"
 
-#: resources/xnec2c.glade:6811
+#: resources/xnec2c.glade:6813
 msgid "Segment Num, Port 2"
 msgstr "Nombor Segmen, Port 2"
 
-#: resources/xnec2c.glade:6846 resources/xnec2c.glade:14394
+#: resources/xnec2c.glade:6848 resources/xnec2c.glade:14399
 msgid "Segment Identity"
 msgstr "Identiti Segmen"
 
-#: resources/xnec2c.glade:6876
+#: resources/xnec2c.glade:6878
 msgid "Element 1,1 Real Part"
 msgstr "Unsur 1,1 Bahagian Nyata"
 
-#: resources/xnec2c.glade:6908
+#: resources/xnec2c.glade:6910
 msgid "Element 1,2 Real Part"
 msgstr "Unsur 1,2 Bahagian Nyata"
 
-#: resources/xnec2c.glade:6940
+#: resources/xnec2c.glade:6942
 msgid "Element 2,2 Real Part"
 msgstr "Unsur 2,2 Bahagian Nyata"
 
-#: resources/xnec2c.glade:6972
+#: resources/xnec2c.glade:6974
 msgid "Element 1,1 Imag Part"
 msgstr "Unsur 1,1 Bahagian Khayalan"
 
-#: resources/xnec2c.glade:7004
+#: resources/xnec2c.glade:7006
 msgid "Element 1,2 Imag Part"
 msgstr "Unsur 1,2 Bahagian Khayalan"
 
-#: resources/xnec2c.glade:7036
+#: resources/xnec2c.glade:7038
 msgid "Element 2,2 Imag Part"
 msgstr "Unsur 2,2 Bahagian Khayalan"
 
-#: resources/xnec2c.glade:7072
+#: resources/xnec2c.glade:7074
 msgid "Admittance Matrix Elements"
 msgstr "Unsur Matriks Admitans"
 
-#: resources/xnec2c.glade:7287
+#: resources/xnec2c.glade:7289
 msgid "Patch Element (SP & SC Cards)"
 msgstr "Unsur Tampalan (Kad SP & SC)"
 
-#: resources/xnec2c.glade:7311
+#: resources/xnec2c.glade:7313
 msgid "Arbitrary"
 msgstr "Bebas"
 
-#: resources/xnec2c.glade:7328
+#: resources/xnec2c.glade:7330
 msgid "Rectangle"
 msgstr "Segi Empat Tepat"
 
-#: resources/xnec2c.glade:7345
+#: resources/xnec2c.glade:7347
 msgid "Triangle"
 msgstr "Segi Tiga"
 
-#: resources/xnec2c.glade:7362
+#: resources/xnec2c.glade:7364
 msgid "Quadrilateral"
 msgstr "Sisi Empat"
 
-#: resources/xnec2c.glade:7402
+#: resources/xnec2c.glade:7404
 msgid "Patch Type"
 msgstr "Jenis Tampalan"
 
-#: resources/xnec2c.glade:7432
+#: resources/xnec2c.glade:7434
 msgid "Corners 1-2 sub-division (NX)"
 msgstr "Sub-bahagian Bucu 1-2 (NX)"
 
-#: resources/xnec2c.glade:7463
+#: resources/xnec2c.glade:7465
 msgid "Corners 2-3 sub-division (NY)"
 msgstr "Sub-bahagian Bucu 2-3 (NY)"
 
-#: resources/xnec2c.glade:7498
+#: resources/xnec2c.glade:7500
 msgid "Surface Sub-division"
 msgstr "Sub-bahagian Permukaan"
 
-#: resources/xnec2c.glade:7528 src/geom_edit.c:1662
+#: resources/xnec2c.glade:7530 src/geom_edit.c:1652
 msgid "Center - X"
 msgstr "Pusat - X"
 
-#: resources/xnec2c.glade:7560 src/geom_edit.c:1668
+#: resources/xnec2c.glade:7562 src/geom_edit.c:1658
 msgid "Normal - Elev."
 msgstr "Biasa - Elev."
 
-#: resources/xnec2c.glade:7592 src/geom_edit.c:1664
+#: resources/xnec2c.glade:7594 src/geom_edit.c:1654
 msgid "Center - Y"
 msgstr "Pusat - Y"
 
-#: resources/xnec2c.glade:7624 src/geom_edit.c:1670
+#: resources/xnec2c.glade:7626 src/geom_edit.c:1660
 msgid "Normal - Azim."
 msgstr "Biasa - Azim."
 
-#: resources/xnec2c.glade:7656 src/geom_edit.c:1666
+#: resources/xnec2c.glade:7658 src/geom_edit.c:1656
 msgid "Center - Z"
 msgstr "Pusat - Z"
 
-#: resources/xnec2c.glade:7688 src/geom_edit.c:1672
+#: resources/xnec2c.glade:7690 src/geom_edit.c:1662
 msgid "Patch Area"
 msgstr "Luas Tampalan"
 
-#: resources/xnec2c.glade:7724
+#: resources/xnec2c.glade:7726
 msgid "SP/SM Cards"
 msgstr "Kad SP/SM"
 
-#: resources/xnec2c.glade:7760
+#: resources/xnec2c.glade:7762
 msgid "Corner 3 - X"
 msgstr "Bucu 3 - X"
 
-#: resources/xnec2c.glade:7792
+#: resources/xnec2c.glade:7794
 msgid "Corner 3 - Y"
 msgstr "Bucu 3 - Y"
 
-#: resources/xnec2c.glade:7824
+#: resources/xnec2c.glade:7826
 msgid "Corner 3 - Z"
 msgstr "Bucu 3 - Z"
 
-#: resources/xnec2c.glade:7872
+#: resources/xnec2c.glade:7874
 msgid "Corner 4 - X"
 msgstr "Bucu 4 - X"
 
-#: resources/xnec2c.glade:7904
+#: resources/xnec2c.glade:7906
 msgid "Corner 4 - Y"
 msgstr "Bucu 4 - Y"
 
-#: resources/xnec2c.glade:7936
+#: resources/xnec2c.glade:7938
 msgid "Corner 4 - Z"
 msgstr "Bucu 4 - Z"
 
-#: resources/xnec2c.glade:7979
+#: resources/xnec2c.glade:7981
 msgid "SC Card"
 msgstr "Kad SC"
 
-#: resources/xnec2c.glade:8195
+#: resources/xnec2c.glade:8197
 msgid "Quit xnec2c?"
 msgstr "Keluar xnec2c?"
 
-#: resources/xnec2c.glade:8274
+#: resources/xnec2c.glade:8276
 msgid "Radiation Pattern (RP Card)"
 msgstr "Corak Sinaran (Kad RP)"
 
-#: resources/xnec2c.glade:8301
+#: resources/xnec2c.glade:8303
 msgid "Normal (Space) Wave"
 msgstr "Gelombang Normal (Ruang)"
 
-#: resources/xnec2c.glade:8317
+#: resources/xnec2c.glade:8319
 msgid "Space + Ground Wave"
 msgstr "Gelombang Ruang + Bumi"
 
-#: resources/xnec2c.glade:8333
+#: resources/xnec2c.glade:8335
 msgid "Linear Cliff"
 msgstr "Tebing Linear"
 
-#: resources/xnec2c.glade:8349
+#: resources/xnec2c.glade:8351
 msgid "Radial wire screen"
 msgstr "Skrin wayar jejari"
 
-#: resources/xnec2c.glade:8365
+#: resources/xnec2c.glade:8367
 msgid "Circular Cliff + Radials"
 msgstr "Tebing Bulat + Jejari"
 
-#: resources/xnec2c.glade:8381
+#: resources/xnec2c.glade:8383
 msgid "Circular Cliff"
 msgstr "Tebing Bulat"
 
-#: resources/xnec2c.glade:8397
+#: resources/xnec2c.glade:8399
 msgid "Linear Cliff + Radials"
 msgstr "Tebing Linear + Jejari"
 
-#: resources/xnec2c.glade:8415
+#: resources/xnec2c.glade:8417
 msgid "<b>See GN/GD Card Documentation</b>"
 msgstr "<b>Lihat Dokumentasi Kad GN/GD</b>"
 
-#: resources/xnec2c.glade:8433
+#: resources/xnec2c.glade:8435
 msgid "Wave Type and Ground (I1)"
 msgstr "Jenis Gelombang dan Bumi (I1)"
 
-#: resources/xnec2c.glade:8461
+#: resources/xnec2c.glade:8463
 msgid "Major & Minor Axis & Total Gain"
 msgstr "Paksi Utama & Kecil & Jumlah Gandaan"
 
-#: resources/xnec2c.glade:8477
+#: resources/xnec2c.glade:8479
 msgid "Vertical, Horizontal & Total Gain"
 msgstr "Menegak, Mengufuk & Jumlah Gandaan"
 
-#: resources/xnec2c.glade:8493
+#: resources/xnec2c.glade:8495
 msgid "Major Axis Gain Normalized"
 msgstr "Gandaan Paksi Utama Ternormal"
 
-#: resources/xnec2c.glade:8509
+#: resources/xnec2c.glade:8511
 msgid "Vertical Axis Gain Normalized"
 msgstr "Gandaan Paksi Menegak Ternormal"
 
-#: resources/xnec2c.glade:8525
+#: resources/xnec2c.glade:8527
 msgid "Total Gain Normalized"
 msgstr "Jumlah Gandaan Ternormal"
 
-#: resources/xnec2c.glade:8541
+#: resources/xnec2c.glade:8543
 msgid "Print/Normalize Directive Gain"
 msgstr "Cetak/Normalkan Gandaan Direktif"
 
-#: resources/xnec2c.glade:8557
+#: resources/xnec2c.glade:8559
 msgid "No Normalized Gain"
 msgstr "Tiada Gandaan Ternormal"
 
-#: resources/xnec2c.glade:8573
+#: resources/xnec2c.glade:8575
 msgid "Minor Axis Gain Normalized"
 msgstr "Gandaan Paksi Kecil Ternormal"
 
-#: resources/xnec2c.glade:8589
+#: resources/xnec2c.glade:8591
 msgid "Horizontal Axis Gain Normalized"
 msgstr "Gandaan Paksi Mengufuk Ternormal"
 
-#: resources/xnec2c.glade:8605
+#: resources/xnec2c.glade:8607
 msgid "Print/Normalize Power Gain"
 msgstr "Cetak/Normalkan Gandaan Kuasa"
 
-#: resources/xnec2c.glade:8621
+#: resources/xnec2c.glade:8623
 msgid "No Gain Averaging"
 msgstr "Tiada Purata Gandaan"
 
-#: resources/xnec2c.glade:8637
+#: resources/xnec2c.glade:8639
 msgid "Points in Average Not Printed"
 msgstr "Titik dalam Purata Tidak Dicetak"
 
-#: resources/xnec2c.glade:8653
+#: resources/xnec2c.glade:8655
 msgid "Average Gain Computed"
 msgstr "Purata Gandaan Dikira"
 
-#: resources/xnec2c.glade:8671
+#: resources/xnec2c.glade:8673
 msgid "<b>See RP Card Documentation</b>"
 msgstr "<b>Lihat Dokumentasi Kad RP</b>"
 
-#: resources/xnec2c.glade:8689
+#: resources/xnec2c.glade:8691
 msgid "Data Output Control (XNDA)"
 msgstr "Kawalan Output Data (XNDA)"
 
-#: resources/xnec2c.glade:8719
+#: resources/xnec2c.glade:8721
 msgid "Points in Theta"
 msgstr "Titik dalam Theta"
 
-#: resources/xnec2c.glade:8733 src/cmnd_edit.c:2120
+#: resources/xnec2c.glade:8735 src/cmnd_edit.c:2162
 msgid "Initial Theta (deg)"
 msgstr "Theta Awal (darjah)"
 
-#: resources/xnec2c.glade:8746 src/cmnd_edit.c:2121 src/cmnd_edit.c:3127
+#: resources/xnec2c.glade:8748 src/cmnd_edit.c:2163 src/cmnd_edit.c:3157
 msgid "Increment in Theta"
 msgstr "Tokokan dalam Theta"
 
-#: resources/xnec2c.glade:8815 src/cmnd_edit.c:2119
+#: resources/xnec2c.glade:8817 src/cmnd_edit.c:2161
 msgid "Points in Phi"
 msgstr "Titik dalam Phi"
 
-#: resources/xnec2c.glade:8828
+#: resources/xnec2c.glade:8830
 msgid "Initial Phi (deg)"
 msgstr "Phi Awal (darjah)"
 
-#: resources/xnec2c.glade:8841 src/cmnd_edit.c:3126
+#: resources/xnec2c.glade:8843 src/cmnd_edit.c:3156
 msgid "Increment in Phi"
 msgstr "Tokokan dalam Phi"
 
-#: resources/xnec2c.glade:8910
+#: resources/xnec2c.glade:8912
 msgid "Field Point Distance"
 msgstr "Jarak Titik Medan"
 
-#: resources/xnec2c.glade:8942
+#: resources/xnec2c.glade:8944
 msgid "Gain Normalization"
 msgstr "Normalisasi Gandaan"
 
-#: resources/xnec2c.glade:8984
+#: resources/xnec2c.glade:8986
 msgid "Radiation Pattern Parameters"
 msgstr "Parameter Corak Sinaran"
 
-#: resources/xnec2c.glade:9151
+#: resources/xnec2c.glade:9153
 msgid "Reflect Structure (GX card)"
 msgstr "Pantul Struktur (kad GX)"
 
-#: resources/xnec2c.glade:9179
+#: resources/xnec2c.glade:9181
 msgid "Reflect in YZ plane"
 msgstr "Pantul dalam satah YZ"
 
-#: resources/xnec2c.glade:9194
+#: resources/xnec2c.glade:9196
 msgid "Reflect in XY plane"
 msgstr "Pantul dalam satah XY"
 
-#: resources/xnec2c.glade:9209
+#: resources/xnec2c.glade:9211
 msgid "Reflect in XZ plane"
 msgstr "Pantul dalam satah XZ"
 
-#: resources/xnec2c.glade:9265
+#: resources/xnec2c.glade:9267
 msgid "Reflect Options"
 msgstr "Pilihan Pantulan"
 
-#: resources/xnec2c.glade:9401
+#: resources/xnec2c.glade:9403
 msgid "Xnec2c: Frequency Data Plots"
 msgstr "Xnec2c: Plot Data Frekuensi"
 
-#: resources/xnec2c.glade:9427 resources/xnec2c.glade:10455
-#: resources/xnec2c.glade:12076
+#: resources/xnec2c.glade:9429 resources/xnec2c.glade:10458
+#: resources/xnec2c.glade:12081
 msgid "_File"
 msgstr "_Fail"
 
-#: resources/xnec2c.glade:9489 resources/xnec2c.glade:10517
-#: resources/xnec2c.glade:12138
+#: resources/xnec2c.glade:9492 resources/xnec2c.glade:10521
+#: resources/xnec2c.glade:12143
 msgid "Save as _gnuplot"
 msgstr "Simpan sebagai _gnuplot"
 
-#: resources/xnec2c.glade:9500 resources/xnec2c.glade:12148
+#: resources/xnec2c.glade:9503 resources/xnec2c.glade:12153
 msgid "Save as _CSV"
 msgstr "Simpan sebagai _CSV"
 
-#: resources/xnec2c.glade:9512
+#: resources/xnec2c.glade:9515
 msgid "Save as _Touchstone (.SnP)"
 msgstr "Simpan sebagai _Touchstone (.SnP)"
 
-#: resources/xnec2c.glade:9519
+#: resources/xnec2c.glade:9522
 msgid "Save as S_1P: Reflection Only"
 msgstr "Simpan sebagai S_1P: Pantulan Sahaja"
 
-#: resources/xnec2c.glade:9529
+#: resources/xnec2c.glade:9532
 msgid "Save as S2P: _Max Gain (S21)"
 msgstr "Simpan sebagai S2P: Gandaan _Maks (S21)"
 
-#: resources/xnec2c.glade:9539
+#: resources/xnec2c.glade:9542
 msgid "Save as S2P: _Viewer Gain (S21)"
 msgstr "Simpan sebagai S2P: Gandaan _Pemerhati (S21)"
 
-#: resources/xnec2c.glade:9576 resources/xnec2c.glade:10892
-#: resources/xnec2c.glade:12182
+#: resources/xnec2c.glade:9579 resources/xnec2c.glade:10897
+#: resources/xnec2c.glade:12187
 msgid "_View"
 msgstr "_Lihat"
 
-#: resources/xnec2c.glade:9585 resources/xnec2c.glade:10920
-#: resources/xnec2c.glade:12190
+#: resources/xnec2c.glade:9588 resources/xnec2c.glade:10925
+#: resources/xnec2c.glade:12195
 msgid "_Polarization"
 msgstr "_Polarisasi"
 
-#: resources/xnec2c.glade:9599 resources/xnec2c.glade:10934
-#: resources/xnec2c.glade:12204
+#: resources/xnec2c.glade:9602 resources/xnec2c.glade:10939
+#: resources/xnec2c.glade:12209
 msgid "_Total"
 msgstr "_Jumlah"
 
-#: resources/xnec2c.glade:9610 resources/xnec2c.glade:10945
-#: resources/xnec2c.glade:12215
+#: resources/xnec2c.glade:9613 resources/xnec2c.glade:10950
+#: resources/xnec2c.glade:12220
 msgid "_Horizontal"
 msgstr "Meng_ufuk"
 
-#: resources/xnec2c.glade:9621 resources/xnec2c.glade:10956
-#: resources/xnec2c.glade:12226
+#: resources/xnec2c.glade:9624 resources/xnec2c.glade:10961
+#: resources/xnec2c.glade:12231
 msgid "_Vertical"
 msgstr "_Menegak"
 
-#: resources/xnec2c.glade:9632 resources/xnec2c.glade:10967
-#: resources/xnec2c.glade:12237
+#: resources/xnec2c.glade:9635 resources/xnec2c.glade:10972
+#: resources/xnec2c.glade:12242
 msgid "_Right Hand"
 msgstr "_Tangan Kanan"
 
-#: resources/xnec2c.glade:9643 resources/xnec2c.glade:10978
-#: resources/xnec2c.glade:12248
+#: resources/xnec2c.glade:9646 resources/xnec2c.glade:10983
+#: resources/xnec2c.glade:12253
 msgid "_Left Hand"
 msgstr "Tangan _Kiri"
 
-#: resources/xnec2c.glade:9658
+#: resources/xnec2c.glade:9661
 msgid "Max Gain _Second Trace"
 msgstr "Gandaan maksimum _jejak kedua"
 
-#: resources/xnec2c.glade:9667
+#: resources/xnec2c.glade:9670
 msgid ""
 "Plot the front-to-back ratio beside Max Gain: peak gain over the gain in the "
 "opposite direction."
@@ -2174,11 +2173,11 @@ msgstr ""
 "Plotkan nisbah depan-ke-belakang di sebelah Gandaan maksimum: gandaan puncak "
 "berbanding gandaan pada arah bertentangan."
 
-#: resources/xnec2c.glade:9668
+#: resources/xnec2c.glade:9671
 msgid "F/_B Ratio"
 msgstr "Nisbah F/_B"
 
-#: resources/xnec2c.glade:9678
+#: resources/xnec2c.glade:9681
 msgid ""
 "Plot the front-to-rear ratio beside Max Gain: peak gain over the strongest "
 "gain at the same elevation more than 90° away in azimuth."
@@ -2187,83 +2186,83 @@ msgstr ""
 "puncak berbanding gandaan terkuat pada dongakan yang sama lebih daripada 90° "
 "jauhnya dalam azimut."
 
-#: resources/xnec2c.glade:9679
+#: resources/xnec2c.glade:9682
 msgid "F/_R Ratio"
 msgstr "Nisbah F/_R"
 
-#: resources/xnec2c.glade:9690
+#: resources/xnec2c.glade:9693
 msgid "_Net Gain"
 msgstr "Gandaan _Bersih"
 
-#: resources/xnec2c.glade:9705
+#: resources/xnec2c.glade:9708
 msgid "Show _Min/Max Values"
 msgstr "Papar Nilai _Min/Maks"
 
-#: resources/xnec2c.glade:9714
+#: resources/xnec2c.glade:9717
 msgid "Show _S11 (dB) Values"
 msgstr "Papar Nilai _S11 (dB)"
 
-#: resources/xnec2c.glade:9723
+#: resources/xnec2c.glade:9726
 msgid "Clamp _VSWR Graph to 10"
 msgstr "Kunci Graf _VSWR kepada 10"
 
-#: resources/xnec2c.glade:9732
+#: resources/xnec2c.glade:9735
 msgid "Show Ta instead of TA"
 msgstr "Papar Ta dan bukan TA"
 
-#: resources/xnec2c.glade:9741
+#: resources/xnec2c.glade:9744
 msgid "Round _X Axis Frequency Values"
 msgstr "Bundarkan Nilai Frekuensi Paksi _X"
 
-#: resources/xnec2c.glade:9750
+#: resources/xnec2c.glade:9753
 msgid "S_wap Left/Right Click Frequency Selection"
 msgstr "T_ukar Pemilihan Frekuensi Klik Kiri/Kanan"
 
-#: resources/xnec2c.glade:9774 resources/xnec2c.glade:9976
+#: resources/xnec2c.glade:9777 resources/xnec2c.glade:9979
 #: src/measurements.c:490
 msgid "Max Gain"
 msgstr "Gandaan Maksimum"
 
-#: resources/xnec2c.glade:9789
+#: resources/xnec2c.glade:9792
 msgid "Direction"
 msgstr "Arah"
 
-#: resources/xnec2c.glade:9804
+#: resources/xnec2c.glade:9807
 msgid "Viewer"
 msgstr "Pemerhati"
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:9819 resources/xnec2c.glade:10081
+#: resources/xnec2c.glade:9822 resources/xnec2c.glade:10084
 #: src/freqplots/freqplots_core.c:65 src/freqplots/graphs/vswr_graph.c:55
 msgid "VSWR"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:9834
+#: resources/xnec2c.glade:9837
 msgid "Zr/Zi"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:9849
+#: resources/xnec2c.glade:9852
 msgid "Zm/Zph"
 msgstr ""
 
 # xnec2c-exempt: name
-#: resources/xnec2c.glade:9864
+#: resources/xnec2c.glade:9867
 msgid "Smith"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:9879
+#: resources/xnec2c.glade:9882
 msgid "G/Ta"
 msgstr ""
 
 # xnec2c-exempt: name
-#: resources/xnec2c.glade:9893
+#: resources/xnec2c.glade:9896
 msgid "AGT"
 msgstr ""
 
-#: resources/xnec2c.glade:9897
+#: resources/xnec2c.glade:9900
 msgid ""
 "Plots the average power gain over the directions the radiation pattern "
 "samples, at each frequency.\n"
@@ -2293,11 +2292,11 @@ msgstr ""
 "Lihat bahagian \"Validating a Model\" dalam manual untuk cara menjalankan "
 "dan membaca ujian itu."
 
-#: resources/xnec2c.glade:9912
+#: resources/xnec2c.glade:9915
 msgid "Cond"
 msgstr "Kond"
 
-#: resources/xnec2c.glade:9916
+#: resources/xnec2c.glade:9919
 msgid ""
 "Plots the precision lost solving the antenna at each frequency, in decimal "
 "digits.\n"
@@ -2327,188 +2326,188 @@ msgstr ""
 "sebelah jejak AGT."
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:9960 resources/xnec2c.glade:9995
-#: resources/xnec2c.glade:10030 resources/xnec2c.glade:10065
-#: resources/xnec2c.glade:10287 resources/xnec2c.glade:10322
-#: resources/xnec2c.glade:10357 resources/xnec2c.glade:13311
+#: resources/xnec2c.glade:9963 resources/xnec2c.glade:9998
+#: resources/xnec2c.glade:10033 resources/xnec2c.glade:10068
+#: resources/xnec2c.glade:10290 resources/xnec2c.glade:10325
+#: resources/xnec2c.glade:10360 resources/xnec2c.glade:13316
 msgid " - - -"
 msgstr ""
 
-#: resources/xnec2c.glade:10011 src/freqplots/graphs/impedance_graph.c:76
+#: resources/xnec2c.glade:10014 src/freqplots/graphs/impedance_graph.c:76
 msgid "Z-imag"
 msgstr "Z-khayalan"
 
-#: resources/xnec2c.glade:10046 src/freqplots/graphs/impedance_graph.c:74
+#: resources/xnec2c.glade:10049 src/freqplots/graphs/impedance_graph.c:74
 msgid "Z-real"
 msgstr "Z-nyata"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:10101
+#: resources/xnec2c.glade:10104
 msgid " - - - - "
 msgstr ""
 
-#: resources/xnec2c.glade:10117
+#: resources/xnec2c.glade:10120
 msgid "Freq MHz"
 msgstr "Frekuensi MHz"
 
 # xnec2c-exempt: loanword
-#: resources/xnec2c.glade:10156 resources/xnec2c.glade:10169
+#: resources/xnec2c.glade:10159 resources/xnec2c.glade:10172
 msgid "Port"
 msgstr ""
 
-#: resources/xnec2c.glade:10181
+#: resources/xnec2c.glade:10184
 msgid "Tx Line Z<sub>0</sub>"
 msgstr "Z<sub>0</sub> Talian Tx"
 
-#: resources/xnec2c.glade:10196 resources/xnec2c.glade:11867
-#: resources/xnec2c.glade:13083
+#: resources/xnec2c.glade:10199 resources/xnec2c.glade:11872
+#: resources/xnec2c.glade:13088
 msgid "Freq Loop"
 msgstr "Gelung Frekuensi"
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:10268 resources/xnec2c.glade:13189
+#: resources/xnec2c.glade:10271 resources/xnec2c.glade:13194
 msgid "T<sub>A</sub>(Elev.°)"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:10303
+#: resources/xnec2c.glade:10306
 msgid "T<sub>a</sub>"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:10338
+#: resources/xnec2c.glade:10341
 msgid "G/T<sub>a</sub>"
 msgstr ""
 
-#: resources/xnec2c.glade:10410
+#: resources/xnec2c.glade:10413
 msgid "Frequency Data Plots"
 msgstr "Plot Data Frekuensi"
 
-#: resources/xnec2c.glade:10528
+#: resources/xnec2c.glade:10532
 msgid "Save _Currents/Charges as CSV"
 msgstr "Simpan _Arus/Cas sebagai CSV"
 
-#: resources/xnec2c.glade:10547
+#: resources/xnec2c.glade:10551
 msgid "Optimization Settings"
 msgstr "Tetapan Pengoptimuman"
 
-#: resources/xnec2c.glade:10562
+#: resources/xnec2c.glade:10566
 msgid "Reload and write data on .NEC file changes"
 msgstr "Muat semula dan tulis data apabila fail .NEC berubah"
 
-#: resources/xnec2c.glade:10569
+#: resources/xnec2c.glade:10573
 msgid "_Write files selected below, now."
 msgstr "T_ulis fail yang dipilih di bawah, sekarang."
 
-#: resources/xnec2c.glade:10584
+#: resources/xnec2c.glade:10588
 msgid "After calculation, write <file>.csv"
 msgstr "Selepas pengiraan, tulis <file>.csv"
 
-#: resources/xnec2c.glade:10593
+#: resources/xnec2c.glade:10597
 msgid "After calculation, write <file>.s_1p"
 msgstr "Selepas pengiraan, tulis <file>.s_1p"
 
-#: resources/xnec2c.glade:10602
+#: resources/xnec2c.glade:10606
 msgid "After calculation, write <file>-_maxgain.s2p"
 msgstr "Selepas pengiraan, tulis <file>-_maxgain.s2p"
 
-#: resources/xnec2c.glade:10611
+#: resources/xnec2c.glade:10615
 msgid "After calculation, write <file>-_viewergain.s2p"
 msgstr "Selepas pengiraan, tulis <file>-_viewergain.s2p"
 
-#: resources/xnec2c.glade:10620
+#: resources/xnec2c.glade:10624
 msgid "After calculation, write <file>-_radpattern.csv"
 msgstr "Selepas pengiraan, tulis <file>-_radpattern.csv"
 
-#: resources/xnec2c.glade:10629
+#: resources/xnec2c.glade:10633
 msgid "After calculation, write <file>-_currents.csv"
 msgstr "Selepas pengiraan, tulis <file>-_currents.csv"
 
-#: resources/xnec2c.glade:10638
+#: resources/xnec2c.glade:10642
 msgid "After calculation, write <file>-_structure.gplot"
 msgstr "Selepas pengiraan, tulis <file>-_structure.gplot"
 
-#: resources/xnec2c.glade:10647
+#: resources/xnec2c.glade:10651
 msgid "After calculation, write <file>-_patch-currents.csv"
 msgstr "Selepas pengiraan, tulis <file>-_patch-currents.csv"
 
-#: resources/xnec2c.glade:10662
+#: resources/xnec2c.glade:10666
 msgid "_Math Libraries"
 msgstr "_Pustaka Matematik"
 
-#: resources/xnec2c.glade:10671
+#: resources/xnec2c.glade:10675
 msgid "_Interactive"
 msgstr "_Interaktif"
 
-#: resources/xnec2c.glade:10691
+#: resources/xnec2c.glade:10695
 msgid "_Batch"
 msgstr "_Kelompok"
 
-#: resources/xnec2c.glade:10717
+#: resources/xnec2c.glade:10721
 msgid "Mathlib _Help"
 msgstr "_Bantuan Mathlib"
 
-#: resources/xnec2c.glade:10730
+#: resources/xnec2c.glade:10734
 msgid "Mathlib _Benchmarks"
 msgstr "Pe_nanda Aras Mathlib"
 
-#: resources/xnec2c.glade:10741
+#: resources/xnec2c.glade:10746
 msgid "_Selected Mathlibs"
 msgstr "Mathlib _Terpilih"
 
-#: resources/xnec2c.glade:10755
+#: resources/xnec2c.glade:10760
 msgid "Select All/None"
 msgstr "Pilih Semua/Tiada"
 
-#: resources/xnec2c.glade:10780
+#: resources/xnec2c.glade:10785
 msgid "_Parallel (-j N):\t\tO(N/J)"
 msgstr "_Selari (-j N):\t\tO(N/J)"
 
-#: resources/xnec2c.glade:10789
+#: resources/xnec2c.glade:10794
 msgid "_Single Job (-j 1):\tO(N)"
 msgstr "_Tugas Tunggal (-j 1):\tO(N)"
 
-#: resources/xnec2c.glade:10798
+#: resources/xnec2c.glade:10803
 msgid "_Iterate -j N/=2:\tO(N*log2(J))"
 msgstr "_Ulang -j N/=2:\tO(N*log2(J))"
 
-#: resources/xnec2c.glade:10807
+#: resources/xnec2c.glade:10812
 msgid "_Iterate -j N-=1:\tO(N*J)"
 msgstr "Ula_ng -j N-=1:\tO(N*J)"
 
-#: resources/xnec2c.glade:10816
+#: resources/xnec2c.glade:10821
 msgid "_Threads (-j 1, --threads N/=2):\tO(N*log2(T))"
 msgstr "_Benang (-j 1, --threads N/=2):\\\tO(N*log2(T))"
 
-#: resources/xnec2c.glade:10831
+#: resources/xnec2c.glade:10836
 msgid "Benchmark _Help"
 msgstr "_Bantuan Penanda Aras"
 
-#: resources/xnec2c.glade:10850
+#: resources/xnec2c.glade:10855
 msgid "Begin Frequency Loop at Startup"
 msgstr "Mula Gelung Frekuensi semasa Permulaan"
 
-#: resources/xnec2c.glade:10861
+#: resources/xnec2c.glade:10866
 msgid "Confirm Quit"
 msgstr "Sahkan Keluar"
 
-#: resources/xnec2c.glade:10900
+#: resources/xnec2c.glade:10905
 msgid "_Radiation Pattern"
 msgstr "_Corak Sinaran"
 
-#: resources/xnec2c.glade:10910
+#: resources/xnec2c.glade:10915
 msgid "_Frequency Plots"
 msgstr "_Plot Frekuensi"
 
-#: resources/xnec2c.glade:10993
+#: resources/xnec2c.glade:10998
 msgid "_Visualization"
 msgstr "_Visualisasi"
 
-#: resources/xnec2c.glade:11009
+#: resources/xnec2c.glade:11014
 msgid "Color Scale"
 msgstr "Skala Warna"
 
-#: resources/xnec2c.glade:11016
+#: resources/xnec2c.glade:11021
 msgid ""
 "Power transfer n^γ relative to this frequency step's peak.\n"
 "γ = 0.5 expands weak regions, γ = 1 is linear amplitude, γ = 2 shows the "
@@ -2524,11 +2523,11 @@ msgstr ""
 "² dengan tenaga elektrostatik tersimpan.\n"
 "Laraskan γ dalam dialog animasi."
 
-#: resources/xnec2c.glade:11017
+#: resources/xnec2c.glade:11022
 msgid "_Power"
 msgstr "_Kuasa"
 
-#: resources/xnec2c.glade:11028
+#: resources/xnec2c.glade:11033
 msgid ""
 "Logarithmic scale over a user-set range R below the peak.\n"
 "Reveals weak detail that linear display hides; adjust R in the animate "
@@ -2539,11 +2538,11 @@ msgstr ""
 "dalam dialog animasi."
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:11029
+#: resources/xnec2c.glade:11034
 msgid "_dB"
 msgstr ""
 
-#: resources/xnec2c.glade:11040
+#: resources/xnec2c.glade:11045
 msgid ""
 "Inverse hyperbolic sine transfer: linear below the softening knee k, "
 "logarithmic above.\n"
@@ -2554,11 +2553,11 @@ msgstr ""
 "Laraskan k dalam dialog animasi."
 
 # xnec2c-exempt: name
-#: resources/xnec2c.glade:11041
+#: resources/xnec2c.glade:11046
 msgid "_Asinh"
 msgstr ""
 
-#: resources/xnec2c.glade:11052
+#: resources/xnec2c.glade:11057
 msgid ""
 "μ-law companding transfer: lifts weak detail with bounded compression.\n"
 "Adjust the compression in the animate dialog."
@@ -2568,11 +2567,11 @@ msgstr ""
 "Laraskan pemampatan dalam dialog animasi."
 
 # xnec2c-exempt: name
-#: resources/xnec2c.glade:11053
+#: resources/xnec2c.glade:11058
 msgid "μ-_law"
 msgstr ""
 
-#: resources/xnec2c.glade:11064
+#: resources/xnec2c.glade:11069
 msgid ""
 "Reinhard rational soft-compressor with knee k.\n"
 "Adjust k in the animate dialog."
@@ -2581,11 +2580,11 @@ msgstr ""
 "Laraskan k dalam dialog animasi."
 
 # xnec2c-exempt: name
-#: resources/xnec2c.glade:11065
+#: resources/xnec2c.glade:11070
 msgid "_Reinhard"
 msgstr ""
 
-#: resources/xnec2c.glade:11076
+#: resources/xnec2c.glade:11081
 msgid ""
 "Hyperbolic tangent transfer with contrast steepness a.\n"
 "Adjust a in the animate dialog."
@@ -2594,11 +2593,11 @@ msgstr ""
 "Laraskan a dalam dialog animasi."
 
 # xnec2c-exempt: name
-#: resources/xnec2c.glade:11077
+#: resources/xnec2c.glade:11082
 msgid "_Sigmoid"
 msgstr ""
 
-#: resources/xnec2c.glade:11088
+#: resources/xnec2c.glade:11093
 msgid ""
 "Full brightness for every magnitude; the color projection alone sets the "
 "rendering."
@@ -2606,47 +2605,47 @@ msgstr ""
 "Kecerahan penuh bagi setiap magnitud; unjuran warna sahaja menetapkan "
 "pemaparan."
 
-#: resources/xnec2c.glade:11089
+#: resources/xnec2c.glade:11094
 msgid "_None"
 msgstr "_Tiada"
 
-#: resources/xnec2c.glade:11107
+#: resources/xnec2c.glade:11112
 msgid "Patch Flow — Animated"
 msgstr "Aliran Tampalan — Animasi"
 
-#: resources/xnec2c.glade:11154
+#: resources/xnec2c.glade:11159
 msgid "Patch Flow — Static"
 msgstr "Aliran Tampalan — Statik"
 
-#: resources/xnec2c.glade:11187
+#: resources/xnec2c.glade:11192
 msgid "A_nimate"
 msgstr "A_nimasi"
 
-#: resources/xnec2c.glade:11196 resources/xnec2c.glade:12512
+#: resources/xnec2c.glade:11201 resources/xnec2c.glade:12517
 msgid "Common _Projection"
 msgstr "Unjuran _Sepunya"
 
-#: resources/xnec2c.glade:11206 resources/xnec2c.glade:12522
+#: resources/xnec2c.glade:11211 resources/xnec2c.glade:12527
 msgid "Common _Pan"
 msgstr "Umum _Pan"
 
-#: resources/xnec2c.glade:11223
+#: resources/xnec2c.glade:11228
 msgid "_Symbol Overrides"
 msgstr "Pengatasan _Simbol"
 
-#: resources/xnec2c.glade:11232
+#: resources/xnec2c.glade:11237
 msgid "Rendering _Settings..."
 msgstr "_Tetapan Pemaparan..."
 
-#: resources/xnec2c.glade:11243
+#: resources/xnec2c.glade:11248
 msgid "_Help"
 msgstr "_Bantuan"
 
-#: resources/xnec2c.glade:11252
+#: resources/xnec2c.glade:11257
 msgid "_About"
 msgstr "_Tentang"
 
-#: resources/xnec2c.glade:11378
+#: resources/xnec2c.glade:11383
 msgid ""
 "Errors and warnings found in the NEC2 deck at its last load.\n"
 "Click to list them in the NEC2 editor."
@@ -2654,368 +2653,368 @@ msgstr ""
 "Ralat dan amaran yang ditemui dalam dek NEC2 semasa pemuatan terakhirnya.\n"
 "Klik untuk menyenaraikannya dalam editor NEC2."
 
-#: resources/xnec2c.glade:11542
+#: resources/xnec2c.glade:11547
 msgid " Zoom"
 msgstr " Zum"
 
-#: resources/xnec2c.glade:11709 resources/xnec2c.glade:11770
-#: resources/xnec2c.glade:11818
+#: resources/xnec2c.glade:11714 resources/xnec2c.glade:11775
+#: resources/xnec2c.glade:11823
 msgid ""
 "Gain in the direction of the structure viewer, for the current view angles."
 msgstr "Gandaan pada arah pemapar struktur, untuk sudut pandangan semasa."
 
-#: resources/xnec2c.glade:11710 resources/xnec2c.glade:13019
-#: src/freqplots/freqplots_core.c:62 src/rdpattern_ui.c:534
+#: resources/xnec2c.glade:11715 resources/xnec2c.glade:13024
+#: src/freqplots/freqplots_core.c:62 src/rdpattern_ui.c:494
 msgid "Gain"
 msgstr "Gandaan"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:11725 resources/xnec2c.glade:11741
-#: resources/xnec2c.glade:13032 resources/xnec2c.glade:13293
+#: resources/xnec2c.glade:11730 resources/xnec2c.glade:11746
+#: resources/xnec2c.glade:13037 resources/xnec2c.glade:13298
 msgid "0.0"
 msgstr ""
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:11776
+#: resources/xnec2c.glade:11781
 msgid "- - - "
 msgstr ""
 
-#: resources/xnec2c.glade:11833 resources/xnec2c.glade:13068
+#: resources/xnec2c.glade:11838 resources/xnec2c.glade:13073
 msgid "Step"
 msgstr "Langkah"
 
-#: resources/xnec2c.glade:11957 resources/xnec2c.glade:13116
+#: resources/xnec2c.glade:11962 resources/xnec2c.glade:13121
 msgid "Apply Freq"
 msgstr "Guna Frekuensi"
 
-#: resources/xnec2c.glade:11977
+#: resources/xnec2c.glade:11982
 msgid "Frequency Mhz"
 msgstr "Frekuensi MHz"
 
-#: resources/xnec2c.glade:12030
+#: resources/xnec2c.glade:12035
 msgid "Structure Geometry"
 msgstr "Geometri Struktur"
 
-#: resources/xnec2c.glade:12049
+#: resources/xnec2c.glade:12054
 msgid "Xnec2c: Radiation Patterns"
 msgstr "Xnec2c: Corak Sinaran"
 
-#: resources/xnec2c.glade:12263
+#: resources/xnec2c.glade:12268
 msgid "_Gain Scaling"
 msgstr "Skala _Gandaan"
 
-#: resources/xnec2c.glade:12278
+#: resources/xnec2c.glade:12283
 msgid "Linear _Power"
 msgstr "_Kuasa Linear"
 
-#: resources/xnec2c.glade:12289
+#: resources/xnec2c.glade:12294
 msgid "Linear _Voltage"
 msgstr "_Voltan Linear"
 
-#: resources/xnec2c.glade:12300
+#: resources/xnec2c.glade:12305
 msgid "_ARRL Style"
 msgstr "Gaya _ARRL"
 
-#: resources/xnec2c.glade:12311
+#: resources/xnec2c.glade:12316
 msgid "_Logarithmic"
 msgstr "_Logaritma"
 
-#: resources/xnec2c.glade:12322
+#: resources/xnec2c.glade:12327
 msgid "_Noise Temperature"
 msgstr "Suhu _Hingar"
 
-#: resources/xnec2c.glade:12333
+#: resources/xnec2c.glade:12338
 msgid "Noise Temp (_log scale)"
 msgstr "Suhu Hingar (skala lo_g)"
 
-#: resources/xnec2c.glade:12348
+#: resources/xnec2c.glade:12353
 msgid "Noise _Models"
 msgstr "_Model Hingar"
 
-#: resources/xnec2c.glade:12367
+#: resources/xnec2c.glade:12372
 msgid "_Gradient Key"
 msgstr "_Kekunci Kecerunan"
 
-#: resources/xnec2c.glade:12377
+#: resources/xnec2c.glade:12382
 msgid "Draw St_yle"
 msgstr "Gaya _Lukisan"
 
-#: resources/xnec2c.glade:12386
+#: resources/xnec2c.glade:12391
 msgid "S_urface"
 msgstr "Pe_rmukaan"
 
-#: resources/xnec2c.glade:12405
+#: resources/xnec2c.glade:12410
 msgid "_Both"
 msgstr "_Kedua-dua"
 
-#: resources/xnec2c.glade:12420
+#: resources/xnec2c.glade:12425
 msgid "_Near Field"
 msgstr "Medan _Dekat"
 
-#: resources/xnec2c.glade:12435
+#: resources/xnec2c.glade:12440
 msgid "Near _E Field"
 msgstr "Medan _E Dekat"
 
-#: resources/xnec2c.glade:12445
+#: resources/xnec2c.glade:12450
 msgid "Near _H Field"
 msgstr "Medan _H Dekat"
 
-#: resources/xnec2c.glade:12455
+#: resources/xnec2c.glade:12460
 msgid "_Poynting Vector"
 msgstr "Vektor _Poynting"
 
-#: resources/xnec2c.glade:12464
+#: resources/xnec2c.glade:12469
 msgid "_Animate Dialog"
 msgstr "Dialog _Animasi"
 
-#: resources/xnec2c.glade:12473
+#: resources/xnec2c.glade:12478
 msgid "_Total Field"
 msgstr "_Jumlah Medan"
 
-#: resources/xnec2c.glade:12482
+#: resources/xnec2c.glade:12487
 msgid "_Peak Value"
 msgstr "Nilai Pun_cak"
 
-#: resources/xnec2c.glade:12493
+#: resources/xnec2c.glade:12498
 msgid "_Instantaneous (φ=0)"
 msgstr "_Seketika (φ=0)"
 
-#: resources/xnec2c.glade:12533
+#: resources/xnec2c.glade:12538
 msgid "_Overlay Structure"
 msgstr "_Tindanan Struktur"
 
-#: resources/xnec2c.glade:12557
+#: resources/xnec2c.glade:12562
 msgid "Gain Pattern"
 msgstr "Corak Gandaan"
 
-#: resources/xnec2c.glade:12572
+#: resources/xnec2c.glade:12577
 msgid "E/H Fields"
 msgstr "Medan E/H"
 
-#: resources/xnec2c.glade:12755
+#: resources/xnec2c.glade:12760
 msgid "Zoom % "
 msgstr "Zum % "
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:12794
+#: resources/xnec2c.glade:12799
 msgid "Elev.°"
 msgstr ""
 
-#: resources/xnec2c.glade:13136
+#: resources/xnec2c.glade:13141
 msgid "Frequency MHz"
 msgstr "Frekuensi MHz"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:13153
+#: resources/xnec2c.glade:13158
 msgid "0.010"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:13207 resources/xnec2c.glade:13240
-#: resources/xnec2c.glade:13275
+#: resources/xnec2c.glade:13212 resources/xnec2c.glade:13245
+#: resources/xnec2c.glade:13280
 msgid "— K"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:13222
+#: resources/xnec2c.glade:13227
 msgid "T<sub>earth</sub>"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:13257
+#: resources/xnec2c.glade:13262
 msgid "T<sub>sky</sub>"
 msgstr ""
 
-#: resources/xnec2c.glade:13377 src/rdpattern_ui.c:939
+#: resources/xnec2c.glade:13382 src/rdpattern_ui.c:900
 msgid "Radiation Patterns"
 msgstr "Corak Sinaran"
 
-#: resources/xnec2c.glade:13412
+#: resources/xnec2c.glade:13417
 msgid "Scale Structure (GS card)"
 msgstr "Skala Struktur (kad GS)"
 
-#: resources/xnec2c.glade:13443
+#: resources/xnec2c.glade:13448
 msgid "Structure Scale Factor"
 msgstr "Faktor Skala Struktur"
 
-#: resources/xnec2c.glade:13456
+#: resources/xnec2c.glade:13461
 msgid "From Tag No."
 msgstr "Dari No. Tag"
 
-#: resources/xnec2c.glade:13506
+#: resources/xnec2c.glade:13511
 msgid "To Tag No."
 msgstr "Ke No. Tag"
 
-#: resources/xnec2c.glade:13541
+#: resources/xnec2c.glade:13546
 msgid "Scale Structure"
 msgstr "Skala Struktur"
 
-#: resources/xnec2c.glade:13718
+#: resources/xnec2c.glade:13723
 msgid "Co-ordinate Transformation (GM card)"
 msgstr "Transformasi Koordinat (kad GM)"
 
-#: resources/xnec2c.glade:13748
+#: resources/xnec2c.glade:13753
 msgid "Tag Increment"
 msgstr "Tokokan Tag"
 
-#: resources/xnec2c.glade:13779
+#: resources/xnec2c.glade:13784
 msgid "Rotate about X"
 msgstr "Putar mengelilingi X"
 
-#: resources/xnec2c.glade:13811
+#: resources/xnec2c.glade:13816
 msgid "Move along X"
 msgstr "Alih sepanjang X"
 
-#: resources/xnec2c.glade:13843
+#: resources/xnec2c.glade:13848
 msgid "New Structures"
 msgstr "Struktur Baharu"
 
-#: resources/xnec2c.glade:13874
+#: resources/xnec2c.glade:13879
 msgid "Rotate about Y"
 msgstr "Putar mengelilingi Y"
 
-#: resources/xnec2c.glade:13906
+#: resources/xnec2c.glade:13911
 msgid "Move along Y"
 msgstr "Alih sepanjang Y"
 
-#: resources/xnec2c.glade:13938
+#: resources/xnec2c.glade:13943
 msgid "Start From Tag"
 msgstr "Mula Dari Tag"
 
-#: resources/xnec2c.glade:13970
+#: resources/xnec2c.glade:13975
 msgid "Rotate about Z"
 msgstr "Putar mengelilingi Z"
 
-#: resources/xnec2c.glade:14002
+#: resources/xnec2c.glade:14007
 msgid "Move along Z"
 msgstr "Alih sepanjang Z"
 
-#: resources/xnec2c.glade:14038
+#: resources/xnec2c.glade:14043
 msgid "Co-ordinate Transformation Data"
 msgstr "Data Transformasi Koordinat"
 
-#: resources/xnec2c.glade:14234
+#: resources/xnec2c.glade:14239
 msgid "Trans. Line Command (TL Card)"
 msgstr "Arahan Talian Penghantaran (Kad TL)"
 
-#: resources/xnec2c.glade:14264
+#: resources/xnec2c.glade:14269
 msgid "Tag Number, End 1  "
 msgstr "Nombor Tag, Hujung 1  "
 
-#: resources/xnec2c.glade:14296
+#: resources/xnec2c.glade:14301
 msgid "Tag Number, End 2  "
 msgstr "Nombor Tag, Hujung 2  "
 
-#: resources/xnec2c.glade:14327
+#: resources/xnec2c.glade:14332
 msgid "Segment Num, End 1"
 msgstr "Nombor Segmen, Hujung 1"
 
-#: resources/xnec2c.glade:14359
+#: resources/xnec2c.glade:14364
 msgid "Segment Num, End 2"
 msgstr "Nombor Segmen, Hujung 2"
 
-#: resources/xnec2c.glade:14423
+#: resources/xnec2c.glade:14428
 msgid "Crossed Transmission Line"
 msgstr "Talian Penghantaran Bersilang"
 
-#: resources/xnec2c.glade:14441
+#: resources/xnec2c.glade:14446
 msgid "Characteristic Impedance"
 msgstr "Galangan Ciri"
 
-#: resources/xnec2c.glade:14473
+#: resources/xnec2c.glade:14478
 msgid "End 1 Y Real Part (S)"
 msgstr "Hujung 1 Bahagian Nyata Y (S)"
 
-#: resources/xnec2c.glade:14505
+#: resources/xnec2c.glade:14510
 msgid "End 2 Y Real Part (S)"
 msgstr "Hujung 2 Bahagian Nyata Y (S)"
 
-#: resources/xnec2c.glade:14537
+#: resources/xnec2c.glade:14542
 msgid "Length of Tx Line (m)"
 msgstr "Panjang Talian Tx (m)"
 
-#: resources/xnec2c.glade:14569
+#: resources/xnec2c.glade:14574
 msgid "End 1 Y Imag Part (S)"
 msgstr "Hujung 1 Bahagian Khayalan Y (S)"
 
-#: resources/xnec2c.glade:14601
+#: resources/xnec2c.glade:14606
 msgid "End 2 Y Imag Part (S)"
 msgstr "Hujung 2 Bahagian Khayalan Y (S)"
 
-#: resources/xnec2c.glade:14637
+#: resources/xnec2c.glade:14642
 msgid "Transmission Line"
 msgstr "Talian Penghantaran"
 
-#: resources/xnec2c.glade:14864
+#: resources/xnec2c.glade:14869
 msgid "Wire Element (GW & GC cards)"
 msgstr "Unsur Wayar (kad GW & GC)"
 
-#: resources/xnec2c.glade:14924
+#: resources/xnec2c.glade:14929
 msgid "Wire X1"
 msgstr "Wayar X1"
 
-#: resources/xnec2c.glade:14956
+#: resources/xnec2c.glade:14961
 msgid "Wire X2"
 msgstr "Wayar X2"
 
-#: resources/xnec2c.glade:15019
+#: resources/xnec2c.glade:15024
 msgid "Wire Y1"
 msgstr "Wayar Y1"
 
-#: resources/xnec2c.glade:15052
+#: resources/xnec2c.glade:15057
 msgid "Wire Y2"
 msgstr "Wayar Y2"
 
-#: resources/xnec2c.glade:15116
+#: resources/xnec2c.glade:15121
 msgid "Wire Z1"
 msgstr "Wayar Z1"
 
-#: resources/xnec2c.glade:15148
+#: resources/xnec2c.glade:15153
 msgid "Wire Z2"
 msgstr "Wayar Z2"
 
-#: resources/xnec2c.glade:15213
+#: resources/xnec2c.glade:15218
 msgid "Wire Length"
 msgstr "Panjang Wayar"
 
-#: resources/xnec2c.glade:15284
+#: resources/xnec2c.glade:15289
 msgid "Wire Data"
 msgstr "Data Wayar"
 
-#: resources/xnec2c.glade:15296
+#: resources/xnec2c.glade:15301
 msgid "Tapered Wire"
 msgstr "Wayar Tirus"
 
-#: resources/xnec2c.glade:15338
+#: resources/xnec2c.glade:15343
 msgid "Length Taper"
 msgstr "Tirus Panjang"
 
-#: resources/xnec2c.glade:15370
+#: resources/xnec2c.glade:15375
 msgid "Diameter Seg 1"
 msgstr "Diameter Segmen 1"
 
-#: resources/xnec2c.glade:15402
+#: resources/xnec2c.glade:15407
 msgid "Diameter Seg N"
 msgstr "Diameter Segmen N"
 
-#: resources/xnec2c.glade:15434
+#: resources/xnec2c.glade:15439
 msgid "Diam. Taper"
 msgstr "Tirus Diameter"
 
-#: resources/xnec2c.glade:15470
+#: resources/xnec2c.glade:15475
 msgid "Wire Taper Data"
 msgstr "Data Tirus Wayar"
 
-#: resources/xnec2c.glade:15635
+#: resources/xnec2c.glade:15640
 msgid "Impedance (Zo) Ohm"
 msgstr "Galangan (Zo) Ohm"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:15650
+#: resources/xnec2c.glade:15655
 msgid "50.00"
 msgstr ""
 
-#: resources/xnec2c.glade:15673
+#: resources/xnec2c.glade:15678
 msgid "Transmission Line Impedance (Zo)"
 msgstr "Galangan Talian Penghantaran (Zo)"
 
@@ -3391,9 +3390,9 @@ msgid "config file does not exist or is not readable: %s\n"
 msgstr "fail konfigurasi tidak wujud atau tidak boleh dibaca: %s\n"
 
 # xnec2c-exempt: symbol
-#: src/args.c:898 src/geometry.c:809 src/mathlib.c:844 src/mathlib.c:1149
-#: src/rdpattern_ui.c:404 src/rdpattern_ui.c:412 src/rdpattern_ui.c:419
-#: src/sy_expr.c:142 src/sy_expr.c:172 src/utils.c:785 src/xnec2c.c:1154
+#: src/args.c:898 src/callback_func.c:1217 src/callbacks.c:533 src/gnuplot.c:95
+#: src/gnuplot.c:146 src/gnuplot.c:205 src/mathlib.c:1104
+#: src/opt_ui_session.c:299 src/sy_expr.c:142 src/utils.c:984
 #, c-format
 msgid "%s"
 msgstr ""
@@ -3438,47 +3437,21 @@ msgid ""
 "stroke=%.2fms flush=%.2fms total=%.2fms cap=%d\n"
 msgstr ""
 
-#: src/calculations.c:117 src/calculations.c:1290
-#, c-format
-msgid "segment connection error for segment %5d\n"
-msgstr "ralat sambungan segmen untuk segmen %5d\n"
+#: src/callback_func.c:43
+msgid "No open NEC2 input file"
+msgstr "Tiada fail masukan NEC2 terbuka"
 
-#: src/calculations.c:118
-#, c-format
-msgid "Segment connection error in tbf()"
-msgstr "Ralat sambungan segmen dalam tbf()"
-
-#: src/calculations.c:908
-#, c-format
-msgid "step size limited at z= %10.5f\n"
-msgstr "saiz langkah dihadkan pada z= %10.5f\n"
-
-#: src/calculations.c:1072
-#, c-format
-msgid "segment connection error for segment %d\n"
-msgstr "ralat sambungan segmen untuk segmen %d\n"
-
-#: src/calculations.c:1073
-#, c-format
-msgid "Segment connection error in sbf()"
-msgstr "Ralat sambungan segmen dalam sbf()"
-
-#: src/calculations.c:1291
-#, c-format
-msgid "Segment connection error in trio()"
-msgstr "Ralat sambungan segmen dalam trio()"
-
-#: src/callback_func.c:80
+#: src/callback_func.c:124
 #, c-format
 msgid "failed to capture image for %s\n"
 msgstr "gagal menangkap imej untuk %s\n"
 
-#: src/callback_func.c:86
+#: src/callback_func.c:130
 #, c-format
 msgid "failed to save image %s: %s\n"
 msgstr "gagal menyimpan imej %s: %s\n"
 
-#: src/callback_func.c:150
+#: src/callback_func.c:194
 msgid ""
 "The frequency loop is running\n"
 "Are you sure you wish to end the calculation?"
@@ -3486,7 +3459,7 @@ msgstr ""
 "Gelung frekuensi sedang berjalan\n"
 "Adakah anda pasti mahu menamatkan pengiraan?"
 
-#: src/callback_func.c:154
+#: src/callback_func.c:198
 msgid ""
 "The frequency loop is running\n"
 "Are you sure you wish to close this window?"
@@ -3494,25 +3467,25 @@ msgstr ""
 "Gelung frekuensi sedang berjalan\n"
 "Adakah anda pasti mahu menutup tetingkap ini?"
 
-#: src/callback_func.c:378
+#: src/callback_func.c:488
 #, c-format
 msgid "%s — %s%s, Tag Number %d"
 msgstr "%s — %s%s, nombor tag %d"
 
 # xnec2c-exempt: symbol
-#: src/callback_func.c:384
+#: src/callback_func.c:494
 #, c-format
 msgid "%s — %s%s"
 msgstr ""
 
-#: src/callback_func.c:413
+#: src/callback_func.c:523
 #, c-format
 msgid "Card field %s holds %d, which none of its radio buttons shows\n"
 msgstr ""
 "Ruangan kad %s memegang %d, yang tidak ditunjukkan oleh mana-mana butang "
 "radionya\n"
 
-#: src/callback_func.c:742
+#: src/callback_func.c:853
 #, c-format
 msgid ""
 "Excitation type %d has no feedpoint: VSWR and impedance plots are hidden.\n"
@@ -3520,71 +3493,63 @@ msgstr ""
 "Jenis pengujaan %d tiada titik suapan: plot VSWR dan galangan "
 "disembunyikan.\n"
 
-#: src/callback_func.c:806
+#: src/callback_func.c:917
 msgid "View Currents"
 msgstr "Lihat Arus"
 
-#: src/callback_func.c:808
+#: src/callback_func.c:919
 msgid "View Charges"
 msgstr "Lihat Cas"
 
-#: src/callback_func.c:810
+#: src/callback_func.c:921
 msgid "View Geometry"
 msgstr "Lihat Geometri"
 
-#: src/callback_func.c:868
+#: src/callback_func.c:979
 msgid "PNG images (*.png)"
 msgstr "Imej PNG (*.png)"
 
-#: src/callback_func.c:870
+#: src/callback_func.c:981
 msgid "GNUplot files (*.gplot)"
 msgstr "Fail GNUplot (*.gplot)"
 
-#: src/callback_func.c:872
+#: src/callback_func.c:983
 msgid "NEC2 files (*.nec)"
 msgstr "Fail NEC2 (*.nec)"
 
-#: src/callback_func.c:874
+#: src/callback_func.c:985
 msgid "Touchstone 1-port files (*.s1p)"
 msgstr "Fail Touchstone 1-port (*.s1p)"
 
-#: src/callback_func.c:876
+#: src/callback_func.c:987
 msgid "Touchstone 2-port files (*.s2p)"
 msgstr "Fail Touchstone 2-port (*.s2p)"
 
-#: src/callback_func.c:878
+#: src/callback_func.c:989
 msgid "Comma-separated CSV files (*.csv)"
 msgstr "Fail CSV dipisah-koma (*.csv)"
 
-#: src/callbacks.c:83 src/callbacks.c:99 src/freqplots/freqplots_core.c:69
-msgid "Antenna Temperature"
-msgstr "Suhu Antena"
+#: src/callbacks.c:55
+msgid ""
+"xnec2c was built without inotify support: the optimizer cannot be enabled."
+msgstr ""
+"xnec2c dibina tanpa sokongan inotify: pengoptimum tidak dapat didayakan."
 
-#: src/callbacks.c:84
+#: src/callbacks.c:112
 #, c-format
 msgid ""
-"Ground plane detected in model. Ta results will overcount ground effects. "
-"Free-space models are standard for antenna temperature evaluation."
+"Antenna temperature (Ta) overcounts ground: the model sets a ground, "
+"expected free space"
 msgstr ""
-"Satah bumi dikesan dalam model. Keputusan Ta akan mengira kesan bumi secara "
-"berlebihan. Model ruang bebas adalah standard untuk penilaian suhu antena."
+"Suhu antena (Ta) terlebih mengira bumi: model menetapkan bumi, dijangka "
+"ruang bebas"
 
-#: src/callbacks.c:100
-#, c-format
-msgid ""
-"Max gain at θ=%.0f° (%.0f° from XY plane). Convention assumes beam in XY "
-"plane with observation elevation set by spinbutton."
-msgstr ""
-"Gandaan maksimum pada θ=%.0f° (%.0f° dari satah XY). Konvensyen mengandaikan "
-"alur pancaran dalam satah XY dengan elevasi pemerhatian ditetapkan oleh "
-"butang putar."
-
-#: src/callbacks.c:186 src/callbacks.c:503 src/callbacks.c:1637
-#: src/callbacks.c:1806
+#: src/callbacks.c:221 src/callbacks.c:582 src/callbacks.c:1726
+#: src/callbacks.c:1887
 msgid "Are you sure you wish to quit xnec2c?"
 msgstr "Adakah anda pasti mahu keluar dari xnec2c?"
 
-#: src/callbacks.c:290
+#: src/callbacks.c:325
 msgid ""
 "A new NEC2 input file may not be created\n"
 "while the Frequency Loop is running"
@@ -3592,7 +3557,7 @@ msgstr ""
 "Fail masukan NEC2 baharu tidak boleh dicipta\n"
 "semasa Gelung Frekuensi sedang berjalan"
 
-#: src/callbacks.c:327
+#: src/callbacks.c:364
 msgid ""
 "A new NEC2 input file may not be opened\n"
 "while the Frequency Loop is running"
@@ -3600,49 +3565,32 @@ msgstr ""
 "Fail masukan NEC2 baharu tidak boleh dibuka\n"
 "semasa Gelung Frekuensi sedang berjalan"
 
-#: src/callbacks.c:446
+#: src/callbacks.c:488
+msgid ""
+"No files are selected for writing. However, xnec2c will still reload and "
+"recalculate the input file on modification when triggered by inotify. Select "
+"files for writing in \"File->Optimization Settings\"."
+msgstr ""
+"Tiada fail dipilih untuk ditulis. Walau bagaimanapun, xnec2c masih akan "
+"memuatkan semula dan mengira semula fail input apabila diubah suai, jika "
+"dicetuskan oleh inotify. Pilih fail untuk ditulis dalam \"Fail->Tetapan "
+"Pengoptimuman\"."
+
+#: src/callbacks.c:533
 msgid "xnec2c geometry optimizer"
 msgstr "pengoptimum geometri xnec2c"
 
-#: src/callbacks.c:447
-#, c-format
-msgid ""
-"xnec2c was built without inotify support: the optimizer cannot be enabled."
-msgstr ""
-"xnec2c dibina tanpa sokongan inotify: pengoptimum tidak dapat didayakan."
-
-#: src/callbacks.c:467
-msgid "Xnec2c Optimizer"
-msgstr "Pengoptimum Xnec2c"
-
-#: src/callbacks.c:467
-#, c-format
-msgid ""
-"No files are selected for writing. However, xnec2c will still reload and "
-"recalculate the input file on modification when triggered by inotify.Select "
-"files for writing in \"File->Optimization Settings\"."
-msgstr ""
-"Tiada fail dipilih untuk ditulis. Walau bagaimanapun, xnec2c akan tetap "
-"memuat semula dan mengira semula fail masukan apabila diubah suai apabila "
-"dicetuskan oleh inotify.Pilih fail untuk ditulis dalam \"Fail->Tetapan "
-"Pengoptimuman\"."
-
-#: src/callbacks.c:934 src/callbacks.c:1251 src/callbacks.c:1832
+#: src/callbacks.c:1013 src/callbacks.c:1340 src/callbacks.c:1913
 msgid "Are you sure you wish to close this window?"
 msgstr "Adakah anda pasti mahu menutup tetingkap ini?"
 
-#: src/callbacks.c:1465
+#: src/callbacks.c:1554
 #, c-format
 msgid "OpenGL is not available on this display; cannot enable renderer.\n"
 msgstr ""
 "OpenGL tidak tersedia pada paparan ini; tidak dapat mendayakan pemapar.\n"
 
-#: src/callbacks.c:1772
-#, c-format
-msgid "No open NEC2 input file"
-msgstr "Tiada fail masukan NEC2 terbuka"
-
-#: src/callbacks.c:1865 src/callbacks.c:1893
+#: src/callbacks.c:1947 src/callbacks.c:1975
 msgid ""
 "NEC2 Editor's data may not be saved\n"
 "while the Frequency Loop is running"
@@ -3650,7 +3598,7 @@ msgstr ""
 "Data Editor NEC2 tidak boleh disimpan\n"
 "semasa Gelung Frekuensi sedang berjalan"
 
-#: src/callbacks.c:1877 src/callbacks.c:1901
+#: src/callbacks.c:1959 src/callbacks.c:1983
 msgid "untitled.nec"
 msgstr "tanpa-tajuk.nec"
 
@@ -3669,193 +3617,193 @@ msgstr "pengekodan skala segmen tidak sah %d, menggunakan jejari model\n"
 msgid "far-field contribution needs radiation pattern data\n"
 msgstr "sumbangan medan jauh memerlukan data corak sinaran\n"
 
-#: src/cmnd_edit.c:581
+#: src/cmnd_edit.c:626
 msgid "Voltage Real Part"
 msgstr "Bahagian Nyata Voltan"
 
-#: src/cmnd_edit.c:582
+#: src/cmnd_edit.c:627
 msgid "Voltage Imaginary Part"
 msgstr "Bahagian Khayalan Voltan"
 
-#: src/cmnd_edit.c:583 src/cmnd_edit.c:2131
+#: src/cmnd_edit.c:628 src/cmnd_edit.c:2173
 msgid "Normalization Factor"
 msgstr "Faktor Penormalan"
 
-#: src/cmnd_edit.c:584 src/cmnd_edit.c:585 src/cmnd_edit.c:586
-#: src/cmnd_edit.c:622 src/cmnd_edit.c:623 src/cmnd_edit.c:2383
-#: src/cmnd_edit.c:2394 src/cmnd_edit.c:2395
+#: src/cmnd_edit.c:629 src/cmnd_edit.c:630 src/cmnd_edit.c:631
+#: src/cmnd_edit.c:667 src/cmnd_edit.c:668 src/cmnd_edit.c:2425
+#: src/cmnd_edit.c:2436 src/cmnd_edit.c:2437
 msgid "  ** NOT USED **"
 msgstr "  ** TIDAK DIGUNAKAN **"
 
-#: src/cmnd_edit.c:604
+#: src/cmnd_edit.c:649
 msgid "Num of Theta Angles"
 msgstr "Bilangan Sudut Theta"
 
-#: src/cmnd_edit.c:605
+#: src/cmnd_edit.c:650
 msgid "Num of Phi Angles"
 msgstr "Bilangan Sudut Phi"
 
-#: src/cmnd_edit.c:606
+#: src/cmnd_edit.c:651
 msgid "Theta Angle (deg)"
 msgstr "Sudut Theta (darjah)"
 
-#: src/cmnd_edit.c:607
+#: src/cmnd_edit.c:652
 msgid "Phi Angle (deg)"
 msgstr "Sudut Phi (darjah)"
 
-#: src/cmnd_edit.c:608
+#: src/cmnd_edit.c:653
 msgid "Eta Angle (deg)"
 msgstr "Sudut Eta (darjah)"
 
-#: src/cmnd_edit.c:609
+#: src/cmnd_edit.c:654
 msgid "Theta Increment (deg)"
 msgstr "Tokokan Theta (darjah)"
 
-#: src/cmnd_edit.c:610
+#: src/cmnd_edit.c:655
 msgid "Phi Increment (deg)"
 msgstr "Tokokan Phi (darjah)"
 
-#: src/cmnd_edit.c:611
+#: src/cmnd_edit.c:656
 msgid "Minor/Major Axis"
 msgstr "Paksi Kecil/Utama"
 
-#: src/cmnd_edit.c:624
+#: src/cmnd_edit.c:669
 msgid "X Position (m)"
 msgstr "Kedudukan X (m)"
 
-#: src/cmnd_edit.c:625
+#: src/cmnd_edit.c:670
 msgid "Y Position (m)"
 msgstr "Kedudukan Y (m)"
 
-#: src/cmnd_edit.c:626
+#: src/cmnd_edit.c:671
 msgid "Z Position (m)"
 msgstr "Kedudukan Z (m)"
 
-#: src/cmnd_edit.c:627
+#: src/cmnd_edit.c:672
 msgid "alpha Angle (deg)"
 msgstr "Sudut alpha (darjah)"
 
-#: src/cmnd_edit.c:628
+#: src/cmnd_edit.c:673
 msgid "beta Angle (deg)"
 msgstr "Sudut beta (darjah)"
 
-#: src/cmnd_edit.c:629
+#: src/cmnd_edit.c:674
 msgid "Current Moment (A.m)"
 msgstr "Momen Arus (A.m)"
 
-#: src/cmnd_edit.c:2108
+#: src/cmnd_edit.c:2150
 msgid "Points in Z"
 msgstr "Titik dalam Z"
 
-#: src/cmnd_edit.c:2109
+#: src/cmnd_edit.c:2151
 msgid "Initial Z (m)"
 msgstr "Z Awal (m)"
 
-#: src/cmnd_edit.c:2110
+#: src/cmnd_edit.c:2152
 msgid "Increment in Z"
 msgstr "Tokokan dalam Z"
 
-#: src/cmnd_edit.c:2111
+#: src/cmnd_edit.c:2153
 msgid "Field Point R (m)"
 msgstr "Titik Medan R (m)"
 
-#: src/cmnd_edit.c:2122
+#: src/cmnd_edit.c:2164
 msgid "R (m) (Optional)"
 msgstr "R (m) (Pilihan)"
 
-#: src/cmnd_edit.c:2135
+#: src/cmnd_edit.c:2177
 msgid "** NOT USED **"
 msgstr "** TIDAK DIGUNAKAN **"
 
-#: src/cmnd_edit.c:2357 src/cmnd_edit.c:2381
+#: src/cmnd_edit.c:2399 src/cmnd_edit.c:2423
 msgid "Resistance Ohm"
 msgstr "Rintangan Ohm"
 
-#: src/cmnd_edit.c:2358
+#: src/cmnd_edit.c:2400
 msgid "Inductance uH"
 msgstr "Induktans uH"
 
-#: src/cmnd_edit.c:2359
+#: src/cmnd_edit.c:2401
 msgid "Capacitance pF"
 msgstr "Kapasitans pF"
 
-#: src/cmnd_edit.c:2369
+#: src/cmnd_edit.c:2411
 msgid "Resistance Ohm/m"
 msgstr "Rintangan Ohm/m"
 
-#: src/cmnd_edit.c:2370
+#: src/cmnd_edit.c:2412
 msgid "Inductance uH/m"
 msgstr "Induktans uH/m"
 
-#: src/cmnd_edit.c:2371
+#: src/cmnd_edit.c:2413
 msgid "Capacitance pF/m"
 msgstr "Kapasitans pF/m"
 
-#: src/cmnd_edit.c:2382
+#: src/cmnd_edit.c:2424
 msgid "Reactance Ohm"
 msgstr "Reaktans Ohm"
 
-#: src/cmnd_edit.c:3103
+#: src/cmnd_edit.c:3133
 msgid "Points in X-axis"
 msgstr "Titik dalam Paksi-X"
 
-#: src/cmnd_edit.c:3104
+#: src/cmnd_edit.c:3134
 msgid "Points in Y-axis"
 msgstr "Titik dalam Paksi-Y"
 
-#: src/cmnd_edit.c:3105
+#: src/cmnd_edit.c:3135
 msgid "Points in Z-axis"
 msgstr "Titik dalam Paksi-Z"
 
-#: src/cmnd_edit.c:3106
+#: src/cmnd_edit.c:3136
 msgid "First Point X (m)"
 msgstr "Titik Pertama X (m)"
 
-#: src/cmnd_edit.c:3107
+#: src/cmnd_edit.c:3137
 msgid "First Point Y (m)"
 msgstr "Titik Pertama Y (m)"
 
-#: src/cmnd_edit.c:3108
+#: src/cmnd_edit.c:3138
 msgid "First Point Z (m)"
 msgstr "Titik Pertama Z (m)"
 
-#: src/cmnd_edit.c:3109
+#: src/cmnd_edit.c:3139
 msgid "Increment in X (m)"
 msgstr "Tokokan dalam X (m)"
 
-#: src/cmnd_edit.c:3110
+#: src/cmnd_edit.c:3140
 msgid "Increment in Y (m)"
 msgstr "Tokokan dalam Y (m)"
 
-#: src/cmnd_edit.c:3111
+#: src/cmnd_edit.c:3141
 msgid "Increment in Z (m)"
 msgstr "Tokokan dalam Z (m)"
 
-#: src/cmnd_edit.c:3119
+#: src/cmnd_edit.c:3149
 msgid "Points along R"
 msgstr "Titik sepanjang R"
 
-#: src/cmnd_edit.c:3120
+#: src/cmnd_edit.c:3150
 msgid "Points along Phi"
 msgstr "Titik sepanjang Phi"
 
-#: src/cmnd_edit.c:3121
+#: src/cmnd_edit.c:3151
 msgid "Points along Theta"
 msgstr "Titik sepanjang Theta"
 
-#: src/cmnd_edit.c:3122
+#: src/cmnd_edit.c:3152
 msgid "First Point R (m)"
 msgstr "Titik Pertama R (m)"
 
-#: src/cmnd_edit.c:3123
+#: src/cmnd_edit.c:3153
 msgid "First Point Phi"
 msgstr "Titik Pertama Phi"
 
-#: src/cmnd_edit.c:3124
+#: src/cmnd_edit.c:3154
 msgid "First Point Theta"
 msgstr "Titik Pertama Theta"
 
-#: src/cmnd_edit.c:3125
+#: src/cmnd_edit.c:3155
 msgid "Increment in R (m)"
 msgstr "Tokokan dalam R (m)"
 
@@ -3886,191 +3834,417 @@ msgstr "Tandakan nod arus (sian) dan antinod (merah) di sepanjang wayar."
 msgid "invalid color tone %d, using power\n"
 msgstr "tona warna tidak sah %d, menggunakan kuasa\n"
 
-#: src/deck/deck_check.c:135
+#: src/deck/deck_check.c:138
+#, c-format
+msgid "Tag number (ITG) negative: is %d, must be at least 0"
+msgstr "Nombor tag (ITG) negatif: bernilai %d, mesti sekurang-kurangnya 0"
+
+#: src/deck/deck_check.c:145
+#, c-format
+msgid "Segment count (NS) too small: is %d, must be at least 1"
+msgstr ""
+"Bilangan segmen (NS) terlalu kecil: bernilai %d, mesti sekurang-kurangnya 1"
+
+#: src/deck/deck_check.c:151
 #, c-format
 msgid ""
-"Geometry data error\n"
-"Tag number is negative"
+"Segment count (NS) too large: is %d, expected at most %d, as its matrix "
+"needs terabytes"
 msgstr ""
-"Ralat data geometri\n"
-"Nombor tag adalah negatif"
+"Bilangan segmen (NS) terlalu besar: bernilai %d, dijangka selebih-lebihnya "
+"%d, kerana matriksnya memerlukan berterabait memori"
 
-#: src/deck/deck_check.c:143
+#: src/deck/deck_check.c:183
+#, c-format
+msgid "Arc span too large: is %g°, must be at most %g°"
+msgstr ""
+"Rentang lengkok terlalu besar: bernilai %g°, mesti selebih-lebihnya %g°"
+
+#: src/deck/deck_check.c:216
+msgid "First taper radius (RAD1) missing: is 0, must be above 0"
+msgstr "Jejari tirus pertama (RAD1) tiada: bernilai 0, mesti melebihi 0"
+
+#: src/deck/deck_check.c:221
+msgid "Last taper radius (RAD2) missing: is 0, must be above 0"
+msgstr "Jejari tirus terakhir (RAD2) tiada: bernilai 0, mesti melebihi 0"
+
+#: src/deck/deck_check.c:248
+#, c-format
+msgid "GF card unsupported: xnec2c computes no NGF solution, remove the card"
+msgstr ""
+"Kad GF tidak disokong: xnec2c tidak mengira penyelesaian NGF, buang kad ini"
+
+#: src/deck/deck_check.c:276
 #, c-format
 msgid ""
-"Geometry data error\n"
-"Number of segments is less than 1"
+"First tag moved (ITS) not found: is %d, and no card above this one creates it"
 msgstr ""
-"Ralat data geometri\n"
-"Bilangan segmen kurang daripada 1"
+"Tag pertama yang dialihkan (ITS) tidak dijumpai: bernilai %d, dan tiada kad "
+"di atas kad ini yang menciptanya"
 
-#: src/deck/deck_check.c:149
+#: src/deck/deck_check.c:384
 #, c-format
-msgid "warning - number of segments is greater than 1000000\n"
-msgstr "amaran - bilangan segmen melebihi 1000000\n"
+msgid "Frequency too low: is %g MHz, must be above 0 MHz"
+msgstr "Frekuensi terlalu rendah: bernilai %g MHz, mesti melebihi 0 MHz"
 
-#: src/deck/deck_check.c:175 src/geometry.c:158
-#, c-format
-msgid "Arc angle exceeds 360 degrees"
-msgstr "Sudut lengkok melebihi 360 darjah"
-
-#: src/deck/deck_check.c:209
-#, c-format
-msgid "Geometry GC data card error"
-msgstr "Ralat kad data geometri GC"
-
-#: src/deck/deck_check.c:233
+#: src/deck/deck_check.c:392
 #, c-format
 msgid ""
-"\"GF\" card (NGF solution)\n"
-"is not supported"
+"Frequency range reversed: is %g to %g MHz, expected lowest first, so xnec2c "
+"swaps them"
 msgstr ""
-"Kad \"GF\" (penyelesaian NGF)\n"
-"tidak disokong"
+"Julat frekuensi terbalik: dari %g hingga %g MHz, dijangka nilai terendah "
+"dahulu, maka xnec2c menukar gantinya"
 
-#: src/deck/deck_check.c:262 src/input.c:843
+#: src/deck/deck_check.c:406
 #, c-format
-msgid "Move GM data card error"
-msgstr "Ralat kad data alih GM"
+msgid "Frequency multiplier negative: is %g, must be above 1"
+msgstr "Pengganda frekuensi negatif: bernilai %g, mesti melebihi 1"
 
-#: src/deck/deck_check.c:351
-#, c-format
-msgid ""
-"Max frequency <= Min frequency in FR card\n"
-"Please check FR card data and correct"
-msgstr ""
-"Frekuensi maksimum <= frekuensi minimum dalam kad FR\n"
-"Sila semak data kad FR dan betulkan"
-
-#: src/deck/deck_check.c:417
+#: src/deck/deck_check.c:413
 #, c-format
 msgid ""
-"radial wire g.s. approximation\n"
-"may not be used with Sommerfeld ground option"
+"Last frequency too low: is %g MHz, must be above the first frequency, %g MHz"
 msgstr ""
-"Penghampiran g.s. wayar jejari\n"
-"tidak boleh digunakan dengan pilihan bumi Sommerfeld"
+"Frekuensi terakhir terlalu rendah: bernilai %g MHz, mesti melebihi frekuensi "
+"pertama, %g MHz"
 
-#: src/deck/deck_check.c:447
+#: src/deck/deck_check.c:443
 #, c-format
 msgid ""
-"Data fault on loading card\n"
-"itag step1 is greater than itag step2"
+"Radial wire count (NRADL) too large: is %d, must be 0 over Sommerfeld ground "
+"(IPERF 2)"
 msgstr ""
-"Kegagalan data semasa memuatkan kad\n"
-"itag step1 lebih besar daripada itag step2"
+"Bilangan wayar jejari (NRADL) terlalu besar: bernilai %d, mesti 0 di atas "
+"bumi Sommerfeld (IPERF 2)"
 
-#: src/deck/deck_check.c:474
+#: src/deck/deck_check.c:473
 #, c-format
 msgid ""
-"Transmission Line impedance = 0\n"
-"is not valid. Please correct NT or TL card"
+"Segment range reversed: is %d to %d, expected lowest first, so xnec2c swaps "
+"them"
 msgstr ""
-"Galangan Talian Penghantaran = 0\n"
-"tidak sah. Sila betulkan kad NT atau TL"
+"Julat segmen terbalik: dari %d hingga %d, dijangka nilai terendah dahulu, "
+"maka xnec2c menukar gantinya"
 
-#: src/deck/deck_check.c:530
+#: src/deck/deck_check.c:502
+#, c-format
+msgid "Load type (LDTYP) unknown: is %d, must be from -1 to 5"
+msgstr ""
+"Jenis beban (LDTYP) tidak diketahui: bernilai %d, mesti dari -1 hingga 5"
+
+#: src/deck/deck_check.c:553
 #, c-format
 msgid ""
-"Surface wave option (I1=1)\n"
-"of RP command not implemented"
+"Line impedance (ZC) missing: is 0 Ω, must be nonzero, negative for a crossed "
+"line"
 msgstr ""
-"Pilihan gelombang permukaan (I1=1)\n"
-"bagi arahan RP tidak dilaksanakan"
+"Galangan talian (ZC) tiada: bernilai 0 Ω, mesti bukan sifar, negatif bagi "
+"talian disilang"
 
-#: src/deck/deck_check.c:537
-msgid "NTH below 1; computing one theta angle"
-msgstr "NTH kurang daripada 1; mengira satu sudut theta"
-
-#: src/deck/deck_check.c:539
-msgid "NPH below 1; computing one phi angle"
-msgstr "NPH kurang daripada 1; mengira satu sudut phi"
-
-#: src/deck/deck_check.c:699
+#: src/deck/deck_check.c:609
 #, c-format
 msgid ""
-"%s card: tag 0 selects segment %d by absolute position in the structure, not "
-"within a tagged wire; give the wire a tag number and reference the segment "
-"within that tag unless absolute positioning is intended\n"
+"Surface wave mode (I1) unsupported: is 1, expected 0 or 2 to 6, so xnec2c "
+"skips this card"
 msgstr ""
-"Kad %s: tag 0 memilih segmen %d mengikut kedudukan mutlak dalam struktur, "
-"bukan dalam wayar bertag; berikan wayar itu nombor tag dan rujuk segmen "
-"dalam tag itu melainkan peletakan mutlak dimaksudkan\n"
+"Mod gelombang permukaan (I1) tidak disokong: bernilai 1, dijangka 0 atau 2 "
+"hingga 6, maka xnec2c melangkau kad ini"
 
-#: src/deck/deck_check.c:709 src/geometry.c:787
+#: src/deck/deck_check.c:617
 #, c-format
 msgid ""
-"Parameter specifying segment\n"
-"position in a group of equal tags is zero"
+"Theta angle count (NTH) too small: is %d, expected at least 1, computing 1"
 msgstr ""
-"Parameter yang menentukan segmen\n"
-"kedudukan dalam kumpulan tag yang sama adalah sifar"
+"Bilangan sudut theta (NTH) terlalu kecil: bernilai %d, dijangka sekurang-"
+"kurangnya 1, mengira 1"
 
-#: src/deck/deck_check.c:722 src/geometry.c:806
+#: src/deck/deck_check.c:621
 #, c-format
 msgid ""
-"Segment tag number error: No segment found with tag %d.\n"
-"You are referencing an unknown tag or segment in a control card.\n"
-"Valid tags in your geometry are those assigned to GW/GA/GH/SP cards."
+"Phi angle count (NPH) too small: is %d, expected at least 1, computing 1"
 msgstr ""
-"Ralat nombor tag segmen: Tiada segmen ditemui dengan tag %d.\n"
-"Anda merujuk tag atau segmen yang tidak diketahui dalam kad kawalan.\n"
-"Tag sah dalam geometri anda ialah yang diberikan kepada kad GW/GA/GH/SP."
+"Bilangan sudut phi (NPH) terlalu kecil: bernilai %d, dijangka sekurang-"
+"kurangnya 1, mengira 1"
+
+#: src/deck/deck_check.c:768
+#, c-format
+msgid "Tag %d not found: lowest geometry tag is %d, highest is %d"
+msgstr ""
+"Tag %d tidak dijumpai: tag geometri terendah ialah %d, tertinggi ialah %d"
+
+#: src/deck/deck_check.c:774
+#, c-format
+msgid "Tag %d not found: the geometry holds no tagged segment"
+msgstr "Tag %d tidak dijumpai: geometri tidak mengandungi segmen bertag"
+
+#: src/deck/deck_check.c:795
+#, c-format
+msgid ""
+"Segment chosen without a tag: segment %d of the whole structure is tag %d "
+"segment %d, expected that tag, as added wires shift the count"
+msgstr ""
+"Segmen dipilih tanpa tag: segmen %d daripada keseluruhan struktur ialah tag "
+"%d segmen %d, tag itu dijangka, kerana wayar tambahan menganjakkan kiraan"
+
+#: src/deck/deck_check.c:802
+#, c-format
+msgid ""
+"Segment chosen without a tag: segment %d counts through the whole structure, "
+"expected a tagged wire, as added wires shift the count"
+msgstr ""
+"Segmen dipilih tanpa tag: segmen %d dikira merentasi keseluruhan struktur, "
+"wayar bertag dijangka, kerana wayar tambahan menganjakkan kiraan"
+
+#: src/deck/deck_check.c:845
+#, c-format
+msgid "Segment position too small: is %d, must be at least %d"
+msgstr ""
+"Kedudukan segmen terlalu kecil: bernilai %d, mesti sekurang-kurangnya %d"
+
+#: src/deck/deck_check.c:864
+#, c-format
+msgid ""
+"Segment position too large: is %d, must be at most %d, the segment count of "
+"tag %d"
+msgstr ""
+"Kedudukan segmen terlalu besar: bernilai %d, mesti selebih-lebihnya %d, "
+"iaitu bilangan segmen bagi tag %d"
 
 # xnec2c-exempt: symbol
-#: src/deck/deck_problem.c:122 src/deck/deck_problem.c:126
-#: src/deck/deck_problem.c:130 src/deck/deck_problem.c:292 src/interface.c:227
-#: src/opt_file.c:342 src/opt_file.c:658 src/utils.c:417 src/utils.c:419
+#: src/deck/deck_problem.c:278 src/deck/deck_problem.c:282
+#: src/deck/deck_problem.c:286 src/deck/deck_problem.c:616 src/interface.c:227
+#: src/opt_file.c:342 src/opt_file.c:658 src/utils.c:603 src/utils.c:605
 #, c-format
 msgid "%s\n"
 msgstr ""
 
-#: src/deck/deck_text.c:289
-#, c-format
-msgid "Moved CM card from the geometry into the comments"
-msgstr "Kad CM dipindahkan daripada geometri ke ulasan"
-
-#: src/deck/deck_text.c:293
-#, c-format
-msgid "Moved CM card from the commands into the comments"
-msgstr "Kad CM dipindahkan daripada arahan ke ulasan"
-
-#: src/deck/deck_text.c:380
-#, c-format
-msgid "Comments lacked their CE card; inserted one"
-msgstr "Ulasan tiada kad CE; satu kad telah disisipkan"
-
-#: src/deck/deck_text.c:406 src/input.c:1069
-#, c-format
-msgid "Command card in geometry section"
-msgstr "Kad arahan dalam bahagian geometri"
-
-#: src/deck/deck_text.c:439 src/input.c:2372
+#: src/deck/deck_step_diag.c:57
 #, c-format
 msgid ""
-"Geometry data card error\n"
-"Unexpected EOF while reading input file\n"
-"Appending a default GE card"
+"Segment joined one way: tag %s segment %s joins one that does not join back, "
+"their ends must coincide"
 msgstr ""
-"Ralat kad data geometri\n"
-"EOF Tidak Dijangka semasa membaca fail input\n"
-"Menambah kad GE lalai"
+"Segmen bersambung sehala: tag %s segmen %s bersambung dengan segmen yang "
+"tidak bersambung balik, hujung kedua-duanya mesti bertemu tepat"
 
-#: src/deck/deck_text.c:446 src/input.c:2126
+#: src/deck/deck_step_diag.c:65
 #, c-format
 msgid ""
-"Command data card error\n"
-"Unexpected EOF while reading input file\n"
-"Appending a default EN card"
+"Matrix singular: coincident segments or conflicting network cards cause this"
 msgstr ""
-"Ralat kad data arahan\n"
-"EOF Tidak Dijangka semasa membaca fail input\n"
-"Menambah kad EN lalai"
+"Matriks singular: berpunca daripada segmen yang berimpit atau kad rangkaian "
+"yang bercanggah"
 
-#: src/deck/deck_text.c:552 src/utils.c:784
+#: src/deck/deck_step_diag.c:72
 #, c-format
-msgid "xnec2c[%d]: %s: Failed to open file: %s\n"
-msgstr "xnec2c[%d]: %s: Gagal membuka fail: %s\n"
+msgid ""
+"Sommerfeld ground did not converge: dielectric constant is %s, conductivity "
+"%s S/m, IPERF 0 avoids this integral"
+msgstr ""
+"Bumi Sommerfeld tidak menumpu: pemalar dielektrik ialah %s, kekonduksian %s "
+"S/m, IPERF 0 mengelakkan kamiran ini"
+
+#: src/deck/deck_step_diag.c:80
+#, c-format
+msgid ""
+"Load (LD) matches no segment: sets tag %s segments %s to %s, the structure "
+"holds %s segments"
+msgstr ""
+"Beban (LD) tidak sepadan dengan mana-mana segmen: menetapkan tag %s segmen "
+"%s hingga %s, struktur mengandungi %s segmen"
+
+#: src/deck/deck_step_diag.c:88
+#, c-format
+msgid "Computation stopped: an xnec2c internal check failed"
+msgstr "Pengiraan dihentikan: satu semakan dalaman xnec2c gagal"
+
+#: src/deck/deck_step_diag.c:94
+#, c-format
+msgid "Run problems not itemized: %s"
+msgstr "Masalah larian tidak diperincikan: %s"
+
+#: src/deck/deck_step_diag.c:101
+#, c-format
+msgid ""
+"Beam outside XY plane: gain peaks at θ = %s°, expected within %s° of 90° for "
+"antenna temperature"
+msgstr ""
+"Alur di luar satah XY: gandaan memuncak pada θ = %s°, dijangka dalam "
+"lingkungan %s° dari 90° untuk suhu antena"
+
+#: src/deck/deck_step_diag.c:109
+#, c-format
+msgid "Average gain above lossless bound: is %s, expected at most %s"
+msgstr ""
+"Gandaan purata melebihi had tanpa kehilangan: bernilai %s, dijangka selebih-"
+"lebihnya %s"
+
+#: src/deck/deck_step_diag.c:116
+#, c-format
+msgid ""
+"Field integral did not converge: a wire, field point or ground is too close "
+"to tag %s segment %s"
+msgstr ""
+"Kamiran medan tidak menumpu: wayar, titik medan atau bumi terlalu dekat "
+"dengan tag %s segmen %s"
+
+#: src/deck/deck_step_diag.c:124
+#, c-format
+msgid ""
+"Matrix nearly singular: pivot is %s, expected at least %s, first seen at tag "
+"%s segment %s, nearly coincident wires or patches cause this"
+msgstr ""
+"Matriks hampir singular: pangsi ialah %s, dijangka sekurang-kurangnya %s, "
+"mula dikesan pada tag %s segmen %s, berpunca daripada wayar atau tampalan "
+"yang hampir berimpit"
+
+#: src/deck/deck_step_diag.c:132
+#, c-format
+msgid ""
+"Matrix nearly singular: pivot is %s, expected at least %s, first seen at the "
+"patch centered at (%s, %s, %s) m, nearly coincident wires or patches cause "
+"this"
+msgstr ""
+"Matriks hampir singular: pangsi ialah %s, dijangka sekurang-kurangnya %s, "
+"mula dikesan pada tampalan yang berpusat di (%s, %s, %s) m, berpunca "
+"daripada wayar atau tampalan yang hampir berimpit"
+
+#: src/deck/deck_step_diag.c:449
+#, c-format
+msgid "%s, at %.3f MHz"
+msgstr "%s, pada %.3f MHz"
+
+#: src/deck/deck_step_diag.c:451
+#, c-format
+msgid "%s, at %.3f–%.3f MHz (all steps)"
+msgstr "%s, pada %.3f–%.3f MHz (semua langkah)"
+
+#: src/deck/deck_step_diag.c:456
+#, c-format
+msgid "%s, at %.3f–%.3f MHz"
+msgstr "%s, pada %.3f–%.3f MHz"
+
+#: src/deck/deck_text.c:400
+#, c-format
+msgid "CM card moved to the comments: stood among the geometry cards"
+msgstr ""
+"Kad CM dialihkan ke bahagian komen: sebelum ini berada antara kad geometri"
+
+#: src/deck/deck_text.c:404
+#, c-format
+msgid "CM card moved to the comments: stood among the command cards"
+msgstr ""
+"Kad CM dialihkan ke bahagian komen: sebelum ini berada antara kad arahan"
+
+#: src/deck/deck_text.c:491
+#, c-format
+msgid "CE card added: the comments ended without one"
+msgstr "Kad CE ditambah: bahagian komen berakhir tanpa kad CE"
+
+#: src/deck/deck_text.c:517
+#, c-format
+msgid "GE card added: a command card followed the geometry cards without one"
+msgstr "Kad GE ditambah: kad arahan mengikuti kad geometri tanpa kad GE"
+
+#: src/deck/deck_text.c:565 src/input.c:2620
+#, c-format
+msgid "GE card added: the deck ended inside the geometry section"
+msgstr "Kad GE ditambah: dek berakhir di dalam bahagian geometri"
+
+#: src/deck/deck_text.c:570 src/input.c:2381
+#, c-format
+msgid "EN card added: the deck ended inside the command section"
+msgstr "Kad EN ditambah: dek berakhir di dalam bahagian arahan"
+
+#: src/deck/deck_text.c:1268
+msgid "the whole structure"
+msgstr "keseluruhan struktur"
+
+#: src/deck/deck_text.c:1272
+msgid "every patch"
+msgstr "setiap tampalan"
+
+#: src/deck/deck_text.c:1277
+#, c-format
+msgid "tag %d and all after it"
+msgstr "tag %d dan semua selepasnya"
+
+# xnec2c-exempt: loanword
+#: src/deck/deck_text.c:1281
+#, c-format
+msgid "tag %d"
+msgstr ""
+
+#: src/deck/deck_text.c:1285
+#, c-format
+msgid "tags %d–%d"
+msgstr "tag %d–%d"
+
+#: src/deck/deck_text.c:1312
+#, c-format
+msgid "%s line %d moved %s"
+msgstr "%s baris %d mengalihkan %s"
+
+#: src/deck/deck_text.c:1317
+#, c-format
+msgid "%s line %d moved %s, adding %d to each tag"
+msgstr "%s baris %d mengalihkan %s, menambah %d pada setiap tag"
+
+#: src/deck/deck_text.c:1323
+#, c-format
+msgid "%s line %d scaled %s by %g"
+msgstr "%s baris %d menskalakan %s dengan faktor %g"
+
+#: src/deck/deck_text.c:1360
+#, c-format
+msgid "%s, after %s (%s line %d)"
+msgstr "%s, selepas %s (%s baris %d)"
+
+#: src/deck/deck_text.c:1368
+#, c-format
+msgid "%s, after %s line %d copied tag %d (%s line %d) as tag %d"
+msgstr "%s, selepas %s baris %d menyalin tag %d (%s baris %d) sebagai tag %d"
+
+#: src/deck/deck_text.c:1378
+#, c-format
+msgid "%s, after %s line %d copied the patch of %s line %d"
+msgstr "%s, selepas %s baris %d menyalin tampalan daripada %s baris %d"
+
+#: src/deck/deck_text.c:1410
+#, c-format
+msgid "%s, then %s"
+msgstr "%s, kemudian %s"
+
+#: src/deck/deck_text.c:1415
+#, c-format
+msgid "%s, then %s line %d copied it as tag %d"
+msgstr "%s, kemudian %s baris %d menyalinnya sebagai tag %d"
+
+#: src/deck/deck_text.c:1422
+#, c-format
+msgid "%s, then %s line %d copied it"
+msgstr "%s, kemudian %s baris %d menyalinnya"
+
+#: src/deck/deck_text.c:1794
+#, c-format
+msgid "tag %d segment %d"
+msgstr "tag %d segmen %d"
+
+#: src/deck/deck_text.c:1798
+#, c-format
+msgid "tag %d segments %d–%d"
+msgstr "tag %d segmen %d–%d"
+
+#: src/deck/deck_text.c:1820
+#, c-format
+msgid "%s (all)"
+msgstr "%s (semua)"
+
+#: src/deck/deck_text.c:1850
+#, c-format
+msgid "%s (%s line %d)"
+msgstr "%s (%s baris %d)"
 
 #: src/expr_edit.h:34
 msgid ""
@@ -4079,11 +4253,6 @@ msgid ""
 msgstr ""
 "Nilai ini dikawal oleh ungkapan SY.\n"
 "Edit kad SY untuk menukar nilai ini."
-
-#: src/fields.c:938
-#, c-format
-msgid "step size limited at z= %10.5f"
-msgstr "saiz langkah dihadkan pada z= %10.5f"
 
 #: src/fork.c:337 src/fork.c:598
 #, c-format
@@ -4141,6 +4310,10 @@ msgstr "Galangan (magnitud/fasa)"
 #: src/freqplots/freqplots_core.c:68 src/freqplots/graphs/smith_graph.c:512
 msgid "Smith Chart"
 msgstr "Carta Smith"
+
+#: src/freqplots/freqplots_core.c:69
+msgid "Antenna Temperature"
+msgstr "Suhu Antena"
 
 #: src/freqplots/freqplots_core.c:70 src/measurements.c:509
 msgid "Average Gain"
@@ -4220,17 +4393,7 @@ msgstr ""
 msgid "Not available: excitation defines no feedpoint"
 msgstr "Tidak tersedia: pengujaan tidak mentakrifkan titik suapan"
 
-#: src/freqplots/freqplots_graph.c:137 src/freqplots/graphs/smith_graph.c:565
-#, c-format
-msgid "memory allocation for points failed\n"
-msgstr "peruntukan memori untuk titik gagal\n"
-
-#: src/freqplots/freqplots_graph.c:138 src/freqplots/graphs/smith_graph.c:566
-#, c-format
-msgid "Draw_Graph():Memory allocation for points failed"
-msgstr "Draw_Graph(): Peruntukan memori untuk titik gagal"
-
-#: src/freqplots/freqplots_graph.c:184
+#: src/freqplots/freqplots_graph.c:177
 #, c-format
 msgid ""
 "min:%.2f\n"
@@ -4409,368 +4572,288 @@ msgstr ""
 msgid "VSWR vs Frequency"
 msgstr "VSWR berbanding Frekuensi"
 
-#: src/geom_edit.c:1677
+#: src/geom_edit.c:1667
 msgid "Corner 1 - X"
 msgstr "Bucu 1 - X"
 
-#: src/geom_edit.c:1679
+#: src/geom_edit.c:1669
 msgid "Corner 1 - Y"
 msgstr "Bucu 1 - Y"
 
-#: src/geom_edit.c:1681
+#: src/geom_edit.c:1671
 msgid "Corner 1 - Z"
 msgstr "Bucu 1 - Z"
 
-#: src/geom_edit.c:1683
+#: src/geom_edit.c:1673
 msgid "Corner 2 - X"
 msgstr "Bucu 2 - X"
 
-#: src/geom_edit.c:1685
+#: src/geom_edit.c:1675
 msgid "Corner 2 - Y"
 msgstr "Bucu 2 - Y"
 
-#: src/geom_edit.c:1687
+#: src/geom_edit.c:1677
 msgid "Corner 2 - Z"
 msgstr "Bucu 2 - Z"
 
-#: src/geom_edit.c:3491
+#: src/geom_edit.c:3453
 msgid "SY Card Editor"
 msgstr "Penyunting Kad SY"
 
-#: src/geom_edit.c:3504
+#: src/geom_edit.c:3465
 msgid "SY definition (e.g. FREQ=146, LAMBDA=300/FREQ):"
 msgstr "Takrifan SY (cth. FREQ=146, LAMBDA=300/FREQ):"
 
-#: src/geom_edit.c:3640
+#: src/geometry.c:103
 #, c-format
-msgid "NEC2 editor window not open"
-msgstr "Tetingkap penyunting NEC2 tidak dibuka"
+msgid "Segments coincide: %s with %s"
+msgstr "Segmen berimpit: %s dengan %s"
+
+#: src/geometry.c:111
+#, c-format
+msgid ""
+"Segment ends nearly meet: are %3$s m apart, NEC2 joins ends within %4$s m, "
+"%1$s and %2$s"
+msgstr ""
+"Hujung segmen hampir bertemu: berjarak %3$s m, NEC2 menyambungkan hujung "
+"dalam jarak %4$s m, %1$s dan %2$s"
 
 #: src/geometry.c:120
 #, c-format
-msgid "Number of segments < 1"
-msgstr "Bilangan segmen < 1"
+msgid ""
+"Segment too short beside neighbor: %1$s is %3$s m, expected at least %4$s m, "
+"%5$s%% of %2$s"
+msgstr ""
+"Segmen terlalu pendek di sebelah segmen jiran: %1$s ialah %3$s m, dijangka "
+"sekurang-kurangnya %4$s m, %5$s%% daripada %2$s"
 
-#: src/geometry.c:297
+#: src/geometry.c:123
+#, c-format
+msgid ""
+"Segment too short beside neighbor: %1$s are %3$s m, expected at least %4$s "
+"m, %5$s%% of %2$s"
+msgstr ""
+"Segmen terlalu pendek di sebelah segmen jiran: %1$s masing-masing %3$s m, "
+"dijangka sekurang-kurangnya %4$s m, %5$s%% daripada %2$s"
+
+#: src/geometry.c:132
+#, c-format
+msgid "Segment too short: %s is %s m, expected at least %s m (%s λ) at %s MHz"
+msgstr ""
+"Segmen terlalu pendek: %s ialah %s m, dijangka sekurang-kurangnya %s m (%s "
+"λ) pada %s MHz"
+
+#: src/geometry.c:135
+#, c-format
+msgid "Segment too short: %s are %s m, expected at least %s m (%s λ) at %s MHz"
+msgstr ""
+"Segmen terlalu pendek: %s masing-masing %s m, dijangka sekurang-kurangnya %s "
+"m (%s λ) pada %s MHz"
+
+#: src/geometry.c:144
+#, c-format
+msgid "Segment too long: %s is %s m, expected at most %s m (%s λ) at %s MHz"
+msgstr ""
+"Segmen terlalu panjang: %s ialah %s m, dijangka selebih-lebihnya %s m (%s λ) "
+"pada %s MHz"
+
+#: src/geometry.c:147
+#, c-format
+msgid "Segment too long: %s are %s m, expected at most %s m (%s λ) at %s MHz"
+msgstr ""
+"Segmen terlalu panjang: %s masing-masing %s m, dijangka selebih-lebihnya %s "
+"m (%s λ) pada %s MHz"
+
+#: src/geometry.c:156
+#, c-format
+msgid ""
+"Segment long for fast-changing current: %s is %s m, expected at most %s m "
+"(%s λ) at %s MHz"
+msgstr ""
+"Segmen panjang bagi arus yang berubah pantas: %s ialah %s m, dijangka "
+"selebih-lebihnya %s m (%s λ) pada %s MHz"
+
+#: src/geometry.c:159
+#, c-format
+msgid ""
+"Segment long for fast-changing current: %s are %s m, expected at most %s m "
+"(%s λ) at %s MHz"
+msgstr ""
+"Segmen panjang bagi arus yang berubah pantas: %s masing-masing %s m, "
+"dijangka selebih-lebihnya %s m (%s λ) pada %s MHz"
+
+#: src/geometry.c:168
+#, c-format
+msgid ""
+"Segment too thick for thin-wire kernel: %s has length/radius %s, expected at "
+"least %s, or %s with an EK card"
+msgstr ""
+"Segmen terlalu tebal bagi kernel wayar nipis: %s mempunyai panjang/jejari "
+"%s, dijangka sekurang-kurangnya %s, atau %s dengan kad EK"
+
+#: src/geometry.c:171
+#, c-format
+msgid ""
+"Segment too thick for thin-wire kernel: %s have length/radius %s, expected "
+"at least %s, or %s with an EK card"
+msgstr ""
+"Segmen terlalu tebal bagi kernel wayar nipis: %s masing-masing mempunyai "
+"panjang/jejari %s, dijangka sekurang-kurangnya %s, atau %s dengan kad EK"
+
+#: src/geometry.c:180
+#, c-format
+msgid ""
+"Segment too thick for extended kernel: %s has length/radius %s, expected at "
+"least %s"
+msgstr ""
+"Segmen terlalu tebal bagi kernel lanjutan: %s mempunyai panjang/jejari %s, "
+"dijangka sekurang-kurangnya %s"
+
+#: src/geometry.c:183
+#, c-format
+msgid ""
+"Segment too thick for extended kernel: %s have length/radius %s, expected at "
+"least %s"
+msgstr ""
+"Segmen terlalu tebal bagi kernel lanjutan: %s masing-masing mempunyai "
+"panjang/jejari %s, dijangka sekurang-kurangnya %s"
+
+#: src/geometry.c:192
+#, c-format
+msgid ""
+"Thin-wire kernel imprecise: %s has length/radius %s, expected at least %s, "
+"or %s with an EK card, for error within 1%%"
+msgstr ""
+"Kernel wayar nipis tidak jitu: %s mempunyai panjang/jejari %s, dijangka "
+"sekurang-kurangnya %s, atau %s dengan kad EK, untuk ralat dalam lingkungan "
+"1%%"
+
+#: src/geometry.c:195
+#, c-format
+msgid ""
+"Thin-wire kernel imprecise: %s have length/radius %s, expected at least %s, "
+"or %s with an EK card, for error within 1%%"
+msgstr ""
+"Kernel wayar nipis tidak jitu: %s masing-masing mempunyai panjang/jejari %s, "
+"dijangka sekurang-kurangnya %s, atau %s dengan kad EK, untuk ralat dalam "
+"lingkungan 1%%"
+
+#: src/geometry.c:204
+#, c-format
+msgid ""
+"Extended kernel imprecise: %s has length/radius %s, expected at least %s for "
+"error within 1%%"
+msgstr ""
+"Kernel lanjutan tidak jitu: %s mempunyai panjang/jejari %s, dijangka "
+"sekurang-kurangnya %s untuk ralat dalam lingkungan 1%%"
+
+#: src/geometry.c:207
+#, c-format
+msgid ""
+"Extended kernel imprecise: %s have length/radius %s, expected at least %s "
+"for error within 1%%"
+msgstr ""
+"Kernel lanjutan tidak jitu: %s masing-masing mempunyai panjang/jejari %s, "
+"dijangka sekurang-kurangnya %s untuk ralat dalam lingkungan 1%%"
+
+#: src/geometry.c:224
+#, c-format
+msgid ""
+"Segment below ground: tag %d segment %d reaches z = %.4g m, must be at least "
+"0 m"
+msgstr ""
+"Segmen di bawah tanah: tag %d segmen %d mencapai z = %.4g m, mesti sekurang-"
+"kurangnya 0 m"
+
+#: src/geometry.c:243
+#, c-format
+msgid ""
+"Segment in or across mirror plane: tag %d segment %d runs %s = %.4g to %.4g "
+"m, must stay on one side"
+msgstr ""
+"Segmen pada atau merentasi satah cermin: tag %d segmen %d menjangkau %s = "
+"%.4g hingga %.4g m, mesti kekal pada satu sisi"
+
+#: src/geometry.c:262
+#, c-format
+msgid ""
+"Patch center in mirror plane: is at (%.4g, %.4g, %.4g) m, its %s must not be "
+"0"
+msgstr ""
+"Pusat tampalan pada satah cermin: berada di (%.4g, %.4g, %.4g) m, nilai %s "
+"mesti bukan 0"
+
+#: src/geometry.c:510
 #, c-format
 msgid "Error in conect(): np > n"
 msgstr "Ralat dalam conect(): np > n"
 
-#: src/geometry.c:328 src/geometry.c:379
-#, c-format
-msgid "geometry data error: segment %d extends below ground\n"
-msgstr "ralat data geometri: segmen %d melampaui bawah bumi\n"
-
-#: src/geometry.c:332 src/geometry.c:383
+#: src/geometry.c:598
 #, c-format
 msgid ""
-"Geometry data error\n"
-"Segment extends below ground"
+"Segment lies in the ground: tag %d segment %d has both ends at z = 0 m, one "
+"end must be above 0 m"
 msgstr ""
-"Ralat data geometri\n"
-"Segmen terkeluar di bawah bumi"
+"Segmen terletak pada satah bumi: kedua-dua hujung tag %d segmen %d berada "
+"pada z = 0 m, satu hujung mesti melebihi 0 m"
 
-#: src/geometry.c:392
-#, c-format
-msgid "geometry data error: segment %d lies in ground plane\n"
-msgstr "ralat data geometri: segmen %d terletak pada satah bumi\n"
-
-#: src/geometry.c:396
-#, c-format
-msgid ""
-"Geometry data error\n"
-"Segment lies in ground plane"
-msgstr ""
-"Ralat data geometri\n"
-"Segmen terletak pada satah bumi"
-
-#: src/geometry.c:486
+#: src/geometry.c:689
 #, c-format
 msgid "Error: ipsym = 0"
 msgstr "Ralat: ipsym = 0"
 
-#: src/geometry.c:539
+#: src/geometry.c:745
 #, c-format
 msgid ""
-"Segment connection count exceeds a full mesh, which is unlikely: data.n=%ld "
-"segj.maxcon=%lu\n"
+"Segment connections too many: tag %d segment %d holds %d, must be at most "
+"%d, overlapping segments cause this"
 msgstr ""
-"Bilangan sambungan segmen melebihi jaringan penuh, yang tidak mungkin: data."
-"n=%ld segj.maxcon=%lu\n"
+"Sambungan segmen terlalu banyak: tag %d segmen %d mempunyai %d, mesti "
+"selebih-lebihnya %d, berpunca daripada segmen yang bertindih"
 
-#: src/geometry.c:544
+#: src/geometry.c:1369
 #, c-format
 msgid ""
-"Segment connection count exceeds a full mesh, which is unlikely!\n"
-"Check for overlapping or nearly-connected segments\n"
+"Quadrilateral patch not flat: its halves tilt %.4g° apart, must be at most "
+"%.4g°"
 msgstr ""
-"Bilangan sambungan segmen melebihi jaringan penuh, ini tidak dijangka!\n"
-"Semak segmen yang bertindih atau hampir bersambung\n"
+"Tampalan segi empat tidak rata: dua bahagiannya condong %.4g° antara satu "
+"sama lain, mesti selebih-lebihnya %.4g°"
 
-#: src/geometry.c:786
-#, c-format
-msgid ""
-"check data, parameter specifying segment: position in a group of equal tags "
-"must not be zero\n"
-msgstr ""
-"semak data, parameter yang menentukan segmen: kedudukan dalam kumpulan tag "
-"yang sama tidak boleh sifar\n"
-
-#: src/geometry.c:802
-#, c-format
-msgid "no segment has an itag of %d\n"
-msgstr "tiada segmen mempunyai itag %d\n"
-
-#: src/geometry.c:1083
-#, c-format
-msgid ""
-"Corners of quadrilateral\n"
-"patch do not lie in a plane"
-msgstr ""
-"Bucu sisi empat\n"
-"tampalan tidak terletak pada satu satah"
-
-#: src/geometry.c:1188 src/geometry.c:1271 src/geometry.c:1355
-#, c-format
-msgid "geometry data error: segment %d lies in plane of symmetry\n"
-msgstr "ralat data geometri: segmen %d terletak pada satah simetri\n"
-
-#: src/geometry.c:1192 src/geometry.c:1275 src/geometry.c:1359
-#, c-format
-msgid ""
-"Geometry data error\n"
-"Segment lies in plane of symmetry"
-msgstr ""
-"Ralat data geometri\n"
-"Segmen terletak pada satah simetri"
-
-#: src/geometry.c:1228 src/geometry.c:1311 src/geometry.c:1392
-#, c-format
-msgid "geometry data error: patch %d lies in plane of symmetry\n"
-msgstr "ralat data geometri: tampalan %d terletak pada satah simetri\n"
-
-#: src/geometry.c:1232 src/geometry.c:1315 src/geometry.c:1396
-#, c-format
-msgid ""
-"Geometry data error\n"
-"Patch lies in plane of symmetry"
-msgstr ""
-"Ralat data geometri\n"
-"Tampalan terletak pada satah simetri"
-
-#: src/geometry.c:1505
-msgid "Probable invalid segment geometry.\n"
-msgstr "Kemungkinan geometri segmen tidak sah.\n"
-
-#: src/geometry.c:1507
-#, c-format
-msgid ""
-"Invalid segment geometry.\n"
-"See warnings in the console for detail.\n"
-"Trying to continue..."
-msgstr ""
-"Geometri segmen tidak sah.\n"
-"Lihat amaran dalam konsol untuk perincian.\n"
-"Cuba untuk terus..."
-
-#: src/geometry.c:1538
-#, c-format
-msgid ""
-"tag=%d/seg=%d: endpoint distance=%.3e is too close (below connection "
-"threshold=%.3e); segment will connect to itself\n"
-msgstr ""
-"tag=%d/seg=%d: jarak titik hujung=%.3e terlalu dekat (di bawah ambang "
-"sambungan=%.3e); segmen akan bersambung dengan dirinya sendiri\n"
-
-#: src/geometry.c:1543
-#, c-format
-msgid "tag=%d: suppressing additional self-connection warnings\n"
-msgstr "tag=%d: menyekat amaran sambungan-kendiri tambahan\n"
-
-#: src/geometry.c:1589
-#, c-format
-msgid ""
-"tag=%d/seg=%d: coincides with tag=%d/seg=%d; NEC2 cannot separate the "
-"currents of coincident segments\n"
-msgstr ""
-"tag=%d/seg=%d: bertepatan dengan tag=%d/seg=%d; NEC2 tidak dapat memisahkan "
-"arus segmen yang bertepatan\n"
-
-#: src/geometry.c:1594
-#, c-format
-msgid "tag=%d: suppressing additional coincident segment warnings\n"
-msgstr "tag=%d: menyekat amaran segmen bertepatan tambahan\n"
-
-#: src/geometry.c:1641
-#, c-format
-msgid ""
-"tag=%d/seg=%d: end gap=%.3e to tag=%d/seg=%d lies beyond connection "
-"threshold=%.3e but within %gx of it; NEC2 leaves these ends unconnected\n"
-msgstr ""
-"tag=%d/seg=%d: hujung gap=%.3e ke tag=%d/seg=%d terletak melebihi ambang "
-"sambungan threshold=%.3e tetapi dalam lingkungan %gx daripadanya; NEC2 "
-"membiarkan hujung ini tidak bersambung\n"
-
-#: src/geometry.c:1647
-#, c-format
-msgid "tag=%d: suppressing additional near-miss junction warnings\n"
-msgstr "tag=%d: menyekat amaran simpang hampir bersambung tambahan\n"
-
-#: src/geometry.c:1702
-#, c-format
-msgid ""
-"tag=%d/seg=%d: length=%.3e is too short (and close enough) to tag=%d/seg=%d "
-"length=%.3e that connection detection may fail or short\n"
-msgstr ""
-"tag=%d/seg=%d: panjang=%.3e terlalu pendek (dan cukup dekat) dengan tag=%d/"
-"seg=%d panjang=%.3e sehingga pengesanan sambungan mungkin gagal atau litar "
-"pintas\n"
-
-#: src/geometry.c:1708
-#, c-format
-msgid ""
-"tag=%d: suppressing additional connection detection may fail or short "
-"warnings\n"
-msgstr ""
-"tag=%d: menyekat amaran pengesanan sambungan mungkin gagal atau litar pintas "
-"tambahan\n"
-
-#: src/geometry.c:1742
-#, c-format
-msgid ""
-"tag=%d/seg=%d: length/wavelength ratio of %.3f < 0.001; similarity of "
-"current components leads to numerical inaccuracies (min=0.001, fine=0.05, "
-"recommended <= 0.1)\n"
-msgstr ""
-"tag=%d/seg=%d: nisbah panjang/panjang gelombang %.3f < 0.001; keserupaan "
-"komponen arus membawa kepada ketidaktepatan berangka (min=0.001, baik=0.05, "
-"disyorkan <= 0.1)\n"
-
-#: src/geometry.c:1747
-#, c-format
-msgid "tag=%d: suppressing additional short wavelength ratio errors\n"
-msgstr "tag=%d: menyekat ralat nisbah panjang gelombang pendek tambahan\n"
-
-#: src/geometry.c:1762
-#, c-format
-msgid ""
-"tag=%d/seg=%d: length/wavelength ratio of %.3f > 0.1; current sampling "
-"resolution limited by segment spacing (min=0.001, fine=0.05, recommended <= "
-"0.1)\n"
-msgstr ""
-"tag=%d/seg=%d: nisbah panjang/panjang gelombang %.3f > 0.1; resolusi "
-"persampelan arus dihadkan oleh jarak segmen (min=0.001, baik=0.05, disyorkan "
-"<= 0.1)\n"
-
-#: src/geometry.c:1767
-#, c-format
-msgid "tag=%d: suppressing additional long wavelength ratio warnings\n"
-msgstr "tag=%d: menyekat amaran nisbah panjang gelombang panjang tambahan\n"
-
-#: src/geometry.c:1782
-#, c-format
-msgid ""
-"tag=%d/seg=%d: length/wavelength ratio of %.3f > 0.05; shorter segments "
-"increase accuracy in regions of rapid current change (min=0.001, fine=0.05, "
-"recommended <=0.1)\n"
-msgstr ""
-"tag=%d/seg=%d: nisbah panjang/panjang gelombang %.3f > 0.05; segmen lebih "
-"pendek meningkatkan ketepatan di kawasan perubahan arus yang pantas "
-"(min=0.001, baik=0.05, disyorkan <=0.1)\n"
-
-#: src/geometry.c:1787
-#, c-format
-msgid "tag=%d: suppressing additional accuracy improvement suggestions\n"
-msgstr "tag=%d: menyekat cadangan peningkatan ketepatan tambahan\n"
-
-#: src/geometry.c:1818
-#, c-format
-msgid ""
-"tag=%d/seg=%d: length/radius ratio of %.1f < 2.0; standard thin-wire kernel "
-"field error exceeds 1%% by a large margin (min=2.0, 1%%accurate=8.0)\n"
-msgstr ""
-"tag=%d/seg=%d: nisbah panjang/jejari %.1f < 2.0; ralat medan kernel wayar "
-"nipis piawai melebihi 1%% dengan margin besar (min=2.0, tepat 1%%=8.0)\n"
-
-#: src/geometry.c:1823
-#, c-format
-msgid "tag=%d: suppressing additional standard kernel ratio errors\n"
-msgstr "tag=%d: menyekat ralat nisbah kernel piawai tambahan\n"
-
-#: src/geometry.c:1838
-#, c-format
-msgid ""
-"tag=%d/seg=%d: length/radius ratio of %.1f < 8.0; standard thin-wire kernel "
-"field error exceeds 1%% (min=2.0, 1%%accurate=8.0)\n"
-msgstr ""
-"tag=%d/seg=%d: nisbah panjang/jejari %.1f < 8.0; ralat medan kernel wayar "
-"nipis piawai melebihi 1%% (min=2.0, tepat 1%%=8.0)\n"
-
-#: src/geometry.c:1843
-#, c-format
-msgid "tag=%d: suppressing additional standard kernel ratio warnings\n"
-msgstr "tag=%d: menyekat amaran nisbah kernel piawai tambahan\n"
-
-#: src/geometry.c:1859
-#, c-format
-msgid ""
-"tag=%d/seg=%d: length/radius ratio of %.1f < 0.5; extended thin-wire kernel "
-"field error exceeds 1%% by a large margin (min=0.5, 1%%accurate=2.0)\n"
-msgstr ""
-"tag=%d/seg=%d: nisbah panjang/jejari %.1f < 0.5; ralat medan kernel wayar "
-"nipis lanjutan melebihi 1%% dengan margin besar (min=0.5, tepat 1%%=2.0)\n"
-
-#: src/geometry.c:1864
-#, c-format
-msgid "tag=%d: suppressing additional extended kernel ratio errors\n"
-msgstr "tag=%d: menyekat ralat nisbah kernel lanjutan tambahan\n"
-
-#: src/geometry.c:1879
-#, c-format
-msgid ""
-"tag=%d/seg=%d: length/radius ratio of %.1f < 2.0; extended thin-wire kernel "
-"field error exceeds 1%% (min=0.5, 1%%accurate=2.0)\n"
-msgstr ""
-"tag=%d/seg=%d: nisbah panjang/jejari %.1f < 2.0; ralat medan kernel wayar "
-"nipis lanjutan melebihi 1%% (min=0.5, tepat 1%%=2.0)\n"
-
-#: src/geometry.c:1884
-#, c-format
-msgid "tag=%d: suppressing additional extended kernel ratio warnings\n"
-msgstr "tag=%d: menyekat amaran nisbah kernel lanjutan tambahan\n"
-
-#: src/geometry.c:1901
+#: src/geometry.c:2010
 #, c-format
 msgid "Skipping overlap check for %d segments (use --force-verify to enable)\n"
 msgstr ""
 "Melangkau semakan pertindihan untuk %d segmen (guna --force-verify untuk "
 "membolehkan)\n"
 
-#: src/geometry.c:1905
+#: src/geometry.c:2014
 #, c-format
 msgid "Forcing overlap check for %d segments\n"
 msgstr "Memaksa semakan pertindihan untuk %d segmen\n"
 
-#: src/geometry.c:1917
-#, c-format
-msgid "skipping frequency-dependent checks - no frequency data\n"
-msgstr "melangkau semakan bergantung frekuensi - tiada data frekuensi\n"
-
-#: src/gnuplot.c:43
-msgid "Gnuplot Data"
-msgstr "Data Gnuplot"
-
-#: src/gnuplot.c:43 src/gnuplot.c:93 src/gnuplot.c:162
-#, c-format
+#: src/gnuplot.c:29
 msgid "Cannot save: the frequency sweep is incomplete"
 msgstr "Tidak dapat simpan: imbasan frekuensi belum selesai"
 
-#: src/gnuplot.c:57
+#: src/gnuplot.c:31
+msgid ""
+"Cannot save: S-parameters need a feedpoint impedance, which this excitation "
+"does not provide"
+msgstr ""
+"Tidak dapat menyimpan: S-parameter memerlukan galangan titik suapan, yang "
+"pengujaan ini tidak menyediakan"
+
+#: src/gnuplot.c:95
+msgid "Gnuplot Data"
+msgstr "Data Gnuplot"
+
+#: src/gnuplot.c:109
 #, c-format
 msgid "# Reference impedance Z0 = %.2f Ohm\n"
 msgstr "# Galangan rujukan Z0 = %.2f Ohm\n"
 
-#: src/gnuplot.c:59
+#: src/gnuplot.c:111
 #, c-format
 msgid ""
 "# To plot in gnuplot you can modify this command.  Presently it plots MHz vs "
@@ -4780,66 +4863,57 @@ msgstr ""
 "ia memplot MHz lawan zreal dan zimag:\n"
 
 # xnec2c-exempt: notation
-#: src/gnuplot.c:60
+#: src/gnuplot.c:112
 #, c-format
 msgid ""
 "#    plot for [i=2:3]  'filename.gplot' using 1:i with lines smooth bezier "
 "title columnhead(i);\n"
 msgstr ""
 
-#: src/gnuplot.c:93 src/gnuplot.c:103
+#: src/gnuplot.c:146
 msgid "Touchstone Data"
 msgstr "Data Touchstone"
 
-#: src/gnuplot.c:104
-#, c-format
-msgid ""
-"Cannot save: S-parameters need a feedpoint impedance, which this excitation "
-"does not provide"
-msgstr ""
-"Tidak dapat menyimpan: S-parameter memerlukan galangan titik suapan, yang "
-"pengujaan ini tidak menyediakan"
-
-#: src/gnuplot.c:120
+#: src/gnuplot.c:162
 #, c-format
 msgid "! Reference impedance Z0 = %.2f Ohm\n"
 msgstr "! Galangan rujukan Z0 = %.2f Ohm\n"
 
-#: src/gnuplot.c:162
+#: src/gnuplot.c:205
 msgid "CSV Data"
 msgstr "Data CSV"
 
-#: src/gnuplot.c:245
+#: src/gnuplot.c:288
 #, c-format
 msgid "# Near E field\n"
 msgstr "# Medan E dekat\n"
 
-#: src/gnuplot.c:272
+#: src/gnuplot.c:315
 #, c-format
 msgid "# Near H field\n"
 msgstr "# Medan H dekat\n"
 
-#: src/gnuplot.c:312
+#: src/gnuplot.c:355
 #, c-format
 msgid "# Poynting Vector\n"
 msgstr "# Vektor Poynting\n"
 
-#: src/gnuplot.c:373
+#: src/gnuplot.c:416
 #, c-format
 msgid "# Radiation Pattern\n"
 msgstr "# Corak Sinaran\n"
 
-#: src/gnuplot.c:508
+#: src/gnuplot.c:551
 #, c-format
 msgid "# structure patch segments\n"
 msgstr "# segmen tampalan struktur\n"
 
-#: src/gnuplot.c:543
+#: src/gnuplot.c:586
 #, c-format
 msgid "# structure wire segments\n"
 msgstr "# segmen wayar struktur\n"
 
-#: src/gnuplot.c:573
+#: src/gnuplot.c:616
 #, c-format
 msgid ""
 "View with: gnuplot -e \"set terminal qt; splot '%s' with lines; pause mouse "
@@ -4848,11 +4922,11 @@ msgstr ""
 "Papar dengan: gnuplot -e \"set terminal qt; splot '%s' with lines; pause "
 "mouse close\"\n"
 
-#: src/gnuplot.c:585
+#: src/gnuplot.c:628
 msgid "Save Currents and Charges to CSV"
 msgstr "Simpan Arus dan Cas ke CSV"
 
-#: src/gnuplot.c:586
+#: src/gnuplot.c:629
 #, c-format
 msgid ""
 "You must enable current data by clicking \"Currents\" or \"Charges\"in the "
@@ -4861,11 +4935,11 @@ msgstr ""
 "Anda perlu mengaktifkan data arus dengan mengklik \"Arus\" atau \"Cas\" "
 "dalam tetingkap utama xnec2c."
 
-#: src/gnuplot.c:651 src/gnuplot.c:661
+#: src/gnuplot.c:694 src/gnuplot.c:704
 msgid "Save Patch Currents to CSV"
 msgstr "Simpan Arus Tampalan ke CSV"
 
-#: src/gnuplot.c:652
+#: src/gnuplot.c:695
 #, c-format
 msgid ""
 "You must enable current data by clicking \"Currents\" or \"Charges\" in the "
@@ -4874,264 +4948,285 @@ msgstr ""
 "Anda perlu mengaktifkan data arus dengan mengklik \"Arus\" atau \"Cas\" "
 "dalam tetingkap utama xnec2c."
 
-#: src/gnuplot.c:662
+#: src/gnuplot.c:705
 #, c-format
 msgid "No surface patches in this model."
 msgstr "Tiada tampalan permukaan dalam model ini."
 
-#: src/ground.c:110
-#, c-format
-msgid "b less than a"
-msgstr "b kurang daripada a"
-
-#: src/ground.c:235
-#, c-format
-msgid "step size limited at z = %12.5E\n"
-msgstr "saiz langkah dihadkan pada z = %12.5E\n"
-
-#: src/input.c:161
+#: src/input.c:74
 #, c-format
 msgid ""
-"Error reading Comments\n"
-"Unexpected EOF (End of File)"
+"Segment lacks length or radius: %s is %s m long with radius %s m, both must "
+"be above 0 m"
 msgstr ""
-"Ralat membaca Komen\n"
-"EOF Tidak Dijangka (Penghujung Fail)"
+"Segmen tiada panjang atau jejari: %s mempunyai panjang %s m dan jejari %s m, "
+"kedua-duanya mesti melebihi 0 m"
 
-#: src/input.c:175
+#: src/input.c:77
 #, c-format
 msgid ""
-"Error reading Comments\n"
-"Comment mnemonic short or missing"
+"Segment lacks length or radius: %s are %s m long with radius %s m, both must "
+"be above 0 m"
 msgstr ""
-"Ralat membaca Komen\n"
-"Mnemonik komen terlalu pendek atau tiada"
+"Segmen tiada panjang atau jejari: %s masing-masing mempunyai panjang %s m "
+"dan jejari %s m, kedua-duanya mesti melebihi 0 m"
 
-#: src/input.c:186
+#: src/input.c:246
+#, c-format
+msgid "Spurious character %s: column %d, delete it"
+msgstr "Aksara tidak sah %s: lajur %d, padamkannya"
+
+#: src/input.c:260
 #, c-format
 msgid ""
-"Read_Comments():\n"
-" Error reading input file\n"
-"Comment mnemonic incorrect"
+"Card name incomplete: holds %d of its 2 letters, a line must start with a "
+"card name"
 msgstr ""
-"Read_Comments():\n"
-" Ralat membaca fail input\n"
-"Mnemonik komen tidak betul"
+"Nama kad tidak lengkap: mengandungi %d daripada 2 hurufnya, baris mesti "
+"bermula dengan nama kad"
 
-#: src/input.c:253
-#, c-format
-msgid "%s data card error: Spurious character '%c' at column %d\n"
-msgstr "Ralat kad data %s: Aksara ganjil '%c' pada lajur %d\n"
-
-#: src/input.c:359
-#, c-format
-msgid "%s: expression evaluation failed for \"%s\"\n"
-msgstr "%s: penilaian ungkapan gagal untuk \"%s\"\n"
-
-#: src/input.c:403
-#, c-format
-msgid "SY card: no line content available"
-msgstr "Kad SY: tiada kandungan baris tersedia"
-
-#: src/input.c:420
-#, c-format
-msgid "SY card: missing '=' in definition"
-msgstr "Kad SY: '=' tiada dalam takrifan"
-
-#: src/input.c:459
-#, c-format
-msgid "SY card: symbol definition failed for %s=%s\n"
-msgstr "Kad SY: takrifan simbol gagal untuk %s=%s\n"
-
-#: src/input.c:608
+#: src/input.c:276
 #, c-format
 msgid ""
-"GC card follows a GW card\n"
-"with non-zero wire radius"
+"Card name unknown: xnec2c reads no geometry or command card of this name"
 msgstr ""
-"Kad GC mengikuti kad GW\n"
-"dengan jejari wayar bukan sifar"
+"Nama kad tidak diketahui: xnec2c tidak membaca kad geometri atau kad arahan "
+"dengan nama ini"
 
-#: src/input.c:622
+#: src/input.c:366
+#, c-format
+msgid "%s, in \"%s\""
+msgstr "%s, dalam \"%s\""
+
+#: src/input.c:475
+#, c-format
+msgid "Symbol %s overridden: Symbol Overrides sets %g, this card sets %g"
+msgstr ""
+"Simbol %s diatasi: Pengatasan Simbol menetapkan %g, kad ini menetapkan %g"
+
+#: src/input.c:502
+#, c-format
+msgid "Symbol definition missing: the card is empty, must hold name=value"
+msgstr "Takrifan simbol tiada: kad ini kosong, mesti mengandungi nama=nilai"
+
+#: src/input.c:521
+#, c-format
+msgid "Symbol definition %d incomplete: holds no =, must be name=value"
+msgstr ""
+"Takrifan simbol %d tidak lengkap: tidak mengandungi =, mesti dalam bentuk "
+"nama=nilai"
+
+#: src/input.c:681
+#, c-format
+msgid "Tag increment (ITI) negative: is %d, must be at least %d"
+msgstr "Tokokan tag (ITI) negatif: bernilai %d, mesti sekurang-kurangnya %d"
+
+#: src/input.c:704
+#, c-format
+msgid "First field (I1) not blank: is %d, must be 0 on this card"
+msgstr "Ruangan pertama (I1) tidak kosong: bernilai %d, mesti 0 pada kad ini"
+
+#: src/input.c:814
 #, c-format
 msgid ""
-"Geometry data error\n"
-"No GC card for tapered wire"
+"GC card unexpected: GW line %d sets radius %g m, a taper requires radius 0"
 msgstr ""
-"Ralat data geometri\n"
-"Tiada kad GC untuk wayar tirus"
+"Kad GC tidak dijangka: GW baris %d menetapkan jejari %g m, tirus memerlukan "
+"jejari 0"
 
-#: src/input.c:653
-#, c-format
-msgid "No GW card before GC card"
-msgstr "Tiada kad GW sebelum kad GC"
-
-#: src/input.c:662
-#, c-format
-msgid "Geometry GX data card error"
-msgstr "Ralat kad data geometri GX"
-
-#: src/input.c:686
-#, c-format
-msgid "Geometry GR data card error"
-msgstr "Ralat kad data geometri GR"
-
-#: src/input.c:744
-#, c-format
-msgid "No geometry data cards"
-msgstr "Tiada kad data geometri"
-
-#: src/input.c:757
-#, c-format
-msgid "Probable invalid segment geometry (see above)\n"
-msgstr "Kemungkinan geometri segmen tidak sah (lihat di atas)\n"
-
-#: src/input.c:760
-#, c-format
-msgid "verify_segments() passed\n"
-msgstr "verify_segments() lulus\n"
-
-#: src/input.c:797
-#, c-format
-msgid "segment data error: tag=%d si=%f, bi=%f\n"
-msgstr "ralat data segmen: tag=%d si=%f, bi=%f\n"
-
-#: src/input.c:802
-#, c-format
-msgid "Segment data error, zero-length line?  See console."
-msgstr "Ralat data segmen, baris panjang sifar?  Lihat konsol."
-
-#: src/input.c:870
-#, c-format
-msgid "Patch data error"
-msgstr "Ralat data tampalan"
-
-#: src/input.c:900
+#: src/input.c:828
 #, c-format
 msgid ""
-"SC card follows an SP card\n"
-"with arbitrary patch type"
+"Wire radius (RAD) missing: is 0, must be above 0 unless a readable GC card "
+"follows"
 msgstr ""
-"Kad SC mengikuti kad SP\n"
-"dengan jenis tampalan sebarangan"
+"Jejari wayar (RAD) tiada: bernilai 0, mesti melebihi 0 kecuali diikuti kad "
+"GC yang boleh dibaca"
 
-#: src/input.c:923 src/input.c:946 src/input.c:967 src/input.c:987
-#: src/input.c:995
-#, c-format
-msgid "Patch data card error"
-msgstr "Ralat kad data tampalan"
-
-#: src/input.c:1047
-#, c-format
-msgid "Ignoring CM card in geometry"
-msgstr "Mengabaikan kad CM dalam geometri"
-
-#: src/input.c:1059
-#, c-format
-msgid "geometry data card error (nwire=%d)\n"
-msgstr "ralat kad data geometri (nwire=%d)\n"
-
-# xnec2c-exempt: symbol
-#: src/input.c:1060
-#, c-format
-msgid "%2s %3d %5d %10.5f %10.5f %10.5f %10.5f %10.5f %10.5f %10.5f\n"
-msgstr ""
-
-#: src/input.c:1075
-#, c-format
-msgid "Unrecognized geometry card"
-msgstr "Kad geometri tidak dikenali"
-
-#: src/input.c:1100
-#, c-format
-msgid "Failed to initialize symbol table\n"
-msgstr "Gagal memulakan jadual simbol\n"
-
-#: src/input.c:1101
-#, c-format
-msgid "Failed to initialize symbol table"
-msgstr "Gagal memulakan jadual simbol"
-
-#: src/input.c:1235
-#, c-format
-msgid "No FR card: computing one step at the NEC-2 default %g MHz\n"
-msgstr "Tiada kad FR: mengira satu langkah pada %g MHz lalai NEC-2\n"
-
-#: src/input.c:1294
+#: src/input.c:858
 #, c-format
 msgid ""
-"Theta > 90 deg. with ground specified\n"
-"Please check RP card data and correct"
+"GC card unexpected: follows no readable GW card, a taper must directly "
+"follow its wire"
 msgstr ""
-"Theta > 90 darjah dengan bumi ditentukan\n"
-"Sila semak data kad RP dan betulkan"
+"Kad GC tidak dijangka: tidak mengikuti kad GW yang boleh dibaca, tirus mesti "
+"mengikuti wayarnya secara langsung"
 
-#: src/input.c:1303 src/radiation.c:912
+#: src/input.c:867
+#, c-format
+msgid "Reflection digits (I2) negative: is %d, must be at least %d"
+msgstr "Digit pantulan (I2) negatif: bernilai %d, mesti sekurang-kurangnya %d"
+
+#: src/input.c:889
+#, c-format
+msgid "Cylinder copy count (I2) negative: is %d, must be at least %d"
+msgstr ""
+"Bilangan salinan silinder (I2) negatif: bernilai %d, mesti sekurang-"
+"kurangnya %d"
+
+#: src/input.c:953
 #, c-format
 msgid ""
-"Theta > 90 deg with ground specified\n"
-"Please check RP card data and correct"
+"Structure empty: no card above GE creates a wire or patch, at least one must"
 msgstr ""
-"Theta > 90 darjah dengan bumi ditentukan\n"
-"Sila semak data kad RP dan betulkan"
+"Struktur kosong: tiada kad di atas GE yang mencipta wayar atau tampalan, "
+"sekurang-kurangnya satu kad mesti menciptanya"
 
-#: src/input.c:1437
+#: src/input.c:1050
 #, c-format
-msgid "CP card is ignored: coupling calculation not implemented\n"
-msgstr "Kad CP diabaikan: pengiraan gandingan belum dilaksanakan\n"
+msgid "Copy count (NRPT) negative: is %d, must be at least %d"
+msgstr ""
+"Bilangan salinan (NRPT) negatif: bernilai %d, mesti sekurang-kurangnya %d"
 
-#: src/input.c:1537
+#: src/input.c:1057
 #, c-format
-msgid "Skipping duplicate FR card at %g MHz\n"
-msgstr "Melangkau kad FR pendua pada %g MHz\n"
+msgid "First tag moved (ITS) out of range: is %g, must be from 0 to %d"
+msgstr ""
+"Tag pertama yang dialihkan (ITS) di luar julat: bernilai %g, mesti dari 0 "
+"hingga %d"
 
-#: src/input.c:1602
+#: src/input.c:1091
 #, c-format
 msgid ""
-"Fix the GE/GN cards:\n"
-"The GE card specifies that a ground is present, but the GN indicates "
-"otherwise."
+"SC card missing: patch shape (NS) is %d, so a readable SC card must follow"
 msgstr ""
-"Betulkan kad GE/GN:\n"
-"Kad GE menyatakan bumi hadir, tetapi GN menunjukkan sebaliknya."
+"Kad SC tiada: bentuk tampalan (NS) ialah %d, maka kad SC yang boleh dibaca "
+"mesti mengikutinya"
 
-#: src/input.c:1646
+#: src/input.c:1123
 #, c-format
 msgid ""
-"data fault on loading card no %d: itag step1 %d is greater than itag step2 "
-"%d\n"
+"SC card unexpected: SP line %d sets patch shape (NS) %d, which takes no SC "
+"card"
 msgstr ""
-"kegagalan data semasa memuatkan kad no %d: itag step1 %d lebih besar "
-"daripada itag step2 %d\n"
+"Kad SC tidak dijangka: SP baris %d menetapkan bentuk tampalan (NS) %d, yang "
+"tidak menerima kad SC"
 
-#: src/input.c:1796
+#: src/input.c:1165
 #, c-format
 msgid ""
-"Segment number\n"
-"error in NT or TL card"
+"SC card missing: an SM surface needs its third corner, so a readable SC card "
+"must follow"
 msgstr ""
-"Nombor segmen\n"
-"ralat dalam kad NT atau TL"
+"Kad SC tiada: permukaan SM memerlukan bucu ke-3, maka kad SC yang boleh "
+"dibaca mesti mengikutinya"
 
-#: src/input.c:1841
+#: src/input.c:1187
 #, c-format
-msgid "PQ and PT cards are ignored: printing to file not implemented\n"
-msgstr "Kad PQ dan PT diabaikan: pencetakan ke fail belum dilaksanakan\n"
+msgid "Patch count (NX) too small: is %d, must be at least %d"
+msgstr ""
+"Bilangan tampalan (NX) terlalu kecil: bernilai %d, mesti sekurang-kurangnya "
+"%d"
 
-#: src/input.c:1845
+#: src/input.c:1190
 #, c-format
-msgid "PL card is ignored: plotting to file not supported\n"
-msgstr "Kad PL diabaikan: pemplotan ke fail tidak disokong\n"
+msgid "Patch count (NY) too small: is %d, must be at least %d"
+msgstr ""
+"Bilangan tampalan (NY) terlalu kecil: bernilai %d, mesti sekurang-kurangnya "
+"%d"
 
-#: src/input.c:1938
-msgid "Geometry card in command section"
-msgstr "Kad geometri dalam bahagian arahan"
+#: src/input.c:1211
+#, c-format
+msgid ""
+"SC card unexpected: continues no patch above it, only SP shapes (NS) 1 and 3 "
+"chain SC cards"
+msgstr ""
+"Kad SC tidak dijangka: tidak menyambung mana-mana tampalan di atasnya, hanya "
+"bentuk SP (NS) 1 dan 3 merantaikan kad SC"
 
-#: src/input.c:1941
-msgid "Unrecognized command card"
-msgstr "Kad arahan tidak dikenali"
+#: src/input.c:1226
+#, c-format
+msgid "Patch shape (NS) unknown: is %d, must be 1 or 3 on a chained SC card"
+msgstr ""
+"Bentuk tampalan (NS) tidak diketahui: bernilai %d, mesti 1 atau 3 pada kad "
+"SC yang dirantaikan"
 
-#: src/input.c:1993
+#: src/input.c:1284
+#, c-format
+msgid ""
+"CT comment ignored: xnec2c reads comments from the CM cards above the "
+"geometry"
+msgstr ""
+"Komen CT diabaikan: xnec2c membaca komen daripada kad CM di atas geometri"
+
+#: src/input.c:1304
+#, c-format
+msgid ""
+"GE card missing: %s is a command card, the geometry must end with a GE card"
+msgstr ""
+"Kad GE tiada: %s ialah kad arahan, geometri mesti berakhir dengan kad GE"
+
+#: src/input.c:1475
+#, c-format
+msgid ""
+"FR card missing: no card sets a frequency, so xnec2c computes %g MHz, the "
+"NEC-2 default"
+msgstr ""
+"Kad FR tiada: tiada kad yang menetapkan frekuensi, maka xnec2c mengira pada "
+"%g MHz, nilai lalai NEC-2"
+
+#: src/input.c:1540
+#, c-format
+msgid "Theta start (THETS) too large: is %g°, must be at most %g° over ground"
+msgstr ""
+"Theta mula (THETS) terlalu besar: bernilai %g°, mesti selebih-lebihnya %g° "
+"di atas bumi"
+
+#: src/input.c:1549
+#, c-format
+msgid ""
+"Theta range too large: ends at %g°, expected at most %g° over ground, so "
+"xnec2c drops the rest"
+msgstr ""
+"Julat theta terlalu besar: berakhir pada %g°, dijangka selebih-lebihnya %g° "
+"di atas bumi, maka xnec2c menggugurkan selebihnya"
+
+#: src/input.c:1675
+#, c-format
+msgid ""
+"CP card unsupported: xnec2c computes no antenna coupling, remove the card"
+msgstr ""
+"Kad CP tidak disokong: xnec2c tidak mengira gandingan antena, buang kad ini"
+
+#: src/input.c:1777
+#, c-format
+msgid ""
+"FR card repeated: an earlier FR card sweeps the same steps from %g MHz, so "
+"xnec2c skips this one"
+msgstr ""
+"Kad FR berulang: kad FR terdahulu menyapu langkah yang sama dari %g MHz, "
+"maka xnec2c melangkau kad ini"
+
+#: src/input.c:1849
+#, c-format
+msgid ""
+"Ground mismatch: GE line %d sets a ground, this GN card sets free space "
+"(IPERF -1)"
+msgstr ""
+"Bumi tidak sepadan: GE baris %d menetapkan bumi, kad GN ini menetapkan ruang "
+"bebas (IPERF -1)"
+
+#: src/input.c:2087
+#, c-format
+msgid "%s card unsupported: xnec2c writes no printed report, remove the card"
+msgstr ""
+"Kad %s tidak disokong: xnec2c tidak menulis laporan bercetak, buang kad ini"
+
+#: src/input.c:2093
+#, c-format
+msgid "PL card unsupported: xnec2c writes no NEC-2 plot file, remove the card"
+msgstr ""
+"Kad PL tidak disokong: xnec2c tidak menulis fail plot NEC-2, buang kad ini"
+
+#: src/input.c:2187
+#, c-format
+msgid ""
+"%s card misplaced: stands among the command cards, must stand above the GE "
+"card"
+msgstr ""
+"Kad %s salah tempat: berada antara kad arahan, mesti berada di atas kad GE"
+
+#: src/input.c:2251
 #, c-format
 msgid ""
 "Missing or surface-wave RP card: Radiation pattern and gain calculations "
@@ -5139,46 +5234,6 @@ msgid ""
 msgstr ""
 "Kad RP tiada atau gelombang permukaan: Pengiraan corak sinaran dan gandaan "
 "dilumpuhkan\n"
-
-#: src/input.c:2020
-#, c-format
-msgid "Unexpected exit from while loop"
-msgstr "Keluar tidak dijangka daripada gelung while"
-
-#: src/input.c:2144
-#, c-format
-msgid ""
-"Command data card error\n"
-"Mnemonic code too short or missing"
-msgstr ""
-"Ralat kad data arahan\n"
-"Kod mnemonik terlalu pendek atau tiada"
-
-#: src/input.c:2182 src/input.c:2419
-#, c-format
-msgid ""
-"Data card error\n"
-"Spurious character in card"
-msgstr ""
-"Ralat kad data\n"
-"Aksara ganjil dalam kad"
-
-#: src/input.c:2195 src/input.c:2228
-msgid "command data"
-msgstr "data arahan"
-
-#: src/input.c:2390
-#, c-format
-msgid ""
-"Geometry data card error\n"
-"Card's mnemonic code too short or missing"
-msgstr ""
-"Ralat kad data geometri\n"
-"Kod mnemonik kad terlalu pendek atau tiada"
-
-#: src/input.c:2432 src/input.c:2464
-msgid "geometry data"
-msgstr "data geometri"
 
 #: src/interface.c:138
 #, c-format
@@ -5199,11 +5254,6 @@ msgstr "xnec2c Plot Frekuensi: %s"
 #, c-format
 msgid "xnec2c Radiation Pattern: %s"
 msgstr "xnec2c Corak Sinaran: %s"
-
-#: src/interface.c:171
-#, c-format
-msgid "Fatal Error: builder could not find object '%s'"
-msgstr "Ralat Fatal: builder tidak dapat mencari objek '%s'"
 
 #: src/interface.c:221
 #, c-format
@@ -5235,58 +5285,58 @@ msgstr ""
 msgid "failed to load animate.glade: %s\n"
 msgstr "gagal memuatkan animate.glade: %s\n"
 
-#: src/main.c:116
+#: src/main.c:119
 msgid "none (no display)"
 msgstr "tiada (tiada paparan)"
 
-#: src/main.c:119
+#: src/main.c:122
 #, c-format
 msgid "Detected %s windowing backend\n"
 msgstr "Dikesan bahagian belakang tetingkap %s\n"
 
-#: src/main.c:127
+#: src/main.c:130
 #, c-format
 msgid "--batch and --optimize are mutual exclusive.\n"
 msgstr "--batch dan --optimize saling eksklusif.\n"
 
-#: src/main.c:147
+#: src/main.c:150
 #, c-format
 msgid "input file path name too long ( > %d char )\n"
 msgstr "laluan nama fail input terlalu panjang ( > %d aksara )\n"
 
-#: src/main.c:154
+#: src/main.c:157
 #, c-format
 msgid "unexpected argument '%s' does not appear to be a .nec file\n"
 msgstr "argumen tidak dijangka '%s' tidak kelihatan seperti fail .nec\n"
 
-#: src/main.c:161
+#: src/main.c:164
 #, c-format
 msgid "unexpected argument: %s\n"
 msgstr "argumen tidak dijangka: %s\n"
 
-#: src/main.c:167
+#: src/main.c:170
 #, c-format
 msgid "batch mode requires an input file\n"
 msgstr "mod kelompok memerlukan fail input\n"
 
-#: src/main.c:177
+#: src/main.c:180
 #, c-format
 msgid "cannot open display: a running X11 or Wayland session is required\n"
 msgstr ""
 "tidak dapat membuka paparan: sesi X11 atau Wayland yang sedang berjalan "
 "diperlukan\n"
 
-#: src/main.c:200
+#: src/main.c:203
 #, c-format
 msgid "Forking %d jobs across %d processors.\n"
 msgstr "Memfork %d kerja merentasi %d pemproses.\n"
 
-#: src/main.c:213 src/main.c:221
+#: src/main.c:216 src/main.c:224
 #, c-format
 msgid "exiting after fatal error: pipe() failed"
 msgstr "keluar selepas ralat maut: pipe() gagal"
 
-#: src/main.c:230
+#: src/main.c:233
 #, c-format
 msgid "exiting after fatal error: fork() failed"
 msgstr "keluar selepas ralat maut: fork() gagal"
@@ -5300,27 +5350,27 @@ msgstr ""
 "Mulakan semula untuk menukar pustaka bebenang MKL."
 
 # xnec2c-exempt: symbol
-#: src/mathlib.c:367 src/utils.c:789
+#: src/mathlib.c:386 src/utils.c:988
 #, c-format
 msgid "%s: %s\n"
 msgstr ""
 
-#: src/mathlib.c:372
+#: src/mathlib.c:391
 #, c-format
 msgid "%s: opened %s\n"
 msgstr "%s: membuka %s\n"
 
-#: src/mathlib.c:380
+#: src/mathlib.c:399
 #, c-format
 msgid "%s: library not found or nonfunctional, skipping: %s\n"
 msgstr "%s: pustaka tidak dijumpai atau tidak berfungsi, melangkau: %s\n"
 
-#: src/mathlib.c:405
+#: src/mathlib.c:424
 #, c-format
 msgid "  %s: unable to bind %s: %s\n"
 msgstr "  %s: tidak dapat mengikat %s: %s\n"
 
-#: src/mathlib.c:433
+#: src/mathlib.c:452
 #, c-format
 msgid ""
 "%s=%s is set, so thread counts are not chosen per job, which affects "
@@ -5329,17 +5379,17 @@ msgstr ""
 "%s=%s ditetapkan, maka bilangan benang tidak dipilih bagi setiap kerja, yang "
 "menjejaskan prestasi\n"
 
-#: src/mathlib.c:453
+#: src/mathlib.c:472
 #, c-format
 msgid "%s: loaded\n"
 msgstr "%s: dimuatkan\n"
 
-#: src/mathlib.c:523
+#: src/mathlib.c:542
 #, c-format
 msgid "Migrated legacy mathlib index %d to ID '%s'\n"
 msgstr "Migrasi indeks mathlib legasi %d ke ID '%s'\n"
 
-#: src/mathlib.c:528
+#: src/mathlib.c:547
 #, c-format
 msgid ""
 "Legacy mathlib index %d out of range [0-%d], triggering first-run scan\n"
@@ -5347,52 +5397,47 @@ msgstr ""
 "Indeks mathlib legasi %d di luar julat [0-%d], mencetuskan imbasan larian "
 "pertama\n"
 
-#: src/mathlib.c:576
+#: src/mathlib.c:595
 #, c-format
 msgid "Mathlib ID '%s' not found in available libraries.\n"
 msgstr "ID mathlib '%s' tidak dijumpai dalam pustaka yang tersedia.\n"
 
-#: src/mathlib.c:578
+#: src/mathlib.c:597
 #, c-format
 msgid "Mathlib '%s' is not available.\n"
 msgstr "Mathlib '%s' tidak tersedia.\n"
 
-#: src/mathlib.c:583
+#: src/mathlib.c:602
 #, c-format
 msgid "Selected first available mathlib: %s\n"
 msgstr "Memilih mathlib tersedia pertama: %s\n"
 
-#: src/mathlib.c:683
+#: src/mathlib.c:702
 #, c-format
 msgid "[%d]: mathlib.available=0, skipping: %s\n"
 msgstr "[%d]: mathlib.available=0, melangkau: %s\n"
 
-#: src/mathlib.c:733
-msgid "Batch Math Library"
-msgstr "Pustaka Matematik Kelompok"
-
-#: src/mathlib.c:734
-#, c-format
+#: src/mathlib.c:751
 msgid ""
 "Selecting a batched math library has no effect unless -j is specified on the "
 "command line. (However, this selection will be saved for next time xnec2c is "
-"opened.)\n"
+"opened.)"
 msgstr ""
-"Memilih pustaka matematik kelompok tidak memberi kesan melainkan -j "
+"Pemilihan pustaka matematik berkelompok tidak memberi kesan melainkan -j "
 "dinyatakan pada baris arahan. (Walau bagaimanapun, pilihan ini akan disimpan "
-"untuk kali seterusnya xnec2c dibuka.)\n"
+"untuk kali seterusnya xnec2c dibuka.)"
 
 # xnec2c-exempt: name
-#: src/mathlib.c:773
+#: src/mathlib.c:806
 #, c-format
 msgid "%s: benchmark=%d\n"
 msgstr ""
 
-#: src/mathlib.c:844
+#: src/mathlib.c:881
 msgid "Mathlib Help"
 msgstr "Bantuan Mathlib"
 
-#: src/mathlib.c:845
+#: src/mathlib.c:882
 msgid ""
 "Accelerated math libraries such as ATLAS, OpenBLAS and Intel MKL can speed "
 "up xnec2c EM simulations if available on your platform. Library detection "
@@ -5467,12 +5512,11 @@ msgstr ""
 "\n"
 "Teks ini tersedia dalam terminal untuk disalin dan ditampal.\n"
 
-#: src/mathlib.c:880
+#: src/mathlib.c:917
 msgid "Mathlib Benchmark Help"
 msgstr "Bantuan Penanda Aras Mathlib"
 
-#: src/mathlib.c:882
-#, c-format
+#: src/mathlib.c:919
 msgid ""
 "Jobs are forked and run in parallel by xnec2c, whereas threads are used by "
 "the mathlib implementation to parallelize the linear algebra calculation of "
@@ -5573,12 +5617,21 @@ msgstr ""
 "bilangan yang penting apabila sapuan mempunyai frekuensi yang tinggal untuk "
 "dikira kurang daripada pemproses yang anda ada.\n"
 
-#: src/mathlib.c:981 src/mathlib.c:991 src/mathlib.c:998 src/mathlib.c:1004
-#: src/mathlib.c:1021 src/mathlib.c:1026 src/mathlib.c:1149
-msgid "Mathlib Benchmark"
-msgstr "Penanda Aras Mathlib"
+#: src/mathlib.c:1010
+msgid "Benchmarks are disabled while optimization is activated."
+msgstr "Penanda aras dilumpuhkan semasa pengoptimuman diaktifkan."
 
-#: src/mathlib.c:982
+#: src/mathlib.c:1012
+msgid "You must load a NEC2 input file before running benchmarks."
+msgstr "Anda perlu memuatkan fail input NEC2 sebelum menjalankan penanda aras."
+
+#: src/mathlib.c:1014
+msgid "You must select at least one math library to benchmark"
+msgstr ""
+"Anda perlu memilih sekurang-kurangnya satu pustaka matematik untuk ditanda "
+"aras"
+
+#: src/mathlib.c:1040
 #, c-format
 msgid ""
 "%s=%s states the thread count of every library that honors it, so a thread "
@@ -5589,18 +5642,7 @@ msgstr ""
 "penanda aras benang mengukur bilangan yang sama pada setiap laluan.  "
 "Nyahsetkan dan mulakan semula untuk menanda aras bilangan benang."
 
-#: src/mathlib.c:992
-#, c-format
-msgid "Benchmarks are disabled while optimization is activated."
-msgstr "Penanda aras dilumpuhkan semasa pengoptimuman diaktifkan."
-
-#: src/mathlib.c:999
-#, c-format
-msgid "You must load a NEC2 input file before running benchmarks."
-msgstr "Anda perlu memuatkan fail input NEC2 sebelum menjalankan penanda aras."
-
-#: src/mathlib.c:1005
-#, c-format
+#: src/mathlib.c:1064
 msgid ""
 "Choosing a benchmark other than \"Single Job\" has no effect unless -j is "
 "specified on the command line."
@@ -5608,18 +5650,15 @@ msgstr ""
 "Memilih penanda aras selain \"Tugas Tunggal\" tidak memberi kesan melainkan -"
 "j dinyatakan pada baris arahan."
 
-#: src/mathlib.c:1022
-#, c-format
-msgid "You must select at least one math library to benchmark"
-msgstr ""
-"Anda perlu memilih sekurang-kurangnya satu pustaka matematik untuk ditanda "
-"aras"
+#: src/mathlib.c:1104 src/mathlib.c:1108 src/mathlib.c:1235
+msgid "Mathlib Benchmark"
+msgstr "Penanda Aras Mathlib"
 
-#: src/mathlib.c:1027
+#: src/mathlib.c:1109
 msgid "Run the benchmark now?"
 msgstr "Jalankan penanda aras sekarang?"
 
-#: src/mathlib.c:1028
+#: src/mathlib.c:1110
 #, c-format
 msgid ""
 "This will run a frequency loop benchmark for each detected linear algebra "
@@ -5673,28 +5712,29 @@ msgstr ""
 "\n"
 "Dialog ini akan ditutup apabila penanda aras selesai."
 
-#: src/mathlib.c:1088
+#: src/mathlib.c:1170
 #, c-format
 msgid "Starting %s benchmark (%s %d)\n"
 msgstr "Memulakan penanda aras %s (%s %d)\n"
 
-#: src/mathlib.c:1098
+#: src/mathlib.c:1180
 #, c-format
-msgid "Benchmark sweep did not run: FR_cards=%d steps_total=%d\n"
-msgstr "Sapuan penanda aras tidak dijalankan: FR_cards=%d steps_total=%d\n"
+msgid "Benchmark sweep did not run: FR_cards=%d steps_total=%d sweep=%s\n"
+msgstr ""
+"Sapuan penanda aras tidak dijalankan: FR_cards=%d steps_total=%d sweep=%s\n"
 
-#: src/mathlib.c:1103
+#: src/mathlib.c:1189
 #, c-format
 msgid "   %f seconds (%s %2d) %c\n"
 msgstr "   %f saat (%s %2d) %c\n"
 
-#: src/mathlib.c:1132
+#: src/mathlib.c:1218
 msgid "measured once: this library keeps the thread count it was built with"
 msgstr ""
 "diukur sekali: pustaka ini mengekalkan bilangan benang yang digunakan semasa "
 "dibina"
 
-#: src/mathlib.c:1144
+#: src/mathlib.c:1230
 #, c-format
 msgid ""
 "\n"
@@ -5703,7 +5743,7 @@ msgstr ""
 "\n"
 "Pustaka matematik terbaik: %s (%s %d): %f saat\n"
 
-#: src/mathlib.c:1147
+#: src/mathlib.c:1233
 #, c-format
 msgid ""
 "\n"
@@ -5712,7 +5752,7 @@ msgstr ""
 "\n"
 "Tiada hasil ditemui?  Ini pepijat."
 
-#: src/mathlib.c:1200
+#: src/mathlib.c:1293
 #, c-format
 msgid ""
 "\n"
@@ -5742,39 +5782,28 @@ msgstr ""
 "* Lihat dokumentasi Intel mengenai mkl_set_threading_layer() untuk perincian "
 "lanjut.\n"
 
-#: src/mathlib.c:1433
+#: src/mathlib.c:1526
 #, c-format
 msgid "%s: thread count cannot be bounded, dlsym(%s): %s\n"
 msgstr "%s: bilangan benang tidak boleh dihadkan, dlsym(%s): %s\n"
 
 # xnec2c-exempt: name
-#: src/mathlib.c:1481
+#: src/mathlib.c:1574
 #, c-format
 msgid "dlsym(mkl_set_threading_layer): %s\n"
 msgstr ""
 
-# xnec2c-exempt: notation
-#: src/matrix.c:1239
-#, c-format
-msgid "pivot(%d)= %16.8E\n"
-msgstr ""
-
-#: src/matrix.c:1273
-#, c-format
-msgid "LU Decomposition Failed: %d\n"
-msgstr "Penguraian LU Gagal: %d\n"
-
-#: src/matrix.c:1352
+#: src/matrix.c:1450
 #, c-format
 msgid "symmetry error - nrow:%d ncol:%d\n"
 msgstr "ralat simetri - nrow:%d ncol:%d\n"
 
-#: src/matrix.c:1353
+#: src/matrix.c:1451
 #, c-format
 msgid "Symmetry error"
 msgstr "Ralat simetri"
 
-#: src/matrix.c:1457
+#: src/matrix.c:1555
 #, c-format
 msgid "Solving Failed: %d\n"
 msgstr "Penyelesaian Gagal: %d\n"
@@ -6153,67 +6182,21 @@ msgstr ""
 msgid "mem-report %s:   frame %d %s\n"
 msgstr "mem-report %s:   bingkai %d %s\n"
 
-#: src/nec2_model.c:297 src/nec2_model.c:301 src/nec2_model.c:305
+#: src/nec2_model.c:321 src/nec2_model.c:325 src/nec2_model.c:329
 msgid "Card"
 msgstr "Kad"
 
-#: src/nec2_model.c:409
+#: src/nec2_model.c:433
 msgid "--- NEC2 Input File created or edited by "
 msgstr "--- Fail Input NEC2 dicipta atau disunting oleh "
 
-#: src/nec2_model.c:426
+#: src/nec2_model.c:450
 msgid "--- End Comments ---"
 msgstr "--- Tamat Ulasan ---"
 
-#: src/nec2_model.c:592
-#, c-format
-msgid ""
-"List_Comments():\n"
-"Error reading input file\n"
-"Unexpected EOF (End of File)"
-msgstr ""
-"List_Comments():\n"
-"Ralat membaca fail input\n"
-"EOF Tidak Dijangka (Penghujung Fail)"
-
-#: src/nec2_model.c:602
-#, c-format
-msgid ""
-"List_Comments():\n"
-"Error reading input file\n"
-"Comment mnemonic short or missing"
-msgstr ""
-"List_Comments():\n"
-"Ralat membaca fail input\n"
-"Mnemonik komen terlalu pendek atau tiada"
-
-#: src/nec2_model.c:902
+#: src/nec2_model.c:1050
 msgid "End Comments"
 msgstr "Akhir Komen"
-
-#: src/network.c:653
-#, c-format
-msgid "improper load type chosen, requested type is %d\n"
-msgstr "jenis beban yang dipilih tidak wajar, jenis yang diminta ialah %d\n"
-
-#: src/network.c:654
-#, c-format
-msgid "Improper load type chose"
-msgstr "Jenis beban yang dipilih tidak wajar"
-
-#: src/network.c:742
-#, c-format
-msgid "loading data card error, no segment has an itag = %d\n"
-msgstr "ralat kad data pemuatan, tiada segmen mempunyai itag = %d\n"
-
-#: src/network.c:743
-#, c-format
-msgid ""
-"Loading data card\n"
-"Tag number mismatch error"
-msgstr ""
-"Kad data pemuatan\n"
-"Ralat ketidakpadanan nombor tag"
 
 #: src/opengl-engine/opengl_axes.c:130
 #, c-format
@@ -6601,79 +6584,60 @@ msgstr "Dikira: weight × reduce(transform(value, target, exp))"
 msgid "Remove this objective"
 msgstr "Buang objektif ini"
 
-#: src/opt_ui_goals.c:321
+#: src/opt_ui_goals.c:322
 msgid "Measurement"
 msgstr "Ukuran"
 
-#: src/opt_ui_goals.c:322 src/sy_overrides.c:819
+#: src/opt_ui_goals.c:323 src/sy_overrides.c:825
 msgid "Value"
 msgstr "Nilai"
 
-#: src/opt_ui_goals.c:323
+#: src/opt_ui_goals.c:324
 msgid "Transform →"
 msgstr "Transformasi →"
 
-#: src/opt_ui_goals.c:324
+#: src/opt_ui_goals.c:325
 msgid "Target"
 msgstr "Sasaran"
 
-#: src/opt_ui_goals.c:325
+#: src/opt_ui_goals.c:326
 msgid "Exp →"
 msgstr "Eksponen →"
 
-#: src/opt_ui_goals.c:326
+#: src/opt_ui_goals.c:327
 msgid "Reduce →"
 msgstr "Penurunan →"
 
-#: src/opt_ui_goals.c:327
+#: src/opt_ui_goals.c:328
 msgid "Weight"
 msgstr "Wajaran"
 
-#: src/opt_ui_goals.c:328
+#: src/opt_ui_goals.c:329
 msgid "MHz lo"
 msgstr "Had bawah MHz"
 
-#: src/opt_ui_goals.c:329
+#: src/opt_ui_goals.c:330
 msgid "MHz hi →"
 msgstr "Had atas MHz →"
 
 # xnec2c-exempt: loanword
-#: src/opt_ui_goals.c:330
+#: src/opt_ui_goals.c:331
 msgid "Formula →"
 msgstr ""
 
-#: src/opt_ui_goals.c:331
+#: src/opt_ui_goals.c:332
 msgid "Score"
 msgstr "Skor"
 
-#: src/opt_ui_goals.c:360
+#: src/opt_ui_goals.c:361
 msgid "Optimizer minimizes this value"
 msgstr "Pengoptimum meminimumkan nilai ini"
 
-#: src/opt_ui_goals.c:367
+#: src/opt_ui_goals.c:368
 msgid "+ Add Metric"
 msgstr "+ Tambah metrik"
 
-#: src/opt_ui_session.c:95
-#, c-format
-msgid "%s  [Complete]"
-msgstr "%s  [Selesai]"
-
-#: src/opt_ui_session.c:99
-#, c-format
-msgid "opt_ui: optimization finished, best fitness: %.6g\n"
-msgstr "opt_ui: pengoptimuman selesai, fitness terbaik: %.6g\n"
-
-#: src/opt_ui_session.c:138
-#, c-format
-msgid ""
-"No variables are flagged for optimization.\n"
-"Check the Opt column for variables to optimize."
-msgstr ""
-"Tiada pemboleh ubah ditandakan untuk pengoptimuman.\n"
-"Tandakan pemboleh ubah yang hendak dioptimumkan dalam lajur Optimumkan."
-
-#: src/opt_ui_session.c:171
+#: src/opt_ui_session.c:76
 #, c-format
 msgid ""
 "%d variable(s) have min >= max: %s\n"
@@ -6683,8 +6647,7 @@ msgstr ""
 "Tetapkan nilai minimum dan maksimum yang berbeza bagi setiap pemboleh ubah "
 "yang dioptimumkan."
 
-#: src/opt_ui_session.c:201
-#, c-format
+#: src/opt_ui_session.c:116
 msgid ""
 "No fitness goals are enabled.\n"
 "Check at least one metric in the Fitness Goals grid."
@@ -6692,11 +6655,37 @@ msgstr ""
 "Tiada matlamat kesesuaian diaktifkan.\n"
 "Tandakan sekurang-kurangnya satu metrik dalam grid Matlamat kesesuaian."
 
-#: src/opt_ui_session.c:292
+#: src/opt_ui_session.c:143
+msgid ""
+"No variables are flagged for optimization.\n"
+"Check the Opt column for variables to optimize."
+msgstr ""
+"Tiada pemboleh ubah ditandakan untuk pengoptimuman.\n"
+"Tandakan pemboleh ubah yang hendak dioptimumkan dalam lajur Optimumkan."
+
+#: src/opt_ui_session.c:182
+msgid ""
+"An optimization is running.\n"
+"Wait for it to finish or press Cancel Optimization."
+msgstr ""
+"Pengoptimuman sedang berjalan.\n"
+"Tunggu sehingga selesai atau tekan Batalkan Pengoptimuman."
+
+#: src/opt_ui_session.c:255
+#, c-format
+msgid "%s  [Complete]"
+msgstr "%s  [Selesai]"
+
+#: src/opt_ui_session.c:259
+#, c-format
+msgid "opt_ui: optimization finished, best fitness: %.6g\n"
+msgstr "opt_ui: pengoptimuman selesai, fitness terbaik: %.6g\n"
+
+#: src/opt_ui_session.c:393
 msgid "Starting..."
 msgstr "Sedang bermula..."
 
-#: src/opt_ui_session.c:302
+#: src/opt_ui_session.c:403
 #, c-format
 msgid ""
 "Optimization failed to start.\n"
@@ -6705,7 +6694,7 @@ msgstr ""
 "Pengoptimuman gagal dimulakan.\n"
 "Semak terminal untuk mendapatkan butiran."
 
-#: src/opt_ui_session.c:349
+#: src/opt_ui_session.c:450
 #, c-format
 msgid ""
 "Pass %d/%d  Iter %d  Evals %d  Fitness %.6g  Best %.6g  Stagnant %d  Cache "
@@ -7032,16 +7021,7 @@ msgstr "var '%s' saiz round_result tidak sepadan\n"
 msgid "var '%s' round_result has element <= 0\n"
 msgstr "var '%s' round_result mempunyai elemen <= 0\n"
 
-#: src/radiation.c:1095
-#, c-format
-msgid ""
-"Average gain %.4f exceeds expected %.4f; check RP theta/phi ranges or model "
-"geometry\n"
-msgstr ""
-"Gandaan purata %.4f melebihi jangkaan %.4f; semak julat RP theta/phi atau "
-"geometri model\n"
-
-#: src/radiation.c:1099
+#: src/radiation.c:1122
 #, c-format
 msgid ""
 "Average gain: %.4f (%.2f dBi), efficiency: %.1f%%, solid angle: %.4f * pi "
@@ -7092,12 +7072,12 @@ msgstr ""
 "bacaan gandaan diskalakan kepada %s, dipulihkan daripada sesi sebelumnya; "
 "pilih Jumlah Gandaan untuk membaca jumlah gandaan\n"
 
-#: src/rc_config.c:1558
+#: src/rc_config.c:1561
 #, c-format
 msgid "stat failed for %s: %s\n"
 msgstr "stat gagal untuk %s: %s\n"
 
-#: src/rc_config.c:1564
+#: src/rc_config.c:1567
 #, c-format
 msgid ""
 "Fixed %s directory permissions from 0%o to 0%o from bug introduced in "
@@ -7106,55 +7086,55 @@ msgstr ""
 "Membetulkan kebenaran direktori %s daripada 0%o kepada 0%o daripada pepijat "
 "yang diperkenalkan dalam 4e62893b.\n"
 
-#: src/rc_config.c:1597
+#: src/rc_config.c:1600
 #, c-format
 msgid "%s:%d: Line not parsed: %s\n"
 msgstr "%s:%d: Baris tidak dihurai: %s\n"
 
-#: src/rc_config.c:1603
+#: src/rc_config.c:1606
 #, c-format
 msgid "%s:%d: Early end of file for %s: %s \n"
 msgstr "%s:%d: Penghujung fail awal untuk %s: %s \n"
 
-#: src/rc_config.c:1628
+#: src/rc_config.c:1631
 #, c-format
 msgid "%s:%d: parse error (%s): %s \n"
 msgstr "%s:%d: ralat huraian (%s): %s \n"
 
-#: src/rc_config.c:1642
+#: src/rc_config.c:1645
 #, c-format
 msgid "Invalid sky model index %d in config, resetting to default\n"
 msgstr ""
 "Indeks model langit %d tidak sah dalam konfigurasi, menetapkan semula kepada "
 "lalai\n"
 
-#: src/rc_config.c:1648
+#: src/rc_config.c:1651
 #, c-format
 msgid "Invalid earth model index %d in config, resetting to default\n"
 msgstr ""
 "Indeks model bumi %d tidak sah dalam konfigurasi, menetapkan semula kepada "
 "lalai\n"
 
-#: src/rc_config.c:1654
+#: src/rc_config.c:1657
 #, c-format
 msgid "Invalid interp method %d in config, resetting to default\n"
 msgstr ""
 "Kaedah interp %d tidak sah dalam konfigurasi, menetapkan semula kepada "
 "lalai\n"
 
-#: src/rc_config.c:1662
+#: src/rc_config.c:1665
 #, c-format
 msgid "Invalid flow visualization mode %d in config, resetting to default\n"
 msgstr ""
 "Mod visualisasi aliran tidak sah %d dalam konfigurasi, menetapkan semula "
 "kepada lalai\n"
 
-#: src/rc_config.c:1827
+#: src/rc_config.c:1830
 #, c-format
 msgid "batch mode: skipping configuration save\n"
 msgstr "mod kelompok: melangkau penyimpanan konfigurasi\n"
 
-#: src/rc_config.c:1849
+#: src/rc_config.c:1852
 #, c-format
 msgid "cannot open xnec2c's config file %s: %s\n"
 msgstr "tidak dapat membuka fail konfigurasi xnec2c %s: %s\n"
@@ -7197,21 +7177,7 @@ msgstr "Model tanah"
 msgid "Interpolation"
 msgstr "Interpolasi"
 
-#: src/rdpattern_ui.c:42
-msgid ""
-"Animation requires near field data.\n"
-"\n"
-"E-field animation: Add NE card to NEC file\n"
-"H-field animation: Add NH card to NEC file\n"
-"Poynting vector: Add both NE and NH cards"
-msgstr ""
-"Animasi memerlukan data medan dekat.\n"
-"\n"
-"Animasi medan-E: Tambah kad NE ke fail NEC\n"
-"Animasi medan-H: Tambah kad NH ke fail NEC\n"
-"Vektor Poynting: Tambah kedua-dua kad NE dan NH"
-
-#: src/rdpattern_ui.c:62
+#: src/rdpattern_ui.c:52
 msgid ""
 "Choose the static near-field vector presentation.\n"
 "Close the animation window to enable this setting."
@@ -7219,7 +7185,7 @@ msgstr ""
 "Pilih persembahan vektor medan dekat statik.\n"
 "Tutup tetingkap animasi untuk mendayakan tetapan ini."
 
-#: src/rdpattern_ui.c:64
+#: src/rdpattern_ui.c:54
 msgid ""
 "Choose the static near-field vector presentation.\n"
 "Applies while the animation window is closed."
@@ -7227,22 +7193,22 @@ msgstr ""
 "Pilih persembahan vektor medan dekat statik.\n"
 "Terpakai semasa tetingkap animasi ditutup."
 
-#: src/rdpattern_ui.c:132
+#: src/rdpattern_ui.c:122
 #, c-format
 msgid "gain_style %d out of range [0..%d], defaulting to GS_LINP\n"
 msgstr "gain_style %d di luar julat [0..%d], lalai kepada GS_LINP\n"
 
-#: src/rdpattern_ui.c:547
+#: src/rdpattern_ui.c:507
 msgid "Gain in the direction of the viewer, for the current view angles."
 msgstr "Gandaan pada arah pemapar, untuk sudut pandangan semasa."
 
-#: src/rdpattern_ui.c:549
+#: src/rdpattern_ui.c:509
 msgid ""
 "Brightness temperature in the direction of the viewer, for the current view "
 "angles."
 msgstr "Suhu kecerahan pada arah pemapar, untuk sudut pandangan semasa."
 
-#: src/rdpattern_ui.c:569 src/rdpattern_ui.c:575
+#: src/rdpattern_ui.c:529 src/rdpattern_ui.c:535
 msgid ""
 "Observation elevation angle. Shifts sky/earth boundary for antenna "
 "temperature evaluation. 0° = horizon."
@@ -7250,7 +7216,7 @@ msgstr ""
 "Sudut ketinggian pemerhatian. Mengalihkan sempadan langit/bumi untuk "
 "penilaian suhu antena. 0° = ufuk."
 
-#: src/rdpattern_ui.c:572 src/rdpattern_ui.c:578
+#: src/rdpattern_ui.c:532 src/rdpattern_ui.c:538
 msgid ""
 "Observation elevation for antenna temperature.\n"
 "Select Gain Style → Noise Temperature to enable."
@@ -7258,7 +7224,7 @@ msgstr ""
 "Ketinggian pemerhatian untuk suhu antena.\n"
 "Pilih Gaya Gandaan → Suhu Hingar untuk mengaktifkan."
 
-#: src/rdpattern_ui.c:581
+#: src/rdpattern_ui.c:541
 msgid ""
 "Independent sky, earth, and interpolation selectors for noise temperature "
 "models."
@@ -7266,7 +7232,7 @@ msgstr ""
 "Pemilih langit, bumi, dan interpolasi yang berasingan untuk model suhu "
 "hingar."
 
-#: src/rdpattern_ui.c:583
+#: src/rdpattern_ui.c:543
 msgid ""
 "Sky and earth noise temperature models.\n"
 "Select Gain Style → Noise Temperature to enable."
@@ -7274,83 +7240,83 @@ msgstr ""
 "Model suhu hingar langit dan bumi.\n"
 "Pilih Gaya Gandaan → Suhu Hingar untuk mengaktifkan."
 
-#: src/rdpattern_ui.c:725
+#: src/rdpattern_ui.c:686
 msgid "Shift+Scroll to Scale Structure"
 msgstr "Shift+Scroll untuk skalakan struktur"
 
-#: src/rdpattern_ui.c:866
+#: src/rdpattern_ui.c:827
 msgid "Total Gain"
 msgstr "Jumlah Gandaan"
 
-#: src/rdpattern_ui.c:867
+#: src/rdpattern_ui.c:828
 msgid "Horizontal Polarization"
 msgstr "Polarisasi Mengufuk"
 
-#: src/rdpattern_ui.c:868
+#: src/rdpattern_ui.c:829
 msgid "Vertical Polarization"
 msgstr "Polarisasi Menegak"
 
-#: src/rdpattern_ui.c:869
+#: src/rdpattern_ui.c:830
 msgid "RH Circular Polarization"
 msgstr "Polarisasi Bulatan RH"
 
-#: src/rdpattern_ui.c:870
+#: src/rdpattern_ui.c:831
 msgid "LH Circular Polarization"
 msgstr "Polarisasi Bulatan LH"
 
-#: src/rdpattern_ui.c:921
+#: src/rdpattern_ui.c:882
 msgid "Linear Power"
 msgstr "Kuasa Linear"
 
-#: src/rdpattern_ui.c:922
+#: src/rdpattern_ui.c:883
 msgid "Linear Voltage"
 msgstr "Voltan Linear"
 
-#: src/rdpattern_ui.c:923
+#: src/rdpattern_ui.c:884
 msgid "ARRL Scale"
 msgstr "Skala ARRL"
 
-#: src/rdpattern_ui.c:924
+#: src/rdpattern_ui.c:885
 msgid "Logarithmic Scale"
 msgstr "Skala Logaritma"
 
-#: src/rdpattern_ui.c:925
+#: src/rdpattern_ui.c:886
 msgid "Noise Temperature"
 msgstr "Suhu Hingar"
 
-#: src/rdpattern_ui.c:926
+#: src/rdpattern_ui.c:887
 msgid "Noise Temp (log scale)"
 msgstr "Suhu Hingar (skala log)"
 
-#: src/rdpattern_ui.c:944
+#: src/rdpattern_ui.c:905
 msgid "Radiation Pattern: - "
 msgstr "Corak Sinaran: - "
 
-#: src/rdpattern_ui.c:956
+#: src/rdpattern_ui.c:917
 msgid " - Sky:"
 msgstr " - Langit:"
 
-#: src/rdpattern_ui.c:958
+#: src/rdpattern_ui.c:919
 msgid " - Earth:"
 msgstr " - Tanah:"
 
-#: src/rdpattern_ui.c:968
+#: src/rdpattern_ui.c:929
 msgid "Near Fields:"
 msgstr "Medan Dekat:"
 
-#: src/rdpattern_ui.c:970
+#: src/rdpattern_ui.c:931
 msgid " - E Field"
 msgstr " - Medan E"
 
-#: src/rdpattern_ui.c:972
+#: src/rdpattern_ui.c:933
 msgid " - H Field"
 msgstr " - Medan H"
 
-#: src/rdpattern_ui.c:974
+#: src/rdpattern_ui.c:935
 msgid " - Poynting Vector"
 msgstr " - Vektor Poynting"
 
-#: src/rdpattern_ui.c:985
+#: src/rdpattern_ui.c:946
 msgid "Frequency Data Plots - "
 msgstr "Plot Data Frekuensi - "
 
@@ -7455,7 +7421,7 @@ msgstr "Umum"
 msgid "Color"
 msgstr "Warna"
 
-#: src/settings/render_settings_common.c:142 src/sy_overrides.c:1140
+#: src/settings/render_settings_common.c:142 src/sy_overrides.c:1146
 #, c-format
 msgid "failed to load glade: %s\n"
 msgstr "gagal memuatkan glade: %s\n"
@@ -7504,16 +7470,6 @@ msgstr "permintaan penamatan diterima, keluar\n"
 #, c-format
 msgid "default exit with signal: %d\n"
 msgstr "keluar lalai dengan isyarat: %d\n"
-
-#: src/somnec.c:302
-#, c-format
-msgid "Hankel not valid for z = 0"
-msgstr "Hankel tidak sah untuk z = 0"
-
-#: src/somnec.c:807
-#, c-format
-msgid "No convergence"
-msgstr "Tiada penumpuan"
 
 #: src/sy_expr.c:137
 msgid "(further errors suppressed)\n"
@@ -7583,54 +7539,61 @@ msgstr "baris cacat (tiada titik bertindih): %s"
 msgid "Loaded %d symbol overrides from %s\n"
 msgstr "%d pengatasan simbol dimuatkan daripada %s\n"
 
-#: src/sy_expr.c:1471
+#: src/sy_expr.c:1510
 #, c-format
 msgid "cannot open %s for writing: %s\n"
 msgstr "tidak dapat membuka %s untuk menulis: %s\n"
 
-#: src/sy_expr.c:1493
+#: src/sy_expr.c:1532
 #, c-format
 msgid "Saved %d symbol overrides to %s\n"
 msgstr "%d pengatasan simbol disimpan ke %s\n"
 
-#: src/sy_overrides.c:819
+#: src/sy_overrides.c:825
 msgid "Symbol"
 msgstr "Simbol"
 
-#: src/sy_overrides.c:819
+#: src/sy_overrides.c:825
 msgid "Override"
 msgstr "Atasi"
 
-#: src/sy_overrides.c:819
+#: src/sy_overrides.c:825
 msgid "Opt"
 msgstr "Optimumkan"
 
-#: src/sy_overrides.c:819
+#: src/sy_overrides.c:825
 msgid "Min"
 msgstr "Minimum"
 
-#: src/sy_overrides.c:819
+#: src/sy_overrides.c:825
 msgid "Max"
 msgstr "Maksimum"
 
-#: src/sy_overrides.c:819
+#: src/sy_overrides.c:825
 msgid "Expression"
 msgstr "Ungkapan"
 
-#: src/sy_overrides.c:1154
+#: src/sy_overrides.c:1160
 #, c-format
 msgid "failed to get widgets from glade\n"
 msgstr "gagal mendapatkan widget daripada glade\n"
 
-#: src/sy_overrides.c:1272
+#: src/sy_overrides.c:1376
+#, c-format
+msgid "Symbol Overrides lists no symbol %s, so no override box takes focus\n"
+msgstr ""
+"Pengatasan Simbol tidak menyenaraikan simbol %s, maka tiada kotak pengatasan "
+"menerima fokus\n"
+
+#: src/sy_overrides.c:1426
 msgid "Input Symbols"
 msgstr "Simbol input"
 
-#: src/sy_overrides.c:1289
+#: src/sy_overrides.c:1443
 msgid "Calculated Symbols"
 msgstr "Simbol terhitung"
 
-#: src/sy_overrides.c:1534
+#: src/sy_overrides.c:1691
 msgid ""
 "Controls whether this parameter overrides the NEC model value.\n"
 "Uncheck Opt to control independently."
@@ -7673,47 +7636,39 @@ msgstr "tema '%s' tidak dijumpai, menggunakan legasi\n"
 msgid "width '%s' invalid, keeping current value\n"
 msgstr "lebar '%s' tidak sah, mengekalkan nilai semasa\n"
 
-#: src/utils.c:300 src/utils.c:305
-#, c-format
-msgid ""
-"\n"
-"=== Notice: %s ===\n"
-"%s\n"
-"\n"
-msgstr ""
-"\n"
-"=== Notis: %s ===\n"
-"%s\n"
-"\n"
-
-#: src/utils.c:452 src/utils.c:454
+#: src/utils.c:638 src/utils.c:640
 #, c-format
 msgid "Stop during freq loop, deadlock prevented: %s\n"
 msgstr "Berhenti semasa gelung frekuensi, kebuntuan dicegah: %s\n"
 
-#: src/utils.c:744
+#: src/utils.c:943
 #, c-format
 msgid "applying an OpenMP budget of %d threads\n"
 msgstr "menggunakan belanjawan OpenMP sebanyak %d benang\n"
 
-#: src/utils.c:759
+#: src/utils.c:958
 #, c-format
 msgid "%s[%d]: %f seconds\n"
 msgstr "%s[%d]: %f saat\n"
 
-#: src/utils.c:1224
+#: src/utils.c:983
+#, c-format
+msgid "xnec2c[%d]: %s: Failed to open file: %s\n"
+msgstr "xnec2c[%d]: %s: Gagal membuka fail: %s\n"
+
+#: src/utils.c:1423
 #, c-format
 msgid "  Backtrace:\n"
 msgstr "  Jejak balik:\n"
 
 # xnec2c-exempt: symbol
-#: src/utils.c:1226
+#: src/utils.c:1425
 #, c-format
 msgid "    %d. %s\n"
 msgstr ""
 
 # xnec2c-exempt: symbol
-#: src/utils.c:1253
+#: src/utils.c:1452
 #, c-format
 msgid "%s:\n"
 msgstr ""
@@ -7753,45 +7708,26 @@ msgstr ""
 "pengesahan: menetapkan semula pemapar struktur kepada orientasi lalai untuk "
 "kebolehulangan\n"
 
-#: src/validation_dump.c:621 src/validation_dump.c:627
+#: src/validation_dump.c:621
 msgid "Validation Tree"
 msgstr "Pepohon Pengesahan"
 
 #: src/validation_dump.c:621
 #, c-format
-msgid "Cannot save: frequency loop not done"
-msgstr "Tidak dapat menyimpan: gelung frekuensi belum selesai"
-
-#: src/validation_dump.c:627
-#, c-format
 msgid "Cannot create output directory"
 msgstr "Tidak dapat mencipta direktori output"
 
-#: src/validation_dump.c:659
+#: src/validation_dump.c:653
 #, c-format
 msgid "validation tree written to: %s\n"
 msgstr "pepohon pengesahan ditulis ke: %s\n"
 
-#: src/xnec2c.c:319
-#, c-format
-msgid ""
-"complex dielectric constant from file: %12.5E%+12.5Ej, requested: %12.5E"
-"%+12.5Ej\n"
-msgstr ""
-"pemalar dielektrik kompleks daripada fail: %12.5E%+12.5Ej, diminta: %12.5E"
-"%+12.5Ej\n"
-
-#: src/xnec2c.c:322
-#, c-format
-msgid "Ground_Parameters():Error in ground parameters"
-msgstr "Ground_Parameters(): Ralat dalam parameter bumi"
-
-#: src/xnec2c.c:793
+#: src/xnec2c.c:810
 #, c-format
 msgid "%.6f MHz: %f seconds. (%s)\n"
 msgstr "%.6f MHz: %f saat. (%s)\n"
 
-#: src/xnec2c.c:1124
+#: src/xnec2c.c:1175
 #, c-format
 msgid ""
 "step %d raced: dispatched %.6f MHz, current %.6f MHz; will recalculate\n"
@@ -7799,105 +7735,105 @@ msgstr ""
 "langkah %d berlumba: %.6f MHz dihantar, %.6f MHz semasa; akan mengira "
 "semula\n"
 
-#: src/xnec2c.c:1283
+#: src/xnec2c.c:1412
 #, c-format
 msgid "child %d has invalid pipe fd during forked collect\n"
 msgstr "anak %d mempunyai fd paip tidak sah semasa kutipan forked\n"
 
-#: src/xnec2c.c:1331
+#: src/xnec2c.c:1460
 #, c-format
 msgid "Failed to read data from forked child\n"
 msgstr "Gagal membaca data daripada anak yang di-fork\n"
 
-#: src/xnec2c.c:1600
+#: src/xnec2c.c:1729
 #, c-format
 msgid "nearest step %g MHz differs from requested %g MHz\n"
 msgstr "langkah terdekat %g MHz berbeza daripada %g MHz yang diminta\n"
 
-#: src/xnec2c.c:1604
+#: src/xnec2c.c:1733
 #, c-format
 msgid "post-sweep frequency set to %.4f MHz (VSWR %.2f)\n"
 msgstr "frekuensi selepas sapuan ditetapkan kepada %.4f MHz (VSWR %.2f)\n"
 
-#: src/xnec2c.c:1642
+#: src/xnec2c.c:1774
 #, c-format
 msgid "Frequency loop elapsed time: %f seconds. (%s)\n"
 msgstr "Masa berlalu gelung frekuensi: %f saat. (%s)\n"
 
-#: src/xnec2c.c:1687
+#: src/xnec2c.c:1823
 #, c-format
 msgid "batch canvas %d drew no frame at %dx%d\n"
 msgstr "kanvas kelompok %d tidak melukis bingkai pada %dx%d\n"
 
-#: src/xnec2c.c:1816
+#: src/xnec2c.c:1952
 #, c-format
 msgid "radiation pattern PNG capture: no computed step for %s\n"
 msgstr "tangkapan PNG corak sinaran: tiada langkah dikira untuk %s\n"
 
-#: src/xnec2c.c:1887
+#: src/xnec2c.c:2023
 #, c-format
 msgid "radiation pattern PNG capture failed for %s\n"
 msgstr "tangkapan PNG corak sinaran gagal untuk %s\n"
 
-#: src/xnec2c.c:1893
+#: src/xnec2c.c:2029
 #, c-format
 msgid "radiation pattern PNG save failed for %s: %s\n"
 msgstr "penyimpanan PNG corak sinaran gagal untuk %s: %s\n"
 
-#: src/xnec2c.c:1898
+#: src/xnec2c.c:2034
 #, c-format
 msgid "wrote radiation pattern PNG: %s\n"
 msgstr "PNG corak sinaran ditulis: %s\n"
 
-#: src/xnec2c.c:1935
+#: src/xnec2c.c:2071
 #, c-format
 msgid "multiple radiation pattern PNG formats require a .png filename: %s\n"
 msgstr "pelbagai format PNG corak sinaran memerlukan nama fail .png: %s\n"
 
-#: src/xnec2c.c:1992
+#: src/xnec2c.c:2128
 #, c-format
 msgid "--%s capture failed for %s\n"
 msgstr "--%s penangkapan gagal untuk %s\n"
 
-#: src/xnec2c.c:1996
+#: src/xnec2c.c:2132
 #, c-format
 msgid "--%s save failed for %s: %s\n"
 msgstr "--%s penyimpanan gagal untuk %s: %s\n"
 
-#: src/xnec2c.c:2001
+#: src/xnec2c.c:2137
 #, c-format
 msgid "--%s wrote %s\n"
 msgstr "--%s menulis %s\n"
 
-#: src/xnec2c.c:2042
+#: src/xnec2c.c:2178
 #, c-format
 msgid "--write-rdpat-png requires --batch\n"
 msgstr "--write-rdpat-png memerlukan --batch\n"
 
-#: src/xnec2c.c:2051
+#: src/xnec2c.c:2187
 #, c-format
 msgid "--%s requires --batch\n"
 msgstr "--%s memerlukan --batch\n"
 
-#: src/xnec2c.c:2131
+#: src/xnec2c.c:2268
 #, c-format
 msgid "sweep runs %d workers of %d threads each\n"
 msgstr "sapuan menjalankan %d pekerja dengan %d benang setiap satu\n"
 
-#: src/xnec2c.c:2425
+#: src/xnec2c.c:2585
 #, c-format
 msgid "failed to start Frequency_Loop_Thread\n"
 msgstr "gagal memulakan Frequency_Loop_Thread\n"
 
-#: src/xnec2c.c:2605
+#: src/xnec2c.c:2780
 msgid "Frequency Sweep"
 msgstr "Imbasan Frekuensi"
 
-#: src/xnec2c.c:2606
+#: src/xnec2c.c:2781
 msgid "Recalculate the frequency sweep?"
 msgstr "Kira semula imbasan frekuensi?"
 
-#: src/xnec2c.c:2607
+#: src/xnec2c.c:2782
 #, c-format
 msgid ""
 "The sweep is calculated in full.  Running it again discards every calculated "

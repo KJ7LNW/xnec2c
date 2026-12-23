@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xnec2c 4.4.18\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 10:57-0800\n"
+"POT-Creation-Date: 2026-12-22 19:40-0800\n"
 "PO-Revision-Date: 2025-12-28 20:37-0800\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -59,16 +59,16 @@ msgstr "Bal kéz"
 msgid "Animated"
 msgstr "Animált"
 
-#: resources/animate.glade:114 resources/xnec2c.glade:11114
+#: resources/animate.glade:114 resources/xnec2c.glade:11119
 msgid "_Reference Phase"
 msgstr "_Referenciafázis"
 
-#: resources/animate.glade:125 resources/xnec2c.glade:11125
+#: resources/animate.glade:125 resources/xnec2c.glade:11130
 msgid "_LIC Texture"
 msgstr "_LIC textúra"
 
-#: resources/animate.glade:136 resources/xnec2c.glade:11136
-#: resources/xnec2c.glade:12395
+#: resources/animate.glade:136 resources/xnec2c.glade:11141
+#: resources/xnec2c.glade:12400
 msgid "_Wireframe"
 msgstr "_Drótváz"
 
@@ -77,16 +77,15 @@ msgstr "_Drótváz"
 msgid "Static"
 msgstr "Statikus"
 
-#: resources/animate.glade:161 resources/xnec2c.glade:11161
+#: resources/animate.glade:161 resources/xnec2c.glade:11166
 msgid "Polarization _Axis"
 msgstr "Polarizáció _tengelye"
 
-#: resources/animate.glade:172 resources/xnec2c.glade:11172
+#: resources/animate.glade:172 resources/xnec2c.glade:11177
 msgid "Peak _Magnitude"
 msgstr "Csúcs _amplitúdó"
 
-#: resources/animate.glade:185 src/rdpattern_ui.c:404 src/rdpattern_ui.c:412
-#: src/rdpattern_ui.c:419
+#: resources/animate.glade:185
 msgid "Near Field Animation"
 msgstr "Közeltér animáció"
 
@@ -146,7 +145,7 @@ msgid "Show the bare structure geometry with no quantity coloring."
 msgstr ""
 "A puszta szerkezeti geometria megjelenítése mennyiségi színezés nélkül."
 
-#: resources/animate.glade:498 resources/xnec2c.glade:11279
+#: resources/animate.glade:498 resources/xnec2c.glade:11284
 msgid "Currents"
 msgstr "Áramok"
 
@@ -154,7 +153,7 @@ msgstr "Áramok"
 msgid "Animate current magnitude and direction along the wires."
 msgstr "Az áram nagyságának és irányának animálása a huzalokon."
 
-#: resources/animate.glade:515 resources/xnec2c.glade:11294
+#: resources/animate.glade:515 resources/xnec2c.glade:11299
 msgid "Charges"
 msgstr "Töltések"
 
@@ -544,8 +543,8 @@ msgstr ""
 "alatti részletek az alsó színre korlátozódnak."
 
 # xnec2c-exempt: notation
-#: resources/settings/color_settings.glade:285 resources/xnec2c.glade:11819
-#: resources/xnec2c.glade:13176
+#: resources/settings/color_settings.glade:285 resources/xnec2c.glade:11824
+#: resources/xnec2c.glade:13181
 msgid "dB"
 msgstr ""
 
@@ -846,7 +845,7 @@ msgid "Radiation Pattern"
 msgstr "Sugárzási diagram"
 
 #: resources/settings/opengl_settings.glade:289
-#: resources/settings/opengl_settings.glade:363 resources/xnec2c.glade:7379
+#: resources/settings/opengl_settings.glade:363 resources/xnec2c.glade:7381
 msgid "Surface"
 msgstr "Felület"
 
@@ -924,8 +923,8 @@ msgstr "_Bezárás"
 msgid "Symbol Overrides"
 msgstr "Szimbólum-felülbírálások"
 
-#: resources/sy_overrides.glade:82 src/opt_ui_session.c:137
-#: src/opt_ui_session.c:170 src/opt_ui_session.c:200 src/opt_ui_session.c:301
+#: resources/sy_overrides.glade:82 src/opt_ui_session.c:299
+#: src/opt_ui_session.c:402
 msgid "Optimization"
 msgstr "Optimalizálás"
 
@@ -1023,11 +1022,11 @@ msgstr ""
 "Változások automatikus alkalmazása és a modell újratöltése 300 ms "
 "késleltetés után"
 
-#: resources/sy_overrides.glade:714 src/geom_edit.c:3496
+#: resources/sy_overrides.glade:714 src/geom_edit.c:3457
 msgid "_Apply"
 msgstr "_Alkalmaz"
 
-#: resources/sy_overrides.glade:729 src/geom_edit.c:3495
+#: resources/sy_overrides.glade:729 src/geom_edit.c:3456
 msgid "_Cancel"
 msgstr "_Mégse"
 
@@ -1080,21 +1079,21 @@ msgid "Arc Element (GA card)"
 msgstr "Ív elem (GA kártya)"
 
 #: resources/xnec2c.glade:134 resources/xnec2c.glade:1131
-#: resources/xnec2c.glade:3558 resources/xnec2c.glade:14893 src/cmnd_edit.c:579
+#: resources/xnec2c.glade:3558 resources/xnec2c.glade:14898 src/cmnd_edit.c:624
 msgid "Tag Number"
 msgstr "Címkeszám"
 
-#: resources/xnec2c.glade:147 resources/xnec2c.glade:14988
+#: resources/xnec2c.glade:147 resources/xnec2c.glade:14993
 msgid "No. Segments"
 msgstr "Szegmensek száma"
 
 #: resources/xnec2c.glade:160 resources/xnec2c.glade:3584
-#: resources/xnec2c.glade:15084
+#: resources/xnec2c.glade:15089
 msgid "Segs % lambda"
 msgstr "Szegmensek % lambda"
 
 #: resources/xnec2c.glade:173 resources/xnec2c.glade:3597
-#: resources/xnec2c.glade:15180
+#: resources/xnec2c.glade:15185
 msgid "Wire Diameter"
 msgstr "Huzalátmérő"
 
@@ -1111,7 +1110,7 @@ msgid "End 2 Angle"
 msgstr "2. végpontszög"
 
 #: resources/xnec2c.glade:300 resources/xnec2c.glade:3794
-#: resources/xnec2c.glade:15245 src/cmnd_edit.c:2393
+#: resources/xnec2c.glade:15250 src/cmnd_edit.c:2435
 msgid "Conductivity S/m"
 msgstr "Vezetőképesség S/m"
 
@@ -1125,11 +1124,11 @@ msgstr "Huzalív-adatok"
 #: resources/xnec2c.glade:2642 resources/xnec2c.glade:3328
 #: resources/xnec2c.glade:4128 resources/xnec2c.glade:4327
 #: resources/xnec2c.glade:4488 resources/xnec2c.glade:5020
-#: resources/xnec2c.glade:5656 resources/xnec2c.glade:7133
-#: resources/xnec2c.glade:8040 resources/xnec2c.glade:9046
-#: resources/xnec2c.glade:9326 resources/xnec2c.glade:13586
-#: resources/xnec2c.glade:14099 resources/xnec2c.glade:14698
-#: resources/xnec2c.glade:15534 resources/xnec2c.glade:15734
+#: resources/xnec2c.glade:5656 resources/xnec2c.glade:7135
+#: resources/xnec2c.glade:8042 resources/xnec2c.glade:9048
+#: resources/xnec2c.glade:9328 resources/xnec2c.glade:13591
+#: resources/xnec2c.glade:14104 resources/xnec2c.glade:14703
+#: resources/xnec2c.glade:15539 resources/xnec2c.glade:15739
 msgid "Delete Card"
 msgstr "Kártya törlése"
 
@@ -1137,7 +1136,7 @@ msgstr "Kártya törlése"
 msgid "Cylindrical Structure (GR card)"
 msgstr "Hengeres struktúra (GR kártya)"
 
-#: resources/xnec2c.glade:568 resources/xnec2c.glade:9226
+#: resources/xnec2c.glade:568 resources/xnec2c.glade:9228
 msgid "Tag Number Increment"
 msgstr "Címkeszám-növekmény"
 
@@ -1201,7 +1200,7 @@ msgstr "Forrásszegmens impedanciája"
 msgid "Print Control"
 msgstr "Nyomtatásvezérlés"
 
-#: resources/xnec2c.glade:1144 src/cmnd_edit.c:580
+#: resources/xnec2c.glade:1144 src/cmnd_edit.c:625
 msgid "Segment Number"
 msgstr "Szegmensszám"
 
@@ -1431,8 +1430,8 @@ msgid "5.00"
 msgstr ""
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:3672 resources/xnec2c.glade:11852
-#: resources/xnec2c.glade:13052
+#: resources/xnec2c.glade:3672 resources/xnec2c.glade:11857
+#: resources/xnec2c.glade:13057
 msgid "1"
 msgstr ""
 
@@ -1490,7 +1489,7 @@ msgstr "Sugár Y-ban (B2)"
 msgid "GH Card"
 msgstr "GH kártya"
 
-#: resources/xnec2c.glade:4201 resources/xnec2c.glade:15608
+#: resources/xnec2c.glade:4201 resources/xnec2c.glade:15613
 msgid "Interaction Approx Range (KH Card)"
 msgstr "Kölcsönhatás közelítési tartomány (KH kártya)"
 
@@ -1608,8 +1607,8 @@ msgid "NX"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:5336 resources/xnec2c.glade:11309
-#: resources/xnec2c.glade:12587
+#: resources/xnec2c.glade:5336 resources/xnec2c.glade:11314
+#: resources/xnec2c.glade:12592
 msgid "X"
 msgstr ""
 
@@ -1624,8 +1623,8 @@ msgid "NY"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:5431 resources/xnec2c.glade:11324
-#: resources/xnec2c.glade:12602
+#: resources/xnec2c.glade:5431 resources/xnec2c.glade:11329
+#: resources/xnec2c.glade:12607
 msgid "Y"
 msgstr ""
 
@@ -1640,8 +1639,8 @@ msgid "NZ"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:5526 resources/xnec2c.glade:11339
-#: resources/xnec2c.glade:12617
+#: resources/xnec2c.glade:5526 resources/xnec2c.glade:11344
+#: resources/xnec2c.glade:12622
 msgid "Z"
 msgstr ""
 
@@ -1676,7 +1675,7 @@ msgstr ""
 msgid "File Save"
 msgstr "Fájl mentése"
 
-#: resources/xnec2c.glade:5968 src/nec2_model.c:297
+#: resources/xnec2c.glade:5968 src/nec2_model.c:321
 msgid "Comments"
 msgstr "Megjegyzések"
 
@@ -1713,7 +1712,7 @@ msgstr "Tükrözés"
 msgid "Scale"
 msgstr "Méretezés"
 
-#: resources/xnec2c.glade:6107 resources/xnec2c.glade:6392
+#: resources/xnec2c.glade:6107 resources/xnec2c.glade:6393
 msgid "Add Var (SY)"
 msgstr "Változó hozzáadása (SY)"
 
@@ -1721,76 +1720,76 @@ msgstr "Változó hozzáadása (SY)"
 msgid "Edit Geometry Data"
 msgstr "Geometriai adatok szerkesztése"
 
-#: resources/xnec2c.glade:6182
+#: resources/xnec2c.glade:6183
 msgid "Geometry"
 msgstr "Geometria"
 
-#: resources/xnec2c.glade:6209
+#: resources/xnec2c.glade:6210
 msgid "Excitation"
 msgstr "Gerjesztés"
 
-#: resources/xnec2c.glade:6223
+#: resources/xnec2c.glade:6224
 msgid "Radiation"
 msgstr "Sugárzás"
 
-#: resources/xnec2c.glade:6237
+#: resources/xnec2c.glade:6238
 msgid "Frequency"
 msgstr "Frekvencia"
 
-#: resources/xnec2c.glade:6251
+#: resources/xnec2c.glade:6252
 msgid "Near Fields"
 msgstr "Közeli mezők"
 
-#: resources/xnec2c.glade:6265
+#: resources/xnec2c.glade:6266
 msgid "Ground (GN)"
 msgstr "Föld (GN)"
 
-#: resources/xnec2c.glade:6279
+#: resources/xnec2c.glade:6280
 msgid "Ground (GD)"
 msgstr "Föld (GD)"
 
-#: resources/xnec2c.glade:6293
+#: resources/xnec2c.glade:6294
 msgid "Loading"
 msgstr "Terhelés"
 
-#: resources/xnec2c.glade:6307
+#: resources/xnec2c.glade:6308
 msgid "Kernel"
 msgstr "Magfüggvény"
 
-#: resources/xnec2c.glade:6321
+#: resources/xnec2c.glade:6322
 msgid "Network"
 msgstr "Hálózat"
 
-#: resources/xnec2c.glade:6335
+#: resources/xnec2c.glade:6336
 msgid "Interaction"
 msgstr "Kölcsönhatás"
 
-#: resources/xnec2c.glade:6349
+#: resources/xnec2c.glade:6350
 msgid "Transm. Line"
 msgstr "Tápvonal"
 
-#: resources/xnec2c.glade:6364
+#: resources/xnec2c.glade:6365
 msgid "Execute"
 msgstr "Végrehajtás"
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:6378
+#: resources/xnec2c.glade:6379
 msgid "Z₀"
 msgstr ""
 
-#: resources/xnec2c.glade:6412
+#: resources/xnec2c.glade:6413
 msgid "Edit Control Commands"
 msgstr "Vezérlőparancsok szerkesztése"
 
-#: resources/xnec2c.glade:6467
+#: resources/xnec2c.glade:6469
 msgid "Commands"
 msgstr "Parancsok"
 
-#: resources/xnec2c.glade:6514
+#: resources/xnec2c.glade:6516
 msgid "Unsaved Data"
 msgstr "Nem mentett adatok"
 
-#: resources/xnec2c.glade:6590
+#: resources/xnec2c.glade:6592
 msgid ""
 "Unsaved data in NEC2 Editor.\n"
 "Save NEC2 Editor data first?\n"
@@ -1798,384 +1797,384 @@ msgstr ""
 "Nem mentett adatok a NEC2 szerkesztőben.\n"
 "Először menti a NEC2 szerkesztő adatait?\n"
 
-#: resources/xnec2c.glade:6689
+#: resources/xnec2c.glade:6691
 msgid "Network Command (NT Card)"
 msgstr "Hálózat parancs (NT kártya)"
 
-#: resources/xnec2c.glade:6718
+#: resources/xnec2c.glade:6720
 msgid "Tag Number, Port 1  "
 msgstr "Címkeszám, 1. port  "
 
-#: resources/xnec2c.glade:6749
+#: resources/xnec2c.glade:6751
 msgid "Tag Number, Port 2  "
 msgstr "Címkeszám, 2. port  "
 
-#: resources/xnec2c.glade:6780
+#: resources/xnec2c.glade:6782
 msgid "Segment Num, Port 1"
 msgstr "Szegmensszám, 1. port"
 
-#: resources/xnec2c.glade:6811
+#: resources/xnec2c.glade:6813
 msgid "Segment Num, Port 2"
 msgstr "Szegmensszám, 2. port"
 
-#: resources/xnec2c.glade:6846 resources/xnec2c.glade:14394
+#: resources/xnec2c.glade:6848 resources/xnec2c.glade:14399
 msgid "Segment Identity"
 msgstr "Szegmensazonosító"
 
-#: resources/xnec2c.glade:6876
+#: resources/xnec2c.glade:6878
 msgid "Element 1,1 Real Part"
 msgstr "Elem 1,1 valós rész"
 
-#: resources/xnec2c.glade:6908
+#: resources/xnec2c.glade:6910
 msgid "Element 1,2 Real Part"
 msgstr "Elem 1,2 valós rész"
 
-#: resources/xnec2c.glade:6940
+#: resources/xnec2c.glade:6942
 msgid "Element 2,2 Real Part"
 msgstr "Elem 2,2 valós rész"
 
-#: resources/xnec2c.glade:6972
+#: resources/xnec2c.glade:6974
 msgid "Element 1,1 Imag Part"
 msgstr "Elem 1,1 képzetes rész"
 
-#: resources/xnec2c.glade:7004
+#: resources/xnec2c.glade:7006
 msgid "Element 1,2 Imag Part"
 msgstr "Elem 1,2 képzetes rész"
 
-#: resources/xnec2c.glade:7036
+#: resources/xnec2c.glade:7038
 msgid "Element 2,2 Imag Part"
 msgstr "Elem 2,2 képzetes rész"
 
-#: resources/xnec2c.glade:7072
+#: resources/xnec2c.glade:7074
 msgid "Admittance Matrix Elements"
 msgstr "Admittancia mátrix elemek"
 
-#: resources/xnec2c.glade:7287
+#: resources/xnec2c.glade:7289
 msgid "Patch Element (SP & SC Cards)"
 msgstr "Patch elem (SP és SC kártyák)"
 
-#: resources/xnec2c.glade:7311
+#: resources/xnec2c.glade:7313
 msgid "Arbitrary"
 msgstr "Tetszőleges"
 
-#: resources/xnec2c.glade:7328
+#: resources/xnec2c.glade:7330
 msgid "Rectangle"
 msgstr "Téglalap"
 
-#: resources/xnec2c.glade:7345
+#: resources/xnec2c.glade:7347
 msgid "Triangle"
 msgstr "Háromszög"
 
-#: resources/xnec2c.glade:7362
+#: resources/xnec2c.glade:7364
 msgid "Quadrilateral"
 msgstr "Négyszög"
 
-#: resources/xnec2c.glade:7402
+#: resources/xnec2c.glade:7404
 msgid "Patch Type"
 msgstr "Patch típus"
 
-#: resources/xnec2c.glade:7432
+#: resources/xnec2c.glade:7434
 msgid "Corners 1-2 sub-division (NX)"
 msgstr "1-2. sarkok felosztása (NX)"
 
-#: resources/xnec2c.glade:7463
+#: resources/xnec2c.glade:7465
 msgid "Corners 2-3 sub-division (NY)"
 msgstr "2-3. sarkok felosztása (NY)"
 
-#: resources/xnec2c.glade:7498
+#: resources/xnec2c.glade:7500
 msgid "Surface Sub-division"
 msgstr "Felületfelosztás"
 
-#: resources/xnec2c.glade:7528 src/geom_edit.c:1662
+#: resources/xnec2c.glade:7530 src/geom_edit.c:1652
 msgid "Center - X"
 msgstr "Középpont - X"
 
-#: resources/xnec2c.glade:7560 src/geom_edit.c:1668
+#: resources/xnec2c.glade:7562 src/geom_edit.c:1658
 msgid "Normal - Elev."
 msgstr "Normál - Elev."
 
-#: resources/xnec2c.glade:7592 src/geom_edit.c:1664
+#: resources/xnec2c.glade:7594 src/geom_edit.c:1654
 msgid "Center - Y"
 msgstr "Középpont - Y"
 
-#: resources/xnec2c.glade:7624 src/geom_edit.c:1670
+#: resources/xnec2c.glade:7626 src/geom_edit.c:1660
 msgid "Normal - Azim."
 msgstr "Normál - Azim."
 
-#: resources/xnec2c.glade:7656 src/geom_edit.c:1666
+#: resources/xnec2c.glade:7658 src/geom_edit.c:1656
 msgid "Center - Z"
 msgstr "Középpont - Z"
 
-#: resources/xnec2c.glade:7688 src/geom_edit.c:1672
+#: resources/xnec2c.glade:7690 src/geom_edit.c:1662
 msgid "Patch Area"
 msgstr "Patch terület"
 
-#: resources/xnec2c.glade:7724
+#: resources/xnec2c.glade:7726
 msgid "SP/SM Cards"
 msgstr "SP/SM kártyák"
 
-#: resources/xnec2c.glade:7760
+#: resources/xnec2c.glade:7762
 msgid "Corner 3 - X"
 msgstr "3. sarok - X"
 
-#: resources/xnec2c.glade:7792
+#: resources/xnec2c.glade:7794
 msgid "Corner 3 - Y"
 msgstr "3. sarok - Y"
 
-#: resources/xnec2c.glade:7824
+#: resources/xnec2c.glade:7826
 msgid "Corner 3 - Z"
 msgstr "3. sarok - Z"
 
-#: resources/xnec2c.glade:7872
+#: resources/xnec2c.glade:7874
 msgid "Corner 4 - X"
 msgstr "4. sarok - X"
 
-#: resources/xnec2c.glade:7904
+#: resources/xnec2c.glade:7906
 msgid "Corner 4 - Y"
 msgstr "4. sarok - Y"
 
-#: resources/xnec2c.glade:7936
+#: resources/xnec2c.glade:7938
 msgid "Corner 4 - Z"
 msgstr "4. sarok - Z"
 
-#: resources/xnec2c.glade:7979
+#: resources/xnec2c.glade:7981
 msgid "SC Card"
 msgstr "SC kártya"
 
-#: resources/xnec2c.glade:8195
+#: resources/xnec2c.glade:8197
 msgid "Quit xnec2c?"
 msgstr "Kilép az xnec2c-ből?"
 
-#: resources/xnec2c.glade:8274
+#: resources/xnec2c.glade:8276
 msgid "Radiation Pattern (RP Card)"
 msgstr "Sugárzási diagram (RP kártya)"
 
-#: resources/xnec2c.glade:8301
+#: resources/xnec2c.glade:8303
 msgid "Normal (Space) Wave"
 msgstr "Normál (tér) hullám"
 
-#: resources/xnec2c.glade:8317
+#: resources/xnec2c.glade:8319
 msgid "Space + Ground Wave"
 msgstr "Tér + földhullám"
 
-#: resources/xnec2c.glade:8333
+#: resources/xnec2c.glade:8335
 msgid "Linear Cliff"
 msgstr "Lineáris szirt"
 
-#: resources/xnec2c.glade:8349
+#: resources/xnec2c.glade:8351
 msgid "Radial wire screen"
 msgstr "Radiális huzalernyő"
 
-#: resources/xnec2c.glade:8365
+#: resources/xnec2c.glade:8367
 msgid "Circular Cliff + Radials"
 msgstr "Körkörös szirt + radiálisok"
 
-#: resources/xnec2c.glade:8381
+#: resources/xnec2c.glade:8383
 msgid "Circular Cliff"
 msgstr "Körkörös szirt"
 
-#: resources/xnec2c.glade:8397
+#: resources/xnec2c.glade:8399
 msgid "Linear Cliff + Radials"
 msgstr "Lineáris szirt + radiálisok"
 
-#: resources/xnec2c.glade:8415
+#: resources/xnec2c.glade:8417
 msgid "<b>See GN/GD Card Documentation</b>"
 msgstr "<b>Lásd a GN/GD kártya dokumentációt</b>"
 
-#: resources/xnec2c.glade:8433
+#: resources/xnec2c.glade:8435
 msgid "Wave Type and Ground (I1)"
 msgstr "Hullámtípus és föld (I1)"
 
-#: resources/xnec2c.glade:8461
+#: resources/xnec2c.glade:8463
 msgid "Major & Minor Axis & Total Gain"
 msgstr "Fő- és melléktengely és teljes nyereség"
 
-#: resources/xnec2c.glade:8477
+#: resources/xnec2c.glade:8479
 msgid "Vertical, Horizontal & Total Gain"
 msgstr "Függőleges, vízszintes és teljes nyereség"
 
-#: resources/xnec2c.glade:8493
+#: resources/xnec2c.glade:8495
 msgid "Major Axis Gain Normalized"
 msgstr "Főtengelyi nyereség normalizálva"
 
-#: resources/xnec2c.glade:8509
+#: resources/xnec2c.glade:8511
 msgid "Vertical Axis Gain Normalized"
 msgstr "Függőleges tengelyi nyereség normalizálva"
 
-#: resources/xnec2c.glade:8525
+#: resources/xnec2c.glade:8527
 msgid "Total Gain Normalized"
 msgstr "Teljes nyereség normalizálva"
 
-#: resources/xnec2c.glade:8541
+#: resources/xnec2c.glade:8543
 msgid "Print/Normalize Directive Gain"
 msgstr "Irányított nyereség nyomtatása/normalizálása"
 
-#: resources/xnec2c.glade:8557
+#: resources/xnec2c.glade:8559
 msgid "No Normalized Gain"
 msgstr "Nincs normalizált nyereség"
 
-#: resources/xnec2c.glade:8573
+#: resources/xnec2c.glade:8575
 msgid "Minor Axis Gain Normalized"
 msgstr "Kistengely nyereség normalizálva"
 
-#: resources/xnec2c.glade:8589
+#: resources/xnec2c.glade:8591
 msgid "Horizontal Axis Gain Normalized"
 msgstr "Vízszintes tengely nyereség normalizálva"
 
-#: resources/xnec2c.glade:8605
+#: resources/xnec2c.glade:8607
 msgid "Print/Normalize Power Gain"
 msgstr "Teljesítménynyereség nyomtatása/normalizálása"
 
-#: resources/xnec2c.glade:8621
+#: resources/xnec2c.glade:8623
 msgid "No Gain Averaging"
 msgstr "Nincs nyereségátlagolás"
 
-#: resources/xnec2c.glade:8637
+#: resources/xnec2c.glade:8639
 msgid "Points in Average Not Printed"
 msgstr "Átlagolt pontok nem nyomtatva"
 
-#: resources/xnec2c.glade:8653
+#: resources/xnec2c.glade:8655
 msgid "Average Gain Computed"
 msgstr "Átlagos nyereség kiszámítva"
 
-#: resources/xnec2c.glade:8671
+#: resources/xnec2c.glade:8673
 msgid "<b>See RP Card Documentation</b>"
 msgstr "<b>Lásd az RP kártya dokumentációt</b>"
 
-#: resources/xnec2c.glade:8689
+#: resources/xnec2c.glade:8691
 msgid "Data Output Control (XNDA)"
 msgstr "Adatkimenet vezérlés (XNDA)"
 
-#: resources/xnec2c.glade:8719
+#: resources/xnec2c.glade:8721
 msgid "Points in Theta"
 msgstr "Pontok Theta-ban"
 
-#: resources/xnec2c.glade:8733 src/cmnd_edit.c:2120
+#: resources/xnec2c.glade:8735 src/cmnd_edit.c:2162
 msgid "Initial Theta (deg)"
 msgstr "Kezdő Theta (fok)"
 
-#: resources/xnec2c.glade:8746 src/cmnd_edit.c:2121 src/cmnd_edit.c:3127
+#: resources/xnec2c.glade:8748 src/cmnd_edit.c:2163 src/cmnd_edit.c:3157
 msgid "Increment in Theta"
 msgstr "Theta lépésköz"
 
-#: resources/xnec2c.glade:8815 src/cmnd_edit.c:2119
+#: resources/xnec2c.glade:8817 src/cmnd_edit.c:2161
 msgid "Points in Phi"
 msgstr "Pontok Phi-ben"
 
-#: resources/xnec2c.glade:8828
+#: resources/xnec2c.glade:8830
 msgid "Initial Phi (deg)"
 msgstr "Kezdő Phi (fok)"
 
-#: resources/xnec2c.glade:8841 src/cmnd_edit.c:3126
+#: resources/xnec2c.glade:8843 src/cmnd_edit.c:3156
 msgid "Increment in Phi"
 msgstr "Phi lépésköz"
 
-#: resources/xnec2c.glade:8910
+#: resources/xnec2c.glade:8912
 msgid "Field Point Distance"
 msgstr "Mezőponttávolság"
 
-#: resources/xnec2c.glade:8942
+#: resources/xnec2c.glade:8944
 msgid "Gain Normalization"
 msgstr "Nyereségnormalizálás"
 
-#: resources/xnec2c.glade:8984
+#: resources/xnec2c.glade:8986
 msgid "Radiation Pattern Parameters"
 msgstr "Sugárzásidiagram-paraméterek"
 
-#: resources/xnec2c.glade:9151
+#: resources/xnec2c.glade:9153
 msgid "Reflect Structure (GX card)"
 msgstr "Struktúra tükrözése (GX kártya)"
 
-#: resources/xnec2c.glade:9179
+#: resources/xnec2c.glade:9181
 msgid "Reflect in YZ plane"
 msgstr "Tükrözés YZ síkban"
 
-#: resources/xnec2c.glade:9194
+#: resources/xnec2c.glade:9196
 msgid "Reflect in XY plane"
 msgstr "Tükrözés XY síkban"
 
-#: resources/xnec2c.glade:9209
+#: resources/xnec2c.glade:9211
 msgid "Reflect in XZ plane"
 msgstr "Tükrözés XZ síkban"
 
-#: resources/xnec2c.glade:9265
+#: resources/xnec2c.glade:9267
 msgid "Reflect Options"
 msgstr "Tükrözési beállítások"
 
-#: resources/xnec2c.glade:9401
+#: resources/xnec2c.glade:9403
 msgid "Xnec2c: Frequency Data Plots"
 msgstr "Xnec2c: Frekvencia adatábrák"
 
-#: resources/xnec2c.glade:9427 resources/xnec2c.glade:10455
-#: resources/xnec2c.glade:12076
+#: resources/xnec2c.glade:9429 resources/xnec2c.glade:10458
+#: resources/xnec2c.glade:12081
 msgid "_File"
 msgstr "_Fájl"
 
-#: resources/xnec2c.glade:9489 resources/xnec2c.glade:10517
-#: resources/xnec2c.glade:12138
+#: resources/xnec2c.glade:9492 resources/xnec2c.glade:10521
+#: resources/xnec2c.glade:12143
 msgid "Save as _gnuplot"
 msgstr "Mentés _gnuplot-ként"
 
-#: resources/xnec2c.glade:9500 resources/xnec2c.glade:12148
+#: resources/xnec2c.glade:9503 resources/xnec2c.glade:12153
 msgid "Save as _CSV"
 msgstr "Mentés _CSV-ként"
 
-#: resources/xnec2c.glade:9512
+#: resources/xnec2c.glade:9515
 msgid "Save as _Touchstone (.SnP)"
 msgstr "Mentés _Touchstone-ként (.SnP)"
 
-#: resources/xnec2c.glade:9519
+#: resources/xnec2c.glade:9522
 msgid "Save as S_1P: Reflection Only"
 msgstr "Mentés S_1P: Csak visszaverődés"
 
-#: resources/xnec2c.glade:9529
+#: resources/xnec2c.glade:9532
 msgid "Save as S2P: _Max Gain (S21)"
 msgstr "Mentés S2P: _Max nyereség (S21)"
 
-#: resources/xnec2c.glade:9539
+#: resources/xnec2c.glade:9542
 msgid "Save as S2P: _Viewer Gain (S21)"
 msgstr "Mentés S2P: _Nézőpont nyereség (S21)"
 
-#: resources/xnec2c.glade:9576 resources/xnec2c.glade:10892
-#: resources/xnec2c.glade:12182
+#: resources/xnec2c.glade:9579 resources/xnec2c.glade:10897
+#: resources/xnec2c.glade:12187
 msgid "_View"
 msgstr "_Nézet"
 
-#: resources/xnec2c.glade:9585 resources/xnec2c.glade:10920
-#: resources/xnec2c.glade:12190
+#: resources/xnec2c.glade:9588 resources/xnec2c.glade:10925
+#: resources/xnec2c.glade:12195
 msgid "_Polarization"
 msgstr "_Polarizáció"
 
-#: resources/xnec2c.glade:9599 resources/xnec2c.glade:10934
-#: resources/xnec2c.glade:12204
+#: resources/xnec2c.glade:9602 resources/xnec2c.glade:10939
+#: resources/xnec2c.glade:12209
 msgid "_Total"
 msgstr "_Teljes"
 
-#: resources/xnec2c.glade:9610 resources/xnec2c.glade:10945
-#: resources/xnec2c.glade:12215
+#: resources/xnec2c.glade:9613 resources/xnec2c.glade:10950
+#: resources/xnec2c.glade:12220
 msgid "_Horizontal"
 msgstr "_Vízszintes"
 
-#: resources/xnec2c.glade:9621 resources/xnec2c.glade:10956
-#: resources/xnec2c.glade:12226
+#: resources/xnec2c.glade:9624 resources/xnec2c.glade:10961
+#: resources/xnec2c.glade:12231
 msgid "_Vertical"
 msgstr "_Függőleges"
 
-#: resources/xnec2c.glade:9632 resources/xnec2c.glade:10967
-#: resources/xnec2c.glade:12237
+#: resources/xnec2c.glade:9635 resources/xnec2c.glade:10972
+#: resources/xnec2c.glade:12242
 msgid "_Right Hand"
 msgstr "_Jobbkezes"
 
-#: resources/xnec2c.glade:9643 resources/xnec2c.glade:10978
-#: resources/xnec2c.glade:12248
+#: resources/xnec2c.glade:9646 resources/xnec2c.glade:10983
+#: resources/xnec2c.glade:12253
 msgid "_Left Hand"
 msgstr "_Balkezes"
 
-#: resources/xnec2c.glade:9658
+#: resources/xnec2c.glade:9661
 msgid "Max Gain _Second Trace"
 msgstr "Maximális nyereség, _második görbe"
 
-#: resources/xnec2c.glade:9667
+#: resources/xnec2c.glade:9670
 msgid ""
 "Plot the front-to-back ratio beside Max Gain: peak gain over the gain in the "
 "opposite direction."
@@ -2183,11 +2182,11 @@ msgstr ""
 "Az F/B viszony megjelenítése a maximális nyereség mellett: a csúcsnyereség "
 "és az ellenkező irányú nyereség hányadosa."
 
-#: resources/xnec2c.glade:9668
+#: resources/xnec2c.glade:9671
 msgid "F/_B Ratio"
 msgstr "F/_B viszony"
 
-#: resources/xnec2c.glade:9678
+#: resources/xnec2c.glade:9681
 msgid ""
 "Plot the front-to-rear ratio beside Max Gain: peak gain over the strongest "
 "gain at the same elevation more than 90° away in azimuth."
@@ -2196,83 +2195,83 @@ msgstr ""
 "és a legerősebb, azonos elevációjú, azimutban 90°-nál nagyobb szögben eltérő "
 "irányú nyereség hányadosa."
 
-#: resources/xnec2c.glade:9679
+#: resources/xnec2c.glade:9682
 msgid "F/_R Ratio"
 msgstr "F/_R viszony"
 
-#: resources/xnec2c.glade:9690
+#: resources/xnec2c.glade:9693
 msgid "_Net Gain"
 msgstr "_Nettó nyereség"
 
-#: resources/xnec2c.glade:9705
+#: resources/xnec2c.glade:9708
 msgid "Show _Min/Max Values"
 msgstr "_Min/Max értékek megjelenítése"
 
-#: resources/xnec2c.glade:9714
+#: resources/xnec2c.glade:9717
 msgid "Show _S11 (dB) Values"
 msgstr "_S11 (dB) értékek megjelenítése"
 
-#: resources/xnec2c.glade:9723
+#: resources/xnec2c.glade:9726
 msgid "Clamp _VSWR Graph to 10"
 msgstr "_VSWR grafikon korlátozása 10-re"
 
-#: resources/xnec2c.glade:9732
+#: resources/xnec2c.glade:9735
 msgid "Show Ta instead of TA"
 msgstr "Ta megjelenítése TA helyett"
 
-#: resources/xnec2c.glade:9741
+#: resources/xnec2c.glade:9744
 msgid "Round _X Axis Frequency Values"
 msgstr "_X tengely frekvenciaértékek kerekítése"
 
-#: resources/xnec2c.glade:9750
+#: resources/xnec2c.glade:9753
 msgid "S_wap Left/Right Click Frequency Selection"
 msgstr "Bal/jobb kattintás frekvenciaválasztásának _felcserélése"
 
-#: resources/xnec2c.glade:9774 resources/xnec2c.glade:9976
+#: resources/xnec2c.glade:9777 resources/xnec2c.glade:9979
 #: src/measurements.c:490
 msgid "Max Gain"
 msgstr "Max nyereség"
 
-#: resources/xnec2c.glade:9789
+#: resources/xnec2c.glade:9792
 msgid "Direction"
 msgstr "Irány"
 
-#: resources/xnec2c.glade:9804
+#: resources/xnec2c.glade:9807
 msgid "Viewer"
 msgstr "Nézőpont"
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:9819 resources/xnec2c.glade:10081
+#: resources/xnec2c.glade:9822 resources/xnec2c.glade:10084
 #: src/freqplots/freqplots_core.c:65 src/freqplots/graphs/vswr_graph.c:55
 msgid "VSWR"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:9834
+#: resources/xnec2c.glade:9837
 msgid "Zr/Zi"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:9849
+#: resources/xnec2c.glade:9852
 msgid "Zm/Zph"
 msgstr ""
 
 # xnec2c-exempt: name
-#: resources/xnec2c.glade:9864
+#: resources/xnec2c.glade:9867
 msgid "Smith"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:9879
+#: resources/xnec2c.glade:9882
 msgid "G/Ta"
 msgstr ""
 
 # xnec2c-exempt: name
-#: resources/xnec2c.glade:9893
+#: resources/xnec2c.glade:9896
 msgid "AGT"
 msgstr ""
 
-#: resources/xnec2c.glade:9897
+#: resources/xnec2c.glade:9900
 msgid ""
 "Plots the average power gain over the directions the radiation pattern "
 "samples, at each frequency.\n"
@@ -2302,11 +2301,11 @@ msgstr ""
 "A teszt futtatásáról és értelmezéséről lásd a kézikönyv \"Modell validálása"
 "\" szakaszát."
 
-#: resources/xnec2c.glade:9912
+#: resources/xnec2c.glade:9915
 msgid "Cond"
 msgstr "Kond"
 
-#: resources/xnec2c.glade:9916
+#: resources/xnec2c.glade:9919
 msgid ""
 "Plots the precision lost solving the antenna at each frequency, in decimal "
 "digits.\n"
@@ -2335,188 +2334,188 @@ msgstr ""
 "\" szakaszát."
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:9960 resources/xnec2c.glade:9995
-#: resources/xnec2c.glade:10030 resources/xnec2c.glade:10065
-#: resources/xnec2c.glade:10287 resources/xnec2c.glade:10322
-#: resources/xnec2c.glade:10357 resources/xnec2c.glade:13311
+#: resources/xnec2c.glade:9963 resources/xnec2c.glade:9998
+#: resources/xnec2c.glade:10033 resources/xnec2c.glade:10068
+#: resources/xnec2c.glade:10290 resources/xnec2c.glade:10325
+#: resources/xnec2c.glade:10360 resources/xnec2c.glade:13316
 msgid " - - -"
 msgstr ""
 
-#: resources/xnec2c.glade:10011 src/freqplots/graphs/impedance_graph.c:76
+#: resources/xnec2c.glade:10014 src/freqplots/graphs/impedance_graph.c:76
 msgid "Z-imag"
 msgstr "Z-képzetes"
 
-#: resources/xnec2c.glade:10046 src/freqplots/graphs/impedance_graph.c:74
+#: resources/xnec2c.glade:10049 src/freqplots/graphs/impedance_graph.c:74
 msgid "Z-real"
 msgstr "Z-valós"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:10101
+#: resources/xnec2c.glade:10104
 msgid " - - - - "
 msgstr ""
 
-#: resources/xnec2c.glade:10117
+#: resources/xnec2c.glade:10120
 msgid "Freq MHz"
 msgstr "Frekv MHz"
 
 # xnec2c-exempt: loanword
-#: resources/xnec2c.glade:10156 resources/xnec2c.glade:10169
+#: resources/xnec2c.glade:10159 resources/xnec2c.glade:10172
 msgid "Port"
 msgstr ""
 
-#: resources/xnec2c.glade:10181
+#: resources/xnec2c.glade:10184
 msgid "Tx Line Z<sub>0</sub>"
 msgstr "Tx vonal Z<sub>0</sub>"
 
-#: resources/xnec2c.glade:10196 resources/xnec2c.glade:11867
-#: resources/xnec2c.glade:13083
+#: resources/xnec2c.glade:10199 resources/xnec2c.glade:11872
+#: resources/xnec2c.glade:13088
 msgid "Freq Loop"
 msgstr "Frekv hurok"
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:10268 resources/xnec2c.glade:13189
+#: resources/xnec2c.glade:10271 resources/xnec2c.glade:13194
 msgid "T<sub>A</sub>(Elev.°)"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:10303
+#: resources/xnec2c.glade:10306
 msgid "T<sub>a</sub>"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:10338
+#: resources/xnec2c.glade:10341
 msgid "G/T<sub>a</sub>"
 msgstr ""
 
-#: resources/xnec2c.glade:10410
+#: resources/xnec2c.glade:10413
 msgid "Frequency Data Plots"
 msgstr "Frekvencia adatábrák"
 
-#: resources/xnec2c.glade:10528
+#: resources/xnec2c.glade:10532
 msgid "Save _Currents/Charges as CSV"
 msgstr "_Áramok/Töltések mentése CSV-ként"
 
-#: resources/xnec2c.glade:10547
+#: resources/xnec2c.glade:10551
 msgid "Optimization Settings"
 msgstr "Optimalizálási beállítások"
 
-#: resources/xnec2c.glade:10562
+#: resources/xnec2c.glade:10566
 msgid "Reload and write data on .NEC file changes"
 msgstr "Újratöltés és adatírás .NEC fájl változásakor"
 
-#: resources/xnec2c.glade:10569
+#: resources/xnec2c.glade:10573
 msgid "_Write files selected below, now."
 msgstr "Az alább kiválasztott fájlok _írása most."
 
-#: resources/xnec2c.glade:10584
+#: resources/xnec2c.glade:10588
 msgid "After calculation, write <file>.csv"
 msgstr "Számítás után <file>.csv írása"
 
-#: resources/xnec2c.glade:10593
+#: resources/xnec2c.glade:10597
 msgid "After calculation, write <file>.s_1p"
 msgstr "Számítás után <file>.s_1p írása"
 
-#: resources/xnec2c.glade:10602
+#: resources/xnec2c.glade:10606
 msgid "After calculation, write <file>-_maxgain.s2p"
 msgstr "Számítás után <file>-_maxgain.s2p írása"
 
-#: resources/xnec2c.glade:10611
+#: resources/xnec2c.glade:10615
 msgid "After calculation, write <file>-_viewergain.s2p"
 msgstr "Számítás után <file>-_viewergain.s2p írása"
 
-#: resources/xnec2c.glade:10620
+#: resources/xnec2c.glade:10624
 msgid "After calculation, write <file>-_radpattern.csv"
 msgstr "Számítás után <file>-_radpattern.csv írása"
 
-#: resources/xnec2c.glade:10629
+#: resources/xnec2c.glade:10633
 msgid "After calculation, write <file>-_currents.csv"
 msgstr "Számítás után <file>-_currents.csv írása"
 
-#: resources/xnec2c.glade:10638
+#: resources/xnec2c.glade:10642
 msgid "After calculation, write <file>-_structure.gplot"
 msgstr "Számítás után <file>-_structure.gplot írása"
 
-#: resources/xnec2c.glade:10647
+#: resources/xnec2c.glade:10651
 msgid "After calculation, write <file>-_patch-currents.csv"
 msgstr "Számítás után <file>-_patch-currents.csv írása"
 
-#: resources/xnec2c.glade:10662
+#: resources/xnec2c.glade:10666
 msgid "_Math Libraries"
 msgstr "_Matematikai könyvtárak"
 
-#: resources/xnec2c.glade:10671
+#: resources/xnec2c.glade:10675
 msgid "_Interactive"
 msgstr "_Interaktív"
 
-#: resources/xnec2c.glade:10691
+#: resources/xnec2c.glade:10695
 msgid "_Batch"
 msgstr "_Kötegelt"
 
-#: resources/xnec2c.glade:10717
+#: resources/xnec2c.glade:10721
 msgid "Mathlib _Help"
 msgstr "Mathlib _Súgó"
 
-#: resources/xnec2c.glade:10730
+#: resources/xnec2c.glade:10734
 msgid "Mathlib _Benchmarks"
 msgstr "Mathlib _Teljesítménytesztek"
 
-#: resources/xnec2c.glade:10741
+#: resources/xnec2c.glade:10746
 msgid "_Selected Mathlibs"
 msgstr "_Kiválasztott Mathlib-ek"
 
-#: resources/xnec2c.glade:10755
+#: resources/xnec2c.glade:10760
 msgid "Select All/None"
 msgstr "Összes/Semmi kiválasztása"
 
-#: resources/xnec2c.glade:10780
+#: resources/xnec2c.glade:10785
 msgid "_Parallel (-j N):\t\tO(N/J)"
 msgstr "_Párhuzamos (-j N):\t\tO(N/J)"
 
-#: resources/xnec2c.glade:10789
+#: resources/xnec2c.glade:10794
 msgid "_Single Job (-j 1):\tO(N)"
 msgstr "_Egyetlen feladat (-j 1):\tO(N)"
 
-#: resources/xnec2c.glade:10798
+#: resources/xnec2c.glade:10803
 msgid "_Iterate -j N/=2:\tO(N*log2(J))"
 msgstr "_Iteráció -j N/=2:\tO(N*log2(J))"
 
-#: resources/xnec2c.glade:10807
+#: resources/xnec2c.glade:10812
 msgid "_Iterate -j N-=1:\tO(N*J)"
 msgstr "_Iteráció -j N-=1:\tO(N*J)"
 
-#: resources/xnec2c.glade:10816
+#: resources/xnec2c.glade:10821
 msgid "_Threads (-j 1, --threads N/=2):\tO(N*log2(T))"
 msgstr "_Szálak (-j 1, --threads N/=2):\\\tO(N*log2(T))"
 
-#: resources/xnec2c.glade:10831
+#: resources/xnec2c.glade:10836
 msgid "Benchmark _Help"
 msgstr "Teljesítményteszt _Súgó"
 
-#: resources/xnec2c.glade:10850
+#: resources/xnec2c.glade:10855
 msgid "Begin Frequency Loop at Startup"
 msgstr "Frekvenciahurok indítása induláskor"
 
-#: resources/xnec2c.glade:10861
+#: resources/xnec2c.glade:10866
 msgid "Confirm Quit"
 msgstr "Kilépés megerősítése"
 
-#: resources/xnec2c.glade:10900
+#: resources/xnec2c.glade:10905
 msgid "_Radiation Pattern"
 msgstr "_Sugárzási diagram"
 
-#: resources/xnec2c.glade:10910
+#: resources/xnec2c.glade:10915
 msgid "_Frequency Plots"
 msgstr "_Frekvenciaábrák"
 
-#: resources/xnec2c.glade:10993
+#: resources/xnec2c.glade:10998
 msgid "_Visualization"
 msgstr "_Vizualizáció"
 
-#: resources/xnec2c.glade:11009
+#: resources/xnec2c.glade:11014
 msgid "Color Scale"
 msgstr "Színskála"
 
-#: resources/xnec2c.glade:11016
+#: resources/xnec2c.glade:11021
 msgid ""
 "Power transfer n^γ relative to this frequency step's peak.\n"
 "γ = 0.5 expands weak regions, γ = 1 is linear amplitude, γ = 2 shows the "
@@ -2534,11 +2533,11 @@ msgstr ""
 "energiával.\n"
 "Állítsa be a γ értékét az animációs párbeszédablakban."
 
-#: resources/xnec2c.glade:11017
+#: resources/xnec2c.glade:11022
 msgid "_Power"
 msgstr "_Teljesítmény"
 
-#: resources/xnec2c.glade:11028
+#: resources/xnec2c.glade:11033
 msgid ""
 "Logarithmic scale over a user-set range R below the peak.\n"
 "Reveals weak detail that linear display hides; adjust R in the animate "
@@ -2550,11 +2549,11 @@ msgstr ""
 "állítsa be az R értékét az animációs párbeszédablakban."
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:11029
+#: resources/xnec2c.glade:11034
 msgid "_dB"
 msgstr ""
 
-#: resources/xnec2c.glade:11040
+#: resources/xnec2c.glade:11045
 msgid ""
 "Inverse hyperbolic sine transfer: linear below the softening knee k, "
 "logarithmic above.\n"
@@ -2565,11 +2564,11 @@ msgstr ""
 "Állítsa be a k értékét az animációs párbeszédablakban."
 
 # xnec2c-exempt: name
-#: resources/xnec2c.glade:11041
+#: resources/xnec2c.glade:11046
 msgid "_Asinh"
 msgstr ""
 
-#: resources/xnec2c.glade:11052
+#: resources/xnec2c.glade:11057
 msgid ""
 "μ-law companding transfer: lifts weak detail with bounded compression.\n"
 "Adjust the compression in the animate dialog."
@@ -2579,11 +2578,11 @@ msgstr ""
 "Állítsa be a kompressziót az animációs párbeszédablakban."
 
 # xnec2c-exempt: name
-#: resources/xnec2c.glade:11053
+#: resources/xnec2c.glade:11058
 msgid "μ-_law"
 msgstr ""
 
-#: resources/xnec2c.glade:11064
+#: resources/xnec2c.glade:11069
 msgid ""
 "Reinhard rational soft-compressor with knee k.\n"
 "Adjust k in the animate dialog."
@@ -2592,11 +2591,11 @@ msgstr ""
 "Állítsa be a k értékét az animációs párbeszédablakban."
 
 # xnec2c-exempt: name
-#: resources/xnec2c.glade:11065
+#: resources/xnec2c.glade:11070
 msgid "_Reinhard"
 msgstr ""
 
-#: resources/xnec2c.glade:11076
+#: resources/xnec2c.glade:11081
 msgid ""
 "Hyperbolic tangent transfer with contrast steepness a.\n"
 "Adjust a in the animate dialog."
@@ -2604,11 +2603,11 @@ msgstr ""
 "Hiperbolikus tangens átvitel a kontraszt-meredekséggel.\n"
 "Állítsa be az a értékét az animációs párbeszédablakban."
 
-#: resources/xnec2c.glade:11077
+#: resources/xnec2c.glade:11082
 msgid "_Sigmoid"
 msgstr "_Szigmoid"
 
-#: resources/xnec2c.glade:11088
+#: resources/xnec2c.glade:11093
 msgid ""
 "Full brightness for every magnitude; the color projection alone sets the "
 "rendering."
@@ -2616,47 +2615,47 @@ msgstr ""
 "Teljes fényerő minden nagysághoz; kizárólag a színvetület határozza meg a "
 "megjelenítést."
 
-#: resources/xnec2c.glade:11089
+#: resources/xnec2c.glade:11094
 msgid "_None"
 msgstr "_Nincs"
 
-#: resources/xnec2c.glade:11107
+#: resources/xnec2c.glade:11112
 msgid "Patch Flow — Animated"
 msgstr "Patch-áramlás — Animált"
 
-#: resources/xnec2c.glade:11154
+#: resources/xnec2c.glade:11159
 msgid "Patch Flow — Static"
 msgstr "Patch-áramlás — Statikus"
 
-#: resources/xnec2c.glade:11187
+#: resources/xnec2c.glade:11192
 msgid "A_nimate"
 msgstr "A_nimálás"
 
-#: resources/xnec2c.glade:11196 resources/xnec2c.glade:12512
+#: resources/xnec2c.glade:11201 resources/xnec2c.glade:12517
 msgid "Common _Projection"
 msgstr "Közös _vetület"
 
-#: resources/xnec2c.glade:11206 resources/xnec2c.glade:12522
+#: resources/xnec2c.glade:11211 resources/xnec2c.glade:12527
 msgid "Common _Pan"
 msgstr "Közös _Pásztázás"
 
-#: resources/xnec2c.glade:11223
+#: resources/xnec2c.glade:11228
 msgid "_Symbol Overrides"
 msgstr "_Szimbólum-felülbírálások"
 
-#: resources/xnec2c.glade:11232
+#: resources/xnec2c.glade:11237
 msgid "Rendering _Settings..."
 msgstr "Megjelenítési _beállítások..."
 
-#: resources/xnec2c.glade:11243
+#: resources/xnec2c.glade:11248
 msgid "_Help"
 msgstr "_Súgó"
 
-#: resources/xnec2c.glade:11252
+#: resources/xnec2c.glade:11257
 msgid "_About"
 msgstr "_Névjegy"
 
-#: resources/xnec2c.glade:11378
+#: resources/xnec2c.glade:11383
 msgid ""
 "Errors and warnings found in the NEC2 deck at its last load.\n"
 "Click to list them in the NEC2 editor."
@@ -2664,368 +2663,368 @@ msgstr ""
 "A NEC2-bemenet legutóbbi betöltésekor talált hibák és figyelmeztetések.\n"
 "Kattintson ide a NEC2-szerkesztőben történő listázásukhoz."
 
-#: resources/xnec2c.glade:11542
+#: resources/xnec2c.glade:11547
 msgid " Zoom"
 msgstr " Nagyítás"
 
-#: resources/xnec2c.glade:11709 resources/xnec2c.glade:11770
-#: resources/xnec2c.glade:11818
+#: resources/xnec2c.glade:11714 resources/xnec2c.glade:11775
+#: resources/xnec2c.glade:11823
 msgid ""
 "Gain in the direction of the structure viewer, for the current view angles."
 msgstr "Nyereség a szerkezet nézőjének irányában, a jelenlegi nézetszögeknél."
 
-#: resources/xnec2c.glade:11710 resources/xnec2c.glade:13019
-#: src/freqplots/freqplots_core.c:62 src/rdpattern_ui.c:534
+#: resources/xnec2c.glade:11715 resources/xnec2c.glade:13024
+#: src/freqplots/freqplots_core.c:62 src/rdpattern_ui.c:494
 msgid "Gain"
 msgstr "Nyereség"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:11725 resources/xnec2c.glade:11741
-#: resources/xnec2c.glade:13032 resources/xnec2c.glade:13293
+#: resources/xnec2c.glade:11730 resources/xnec2c.glade:11746
+#: resources/xnec2c.glade:13037 resources/xnec2c.glade:13298
 msgid "0.0"
 msgstr ""
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:11776
+#: resources/xnec2c.glade:11781
 msgid "- - - "
 msgstr ""
 
-#: resources/xnec2c.glade:11833 resources/xnec2c.glade:13068
+#: resources/xnec2c.glade:11838 resources/xnec2c.glade:13073
 msgid "Step"
 msgstr "Lépés"
 
-#: resources/xnec2c.glade:11957 resources/xnec2c.glade:13116
+#: resources/xnec2c.glade:11962 resources/xnec2c.glade:13121
 msgid "Apply Freq"
 msgstr "Freq alkalmazása"
 
-#: resources/xnec2c.glade:11977
+#: resources/xnec2c.glade:11982
 msgid "Frequency Mhz"
 msgstr "Frekvencia MHz"
 
-#: resources/xnec2c.glade:12030
+#: resources/xnec2c.glade:12035
 msgid "Structure Geometry"
 msgstr "Struktúrageometria"
 
-#: resources/xnec2c.glade:12049
+#: resources/xnec2c.glade:12054
 msgid "Xnec2c: Radiation Patterns"
 msgstr "Xnec2c: Sugárzási diagramok"
 
-#: resources/xnec2c.glade:12263
+#: resources/xnec2c.glade:12268
 msgid "_Gain Scaling"
 msgstr "_Nyereség skálázás"
 
-#: resources/xnec2c.glade:12278
+#: resources/xnec2c.glade:12283
 msgid "Linear _Power"
 msgstr "Lineáris _teljesítmény"
 
-#: resources/xnec2c.glade:12289
+#: resources/xnec2c.glade:12294
 msgid "Linear _Voltage"
 msgstr "Lineáris _feszültség"
 
-#: resources/xnec2c.glade:12300
+#: resources/xnec2c.glade:12305
 msgid "_ARRL Style"
 msgstr "_ARRL stílus"
 
-#: resources/xnec2c.glade:12311
+#: resources/xnec2c.glade:12316
 msgid "_Logarithmic"
 msgstr "_Logaritmikus"
 
-#: resources/xnec2c.glade:12322
+#: resources/xnec2c.glade:12327
 msgid "_Noise Temperature"
 msgstr "_Zajhőmérséklet"
 
-#: resources/xnec2c.glade:12333
+#: resources/xnec2c.glade:12338
 msgid "Noise Temp (_log scale)"
 msgstr "Zajhőm. (_log skála)"
 
-#: resources/xnec2c.glade:12348
+#: resources/xnec2c.glade:12353
 msgid "Noise _Models"
 msgstr "Zaj_modellek"
 
-#: resources/xnec2c.glade:12367
+#: resources/xnec2c.glade:12372
 msgid "_Gradient Key"
 msgstr "_Gradiens kulcs"
 
-#: resources/xnec2c.glade:12377
+#: resources/xnec2c.glade:12382
 msgid "Draw St_yle"
 msgstr "Rajz_stílus"
 
-#: resources/xnec2c.glade:12386
+#: resources/xnec2c.glade:12391
 msgid "S_urface"
 msgstr "F_elület"
 
-#: resources/xnec2c.glade:12405
+#: resources/xnec2c.glade:12410
 msgid "_Both"
 msgstr "_Mindkettő"
 
-#: resources/xnec2c.glade:12420
+#: resources/xnec2c.glade:12425
 msgid "_Near Field"
 msgstr "_Közeltér"
 
-#: resources/xnec2c.glade:12435
+#: resources/xnec2c.glade:12440
 msgid "Near _E Field"
 msgstr "Közel _E mező"
 
-#: resources/xnec2c.glade:12445
+#: resources/xnec2c.glade:12450
 msgid "Near _H Field"
 msgstr "Közel _H mező"
 
-#: resources/xnec2c.glade:12455
+#: resources/xnec2c.glade:12460
 msgid "_Poynting Vector"
 msgstr "_Poynting-vektor"
 
-#: resources/xnec2c.glade:12464
+#: resources/xnec2c.glade:12469
 msgid "_Animate Dialog"
 msgstr "_Animáció párbeszédablak"
 
-#: resources/xnec2c.glade:12473
+#: resources/xnec2c.glade:12478
 msgid "_Total Field"
 msgstr "_Teljes mező"
 
-#: resources/xnec2c.glade:12482
+#: resources/xnec2c.glade:12487
 msgid "_Peak Value"
 msgstr "_Csúcsérték"
 
-#: resources/xnec2c.glade:12493
+#: resources/xnec2c.glade:12498
 msgid "_Instantaneous (φ=0)"
 msgstr "A_zonnali (φ=0)"
 
-#: resources/xnec2c.glade:12533
+#: resources/xnec2c.glade:12538
 msgid "_Overlay Structure"
 msgstr "_Struktúra átfedés"
 
-#: resources/xnec2c.glade:12557
+#: resources/xnec2c.glade:12562
 msgid "Gain Pattern"
 msgstr "Nyereség diagram"
 
-#: resources/xnec2c.glade:12572
+#: resources/xnec2c.glade:12577
 msgid "E/H Fields"
 msgstr "E/H mezők"
 
-#: resources/xnec2c.glade:12755
+#: resources/xnec2c.glade:12760
 msgid "Zoom % "
 msgstr "Nagyítás % "
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:12794
+#: resources/xnec2c.glade:12799
 msgid "Elev.°"
 msgstr ""
 
-#: resources/xnec2c.glade:13136
+#: resources/xnec2c.glade:13141
 msgid "Frequency MHz"
 msgstr "Frekvencia MHz"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:13153
+#: resources/xnec2c.glade:13158
 msgid "0.010"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:13207 resources/xnec2c.glade:13240
-#: resources/xnec2c.glade:13275
+#: resources/xnec2c.glade:13212 resources/xnec2c.glade:13245
+#: resources/xnec2c.glade:13280
 msgid "— K"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:13222
+#: resources/xnec2c.glade:13227
 msgid "T<sub>earth</sub>"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:13257
+#: resources/xnec2c.glade:13262
 msgid "T<sub>sky</sub>"
 msgstr ""
 
-#: resources/xnec2c.glade:13377 src/rdpattern_ui.c:939
+#: resources/xnec2c.glade:13382 src/rdpattern_ui.c:900
 msgid "Radiation Patterns"
 msgstr "Sugárzási diagramok"
 
-#: resources/xnec2c.glade:13412
+#: resources/xnec2c.glade:13417
 msgid "Scale Structure (GS card)"
 msgstr "Struktúra méretezés (GS kártya)"
 
-#: resources/xnec2c.glade:13443
+#: resources/xnec2c.glade:13448
 msgid "Structure Scale Factor"
 msgstr "Struktúra méretarány"
 
-#: resources/xnec2c.glade:13456
+#: resources/xnec2c.glade:13461
 msgid "From Tag No."
 msgstr "Kezdő címke sz."
 
-#: resources/xnec2c.glade:13506
+#: resources/xnec2c.glade:13511
 msgid "To Tag No."
 msgstr "Záró címke sz."
 
-#: resources/xnec2c.glade:13541
+#: resources/xnec2c.glade:13546
 msgid "Scale Structure"
 msgstr "Struktúra méretezés"
 
-#: resources/xnec2c.glade:13718
+#: resources/xnec2c.glade:13723
 msgid "Co-ordinate Transformation (GM card)"
 msgstr "Koordináta-transzformáció (GM kártya)"
 
-#: resources/xnec2c.glade:13748
+#: resources/xnec2c.glade:13753
 msgid "Tag Increment"
 msgstr "Címke növekmény"
 
-#: resources/xnec2c.glade:13779
+#: resources/xnec2c.glade:13784
 msgid "Rotate about X"
 msgstr "Forgatás X körül"
 
-#: resources/xnec2c.glade:13811
+#: resources/xnec2c.glade:13816
 msgid "Move along X"
 msgstr "Eltolás X mentén"
 
-#: resources/xnec2c.glade:13843
+#: resources/xnec2c.glade:13848
 msgid "New Structures"
 msgstr "Új struktúrák"
 
-#: resources/xnec2c.glade:13874
+#: resources/xnec2c.glade:13879
 msgid "Rotate about Y"
 msgstr "Forgatás Y körül"
 
-#: resources/xnec2c.glade:13906
+#: resources/xnec2c.glade:13911
 msgid "Move along Y"
 msgstr "Eltolás Y mentén"
 
-#: resources/xnec2c.glade:13938
+#: resources/xnec2c.glade:13943
 msgid "Start From Tag"
 msgstr "Kezdő címke"
 
-#: resources/xnec2c.glade:13970
+#: resources/xnec2c.glade:13975
 msgid "Rotate about Z"
 msgstr "Forgatás Z körül"
 
-#: resources/xnec2c.glade:14002
+#: resources/xnec2c.glade:14007
 msgid "Move along Z"
 msgstr "Eltolás Z mentén"
 
-#: resources/xnec2c.glade:14038
+#: resources/xnec2c.glade:14043
 msgid "Co-ordinate Transformation Data"
 msgstr "Koordináta-transzformáció adatok"
 
-#: resources/xnec2c.glade:14234
+#: resources/xnec2c.glade:14239
 msgid "Trans. Line Command (TL Card)"
 msgstr "Tápvonal parancs (TL kártya)"
 
-#: resources/xnec2c.glade:14264
+#: resources/xnec2c.glade:14269
 msgid "Tag Number, End 1  "
 msgstr "Címkeszám, 1. vég  "
 
-#: resources/xnec2c.glade:14296
+#: resources/xnec2c.glade:14301
 msgid "Tag Number, End 2  "
 msgstr "Címkeszám, 2. vég  "
 
-#: resources/xnec2c.glade:14327
+#: resources/xnec2c.glade:14332
 msgid "Segment Num, End 1"
 msgstr "Szegmens sz., 1. vég"
 
-#: resources/xnec2c.glade:14359
+#: resources/xnec2c.glade:14364
 msgid "Segment Num, End 2"
 msgstr "Szegmens sz., 2. vég"
 
-#: resources/xnec2c.glade:14423
+#: resources/xnec2c.glade:14428
 msgid "Crossed Transmission Line"
 msgstr "Keresztezett tápvonal"
 
-#: resources/xnec2c.glade:14441
+#: resources/xnec2c.glade:14446
 msgid "Characteristic Impedance"
 msgstr "Karakterisztikus impedancia"
 
-#: resources/xnec2c.glade:14473
+#: resources/xnec2c.glade:14478
 msgid "End 1 Y Real Part (S)"
 msgstr "1. vég Y valós rész (S)"
 
-#: resources/xnec2c.glade:14505
+#: resources/xnec2c.glade:14510
 msgid "End 2 Y Real Part (S)"
 msgstr "2. vég Y valós rész (S)"
 
-#: resources/xnec2c.glade:14537
+#: resources/xnec2c.glade:14542
 msgid "Length of Tx Line (m)"
 msgstr "Tápvonal hossza (m)"
 
-#: resources/xnec2c.glade:14569
+#: resources/xnec2c.glade:14574
 msgid "End 1 Y Imag Part (S)"
 msgstr "1. vég Y képzetes rész (S)"
 
-#: resources/xnec2c.glade:14601
+#: resources/xnec2c.glade:14606
 msgid "End 2 Y Imag Part (S)"
 msgstr "2. vég Y képzetes rész (S)"
 
-#: resources/xnec2c.glade:14637
+#: resources/xnec2c.glade:14642
 msgid "Transmission Line"
 msgstr "Tápvonal"
 
-#: resources/xnec2c.glade:14864
+#: resources/xnec2c.glade:14869
 msgid "Wire Element (GW & GC cards)"
 msgstr "Huzalelem (GW és GC kártyák)"
 
-#: resources/xnec2c.glade:14924
+#: resources/xnec2c.glade:14929
 msgid "Wire X1"
 msgstr "Huzal X1"
 
-#: resources/xnec2c.glade:14956
+#: resources/xnec2c.glade:14961
 msgid "Wire X2"
 msgstr "Huzal X2"
 
-#: resources/xnec2c.glade:15019
+#: resources/xnec2c.glade:15024
 msgid "Wire Y1"
 msgstr "Huzal Y1"
 
-#: resources/xnec2c.glade:15052
+#: resources/xnec2c.glade:15057
 msgid "Wire Y2"
 msgstr "Huzal Y2"
 
-#: resources/xnec2c.glade:15116
+#: resources/xnec2c.glade:15121
 msgid "Wire Z1"
 msgstr "Huzal Z1"
 
-#: resources/xnec2c.glade:15148
+#: resources/xnec2c.glade:15153
 msgid "Wire Z2"
 msgstr "Huzal Z2"
 
-#: resources/xnec2c.glade:15213
+#: resources/xnec2c.glade:15218
 msgid "Wire Length"
 msgstr "Huzalhossz"
 
-#: resources/xnec2c.glade:15284
+#: resources/xnec2c.glade:15289
 msgid "Wire Data"
 msgstr "Huzaladatok"
 
-#: resources/xnec2c.glade:15296
+#: resources/xnec2c.glade:15301
 msgid "Tapered Wire"
 msgstr "Kúpos huzal"
 
-#: resources/xnec2c.glade:15338
+#: resources/xnec2c.glade:15343
 msgid "Length Taper"
 msgstr "Hossz kúposság"
 
-#: resources/xnec2c.glade:15370
+#: resources/xnec2c.glade:15375
 msgid "Diameter Seg 1"
 msgstr "Átmérő 1. szegm."
 
-#: resources/xnec2c.glade:15402
+#: resources/xnec2c.glade:15407
 msgid "Diameter Seg N"
 msgstr "Átmérő N. szegm."
 
-#: resources/xnec2c.glade:15434
+#: resources/xnec2c.glade:15439
 msgid "Diam. Taper"
 msgstr "Átm. kúposság"
 
-#: resources/xnec2c.glade:15470
+#: resources/xnec2c.glade:15475
 msgid "Wire Taper Data"
 msgstr "Huzal kúposság adatok"
 
-#: resources/xnec2c.glade:15635
+#: resources/xnec2c.glade:15640
 msgid "Impedance (Zo) Ohm"
 msgstr "Impedancia (Zo) Ohm"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:15650
+#: resources/xnec2c.glade:15655
 msgid "50.00"
 msgstr ""
 
-#: resources/xnec2c.glade:15673
+#: resources/xnec2c.glade:15678
 msgid "Transmission Line Impedance (Zo)"
 msgstr "Tápvonal impedancia (Zo)"
 
@@ -3411,9 +3410,9 @@ msgid "config file does not exist or is not readable: %s\n"
 msgstr "konfigurációs fájl nem létezik vagy nem olvasható: %s\n"
 
 # xnec2c-exempt: symbol
-#: src/args.c:898 src/geometry.c:809 src/mathlib.c:844 src/mathlib.c:1149
-#: src/rdpattern_ui.c:404 src/rdpattern_ui.c:412 src/rdpattern_ui.c:419
-#: src/sy_expr.c:142 src/sy_expr.c:172 src/utils.c:785 src/xnec2c.c:1154
+#: src/args.c:898 src/callback_func.c:1217 src/callbacks.c:533 src/gnuplot.c:95
+#: src/gnuplot.c:146 src/gnuplot.c:205 src/mathlib.c:1104
+#: src/opt_ui_session.c:299 src/sy_expr.c:142 src/utils.c:984
 #, c-format
 msgid "%s"
 msgstr ""
@@ -3458,47 +3457,21 @@ msgid ""
 "stroke=%.2fms flush=%.2fms total=%.2fms cap=%d\n"
 msgstr ""
 
-#: src/calculations.c:117 src/calculations.c:1290
-#, c-format
-msgid "segment connection error for segment %5d\n"
-msgstr "szegmenscsatlakozási hiba a(z) %5d szegmensnél\n"
+#: src/callback_func.c:43
+msgid "No open NEC2 input file"
+msgstr "Nincs megnyitott NEC2 bemeneti fájl"
 
-#: src/calculations.c:118
-#, c-format
-msgid "Segment connection error in tbf()"
-msgstr "Szegmenscsatlakozási hiba a tbf()-ben"
-
-#: src/calculations.c:908
-#, c-format
-msgid "step size limited at z= %10.5f\n"
-msgstr "lépésméret korlátozva Z= %10.5f értéknél\n"
-
-#: src/calculations.c:1072
-#, c-format
-msgid "segment connection error for segment %d\n"
-msgstr "szegmenscsatlakozási hiba a(z) %d szegmensnél\n"
-
-#: src/calculations.c:1073
-#, c-format
-msgid "Segment connection error in sbf()"
-msgstr "Szegmenscsatlakozási hiba az sbf()-ben"
-
-#: src/calculations.c:1291
-#, c-format
-msgid "Segment connection error in trio()"
-msgstr "Szegmenscsatlakozási hiba a trio()-ban"
-
-#: src/callback_func.c:80
+#: src/callback_func.c:124
 #, c-format
 msgid "failed to capture image for %s\n"
 msgstr "nem sikerült képet rögzíteni ehhez: %s\n"
 
-#: src/callback_func.c:86
+#: src/callback_func.c:130
 #, c-format
 msgid "failed to save image %s: %s\n"
 msgstr "nem sikerült elmenteni a képet: %s: %s\n"
 
-#: src/callback_func.c:150
+#: src/callback_func.c:194
 msgid ""
 "The frequency loop is running\n"
 "Are you sure you wish to end the calculation?"
@@ -3506,7 +3479,7 @@ msgstr ""
 "A frekvenciahurok fut\n"
 "Biztos benne, hogy befejezi a számítást?"
 
-#: src/callback_func.c:154
+#: src/callback_func.c:198
 msgid ""
 "The frequency loop is running\n"
 "Are you sure you wish to close this window?"
@@ -3514,23 +3487,23 @@ msgstr ""
 "A frekvenciahurok fut\n"
 "Biztos benne, hogy bezárja ezt az ablakot?"
 
-#: src/callback_func.c:378
+#: src/callback_func.c:488
 #, c-format
 msgid "%s — %s%s, Tag Number %d"
 msgstr "%s — %s%s, címkeszám %d"
 
 # xnec2c-exempt: symbol
-#: src/callback_func.c:384
+#: src/callback_func.c:494
 #, c-format
 msgid "%s — %s%s"
 msgstr ""
 
-#: src/callback_func.c:413
+#: src/callback_func.c:523
 #, c-format
 msgid "Card field %s holds %d, which none of its radio buttons shows\n"
 msgstr "A(z) %s kártyamező értéke %d, amelyet egyik választógombja sem mutat\n"
 
-#: src/callback_func.c:742
+#: src/callback_func.c:853
 #, c-format
 msgid ""
 "Excitation type %d has no feedpoint: VSWR and impedance plots are hidden.\n"
@@ -3538,71 +3511,64 @@ msgstr ""
 "A(z) %d gerjesztéstípusnak nincs táppontja: a VSWR és impedancia grafikonok "
 "el vannak rejtve.\n"
 
-#: src/callback_func.c:806
+#: src/callback_func.c:917
 msgid "View Currents"
 msgstr "Áramok megtekintése"
 
-#: src/callback_func.c:808
+#: src/callback_func.c:919
 msgid "View Charges"
 msgstr "Töltések megtekintése"
 
-#: src/callback_func.c:810
+#: src/callback_func.c:921
 msgid "View Geometry"
 msgstr "Geometria megtekintése"
 
-#: src/callback_func.c:868
+#: src/callback_func.c:979
 msgid "PNG images (*.png)"
 msgstr "PNG képek (*.png)"
 
-#: src/callback_func.c:870
+#: src/callback_func.c:981
 msgid "GNUplot files (*.gplot)"
 msgstr "GNUplot fájlok (*.gplot)"
 
-#: src/callback_func.c:872
+#: src/callback_func.c:983
 msgid "NEC2 files (*.nec)"
 msgstr "NEC2 fájlok (*.nec)"
 
-#: src/callback_func.c:874
+#: src/callback_func.c:985
 msgid "Touchstone 1-port files (*.s1p)"
 msgstr "Touchstone 1-portos fájlok (*.s1p)"
 
-#: src/callback_func.c:876
+#: src/callback_func.c:987
 msgid "Touchstone 2-port files (*.s2p)"
 msgstr "Touchstone 2-portos fájlok (*.s2p)"
 
-#: src/callback_func.c:878
+#: src/callback_func.c:989
 msgid "Comma-separated CSV files (*.csv)"
 msgstr "Vesszővel elválasztott CSV fájlok (*.csv)"
 
-#: src/callbacks.c:83 src/callbacks.c:99 src/freqplots/freqplots_core.c:69
-msgid "Antenna Temperature"
-msgstr "Antennahőmérséklet"
+#: src/callbacks.c:55
+msgid ""
+"xnec2c was built without inotify support: the optimizer cannot be enabled."
+msgstr ""
+"Az xnec2c inotify támogatás nélkül lett fordítva: az optimalizáló nem "
+"engedélyezhető."
 
-#: src/callbacks.c:84
+#: src/callbacks.c:112
 #, c-format
 msgid ""
-"Ground plane detected in model. Ta results will overcount ground effects. "
-"Free-space models are standard for antenna temperature evaluation."
+"Antenna temperature (Ta) overcounts ground: the model sets a ground, "
+"expected free space"
 msgstr ""
-"Földsík észlelve a modellben. A Ta eredmények túlszámolják a földhatásokat. "
-"A szabadtéri modellek a szokványosak az antennahőmérséklet kiértékeléséhez."
+"Az antennahőmérséklet (Ta) túlszámítja a földet: a modell földet állít be, "
+"szabad tér az elvárt"
 
-#: src/callbacks.c:100
-#, c-format
-msgid ""
-"Max gain at θ=%.0f° (%.0f° from XY plane). Convention assumes beam in XY "
-"plane with observation elevation set by spinbutton."
-msgstr ""
-"Maximális nyereség θ=%.0f°-nál (%.0f° az XY síktól). A konvenció az XY "
-"síkban lévő nyalábot feltételezi, a megfigyelési emelkedési szöget a "
-"léptetőgomb állítja."
-
-#: src/callbacks.c:186 src/callbacks.c:503 src/callbacks.c:1637
-#: src/callbacks.c:1806
+#: src/callbacks.c:221 src/callbacks.c:582 src/callbacks.c:1726
+#: src/callbacks.c:1887
 msgid "Are you sure you wish to quit xnec2c?"
 msgstr "Biztos benne, hogy kilép az xnec2c-ből?"
 
-#: src/callbacks.c:290
+#: src/callbacks.c:325
 msgid ""
 "A new NEC2 input file may not be created\n"
 "while the Frequency Loop is running"
@@ -3610,7 +3576,7 @@ msgstr ""
 "Új NEC2 bemeneti fájl nem hozható létre,\n"
 "amíg a frekvenciahurok fut"
 
-#: src/callbacks.c:327
+#: src/callbacks.c:364
 msgid ""
 "A new NEC2 input file may not be opened\n"
 "while the Frequency Loop is running"
@@ -3618,49 +3584,31 @@ msgstr ""
 "Új NEC2 bemeneti fájl nem nyitható meg,\n"
 "amíg a frekvenciahurok fut"
 
-#: src/callbacks.c:446
+#: src/callbacks.c:488
+msgid ""
+"No files are selected for writing. However, xnec2c will still reload and "
+"recalculate the input file on modification when triggered by inotify. Select "
+"files for writing in \"File->Optimization Settings\"."
+msgstr ""
+"Nincs írásra kijelölt fájl. Az xnec2c azonban módosításkor, az inotify "
+"jelzésére továbbra is újratölti és újraszámítja a bemeneti fájlt. Az írandó "
+"fájlokat a következő helyen jelölje ki: \"Fájl->Optimalizálási beállítások\"."
+
+#: src/callbacks.c:533
 msgid "xnec2c geometry optimizer"
 msgstr "xnec2c geometria optimalizáló"
 
-#: src/callbacks.c:447
-#, c-format
-msgid ""
-"xnec2c was built without inotify support: the optimizer cannot be enabled."
-msgstr ""
-"Az xnec2c inotify támogatás nélkül lett fordítva: az optimalizáló nem "
-"engedélyezhető."
-
-#: src/callbacks.c:467
-msgid "Xnec2c Optimizer"
-msgstr "Xnec2c optimalizáló"
-
-#: src/callbacks.c:467
-#, c-format
-msgid ""
-"No files are selected for writing. However, xnec2c will still reload and "
-"recalculate the input file on modification when triggered by inotify.Select "
-"files for writing in \"File->Optimization Settings\"."
-msgstr ""
-"Nincsenek fájlok kiválasztva írásra. Az xnec2c azonban továbbra is újratölti "
-"és újraszámítja a bemeneti fájlt módosításkor, ha az inotify aktiválja. "
-"Válasszon fájlokat írásra a \"Fájl->Optimalizálási beállítások\" menüben."
-
-#: src/callbacks.c:934 src/callbacks.c:1251 src/callbacks.c:1832
+#: src/callbacks.c:1013 src/callbacks.c:1340 src/callbacks.c:1913
 msgid "Are you sure you wish to close this window?"
 msgstr "Biztos benne, hogy bezárja ezt az ablakot?"
 
-#: src/callbacks.c:1465
+#: src/callbacks.c:1554
 #, c-format
 msgid "OpenGL is not available on this display; cannot enable renderer.\n"
 msgstr ""
 "Az OpenGL nem érhető el ezen a kijelzőn; a megjelenítő nem engedélyezhető.\n"
 
-#: src/callbacks.c:1772
-#, c-format
-msgid "No open NEC2 input file"
-msgstr "Nincs megnyitott NEC2 bemeneti fájl"
-
-#: src/callbacks.c:1865 src/callbacks.c:1893
+#: src/callbacks.c:1947 src/callbacks.c:1975
 msgid ""
 "NEC2 Editor's data may not be saved\n"
 "while the Frequency Loop is running"
@@ -3668,7 +3616,7 @@ msgstr ""
 "A NEC2 szerkesztő adatai nem menthetők,\n"
 "amíg a frekvenciahurok fut"
 
-#: src/callbacks.c:1877 src/callbacks.c:1901
+#: src/callbacks.c:1959 src/callbacks.c:1983
 msgid "untitled.nec"
 msgstr "névtelen.nec"
 
@@ -3687,193 +3635,193 @@ msgstr "érvénytelen szegmensskála-kódolás: %d, modellsugár használata\n"
 msgid "far-field contribution needs radiation pattern data\n"
 msgstr "a távoltér-hozzájáruláshoz sugárzásidiagram-adatok szükségesek\n"
 
-#: src/cmnd_edit.c:581
+#: src/cmnd_edit.c:626
 msgid "Voltage Real Part"
 msgstr "Feszültség valós része"
 
-#: src/cmnd_edit.c:582
+#: src/cmnd_edit.c:627
 msgid "Voltage Imaginary Part"
 msgstr "Feszültség képzetes része"
 
-#: src/cmnd_edit.c:583 src/cmnd_edit.c:2131
+#: src/cmnd_edit.c:628 src/cmnd_edit.c:2173
 msgid "Normalization Factor"
 msgstr "Normalizálási tényező"
 
-#: src/cmnd_edit.c:584 src/cmnd_edit.c:585 src/cmnd_edit.c:586
-#: src/cmnd_edit.c:622 src/cmnd_edit.c:623 src/cmnd_edit.c:2383
-#: src/cmnd_edit.c:2394 src/cmnd_edit.c:2395
+#: src/cmnd_edit.c:629 src/cmnd_edit.c:630 src/cmnd_edit.c:631
+#: src/cmnd_edit.c:667 src/cmnd_edit.c:668 src/cmnd_edit.c:2425
+#: src/cmnd_edit.c:2436 src/cmnd_edit.c:2437
 msgid "  ** NOT USED **"
 msgstr "  ** NEM HASZNÁLT **"
 
-#: src/cmnd_edit.c:604
+#: src/cmnd_edit.c:649
 msgid "Num of Theta Angles"
 msgstr "Theta szögek száma"
 
-#: src/cmnd_edit.c:605
+#: src/cmnd_edit.c:650
 msgid "Num of Phi Angles"
 msgstr "Phi szögek száma"
 
-#: src/cmnd_edit.c:606
+#: src/cmnd_edit.c:651
 msgid "Theta Angle (deg)"
 msgstr "Theta szög (fok)"
 
-#: src/cmnd_edit.c:607
+#: src/cmnd_edit.c:652
 msgid "Phi Angle (deg)"
 msgstr "Phi szög (fok)"
 
-#: src/cmnd_edit.c:608
+#: src/cmnd_edit.c:653
 msgid "Eta Angle (deg)"
 msgstr "Eta szög (fok)"
 
-#: src/cmnd_edit.c:609
+#: src/cmnd_edit.c:654
 msgid "Theta Increment (deg)"
 msgstr "Theta lépésköz (fok)"
 
-#: src/cmnd_edit.c:610
+#: src/cmnd_edit.c:655
 msgid "Phi Increment (deg)"
 msgstr "Phi lépésköz (fok)"
 
-#: src/cmnd_edit.c:611
+#: src/cmnd_edit.c:656
 msgid "Minor/Major Axis"
 msgstr "Kis/nagy tengely"
 
-#: src/cmnd_edit.c:624
+#: src/cmnd_edit.c:669
 msgid "X Position (m)"
 msgstr "X pozíció (m)"
 
-#: src/cmnd_edit.c:625
+#: src/cmnd_edit.c:670
 msgid "Y Position (m)"
 msgstr "Y pozíció (m)"
 
-#: src/cmnd_edit.c:626
+#: src/cmnd_edit.c:671
 msgid "Z Position (m)"
 msgstr "Z pozíció (m)"
 
-#: src/cmnd_edit.c:627
+#: src/cmnd_edit.c:672
 msgid "alpha Angle (deg)"
 msgstr "alfa szög (fok)"
 
-#: src/cmnd_edit.c:628
+#: src/cmnd_edit.c:673
 msgid "beta Angle (deg)"
 msgstr "béta szög (fok)"
 
-#: src/cmnd_edit.c:629
+#: src/cmnd_edit.c:674
 msgid "Current Moment (A.m)"
 msgstr "Árammomentum (A.m)"
 
-#: src/cmnd_edit.c:2108
+#: src/cmnd_edit.c:2150
 msgid "Points in Z"
 msgstr "Pontok Z-ben"
 
-#: src/cmnd_edit.c:2109
+#: src/cmnd_edit.c:2151
 msgid "Initial Z (m)"
 msgstr "Kezdő Z (m)"
 
-#: src/cmnd_edit.c:2110
+#: src/cmnd_edit.c:2152
 msgid "Increment in Z"
 msgstr "Z lépésköz"
 
-#: src/cmnd_edit.c:2111
+#: src/cmnd_edit.c:2153
 msgid "Field Point R (m)"
 msgstr "Mezőpont R (m)"
 
-#: src/cmnd_edit.c:2122
+#: src/cmnd_edit.c:2164
 msgid "R (m) (Optional)"
 msgstr "R (m) (Opcionális)"
 
-#: src/cmnd_edit.c:2135
+#: src/cmnd_edit.c:2177
 msgid "** NOT USED **"
 msgstr "** NEM HASZNÁLT **"
 
-#: src/cmnd_edit.c:2357 src/cmnd_edit.c:2381
+#: src/cmnd_edit.c:2399 src/cmnd_edit.c:2423
 msgid "Resistance Ohm"
 msgstr "Ellenállás Ohm"
 
-#: src/cmnd_edit.c:2358
+#: src/cmnd_edit.c:2400
 msgid "Inductance uH"
 msgstr "Induktivitás µH"
 
-#: src/cmnd_edit.c:2359
+#: src/cmnd_edit.c:2401
 msgid "Capacitance pF"
 msgstr "Kapacitás pF"
 
-#: src/cmnd_edit.c:2369
+#: src/cmnd_edit.c:2411
 msgid "Resistance Ohm/m"
 msgstr "Ellenállás Ohm/m"
 
-#: src/cmnd_edit.c:2370
+#: src/cmnd_edit.c:2412
 msgid "Inductance uH/m"
 msgstr "Induktivitás µH/m"
 
-#: src/cmnd_edit.c:2371
+#: src/cmnd_edit.c:2413
 msgid "Capacitance pF/m"
 msgstr "Kapacitás pF/m"
 
-#: src/cmnd_edit.c:2382
+#: src/cmnd_edit.c:2424
 msgid "Reactance Ohm"
 msgstr "Reaktancia Ohm"
 
-#: src/cmnd_edit.c:3103
+#: src/cmnd_edit.c:3133
 msgid "Points in X-axis"
 msgstr "Pontok az X tengelyen"
 
-#: src/cmnd_edit.c:3104
+#: src/cmnd_edit.c:3134
 msgid "Points in Y-axis"
 msgstr "Pontok az Y tengelyen"
 
-#: src/cmnd_edit.c:3105
+#: src/cmnd_edit.c:3135
 msgid "Points in Z-axis"
 msgstr "Pontok a Z tengelyen"
 
-#: src/cmnd_edit.c:3106
+#: src/cmnd_edit.c:3136
 msgid "First Point X (m)"
 msgstr "Első pont X (m)"
 
-#: src/cmnd_edit.c:3107
+#: src/cmnd_edit.c:3137
 msgid "First Point Y (m)"
 msgstr "Első pont Y (m)"
 
-#: src/cmnd_edit.c:3108
+#: src/cmnd_edit.c:3138
 msgid "First Point Z (m)"
 msgstr "Első pont Z (m)"
 
-#: src/cmnd_edit.c:3109
+#: src/cmnd_edit.c:3139
 msgid "Increment in X (m)"
 msgstr "X lépésköz (m)"
 
-#: src/cmnd_edit.c:3110
+#: src/cmnd_edit.c:3140
 msgid "Increment in Y (m)"
 msgstr "Y lépésköz (m)"
 
-#: src/cmnd_edit.c:3111
+#: src/cmnd_edit.c:3141
 msgid "Increment in Z (m)"
 msgstr "Z lépésköz (m)"
 
-#: src/cmnd_edit.c:3119
+#: src/cmnd_edit.c:3149
 msgid "Points along R"
 msgstr "Pontok R mentén"
 
-#: src/cmnd_edit.c:3120
+#: src/cmnd_edit.c:3150
 msgid "Points along Phi"
 msgstr "Pontok Phi mentén"
 
-#: src/cmnd_edit.c:3121
+#: src/cmnd_edit.c:3151
 msgid "Points along Theta"
 msgstr "Pontok Theta mentén"
 
-#: src/cmnd_edit.c:3122
+#: src/cmnd_edit.c:3152
 msgid "First Point R (m)"
 msgstr "Első pont R (m)"
 
-#: src/cmnd_edit.c:3123
+#: src/cmnd_edit.c:3153
 msgid "First Point Phi"
 msgstr "Első pont Phi"
 
-#: src/cmnd_edit.c:3124
+#: src/cmnd_edit.c:3154
 msgid "First Point Theta"
 msgstr "Első pont Theta"
 
-#: src/cmnd_edit.c:3125
+#: src/cmnd_edit.c:3155
 msgid "Increment in R (m)"
 msgstr "R lépésköz (m)"
 
@@ -3906,192 +3854,424 @@ msgstr ""
 msgid "invalid color tone %d, using power\n"
 msgstr "érvénytelen skálacsalád: %d, teljesítmény használva\n"
 
-#: src/deck/deck_check.c:135
+#: src/deck/deck_check.c:138
+#, c-format
+msgid "Tag number (ITG) negative: is %d, must be at least 0"
+msgstr "A címkeszám (ITG) negatív: értéke %d, legalább 0 szükséges"
+
+#: src/deck/deck_check.c:145
+#, c-format
+msgid "Segment count (NS) too small: is %d, must be at least 1"
+msgstr "A szegmensszám (NS) túl kicsi: értéke %d, legalább 1 szükséges"
+
+#: src/deck/deck_check.c:151
 #, c-format
 msgid ""
-"Geometry data error\n"
-"Tag number is negative"
+"Segment count (NS) too large: is %d, expected at most %d, as its matrix "
+"needs terabytes"
 msgstr ""
-"Geometriai adathiba\n"
-"A címke száma negatív"
+"A szegmensszám (NS) túl nagy: értéke %d, legfeljebb %d az elvárt, mert a "
+"mátrixa terabájtokat igényel"
 
-#: src/deck/deck_check.c:143
+#: src/deck/deck_check.c:183
+#, c-format
+msgid "Arc span too large: is %g°, must be at most %g°"
+msgstr "Az ív nyílásszöge túl nagy: értéke %g°, legfeljebb %g° lehet"
+
+#: src/deck/deck_check.c:216
+msgid "First taper radius (RAD1) missing: is 0, must be above 0"
+msgstr ""
+"A kúposítás első sugara (RAD1) hiányzik: értéke 0, 0-nál nagyobb érték "
+"szükséges"
+
+#: src/deck/deck_check.c:221
+msgid "Last taper radius (RAD2) missing: is 0, must be above 0"
+msgstr ""
+"A kúposítás utolsó sugara (RAD2) hiányzik: értéke 0, 0-nál nagyobb érték "
+"szükséges"
+
+#: src/deck/deck_check.c:248
+#, c-format
+msgid "GF card unsupported: xnec2c computes no NGF solution, remove the card"
+msgstr ""
+"A GF-kártya nem támogatott: az xnec2c nem számít NGF-megoldást, a kártyát el "
+"kell távolítani"
+
+#: src/deck/deck_check.c:276
 #, c-format
 msgid ""
-"Geometry data error\n"
-"Number of segments is less than 1"
+"First tag moved (ITS) not found: is %d, and no card above this one creates it"
 msgstr ""
-"Geometriai adathiba\n"
-"A szegmensek száma kisebb mint 1"
+"Az első áthelyezett címke (ITS) nem található: értéke %d, és egyetlen e "
+"fölötti kártya sem hozza létre"
 
-#: src/deck/deck_check.c:149
+#: src/deck/deck_check.c:384
 #, c-format
-msgid "warning - number of segments is greater than 1000000\n"
-msgstr "figyelmeztetés - a szegmensek száma nagyobb mint 1000000\n"
+msgid "Frequency too low: is %g MHz, must be above 0 MHz"
+msgstr ""
+"A frekvencia túl alacsony: értéke %g MHz, 0 MHz-nél nagyobb érték szükséges"
 
-#: src/deck/deck_check.c:175 src/geometry.c:158
-#, c-format
-msgid "Arc angle exceeds 360 degrees"
-msgstr "Ívszög meghaladja a 360 fokot"
-
-#: src/deck/deck_check.c:209
-#, c-format
-msgid "Geometry GC data card error"
-msgstr "Geometriai GC adatkártya hiba"
-
-#: src/deck/deck_check.c:233
+#: src/deck/deck_check.c:392
 #, c-format
 msgid ""
-"\"GF\" card (NGF solution)\n"
-"is not supported"
+"Frequency range reversed: is %g to %g MHz, expected lowest first, so xnec2c "
+"swaps them"
 msgstr ""
-"\"GF\" kártya (NGF megoldás)\n"
-"nem támogatott"
+"A frekvenciatartomány fordított: %g – %g MHz, elöl a legalacsonyabb az "
+"elvárt, ezért az xnec2c felcseréli őket"
 
-#: src/deck/deck_check.c:262 src/input.c:843
+#: src/deck/deck_check.c:406
 #, c-format
-msgid "Move GM data card error"
-msgstr "GM mozgatási adatkártya hiba"
+msgid "Frequency multiplier negative: is %g, must be above 1"
+msgstr "A frekvenciaszorzó negatív: értéke %g, 1-nél nagyobb érték szükséges"
 
-#: src/deck/deck_check.c:351
-#, c-format
-msgid ""
-"Max frequency <= Min frequency in FR card\n"
-"Please check FR card data and correct"
-msgstr ""
-"Max. frekvencia <= Min. frekvencia az FR kártyában\n"
-"Kérjük ellenőrizze az FR kártya adatait és javítsa"
-
-#: src/deck/deck_check.c:417
+#: src/deck/deck_check.c:413
 #, c-format
 msgid ""
-"radial wire g.s. approximation\n"
-"may not be used with Sommerfeld ground option"
+"Last frequency too low: is %g MHz, must be above the first frequency, %g MHz"
 msgstr ""
-"radiális huzal g.s. közelítés\n"
-"nem használható a Sommerfeld földsík opcióval"
+"Az utolsó frekvencia túl alacsony: értéke %g MHz, az első frekvenciánál "
+"nagyobb érték szükséges, amely %g MHz"
 
-#: src/deck/deck_check.c:447
+#: src/deck/deck_check.c:443
 #, c-format
 msgid ""
-"Data fault on loading card\n"
-"itag step1 is greater than itag step2"
+"Radial wire count (NRADL) too large: is %d, must be 0 over Sommerfeld ground "
+"(IPERF 2)"
 msgstr ""
-"Adathiba a terhelési kártyában\n"
-"itag step1 nagyobb mint itag step2"
+"A radiálisok száma (NRADL) túl nagy: értéke %d, Sommerfeld-föld (IPERF 2) "
+"fölött 0 szükséges"
 
-#: src/deck/deck_check.c:474
+#: src/deck/deck_check.c:473
 #, c-format
 msgid ""
-"Transmission Line impedance = 0\n"
-"is not valid. Please correct NT or TL card"
+"Segment range reversed: is %d to %d, expected lowest first, so xnec2c swaps "
+"them"
 msgstr ""
-"Tápvonal impedancia = 0\n"
-"nem érvényes. Kérjük javítsa az NT vagy TL kártyát"
+"A szegmenstartomány fordított: %d – %d, elöl a legalacsonyabb az elvárt, "
+"ezért az xnec2c felcseréli őket"
 
-#: src/deck/deck_check.c:530
+#: src/deck/deck_check.c:502
+#, c-format
+msgid "Load type (LDTYP) unknown: is %d, must be from -1 to 5"
+msgstr ""
+"A terhelés típusa (LDTYP) ismeretlen: értéke %d, -1 és 5 közötti érték "
+"szükséges"
+
+#: src/deck/deck_check.c:553
 #, c-format
 msgid ""
-"Surface wave option (I1=1)\n"
-"of RP command not implemented"
+"Line impedance (ZC) missing: is 0 Ω, must be nonzero, negative for a crossed "
+"line"
 msgstr ""
-"Felületi hullám opció (I1=1)\n"
-"az RP parancsban nincs implementálva"
+"A tápvonal impedanciája (ZC) hiányzik: értéke 0 Ω, nullától eltérő érték "
+"szükséges, keresztezett tápvonalnál negatív"
 
-#: src/deck/deck_check.c:537
-msgid "NTH below 1; computing one theta angle"
-msgstr "Az NTH értéke 1 alatti; egyetlen theta-szög számítása"
-
-#: src/deck/deck_check.c:539
-msgid "NPH below 1; computing one phi angle"
-msgstr "Az NPH értéke 1 alatti; egyetlen phi-szög számítása"
-
-#: src/deck/deck_check.c:699
+#: src/deck/deck_check.c:609
 #, c-format
 msgid ""
-"%s card: tag 0 selects segment %d by absolute position in the structure, not "
-"within a tagged wire; give the wire a tag number and reference the segment "
-"within that tag unless absolute positioning is intended\n"
+"Surface wave mode (I1) unsupported: is 1, expected 0 or 2 to 6, so xnec2c "
+"skips this card"
 msgstr ""
-"%s-kártya: a 0 címke a(z) %d. szegmenst a szerkezetben elfoglalt abszolút "
-"helye alapján jelöli ki, nem egy címkézett huzalon belül; adjon a huzalnak "
-"címkeszámot, és az adott címkén belül hivatkozzon a szegmensre, hacsak nem "
-"abszolút pozicionálás a szándék\n"
+"A felületihullám-mód (I1) nem támogatott: értéke 1, 0 vagy 2–6 az elvárt, "
+"ezért az xnec2c kihagyja ezt a kártyát"
 
-#: src/deck/deck_check.c:709 src/geometry.c:787
+#: src/deck/deck_check.c:617
 #, c-format
 msgid ""
-"Parameter specifying segment\n"
-"position in a group of equal tags is zero"
+"Theta angle count (NTH) too small: is %d, expected at least 1, computing 1"
 msgstr ""
-"Szegmenst megadó paraméter\n"
-"pozíció azonos címkék csoportjában nulla"
+"A théta szögek száma (NTH) túl kicsi: értéke %d, legalább 1 az elvárt, a "
+"számítás 1 szöggel történik"
 
-#: src/deck/deck_check.c:722 src/geometry.c:806
+#: src/deck/deck_check.c:621
 #, c-format
 msgid ""
-"Segment tag number error: No segment found with tag %d.\n"
-"You are referencing an unknown tag or segment in a control card.\n"
-"Valid tags in your geometry are those assigned to GW/GA/GH/SP cards."
+"Phi angle count (NPH) too small: is %d, expected at least 1, computing 1"
 msgstr ""
-"Szegmens címkeszám hiba: Nem található szegmens %d címkével.\n"
-"Ismeretlen címkére vagy szegmensre hivatkozik egy vezérlőkártyán.\n"
-"Érvényes címkék a geometriában a GW/GA/GH/SP kártyákhoz rendelt címkék."
+"A fí szögek száma (NPH) túl kicsi: értéke %d, legalább 1 az elvárt, a "
+"számítás 1 szöggel történik"
+
+#: src/deck/deck_check.c:768
+#, c-format
+msgid "Tag %d not found: lowest geometry tag is %d, highest is %d"
+msgstr ""
+"%d. címke nem található: a geometria legalacsonyabb címkéje %d, a "
+"legmagasabb %d"
+
+#: src/deck/deck_check.c:774
+#, c-format
+msgid "Tag %d not found: the geometry holds no tagged segment"
+msgstr "%d. címke nem található: a geometria nem tartalmaz címkézett szegmenst"
+
+#: src/deck/deck_check.c:795
+#, c-format
+msgid ""
+"Segment chosen without a tag: segment %d of the whole structure is tag %d "
+"segment %d, expected that tag, as added wires shift the count"
+msgstr ""
+"Címke nélkül kiválasztott szegmens: a teljes szerkezet %d. szegmense a(z) "
+"%d. címke %d. szegmense, az elvárt megadás ez a címke, mert a hozzáadott "
+"huzalok eltolják a számozást"
+
+#: src/deck/deck_check.c:802
+#, c-format
+msgid ""
+"Segment chosen without a tag: segment %d counts through the whole structure, "
+"expected a tagged wire, as added wires shift the count"
+msgstr ""
+"Címke nélkül kiválasztott szegmens: a(z) %d. szegmens a teljes szerkezeten "
+"végigszámolva értendő, az elvárt megadás egy címkézett huzal, mert a "
+"hozzáadott huzalok eltolják a számozást"
+
+#: src/deck/deck_check.c:845
+#, c-format
+msgid "Segment position too small: is %d, must be at least %d"
+msgstr "A szegmenspozíció túl kicsi: értéke %d, legalább %d szükséges"
+
+#: src/deck/deck_check.c:864
+#, c-format
+msgid ""
+"Segment position too large: is %d, must be at most %d, the segment count of "
+"tag %d"
+msgstr ""
+"A szegmenspozíció túl nagy: értéke %d, legfeljebb %d lehet, ennyi a "
+"szegmensszáma ennek a címkének: %d"
 
 # xnec2c-exempt: symbol
-#: src/deck/deck_problem.c:122 src/deck/deck_problem.c:126
-#: src/deck/deck_problem.c:130 src/deck/deck_problem.c:292 src/interface.c:227
-#: src/opt_file.c:342 src/opt_file.c:658 src/utils.c:417 src/utils.c:419
+#: src/deck/deck_problem.c:278 src/deck/deck_problem.c:282
+#: src/deck/deck_problem.c:286 src/deck/deck_problem.c:616 src/interface.c:227
+#: src/opt_file.c:342 src/opt_file.c:658 src/utils.c:603 src/utils.c:605
 #, c-format
 msgid "%s\n"
 msgstr ""
 
-#: src/deck/deck_text.c:289
-#, c-format
-msgid "Moved CM card from the geometry into the comments"
-msgstr "CM-kártya áthelyezve a geometriából a megjegyzések közé"
-
-#: src/deck/deck_text.c:293
-#, c-format
-msgid "Moved CM card from the commands into the comments"
-msgstr "CM-kártya áthelyezve a parancsok közül a megjegyzések közé"
-
-#: src/deck/deck_text.c:380
-#, c-format
-msgid "Comments lacked their CE card; inserted one"
-msgstr "A megjegyzésekből hiányzott a CE-kártya; egy kártya beszúrva"
-
-#: src/deck/deck_text.c:406 src/input.c:1069
-#, c-format
-msgid "Command card in geometry section"
-msgstr "Parancskártya a geometria szakaszban"
-
-#: src/deck/deck_text.c:439 src/input.c:2372
+#: src/deck/deck_step_diag.c:57
 #, c-format
 msgid ""
-"Geometry data card error\n"
-"Unexpected EOF while reading input file\n"
-"Appending a default GE card"
+"Segment joined one way: tag %s segment %s joins one that does not join back, "
+"their ends must coincide"
 msgstr ""
-"Geometriai adatkártya hiba\n"
-"Váratlan fájlvég a bemeneti fájl olvasásakor\n"
-"Alapértelmezett GE kártya hozzáfűzése"
+"Egyirányú szegmenscsatlakozás: %s. címke %s. szegmense olyan szegmenshez "
+"csatlakozik, amely nem csatlakozik vissza, a végeiknek egybe kell esniük"
 
-#: src/deck/deck_text.c:446 src/input.c:2126
+#: src/deck/deck_step_diag.c:65
 #, c-format
 msgid ""
-"Command data card error\n"
-"Unexpected EOF while reading input file\n"
-"Appending a default EN card"
+"Matrix singular: coincident segments or conflicting network cards cause this"
 msgstr ""
-"Parancs adatkártya hiba\n"
-"Váratlan fájlvég a bemeneti fájl olvasásakor\n"
-"Alapértelmezett EN kártya hozzáfűzése"
+"A mátrix szinguláris: egybeeső szegmensek vagy ütköző hálózati kártyák "
+"okozzák"
 
-#: src/deck/deck_text.c:552 src/utils.c:784
+#: src/deck/deck_step_diag.c:72
 #, c-format
-msgid "xnec2c[%d]: %s: Failed to open file: %s\n"
-msgstr "xnec2c[%d]: %s: Fájl megnyitása sikertelen: %s\n"
+msgid ""
+"Sommerfeld ground did not converge: dielectric constant is %s, conductivity "
+"%s S/m, IPERF 0 avoids this integral"
+msgstr ""
+"A Sommerfeld-föld számítása nem konvergált: a dielektromos állandó %s, a "
+"vezetőképesség %s S/m, az IPERF 0 elkerüli ezt az integrált"
+
+#: src/deck/deck_step_diag.c:80
+#, c-format
+msgid ""
+"Load (LD) matches no segment: sets tag %s segments %s to %s, the structure "
+"holds %s segments"
+msgstr ""
+"A terhelés (LD) egyetlen szegmensre sem illeszkedik: beállítása %s. címke, "
+"%s – %s szegmens, a szerkezet %s szegmenst tartalmaz"
+
+#: src/deck/deck_step_diag.c:88
+#, c-format
+msgid "Computation stopped: an xnec2c internal check failed"
+msgstr "A számítás leállt: az xnec2c egyik belső ellenőrzése sikertelen"
+
+#: src/deck/deck_step_diag.c:94
+#, c-format
+msgid "Run problems not itemized: %s"
+msgstr "Tételesen fel nem sorolt futási problémák: %s"
+
+#: src/deck/deck_step_diag.c:101
+#, c-format
+msgid ""
+"Beam outside XY plane: gain peaks at θ = %s°, expected within %s° of 90° for "
+"antenna temperature"
+msgstr ""
+"A nyaláb az XY síkon kívül esik: a nyereség csúcsa θ = %s°, az "
+"antennahőmérséklethez legfeljebb %s° eltérés az elvárt a 90°-tól"
+
+#: src/deck/deck_step_diag.c:109
+#, c-format
+msgid "Average gain above lossless bound: is %s, expected at most %s"
+msgstr ""
+"Az átlagos nyereség a veszteségmentes korlát fölött van: értéke %s, "
+"legfeljebb %s az elvárt"
+
+#: src/deck/deck_step_diag.c:116
+#, c-format
+msgid ""
+"Field integral did not converge: a wire, field point or ground is too close "
+"to tag %s segment %s"
+msgstr ""
+"A mezőintegrál nem konvergált: egy huzal, mezőpont vagy a föld túl közel van "
+"ehhez: %s. címke %s. szegmens"
+
+#: src/deck/deck_step_diag.c:124
+#, c-format
+msgid ""
+"Matrix nearly singular: pivot is %s, expected at least %s, first seen at tag "
+"%s segment %s, nearly coincident wires or patches cause this"
+msgstr ""
+"A mátrix közel szinguláris: a főelem %s, legalább %s az elvárt, első "
+"előfordulás: %s. címke %s. szegmens, közel egybeeső huzalok vagy Patch "
+"elemek okozzák"
+
+#: src/deck/deck_step_diag.c:132
+#, c-format
+msgid ""
+"Matrix nearly singular: pivot is %s, expected at least %s, first seen at the "
+"patch centered at (%s, %s, %s) m, nearly coincident wires or patches cause "
+"this"
+msgstr ""
+"A mátrix közel szinguláris: a főelem %s, legalább %s az elvárt, első "
+"előfordulás: a (%s, %s, %s) m középpontú Patch, közel egybeeső huzalok vagy "
+"Patch elemek okozzák"
+
+#: src/deck/deck_step_diag.c:449
+#, c-format
+msgid "%s, at %.3f MHz"
+msgstr "%s, %.3f MHz frekvencián"
+
+#: src/deck/deck_step_diag.c:451
+#, c-format
+msgid "%s, at %.3f–%.3f MHz (all steps)"
+msgstr "%s, %.3f–%.3f MHz frekvencián (minden lépés)"
+
+#: src/deck/deck_step_diag.c:456
+#, c-format
+msgid "%s, at %.3f–%.3f MHz"
+msgstr "%s, %.3f–%.3f MHz frekvencián"
+
+#: src/deck/deck_text.c:400
+#, c-format
+msgid "CM card moved to the comments: stood among the geometry cards"
+msgstr "A CM-kártya a megjegyzésekhez került: a geometriakártyák között állt"
+
+#: src/deck/deck_text.c:404
+#, c-format
+msgid "CM card moved to the comments: stood among the command cards"
+msgstr "A CM-kártya a megjegyzésekhez került: a parancskártyák között állt"
+
+#: src/deck/deck_text.c:491
+#, c-format
+msgid "CE card added: the comments ended without one"
+msgstr "CE-kártya hozzáadva: a megjegyzések enélkül értek véget"
+
+#: src/deck/deck_text.c:517
+#, c-format
+msgid "GE card added: a command card followed the geometry cards without one"
+msgstr ""
+"GE-kártya hozzáadva: a geometriakártyákat enélkül követte parancskártya"
+
+#: src/deck/deck_text.c:565 src/input.c:2620
+#, c-format
+msgid "GE card added: the deck ended inside the geometry section"
+msgstr ""
+"GE-kártya hozzáadva: a kártyacsomag a geometriai szakaszon belül ért véget"
+
+#: src/deck/deck_text.c:570 src/input.c:2381
+#, c-format
+msgid "EN card added: the deck ended inside the command section"
+msgstr "EN-kártya hozzáadva: a kártyacsomag a parancsszakaszon belül ért véget"
+
+#: src/deck/deck_text.c:1268
+msgid "the whole structure"
+msgstr "a teljes szerkezet"
+
+#: src/deck/deck_text.c:1272
+msgid "every patch"
+msgstr "minden Patch"
+
+#: src/deck/deck_text.c:1277
+#, c-format
+msgid "tag %d and all after it"
+msgstr "%d. címke és minden utána következő"
+
+#: src/deck/deck_text.c:1281
+#, c-format
+msgid "tag %d"
+msgstr "%d. címke"
+
+#: src/deck/deck_text.c:1285
+#, c-format
+msgid "tags %d–%d"
+msgstr "%d–%d. címke"
+
+#: src/deck/deck_text.c:1312
+#, c-format
+msgid "%s line %d moved %s"
+msgstr "%s (%d. sor) áthelyezte ezt: %s"
+
+#: src/deck/deck_text.c:1317
+#, c-format
+msgid "%s line %d moved %s, adding %d to each tag"
+msgstr "%s (%d. sor) áthelyezte ezt: %s, minden címkéhez %d értéket adva"
+
+#: src/deck/deck_text.c:1323
+#, c-format
+msgid "%s line %d scaled %s by %g"
+msgstr "%s (%d. sor) átméretezte ezt: %s, %g szorzóval"
+
+#: src/deck/deck_text.c:1360
+#, c-format
+msgid "%s, after %s (%s line %d)"
+msgstr "%s, miután %s (%s, %d. sor)"
+
+#: src/deck/deck_text.c:1368
+#, c-format
+msgid "%s, after %s line %d copied tag %d (%s line %d) as tag %d"
+msgstr ""
+"%s, miután %s (%d. sor) lemásolta a(z) %d. címkét (%s, %d. sor) %d. címkeként"
+
+#: src/deck/deck_text.c:1378
+#, c-format
+msgid "%s, after %s line %d copied the patch of %s line %d"
+msgstr "%s, miután %s (%d. sor) lemásolta a Patchet innen: %s, %d. sor"
+
+#: src/deck/deck_text.c:1410
+#, c-format
+msgid "%s, then %s"
+msgstr "%s, majd %s"
+
+#: src/deck/deck_text.c:1415
+#, c-format
+msgid "%s, then %s line %d copied it as tag %d"
+msgstr "%s, majd %s (%d. sor) lemásolta %d. címkeként"
+
+#: src/deck/deck_text.c:1422
+#, c-format
+msgid "%s, then %s line %d copied it"
+msgstr "%s, majd %s (%d. sor) lemásolta"
+
+#: src/deck/deck_text.c:1794
+#, c-format
+msgid "tag %d segment %d"
+msgstr "%d. címke %d. szegmens"
+
+#: src/deck/deck_text.c:1798
+#, c-format
+msgid "tag %d segments %d–%d"
+msgstr "%d. címke %d–%d. szegmens"
+
+#: src/deck/deck_text.c:1820
+#, c-format
+msgid "%s (all)"
+msgstr "%s (összes)"
+
+#: src/deck/deck_text.c:1850
+#, c-format
+msgid "%s (%s line %d)"
+msgstr "%s (%s, %d. sor)"
 
 #: src/expr_edit.h:34
 msgid ""
@@ -4100,11 +4280,6 @@ msgid ""
 msgstr ""
 "Az értéket egy SY kifejezés vezérli.\n"
 "A(z) SY kártya szerkesztésével módosítható az érték."
-
-#: src/fields.c:938
-#, c-format
-msgid "step size limited at z= %10.5f"
-msgstr "lépésméret korlátozva Z= %10.5f értéknél"
 
 #: src/fork.c:337 src/fork.c:598
 #, c-format
@@ -4162,6 +4337,10 @@ msgstr "Impedancia (magnitúdó/fázis)"
 #: src/freqplots/freqplots_core.c:68 src/freqplots/graphs/smith_graph.c:512
 msgid "Smith Chart"
 msgstr "Smith-diagram"
+
+#: src/freqplots/freqplots_core.c:69
+msgid "Antenna Temperature"
+msgstr "Antennahőmérséklet"
 
 #: src/freqplots/freqplots_core.c:70 src/measurements.c:509
 msgid "Average Gain"
@@ -4241,17 +4420,7 @@ msgstr ""
 msgid "Not available: excitation defines no feedpoint"
 msgstr "Nem elérhető: a gerjesztés nem definiál táppontot"
 
-#: src/freqplots/freqplots_graph.c:137 src/freqplots/graphs/smith_graph.c:565
-#, c-format
-msgid "memory allocation for points failed\n"
-msgstr "memóriafoglalás a pontokhoz sikertelen\n"
-
-#: src/freqplots/freqplots_graph.c:138 src/freqplots/graphs/smith_graph.c:566
-#, c-format
-msgid "Draw_Graph():Memory allocation for points failed"
-msgstr "Draw_Graph():Memóriafoglalás a pontokhoz sikertelen"
-
-#: src/freqplots/freqplots_graph.c:184
+#: src/freqplots/freqplots_graph.c:177
 #, c-format
 msgid ""
 "min:%.2f\n"
@@ -4430,372 +4599,286 @@ msgstr ""
 msgid "VSWR vs Frequency"
 msgstr "VSWR a frekvencia függvényében"
 
-#: src/geom_edit.c:1677
+#: src/geom_edit.c:1667
 msgid "Corner 1 - X"
 msgstr "Sarok 1 - X"
 
-#: src/geom_edit.c:1679
+#: src/geom_edit.c:1669
 msgid "Corner 1 - Y"
 msgstr "Sarok 1 - Y"
 
-#: src/geom_edit.c:1681
+#: src/geom_edit.c:1671
 msgid "Corner 1 - Z"
 msgstr "Sarok 1 - Z"
 
-#: src/geom_edit.c:1683
+#: src/geom_edit.c:1673
 msgid "Corner 2 - X"
 msgstr "Sarok 2 - X"
 
-#: src/geom_edit.c:1685
+#: src/geom_edit.c:1675
 msgid "Corner 2 - Y"
 msgstr "Sarok 2 - Y"
 
-#: src/geom_edit.c:1687
+#: src/geom_edit.c:1677
 msgid "Corner 2 - Z"
 msgstr "Sarok 2 - Z"
 
-#: src/geom_edit.c:3491
+#: src/geom_edit.c:3453
 msgid "SY Card Editor"
 msgstr "SY kártya szerkesztő"
 
-#: src/geom_edit.c:3504
+#: src/geom_edit.c:3465
 msgid "SY definition (e.g. FREQ=146, LAMBDA=300/FREQ):"
 msgstr "SY definíció (pl. FREQ=146, LAMBDA=300/FREQ):"
 
-#: src/geom_edit.c:3640
+#: src/geometry.c:103
 #, c-format
-msgid "NEC2 editor window not open"
-msgstr "NEC2 szerkesztőablak nincs megnyitva"
+msgid "Segments coincide: %s with %s"
+msgstr "Egybeeső szegmensek: %s és %s"
+
+#: src/geometry.c:111
+#, c-format
+msgid ""
+"Segment ends nearly meet: are %3$s m apart, NEC2 joins ends within %4$s m, "
+"%1$s and %2$s"
+msgstr ""
+"A szegmensvégek majdnem összeérnek: távolságuk %3$s m, a NEC2 a %4$s m "
+"távolságon belüli végeket köti össze, %1$s és %2$s"
 
 #: src/geometry.c:120
 #, c-format
-msgid "Number of segments < 1"
-msgstr "Szegmensek száma < 1"
+msgid ""
+"Segment too short beside neighbor: %1$s is %3$s m, expected at least %4$s m, "
+"%5$s%% of %2$s"
+msgstr ""
+"A szegmens túl rövid a szomszédja mellett: %1$s hossza %3$s m, legalább %4$s "
+"m az elvárt, %5$s%%-a ennek: %2$s"
 
-#: src/geometry.c:297
+#: src/geometry.c:123
+#, c-format
+msgid ""
+"Segment too short beside neighbor: %1$s are %3$s m, expected at least %4$s "
+"m, %5$s%% of %2$s"
+msgstr ""
+"A szegmens túl rövid a szomszédja mellett: %1$s hossza egyenként %3$s m, "
+"legalább %4$s m az elvárt, %5$s%%-a ennek: %2$s"
+
+#: src/geometry.c:132
+#, c-format
+msgid "Segment too short: %s is %s m, expected at least %s m (%s λ) at %s MHz"
+msgstr ""
+"A szegmens túl rövid: %s hossza %s m, legalább %s m (%s λ) az elvárt %s MHz "
+"frekvencián"
+
+#: src/geometry.c:135
+#, c-format
+msgid "Segment too short: %s are %s m, expected at least %s m (%s λ) at %s MHz"
+msgstr ""
+"A szegmens túl rövid: %s hossza egyenként %s m, legalább %s m (%s λ) az "
+"elvárt %s MHz frekvencián"
+
+#: src/geometry.c:144
+#, c-format
+msgid "Segment too long: %s is %s m, expected at most %s m (%s λ) at %s MHz"
+msgstr ""
+"A szegmens túl hosszú: %s hossza %s m, legfeljebb %s m (%s λ) az elvárt %s "
+"MHz frekvencián"
+
+#: src/geometry.c:147
+#, c-format
+msgid "Segment too long: %s are %s m, expected at most %s m (%s λ) at %s MHz"
+msgstr ""
+"A szegmens túl hosszú: %s hossza egyenként %s m, legfeljebb %s m (%s λ) az "
+"elvárt %s MHz frekvencián"
+
+#: src/geometry.c:156
+#, c-format
+msgid ""
+"Segment long for fast-changing current: %s is %s m, expected at most %s m "
+"(%s λ) at %s MHz"
+msgstr ""
+"A szegmens hosszú a gyorsan változó áramhoz: %s hossza %s m, legfeljebb %s m "
+"(%s λ) az elvárt %s MHz frekvencián"
+
+#: src/geometry.c:159
+#, c-format
+msgid ""
+"Segment long for fast-changing current: %s are %s m, expected at most %s m "
+"(%s λ) at %s MHz"
+msgstr ""
+"A szegmens hosszú a gyorsan változó áramhoz: %s hossza egyenként %s m, "
+"legfeljebb %s m (%s λ) az elvárt %s MHz frekvencián"
+
+#: src/geometry.c:168
+#, c-format
+msgid ""
+"Segment too thick for thin-wire kernel: %s has length/radius %s, expected at "
+"least %s, or %s with an EK card"
+msgstr ""
+"A szegmens túl vastag a vékonyhuzal-magfüggvényhez: %s hossz/sugár aránya "
+"%s, legalább %s az elvárt, vagy %s EK-kártyával"
+
+#: src/geometry.c:171
+#, c-format
+msgid ""
+"Segment too thick for thin-wire kernel: %s have length/radius %s, expected "
+"at least %s, or %s with an EK card"
+msgstr ""
+"A szegmens túl vastag a vékonyhuzal-magfüggvényhez: %s hossz/sugár aránya "
+"egyenként %s, legalább %s az elvárt, vagy %s EK-kártyával"
+
+#: src/geometry.c:180
+#, c-format
+msgid ""
+"Segment too thick for extended kernel: %s has length/radius %s, expected at "
+"least %s"
+msgstr ""
+"A szegmens túl vastag a kiterjesztett magfüggvényhez: %s hossz/sugár aránya "
+"%s, legalább %s az elvárt"
+
+#: src/geometry.c:183
+#, c-format
+msgid ""
+"Segment too thick for extended kernel: %s have length/radius %s, expected at "
+"least %s"
+msgstr ""
+"A szegmens túl vastag a kiterjesztett magfüggvényhez: %s hossz/sugár aránya "
+"egyenként %s, legalább %s az elvárt"
+
+#: src/geometry.c:192
+#, c-format
+msgid ""
+"Thin-wire kernel imprecise: %s has length/radius %s, expected at least %s, "
+"or %s with an EK card, for error within 1%%"
+msgstr ""
+"A vékonyhuzal-magfüggvény pontatlan: %s hossz/sugár aránya %s, legalább %s "
+"az elvárt, vagy %s EK-kártyával, az 1%%-on belüli hibához"
+
+#: src/geometry.c:195
+#, c-format
+msgid ""
+"Thin-wire kernel imprecise: %s have length/radius %s, expected at least %s, "
+"or %s with an EK card, for error within 1%%"
+msgstr ""
+"A vékonyhuzal-magfüggvény pontatlan: %s hossz/sugár aránya egyenként %s, "
+"legalább %s az elvárt, vagy %s EK-kártyával, az 1%%-on belüli hibához"
+
+#: src/geometry.c:204
+#, c-format
+msgid ""
+"Extended kernel imprecise: %s has length/radius %s, expected at least %s for "
+"error within 1%%"
+msgstr ""
+"A kiterjesztett magfüggvény pontatlan: %s hossz/sugár aránya %s, legalább %s "
+"az elvárt az 1%%-on belüli hibához"
+
+#: src/geometry.c:207
+#, c-format
+msgid ""
+"Extended kernel imprecise: %s have length/radius %s, expected at least %s "
+"for error within 1%%"
+msgstr ""
+"A kiterjesztett magfüggvény pontatlan: %s hossz/sugár aránya egyenként %s, "
+"legalább %s az elvárt az 1%%-on belüli hibához"
+
+#: src/geometry.c:224
+#, c-format
+msgid ""
+"Segment below ground: tag %d segment %d reaches z = %.4g m, must be at least "
+"0 m"
+msgstr ""
+"A szegmens a föld alatt van: %d. címke %d. szegmense eléri a z = %.4g m "
+"értéket, legalább 0 m szükséges"
+
+#: src/geometry.c:243
+#, c-format
+msgid ""
+"Segment in or across mirror plane: tag %d segment %d runs %s = %.4g to %.4g "
+"m, must stay on one side"
+msgstr ""
+"A szegmens a tükörsíkban van vagy metszi azt: %d. címke %d. szegmensének "
+"kiterjedése %s = %.4g – %.4g m, egy oldalon kell maradnia"
+
+#: src/geometry.c:262
+#, c-format
+msgid ""
+"Patch center in mirror plane: is at (%.4g, %.4g, %.4g) m, its %s must not be "
+"0"
+msgstr ""
+"A Patch középpontja a tükörsíkban van: helye (%.4g, %.4g, %.4g) m, %s "
+"koordinátája nem lehet 0"
+
+#: src/geometry.c:510
 #, c-format
 msgid "Error in conect(): np > n"
 msgstr "Hiba a conect()-ben: np > n"
 
-#: src/geometry.c:328 src/geometry.c:379
-#, c-format
-msgid "geometry data error: segment %d extends below ground\n"
-msgstr "geometriai adathiba: a(z) %d szegmens a föld alá nyúlik\n"
-
-#: src/geometry.c:332 src/geometry.c:383
+#: src/geometry.c:598
 #, c-format
 msgid ""
-"Geometry data error\n"
-"Segment extends below ground"
+"Segment lies in the ground: tag %d segment %d has both ends at z = 0 m, one "
+"end must be above 0 m"
 msgstr ""
-"Geometriai adathiba\n"
-"Szegmens a föld alá nyúlik"
+"A szegmens a földben fekszik: %d. címke %d. szegmensének mindkét vége z = 0 "
+"m magasságban van, az egyik végnek 0 m fölött kell lennie"
 
-#: src/geometry.c:392
-#, c-format
-msgid "geometry data error: segment %d lies in ground plane\n"
-msgstr "geometriai adathiba: a(z) %d szegmens a földsíkban van\n"
-
-#: src/geometry.c:396
-#, c-format
-msgid ""
-"Geometry data error\n"
-"Segment lies in ground plane"
-msgstr ""
-"Geometriai adathiba\n"
-"Szegmens a földsíkban van"
-
-#: src/geometry.c:486
+#: src/geometry.c:689
 #, c-format
 msgid "Error: ipsym = 0"
 msgstr "Hiba: ipsym = 0"
 
-#: src/geometry.c:539
+#: src/geometry.c:745
 #, c-format
 msgid ""
-"Segment connection count exceeds a full mesh, which is unlikely: data.n=%ld "
-"segj.maxcon=%lu\n"
+"Segment connections too many: tag %d segment %d holds %d, must be at most "
+"%d, overlapping segments cause this"
 msgstr ""
-"Szegmens csatlakozások száma meghaladja a teljes hálót, ami valószínűtlen: "
-"data.n=%ld segj.maxcon=%lu\n"
+"Túl sok szegmenscsatlakozás: %d. címke %d. szegmensének csatlakozásszáma %d, "
+"legfeljebb %d lehet, egymást átfedő szegmensek okozzák"
 
-#: src/geometry.c:544
+#: src/geometry.c:1369
 #, c-format
 msgid ""
-"Segment connection count exceeds a full mesh, which is unlikely!\n"
-"Check for overlapping or nearly-connected segments\n"
+"Quadrilateral patch not flat: its halves tilt %.4g° apart, must be at most "
+"%.4g°"
 msgstr ""
-"Szegmens csatlakozások száma meghaladja a teljes hálót, ami valószínűtlen!\n"
-"Ellenőrizze az átfedő vagy majdnem csatlakozó szegmenseket\n"
+"A négyszög alakú Patch nem sík: a két fele %.4g° szöget zár be egymással, "
+"legfeljebb %.4g° lehet"
 
-#: src/geometry.c:786
-#, c-format
-msgid ""
-"check data, parameter specifying segment: position in a group of equal tags "
-"must not be zero\n"
-msgstr ""
-"ellenőrizze az adatokat, szegmenst megadó paraméter: pozíció azonos címkék "
-"csoportjában nem lehet nulla\n"
-
-#: src/geometry.c:802
-#, c-format
-msgid "no segment has an itag of %d\n"
-msgstr "nincs szegmens %d itag értékkel\n"
-
-#: src/geometry.c:1083
-#, c-format
-msgid ""
-"Corners of quadrilateral\n"
-"patch do not lie in a plane"
-msgstr ""
-"Négyszög sarkai:\n"
-"a patch nem egy síkban van"
-
-#: src/geometry.c:1188 src/geometry.c:1271 src/geometry.c:1355
-#, c-format
-msgid "geometry data error: segment %d lies in plane of symmetry\n"
-msgstr "geometriai adathiba: a(z) %d szegmens a szimmetriasíkban van\n"
-
-#: src/geometry.c:1192 src/geometry.c:1275 src/geometry.c:1359
-#, c-format
-msgid ""
-"Geometry data error\n"
-"Segment lies in plane of symmetry"
-msgstr ""
-"Geometriai adathiba\n"
-"Szegmens a szimmetriasíkban van"
-
-#: src/geometry.c:1228 src/geometry.c:1311 src/geometry.c:1392
-#, c-format
-msgid "geometry data error: patch %d lies in plane of symmetry\n"
-msgstr "geometriai adathiba: a(z) %d patch a szimmetriasíkban van\n"
-
-#: src/geometry.c:1232 src/geometry.c:1315 src/geometry.c:1396
-#, c-format
-msgid ""
-"Geometry data error\n"
-"Patch lies in plane of symmetry"
-msgstr ""
-"Geometriai adathiba\n"
-"Patch a szimmetriasíkban van"
-
-#: src/geometry.c:1505
-msgid "Probable invalid segment geometry.\n"
-msgstr "Valószínűleg érvénytelen szegmens geometria.\n"
-
-#: src/geometry.c:1507
-#, c-format
-msgid ""
-"Invalid segment geometry.\n"
-"See warnings in the console for detail.\n"
-"Trying to continue..."
-msgstr ""
-"Érvénytelen szegmens geometria.\n"
-"Részletekért lásd a konzol figyelmeztetéseit.\n"
-"Folytatási kísérlet..."
-
-#: src/geometry.c:1538
-#, c-format
-msgid ""
-"tag=%d/seg=%d: endpoint distance=%.3e is too close (below connection "
-"threshold=%.3e); segment will connect to itself\n"
-msgstr ""
-"tag=%d/seg=%d: végpont távolság=%.3e túl közel van (csatlakozási küszöb=%.3e "
-"alatt); a szegmens önmagához fog csatlakozni\n"
-
-#: src/geometry.c:1543
-#, c-format
-msgid "tag=%d: suppressing additional self-connection warnings\n"
-msgstr "tag=%d: további öncsatlakozási figyelmeztetések elnyomva\n"
-
-#: src/geometry.c:1589
-#, c-format
-msgid ""
-"tag=%d/seg=%d: coincides with tag=%d/seg=%d; NEC2 cannot separate the "
-"currents of coincident segments\n"
-msgstr ""
-"tag=%d/seg=%d: egybeesik a tag=%d/seg=%d szegmenssel; a NEC2 nem tudja "
-"szétválasztani az egybeeső szegmensek áramait\n"
-
-#: src/geometry.c:1594
-#, c-format
-msgid "tag=%d: suppressing additional coincident segment warnings\n"
-msgstr ""
-"tag=%d: az egybeeső szegmensekre vonatkozó további figyelmeztetések "
-"elnyomva\n"
-
-#: src/geometry.c:1641
-#, c-format
-msgid ""
-"tag=%d/seg=%d: end gap=%.3e to tag=%d/seg=%d lies beyond connection "
-"threshold=%.3e but within %gx of it; NEC2 leaves these ends unconnected\n"
-msgstr ""
-"tag=%d/seg=%d: a végpontok közötti gap=%.3e a tag=%d/seg=%d felé meghaladja "
-"a csatlakozási threshold=%.3e értéket, de annak %gx-es értékén belül marad; "
-"a NEC2 ezeket a végeket nem kapcsolja össze\n"
-
-#: src/geometry.c:1647
-#, c-format
-msgid "tag=%d: suppressing additional near-miss junction warnings\n"
-msgstr ""
-"tag=%d: a közel eső csatlakozásokra vonatkozó további figyelmeztetések "
-"elnyomva\n"
-
-#: src/geometry.c:1702
-#, c-format
-msgid ""
-"tag=%d/seg=%d: length=%.3e is too short (and close enough) to tag=%d/seg=%d "
-"length=%.3e that connection detection may fail or short\n"
-msgstr ""
-"tag=%d/seg=%d: hossz=%.3e túl rövid (és elég közel van) tag=%d/seg=%d hossz="
-"%.3e-hez, a csatlakozás észlelése sikertelen lehet vagy rövidzárlatot "
-"okozhat\n"
-
-#: src/geometry.c:1708
-#, c-format
-msgid ""
-"tag=%d: suppressing additional connection detection may fail or short "
-"warnings\n"
-msgstr ""
-"tag=%d: további 'csatlakozás észlelése sikertelen vagy rövidzárlat' "
-"figyelmeztetések elnyomva\n"
-
-#: src/geometry.c:1742
-#, c-format
-msgid ""
-"tag=%d/seg=%d: length/wavelength ratio of %.3f < 0.001; similarity of "
-"current components leads to numerical inaccuracies (min=0.001, fine=0.05, "
-"recommended <= 0.1)\n"
-msgstr ""
-"tag=%d/seg=%d: hossz/hullámhossz arány %.3f < 0.001; az áramkomponensek "
-"hasonlósága numerikus pontatlanságokhoz vezet (min=0.001, megfelelő=0.05, "
-"ajánlott <= 0.1)\n"
-
-#: src/geometry.c:1747
-#, c-format
-msgid "tag=%d: suppressing additional short wavelength ratio errors\n"
-msgstr "tag=%d: további rövid hullámhossz arány hibák elnyomva\n"
-
-#: src/geometry.c:1762
-#, c-format
-msgid ""
-"tag=%d/seg=%d: length/wavelength ratio of %.3f > 0.1; current sampling "
-"resolution limited by segment spacing (min=0.001, fine=0.05, recommended <= "
-"0.1)\n"
-msgstr ""
-"tag=%d/seg=%d: hossz/hullámhossz arány %.3f > 0.1; árammintavételi felbontás "
-"korlátozott a szegmenstávolság miatt (min=0.001, megfelelő=0.05, ajánlott <= "
-"0.1)\n"
-
-#: src/geometry.c:1767
-#, c-format
-msgid "tag=%d: suppressing additional long wavelength ratio warnings\n"
-msgstr "tag=%d: további hosszú hullámhossz arány figyelmeztetések elnyomva\n"
-
-#: src/geometry.c:1782
-#, c-format
-msgid ""
-"tag=%d/seg=%d: length/wavelength ratio of %.3f > 0.05; shorter segments "
-"increase accuracy in regions of rapid current change (min=0.001, fine=0.05, "
-"recommended <=0.1)\n"
-msgstr ""
-"tag=%d/seg=%d: hossz/hullámhossz arány %.3f > 0.05; rövidebb szegmensek "
-"növelik a pontosságot a gyors áramváltozás régióiban (min=0.001, "
-"megfelelő=0.05, ajánlott <=0.1)\n"
-
-#: src/geometry.c:1787
-#, c-format
-msgid "tag=%d: suppressing additional accuracy improvement suggestions\n"
-msgstr "tag=%d: további pontosságjavítási javaslatok elnyomva\n"
-
-#: src/geometry.c:1818
-#, c-format
-msgid ""
-"tag=%d/seg=%d: length/radius ratio of %.1f < 2.0; standard thin-wire kernel "
-"field error exceeds 1%% by a large margin (min=2.0, 1%%accurate=8.0)\n"
-msgstr ""
-"tag=%d/seg=%d: hossz/sugár arány %.1f < 2.0; standard vékonyhuzal kernel "
-"mezőhiba jelentősen meghaladja az 1%%-ot (min=2.0, 1%% pontos=8.0)\n"
-
-#: src/geometry.c:1823
-#, c-format
-msgid "tag=%d: suppressing additional standard kernel ratio errors\n"
-msgstr "tag=%d: további standard kernel arány hibák elnyomva\n"
-
-#: src/geometry.c:1838
-#, c-format
-msgid ""
-"tag=%d/seg=%d: length/radius ratio of %.1f < 8.0; standard thin-wire kernel "
-"field error exceeds 1%% (min=2.0, 1%%accurate=8.0)\n"
-msgstr ""
-"tag=%d/seg=%d: hossz/sugár arány %.1f < 8.0; standard vékonyhuzal kernel "
-"mezőhiba meghaladja az 1%%-ot (min=2.0, 1%% pontos=8.0)\n"
-
-#: src/geometry.c:1843
-#, c-format
-msgid "tag=%d: suppressing additional standard kernel ratio warnings\n"
-msgstr "tag=%d: további standard kernel arány figyelmeztetések elnyomva\n"
-
-#: src/geometry.c:1859
-#, c-format
-msgid ""
-"tag=%d/seg=%d: length/radius ratio of %.1f < 0.5; extended thin-wire kernel "
-"field error exceeds 1%% by a large margin (min=0.5, 1%%accurate=2.0)\n"
-msgstr ""
-"tag=%d/seg=%d: hossz/sugár arány %.1f < 0.5; kiterjesztett vékonyhuzal "
-"kernel mezőhiba jelentősen meghaladja az 1%%-ot (min=0.5, 1%% pontos=2.0)\n"
-
-#: src/geometry.c:1864
-#, c-format
-msgid "tag=%d: suppressing additional extended kernel ratio errors\n"
-msgstr "tag=%d: további kiterjesztett kernel arány hibák elnyomva\n"
-
-#: src/geometry.c:1879
-#, c-format
-msgid ""
-"tag=%d/seg=%d: length/radius ratio of %.1f < 2.0; extended thin-wire kernel "
-"field error exceeds 1%% (min=0.5, 1%%accurate=2.0)\n"
-msgstr ""
-"tag=%d/seg=%d: hossz/sugár arány %.1f < 2.0; kiterjesztett vékonyhuzal "
-"kernel mezőhiba meghaladja az 1%%-ot (min=0.5, 1%% pontos=2.0)\n"
-
-#: src/geometry.c:1884
-#, c-format
-msgid "tag=%d: suppressing additional extended kernel ratio warnings\n"
-msgstr "tag=%d: további kiterjesztett kernel arány figyelmeztetések elnyomva\n"
-
-#: src/geometry.c:1901
+#: src/geometry.c:2010
 #, c-format
 msgid "Skipping overlap check for %d segments (use --force-verify to enable)\n"
 msgstr ""
 "Átfedés-ellenőrzés kihagyva %d szegmensnél (használja a --force-verify "
 "opciót az engedélyezéshez)\n"
 
-#: src/geometry.c:1905
+#: src/geometry.c:2014
 #, c-format
 msgid "Forcing overlap check for %d segments\n"
 msgstr "Átfedés-ellenőrzés kényszerítve %d szegmensnél\n"
 
-#: src/geometry.c:1917
-#, c-format
-msgid "skipping frequency-dependent checks - no frequency data\n"
-msgstr "frekvenciafüggő ellenőrzések kihagyva - nincs frekvenciaadat\n"
-
-#: src/gnuplot.c:43
-msgid "Gnuplot Data"
-msgstr "Gnuplot adatok"
-
-#: src/gnuplot.c:43 src/gnuplot.c:93 src/gnuplot.c:162
-#, c-format
+#: src/gnuplot.c:29
 msgid "Cannot save: the frequency sweep is incomplete"
 msgstr "Nem menthető: a frekvenciapásztázás nincs befejezve"
 
-#: src/gnuplot.c:57
+#: src/gnuplot.c:31
+msgid ""
+"Cannot save: S-parameters need a feedpoint impedance, which this excitation "
+"does not provide"
+msgstr ""
+"Nem menthető: az S-paraméterekhez betáplálási pont impedanciára van szükség, "
+"amelyet ez a gerjesztés nem biztosít"
+
+#: src/gnuplot.c:95
+msgid "Gnuplot Data"
+msgstr "Gnuplot adatok"
+
+#: src/gnuplot.c:109
 #, c-format
 msgid "# Reference impedance Z0 = %.2f Ohm\n"
 msgstr "# Referencia impedancia Z0 = %.2f Ohm\n"
 
-#: src/gnuplot.c:59
+#: src/gnuplot.c:111
 #, c-format
 msgid ""
 "# To plot in gnuplot you can modify this command.  Presently it plots MHz vs "
@@ -4805,66 +4888,57 @@ msgstr ""
 "zreal és zimag értékeket ábrázol:\n"
 
 # xnec2c-exempt: notation
-#: src/gnuplot.c:60
+#: src/gnuplot.c:112
 #, c-format
 msgid ""
 "#    plot for [i=2:3]  'filename.gplot' using 1:i with lines smooth bezier "
 "title columnhead(i);\n"
 msgstr ""
 
-#: src/gnuplot.c:93 src/gnuplot.c:103
+#: src/gnuplot.c:146
 msgid "Touchstone Data"
 msgstr "Touchstone adatok"
 
-#: src/gnuplot.c:104
-#, c-format
-msgid ""
-"Cannot save: S-parameters need a feedpoint impedance, which this excitation "
-"does not provide"
-msgstr ""
-"Nem menthető: az S-paraméterekhez betáplálási pont impedanciára van szükség, "
-"amelyet ez a gerjesztés nem biztosít"
-
-#: src/gnuplot.c:120
+#: src/gnuplot.c:162
 #, c-format
 msgid "! Reference impedance Z0 = %.2f Ohm\n"
 msgstr "! Referencia impedancia Z0 = %.2f Ohm\n"
 
-#: src/gnuplot.c:162
+#: src/gnuplot.c:205
 msgid "CSV Data"
 msgstr "CSV adatok"
 
-#: src/gnuplot.c:245
+#: src/gnuplot.c:288
 #, c-format
 msgid "# Near E field\n"
 msgstr "# Közeli E mező\n"
 
-#: src/gnuplot.c:272
+#: src/gnuplot.c:315
 #, c-format
 msgid "# Near H field\n"
 msgstr "# Közeli H mező\n"
 
-#: src/gnuplot.c:312
+#: src/gnuplot.c:355
 #, c-format
 msgid "# Poynting Vector\n"
 msgstr "# Poynting-vektor\n"
 
-#: src/gnuplot.c:373
+#: src/gnuplot.c:416
 #, c-format
 msgid "# Radiation Pattern\n"
 msgstr "# Sugárzási diagram\n"
 
-#: src/gnuplot.c:508
+#: src/gnuplot.c:551
 #, c-format
 msgid "# structure patch segments\n"
 msgstr "# struktúra patch szegmensek\n"
 
-#: src/gnuplot.c:543
+#: src/gnuplot.c:586
 #, c-format
 msgid "# structure wire segments\n"
 msgstr "# struktúra huzalszegmensek\n"
 
-#: src/gnuplot.c:573
+#: src/gnuplot.c:616
 #, c-format
 msgid ""
 "View with: gnuplot -e \"set terminal qt; splot '%s' with lines; pause mouse "
@@ -4873,11 +4947,11 @@ msgstr ""
 "Megtekintés: gnuplot -e \"set terminal qt; splot '%s' with lines; pause "
 "mouse close\"\n"
 
-#: src/gnuplot.c:585
+#: src/gnuplot.c:628
 msgid "Save Currents and Charges to CSV"
 msgstr "Áramok és töltések mentése CSV-be"
 
-#: src/gnuplot.c:586
+#: src/gnuplot.c:629
 #, c-format
 msgid ""
 "You must enable current data by clicking \"Currents\" or \"Charges\"in the "
@@ -4886,11 +4960,11 @@ msgstr ""
 "Az áramadatok engedélyezéséhez kattintson az \"Áramok\" vagy a \"Töltések\" "
 "gombra a fő xnec2c ablakban."
 
-#: src/gnuplot.c:651 src/gnuplot.c:661
+#: src/gnuplot.c:694 src/gnuplot.c:704
 msgid "Save Patch Currents to CSV"
 msgstr "Patch áramok mentése CSV-be"
 
-#: src/gnuplot.c:652
+#: src/gnuplot.c:695
 #, c-format
 msgid ""
 "You must enable current data by clicking \"Currents\" or \"Charges\" in the "
@@ -4899,268 +4973,288 @@ msgstr ""
 "Az áramadatok engedélyezéséhez kattintson az \"Áramok\" vagy a \"Töltések\" "
 "gombra a fő xnec2c ablakban."
 
-#: src/gnuplot.c:662
+#: src/gnuplot.c:705
 #, c-format
 msgid "No surface patches in this model."
 msgstr "Nincsenek felületi patch-ek ebben a modellben."
 
-#: src/ground.c:110
-#, c-format
-msgid "b less than a"
-msgstr "b kisebb, mint a"
-
-#: src/ground.c:235
-#, c-format
-msgid "step size limited at z = %12.5E\n"
-msgstr "lépésméret korlátozva Z = %12.5E értéknél\n"
-
-#: src/input.c:161
+#: src/input.c:74
 #, c-format
 msgid ""
-"Error reading Comments\n"
-"Unexpected EOF (End of File)"
+"Segment lacks length or radius: %s is %s m long with radius %s m, both must "
+"be above 0 m"
 msgstr ""
-"Hiba a megjegyzések olvasásakor\n"
-"Váratlan EOF (fájl vége)"
+"A szegmensnek nincs hossza vagy sugara: %s hossza %s m, sugara %s m, "
+"mindkettőnek 0 m-nél nagyobbnak kell lennie"
 
-#: src/input.c:175
+#: src/input.c:77
 #, c-format
 msgid ""
-"Error reading Comments\n"
-"Comment mnemonic short or missing"
+"Segment lacks length or radius: %s are %s m long with radius %s m, both must "
+"be above 0 m"
 msgstr ""
-"Hiba a megjegyzések olvasásakor\n"
-"Megjegyzés mnemonik rövid vagy hiányzik"
+"A szegmensnek nincs hossza vagy sugara: %s hossza egyenként %s m, sugara %s "
+"m, mindkettőnek 0 m-nél nagyobbnak kell lennie"
 
-#: src/input.c:186
+#: src/input.c:246
+#, c-format
+msgid "Spurious character %s: column %d, delete it"
+msgstr "Felesleges karakter, %s: %d. oszlop, törölni kell"
+
+#: src/input.c:260
 #, c-format
 msgid ""
-"Read_Comments():\n"
-" Error reading input file\n"
-"Comment mnemonic incorrect"
+"Card name incomplete: holds %d of its 2 letters, a line must start with a "
+"card name"
 msgstr ""
-"Read_Comments():\n"
-" Hiba a bemeneti fájl olvasásakor\n"
-"Megjegyzés mnemonik helytelen"
+"A kártyanév hiányos: %d betűt tartalmaz a szükséges 2 helyett, a sornak "
+"kártyanévvel kell kezdődnie"
 
-#: src/input.c:253
-#, c-format
-msgid "%s data card error: Spurious character '%c' at column %d\n"
-msgstr "%s adatkártya hiba: Váratlan karakter '%c' a(z) %d. oszlopban\n"
-
-#: src/input.c:359
-#, c-format
-msgid "%s: expression evaluation failed for \"%s\"\n"
-msgstr "%s: kifejezés kiértékelése sikertelen ehhez: \"%s\"\n"
-
-#: src/input.c:403
-#, c-format
-msgid "SY card: no line content available"
-msgstr "SY kártya: nincs elérhető sortartalom"
-
-#: src/input.c:420
-#, c-format
-msgid "SY card: missing '=' in definition"
-msgstr "SY kártya: hiányzó '=' a definícióban"
-
-#: src/input.c:459
-#, c-format
-msgid "SY card: symbol definition failed for %s=%s\n"
-msgstr "SY kártya: szimbólum definíció sikertelen ehhez: %s=%s\n"
-
-#: src/input.c:608
+#: src/input.c:276
 #, c-format
 msgid ""
-"GC card follows a GW card\n"
-"with non-zero wire radius"
+"Card name unknown: xnec2c reads no geometry or command card of this name"
 msgstr ""
-"GC kártya követ egy GW kártyát\n"
-"nem nulla huzalsugárral"
+"A kártyanév ismeretlen: az xnec2c nem olvas ilyen nevű geometria- vagy "
+"parancskártyát"
 
-#: src/input.c:622
+#: src/input.c:366
+#, c-format
+msgid "%s, in \"%s\""
+msgstr "%s, itt: \"%s\""
+
+#: src/input.c:475
+#, c-format
+msgid "Symbol %s overridden: Symbol Overrides sets %g, this card sets %g"
+msgstr ""
+"%s szimbólum felülbírálva: a Szimbólum-felülbírálások beállítása %g, ezé a "
+"kártyáé %g"
+
+#: src/input.c:502
+#, c-format
+msgid "Symbol definition missing: the card is empty, must hold name=value"
+msgstr ""
+"A szimbólumdefiníció hiányzik: a kártya üres, név=érték alakú tartalom "
+"szükséges"
+
+#: src/input.c:521
+#, c-format
+msgid "Symbol definition %d incomplete: holds no =, must be name=value"
+msgstr ""
+"%d. szimbólumdefiníció hiányos: nem tartalmaz = jelet, név=érték alak "
+"szükséges"
+
+#: src/input.c:681
+#, c-format
+msgid "Tag increment (ITI) negative: is %d, must be at least %d"
+msgstr "A címkenövekmény (ITI) negatív: értéke %d, legalább %d szükséges"
+
+#: src/input.c:704
+#, c-format
+msgid "First field (I1) not blank: is %d, must be 0 on this card"
+msgstr "Az első mező (I1) nem üres: értéke %d, ezen a kártyán 0 szükséges"
+
+#: src/input.c:814
 #, c-format
 msgid ""
-"Geometry data error\n"
-"No GC card for tapered wire"
+"GC card unexpected: GW line %d sets radius %g m, a taper requires radius 0"
 msgstr ""
-"Geometriai adathiba\n"
-"Nincs GC kártya a kúpos huzalhoz"
+"Váratlan GC-kártya: a GW-kártya (%d. sor) %g m sugarat állít be, a "
+"kúposításhoz 0 sugár szükséges"
 
-#: src/input.c:653
-#, c-format
-msgid "No GW card before GC card"
-msgstr "Nincs GW kártya a GC kártya előtt"
-
-#: src/input.c:662
-#, c-format
-msgid "Geometry GX data card error"
-msgstr "Geometriai GX adatkártya hiba"
-
-#: src/input.c:686
-#, c-format
-msgid "Geometry GR data card error"
-msgstr "Geometriai GR adatkártya hiba"
-
-#: src/input.c:744
-#, c-format
-msgid "No geometry data cards"
-msgstr "Nincsenek geometriai adatkártyák"
-
-#: src/input.c:757
-#, c-format
-msgid "Probable invalid segment geometry (see above)\n"
-msgstr "Valószínűleg érvénytelen szegmens geometria (lásd fent)\n"
-
-#: src/input.c:760
-#, c-format
-msgid "verify_segments() passed\n"
-msgstr "verify_segments() sikeres\n"
-
-#: src/input.c:797
-#, c-format
-msgid "segment data error: tag=%d si=%f, bi=%f\n"
-msgstr "szegmens adathiba: tag=%d si=%f, bi=%f\n"
-
-#: src/input.c:802
-#, c-format
-msgid "Segment data error, zero-length line?  See console."
-msgstr "Szegmens adathiba, nulla hosszúságú vonal? Lásd a konzolt."
-
-#: src/input.c:870
-#, c-format
-msgid "Patch data error"
-msgstr "Patch adathiba"
-
-#: src/input.c:900
+#: src/input.c:828
 #, c-format
 msgid ""
-"SC card follows an SP card\n"
-"with arbitrary patch type"
+"Wire radius (RAD) missing: is 0, must be above 0 unless a readable GC card "
+"follows"
 msgstr ""
-"SC kártya követ egy SP kártyát\n"
-"tetszőleges patch típussal"
+"A huzalsugár (RAD) hiányzik: értéke 0, 0-nál nagyobb érték szükséges, "
+"kivéve, ha olvasható GC-kártya követi"
 
-#: src/input.c:923 src/input.c:946 src/input.c:967 src/input.c:987
-#: src/input.c:995
-#, c-format
-msgid "Patch data card error"
-msgstr "Patch adatkártya hiba"
-
-#: src/input.c:1047
-#, c-format
-msgid "Ignoring CM card in geometry"
-msgstr "CM kártya figyelmen kívül hagyva a geometriában"
-
-#: src/input.c:1059
-#, c-format
-msgid "geometry data card error (nwire=%d)\n"
-msgstr "geometriai adatkártya hiba (nwire=%d)\n"
-
-# xnec2c-exempt: symbol
-#: src/input.c:1060
-#, c-format
-msgid "%2s %3d %5d %10.5f %10.5f %10.5f %10.5f %10.5f %10.5f %10.5f\n"
-msgstr ""
-
-#: src/input.c:1075
-#, c-format
-msgid "Unrecognized geometry card"
-msgstr "Ismeretlen geometriai kártya"
-
-#: src/input.c:1100
-#, c-format
-msgid "Failed to initialize symbol table\n"
-msgstr "Szimbólumtábla inicializálása sikertelen\n"
-
-#: src/input.c:1101
-#, c-format
-msgid "Failed to initialize symbol table"
-msgstr "Szimbólumtábla inicializálása sikertelen"
-
-#: src/input.c:1235
-#, c-format
-msgid "No FR card: computing one step at the NEC-2 default %g MHz\n"
-msgstr ""
-"Nincs FR-kártya: egy lépés számítása a NEC-2 alapértelmezett %g MHz-en\n"
-
-#: src/input.c:1294
+#: src/input.c:858
 #, c-format
 msgid ""
-"Theta > 90 deg. with ground specified\n"
-"Please check RP card data and correct"
+"GC card unexpected: follows no readable GW card, a taper must directly "
+"follow its wire"
 msgstr ""
-"Theta > 90 fok megadott földsíkkal\n"
-"Kérjük ellenőrizze az RP kártya adatait és javítsa"
+"Váratlan GC-kártya: nem olvasható GW-kártyát követ, a kúposításnak "
+"közvetlenül a huzala után kell állnia"
 
-#: src/input.c:1303 src/radiation.c:912
+#: src/input.c:867
+#, c-format
+msgid "Reflection digits (I2) negative: is %d, must be at least %d"
+msgstr "A tükrözési számjegyek (I2) értéke negatív: %d, legalább %d szükséges"
+
+#: src/input.c:889
+#, c-format
+msgid "Cylinder copy count (I2) negative: is %d, must be at least %d"
+msgstr ""
+"A hengeres másolatok száma (I2) negatív: értéke %d, legalább %d szükséges"
+
+#: src/input.c:953
 #, c-format
 msgid ""
-"Theta > 90 deg with ground specified\n"
-"Please check RP card data and correct"
+"Structure empty: no card above GE creates a wire or patch, at least one must"
 msgstr ""
-"Theta > 90 fok megadott földsíkkal\n"
-"Kérjük ellenőrizze az RP kártya adatait és javítsa"
+"A szerkezet üres: a GE fölött egyetlen kártya sem hoz létre huzalt vagy "
+"Patch elemet, legalább egynek kell"
 
-#: src/input.c:1437
+#: src/input.c:1050
 #, c-format
-msgid "CP card is ignored: coupling calculation not implemented\n"
+msgid "Copy count (NRPT) negative: is %d, must be at least %d"
+msgstr "A másolatok száma (NRPT) negatív: értéke %d, legalább %d szükséges"
+
+#: src/input.c:1057
+#, c-format
+msgid "First tag moved (ITS) out of range: is %g, must be from 0 to %d"
 msgstr ""
-"A CP-kártya figyelmen kívül marad: a csatolásszámítás nincs megvalósítva\n"
+"Az első áthelyezett címke (ITS) tartományon kívül esik: értéke %g, 0 és %d "
+"közötti érték szükséges"
 
-#: src/input.c:1537
-#, c-format
-msgid "Skipping duplicate FR card at %g MHz\n"
-msgstr "Duplikált FR kártya kihagyva %g MHz-nél\n"
-
-#: src/input.c:1602
+#: src/input.c:1091
 #, c-format
 msgid ""
-"Fix the GE/GN cards:\n"
-"The GE card specifies that a ground is present, but the GN indicates "
-"otherwise."
+"SC card missing: patch shape (NS) is %d, so a readable SC card must follow"
 msgstr ""
-"Javítsa a GE/GN kártyákat:\n"
-"A GE kártya földsíkot jelöl, de a GN mást jelez."
+"Az SC-kártya hiányzik: a Patch alakja (NS) %d, ezért olvasható SC-kártyának "
+"kell követnie"
 
-#: src/input.c:1646
+#: src/input.c:1123
 #, c-format
 msgid ""
-"data fault on loading card no %d: itag step1 %d is greater than itag step2 "
-"%d\n"
+"SC card unexpected: SP line %d sets patch shape (NS) %d, which takes no SC "
+"card"
 msgstr ""
-"adathiba a(z) %d. terhelési kártyában: itag step1 %d nagyobb mint itag step2 "
-"%d\n"
+"Váratlan SC-kártya: az SP-kártya (%d. sor) által beállított Patch alak (NS) "
+"%d, amelyhez nem tartozik SC-kártya"
 
-#: src/input.c:1796
+#: src/input.c:1165
 #, c-format
 msgid ""
-"Segment number\n"
-"error in NT or TL card"
+"SC card missing: an SM surface needs its third corner, so a readable SC card "
+"must follow"
 msgstr ""
-"Szegmensszám\n"
-"hiba az NT vagy TL kártyában"
+"Az SC-kártya hiányzik: az SM-felülethez szükséges a harmadik sarokpont, "
+"ezért olvasható SC-kártyának kell követnie"
 
-#: src/input.c:1841
+#: src/input.c:1187
 #, c-format
-msgid "PQ and PT cards are ignored: printing to file not implemented\n"
+msgid "Patch count (NX) too small: is %d, must be at least %d"
+msgstr "A Patch elemek száma (NX) túl kicsi: értéke %d, legalább %d szükséges"
+
+#: src/input.c:1190
+#, c-format
+msgid "Patch count (NY) too small: is %d, must be at least %d"
+msgstr "A Patch elemek száma (NY) túl kicsi: értéke %d, legalább %d szükséges"
+
+#: src/input.c:1211
+#, c-format
+msgid ""
+"SC card unexpected: continues no patch above it, only SP shapes (NS) 1 and 3 "
+"chain SC cards"
 msgstr ""
-"A PQ- és PT-kártya figyelmen kívül marad: a fájlba nyomtatás nincs "
-"megvalósítva\n"
+"Váratlan SC-kártya: nem folytat fölötte álló Patch elemet, csak az 1 és 3 SP-"
+"alak (NS) láncol SC-kártyákat"
 
-#: src/input.c:1845
+#: src/input.c:1226
 #, c-format
-msgid "PL card is ignored: plotting to file not supported\n"
-msgstr "A PL-kártya figyelmen kívül marad: a fájlba rajzolás nem támogatott\n"
+msgid "Patch shape (NS) unknown: is %d, must be 1 or 3 on a chained SC card"
+msgstr ""
+"A Patch alakja (NS) ismeretlen: értéke %d, láncolt SC-kártyán 1 vagy 3 "
+"szükséges"
 
-#: src/input.c:1938
-msgid "Geometry card in command section"
-msgstr "Geometriai kártya a parancs szakaszban"
+#: src/input.c:1284
+#, c-format
+msgid ""
+"CT comment ignored: xnec2c reads comments from the CM cards above the "
+"geometry"
+msgstr ""
+"A CT-megjegyzés figyelmen kívül marad: az xnec2c a geometria fölötti CM-"
+"kártyákból olvassa a megjegyzéseket"
 
-#: src/input.c:1941
-msgid "Unrecognized command card"
-msgstr "Ismeretlen parancskártya"
+#: src/input.c:1304
+#, c-format
+msgid ""
+"GE card missing: %s is a command card, the geometry must end with a GE card"
+msgstr ""
+"A GE-kártya hiányzik: %s parancskártya, a geometriának GE-kártyával kell "
+"végződnie"
 
-#: src/input.c:1993
+#: src/input.c:1475
+#, c-format
+msgid ""
+"FR card missing: no card sets a frequency, so xnec2c computes %g MHz, the "
+"NEC-2 default"
+msgstr ""
+"Az FR-kártya hiányzik: egyetlen kártya sem állít be frekvenciát, ezért az "
+"xnec2c %g MHz frekvencián számol, ez a NEC-2 alapértelmezett értéke"
+
+#: src/input.c:1540
+#, c-format
+msgid "Theta start (THETS) too large: is %g°, must be at most %g° over ground"
+msgstr ""
+"A théta kezdőértéke (THETS) túl nagy: értéke %g°, föld fölött legfeljebb %g° "
+"lehet"
+
+#: src/input.c:1549
+#, c-format
+msgid ""
+"Theta range too large: ends at %g°, expected at most %g° over ground, so "
+"xnec2c drops the rest"
+msgstr ""
+"A théta tartománya túl nagy: a vége %g°, föld fölött legfeljebb %g° az "
+"elvárt, ezért az xnec2c elhagyja a többit"
+
+#: src/input.c:1675
+#, c-format
+msgid ""
+"CP card unsupported: xnec2c computes no antenna coupling, remove the card"
+msgstr ""
+"A CP-kártya nem támogatott: az xnec2c nem számít antennacsatolást, a kártyát "
+"el kell távolítani"
+
+#: src/input.c:1777
+#, c-format
+msgid ""
+"FR card repeated: an earlier FR card sweeps the same steps from %g MHz, so "
+"xnec2c skips this one"
+msgstr ""
+"Ismétlődő FR-kártya: egy korábbi FR-kártya ugyanezeket a lépéseket pásztázza "
+"%g MHz frekvenciától, ezért az xnec2c ezt kihagyja"
+
+#: src/input.c:1849
+#, c-format
+msgid ""
+"Ground mismatch: GE line %d sets a ground, this GN card sets free space "
+"(IPERF -1)"
+msgstr ""
+"Eltérő földbeállítás: a GE-kártya (%d. sor) földet állít be, ez a GN-kártya "
+"szabad teret (IPERF -1)"
+
+#: src/input.c:2087
+#, c-format
+msgid "%s card unsupported: xnec2c writes no printed report, remove the card"
+msgstr ""
+"%s-kártya nem támogatott: az xnec2c nem ír nyomtatott jelentést, a kártyát "
+"el kell távolítani"
+
+#: src/input.c:2093
+#, c-format
+msgid "PL card unsupported: xnec2c writes no NEC-2 plot file, remove the card"
+msgstr ""
+"A PL-kártya nem támogatott: az xnec2c nem ír NEC-2 ábrafájlt, a kártyát el "
+"kell távolítani"
+
+#: src/input.c:2187
+#, c-format
+msgid ""
+"%s card misplaced: stands among the command cards, must stand above the GE "
+"card"
+msgstr ""
+"%s-kártya rossz helyen: a parancskártyák között áll, a GE-kártya fölött kell "
+"állnia"
+
+#: src/input.c:2251
 #, c-format
 msgid ""
 "Missing or surface-wave RP card: Radiation pattern and gain calculations "
@@ -5168,46 +5262,6 @@ msgid ""
 msgstr ""
 "Hiányzó vagy felületi hullámos RP kártya: Sugárzási diagram és nyereség "
 "számítások kikapcsolva\n"
-
-#: src/input.c:2020
-#, c-format
-msgid "Unexpected exit from while loop"
-msgstr "Váratlan kilépés a while ciklusból"
-
-#: src/input.c:2144
-#, c-format
-msgid ""
-"Command data card error\n"
-"Mnemonic code too short or missing"
-msgstr ""
-"Parancs adatkártya hiba\n"
-"Mnemonikus kód túl rövid vagy hiányzik"
-
-#: src/input.c:2182 src/input.c:2419
-#, c-format
-msgid ""
-"Data card error\n"
-"Spurious character in card"
-msgstr ""
-"Adatkártya hiba\n"
-"Váratlan karakter a kártyában"
-
-#: src/input.c:2195 src/input.c:2228
-msgid "command data"
-msgstr "parancsadatok"
-
-#: src/input.c:2390
-#, c-format
-msgid ""
-"Geometry data card error\n"
-"Card's mnemonic code too short or missing"
-msgstr ""
-"Geometriai adatkártya hiba\n"
-"A kártya mnemonikus kódja túl rövid vagy hiányzik"
-
-#: src/input.c:2432 src/input.c:2464
-msgid "geometry data"
-msgstr "geometriai adatok"
 
 #: src/interface.c:138
 #, c-format
@@ -5228,11 +5282,6 @@ msgstr "xnec2c Frekvenciaábrák: %s"
 #, c-format
 msgid "xnec2c Radiation Pattern: %s"
 msgstr "xnec2c Sugárzási diagram: %s"
-
-#: src/interface.c:171
-#, c-format
-msgid "Fatal Error: builder could not find object '%s'"
-msgstr "Végzetes hiba: a szerkesztő nem találja a(z) '%s' objektumot"
 
 #: src/interface.c:221
 #, c-format
@@ -5264,58 +5313,58 @@ msgstr ""
 msgid "failed to load animate.glade: %s\n"
 msgstr "nem sikerült betölteni az animate.glade fájlt: %s\n"
 
-#: src/main.c:116
+#: src/main.c:119
 msgid "none (no display)"
 msgstr "nincs (megjelenítés nélkül)"
 
-#: src/main.c:119
+#: src/main.c:122
 #, c-format
 msgid "Detected %s windowing backend\n"
 msgstr "%s ablakozó háttérrendszer észlelve\n"
 
-#: src/main.c:127
+#: src/main.c:130
 #, c-format
 msgid "--batch and --optimize are mutual exclusive.\n"
 msgstr "--batch és --optimize kölcsönösen kizárják egymást.\n"
 
-#: src/main.c:147
+#: src/main.c:150
 #, c-format
 msgid "input file path name too long ( > %d char )\n"
 msgstr "bemeneti fájl elérési útja túl hosszú ( > %d karakter )\n"
 
-#: src/main.c:154
+#: src/main.c:157
 #, c-format
 msgid "unexpected argument '%s' does not appear to be a .nec file\n"
 msgstr "váratlan argumentum '%s' nem tűnik .nec fájlnak\n"
 
-#: src/main.c:161
+#: src/main.c:164
 #, c-format
 msgid "unexpected argument: %s\n"
 msgstr "váratlan argumentum: %s\n"
 
-#: src/main.c:167
+#: src/main.c:170
 #, c-format
 msgid "batch mode requires an input file\n"
 msgstr "kötegelt mód bemeneti fájlt igényel\n"
 
-#: src/main.c:177
+#: src/main.c:180
 #, c-format
 msgid "cannot open display: a running X11 or Wayland session is required\n"
 msgstr ""
 "nem sikerült megnyitni a kijelzőt: futó X11 vagy Wayland munkamenet "
 "szükséges\n"
 
-#: src/main.c:200
+#: src/main.c:203
 #, c-format
 msgid "Forking %d jobs across %d processors.\n"
 msgstr "%d feladat forkja %d processzoron.\n"
 
-#: src/main.c:213 src/main.c:221
+#: src/main.c:216 src/main.c:224
 #, c-format
 msgid "exiting after fatal error: pipe() failed"
 msgstr "kilépés végzetes hiba után: pipe() sikertelen"
 
-#: src/main.c:230
+#: src/main.c:233
 #, c-format
 msgid "exiting after fatal error: fork() failed"
 msgstr "kilépés végzetes hiba után: fork() sikertelen"
@@ -5329,27 +5378,27 @@ msgstr ""
 "Az MKL szálkezelési könyvtár megváltoztatásához indítsa újra."
 
 # xnec2c-exempt: symbol
-#: src/mathlib.c:367 src/utils.c:789
+#: src/mathlib.c:386 src/utils.c:988
 #, c-format
 msgid "%s: %s\n"
 msgstr ""
 
-#: src/mathlib.c:372
+#: src/mathlib.c:391
 #, c-format
 msgid "%s: opened %s\n"
 msgstr "%s: megnyitva %s\n"
 
-#: src/mathlib.c:380
+#: src/mathlib.c:399
 #, c-format
 msgid "%s: library not found or nonfunctional, skipping: %s\n"
 msgstr "%s: könyvtár nem található vagy nem működő, kihagyva: %s\n"
 
-#: src/mathlib.c:405
+#: src/mathlib.c:424
 #, c-format
 msgid "  %s: unable to bind %s: %s\n"
 msgstr "  %s: nem sikerült kötni %s: %s\n"
 
-#: src/mathlib.c:433
+#: src/mathlib.c:452
 #, c-format
 msgid ""
 "%s=%s is set, so thread counts are not chosen per job, which affects "
@@ -5358,17 +5407,17 @@ msgstr ""
 "A(z) %s=%s be van állítva, ezért a szálszámok nem feladatonként kerülnek "
 "kiválasztásra, ami hatással van a teljesítményre\n"
 
-#: src/mathlib.c:453
+#: src/mathlib.c:472
 #, c-format
 msgid "%s: loaded\n"
 msgstr "%s: betöltve\n"
 
-#: src/mathlib.c:523
+#: src/mathlib.c:542
 #, c-format
 msgid "Migrated legacy mathlib index %d to ID '%s'\n"
 msgstr "Régi mathlib-index %d átmigrálva '%s' azonosítóra\n"
 
-#: src/mathlib.c:528
+#: src/mathlib.c:547
 #, c-format
 msgid ""
 "Legacy mathlib index %d out of range [0-%d], triggering first-run scan\n"
@@ -5376,51 +5425,46 @@ msgstr ""
 "Régi mathlib-index %d tartományon kívül [0-%d], első futtatás keresés "
 "indítva\n"
 
-#: src/mathlib.c:576
+#: src/mathlib.c:595
 #, c-format
 msgid "Mathlib ID '%s' not found in available libraries.\n"
 msgstr "A(z) '%s' mathlib-azonosító nem található az elérhető könyvtárakban.\n"
 
-#: src/mathlib.c:578
+#: src/mathlib.c:597
 #, c-format
 msgid "Mathlib '%s' is not available.\n"
 msgstr "A(z) '%s' mathlib nem elérhető.\n"
 
-#: src/mathlib.c:583
+#: src/mathlib.c:602
 #, c-format
 msgid "Selected first available mathlib: %s\n"
 msgstr "Az első elérhető mathlib kiválasztva: %s\n"
 
-#: src/mathlib.c:683
+#: src/mathlib.c:702
 #, c-format
 msgid "[%d]: mathlib.available=0, skipping: %s\n"
 msgstr "[%d]: mathlib.available=0, kihagyva: %s\n"
 
-#: src/mathlib.c:733
-msgid "Batch Math Library"
-msgstr "Kötegelt matematikakönyvtár"
-
-#: src/mathlib.c:734
-#, c-format
+#: src/mathlib.c:751
 msgid ""
 "Selecting a batched math library has no effect unless -j is specified on the "
 "command line. (However, this selection will be saved for next time xnec2c is "
-"opened.)\n"
+"opened.)"
 msgstr ""
-"Kötegelt matematikakönyvtár kiválasztása nem hat, hacsak a -j nincs megadva "
-"a parancssorban. (Azonban ez a kiválasztás elmentésre kerül az xnec2c "
-"következő megnyitásakor.)\n"
+"A kötegelt matematikai könyvtár kiválasztása hatástalan, ha a -j nincs "
+"megadva a parancssorban. (A kiválasztás azonban mentésre kerül az xnec2c "
+"következő megnyitásához.)"
 
-#: src/mathlib.c:773
+#: src/mathlib.c:806
 #, c-format
 msgid "%s: benchmark=%d\n"
 msgstr "%s: teljesítményteszt=%d\n"
 
-#: src/mathlib.c:844
+#: src/mathlib.c:881
 msgid "Mathlib Help"
 msgstr "Mathlib súgó"
 
-#: src/mathlib.c:845
+#: src/mathlib.c:882
 msgid ""
 "Accelerated math libraries such as ATLAS, OpenBLAS and Intel MKL can speed "
 "up xnec2c EM simulations if available on your platform. Library detection "
@@ -5495,12 +5539,11 @@ msgstr ""
 "\n"
 "Ez a szöveg a terminálon is elérhető, ahonnan másolható és beilleszthető.\n"
 
-#: src/mathlib.c:880
+#: src/mathlib.c:917
 msgid "Mathlib Benchmark Help"
 msgstr "Mathlib teljesítményteszt súgó"
 
-#: src/mathlib.c:882
-#, c-format
+#: src/mathlib.c:919
 msgid ""
 "Jobs are forked and run in parallel by xnec2c, whereas threads are used by "
 "the mathlib implementation to parallelize the linear algebra calculation of "
@@ -5599,12 +5642,21 @@ msgstr ""
 "lényeges számszám, amikor egy söprésnél kevesebb kiszámítandó frekvencia "
 "marad, mint a processzorok száma.\n"
 
-#: src/mathlib.c:981 src/mathlib.c:991 src/mathlib.c:998 src/mathlib.c:1004
-#: src/mathlib.c:1021 src/mathlib.c:1026 src/mathlib.c:1149
-msgid "Mathlib Benchmark"
-msgstr "Mathlib teljesítményteszt"
+#: src/mathlib.c:1010
+msgid "Benchmarks are disabled while optimization is activated."
+msgstr "Teljesítménytesztek nem elérhetők, amíg az optimalizálás aktív."
 
-#: src/mathlib.c:982
+#: src/mathlib.c:1012
+msgid "You must load a NEC2 input file before running benchmarks."
+msgstr ""
+"NEC2 bemeneti fájlt kell betölteni a teljesítménytesztek futtatása előtt."
+
+#: src/mathlib.c:1014
+msgid "You must select at least one math library to benchmark"
+msgstr ""
+"Legalább egy matematikakönyvtárat kell kiválasztani a teljesítményteszthez"
+
+#: src/mathlib.c:1040
 #, c-format
 msgid ""
 "%s=%s states the thread count of every library that honors it, so a thread "
@@ -5615,19 +5667,7 @@ msgstr ""
 "szálteljesítményteszt minden menetben ugyanazt a számszámot méri. Állítsa "
 "vissza, majd indítsa újra a szálszámok teljesítménytesztjéhez."
 
-#: src/mathlib.c:992
-#, c-format
-msgid "Benchmarks are disabled while optimization is activated."
-msgstr "Teljesítménytesztek nem elérhetők, amíg az optimalizálás aktív."
-
-#: src/mathlib.c:999
-#, c-format
-msgid "You must load a NEC2 input file before running benchmarks."
-msgstr ""
-"NEC2 bemeneti fájlt kell betölteni a teljesítménytesztek futtatása előtt."
-
-#: src/mathlib.c:1005
-#, c-format
+#: src/mathlib.c:1064
 msgid ""
 "Choosing a benchmark other than \"Single Job\" has no effect unless -j is "
 "specified on the command line."
@@ -5635,17 +5675,15 @@ msgstr ""
 "Az „Egyszeri feladat\"-tól eltérő teljesítményteszt kiválasztása nem hat, "
 "hacsak a -j nincs megadva a parancssorban."
 
-#: src/mathlib.c:1022
-#, c-format
-msgid "You must select at least one math library to benchmark"
-msgstr ""
-"Legalább egy matematikakönyvtárat kell kiválasztani a teljesítményteszthez"
+#: src/mathlib.c:1104 src/mathlib.c:1108 src/mathlib.c:1235
+msgid "Mathlib Benchmark"
+msgstr "Mathlib teljesítményteszt"
 
-#: src/mathlib.c:1027
+#: src/mathlib.c:1109
 msgid "Run the benchmark now?"
 msgstr "Biztosan elindítja a teljesítménytesztet?"
 
-#: src/mathlib.c:1028
+#: src/mathlib.c:1110
 #, c-format
 msgid ""
 "This will run a frequency loop benchmark for each detected linear algebra "
@@ -5696,27 +5734,29 @@ msgstr ""
 "\n"
 "Ez a párbeszédablak bezárul a teljesítményteszt befejezésekor."
 
-#: src/mathlib.c:1088
+#: src/mathlib.c:1170
 #, c-format
 msgid "Starting %s benchmark (%s %d)\n"
 msgstr "%s teljesítményteszt indítása (%s %d)\n"
 
-#: src/mathlib.c:1098
+#: src/mathlib.c:1180
 #, c-format
-msgid "Benchmark sweep did not run: FR_cards=%d steps_total=%d\n"
-msgstr "A teljesítményteszt-söprés nem futott le: FR_cards=%d steps_total=%d\n"
+msgid "Benchmark sweep did not run: FR_cards=%d steps_total=%d sweep=%s\n"
+msgstr ""
+"A teljesítménymérő pásztázás nem futott le: FR_cards=%d steps_total=%d sweep="
+"%s\n"
 
-#: src/mathlib.c:1103
+#: src/mathlib.c:1189
 #, c-format
 msgid "   %f seconds (%s %2d) %c\n"
 msgstr "   %f másodperc (%s %2d) %c\n"
 
-#: src/mathlib.c:1132
+#: src/mathlib.c:1218
 msgid "measured once: this library keeps the thread count it was built with"
 msgstr ""
 "egyszer mérve: ez a könyvtár megtartja a fordításakor használt szálszámot"
 
-#: src/mathlib.c:1144
+#: src/mathlib.c:1230
 #, c-format
 msgid ""
 "\n"
@@ -5725,7 +5765,7 @@ msgstr ""
 "\n"
 "Leggyorsabb matematikai programkönyvtár: %s (%s %d): %f másodperc\n"
 
-#: src/mathlib.c:1147
+#: src/mathlib.c:1233
 #, c-format
 msgid ""
 "\n"
@@ -5734,7 +5774,7 @@ msgstr ""
 "\n"
 "Nem található eredmény? Ez programhiba."
 
-#: src/mathlib.c:1200
+#: src/mathlib.c:1293
 #, c-format
 msgid ""
 "\n"
@@ -5761,39 +5801,28 @@ msgstr ""
 "* \n"
 "* Részletekért lásd az Intel mkl_set_threading_layer() dokumentációját.\n"
 
-#: src/mathlib.c:1433
+#: src/mathlib.c:1526
 #, c-format
 msgid "%s: thread count cannot be bounded, dlsym(%s): %s\n"
 msgstr "%s: a szálszám nem korlátozható, dlsym(%s): %s\n"
 
 # xnec2c-exempt: name
-#: src/mathlib.c:1481
+#: src/mathlib.c:1574
 #, c-format
 msgid "dlsym(mkl_set_threading_layer): %s\n"
 msgstr ""
 
-# xnec2c-exempt: notation
-#: src/matrix.c:1239
-#, c-format
-msgid "pivot(%d)= %16.8E\n"
-msgstr ""
-
-#: src/matrix.c:1273
-#, c-format
-msgid "LU Decomposition Failed: %d\n"
-msgstr "LU-dekompozíció sikertelen: %d\n"
-
-#: src/matrix.c:1352
+#: src/matrix.c:1450
 #, c-format
 msgid "symmetry error - nrow:%d ncol:%d\n"
 msgstr "szimmetriahiba - nrow:%d ncol:%d\n"
 
-#: src/matrix.c:1353
+#: src/matrix.c:1451
 #, c-format
 msgid "Symmetry error"
 msgstr "Szimmetriahiba"
 
-#: src/matrix.c:1457
+#: src/matrix.c:1555
 #, c-format
 msgid "Solving Failed: %d\n"
 msgstr "Megoldás sikertelen: %d\n"
@@ -6168,67 +6197,21 @@ msgstr "mem-report %s: sorszám=%llu hely=%s méret=%lu használt=%lu\n"
 msgid "mem-report %s:   frame %d %s\n"
 msgstr "mem-report %s:   keret %d %s\n"
 
-#: src/nec2_model.c:297 src/nec2_model.c:301 src/nec2_model.c:305
+#: src/nec2_model.c:321 src/nec2_model.c:325 src/nec2_model.c:329
 msgid "Card"
 msgstr "Kártya"
 
-#: src/nec2_model.c:409
+#: src/nec2_model.c:433
 msgid "--- NEC2 Input File created or edited by "
 msgstr "--- NEC2 bemeneti fájl létrehozva vagy szerkesztve: "
 
-#: src/nec2_model.c:426
+#: src/nec2_model.c:450
 msgid "--- End Comments ---"
 msgstr "--- Megjegyzések vége ---"
 
-#: src/nec2_model.c:592
-#, c-format
-msgid ""
-"List_Comments():\n"
-"Error reading input file\n"
-"Unexpected EOF (End of File)"
-msgstr ""
-"List_Comments():\n"
-"Hiba a bemeneti fájl olvasásakor\n"
-"Váratlan EOF (fájl vége)"
-
-#: src/nec2_model.c:602
-#, c-format
-msgid ""
-"List_Comments():\n"
-"Error reading input file\n"
-"Comment mnemonic short or missing"
-msgstr ""
-"List_Comments():\n"
-"Hiba a bemeneti fájl olvasásakor\n"
-"Megjegyzés mnemonik túl rövid vagy hiányzik"
-
-#: src/nec2_model.c:902
+#: src/nec2_model.c:1050
 msgid "End Comments"
 msgstr "Megjegyzések vége"
-
-#: src/network.c:653
-#, c-format
-msgid "improper load type chosen, requested type is %d\n"
-msgstr "helytelen terheléstípus kiválasztva, a kért típus: %d\n"
-
-#: src/network.c:654
-#, c-format
-msgid "Improper load type chose"
-msgstr "Helytelen terheléstípus kiválasztva"
-
-#: src/network.c:742
-#, c-format
-msgid "loading data card error, no segment has an itag = %d\n"
-msgstr "terhelési adatkártya hiba, nincs szegmens itag = %d értékkel\n"
-
-#: src/network.c:743
-#, c-format
-msgid ""
-"Loading data card\n"
-"Tag number mismatch error"
-msgstr ""
-"Terhelési adatkártya\n"
-"Címkeszám-eltérési hiba"
 
 #: src/opengl-engine/opengl_axes.c:130
 #, c-format
@@ -6619,78 +6602,59 @@ msgstr "Számítás: weight × reduce(transform(value, target, exp))"
 msgid "Remove this objective"
 msgstr "A cél eltávolítása"
 
-#: src/opt_ui_goals.c:321
+#: src/opt_ui_goals.c:322
 msgid "Measurement"
 msgstr "Mérés"
 
-#: src/opt_ui_goals.c:322 src/sy_overrides.c:819
+#: src/opt_ui_goals.c:323 src/sy_overrides.c:825
 msgid "Value"
 msgstr "Érték"
 
-#: src/opt_ui_goals.c:323
+#: src/opt_ui_goals.c:324
 msgid "Transform →"
 msgstr "Transzformáció →"
 
-#: src/opt_ui_goals.c:324
+#: src/opt_ui_goals.c:325
 msgid "Target"
 msgstr "Célérték"
 
-#: src/opt_ui_goals.c:325
+#: src/opt_ui_goals.c:326
 msgid "Exp →"
 msgstr "Kitevő →"
 
-#: src/opt_ui_goals.c:326
+#: src/opt_ui_goals.c:327
 msgid "Reduce →"
 msgstr "Összesítés →"
 
-#: src/opt_ui_goals.c:327
+#: src/opt_ui_goals.c:328
 msgid "Weight"
 msgstr "Súly"
 
-#: src/opt_ui_goals.c:328
+#: src/opt_ui_goals.c:329
 msgid "MHz lo"
 msgstr "Alsó határ (MHz)"
 
-#: src/opt_ui_goals.c:329
+#: src/opt_ui_goals.c:330
 msgid "MHz hi →"
 msgstr "Felső határ (MHz) →"
 
-#: src/opt_ui_goals.c:330
+#: src/opt_ui_goals.c:331
 msgid "Formula →"
 msgstr "Képlet →"
 
-#: src/opt_ui_goals.c:331
+#: src/opt_ui_goals.c:332
 msgid "Score"
 msgstr "Pontszám"
 
-#: src/opt_ui_goals.c:360
+#: src/opt_ui_goals.c:361
 msgid "Optimizer minimizes this value"
 msgstr "Az optimalizáló ezt az értéket minimalizálja"
 
-#: src/opt_ui_goals.c:367
+#: src/opt_ui_goals.c:368
 msgid "+ Add Metric"
 msgstr "+ Mérőszám hozzáadása"
 
-#: src/opt_ui_session.c:95
-#, c-format
-msgid "%s  [Complete]"
-msgstr "%s  [Befejezve]"
-
-#: src/opt_ui_session.c:99
-#, c-format
-msgid "opt_ui: optimization finished, best fitness: %.6g\n"
-msgstr "opt_ui: optimalizálás befejezve, legjobb illeszkedés: %.6g\n"
-
-#: src/opt_ui_session.c:138
-#, c-format
-msgid ""
-"No variables are flagged for optimization.\n"
-"Check the Opt column for variables to optimize."
-msgstr ""
-"Nincs optimalizálásra kijelölt változó.\n"
-"Az Optimalizálás oszlopban jelölje be az optimalizálandó változókat."
-
-#: src/opt_ui_session.c:171
+#: src/opt_ui_session.c:76
 #, c-format
 msgid ""
 "%d variable(s) have min >= max: %s\n"
@@ -6700,8 +6664,7 @@ msgstr ""
 "Minden optimalizálandó változóhoz eltérő minimum- és maximumértéket adjon "
 "meg."
 
-#: src/opt_ui_session.c:201
-#, c-format
+#: src/opt_ui_session.c:116
 msgid ""
 "No fitness goals are enabled.\n"
 "Check at least one metric in the Fitness Goals grid."
@@ -6709,11 +6672,38 @@ msgstr ""
 "Nincs engedélyezett optimalizálási cél.\n"
 "Az optimalizálási célok táblázatában jelöljön be legalább egy mérőszámot."
 
-#: src/opt_ui_session.c:292
+#: src/opt_ui_session.c:143
+msgid ""
+"No variables are flagged for optimization.\n"
+"Check the Opt column for variables to optimize."
+msgstr ""
+"Nincs optimalizálásra kijelölt változó.\n"
+"Az Optimalizálás oszlopban jelölje be az optimalizálandó változókat."
+
+#: src/opt_ui_session.c:182
+msgid ""
+"An optimization is running.\n"
+"Wait for it to finish or press Cancel Optimization."
+msgstr ""
+"Optimalizálás van folyamatban.\n"
+"Várja meg a befejezését, vagy nyomja meg az Optimalizálás megszakítása "
+"gombot."
+
+#: src/opt_ui_session.c:255
+#, c-format
+msgid "%s  [Complete]"
+msgstr "%s  [Befejezve]"
+
+#: src/opt_ui_session.c:259
+#, c-format
+msgid "opt_ui: optimization finished, best fitness: %.6g\n"
+msgstr "opt_ui: optimalizálás befejezve, legjobb illeszkedés: %.6g\n"
+
+#: src/opt_ui_session.c:393
 msgid "Starting..."
 msgstr "Indítás…"
 
-#: src/opt_ui_session.c:302
+#: src/opt_ui_session.c:403
 #, c-format
 msgid ""
 "Optimization failed to start.\n"
@@ -6722,7 +6712,7 @@ msgstr ""
 "Az optimalizálás nem indult el.\n"
 "A részleteket a terminálon ellenőrizze."
 
-#: src/opt_ui_session.c:349
+#: src/opt_ui_session.c:450
 #, c-format
 msgid ""
 "Pass %d/%d  Iter %d  Evals %d  Fitness %.6g  Best %.6g  Stagnant %d  Cache "
@@ -7046,16 +7036,7 @@ msgstr "a(z) '%s' változó: round_result mérete nem egyezik\n"
 msgid "var '%s' round_result has element <= 0\n"
 msgstr "a(z) '%s' változó: round_result tartalmaz <= 0 elemet\n"
 
-#: src/radiation.c:1095
-#, c-format
-msgid ""
-"Average gain %.4f exceeds expected %.4f; check RP theta/phi ranges or model "
-"geometry\n"
-msgstr ""
-"Az átlagos nyereség (%.4f) meghaladja az elvárt értéket (%.4f); ellenőrizze "
-"az RP-kártya theta/phi tartományait vagy a modell geometriáját\n"
-
-#: src/radiation.c:1099
+#: src/radiation.c:1122
 #, c-format
 msgid ""
 "Average gain: %.4f (%.2f dBi), efficiency: %.1f%%, solid angle: %.4f * pi "
@@ -7105,12 +7086,12 @@ msgstr ""
 "visszaállítva; válassza az Összes nyereség lehetőséget az összesített "
 "nyereség leolvasásához\n"
 
-#: src/rc_config.c:1558
+#: src/rc_config.c:1561
 #, c-format
 msgid "stat failed for %s: %s\n"
 msgstr "stat sikertelen: %s: %s\n"
 
-#: src/rc_config.c:1564
+#: src/rc_config.c:1567
 #, c-format
 msgid ""
 "Fixed %s directory permissions from 0%o to 0%o from bug introduced in "
@@ -7119,55 +7100,55 @@ msgstr ""
 "A(z) %s könyvtár engedélyei javítva: 0%o-ról 0%o-ra (a 4e62893b hibája "
 "miatt).\n"
 
-#: src/rc_config.c:1597
+#: src/rc_config.c:1600
 #, c-format
 msgid "%s:%d: Line not parsed: %s\n"
 msgstr "%s:%d: nem értelmezett sor: %s\n"
 
-#: src/rc_config.c:1603
+#: src/rc_config.c:1606
 #, c-format
 msgid "%s:%d: Early end of file for %s: %s \n"
 msgstr "%s:%d: korai fájlvég %s esetén: %s \n"
 
-#: src/rc_config.c:1628
+#: src/rc_config.c:1631
 #, c-format
 msgid "%s:%d: parse error (%s): %s \n"
 msgstr "%s:%d: elemzési hiba (%s): %s \n"
 
-#: src/rc_config.c:1642
+#: src/rc_config.c:1645
 #, c-format
 msgid "Invalid sky model index %d in config, resetting to default\n"
 msgstr ""
 "Érvénytelen égbolt-modell index %d a konfigurációban, visszaállítás "
 "alapértelmezettre\n"
 
-#: src/rc_config.c:1648
+#: src/rc_config.c:1651
 #, c-format
 msgid "Invalid earth model index %d in config, resetting to default\n"
 msgstr ""
 "Érvénytelen Föld-modell index %d a konfigurációban, visszaállítás "
 "alapértelmezettre\n"
 
-#: src/rc_config.c:1654
+#: src/rc_config.c:1657
 #, c-format
 msgid "Invalid interp method %d in config, resetting to default\n"
 msgstr ""
 "Érvénytelen interpolációs módszer %d a konfigurációban, visszaállítás "
 "alapértelmezettre\n"
 
-#: src/rc_config.c:1662
+#: src/rc_config.c:1665
 #, c-format
 msgid "Invalid flow visualization mode %d in config, resetting to default\n"
 msgstr ""
 "érvénytelen áramlás-megjelenítési mód: %d a konfigurációban, visszaállítás "
 "alapértelmezettre\n"
 
-#: src/rc_config.c:1827
+#: src/rc_config.c:1830
 #, c-format
 msgid "batch mode: skipping configuration save\n"
 msgstr "kötegelt mód: konfiguráció mentésének kihagyása\n"
 
-#: src/rc_config.c:1849
+#: src/rc_config.c:1852
 #, c-format
 msgid "cannot open xnec2c's config file %s: %s\n"
 msgstr "nem lehet megnyitni az xnec2c konfigurációs fájlját: %s: %s\n"
@@ -7211,21 +7192,7 @@ msgstr "Talajmodell"
 msgid "Interpolation"
 msgstr "Interpoláció"
 
-#: src/rdpattern_ui.c:42
-msgid ""
-"Animation requires near field data.\n"
-"\n"
-"E-field animation: Add NE card to NEC file\n"
-"H-field animation: Add NH card to NEC file\n"
-"Poynting vector: Add both NE and NH cards"
-msgstr ""
-"Az animációhoz közeltér adatok szükségesek.\n"
-"\n"
-"E-mező animáció: Adjon NE kártyát a NEC fájlhoz\n"
-"H-mező animáció: Adjon NH kártyát a NEC fájlhoz\n"
-"Poynting vektor: Adjon NE és NH kártyát is"
-
-#: src/rdpattern_ui.c:62
+#: src/rdpattern_ui.c:52
 msgid ""
 "Choose the static near-field vector presentation.\n"
 "Close the animation window to enable this setting."
@@ -7233,7 +7200,7 @@ msgstr ""
 "Kiválasztja a statikus közeltér-vektor megjelenítését.\n"
 "Ennek a beállításnak az engedélyezéséhez zárja be az animáció ablakot."
 
-#: src/rdpattern_ui.c:64
+#: src/rdpattern_ui.c:54
 msgid ""
 "Choose the static near-field vector presentation.\n"
 "Applies while the animation window is closed."
@@ -7241,22 +7208,22 @@ msgstr ""
 "Kiválasztja a statikus közeltér-vektor megjelenítését.\n"
 "Akkor érvényes, ha az animáció ablak be van zárva."
 
-#: src/rdpattern_ui.c:132
+#: src/rdpattern_ui.c:122
 #, c-format
 msgid "gain_style %d out of range [0..%d], defaulting to GS_LINP\n"
 msgstr "gain_style %d tartományon kívül [0..%d], alapértelmezett: GS_LINP\n"
 
-#: src/rdpattern_ui.c:547
+#: src/rdpattern_ui.c:507
 msgid "Gain in the direction of the viewer, for the current view angles."
 msgstr "Nyereség a néző irányában, a jelenlegi nézetszögeknél."
 
-#: src/rdpattern_ui.c:549
+#: src/rdpattern_ui.c:509
 msgid ""
 "Brightness temperature in the direction of the viewer, for the current view "
 "angles."
 msgstr "Fényerő-hőmérséklet a néző irányában, a jelenlegi nézetszögeknél."
 
-#: src/rdpattern_ui.c:569 src/rdpattern_ui.c:575
+#: src/rdpattern_ui.c:529 src/rdpattern_ui.c:535
 msgid ""
 "Observation elevation angle. Shifts sky/earth boundary for antenna "
 "temperature evaluation. 0° = horizon."
@@ -7264,7 +7231,7 @@ msgstr ""
 "Megfigyelési emelkedési szög. Az ég/föld határt tolja el az "
 "antennahőmérséklet kiértékeléséhez. 0° = horizont."
 
-#: src/rdpattern_ui.c:572 src/rdpattern_ui.c:578
+#: src/rdpattern_ui.c:532 src/rdpattern_ui.c:538
 msgid ""
 "Observation elevation for antenna temperature.\n"
 "Select Gain Style → Noise Temperature to enable."
@@ -7272,14 +7239,14 @@ msgstr ""
 "Megfigyelési emelkedési szög az antennahőmérséklethez.\n"
 "Válassza a Nyereség stílus → Zajhőmérséklet lehetőséget az engedélyezéshez."
 
-#: src/rdpattern_ui.c:581
+#: src/rdpattern_ui.c:541
 msgid ""
 "Independent sky, earth, and interpolation selectors for noise temperature "
 "models."
 msgstr ""
 "Független ég, föld és interpolációs választók a zajhőmérséklet-modellekhez."
 
-#: src/rdpattern_ui.c:583
+#: src/rdpattern_ui.c:543
 msgid ""
 "Sky and earth noise temperature models.\n"
 "Select Gain Style → Noise Temperature to enable."
@@ -7287,83 +7254,83 @@ msgstr ""
 "Ég és Föld zajhőmérséklet-modellek.\n"
 "Válassza a Nyereség stílus → Zajhőmérséklet lehetőséget az engedélyezéshez."
 
-#: src/rdpattern_ui.c:725
+#: src/rdpattern_ui.c:686
 msgid "Shift+Scroll to Scale Structure"
 msgstr "Shift+görgetés a szerkezet méretezéséhez"
 
-#: src/rdpattern_ui.c:866
+#: src/rdpattern_ui.c:827
 msgid "Total Gain"
 msgstr "Teljes nyereség"
 
-#: src/rdpattern_ui.c:867
+#: src/rdpattern_ui.c:828
 msgid "Horizontal Polarization"
 msgstr "Vízszintes polarizáció"
 
-#: src/rdpattern_ui.c:868
+#: src/rdpattern_ui.c:829
 msgid "Vertical Polarization"
 msgstr "Függőleges polarizáció"
 
-#: src/rdpattern_ui.c:869
+#: src/rdpattern_ui.c:830
 msgid "RH Circular Polarization"
 msgstr "Jobbkezes körkörös polarizáció"
 
-#: src/rdpattern_ui.c:870
+#: src/rdpattern_ui.c:831
 msgid "LH Circular Polarization"
 msgstr "Balkezes körkörös polarizáció"
 
-#: src/rdpattern_ui.c:921
+#: src/rdpattern_ui.c:882
 msgid "Linear Power"
 msgstr "Lineáris teljesítmény"
 
-#: src/rdpattern_ui.c:922
+#: src/rdpattern_ui.c:883
 msgid "Linear Voltage"
 msgstr "Lineáris feszültség"
 
-#: src/rdpattern_ui.c:923
+#: src/rdpattern_ui.c:884
 msgid "ARRL Scale"
 msgstr "ARRL skála"
 
-#: src/rdpattern_ui.c:924
+#: src/rdpattern_ui.c:885
 msgid "Logarithmic Scale"
 msgstr "Logaritmikus skála"
 
-#: src/rdpattern_ui.c:925
+#: src/rdpattern_ui.c:886
 msgid "Noise Temperature"
 msgstr "Zajhőmérséklet"
 
-#: src/rdpattern_ui.c:926
+#: src/rdpattern_ui.c:887
 msgid "Noise Temp (log scale)"
 msgstr "Zajhőm. (log skála)"
 
-#: src/rdpattern_ui.c:944
+#: src/rdpattern_ui.c:905
 msgid "Radiation Pattern: - "
 msgstr "Sugárzási diagram: - "
 
-#: src/rdpattern_ui.c:956
+#: src/rdpattern_ui.c:917
 msgid " - Sky:"
 msgstr " - Égbolt:"
 
-#: src/rdpattern_ui.c:958
+#: src/rdpattern_ui.c:919
 msgid " - Earth:"
 msgstr " - Talaj:"
 
-#: src/rdpattern_ui.c:968
+#: src/rdpattern_ui.c:929
 msgid "Near Fields:"
 msgstr "Közeli mezők:"
 
-#: src/rdpattern_ui.c:970
+#: src/rdpattern_ui.c:931
 msgid " - E Field"
 msgstr " - E mező"
 
-#: src/rdpattern_ui.c:972
+#: src/rdpattern_ui.c:933
 msgid " - H Field"
 msgstr " - H mező"
 
-#: src/rdpattern_ui.c:974
+#: src/rdpattern_ui.c:935
 msgid " - Poynting Vector"
 msgstr " - Poynting-vektor"
 
-#: src/rdpattern_ui.c:985
+#: src/rdpattern_ui.c:946
 msgid "Frequency Data Plots - "
 msgstr "Frekvenciaadatok ábrázolása - "
 
@@ -7467,7 +7434,7 @@ msgstr "Általános"
 msgid "Color"
 msgstr "Szín"
 
-#: src/settings/render_settings_common.c:142 src/sy_overrides.c:1140
+#: src/settings/render_settings_common.c:142 src/sy_overrides.c:1146
 #, c-format
 msgid "failed to load glade: %s\n"
 msgstr "nem sikerült betölteni a glade-t: %s\n"
@@ -7516,16 +7483,6 @@ msgstr "leállítási kérés érkezett, kilépés\n"
 #, c-format
 msgid "default exit with signal: %d\n"
 msgstr "alapértelmezett kilépés jelzéssel: %d\n"
-
-#: src/somnec.c:302
-#, c-format
-msgid "Hankel not valid for z = 0"
-msgstr "Hankel nem érvényes Z = 0 esetén"
-
-#: src/somnec.c:807
-#, c-format
-msgid "No convergence"
-msgstr "Nincs konvergencia"
 
 #: src/sy_expr.c:137
 msgid "(further errors suppressed)\n"
@@ -7595,54 +7552,61 @@ msgstr "hibás sor (nincs kettőspont): %s"
 msgid "Loaded %d symbol overrides from %s\n"
 msgstr "%d szimbólum-felülbírálás betöltve innen: %s\n"
 
-#: src/sy_expr.c:1471
+#: src/sy_expr.c:1510
 #, c-format
 msgid "cannot open %s for writing: %s\n"
 msgstr "nem lehet megnyitni írásra: %s: %s\n"
 
-#: src/sy_expr.c:1493
+#: src/sy_expr.c:1532
 #, c-format
 msgid "Saved %d symbol overrides to %s\n"
 msgstr "%d szimbólum-felülbírálás mentve ide: %s\n"
 
-#: src/sy_overrides.c:819
+#: src/sy_overrides.c:825
 msgid "Symbol"
 msgstr "Szimbólum"
 
-#: src/sy_overrides.c:819
+#: src/sy_overrides.c:825
 msgid "Override"
 msgstr "Felülbírálás"
 
-#: src/sy_overrides.c:819
+#: src/sy_overrides.c:825
 msgid "Opt"
 msgstr "Optimalizálás"
 
-#: src/sy_overrides.c:819
+#: src/sy_overrides.c:825
 msgid "Min"
 msgstr "Minimum"
 
-#: src/sy_overrides.c:819
+#: src/sy_overrides.c:825
 msgid "Max"
 msgstr "Maximum"
 
-#: src/sy_overrides.c:819
+#: src/sy_overrides.c:825
 msgid "Expression"
 msgstr "Kifejezés"
 
-#: src/sy_overrides.c:1154
+#: src/sy_overrides.c:1160
 #, c-format
 msgid "failed to get widgets from glade\n"
 msgstr "nem sikerült widgeteket lekérni a glade-ből\n"
 
-#: src/sy_overrides.c:1272
+#: src/sy_overrides.c:1376
+#, c-format
+msgid "Symbol Overrides lists no symbol %s, so no override box takes focus\n"
+msgstr ""
+"A Szimbólum-felülbírálások között nincs %s szimbólum, ezért egyetlen "
+"felülbírálási mező sem kap fókuszt\n"
+
+#: src/sy_overrides.c:1426
 msgid "Input Symbols"
 msgstr "Bemeneti szimbólumok"
 
-#: src/sy_overrides.c:1289
+#: src/sy_overrides.c:1443
 msgid "Calculated Symbols"
 msgstr "Számított szimbólumok"
 
-#: src/sy_overrides.c:1534
+#: src/sy_overrides.c:1691
 msgid ""
 "Controls whether this parameter overrides the NEC model value.\n"
 "Uncheck Opt to control independently."
@@ -7687,47 +7651,39 @@ msgstr "'%s' téma nem található, örökölt használva\n"
 msgid "width '%s' invalid, keeping current value\n"
 msgstr "'%s' szélesség érvénytelen, jelenlegi érték megtartva\n"
 
-#: src/utils.c:300 src/utils.c:305
-#, c-format
-msgid ""
-"\n"
-"=== Notice: %s ===\n"
-"%s\n"
-"\n"
-msgstr ""
-"\n"
-"=== Értesítés: %s ===\n"
-"%s\n"
-"\n"
-
-#: src/utils.c:452 src/utils.c:454
+#: src/utils.c:638 src/utils.c:640
 #, c-format
 msgid "Stop during freq loop, deadlock prevented: %s\n"
 msgstr "Leállítás a frekvenciaciklus közben, holtpont megelőzve: %s\n"
 
-#: src/utils.c:744
+#: src/utils.c:943
 #, c-format
 msgid "applying an OpenMP budget of %d threads\n"
 msgstr "%d szálból álló OpenMP-keret alkalmazása\n"
 
-#: src/utils.c:759
+#: src/utils.c:958
 #, c-format
 msgid "%s[%d]: %f seconds\n"
 msgstr "%s[%d]: %f másodperc\n"
 
-#: src/utils.c:1224
+#: src/utils.c:983
+#, c-format
+msgid "xnec2c[%d]: %s: Failed to open file: %s\n"
+msgstr "xnec2c[%d]: %s: Fájl megnyitása sikertelen: %s\n"
+
+#: src/utils.c:1423
 #, c-format
 msgid "  Backtrace:\n"
 msgstr "  Visszakövetés:\n"
 
 # xnec2c-exempt: symbol
-#: src/utils.c:1226
+#: src/utils.c:1425
 #, c-format
 msgid "    %d. %s\n"
 msgstr ""
 
 # xnec2c-exempt: symbol
-#: src/utils.c:1253
+#: src/utils.c:1452
 #, c-format
 msgid "%s:\n"
 msgstr ""
@@ -7772,44 +7728,26 @@ msgstr ""
 "validáció: a szerkezetnézet visszaállítva alapértelmezett tájolásra a "
 "reprodukálhatóság érdekében\n"
 
-#: src/validation_dump.c:621 src/validation_dump.c:627
+#: src/validation_dump.c:621
 msgid "Validation Tree"
 msgstr "Validációs fa"
 
 #: src/validation_dump.c:621
 #, c-format
-msgid "Cannot save: frequency loop not done"
-msgstr "Nem menthető: a frekvenciahurok nincs befejezve"
-
-#: src/validation_dump.c:627
-#, c-format
 msgid "Cannot create output directory"
 msgstr "Nem sikerült létrehozni a kimeneti könyvtárat"
 
-#: src/validation_dump.c:659
+#: src/validation_dump.c:653
 #, c-format
 msgid "validation tree written to: %s\n"
 msgstr "validációs fa kiírva ide: %s\n"
 
-#: src/xnec2c.c:319
-#, c-format
-msgid ""
-"complex dielectric constant from file: %12.5E%+12.5Ej, requested: %12.5E"
-"%+12.5Ej\n"
-msgstr ""
-"komplex dielektromos állandó fájlból: %12.5E%+12.5Ej, kért: %12.5E%+12.5Ej\n"
-
-#: src/xnec2c.c:322
-#, c-format
-msgid "Ground_Parameters():Error in ground parameters"
-msgstr "Ground_Parameters():Hiba a földsík paraméterekben"
-
-#: src/xnec2c.c:793
+#: src/xnec2c.c:810
 #, c-format
 msgid "%.6f MHz: %f seconds. (%s)\n"
 msgstr "%.6f MHz: %f másodperc. (%s)\n"
 
-#: src/xnec2c.c:1124
+#: src/xnec2c.c:1175
 #, c-format
 msgid ""
 "step %d raced: dispatched %.6f MHz, current %.6f MHz; will recalculate\n"
@@ -7817,108 +7755,108 @@ msgstr ""
 "%d. lépés versenyhelyzet: elküldött %.6f MHz, aktuális %.6f MHz; "
 "újraszámítás\n"
 
-#: src/xnec2c.c:1283
+#: src/xnec2c.c:1412
 #, c-format
 msgid "child %d has invalid pipe fd during forked collect\n"
 msgstr ""
 "a(z) %d. gyermekfolyamat érvénytelen cső-fájlleírót tartalmaz az "
 "elágaztatott gyűjtés során\n"
 
-#: src/xnec2c.c:1331
+#: src/xnec2c.c:1460
 #, c-format
 msgid "Failed to read data from forked child\n"
 msgstr "Nem sikerült adatot olvasni az elágaztatott gyermekfolyamatból\n"
 
-#: src/xnec2c.c:1600
+#: src/xnec2c.c:1729
 #, c-format
 msgid "nearest step %g MHz differs from requested %g MHz\n"
 msgstr "a legközelebbi %g MHz-es lépés eltér a kért %g MHz-től\n"
 
-#: src/xnec2c.c:1604
+#: src/xnec2c.c:1733
 #, c-format
 msgid "post-sweep frequency set to %.4f MHz (VSWR %.2f)\n"
 msgstr "a frekvenciasöprés utáni frekvencia %.4f MHz-re állítva (VSWR %.2f)\n"
 
-#: src/xnec2c.c:1642
+#: src/xnec2c.c:1774
 #, c-format
 msgid "Frequency loop elapsed time: %f seconds. (%s)\n"
 msgstr "Frekvencia ciklus eltelt idő: %f másodperc. (%s)\n"
 
-#: src/xnec2c.c:1687
+#: src/xnec2c.c:1823
 #, c-format
 msgid "batch canvas %d drew no frame at %dx%d\n"
 msgstr "a kötegelt %d. vászon nem rajzolt képkockát %dx%d méretben\n"
 
-#: src/xnec2c.c:1816
+#: src/xnec2c.c:1952
 #, c-format
 msgid "radiation pattern PNG capture: no computed step for %s\n"
 msgstr "sugárzási diagram PNG-rögzítés: nincs kiszámított lépés ehhez: %s\n"
 
-#: src/xnec2c.c:1887
+#: src/xnec2c.c:2023
 #, c-format
 msgid "radiation pattern PNG capture failed for %s\n"
 msgstr "a sugárzási diagram PNG-rögzítése sikertelen ehhez: %s\n"
 
-#: src/xnec2c.c:1893
+#: src/xnec2c.c:2029
 #, c-format
 msgid "radiation pattern PNG save failed for %s: %s\n"
 msgstr "a sugárzási diagram PNG-mentése sikertelen ehhez: %s: %s\n"
 
-#: src/xnec2c.c:1898
+#: src/xnec2c.c:2034
 #, c-format
 msgid "wrote radiation pattern PNG: %s\n"
 msgstr "sugárzási diagram PNG kiírva: %s\n"
 
-#: src/xnec2c.c:1935
+#: src/xnec2c.c:2071
 #, c-format
 msgid "multiple radiation pattern PNG formats require a .png filename: %s\n"
 msgstr ""
 "több sugárzási diagram PNG-formátum esetén .png fájlnév szükséges: %s\n"
 
-#: src/xnec2c.c:1992
+#: src/xnec2c.c:2128
 #, c-format
 msgid "--%s capture failed for %s\n"
 msgstr "--%s rögzítése sikertelen ehhez: %s\n"
 
-#: src/xnec2c.c:1996
+#: src/xnec2c.c:2132
 #, c-format
 msgid "--%s save failed for %s: %s\n"
 msgstr "--%s mentése sikertelen ehhez: %s: %s\n"
 
-#: src/xnec2c.c:2001
+#: src/xnec2c.c:2137
 #, c-format
 msgid "--%s wrote %s\n"
 msgstr "--%s kiírva: %s\n"
 
-#: src/xnec2c.c:2042
+#: src/xnec2c.c:2178
 #, c-format
 msgid "--write-rdpat-png requires --batch\n"
 msgstr "a --write-rdpat-png kapcsolóhoz --batch szükséges\n"
 
-#: src/xnec2c.c:2051
+#: src/xnec2c.c:2187
 #, c-format
 msgid "--%s requires --batch\n"
 msgstr "--%s használatához --batch szükséges\n"
 
-#: src/xnec2c.c:2131
+#: src/xnec2c.c:2268
 #, c-format
 msgid "sweep runs %d workers of %d threads each\n"
 msgstr "A söprés %d munkaszálat futtat, egyenként %d szállal\n"
 
-#: src/xnec2c.c:2425
+#: src/xnec2c.c:2585
 #, c-format
 msgid "failed to start Frequency_Loop_Thread\n"
 msgstr "nem sikerült elindítani a Frequency_Loop_Thread szálat\n"
 
-#: src/xnec2c.c:2605
+#: src/xnec2c.c:2780
 msgid "Frequency Sweep"
 msgstr "Frekvenciapásztázás"
 
-#: src/xnec2c.c:2606
+#: src/xnec2c.c:2781
 msgid "Recalculate the frequency sweep?"
 msgstr "Biztosan újraszámolja a frekvenciapásztázást?"
 
-#: src/xnec2c.c:2607
+#: src/xnec2c.c:2782
 #, c-format
 msgid ""
 "The sweep is calculated in full.  Running it again discards every calculated "

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xnec2c 4.4.18\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 10:57-0800\n"
+"POT-Creation-Date: 2026-12-22 19:40-0800\n"
 "PO-Revision-Date: 2025-12-27 16:01-0800\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -59,16 +59,16 @@ msgstr "वामावर्ती"
 msgid "Animated"
 msgstr "एनिमेटेड"
 
-#: resources/animate.glade:114 resources/xnec2c.glade:11114
+#: resources/animate.glade:114 resources/xnec2c.glade:11119
 msgid "_Reference Phase"
 msgstr "_संदर्भ फ़ेज"
 
-#: resources/animate.glade:125 resources/xnec2c.glade:11125
+#: resources/animate.glade:125 resources/xnec2c.glade:11130
 msgid "_LIC Texture"
 msgstr "_LIC बनावट"
 
-#: resources/animate.glade:136 resources/xnec2c.glade:11136
-#: resources/xnec2c.glade:12395
+#: resources/animate.glade:136 resources/xnec2c.glade:11141
+#: resources/xnec2c.glade:12400
 msgid "_Wireframe"
 msgstr "_वायरफ्रेम"
 
@@ -77,16 +77,15 @@ msgstr "_वायरफ्रेम"
 msgid "Static"
 msgstr "स्थिर"
 
-#: resources/animate.glade:161 resources/xnec2c.glade:11161
+#: resources/animate.glade:161 resources/xnec2c.glade:11166
 msgid "Polarization _Axis"
 msgstr "ध्रुवीकरण _अक्ष"
 
-#: resources/animate.glade:172 resources/xnec2c.glade:11172
+#: resources/animate.glade:172 resources/xnec2c.glade:11177
 msgid "Peak _Magnitude"
 msgstr "_शिखर परिमाण"
 
-#: resources/animate.glade:185 src/rdpattern_ui.c:404 src/rdpattern_ui.c:412
-#: src/rdpattern_ui.c:419
+#: resources/animate.glade:185
 msgid "Near Field Animation"
 msgstr "निकट क्षेत्र एनिमेशन"
 
@@ -143,7 +142,7 @@ msgstr "कोई नहीं (ज्यामिति)"
 msgid "Show the bare structure geometry with no quantity coloring."
 msgstr "बिना किसी परिमाण रंगाई के केवल संरचना ज्यामिति दिखाएँ।"
 
-#: resources/animate.glade:498 resources/xnec2c.glade:11279
+#: resources/animate.glade:498 resources/xnec2c.glade:11284
 msgid "Currents"
 msgstr "धाराएँ"
 
@@ -151,7 +150,7 @@ msgstr "धाराएँ"
 msgid "Animate current magnitude and direction along the wires."
 msgstr "तारों के साथ धारा परिमाण और दिशा एनिमेट करें।"
 
-#: resources/animate.glade:515 resources/xnec2c.glade:11294
+#: resources/animate.glade:515 resources/xnec2c.glade:11299
 msgid "Charges"
 msgstr "आवेश"
 
@@ -526,8 +525,8 @@ msgstr ""
 "पर क्लिप हो जाता है।"
 
 # xnec2c-exempt: notation
-#: resources/settings/color_settings.glade:285 resources/xnec2c.glade:11819
-#: resources/xnec2c.glade:13176
+#: resources/settings/color_settings.glade:285 resources/xnec2c.glade:11824
+#: resources/xnec2c.glade:13181
 msgid "dB"
 msgstr ""
 
@@ -817,7 +816,7 @@ msgid "Radiation Pattern"
 msgstr "विकिरण प्रतिरूप"
 
 #: resources/settings/opengl_settings.glade:289
-#: resources/settings/opengl_settings.glade:363 resources/xnec2c.glade:7379
+#: resources/settings/opengl_settings.glade:363 resources/xnec2c.glade:7381
 msgid "Surface"
 msgstr "सतह"
 
@@ -895,8 +894,8 @@ msgstr "_बंद करें"
 msgid "Symbol Overrides"
 msgstr "प्रतीक ओवरराइड"
 
-#: resources/sy_overrides.glade:82 src/opt_ui_session.c:137
-#: src/opt_ui_session.c:170 src/opt_ui_session.c:200 src/opt_ui_session.c:301
+#: resources/sy_overrides.glade:82 src/opt_ui_session.c:299
+#: src/opt_ui_session.c:402
 msgid "Optimization"
 msgstr "अनुकूलन"
 
@@ -994,11 +993,11 @@ msgstr "_स्वतः लागू करें"
 msgid "Automatically apply changes and reload model after 300ms delay"
 msgstr "300ms विलंब के बाद स्वचालित रूप से परिवर्तन लागू करें और मॉडल पुनः लोड करें"
 
-#: resources/sy_overrides.glade:714 src/geom_edit.c:3496
+#: resources/sy_overrides.glade:714 src/geom_edit.c:3457
 msgid "_Apply"
 msgstr "_लागू करें"
 
-#: resources/sy_overrides.glade:729 src/geom_edit.c:3495
+#: resources/sy_overrides.glade:729 src/geom_edit.c:3456
 msgid "_Cancel"
 msgstr "_रद्द करें"
 
@@ -1048,22 +1047,22 @@ msgid "Arc Element (GA card)"
 msgstr "आर्क तत्व (GA card)"
 
 #: resources/xnec2c.glade:134 resources/xnec2c.glade:1131
-#: resources/xnec2c.glade:3558 resources/xnec2c.glade:14893 src/cmnd_edit.c:579
+#: resources/xnec2c.glade:3558 resources/xnec2c.glade:14898 src/cmnd_edit.c:624
 msgid "Tag Number"
 msgstr "Tag संख्या"
 
-#: resources/xnec2c.glade:147 resources/xnec2c.glade:14988
+#: resources/xnec2c.glade:147 resources/xnec2c.glade:14993
 msgid "No. Segments"
 msgstr "Segment संख्या"
 
 # xnec2c-exempt: notation
 #: resources/xnec2c.glade:160 resources/xnec2c.glade:3584
-#: resources/xnec2c.glade:15084
+#: resources/xnec2c.glade:15089
 msgid "Segs % lambda"
 msgstr ""
 
 #: resources/xnec2c.glade:173 resources/xnec2c.glade:3597
-#: resources/xnec2c.glade:15180
+#: resources/xnec2c.glade:15185
 msgid "Wire Diameter"
 msgstr "तार व्यास"
 
@@ -1080,7 +1079,7 @@ msgid "End 2 Angle"
 msgstr "छोर 2 कोण"
 
 #: resources/xnec2c.glade:300 resources/xnec2c.glade:3794
-#: resources/xnec2c.glade:15245 src/cmnd_edit.c:2393
+#: resources/xnec2c.glade:15250 src/cmnd_edit.c:2435
 msgid "Conductivity S/m"
 msgstr "चालकता S/m"
 
@@ -1094,11 +1093,11 @@ msgstr "तार आर्क डेटा"
 #: resources/xnec2c.glade:2642 resources/xnec2c.glade:3328
 #: resources/xnec2c.glade:4128 resources/xnec2c.glade:4327
 #: resources/xnec2c.glade:4488 resources/xnec2c.glade:5020
-#: resources/xnec2c.glade:5656 resources/xnec2c.glade:7133
-#: resources/xnec2c.glade:8040 resources/xnec2c.glade:9046
-#: resources/xnec2c.glade:9326 resources/xnec2c.glade:13586
-#: resources/xnec2c.glade:14099 resources/xnec2c.glade:14698
-#: resources/xnec2c.glade:15534 resources/xnec2c.glade:15734
+#: resources/xnec2c.glade:5656 resources/xnec2c.glade:7135
+#: resources/xnec2c.glade:8042 resources/xnec2c.glade:9048
+#: resources/xnec2c.glade:9328 resources/xnec2c.glade:13591
+#: resources/xnec2c.glade:14104 resources/xnec2c.glade:14703
+#: resources/xnec2c.glade:15539 resources/xnec2c.glade:15739
 msgid "Delete Card"
 msgstr "कार्ड हटाएं"
 
@@ -1106,7 +1105,7 @@ msgstr "कार्ड हटाएं"
 msgid "Cylindrical Structure (GR card)"
 msgstr "बेलनाकार संरचना (GR card)"
 
-#: resources/xnec2c.glade:568 resources/xnec2c.glade:9226
+#: resources/xnec2c.glade:568 resources/xnec2c.glade:9228
 msgid "Tag Number Increment"
 msgstr "Tag संख्या वृद्धि"
 
@@ -1170,7 +1169,7 @@ msgstr "स्रोत Segment की प्रतिबाधा"
 msgid "Print Control"
 msgstr "प्रिंट नियंत्रण"
 
-#: resources/xnec2c.glade:1144 src/cmnd_edit.c:580
+#: resources/xnec2c.glade:1144 src/cmnd_edit.c:625
 msgid "Segment Number"
 msgstr "Segment संख्या"
 
@@ -1400,8 +1399,8 @@ msgid "5.00"
 msgstr ""
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:3672 resources/xnec2c.glade:11852
-#: resources/xnec2c.glade:13052
+#: resources/xnec2c.glade:3672 resources/xnec2c.glade:11857
+#: resources/xnec2c.glade:13057
 msgid "1"
 msgstr ""
 
@@ -1459,7 +1458,7 @@ msgstr "Y में त्रिज्या (B2)"
 msgid "GH Card"
 msgstr "GH कार्ड"
 
-#: resources/xnec2c.glade:4201 resources/xnec2c.glade:15608
+#: resources/xnec2c.glade:4201 resources/xnec2c.glade:15613
 msgid "Interaction Approx Range (KH Card)"
 msgstr "इंटरैक्शन सन्निकटन सीमा (KH Card)"
 
@@ -1577,8 +1576,8 @@ msgid "NX"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:5336 resources/xnec2c.glade:11309
-#: resources/xnec2c.glade:12587
+#: resources/xnec2c.glade:5336 resources/xnec2c.glade:11314
+#: resources/xnec2c.glade:12592
 msgid "X"
 msgstr ""
 
@@ -1593,8 +1592,8 @@ msgid "NY"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:5431 resources/xnec2c.glade:11324
-#: resources/xnec2c.glade:12602
+#: resources/xnec2c.glade:5431 resources/xnec2c.glade:11329
+#: resources/xnec2c.glade:12607
 msgid "Y"
 msgstr ""
 
@@ -1609,8 +1608,8 @@ msgid "NZ"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:5526 resources/xnec2c.glade:11339
-#: resources/xnec2c.glade:12617
+#: resources/xnec2c.glade:5526 resources/xnec2c.glade:11344
+#: resources/xnec2c.glade:12622
 msgid "Z"
 msgstr ""
 
@@ -1643,7 +1642,7 @@ msgstr ""
 msgid "File Save"
 msgstr "फ़ाइल सहेजें"
 
-#: resources/xnec2c.glade:5968 src/nec2_model.c:297
+#: resources/xnec2c.glade:5968 src/nec2_model.c:321
 msgid "Comments"
 msgstr "टिप्पणियाँ"
 
@@ -1680,7 +1679,7 @@ msgstr "प्रतिबिंबित करें"
 msgid "Scale"
 msgstr "स्केल"
 
-#: resources/xnec2c.glade:6107 resources/xnec2c.glade:6392
+#: resources/xnec2c.glade:6107 resources/xnec2c.glade:6393
 msgid "Add Var (SY)"
 msgstr "चर जोड़ें (SY)"
 
@@ -1688,76 +1687,76 @@ msgstr "चर जोड़ें (SY)"
 msgid "Edit Geometry Data"
 msgstr "ज्यामिति डेटा संपादित करें"
 
-#: resources/xnec2c.glade:6182
+#: resources/xnec2c.glade:6183
 msgid "Geometry"
 msgstr "ज्यामिति"
 
-#: resources/xnec2c.glade:6209
+#: resources/xnec2c.glade:6210
 msgid "Excitation"
 msgstr "उत्तेजन"
 
-#: resources/xnec2c.glade:6223
+#: resources/xnec2c.glade:6224
 msgid "Radiation"
 msgstr "विकिरण"
 
-#: resources/xnec2c.glade:6237
+#: resources/xnec2c.glade:6238
 msgid "Frequency"
 msgstr "आवृत्ति"
 
-#: resources/xnec2c.glade:6251
+#: resources/xnec2c.glade:6252
 msgid "Near Fields"
 msgstr "निकट क्षेत्र"
 
-#: resources/xnec2c.glade:6265
+#: resources/xnec2c.glade:6266
 msgid "Ground (GN)"
 msgstr "ग्राउंड (GN)"
 
-#: resources/xnec2c.glade:6279
+#: resources/xnec2c.glade:6280
 msgid "Ground (GD)"
 msgstr "ग्राउंड (GD)"
 
-#: resources/xnec2c.glade:6293
+#: resources/xnec2c.glade:6294
 msgid "Loading"
 msgstr "लोडिंग"
 
-#: resources/xnec2c.glade:6307
+#: resources/xnec2c.glade:6308
 msgid "Kernel"
 msgstr "कर्नेल"
 
-#: resources/xnec2c.glade:6321
+#: resources/xnec2c.glade:6322
 msgid "Network"
 msgstr "नेटवर्क"
 
-#: resources/xnec2c.glade:6335
+#: resources/xnec2c.glade:6336
 msgid "Interaction"
 msgstr "इंटरैक्शन"
 
-#: resources/xnec2c.glade:6349
+#: resources/xnec2c.glade:6350
 msgid "Transm. Line"
 msgstr "ट्रांसमिशन लाइन"
 
-#: resources/xnec2c.glade:6364
+#: resources/xnec2c.glade:6365
 msgid "Execute"
 msgstr "निष्पादित करें"
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:6378
+#: resources/xnec2c.glade:6379
 msgid "Z₀"
 msgstr ""
 
-#: resources/xnec2c.glade:6412
+#: resources/xnec2c.glade:6413
 msgid "Edit Control Commands"
 msgstr "नियंत्रण कमांड संपादित करें"
 
-#: resources/xnec2c.glade:6467
+#: resources/xnec2c.glade:6469
 msgid "Commands"
 msgstr "कमांड"
 
-#: resources/xnec2c.glade:6514
+#: resources/xnec2c.glade:6516
 msgid "Unsaved Data"
 msgstr "असहेजा डेटा"
 
-#: resources/xnec2c.glade:6590
+#: resources/xnec2c.glade:6592
 msgid ""
 "Unsaved data in NEC2 Editor.\n"
 "Save NEC2 Editor data first?\n"
@@ -1765,384 +1764,384 @@ msgstr ""
 "NEC2 संपादक में असहेजा डेटा।\n"
 "पहले NEC2 संपादक डेटा सहेजें?\n"
 
-#: resources/xnec2c.glade:6689
+#: resources/xnec2c.glade:6691
 msgid "Network Command (NT Card)"
 msgstr "नेटवर्क कमांड (NT Card)"
 
-#: resources/xnec2c.glade:6718
+#: resources/xnec2c.glade:6720
 msgid "Tag Number, Port 1  "
 msgstr "Tag संख्या, पोर्ट 1  "
 
-#: resources/xnec2c.glade:6749
+#: resources/xnec2c.glade:6751
 msgid "Tag Number, Port 2  "
 msgstr "Tag संख्या, पोर्ट 2  "
 
-#: resources/xnec2c.glade:6780
+#: resources/xnec2c.glade:6782
 msgid "Segment Num, Port 1"
 msgstr "Segment संख्या, पोर्ट 1"
 
-#: resources/xnec2c.glade:6811
+#: resources/xnec2c.glade:6813
 msgid "Segment Num, Port 2"
 msgstr "Segment संख्या, पोर्ट 2"
 
-#: resources/xnec2c.glade:6846 resources/xnec2c.glade:14394
+#: resources/xnec2c.glade:6848 resources/xnec2c.glade:14399
 msgid "Segment Identity"
 msgstr "Segment पहचान"
 
-#: resources/xnec2c.glade:6876
+#: resources/xnec2c.glade:6878
 msgid "Element 1,1 Real Part"
 msgstr "अवयव 1,1 वास्तविक भाग"
 
-#: resources/xnec2c.glade:6908
+#: resources/xnec2c.glade:6910
 msgid "Element 1,2 Real Part"
 msgstr "अवयव 1,2 वास्तविक भाग"
 
-#: resources/xnec2c.glade:6940
+#: resources/xnec2c.glade:6942
 msgid "Element 2,2 Real Part"
 msgstr "अवयव 2,2 वास्तविक भाग"
 
-#: resources/xnec2c.glade:6972
+#: resources/xnec2c.glade:6974
 msgid "Element 1,1 Imag Part"
 msgstr "अवयव 1,1 काल्पनिक भाग"
 
-#: resources/xnec2c.glade:7004
+#: resources/xnec2c.glade:7006
 msgid "Element 1,2 Imag Part"
 msgstr "अवयव 1,2 काल्पनिक भाग"
 
-#: resources/xnec2c.glade:7036
+#: resources/xnec2c.glade:7038
 msgid "Element 2,2 Imag Part"
 msgstr "अवयव 2,2 काल्पनिक भाग"
 
-#: resources/xnec2c.glade:7072
+#: resources/xnec2c.glade:7074
 msgid "Admittance Matrix Elements"
 msgstr "एडमिटेंस मैट्रिक्स अवयव"
 
-#: resources/xnec2c.glade:7287
+#: resources/xnec2c.glade:7289
 msgid "Patch Element (SP & SC Cards)"
 msgstr "Patch तत्व (SP & SC Cards)"
 
-#: resources/xnec2c.glade:7311
+#: resources/xnec2c.glade:7313
 msgid "Arbitrary"
 msgstr "मनमाना"
 
-#: resources/xnec2c.glade:7328
+#: resources/xnec2c.glade:7330
 msgid "Rectangle"
 msgstr "आयत"
 
-#: resources/xnec2c.glade:7345
+#: resources/xnec2c.glade:7347
 msgid "Triangle"
 msgstr "त्रिभुज"
 
-#: resources/xnec2c.glade:7362
+#: resources/xnec2c.glade:7364
 msgid "Quadrilateral"
 msgstr "चतुर्भुज"
 
-#: resources/xnec2c.glade:7402
+#: resources/xnec2c.glade:7404
 msgid "Patch Type"
 msgstr "Patch प्रकार"
 
-#: resources/xnec2c.glade:7432
+#: resources/xnec2c.glade:7434
 msgid "Corners 1-2 sub-division (NX)"
 msgstr "कोने 1-2 उप-विभाजन (NX)"
 
-#: resources/xnec2c.glade:7463
+#: resources/xnec2c.glade:7465
 msgid "Corners 2-3 sub-division (NY)"
 msgstr "कोने 2-3 उप-विभाजन (NY)"
 
-#: resources/xnec2c.glade:7498
+#: resources/xnec2c.glade:7500
 msgid "Surface Sub-division"
 msgstr "सतह उप-विभाजन"
 
-#: resources/xnec2c.glade:7528 src/geom_edit.c:1662
+#: resources/xnec2c.glade:7530 src/geom_edit.c:1652
 msgid "Center - X"
 msgstr "केंद्र - X"
 
-#: resources/xnec2c.glade:7560 src/geom_edit.c:1668
+#: resources/xnec2c.glade:7562 src/geom_edit.c:1658
 msgid "Normal - Elev."
 msgstr "लंब - उन्नयन"
 
-#: resources/xnec2c.glade:7592 src/geom_edit.c:1664
+#: resources/xnec2c.glade:7594 src/geom_edit.c:1654
 msgid "Center - Y"
 msgstr "केंद्र - Y"
 
-#: resources/xnec2c.glade:7624 src/geom_edit.c:1670
+#: resources/xnec2c.glade:7626 src/geom_edit.c:1660
 msgid "Normal - Azim."
 msgstr "लंब - दिगंश"
 
-#: resources/xnec2c.glade:7656 src/geom_edit.c:1666
+#: resources/xnec2c.glade:7658 src/geom_edit.c:1656
 msgid "Center - Z"
 msgstr "केंद्र - Z"
 
-#: resources/xnec2c.glade:7688 src/geom_edit.c:1672
+#: resources/xnec2c.glade:7690 src/geom_edit.c:1662
 msgid "Patch Area"
 msgstr "Patch क्षेत्रफल"
 
-#: resources/xnec2c.glade:7724
+#: resources/xnec2c.glade:7726
 msgid "SP/SM Cards"
 msgstr "SP/SM कार्ड"
 
-#: resources/xnec2c.glade:7760
+#: resources/xnec2c.glade:7762
 msgid "Corner 3 - X"
 msgstr "कोना 3 - X"
 
-#: resources/xnec2c.glade:7792
+#: resources/xnec2c.glade:7794
 msgid "Corner 3 - Y"
 msgstr "कोना 3 - Y"
 
-#: resources/xnec2c.glade:7824
+#: resources/xnec2c.glade:7826
 msgid "Corner 3 - Z"
 msgstr "कोना 3 - Z"
 
-#: resources/xnec2c.glade:7872
+#: resources/xnec2c.glade:7874
 msgid "Corner 4 - X"
 msgstr "कोना 4 - X"
 
-#: resources/xnec2c.glade:7904
+#: resources/xnec2c.glade:7906
 msgid "Corner 4 - Y"
 msgstr "कोना 4 - Y"
 
-#: resources/xnec2c.glade:7936
+#: resources/xnec2c.glade:7938
 msgid "Corner 4 - Z"
 msgstr "कोना 4 - Z"
 
-#: resources/xnec2c.glade:7979
+#: resources/xnec2c.glade:7981
 msgid "SC Card"
 msgstr "SC कार्ड"
 
-#: resources/xnec2c.glade:8195
+#: resources/xnec2c.glade:8197
 msgid "Quit xnec2c?"
 msgstr "xnec2c से बाहर निकलें?"
 
-#: resources/xnec2c.glade:8274
+#: resources/xnec2c.glade:8276
 msgid "Radiation Pattern (RP Card)"
 msgstr "विकिरण प्रतिरूप (RP Card)"
 
-#: resources/xnec2c.glade:8301
+#: resources/xnec2c.glade:8303
 msgid "Normal (Space) Wave"
 msgstr "सामान्य (स्पेस) तरंग"
 
-#: resources/xnec2c.glade:8317
+#: resources/xnec2c.glade:8319
 msgid "Space + Ground Wave"
 msgstr "स्पेस + ग्राउंड तरंग"
 
-#: resources/xnec2c.glade:8333
+#: resources/xnec2c.glade:8335
 msgid "Linear Cliff"
 msgstr "रैखिक क्लिफ"
 
-#: resources/xnec2c.glade:8349
+#: resources/xnec2c.glade:8351
 msgid "Radial wire screen"
 msgstr "रेडियल तार स्क्रीन"
 
-#: resources/xnec2c.glade:8365
+#: resources/xnec2c.glade:8367
 msgid "Circular Cliff + Radials"
 msgstr "वृत्ताकार क्लिफ + रेडियल"
 
-#: resources/xnec2c.glade:8381
+#: resources/xnec2c.glade:8383
 msgid "Circular Cliff"
 msgstr "वृत्ताकार क्लिफ"
 
-#: resources/xnec2c.glade:8397
+#: resources/xnec2c.glade:8399
 msgid "Linear Cliff + Radials"
 msgstr "रैखिक क्लिफ + रेडियल"
 
-#: resources/xnec2c.glade:8415
+#: resources/xnec2c.glade:8417
 msgid "<b>See GN/GD Card Documentation</b>"
 msgstr "<b>GN/GD Card दस्तावेज़ देखें</b>"
 
-#: resources/xnec2c.glade:8433
+#: resources/xnec2c.glade:8435
 msgid "Wave Type and Ground (I1)"
 msgstr "तरंग प्रकार और ग्राउंड (I1)"
 
-#: resources/xnec2c.glade:8461
+#: resources/xnec2c.glade:8463
 msgid "Major & Minor Axis & Total Gain"
 msgstr "मुख्य और लघु अक्ष और कुल लाभ"
 
-#: resources/xnec2c.glade:8477
+#: resources/xnec2c.glade:8479
 msgid "Vertical, Horizontal & Total Gain"
 msgstr "ऊर्ध्वाधर, क्षैतिज और कुल लाभ"
 
-#: resources/xnec2c.glade:8493
+#: resources/xnec2c.glade:8495
 msgid "Major Axis Gain Normalized"
 msgstr "मुख्य अक्ष लाभ सामान्यीकृत"
 
-#: resources/xnec2c.glade:8509
+#: resources/xnec2c.glade:8511
 msgid "Vertical Axis Gain Normalized"
 msgstr "ऊर्ध्वाधर अक्ष लाभ सामान्यीकृत"
 
-#: resources/xnec2c.glade:8525
+#: resources/xnec2c.glade:8527
 msgid "Total Gain Normalized"
 msgstr "कुल लाभ सामान्यीकृत"
 
-#: resources/xnec2c.glade:8541
+#: resources/xnec2c.glade:8543
 msgid "Print/Normalize Directive Gain"
 msgstr "प्रिंट/सामान्यीकरण डायरेक्टिव लाभ"
 
-#: resources/xnec2c.glade:8557
+#: resources/xnec2c.glade:8559
 msgid "No Normalized Gain"
 msgstr "कोई सामान्यीकृत लाभ नहीं"
 
-#: resources/xnec2c.glade:8573
+#: resources/xnec2c.glade:8575
 msgid "Minor Axis Gain Normalized"
 msgstr "लघु अक्ष लाभ सामान्यीकृत"
 
-#: resources/xnec2c.glade:8589
+#: resources/xnec2c.glade:8591
 msgid "Horizontal Axis Gain Normalized"
 msgstr "क्षैतिज अक्ष लाभ सामान्यीकृत"
 
-#: resources/xnec2c.glade:8605
+#: resources/xnec2c.glade:8607
 msgid "Print/Normalize Power Gain"
 msgstr "प्रिंट/सामान्यीकरण पावर लाभ"
 
-#: resources/xnec2c.glade:8621
+#: resources/xnec2c.glade:8623
 msgid "No Gain Averaging"
 msgstr "कोई लाभ औसत नहीं"
 
-#: resources/xnec2c.glade:8637
+#: resources/xnec2c.glade:8639
 msgid "Points in Average Not Printed"
 msgstr "औसत में बिंदु प्रिंट नहीं हुए"
 
-#: resources/xnec2c.glade:8653
+#: resources/xnec2c.glade:8655
 msgid "Average Gain Computed"
 msgstr "औसत लाभ गणना की गई"
 
-#: resources/xnec2c.glade:8671
+#: resources/xnec2c.glade:8673
 msgid "<b>See RP Card Documentation</b>"
 msgstr "<b>RP Card दस्तावेज़ देखें</b>"
 
-#: resources/xnec2c.glade:8689
+#: resources/xnec2c.glade:8691
 msgid "Data Output Control (XNDA)"
 msgstr "डेटा आउटपुट नियंत्रण (XNDA)"
 
-#: resources/xnec2c.glade:8719
+#: resources/xnec2c.glade:8721
 msgid "Points in Theta"
 msgstr "Theta में बिंदु"
 
-#: resources/xnec2c.glade:8733 src/cmnd_edit.c:2120
+#: resources/xnec2c.glade:8735 src/cmnd_edit.c:2162
 msgid "Initial Theta (deg)"
 msgstr "प्रारंभिक Theta (deg)"
 
-#: resources/xnec2c.glade:8746 src/cmnd_edit.c:2121 src/cmnd_edit.c:3127
+#: resources/xnec2c.glade:8748 src/cmnd_edit.c:2163 src/cmnd_edit.c:3157
 msgid "Increment in Theta"
 msgstr "Theta में वृद्धि"
 
-#: resources/xnec2c.glade:8815 src/cmnd_edit.c:2119
+#: resources/xnec2c.glade:8817 src/cmnd_edit.c:2161
 msgid "Points in Phi"
 msgstr "Phi में बिंदु"
 
-#: resources/xnec2c.glade:8828
+#: resources/xnec2c.glade:8830
 msgid "Initial Phi (deg)"
 msgstr "प्रारंभिक Phi (deg)"
 
-#: resources/xnec2c.glade:8841 src/cmnd_edit.c:3126
+#: resources/xnec2c.glade:8843 src/cmnd_edit.c:3156
 msgid "Increment in Phi"
 msgstr "Phi में वृद्धि"
 
-#: resources/xnec2c.glade:8910
+#: resources/xnec2c.glade:8912
 msgid "Field Point Distance"
 msgstr "फ़ील्ड बिंदु दूरी"
 
-#: resources/xnec2c.glade:8942
+#: resources/xnec2c.glade:8944
 msgid "Gain Normalization"
 msgstr "लाभ सामान्यीकरण"
 
-#: resources/xnec2c.glade:8984
+#: resources/xnec2c.glade:8986
 msgid "Radiation Pattern Parameters"
 msgstr "विकिरण प्रतिरूप पैरामीटर"
 
-#: resources/xnec2c.glade:9151
+#: resources/xnec2c.glade:9153
 msgid "Reflect Structure (GX card)"
 msgstr "संरचना परावर्तित करें (GX card)"
 
-#: resources/xnec2c.glade:9179
+#: resources/xnec2c.glade:9181
 msgid "Reflect in YZ plane"
 msgstr "YZ तल में परावर्तित करें"
 
-#: resources/xnec2c.glade:9194
+#: resources/xnec2c.glade:9196
 msgid "Reflect in XY plane"
 msgstr "XY तल में परावर्तित करें"
 
-#: resources/xnec2c.glade:9209
+#: resources/xnec2c.glade:9211
 msgid "Reflect in XZ plane"
 msgstr "XZ तल में परावर्तित करें"
 
-#: resources/xnec2c.glade:9265
+#: resources/xnec2c.glade:9267
 msgid "Reflect Options"
 msgstr "परावर्तन विकल्प"
 
-#: resources/xnec2c.glade:9401
+#: resources/xnec2c.glade:9403
 msgid "Xnec2c: Frequency Data Plots"
 msgstr "Xnec2c: आवृत्ति डेटा प्लॉट"
 
-#: resources/xnec2c.glade:9427 resources/xnec2c.glade:10455
-#: resources/xnec2c.glade:12076
+#: resources/xnec2c.glade:9429 resources/xnec2c.glade:10458
+#: resources/xnec2c.glade:12081
 msgid "_File"
 msgstr "_फ़ाइल"
 
-#: resources/xnec2c.glade:9489 resources/xnec2c.glade:10517
-#: resources/xnec2c.glade:12138
+#: resources/xnec2c.glade:9492 resources/xnec2c.glade:10521
+#: resources/xnec2c.glade:12143
 msgid "Save as _gnuplot"
 msgstr "_gnuplot के रूप में सहेजें"
 
-#: resources/xnec2c.glade:9500 resources/xnec2c.glade:12148
+#: resources/xnec2c.glade:9503 resources/xnec2c.glade:12153
 msgid "Save as _CSV"
 msgstr "_CSV के रूप में सहेजें"
 
-#: resources/xnec2c.glade:9512
+#: resources/xnec2c.glade:9515
 msgid "Save as _Touchstone (.SnP)"
 msgstr "_Touchstone (.SnP) के रूप में सहेजें"
 
-#: resources/xnec2c.glade:9519
+#: resources/xnec2c.glade:9522
 msgid "Save as S_1P: Reflection Only"
 msgstr "S_1P के रूप में सहेजें: केवल परावर्तन"
 
-#: resources/xnec2c.glade:9529
+#: resources/xnec2c.glade:9532
 msgid "Save as S2P: _Max Gain (S21)"
 msgstr "S2P के रूप में सहेजें: _अधिकतम लाभ (S21)"
 
-#: resources/xnec2c.glade:9539
+#: resources/xnec2c.glade:9542
 msgid "Save as S2P: _Viewer Gain (S21)"
 msgstr "S2P के रूप में सहेजें: _व्यूअर लाभ (S21)"
 
-#: resources/xnec2c.glade:9576 resources/xnec2c.glade:10892
-#: resources/xnec2c.glade:12182
+#: resources/xnec2c.glade:9579 resources/xnec2c.glade:10897
+#: resources/xnec2c.glade:12187
 msgid "_View"
 msgstr "_दृश्य"
 
-#: resources/xnec2c.glade:9585 resources/xnec2c.glade:10920
-#: resources/xnec2c.glade:12190
+#: resources/xnec2c.glade:9588 resources/xnec2c.glade:10925
+#: resources/xnec2c.glade:12195
 msgid "_Polarization"
 msgstr "_ध्रुवीकरण"
 
-#: resources/xnec2c.glade:9599 resources/xnec2c.glade:10934
-#: resources/xnec2c.glade:12204
+#: resources/xnec2c.glade:9602 resources/xnec2c.glade:10939
+#: resources/xnec2c.glade:12209
 msgid "_Total"
 msgstr "_कुल"
 
-#: resources/xnec2c.glade:9610 resources/xnec2c.glade:10945
-#: resources/xnec2c.glade:12215
+#: resources/xnec2c.glade:9613 resources/xnec2c.glade:10950
+#: resources/xnec2c.glade:12220
 msgid "_Horizontal"
 msgstr "_क्षैतिज"
 
-#: resources/xnec2c.glade:9621 resources/xnec2c.glade:10956
-#: resources/xnec2c.glade:12226
+#: resources/xnec2c.glade:9624 resources/xnec2c.glade:10961
+#: resources/xnec2c.glade:12231
 msgid "_Vertical"
 msgstr "_ऊर्ध्वाधर"
 
-#: resources/xnec2c.glade:9632 resources/xnec2c.glade:10967
-#: resources/xnec2c.glade:12237
+#: resources/xnec2c.glade:9635 resources/xnec2c.glade:10972
+#: resources/xnec2c.glade:12242
 msgid "_Right Hand"
 msgstr "_दायाँ हाथ"
 
-#: resources/xnec2c.glade:9643 resources/xnec2c.glade:10978
-#: resources/xnec2c.glade:12248
+#: resources/xnec2c.glade:9646 resources/xnec2c.glade:10983
+#: resources/xnec2c.glade:12253
 msgid "_Left Hand"
 msgstr "_बायाँ हाथ"
 
-#: resources/xnec2c.glade:9658
+#: resources/xnec2c.glade:9661
 msgid "Max Gain _Second Trace"
 msgstr "अधिकतम लाभ दूसरा ट्रेस (_S)"
 
-#: resources/xnec2c.glade:9667
+#: resources/xnec2c.glade:9670
 msgid ""
 "Plot the front-to-back ratio beside Max Gain: peak gain over the gain in the "
 "opposite direction."
@@ -2150,11 +2149,11 @@ msgstr ""
 "अधिकतम लाभ के साथ अग्र-पश्च अनुपात आलेखित करें: शिखर लाभ और विपरीत दिशा के लाभ का "
 "अनुपात।"
 
-#: resources/xnec2c.glade:9668
+#: resources/xnec2c.glade:9671
 msgid "F/_B Ratio"
 msgstr "F/B अनुपात (_B)"
 
-#: resources/xnec2c.glade:9678
+#: resources/xnec2c.glade:9681
 msgid ""
 "Plot the front-to-rear ratio beside Max Gain: peak gain over the strongest "
 "gain at the same elevation more than 90° away in azimuth."
@@ -2162,83 +2161,83 @@ msgstr ""
 "अधिकतम लाभ के साथ अग्र-पृष्ठ अनुपात आलेखित करें: शिखर लाभ और समान उन्नयन पर दिगंश में "
 "90° से अधिक दूर के सबसे प्रबल लाभ का अनुपात।"
 
-#: resources/xnec2c.glade:9679
+#: resources/xnec2c.glade:9682
 msgid "F/_R Ratio"
 msgstr "F/R अनुपात (_R)"
 
-#: resources/xnec2c.glade:9690
+#: resources/xnec2c.glade:9693
 msgid "_Net Gain"
 msgstr "_शुद्ध लाभ"
 
-#: resources/xnec2c.glade:9705
+#: resources/xnec2c.glade:9708
 msgid "Show _Min/Max Values"
 msgstr "_न्यूनतम/अधिकतम मान दिखाएँ"
 
-#: resources/xnec2c.glade:9714
+#: resources/xnec2c.glade:9717
 msgid "Show _S11 (dB) Values"
 msgstr "_S11 (dB) मान दिखाएँ"
 
-#: resources/xnec2c.glade:9723
+#: resources/xnec2c.glade:9726
 msgid "Clamp _VSWR Graph to 10"
 msgstr "_VSWR ग्राफ़ को 10 पर क्लैंप करें"
 
-#: resources/xnec2c.glade:9732
+#: resources/xnec2c.glade:9735
 msgid "Show Ta instead of TA"
 msgstr "TA के बजाय Ta दिखाएँ"
 
-#: resources/xnec2c.glade:9741
+#: resources/xnec2c.glade:9744
 msgid "Round _X Axis Frequency Values"
 msgstr "_X अक्ष आवृत्ति मान राउंड करें"
 
-#: resources/xnec2c.glade:9750
+#: resources/xnec2c.glade:9753
 msgid "S_wap Left/Right Click Frequency Selection"
 msgstr "बाएँ/दाएँ क्लिक आवृत्ति चयन _अदला-बदली करें"
 
-#: resources/xnec2c.glade:9774 resources/xnec2c.glade:9976
+#: resources/xnec2c.glade:9777 resources/xnec2c.glade:9979
 #: src/measurements.c:490
 msgid "Max Gain"
 msgstr "अधिकतम लाभ"
 
-#: resources/xnec2c.glade:9789
+#: resources/xnec2c.glade:9792
 msgid "Direction"
 msgstr "दिशा"
 
-#: resources/xnec2c.glade:9804
+#: resources/xnec2c.glade:9807
 msgid "Viewer"
 msgstr "व्यूअर"
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:9819 resources/xnec2c.glade:10081
+#: resources/xnec2c.glade:9822 resources/xnec2c.glade:10084
 #: src/freqplots/freqplots_core.c:65 src/freqplots/graphs/vswr_graph.c:55
 msgid "VSWR"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:9834
+#: resources/xnec2c.glade:9837
 msgid "Zr/Zi"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:9849
+#: resources/xnec2c.glade:9852
 msgid "Zm/Zph"
 msgstr ""
 
 # xnec2c-exempt: name
-#: resources/xnec2c.glade:9864
+#: resources/xnec2c.glade:9867
 msgid "Smith"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:9879
+#: resources/xnec2c.glade:9882
 msgid "G/Ta"
 msgstr ""
 
 # xnec2c-exempt: name
-#: resources/xnec2c.glade:9893
+#: resources/xnec2c.glade:9896
 msgid "AGT"
 msgstr ""
 
-#: resources/xnec2c.glade:9897
+#: resources/xnec2c.glade:9900
 msgid ""
 "Plots the average power gain over the directions the radiation pattern "
 "samples, at each frequency.\n"
@@ -2265,11 +2264,11 @@ msgstr ""
 "100 पढ़ा जाता है।\n"
 "परीक्षण चलाने और पढ़ने के लिए मैनुअल का \"मॉडल का सत्यापन\" अनुभाग देखें।"
 
-#: resources/xnec2c.glade:9912
+#: resources/xnec2c.glade:9915
 msgid "Cond"
 msgstr "कंड."
 
-#: resources/xnec2c.glade:9916
+#: resources/xnec2c.glade:9919
 msgid ""
 "Plots the precision lost solving the antenna at each frequency, in decimal "
 "digits.\n"
@@ -2295,189 +2294,189 @@ msgstr ""
 "इसे AGT ट्रेस के साथ पढ़ने के लिए मैनुअल का \"मॉडल का सत्यापन\" अनुभाग देखें।"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:9960 resources/xnec2c.glade:9995
-#: resources/xnec2c.glade:10030 resources/xnec2c.glade:10065
-#: resources/xnec2c.glade:10287 resources/xnec2c.glade:10322
-#: resources/xnec2c.glade:10357 resources/xnec2c.glade:13311
+#: resources/xnec2c.glade:9963 resources/xnec2c.glade:9998
+#: resources/xnec2c.glade:10033 resources/xnec2c.glade:10068
+#: resources/xnec2c.glade:10290 resources/xnec2c.glade:10325
+#: resources/xnec2c.glade:10360 resources/xnec2c.glade:13316
 msgid " - - -"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:10011 src/freqplots/graphs/impedance_graph.c:76
+#: resources/xnec2c.glade:10014 src/freqplots/graphs/impedance_graph.c:76
 msgid "Z-imag"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:10046 src/freqplots/graphs/impedance_graph.c:74
+#: resources/xnec2c.glade:10049 src/freqplots/graphs/impedance_graph.c:74
 msgid "Z-real"
 msgstr ""
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:10101
+#: resources/xnec2c.glade:10104
 msgid " - - - - "
 msgstr ""
 
-#: resources/xnec2c.glade:10117
+#: resources/xnec2c.glade:10120
 msgid "Freq MHz"
 msgstr "आवृत्ति MHz"
 
-#: resources/xnec2c.glade:10156 resources/xnec2c.glade:10169
+#: resources/xnec2c.glade:10159 resources/xnec2c.glade:10172
 msgid "Port"
 msgstr "पोर्ट"
 
-#: resources/xnec2c.glade:10181
+#: resources/xnec2c.glade:10184
 msgid "Tx Line Z<sub>0</sub>"
 msgstr "ट्रांसमिशन लाइन Z<sub>0</sub>"
 
-#: resources/xnec2c.glade:10196 resources/xnec2c.glade:11867
-#: resources/xnec2c.glade:13083
+#: resources/xnec2c.glade:10199 resources/xnec2c.glade:11872
+#: resources/xnec2c.glade:13088
 msgid "Freq Loop"
 msgstr "आवृत्ति लूप"
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:10268 resources/xnec2c.glade:13189
+#: resources/xnec2c.glade:10271 resources/xnec2c.glade:13194
 msgid "T<sub>A</sub>(Elev.°)"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:10303
+#: resources/xnec2c.glade:10306
 msgid "T<sub>a</sub>"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:10338
+#: resources/xnec2c.glade:10341
 msgid "G/T<sub>a</sub>"
 msgstr ""
 
-#: resources/xnec2c.glade:10410
+#: resources/xnec2c.glade:10413
 msgid "Frequency Data Plots"
 msgstr "आवृत्ति डेटा प्लॉट"
 
-#: resources/xnec2c.glade:10528
+#: resources/xnec2c.glade:10532
 msgid "Save _Currents/Charges as CSV"
 msgstr "_धारा/आवेश CSV के रूप में सहेजें"
 
-#: resources/xnec2c.glade:10547
+#: resources/xnec2c.glade:10551
 msgid "Optimization Settings"
 msgstr "अनुकूलन सेटिंग्स"
 
-#: resources/xnec2c.glade:10562
+#: resources/xnec2c.glade:10566
 msgid "Reload and write data on .NEC file changes"
 msgstr ".NEC फ़ाइल परिवर्तनों पर डेटा पुनः लोड करें और लिखें"
 
-#: resources/xnec2c.glade:10569
+#: resources/xnec2c.glade:10573
 msgid "_Write files selected below, now."
 msgstr "नीचे चयनित फ़ाइलें, अभी _लिखें।"
 
-#: resources/xnec2c.glade:10584
+#: resources/xnec2c.glade:10588
 msgid "After calculation, write <file>.csv"
 msgstr "गणना के बाद, <file>.csv लिखें"
 
-#: resources/xnec2c.glade:10593
+#: resources/xnec2c.glade:10597
 msgid "After calculation, write <file>.s_1p"
 msgstr "गणना के बाद, <file>.s_1p लिखें"
 
-#: resources/xnec2c.glade:10602
+#: resources/xnec2c.glade:10606
 msgid "After calculation, write <file>-_maxgain.s2p"
 msgstr "गणना के बाद, <file>-_maxgain.s2p लिखें"
 
-#: resources/xnec2c.glade:10611
+#: resources/xnec2c.glade:10615
 msgid "After calculation, write <file>-_viewergain.s2p"
 msgstr "गणना के बाद, <file>-_viewergain.s2p लिखें"
 
-#: resources/xnec2c.glade:10620
+#: resources/xnec2c.glade:10624
 msgid "After calculation, write <file>-_radpattern.csv"
 msgstr "गणना के बाद, <file>-_radpattern.csv लिखें"
 
-#: resources/xnec2c.glade:10629
+#: resources/xnec2c.glade:10633
 msgid "After calculation, write <file>-_currents.csv"
 msgstr "गणना के बाद, <file>-_currents.csv लिखें"
 
-#: resources/xnec2c.glade:10638
+#: resources/xnec2c.glade:10642
 msgid "After calculation, write <file>-_structure.gplot"
 msgstr "गणना के बाद, <file>-_structure.gplot लिखें"
 
-#: resources/xnec2c.glade:10647
+#: resources/xnec2c.glade:10651
 msgid "After calculation, write <file>-_patch-currents.csv"
 msgstr "गणना के बाद, <file>-_patch-currents.csv लिखें"
 
-#: resources/xnec2c.glade:10662
+#: resources/xnec2c.glade:10666
 msgid "_Math Libraries"
 msgstr "_गणित लाइब्रेरी"
 
-#: resources/xnec2c.glade:10671
+#: resources/xnec2c.glade:10675
 msgid "_Interactive"
 msgstr "_इंटरैक्टिव"
 
-#: resources/xnec2c.glade:10691
+#: resources/xnec2c.glade:10695
 msgid "_Batch"
 msgstr "_बैच"
 
-#: resources/xnec2c.glade:10717
+#: resources/xnec2c.glade:10721
 msgid "Mathlib _Help"
 msgstr "Mathlib _सहायता"
 
-#: resources/xnec2c.glade:10730
+#: resources/xnec2c.glade:10734
 msgid "Mathlib _Benchmarks"
 msgstr "Mathlib _बेंचमार्क"
 
-#: resources/xnec2c.glade:10741
+#: resources/xnec2c.glade:10746
 msgid "_Selected Mathlibs"
 msgstr "_चयनित Mathlibs"
 
-#: resources/xnec2c.glade:10755
+#: resources/xnec2c.glade:10760
 msgid "Select All/None"
 msgstr "सभी/कोई नहीं चुनें"
 
-#: resources/xnec2c.glade:10780
+#: resources/xnec2c.glade:10785
 msgid "_Parallel (-j N):\t\tO(N/J)"
 msgstr "_समानांतर (-j N):\t\tO(N/J)"
 
-#: resources/xnec2c.glade:10789
+#: resources/xnec2c.glade:10794
 msgid "_Single Job (-j 1):\tO(N)"
 msgstr "_एकल जॉब (-j 1):\tO(N)"
 
-#: resources/xnec2c.glade:10798
+#: resources/xnec2c.glade:10803
 msgid "_Iterate -j N/=2:\tO(N*log2(J))"
 msgstr "दोहराएँ (_I) -j N/=2:\\\tO(N*log2(J))"
 
-#: resources/xnec2c.glade:10807
+#: resources/xnec2c.glade:10812
 msgid "_Iterate -j N-=1:\tO(N*J)"
 msgstr "दोहराएँ (_I) -j N-=1:\\\tO(N*J)"
 
-#: resources/xnec2c.glade:10816
+#: resources/xnec2c.glade:10821
 msgid "_Threads (-j 1, --threads N/=2):\tO(N*log2(T))"
 msgstr "थ्रेड्स (_T) (-j 1, --threads N/=2):\\\tO(N*log2(T))"
 
-#: resources/xnec2c.glade:10831
+#: resources/xnec2c.glade:10836
 msgid "Benchmark _Help"
 msgstr "बेंचमार्क _सहायता"
 
-#: resources/xnec2c.glade:10850
+#: resources/xnec2c.glade:10855
 msgid "Begin Frequency Loop at Startup"
 msgstr "स्टार्टअप पर आवृत्ति लूप शुरू करें"
 
-#: resources/xnec2c.glade:10861
+#: resources/xnec2c.glade:10866
 msgid "Confirm Quit"
 msgstr "बाहर निकलने की पुष्टि करें"
 
-#: resources/xnec2c.glade:10900
+#: resources/xnec2c.glade:10905
 msgid "_Radiation Pattern"
 msgstr "_विकिरण प्रतिरूप"
 
-#: resources/xnec2c.glade:10910
+#: resources/xnec2c.glade:10915
 msgid "_Frequency Plots"
 msgstr "_आवृत्ति प्लॉट"
 
-#: resources/xnec2c.glade:10993
+#: resources/xnec2c.glade:10998
 msgid "_Visualization"
 msgstr "_दृश्यीकरण"
 
-#: resources/xnec2c.glade:11009
+#: resources/xnec2c.glade:11014
 msgid "Color Scale"
 msgstr "रंग स्केल"
 
-#: resources/xnec2c.glade:11016
+#: resources/xnec2c.glade:11021
 msgid ""
 "Power transfer n^γ relative to this frequency step's peak.\n"
 "γ = 0.5 expands weak regions, γ = 1 is linear amplitude, γ = 2 shows the "
@@ -2492,11 +2491,11 @@ msgstr ""
 "विकिरित-पावर योगदान) के समानुपाती है, |q|² संचित इलेक्ट्रोस्टैटिक ऊर्जा के समानुपाती है।\n"
 "एनिमेट डायलॉग में γ समायोजित करें।"
 
-#: resources/xnec2c.glade:11017
+#: resources/xnec2c.glade:11022
 msgid "_Power"
 msgstr "_पावर"
 
-#: resources/xnec2c.glade:11028
+#: resources/xnec2c.glade:11033
 msgid ""
 "Logarithmic scale over a user-set range R below the peak.\n"
 "Reveals weak detail that linear display hides; adjust R in the animate "
@@ -2507,11 +2506,11 @@ msgstr ""
 "समायोजित करें।"
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:11029
+#: resources/xnec2c.glade:11034
 msgid "_dB"
 msgstr ""
 
-#: resources/xnec2c.glade:11040
+#: resources/xnec2c.glade:11045
 msgid ""
 "Inverse hyperbolic sine transfer: linear below the softening knee k, "
 "logarithmic above.\n"
@@ -2521,11 +2520,11 @@ msgstr ""
 "एनिमेट डायलॉग में k समायोजित करें।"
 
 # xnec2c-exempt: name
-#: resources/xnec2c.glade:11041
+#: resources/xnec2c.glade:11046
 msgid "_Asinh"
 msgstr ""
 
-#: resources/xnec2c.glade:11052
+#: resources/xnec2c.glade:11057
 msgid ""
 "μ-law companding transfer: lifts weak detail with bounded compression.\n"
 "Adjust the compression in the animate dialog."
@@ -2534,11 +2533,11 @@ msgstr ""
 "एनिमेट डायलॉग में संपीड़न समायोजित करें।"
 
 # xnec2c-exempt: name
-#: resources/xnec2c.glade:11053
+#: resources/xnec2c.glade:11058
 msgid "μ-_law"
 msgstr ""
 
-#: resources/xnec2c.glade:11064
+#: resources/xnec2c.glade:11069
 msgid ""
 "Reinhard rational soft-compressor with knee k.\n"
 "Adjust k in the animate dialog."
@@ -2547,11 +2546,11 @@ msgstr ""
 "एनिमेट डायलॉग में k समायोजित करें।"
 
 # xnec2c-exempt: name
-#: resources/xnec2c.glade:11065
+#: resources/xnec2c.glade:11070
 msgid "_Reinhard"
 msgstr ""
 
-#: resources/xnec2c.glade:11076
+#: resources/xnec2c.glade:11081
 msgid ""
 "Hyperbolic tangent transfer with contrast steepness a.\n"
 "Adjust a in the animate dialog."
@@ -2559,57 +2558,57 @@ msgstr ""
 "कंट्रास्ट प्रवणता a के साथ हाइपरबॉलिक टैंजेंट ट्रांसफर।\n"
 "एनिमेट डायलॉग में a समायोजित करें।"
 
-#: resources/xnec2c.glade:11077
+#: resources/xnec2c.glade:11082
 msgid "_Sigmoid"
 msgstr "_सिग्मॉइड"
 
-#: resources/xnec2c.glade:11088
+#: resources/xnec2c.glade:11093
 msgid ""
 "Full brightness for every magnitude; the color projection alone sets the "
 "rendering."
 msgstr "हर परिमाण के लिए पूर्ण ब्राइटनेस; केवल रंग प्रक्षेपण ही रेंडरिंग तय करता है।"
 
-#: resources/xnec2c.glade:11089
+#: resources/xnec2c.glade:11094
 msgid "_None"
 msgstr "_कोई नहीं"
 
-#: resources/xnec2c.glade:11107
+#: resources/xnec2c.glade:11112
 msgid "Patch Flow — Animated"
 msgstr "Patch प्रवाह — एनिमेटेड"
 
-#: resources/xnec2c.glade:11154
+#: resources/xnec2c.glade:11159
 msgid "Patch Flow — Static"
 msgstr "Patch प्रवाह — स्थिर"
 
-#: resources/xnec2c.glade:11187
+#: resources/xnec2c.glade:11192
 msgid "A_nimate"
 msgstr "एनि_मेट"
 
-#: resources/xnec2c.glade:11196 resources/xnec2c.glade:12512
+#: resources/xnec2c.glade:11201 resources/xnec2c.glade:12517
 msgid "Common _Projection"
 msgstr "सामान्य _प्रक्षेपण"
 
-#: resources/xnec2c.glade:11206 resources/xnec2c.glade:12522
+#: resources/xnec2c.glade:11211 resources/xnec2c.glade:12527
 msgid "Common _Pan"
 msgstr "सामान्य _पैन"
 
-#: resources/xnec2c.glade:11223
+#: resources/xnec2c.glade:11228
 msgid "_Symbol Overrides"
 msgstr "_प्रतीक ओवरराइड"
 
-#: resources/xnec2c.glade:11232
+#: resources/xnec2c.glade:11237
 msgid "Rendering _Settings..."
 msgstr "रेंडरिंग _सेटिंग्स..."
 
-#: resources/xnec2c.glade:11243
+#: resources/xnec2c.glade:11248
 msgid "_Help"
 msgstr "_सहायता"
 
-#: resources/xnec2c.glade:11252
+#: resources/xnec2c.glade:11257
 msgid "_About"
 msgstr "_के बारे में"
 
-#: resources/xnec2c.glade:11378
+#: resources/xnec2c.glade:11383
 msgid ""
 "Errors and warnings found in the NEC2 deck at its last load.\n"
 "Click to list them in the NEC2 editor."
@@ -2617,367 +2616,367 @@ msgstr ""
 "पिछली बार लोड करने पर NEC2 डेक में मिली त्रुटियाँ और चेतावनियाँ।\n"
 "उन्हें NEC2 संपादक में सूचीबद्ध करने के लिए क्लिक करें।"
 
-#: resources/xnec2c.glade:11542
+#: resources/xnec2c.glade:11547
 msgid " Zoom"
 msgstr " ज़ूम"
 
-#: resources/xnec2c.glade:11709 resources/xnec2c.glade:11770
-#: resources/xnec2c.glade:11818
+#: resources/xnec2c.glade:11714 resources/xnec2c.glade:11775
+#: resources/xnec2c.glade:11823
 msgid ""
 "Gain in the direction of the structure viewer, for the current view angles."
 msgstr "वर्तमान दृश्य कोणों के लिए, संरचना दर्शक की दिशा में लाभ।"
 
-#: resources/xnec2c.glade:11710 resources/xnec2c.glade:13019
-#: src/freqplots/freqplots_core.c:62 src/rdpattern_ui.c:534
+#: resources/xnec2c.glade:11715 resources/xnec2c.glade:13024
+#: src/freqplots/freqplots_core.c:62 src/rdpattern_ui.c:494
 msgid "Gain"
 msgstr "लाभ"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:11725 resources/xnec2c.glade:11741
-#: resources/xnec2c.glade:13032 resources/xnec2c.glade:13293
+#: resources/xnec2c.glade:11730 resources/xnec2c.glade:11746
+#: resources/xnec2c.glade:13037 resources/xnec2c.glade:13298
 msgid "0.0"
 msgstr ""
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:11776
+#: resources/xnec2c.glade:11781
 msgid "- - - "
 msgstr ""
 
-#: resources/xnec2c.glade:11833 resources/xnec2c.glade:13068
+#: resources/xnec2c.glade:11838 resources/xnec2c.glade:13073
 msgid "Step"
 msgstr "स्टेप"
 
-#: resources/xnec2c.glade:11957 resources/xnec2c.glade:13116
+#: resources/xnec2c.glade:11962 resources/xnec2c.glade:13121
 msgid "Apply Freq"
 msgstr "आवृत्ति लागू करें"
 
-#: resources/xnec2c.glade:11977
+#: resources/xnec2c.glade:11982
 msgid "Frequency Mhz"
 msgstr "आवृत्ति MHz"
 
-#: resources/xnec2c.glade:12030
+#: resources/xnec2c.glade:12035
 msgid "Structure Geometry"
 msgstr "संरचना ज्यामिति"
 
-#: resources/xnec2c.glade:12049
+#: resources/xnec2c.glade:12054
 msgid "Xnec2c: Radiation Patterns"
 msgstr "Xnec2c: विकिरण प्रतिरूप"
 
-#: resources/xnec2c.glade:12263
+#: resources/xnec2c.glade:12268
 msgid "_Gain Scaling"
 msgstr "_लाभ स्केलिंग"
 
-#: resources/xnec2c.glade:12278
+#: resources/xnec2c.glade:12283
 msgid "Linear _Power"
 msgstr "रैखिक _पावर"
 
-#: resources/xnec2c.glade:12289
+#: resources/xnec2c.glade:12294
 msgid "Linear _Voltage"
 msgstr "रैखिक _वोल्टेज"
 
-#: resources/xnec2c.glade:12300
+#: resources/xnec2c.glade:12305
 msgid "_ARRL Style"
 msgstr "_ARRL शैली"
 
-#: resources/xnec2c.glade:12311
+#: resources/xnec2c.glade:12316
 msgid "_Logarithmic"
 msgstr "_लघुगणकीय"
 
-#: resources/xnec2c.glade:12322
+#: resources/xnec2c.glade:12327
 msgid "_Noise Temperature"
 msgstr "_शोर तापमान"
 
-#: resources/xnec2c.glade:12333
+#: resources/xnec2c.glade:12338
 msgid "Noise Temp (_log scale)"
 msgstr "शोर तापमान (_लघुगणकीय स्केल)"
 
-#: resources/xnec2c.glade:12348
+#: resources/xnec2c.glade:12353
 msgid "Noise _Models"
 msgstr "शोर _मॉडल"
 
-#: resources/xnec2c.glade:12367
+#: resources/xnec2c.glade:12372
 msgid "_Gradient Key"
 msgstr "_प्रवणता कुंजी"
 
-#: resources/xnec2c.glade:12377
+#: resources/xnec2c.glade:12382
 msgid "Draw St_yle"
 msgstr "रेखाचित्र _शैली"
 
-#: resources/xnec2c.glade:12386
+#: resources/xnec2c.glade:12391
 msgid "S_urface"
 msgstr "_सतह"
 
-#: resources/xnec2c.glade:12405
+#: resources/xnec2c.glade:12410
 msgid "_Both"
 msgstr "_दोनों"
 
-#: resources/xnec2c.glade:12420
+#: resources/xnec2c.glade:12425
 msgid "_Near Field"
 msgstr "_निकट क्षेत्र"
 
-#: resources/xnec2c.glade:12435
+#: resources/xnec2c.glade:12440
 msgid "Near _E Field"
 msgstr "निकट _E क्षेत्र"
 
-#: resources/xnec2c.glade:12445
+#: resources/xnec2c.glade:12450
 msgid "Near _H Field"
 msgstr "निकट _H क्षेत्र"
 
-#: resources/xnec2c.glade:12455
+#: resources/xnec2c.glade:12460
 msgid "_Poynting Vector"
 msgstr "_Poynting सदिश"
 
-#: resources/xnec2c.glade:12464
+#: resources/xnec2c.glade:12469
 msgid "_Animate Dialog"
 msgstr "_एनिमेट संवाद"
 
-#: resources/xnec2c.glade:12473
+#: resources/xnec2c.glade:12478
 msgid "_Total Field"
 msgstr "_कुल क्षेत्र"
 
-#: resources/xnec2c.glade:12482
+#: resources/xnec2c.glade:12487
 msgid "_Peak Value"
 msgstr "_शिखर मान"
 
-#: resources/xnec2c.glade:12493
+#: resources/xnec2c.glade:12498
 msgid "_Instantaneous (φ=0)"
 msgstr "_तात्कालिक (φ=0)"
 
-#: resources/xnec2c.glade:12533
+#: resources/xnec2c.glade:12538
 msgid "_Overlay Structure"
 msgstr "_संरचना आच्छादन"
 
-#: resources/xnec2c.glade:12557
+#: resources/xnec2c.glade:12562
 msgid "Gain Pattern"
 msgstr "लाभ पैटर्न"
 
-#: resources/xnec2c.glade:12572
+#: resources/xnec2c.glade:12577
 msgid "E/H Fields"
 msgstr "E/H क्षेत्र"
 
-#: resources/xnec2c.glade:12755
+#: resources/xnec2c.glade:12760
 msgid "Zoom % "
 msgstr "ज़ूम % "
 
-#: resources/xnec2c.glade:12794
+#: resources/xnec2c.glade:12799
 msgid "Elev.°"
 msgstr "उन्नयन°"
 
-#: resources/xnec2c.glade:13136
+#: resources/xnec2c.glade:13141
 msgid "Frequency MHz"
 msgstr "आवृत्ति MHz"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:13153
+#: resources/xnec2c.glade:13158
 msgid "0.010"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:13207 resources/xnec2c.glade:13240
-#: resources/xnec2c.glade:13275
+#: resources/xnec2c.glade:13212 resources/xnec2c.glade:13245
+#: resources/xnec2c.glade:13280
 msgid "— K"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:13222
+#: resources/xnec2c.glade:13227
 msgid "T<sub>earth</sub>"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:13257
+#: resources/xnec2c.glade:13262
 msgid "T<sub>sky</sub>"
 msgstr ""
 
-#: resources/xnec2c.glade:13377 src/rdpattern_ui.c:939
+#: resources/xnec2c.glade:13382 src/rdpattern_ui.c:900
 msgid "Radiation Patterns"
 msgstr "विकिरण प्रतिरूप"
 
-#: resources/xnec2c.glade:13412
+#: resources/xnec2c.glade:13417
 msgid "Scale Structure (GS card)"
 msgstr "संरचना स्केल (GS card)"
 
-#: resources/xnec2c.glade:13443
+#: resources/xnec2c.glade:13448
 msgid "Structure Scale Factor"
 msgstr "संरचना स्केल गुणांक"
 
-#: resources/xnec2c.glade:13456
+#: resources/xnec2c.glade:13461
 msgid "From Tag No."
 msgstr "Tag संख्या से"
 
-#: resources/xnec2c.glade:13506
+#: resources/xnec2c.glade:13511
 msgid "To Tag No."
 msgstr "Tag संख्या तक"
 
-#: resources/xnec2c.glade:13541
+#: resources/xnec2c.glade:13546
 msgid "Scale Structure"
 msgstr "संरचना स्केल करें"
 
-#: resources/xnec2c.glade:13718
+#: resources/xnec2c.glade:13723
 msgid "Co-ordinate Transformation (GM card)"
 msgstr "निर्देशांक रूपांतरण (GM card)"
 
-#: resources/xnec2c.glade:13748
+#: resources/xnec2c.glade:13753
 msgid "Tag Increment"
 msgstr "Tag वृद्धि"
 
-#: resources/xnec2c.glade:13779
+#: resources/xnec2c.glade:13784
 msgid "Rotate about X"
 msgstr "X के परितः घुमाएँ"
 
-#: resources/xnec2c.glade:13811
+#: resources/xnec2c.glade:13816
 msgid "Move along X"
 msgstr "X के अनुदिश स्थानांतरित करें"
 
-#: resources/xnec2c.glade:13843
+#: resources/xnec2c.glade:13848
 msgid "New Structures"
 msgstr "नई संरचनाएँ"
 
-#: resources/xnec2c.glade:13874
+#: resources/xnec2c.glade:13879
 msgid "Rotate about Y"
 msgstr "Y के परितः घुमाएँ"
 
-#: resources/xnec2c.glade:13906
+#: resources/xnec2c.glade:13911
 msgid "Move along Y"
 msgstr "Y के अनुदिश स्थानांतरित करें"
 
-#: resources/xnec2c.glade:13938
+#: resources/xnec2c.glade:13943
 msgid "Start From Tag"
 msgstr "Tag से प्रारंभ करें"
 
-#: resources/xnec2c.glade:13970
+#: resources/xnec2c.glade:13975
 msgid "Rotate about Z"
 msgstr "Z के परितः घुमाएँ"
 
-#: resources/xnec2c.glade:14002
+#: resources/xnec2c.glade:14007
 msgid "Move along Z"
 msgstr "Z के अनुदिश स्थानांतरित करें"
 
-#: resources/xnec2c.glade:14038
+#: resources/xnec2c.glade:14043
 msgid "Co-ordinate Transformation Data"
 msgstr "निर्देशांक रूपांतरण डेटा"
 
-#: resources/xnec2c.glade:14234
+#: resources/xnec2c.glade:14239
 msgid "Trans. Line Command (TL Card)"
 msgstr "ट्रांस. लाइन कमांड (TL Card)"
 
-#: resources/xnec2c.glade:14264
+#: resources/xnec2c.glade:14269
 msgid "Tag Number, End 1  "
 msgstr "Tag संख्या, सिरा 1  "
 
-#: resources/xnec2c.glade:14296
+#: resources/xnec2c.glade:14301
 msgid "Tag Number, End 2  "
 msgstr "Tag संख्या, सिरा 2  "
 
-#: resources/xnec2c.glade:14327
+#: resources/xnec2c.glade:14332
 msgid "Segment Num, End 1"
 msgstr "Segment संख्या, सिरा 1"
 
-#: resources/xnec2c.glade:14359
+#: resources/xnec2c.glade:14364
 msgid "Segment Num, End 2"
 msgstr "Segment संख्या, सिरा 2"
 
-#: resources/xnec2c.glade:14423
+#: resources/xnec2c.glade:14428
 msgid "Crossed Transmission Line"
 msgstr "क्रॉस्ड ट्रांसमिशन लाइन"
 
-#: resources/xnec2c.glade:14441
+#: resources/xnec2c.glade:14446
 msgid "Characteristic Impedance"
 msgstr "अभिलाक्षणिक प्रतिबाधा"
 
-#: resources/xnec2c.glade:14473
+#: resources/xnec2c.glade:14478
 msgid "End 1 Y Real Part (S)"
 msgstr "सिरा 1 Y वास्तविक भाग (S)"
 
-#: resources/xnec2c.glade:14505
+#: resources/xnec2c.glade:14510
 msgid "End 2 Y Real Part (S)"
 msgstr "सिरा 2 Y वास्तविक भाग (S)"
 
-#: resources/xnec2c.glade:14537
+#: resources/xnec2c.glade:14542
 msgid "Length of Tx Line (m)"
 msgstr "Tx लाइन की लंबाई (m)"
 
-#: resources/xnec2c.glade:14569
+#: resources/xnec2c.glade:14574
 msgid "End 1 Y Imag Part (S)"
 msgstr "सिरा 1 Y काल्पनिक भाग (S)"
 
-#: resources/xnec2c.glade:14601
+#: resources/xnec2c.glade:14606
 msgid "End 2 Y Imag Part (S)"
 msgstr "सिरा 2 Y काल्पनिक भाग (S)"
 
-#: resources/xnec2c.glade:14637
+#: resources/xnec2c.glade:14642
 msgid "Transmission Line"
 msgstr "ट्रांसमिशन लाइन"
 
-#: resources/xnec2c.glade:14864
+#: resources/xnec2c.glade:14869
 msgid "Wire Element (GW & GC cards)"
 msgstr "तार तत्व (GW & GC cards)"
 
-#: resources/xnec2c.glade:14924
+#: resources/xnec2c.glade:14929
 msgid "Wire X1"
 msgstr "तार X1"
 
-#: resources/xnec2c.glade:14956
+#: resources/xnec2c.glade:14961
 msgid "Wire X2"
 msgstr "तार X2"
 
-#: resources/xnec2c.glade:15019
+#: resources/xnec2c.glade:15024
 msgid "Wire Y1"
 msgstr "तार Y1"
 
-#: resources/xnec2c.glade:15052
+#: resources/xnec2c.glade:15057
 msgid "Wire Y2"
 msgstr "तार Y2"
 
-#: resources/xnec2c.glade:15116
+#: resources/xnec2c.glade:15121
 msgid "Wire Z1"
 msgstr "तार Z1"
 
-#: resources/xnec2c.glade:15148
+#: resources/xnec2c.glade:15153
 msgid "Wire Z2"
 msgstr "तार Z2"
 
-#: resources/xnec2c.glade:15213
+#: resources/xnec2c.glade:15218
 msgid "Wire Length"
 msgstr "तार की लंबाई"
 
-#: resources/xnec2c.glade:15284
+#: resources/xnec2c.glade:15289
 msgid "Wire Data"
 msgstr "तार डेटा"
 
-#: resources/xnec2c.glade:15296
+#: resources/xnec2c.glade:15301
 msgid "Tapered Wire"
 msgstr "टेपर्ड तार"
 
-#: resources/xnec2c.glade:15338
+#: resources/xnec2c.glade:15343
 msgid "Length Taper"
 msgstr "लंबाई टेपर"
 
-#: resources/xnec2c.glade:15370
+#: resources/xnec2c.glade:15375
 msgid "Diameter Seg 1"
 msgstr "व्यास Segment 1"
 
-#: resources/xnec2c.glade:15402
+#: resources/xnec2c.glade:15407
 msgid "Diameter Seg N"
 msgstr "व्यास Segment N"
 
-#: resources/xnec2c.glade:15434
+#: resources/xnec2c.glade:15439
 msgid "Diam. Taper"
 msgstr "व्यास टेपर"
 
-#: resources/xnec2c.glade:15470
+#: resources/xnec2c.glade:15475
 msgid "Wire Taper Data"
 msgstr "तार टेपर डेटा"
 
-#: resources/xnec2c.glade:15635
+#: resources/xnec2c.glade:15640
 msgid "Impedance (Zo) Ohm"
 msgstr "प्रतिबाधा (Zo) Ohm"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:15650
+#: resources/xnec2c.glade:15655
 msgid "50.00"
 msgstr ""
 
-#: resources/xnec2c.glade:15673
+#: resources/xnec2c.glade:15678
 msgid "Transmission Line Impedance (Zo)"
 msgstr "ट्रांसमिशन लाइन प्रतिबाधा (Zo)"
 
@@ -3341,9 +3340,9 @@ msgid "config file does not exist or is not readable: %s\n"
 msgstr "कॉन्फ़िग फ़ाइल मौजूद नहीं है या पढ़ने योग्य नहीं है: %s\n"
 
 # xnec2c-exempt: symbol
-#: src/args.c:898 src/geometry.c:809 src/mathlib.c:844 src/mathlib.c:1149
-#: src/rdpattern_ui.c:404 src/rdpattern_ui.c:412 src/rdpattern_ui.c:419
-#: src/sy_expr.c:142 src/sy_expr.c:172 src/utils.c:785 src/xnec2c.c:1154
+#: src/args.c:898 src/callback_func.c:1217 src/callbacks.c:533 src/gnuplot.c:95
+#: src/gnuplot.c:146 src/gnuplot.c:205 src/mathlib.c:1104
+#: src/opt_ui_session.c:299 src/sy_expr.c:142 src/utils.c:984
 #, c-format
 msgid "%s"
 msgstr ""
@@ -3386,47 +3385,21 @@ msgid ""
 "stroke=%.2fms flush=%.2fms total=%.2fms cap=%d\n"
 msgstr ""
 
-#: src/calculations.c:117 src/calculations.c:1290
-#, c-format
-msgid "segment connection error for segment %5d\n"
-msgstr "segment %5d के लिए segment connection त्रुटि\n"
+#: src/callback_func.c:43
+msgid "No open NEC2 input file"
+msgstr "कोई NEC2 इनपुट फ़ाइल खुली नहीं है"
 
-#: src/calculations.c:118
-#, c-format
-msgid "Segment connection error in tbf()"
-msgstr "tbf() में Segment connection त्रुटि"
-
-#: src/calculations.c:908
-#, c-format
-msgid "step size limited at z= %10.5f\n"
-msgstr "z= %10.5f पर चरण आकार सीमित\n"
-
-#: src/calculations.c:1072
-#, c-format
-msgid "segment connection error for segment %d\n"
-msgstr "segment %d के लिए segment connection त्रुटि\n"
-
-#: src/calculations.c:1073
-#, c-format
-msgid "Segment connection error in sbf()"
-msgstr "sbf() में Segment connection त्रुटि"
-
-#: src/calculations.c:1291
-#, c-format
-msgid "Segment connection error in trio()"
-msgstr "trio() में Segment connection त्रुटि"
-
-#: src/callback_func.c:80
+#: src/callback_func.c:124
 #, c-format
 msgid "failed to capture image for %s\n"
 msgstr "%s के लिए इमेज कैप्चर विफल\n"
 
-#: src/callback_func.c:86
+#: src/callback_func.c:130
 #, c-format
 msgid "failed to save image %s: %s\n"
 msgstr "इमेज %s सहेजना विफल: %s\n"
 
-#: src/callback_func.c:150
+#: src/callback_func.c:194
 msgid ""
 "The frequency loop is running\n"
 "Are you sure you wish to end the calculation?"
@@ -3434,7 +3407,7 @@ msgstr ""
 "आवृत्ति लूप चल रहा है\n"
 "क्या आप वाकई गणना समाप्त करना चाहते हैं?"
 
-#: src/callback_func.c:154
+#: src/callback_func.c:198
 msgid ""
 "The frequency loop is running\n"
 "Are you sure you wish to close this window?"
@@ -3442,92 +3415,83 @@ msgstr ""
 "आवृत्ति लूप चल रहा है\n"
 "क्या आप वाकई इस विंडो को बंद करना चाहते हैं?"
 
-#: src/callback_func.c:378
+#: src/callback_func.c:488
 #, c-format
 msgid "%s — %s%s, Tag Number %d"
 msgstr "%s — %s%s, Tag संख्या %d"
 
 # xnec2c-exempt: symbol
-#: src/callback_func.c:384
+#: src/callback_func.c:494
 #, c-format
 msgid "%s — %s%s"
 msgstr ""
 
-#: src/callback_func.c:413
+#: src/callback_func.c:523
 #, c-format
 msgid "Card field %s holds %d, which none of its radio buttons shows\n"
 msgstr "कार्ड फ़ील्ड %s में %d है, जिसे इसका कोई भी रेडियो बटन नहीं दिखाता\n"
 
-#: src/callback_func.c:742
+#: src/callback_func.c:853
 #, c-format
 msgid ""
 "Excitation type %d has no feedpoint: VSWR and impedance plots are hidden.\n"
 msgstr "उत्तेजन प्रकार %d में कोई फ़ीडपॉइंट नहीं है: VSWR और प्रतिबाधा प्लॉट छुपाए गए हैं।\n"
 
-#: src/callback_func.c:806
+#: src/callback_func.c:917
 msgid "View Currents"
 msgstr "धाराएँ देखें"
 
-#: src/callback_func.c:808
+#: src/callback_func.c:919
 msgid "View Charges"
 msgstr "आवेश देखें"
 
-#: src/callback_func.c:810
+#: src/callback_func.c:921
 msgid "View Geometry"
 msgstr "ज्यामिति देखें"
 
-#: src/callback_func.c:868
+#: src/callback_func.c:979
 msgid "PNG images (*.png)"
 msgstr "PNG छवियाँ (*.png)"
 
-#: src/callback_func.c:870
+#: src/callback_func.c:981
 msgid "GNUplot files (*.gplot)"
 msgstr "GNUplot फ़ाइलें (*.gplot)"
 
-#: src/callback_func.c:872
+#: src/callback_func.c:983
 msgid "NEC2 files (*.nec)"
 msgstr "NEC2 फ़ाइलें (*.nec)"
 
-#: src/callback_func.c:874
+#: src/callback_func.c:985
 msgid "Touchstone 1-port files (*.s1p)"
 msgstr "Touchstone 1-पोर्ट फ़ाइलें (*.s1p)"
 
-#: src/callback_func.c:876
+#: src/callback_func.c:987
 msgid "Touchstone 2-port files (*.s2p)"
 msgstr "Touchstone 2-पोर्ट फ़ाइलें (*.s2p)"
 
-#: src/callback_func.c:878
+#: src/callback_func.c:989
 msgid "Comma-separated CSV files (*.csv)"
 msgstr "कॉमा-पृथक CSV फ़ाइलें (*.csv)"
 
-#: src/callbacks.c:83 src/callbacks.c:99 src/freqplots/freqplots_core.c:69
-msgid "Antenna Temperature"
-msgstr "एंटीना तापमान"
+#: src/callbacks.c:55
+msgid ""
+"xnec2c was built without inotify support: the optimizer cannot be enabled."
+msgstr "xnec2c बिना inotify समर्थन के बनाया गया था: अनुकूलक सक्षम नहीं किया जा सकता।"
 
-#: src/callbacks.c:84
+#: src/callbacks.c:112
 #, c-format
 msgid ""
-"Ground plane detected in model. Ta results will overcount ground effects. "
-"Free-space models are standard for antenna temperature evaluation."
+"Antenna temperature (Ta) overcounts ground: the model sets a ground, "
+"expected free space"
 msgstr ""
-"मॉडल में ग्राउंड प्लेन पाया गया। Ta परिणाम ग्राउंड प्रभावों की अधिक गणना करेंगे। एंटीना "
-"तापमान मूल्यांकन के लिए मुक्त-आकाश मॉडल मानक हैं।"
+"एंटीना तापमान (Ta) में ग्राउंड की गणना अधिक: मॉडल ग्राउंड सेट करता है, मुक्त आकाश अपेक्षित"
 
-#: src/callbacks.c:100
-#, c-format
-msgid ""
-"Max gain at θ=%.0f° (%.0f° from XY plane). Convention assumes beam in XY "
-"plane with observation elevation set by spinbutton."
-msgstr ""
-"θ=%.0f° पर अधिकतम लाभ (XY समतल से %.0f°)। परिपाटी मानती है कि बीम XY समतल में है "
-"और प्रेक्षण उन्नयन स्पिनबटन द्वारा निर्धारित है।"
-
-#: src/callbacks.c:186 src/callbacks.c:503 src/callbacks.c:1637
-#: src/callbacks.c:1806
+#: src/callbacks.c:221 src/callbacks.c:582 src/callbacks.c:1726
+#: src/callbacks.c:1887
 msgid "Are you sure you wish to quit xnec2c?"
 msgstr "क्या आप वाकई xnec2c छोड़ना चाहते हैं?"
 
-#: src/callbacks.c:290
+#: src/callbacks.c:325
 msgid ""
 "A new NEC2 input file may not be created\n"
 "while the Frequency Loop is running"
@@ -3535,7 +3499,7 @@ msgstr ""
 "आवृत्ति लूप चलने के दौरान\n"
 "नई NEC2 इनपुट फ़ाइल नहीं बनाई जा सकती"
 
-#: src/callbacks.c:327
+#: src/callbacks.c:364
 msgid ""
 "A new NEC2 input file may not be opened\n"
 "while the Frequency Loop is running"
@@ -3543,46 +3507,30 @@ msgstr ""
 "आवृत्ति लूप चलने के दौरान\n"
 "नई NEC2 इनपुट फ़ाइल नहीं खोली जा सकती"
 
-#: src/callbacks.c:446
+#: src/callbacks.c:488
+msgid ""
+"No files are selected for writing. However, xnec2c will still reload and "
+"recalculate the input file on modification when triggered by inotify. Select "
+"files for writing in \"File->Optimization Settings\"."
+msgstr ""
+"लिखने के लिए कोई फ़ाइल नहीं चुनी गई है। फिर भी, inotify द्वारा ट्रिगर होने पर xnec2c "
+"संशोधित इनपुट फ़ाइल को पुनः लोड करके उसकी पुनर्गणना करेगा। लिखने के लिए फ़ाइलें \"फ़ाइल-"
+">अनुकूलन सेटिंग्स\" में चुनें।"
+
+#: src/callbacks.c:533
 msgid "xnec2c geometry optimizer"
 msgstr "xnec2c ज्यामिति अनुकूलक"
 
-#: src/callbacks.c:447
-#, c-format
-msgid ""
-"xnec2c was built without inotify support: the optimizer cannot be enabled."
-msgstr "xnec2c बिना inotify समर्थन के बनाया गया था: अनुकूलक सक्षम नहीं किया जा सकता।"
-
-#: src/callbacks.c:467
-msgid "Xnec2c Optimizer"
-msgstr "Xnec2c अनुकूलक"
-
-#: src/callbacks.c:467
-#, c-format
-msgid ""
-"No files are selected for writing. However, xnec2c will still reload and "
-"recalculate the input file on modification when triggered by inotify.Select "
-"files for writing in \"File->Optimization Settings\"."
-msgstr ""
-"लिखने के लिए कोई फ़ाइल चयनित नहीं है। हालाँकि, inotify द्वारा ट्रिगर होने पर xnec2c "
-"संशोधन पर इनपुट फ़ाइल को पुनः लोड और पुनर्गणना करेगा। \"File->Optimization Settings"
-"\" में लिखने के लिए फ़ाइलें चुनें।"
-
-#: src/callbacks.c:934 src/callbacks.c:1251 src/callbacks.c:1832
+#: src/callbacks.c:1013 src/callbacks.c:1340 src/callbacks.c:1913
 msgid "Are you sure you wish to close this window?"
 msgstr "क्या आप वाकई इस विंडो को बंद करना चाहते हैं?"
 
-#: src/callbacks.c:1465
+#: src/callbacks.c:1554
 #, c-format
 msgid "OpenGL is not available on this display; cannot enable renderer.\n"
 msgstr "इस डिस्प्ले पर OpenGL उपलब्ध नहीं है; रेंडरर सक्षम नहीं किया जा सकता।\n"
 
-#: src/callbacks.c:1772
-#, c-format
-msgid "No open NEC2 input file"
-msgstr "कोई NEC2 इनपुट फ़ाइल खुली नहीं है"
-
-#: src/callbacks.c:1865 src/callbacks.c:1893
+#: src/callbacks.c:1947 src/callbacks.c:1975
 msgid ""
 "NEC2 Editor's data may not be saved\n"
 "while the Frequency Loop is running"
@@ -3590,7 +3538,7 @@ msgstr ""
 "आवृत्ति लूप चलने के दौरान\n"
 "NEC2 संपादक का डेटा सहेजा नहीं जा सकता"
 
-#: src/callbacks.c:1877 src/callbacks.c:1901
+#: src/callbacks.c:1959 src/callbacks.c:1983
 msgid "untitled.nec"
 msgstr "अनाम.nec"
 
@@ -3609,193 +3557,193 @@ msgstr "अमान्य segment स्केल एन्कोडिंग %
 msgid "far-field contribution needs radiation pattern data\n"
 msgstr "दूर-क्षेत्र योगदान के लिए विकिरण प्रतिरूप डेटा आवश्यक है\n"
 
-#: src/cmnd_edit.c:581
+#: src/cmnd_edit.c:626
 msgid "Voltage Real Part"
 msgstr "वोल्टेज वास्तविक भाग"
 
-#: src/cmnd_edit.c:582
+#: src/cmnd_edit.c:627
 msgid "Voltage Imaginary Part"
 msgstr "वोल्टेज काल्पनिक भाग"
 
-#: src/cmnd_edit.c:583 src/cmnd_edit.c:2131
+#: src/cmnd_edit.c:628 src/cmnd_edit.c:2173
 msgid "Normalization Factor"
 msgstr "सामान्यीकरण गुणांक"
 
-#: src/cmnd_edit.c:584 src/cmnd_edit.c:585 src/cmnd_edit.c:586
-#: src/cmnd_edit.c:622 src/cmnd_edit.c:623 src/cmnd_edit.c:2383
-#: src/cmnd_edit.c:2394 src/cmnd_edit.c:2395
+#: src/cmnd_edit.c:629 src/cmnd_edit.c:630 src/cmnd_edit.c:631
+#: src/cmnd_edit.c:667 src/cmnd_edit.c:668 src/cmnd_edit.c:2425
+#: src/cmnd_edit.c:2436 src/cmnd_edit.c:2437
 msgid "  ** NOT USED **"
 msgstr "  ** उपयोग नहीं **"
 
-#: src/cmnd_edit.c:604
+#: src/cmnd_edit.c:649
 msgid "Num of Theta Angles"
 msgstr "Theta कोणों की संख्या"
 
-#: src/cmnd_edit.c:605
+#: src/cmnd_edit.c:650
 msgid "Num of Phi Angles"
 msgstr "Phi कोणों की संख्या"
 
-#: src/cmnd_edit.c:606
+#: src/cmnd_edit.c:651
 msgid "Theta Angle (deg)"
 msgstr "Theta कोण (deg)"
 
-#: src/cmnd_edit.c:607
+#: src/cmnd_edit.c:652
 msgid "Phi Angle (deg)"
 msgstr "Phi कोण (deg)"
 
-#: src/cmnd_edit.c:608
+#: src/cmnd_edit.c:653
 msgid "Eta Angle (deg)"
 msgstr "Eta कोण (deg)"
 
-#: src/cmnd_edit.c:609
+#: src/cmnd_edit.c:654
 msgid "Theta Increment (deg)"
 msgstr "Theta वृद्धि (deg)"
 
-#: src/cmnd_edit.c:610
+#: src/cmnd_edit.c:655
 msgid "Phi Increment (deg)"
 msgstr "Phi वृद्धि (deg)"
 
-#: src/cmnd_edit.c:611
+#: src/cmnd_edit.c:656
 msgid "Minor/Major Axis"
 msgstr "लघु/दीर्घ अक्ष"
 
-#: src/cmnd_edit.c:624
+#: src/cmnd_edit.c:669
 msgid "X Position (m)"
 msgstr "X स्थिति (m)"
 
-#: src/cmnd_edit.c:625
+#: src/cmnd_edit.c:670
 msgid "Y Position (m)"
 msgstr "Y स्थिति (m)"
 
-#: src/cmnd_edit.c:626
+#: src/cmnd_edit.c:671
 msgid "Z Position (m)"
 msgstr "Z स्थिति (m)"
 
-#: src/cmnd_edit.c:627
+#: src/cmnd_edit.c:672
 msgid "alpha Angle (deg)"
 msgstr "alpha कोण (deg)"
 
-#: src/cmnd_edit.c:628
+#: src/cmnd_edit.c:673
 msgid "beta Angle (deg)"
 msgstr "beta कोण (deg)"
 
-#: src/cmnd_edit.c:629
+#: src/cmnd_edit.c:674
 msgid "Current Moment (A.m)"
 msgstr "धारा आघूर्ण (A.m)"
 
-#: src/cmnd_edit.c:2108
+#: src/cmnd_edit.c:2150
 msgid "Points in Z"
 msgstr "Z में बिंदु"
 
-#: src/cmnd_edit.c:2109
+#: src/cmnd_edit.c:2151
 msgid "Initial Z (m)"
 msgstr "प्रारंभिक Z (m)"
 
-#: src/cmnd_edit.c:2110
+#: src/cmnd_edit.c:2152
 msgid "Increment in Z"
 msgstr "Z में वृद्धि"
 
-#: src/cmnd_edit.c:2111
+#: src/cmnd_edit.c:2153
 msgid "Field Point R (m)"
 msgstr "क्षेत्र बिंदु R (m)"
 
-#: src/cmnd_edit.c:2122
+#: src/cmnd_edit.c:2164
 msgid "R (m) (Optional)"
 msgstr "R (m) (वैकल्पिक)"
 
-#: src/cmnd_edit.c:2135
+#: src/cmnd_edit.c:2177
 msgid "** NOT USED **"
 msgstr "** उपयोग नहीं **"
 
-#: src/cmnd_edit.c:2357 src/cmnd_edit.c:2381
+#: src/cmnd_edit.c:2399 src/cmnd_edit.c:2423
 msgid "Resistance Ohm"
 msgstr "प्रतिरोध Ohm"
 
-#: src/cmnd_edit.c:2358
+#: src/cmnd_edit.c:2400
 msgid "Inductance uH"
 msgstr "प्रेरकत्व uH"
 
-#: src/cmnd_edit.c:2359
+#: src/cmnd_edit.c:2401
 msgid "Capacitance pF"
 msgstr "धारिता pF"
 
-#: src/cmnd_edit.c:2369
+#: src/cmnd_edit.c:2411
 msgid "Resistance Ohm/m"
 msgstr "प्रतिरोध Ohm/m"
 
-#: src/cmnd_edit.c:2370
+#: src/cmnd_edit.c:2412
 msgid "Inductance uH/m"
 msgstr "प्रेरकत्व uH/m"
 
-#: src/cmnd_edit.c:2371
+#: src/cmnd_edit.c:2413
 msgid "Capacitance pF/m"
 msgstr "धारिता pF/m"
 
-#: src/cmnd_edit.c:2382
+#: src/cmnd_edit.c:2424
 msgid "Reactance Ohm"
 msgstr "प्रतिघात Ohm"
 
-#: src/cmnd_edit.c:3103
+#: src/cmnd_edit.c:3133
 msgid "Points in X-axis"
 msgstr "X-अक्ष में बिंदु"
 
-#: src/cmnd_edit.c:3104
+#: src/cmnd_edit.c:3134
 msgid "Points in Y-axis"
 msgstr "Y-अक्ष में बिंदु"
 
-#: src/cmnd_edit.c:3105
+#: src/cmnd_edit.c:3135
 msgid "Points in Z-axis"
 msgstr "Z-अक्ष में बिंदु"
 
-#: src/cmnd_edit.c:3106
+#: src/cmnd_edit.c:3136
 msgid "First Point X (m)"
 msgstr "प्रथम बिंदु X (m)"
 
-#: src/cmnd_edit.c:3107
+#: src/cmnd_edit.c:3137
 msgid "First Point Y (m)"
 msgstr "प्रथम बिंदु Y (m)"
 
-#: src/cmnd_edit.c:3108
+#: src/cmnd_edit.c:3138
 msgid "First Point Z (m)"
 msgstr "प्रथम बिंदु Z (m)"
 
-#: src/cmnd_edit.c:3109
+#: src/cmnd_edit.c:3139
 msgid "Increment in X (m)"
 msgstr "X में वृद्धि (m)"
 
-#: src/cmnd_edit.c:3110
+#: src/cmnd_edit.c:3140
 msgid "Increment in Y (m)"
 msgstr "Y में वृद्धि (m)"
 
-#: src/cmnd_edit.c:3111
+#: src/cmnd_edit.c:3141
 msgid "Increment in Z (m)"
 msgstr "Z में वृद्धि (m)"
 
-#: src/cmnd_edit.c:3119
+#: src/cmnd_edit.c:3149
 msgid "Points along R"
 msgstr "R के अनुदिश बिंदु"
 
-#: src/cmnd_edit.c:3120
+#: src/cmnd_edit.c:3150
 msgid "Points along Phi"
 msgstr "Phi के अनुदिश बिंदु"
 
-#: src/cmnd_edit.c:3121
+#: src/cmnd_edit.c:3151
 msgid "Points along Theta"
 msgstr "Theta के अनुदिश बिंदु"
 
-#: src/cmnd_edit.c:3122
+#: src/cmnd_edit.c:3152
 msgid "First Point R (m)"
 msgstr "प्रथम बिंदु R (m)"
 
-#: src/cmnd_edit.c:3123
+#: src/cmnd_edit.c:3153
 msgid "First Point Phi"
 msgstr "प्रथम बिंदु Phi"
 
-#: src/cmnd_edit.c:3124
+#: src/cmnd_edit.c:3154
 msgid "First Point Theta"
 msgstr "प्रथम बिंदु Theta"
 
-#: src/cmnd_edit.c:3125
+#: src/cmnd_edit.c:3155
 msgid "Increment in R (m)"
 msgstr "R में वृद्धि (m)"
 
@@ -3823,191 +3771,400 @@ msgstr "तारों के साथ धारा नोड (सियान
 msgid "invalid color tone %d, using power\n"
 msgstr "अमान्य रंग टोन %d, घात उपयोग किया जा रहा है\n"
 
-#: src/deck/deck_check.c:135
+#: src/deck/deck_check.c:138
+#, c-format
+msgid "Tag number (ITG) negative: is %d, must be at least 0"
+msgstr "Tag क्रमांक (ITG) ऋणात्मक: %d है, कम से कम 0 होना चाहिए"
+
+#: src/deck/deck_check.c:145
+#, c-format
+msgid "Segment count (NS) too small: is %d, must be at least 1"
+msgstr "Segment संख्या (NS) बहुत कम: %d है, कम से कम 1 होनी चाहिए"
+
+#: src/deck/deck_check.c:151
 #, c-format
 msgid ""
-"Geometry data error\n"
-"Tag number is negative"
+"Segment count (NS) too large: is %d, expected at most %d, as its matrix "
+"needs terabytes"
 msgstr ""
-"ज्यामिति डेटा त्रुटि\n"
-"Tag संख्या ऋणात्मक है"
+"Segment संख्या (NS) बहुत अधिक: %d है, अधिकतम %d अपेक्षित, क्योंकि इसके मैट्रिक्स को "
+"टेराबाइट मेमोरी चाहिए"
 
-#: src/deck/deck_check.c:143
+#: src/deck/deck_check.c:183
+#, c-format
+msgid "Arc span too large: is %g°, must be at most %g°"
+msgstr "चाप का विस्तार बहुत बड़ा: %g° है, अधिकतम %g° होना चाहिए"
+
+#: src/deck/deck_check.c:216
+msgid "First taper radius (RAD1) missing: is 0, must be above 0"
+msgstr "पहली टेपर त्रिज्या (RAD1) अनुपस्थित: 0 है, 0 से अधिक होनी चाहिए"
+
+#: src/deck/deck_check.c:221
+msgid "Last taper radius (RAD2) missing: is 0, must be above 0"
+msgstr "अंतिम टेपर त्रिज्या (RAD2) अनुपस्थित: 0 है, 0 से अधिक होनी चाहिए"
+
+#: src/deck/deck_check.c:248
+#, c-format
+msgid "GF card unsupported: xnec2c computes no NGF solution, remove the card"
+msgstr "GF कार्ड असमर्थित: xnec2c NGF हल की गणना नहीं करता, कार्ड हटाएं"
+
+#: src/deck/deck_check.c:276
 #, c-format
 msgid ""
-"Geometry data error\n"
-"Number of segments is less than 1"
+"First tag moved (ITS) not found: is %d, and no card above this one creates it"
 msgstr ""
-"ज्यामिति डेटा त्रुटि\n"
-"Segment की संख्या 1 से कम है"
+"स्थानांतरित पहला tag (ITS) नहीं मिला: %d है, और इस कार्ड से ऊपर का कोई कार्ड इसे नहीं "
+"बनाता"
 
-#: src/deck/deck_check.c:149
+#: src/deck/deck_check.c:384
 #, c-format
-msgid "warning - number of segments is greater than 1000000\n"
-msgstr "चेतावनी - segment की संख्या 1000000 से अधिक है\n"
+msgid "Frequency too low: is %g MHz, must be above 0 MHz"
+msgstr "आवृत्ति बहुत कम: %g MHz है, 0 MHz से अधिक होनी चाहिए"
 
-#: src/deck/deck_check.c:175 src/geometry.c:158
-#, c-format
-msgid "Arc angle exceeds 360 degrees"
-msgstr "चाप कोण 360 डिग्री से अधिक है"
-
-#: src/deck/deck_check.c:209
-#, c-format
-msgid "Geometry GC data card error"
-msgstr "ज्यामिति GC डेटा कार्ड त्रुटि"
-
-#: src/deck/deck_check.c:233
+#: src/deck/deck_check.c:392
 #, c-format
 msgid ""
-"\"GF\" card (NGF solution)\n"
-"is not supported"
+"Frequency range reversed: is %g to %g MHz, expected lowest first, so xnec2c "
+"swaps them"
 msgstr ""
-"\"GF\" कार्ड (NGF समाधान)\n"
-"समर्थित नहीं है"
+"आवृत्ति परास उल्टा: %g से %g MHz है, न्यूनतम पहले अपेक्षित, इसलिए xnec2c इन्हें स्वैप करता है"
 
-#: src/deck/deck_check.c:262 src/input.c:843
+#: src/deck/deck_check.c:406
 #, c-format
-msgid "Move GM data card error"
-msgstr "Move GM डेटा कार्ड त्रुटि"
+msgid "Frequency multiplier negative: is %g, must be above 1"
+msgstr "आवृत्ति गुणक ऋणात्मक: %g है, 1 से अधिक होना चाहिए"
 
-#: src/deck/deck_check.c:351
-#, c-format
-msgid ""
-"Max frequency <= Min frequency in FR card\n"
-"Please check FR card data and correct"
-msgstr ""
-"FR कार्ड में अधिकतम आवृत्ति <= न्यूनतम आवृत्ति\n"
-"कृपया FR कार्ड डेटा की जाँच करें और सही करें"
-
-#: src/deck/deck_check.c:417
+#: src/deck/deck_check.c:413
 #, c-format
 msgid ""
-"radial wire g.s. approximation\n"
-"may not be used with Sommerfeld ground option"
-msgstr ""
-"रेडियल वायर g.s. सन्निकटन\n"
-"Sommerfeld ग्राउंड विकल्प के साथ उपयोग नहीं किया जा सकता"
+"Last frequency too low: is %g MHz, must be above the first frequency, %g MHz"
+msgstr "अंतिम आवृत्ति बहुत कम: %g MHz है, पहली आवृत्ति %g MHz से अधिक होनी चाहिए"
 
-#: src/deck/deck_check.c:447
+#: src/deck/deck_check.c:443
 #, c-format
 msgid ""
-"Data fault on loading card\n"
-"itag step1 is greater than itag step2"
+"Radial wire count (NRADL) too large: is %d, must be 0 over Sommerfeld ground "
+"(IPERF 2)"
 msgstr ""
-"लोडिंग कार्ड पर डेटा दोष\n"
-"itag step1, itag step2 से अधिक है"
+"रेडियल तार संख्या (NRADL) बहुत अधिक: %d है, Sommerfeld ग्राउंड (IPERF 2) पर 0 होनी "
+"चाहिए"
 
-#: src/deck/deck_check.c:474
+#: src/deck/deck_check.c:473
 #, c-format
 msgid ""
-"Transmission Line impedance = 0\n"
-"is not valid. Please correct NT or TL card"
+"Segment range reversed: is %d to %d, expected lowest first, so xnec2c swaps "
+"them"
 msgstr ""
-"ट्रांसमिशन लाइन प्रतिबाधा = 0\n"
-"मान्य नहीं है। कृपया NT या TL कार्ड सही करें"
+"Segment परास उल्टा: %d से %d है, न्यूनतम पहले अपेक्षित, इसलिए xnec2c इन्हें स्वैप करता है"
 
-#: src/deck/deck_check.c:530
+#: src/deck/deck_check.c:502
+#, c-format
+msgid "Load type (LDTYP) unknown: is %d, must be from -1 to 5"
+msgstr "लोड प्रकार (LDTYP) अज्ञात: %d है, -1 से 5 तक होना चाहिए"
+
+#: src/deck/deck_check.c:553
 #, c-format
 msgid ""
-"Surface wave option (I1=1)\n"
-"of RP command not implemented"
+"Line impedance (ZC) missing: is 0 Ω, must be nonzero, negative for a crossed "
+"line"
 msgstr ""
-"सरफेस वेव विकल्प (I1=1)\n"
-"RP कमांड का लागू नहीं है"
+"लाइन प्रतिबाधा (ZC) अनुपस्थित: 0 Ω है, शून्येतर होनी चाहिए, क्रॉस की गई लाइन के लिए "
+"ऋणात्मक"
 
-#: src/deck/deck_check.c:537
-msgid "NTH below 1; computing one theta angle"
-msgstr "NTH 1 से कम; एक theta कोण की गणना की जा रही है"
-
-#: src/deck/deck_check.c:539
-msgid "NPH below 1; computing one phi angle"
-msgstr "NPH 1 से कम; एक phi कोण की गणना की जा रही है"
-
-#: src/deck/deck_check.c:699
+#: src/deck/deck_check.c:609
 #, c-format
 msgid ""
-"%s card: tag 0 selects segment %d by absolute position in the structure, not "
-"within a tagged wire; give the wire a tag number and reference the segment "
-"within that tag unless absolute positioning is intended\n"
+"Surface wave mode (I1) unsupported: is 1, expected 0 or 2 to 6, so xnec2c "
+"skips this card"
 msgstr ""
-"%s कार्ड: tag 0 संरचना में पूर्ण स्थिति के अनुसार segment %d चुनता है, किसी tag किए गए "
-"तार के भीतर नहीं; यदि पूर्ण स्थिति अभिप्रेत नहीं है, तो तार को tag संख्या दें और उस tag के "
-"भीतर segment का संदर्भ दें\n"
+"सतह तरंग मोड (I1) असमर्थित: 1 है, 0 या 2 से 6 अपेक्षित, इसलिए xnec2c इस कार्ड को "
+"छोड़ देता है"
 
-#: src/deck/deck_check.c:709 src/geometry.c:787
+#: src/deck/deck_check.c:617
 #, c-format
 msgid ""
-"Parameter specifying segment\n"
-"position in a group of equal tags is zero"
+"Theta angle count (NTH) too small: is %d, expected at least 1, computing 1"
 msgstr ""
-"Segment निर्दिष्ट करने वाला पैरामीटर\n"
-"समान tag के समूह में स्थिति शून्य है"
+"थीटा कोण संख्या (NTH) बहुत कम: %d है, कम से कम 1 अपेक्षित, 1 की गणना की जा रही है"
 
-#: src/deck/deck_check.c:722 src/geometry.c:806
+#: src/deck/deck_check.c:621
 #, c-format
 msgid ""
-"Segment tag number error: No segment found with tag %d.\n"
-"You are referencing an unknown tag or segment in a control card.\n"
-"Valid tags in your geometry are those assigned to GW/GA/GH/SP cards."
+"Phi angle count (NPH) too small: is %d, expected at least 1, computing 1"
 msgstr ""
-"Segment tag संख्या त्रुटि: Tag %d वाला कोई segment नहीं मिला।\n"
-"आप नियंत्रण कार्ड में अज्ञात tag या segment का संदर्भ दे रहे हैं।\n"
-"आपकी ज्यामिति में मान्य tag वे हैं जो GW/GA/GH/SP कार्ड को असाइन किए गए हैं।"
+"फ़ाई कोण संख्या (NPH) बहुत कम: %d है, कम से कम 1 अपेक्षित, 1 की गणना की जा रही है"
+
+#: src/deck/deck_check.c:768
+#, c-format
+msgid "Tag %d not found: lowest geometry tag is %d, highest is %d"
+msgstr "Tag %d नहीं मिला: ज्यामिति का न्यूनतम tag %d है, अधिकतम %d है"
+
+#: src/deck/deck_check.c:774
+#, c-format
+msgid "Tag %d not found: the geometry holds no tagged segment"
+msgstr "Tag %d नहीं मिला: ज्यामिति में tag वाला कोई segment नहीं है"
+
+#: src/deck/deck_check.c:795
+#, c-format
+msgid ""
+"Segment chosen without a tag: segment %d of the whole structure is tag %d "
+"segment %d, expected that tag, as added wires shift the count"
+msgstr ""
+"Segment बिना tag के चुना गया: पूरी संरचना का segment %d, tag %d का segment %d है, "
+"वही tag देना अपेक्षित था, क्योंकि जोड़े गए तार गिनती बदल देते हैं"
+
+#: src/deck/deck_check.c:802
+#, c-format
+msgid ""
+"Segment chosen without a tag: segment %d counts through the whole structure, "
+"expected a tagged wire, as added wires shift the count"
+msgstr ""
+"Segment बिना tag के चुना गया: segment %d की गिनती पूरी संरचना में होती है, tag वाला "
+"तार अपेक्षित था, क्योंकि जोड़े गए तार गिनती बदल देते हैं"
+
+#: src/deck/deck_check.c:845
+#, c-format
+msgid "Segment position too small: is %d, must be at least %d"
+msgstr "Segment स्थान बहुत छोटा: %d है, कम से कम %d होना चाहिए"
+
+#: src/deck/deck_check.c:864
+#, c-format
+msgid ""
+"Segment position too large: is %d, must be at most %d, the segment count of "
+"tag %d"
+msgstr ""
+"Segment स्थान बहुत बड़ा: %1$d है, अधिकतम %2$d होना चाहिए, जो tag %3$d की segment "
+"संख्या है"
 
 # xnec2c-exempt: symbol
-#: src/deck/deck_problem.c:122 src/deck/deck_problem.c:126
-#: src/deck/deck_problem.c:130 src/deck/deck_problem.c:292 src/interface.c:227
-#: src/opt_file.c:342 src/opt_file.c:658 src/utils.c:417 src/utils.c:419
+#: src/deck/deck_problem.c:278 src/deck/deck_problem.c:282
+#: src/deck/deck_problem.c:286 src/deck/deck_problem.c:616 src/interface.c:227
+#: src/opt_file.c:342 src/opt_file.c:658 src/utils.c:603 src/utils.c:605
 #, c-format
 msgid "%s\n"
 msgstr ""
 
-#: src/deck/deck_text.c:289
-#, c-format
-msgid "Moved CM card from the geometry into the comments"
-msgstr "CM कार्ड को ज्यामिति से टिप्पणियों में ले जाया गया"
-
-#: src/deck/deck_text.c:293
-#, c-format
-msgid "Moved CM card from the commands into the comments"
-msgstr "CM कार्ड को कमांड से टिप्पणियों में ले जाया गया"
-
-#: src/deck/deck_text.c:380
-#, c-format
-msgid "Comments lacked their CE card; inserted one"
-msgstr "टिप्पणियों में उनका CE कार्ड नहीं था; एक जोड़ा गया"
-
-#: src/deck/deck_text.c:406 src/input.c:1069
-#, c-format
-msgid "Command card in geometry section"
-msgstr "ज्यामिति सेक्शन में कमांड कार्ड"
-
-#: src/deck/deck_text.c:439 src/input.c:2372
+#: src/deck/deck_step_diag.c:57
 #, c-format
 msgid ""
-"Geometry data card error\n"
-"Unexpected EOF while reading input file\n"
-"Appending a default GE card"
+"Segment joined one way: tag %s segment %s joins one that does not join back, "
+"their ends must coincide"
 msgstr ""
-"ज्यामिति डेटा कार्ड त्रुटि\n"
-"इनपुट फ़ाइल पढ़ते समय अप्रत्याशित EOF\n"
-"डिफ़ॉल्ट GE कार्ड जोड़ा जा रहा है"
+"Segment एकतरफ़ा जुड़ा: tag %s segment %s ऐसे segment से जुड़ता है जो वापस इससे नहीं "
+"जुड़ता, उनके सिरे संपाती होने चाहिए"
 
-#: src/deck/deck_text.c:446 src/input.c:2126
+#: src/deck/deck_step_diag.c:65
 #, c-format
 msgid ""
-"Command data card error\n"
-"Unexpected EOF while reading input file\n"
-"Appending a default EN card"
+"Matrix singular: coincident segments or conflicting network cards cause this"
 msgstr ""
-"कमांड डेटा कार्ड त्रुटि\n"
-"इनपुट फ़ाइल पढ़ते समय अप्रत्याशित EOF\n"
-"डिफ़ॉल्ट EN कार्ड जोड़ा जा रहा है"
+"मैट्रिक्स अव्युत्क्रमणीय: संपाती segment या परस्पर विरोधी नेटवर्क कार्ड इसका कारण हैं"
 
-#: src/deck/deck_text.c:552 src/utils.c:784
+#: src/deck/deck_step_diag.c:72
 #, c-format
-msgid "xnec2c[%d]: %s: Failed to open file: %s\n"
-msgstr "xnec2c[%d]: %s: फ़ाइल खोलने में विफल: %s\n"
+msgid ""
+"Sommerfeld ground did not converge: dielectric constant is %s, conductivity "
+"%s S/m, IPERF 0 avoids this integral"
+msgstr ""
+"Sommerfeld ग्राउंड अभिसरित नहीं हुआ: परावैद्युत स्थिरांक %s है, चालकता %s S/m, IPERF 0 "
+"इस समाकल से बचाता है"
+
+#: src/deck/deck_step_diag.c:80
+#, c-format
+msgid ""
+"Load (LD) matches no segment: sets tag %s segments %s to %s, the structure "
+"holds %s segments"
+msgstr ""
+"लोड (LD) किसी segment से मेल नहीं खाता: tag %s segment %s से %s सेट करता है, संरचना "
+"में %s segment हैं"
+
+#: src/deck/deck_step_diag.c:88
+#, c-format
+msgid "Computation stopped: an xnec2c internal check failed"
+msgstr "गणना रुकी: xnec2c की एक आंतरिक जाँच विफल हुई"
+
+#: src/deck/deck_step_diag.c:94
+#, c-format
+msgid "Run problems not itemized: %s"
+msgstr "रन की वे समस्याएँ जो अलग से सूचीबद्ध नहीं हैं: %s"
+
+#: src/deck/deck_step_diag.c:101
+#, c-format
+msgid ""
+"Beam outside XY plane: gain peaks at θ = %s°, expected within %s° of 90° for "
+"antenna temperature"
+msgstr ""
+"बीम XY तल से बाहर: लाभ का शिखर θ = %s° पर है, एंटीना तापमान के लिए 90° से %s° के "
+"भीतर अपेक्षित"
+
+#: src/deck/deck_step_diag.c:109
+#, c-format
+msgid "Average gain above lossless bound: is %s, expected at most %s"
+msgstr "औसत लाभ हानिरहित सीमा से अधिक: %s है, अधिकतम %s अपेक्षित"
+
+#: src/deck/deck_step_diag.c:116
+#, c-format
+msgid ""
+"Field integral did not converge: a wire, field point or ground is too close "
+"to tag %s segment %s"
+msgstr ""
+"क्षेत्र समाकल अभिसरित नहीं हुआ: कोई तार, क्षेत्र बिंदु या ग्राउंड tag %s segment %s के "
+"बहुत निकट है"
+
+#: src/deck/deck_step_diag.c:124
+#, c-format
+msgid ""
+"Matrix nearly singular: pivot is %s, expected at least %s, first seen at tag "
+"%s segment %s, nearly coincident wires or patches cause this"
+msgstr ""
+"मैट्रिक्स लगभग अव्युत्क्रमणीय: पिवट %s है, कम से कम %s अपेक्षित, पहली बार tag %s "
+"segment %s पर देखा गया, लगभग संपाती तार या patch इसका कारण हैं"
+
+#: src/deck/deck_step_diag.c:132
+#, c-format
+msgid ""
+"Matrix nearly singular: pivot is %s, expected at least %s, first seen at the "
+"patch centered at (%s, %s, %s) m, nearly coincident wires or patches cause "
+"this"
+msgstr ""
+"मैट्रिक्स लगभग अव्युत्क्रमणीय: पिवट %s है, कम से कम %s अपेक्षित, पहली बार (%s, %s, %s) "
+"m पर केंद्रित patch पर देखा गया, लगभग संपाती तार या patch इसका कारण हैं"
+
+#: src/deck/deck_step_diag.c:449
+#, c-format
+msgid "%s, at %.3f MHz"
+msgstr "%s, %.3f MHz पर"
+
+#: src/deck/deck_step_diag.c:451
+#, c-format
+msgid "%s, at %.3f–%.3f MHz (all steps)"
+msgstr "%s, %.3f–%.3f MHz पर (सभी चरण)"
+
+#: src/deck/deck_step_diag.c:456
+#, c-format
+msgid "%s, at %.3f–%.3f MHz"
+msgstr "%s, %.3f–%.3f MHz पर"
+
+#: src/deck/deck_text.c:400
+#, c-format
+msgid "CM card moved to the comments: stood among the geometry cards"
+msgstr "CM कार्ड टिप्पणियों में ले जाया गया: ज्यामिति कार्डों के बीच था"
+
+#: src/deck/deck_text.c:404
+#, c-format
+msgid "CM card moved to the comments: stood among the command cards"
+msgstr "CM कार्ड टिप्पणियों में ले जाया गया: कमांड कार्डों के बीच था"
+
+#: src/deck/deck_text.c:491
+#, c-format
+msgid "CE card added: the comments ended without one"
+msgstr "CE कार्ड जोड़ा गया: टिप्पणियाँ इसके बिना समाप्त हुईं"
+
+#: src/deck/deck_text.c:517
+#, c-format
+msgid "GE card added: a command card followed the geometry cards without one"
+msgstr "GE कार्ड जोड़ा गया: ज्यामिति कार्डों के बाद इसके बिना ही कमांड कार्ड आया"
+
+#: src/deck/deck_text.c:565 src/input.c:2620
+#, c-format
+msgid "GE card added: the deck ended inside the geometry section"
+msgstr "GE कार्ड जोड़ा गया: डेक ज्यामिति अनुभाग के भीतर समाप्त हुआ"
+
+#: src/deck/deck_text.c:570 src/input.c:2381
+#, c-format
+msgid "EN card added: the deck ended inside the command section"
+msgstr "EN कार्ड जोड़ा गया: डेक कमांड अनुभाग के भीतर समाप्त हुआ"
+
+#: src/deck/deck_text.c:1268
+msgid "the whole structure"
+msgstr "पूरी संरचना"
+
+#: src/deck/deck_text.c:1272
+msgid "every patch"
+msgstr "प्रत्येक patch"
+
+#: src/deck/deck_text.c:1277
+#, c-format
+msgid "tag %d and all after it"
+msgstr "tag %d और उसके बाद के सभी"
+
+# xnec2c-exempt: loanword
+#: src/deck/deck_text.c:1281
+#, c-format
+msgid "tag %d"
+msgstr ""
+
+#: src/deck/deck_text.c:1285
+#, c-format
+msgid "tags %d–%d"
+msgstr "tag %d–%d"
+
+#: src/deck/deck_text.c:1312
+#, c-format
+msgid "%s line %d moved %s"
+msgstr "%s पंक्ति %d ने %s को स्थानांतरित किया"
+
+#: src/deck/deck_text.c:1317
+#, c-format
+msgid "%s line %d moved %s, adding %d to each tag"
+msgstr "%s पंक्ति %d ने %s को स्थानांतरित किया, और %d को प्रत्येक tag में जोड़ा"
+
+#: src/deck/deck_text.c:1323
+#, c-format
+msgid "%s line %d scaled %s by %g"
+msgstr "%s पंक्ति %d ने %s को %g से स्केल किया"
+
+#: src/deck/deck_text.c:1360
+#, c-format
+msgid "%s, after %s (%s line %d)"
+msgstr "%s, इससे पहले %s (%s पंक्ति %d)"
+
+#: src/deck/deck_text.c:1368
+#, c-format
+msgid "%s, after %s line %d copied tag %d (%s line %d) as tag %d"
+msgstr ""
+"%s, इससे पहले %s पंक्ति %d ने tag %d (%s पंक्ति %d) की प्रतिलिपि tag %d के रूप में बनाई"
+
+#: src/deck/deck_text.c:1378
+#, c-format
+msgid "%s, after %s line %d copied the patch of %s line %d"
+msgstr "%s, इससे पहले %s पंक्ति %d ने %s पंक्ति %d के patch की प्रतिलिपि बनाई"
+
+#: src/deck/deck_text.c:1410
+#, c-format
+msgid "%s, then %s"
+msgstr "%s, फिर %s"
+
+#: src/deck/deck_text.c:1415
+#, c-format
+msgid "%s, then %s line %d copied it as tag %d"
+msgstr "%s, फिर %s पंक्ति %d ने इसकी प्रतिलिपि tag %d के रूप में बनाई"
+
+#: src/deck/deck_text.c:1422
+#, c-format
+msgid "%s, then %s line %d copied it"
+msgstr "%s, फिर %s पंक्ति %d ने इसकी प्रतिलिपि बनाई"
+
+# xnec2c-exempt: loanword
+#: src/deck/deck_text.c:1794
+#, c-format
+msgid "tag %d segment %d"
+msgstr ""
+
+#: src/deck/deck_text.c:1798
+#, c-format
+msgid "tag %d segments %d–%d"
+msgstr "tag %d segment %d–%d"
+
+#: src/deck/deck_text.c:1820
+#, c-format
+msgid "%s (all)"
+msgstr "%s (सभी)"
+
+#: src/deck/deck_text.c:1850
+#, c-format
+msgid "%s (%s line %d)"
+msgstr "%s (%s पंक्ति %d)"
 
 #: src/expr_edit.h:34
 msgid ""
@@ -4016,11 +4173,6 @@ msgid ""
 msgstr ""
 "यह मान एक SY व्यंजक द्वारा नियंत्रित है।\n"
 "इस मान को बदलने के लिए SY card संपादित करें।"
-
-#: src/fields.c:938
-#, c-format
-msgid "step size limited at z= %10.5f"
-msgstr "z= %10.5f पर चरण आकार सीमित"
 
 #: src/fork.c:337 src/fork.c:598
 #, c-format
@@ -4075,6 +4227,10 @@ msgstr "प्रतिबाधा (mag/phase)"
 #: src/freqplots/freqplots_core.c:68 src/freqplots/graphs/smith_graph.c:512
 msgid "Smith Chart"
 msgstr "स्मिथ चार्ट"
+
+#: src/freqplots/freqplots_core.c:69
+msgid "Antenna Temperature"
+msgstr "एंटीना तापमान"
 
 #: src/freqplots/freqplots_core.c:70 src/measurements.c:509
 msgid "Average Gain"
@@ -4153,17 +4309,7 @@ msgstr ""
 msgid "Not available: excitation defines no feedpoint"
 msgstr "उपलब्ध नहीं: उत्तेजन कोई फ़ीडपॉइंट परिभाषित नहीं करता"
 
-#: src/freqplots/freqplots_graph.c:137 src/freqplots/graphs/smith_graph.c:565
-#, c-format
-msgid "memory allocation for points failed\n"
-msgstr "पॉइंट्स के लिए मेमोरी आवंटन विफल\n"
-
-#: src/freqplots/freqplots_graph.c:138 src/freqplots/graphs/smith_graph.c:566
-#, c-format
-msgid "Draw_Graph():Memory allocation for points failed"
-msgstr "Draw_Graph(): पॉइंट्स के लिए मेमोरी आवंटन विफल"
-
-#: src/freqplots/freqplots_graph.c:184
+#: src/freqplots/freqplots_graph.c:177
 #, c-format
 msgid ""
 "min:%.2f\n"
@@ -4345,362 +4491,277 @@ msgstr ""
 msgid "VSWR vs Frequency"
 msgstr "VSWR बनाम आवृत्ति"
 
-#: src/geom_edit.c:1677
+#: src/geom_edit.c:1667
 msgid "Corner 1 - X"
 msgstr "कोना 1 - X"
 
-#: src/geom_edit.c:1679
+#: src/geom_edit.c:1669
 msgid "Corner 1 - Y"
 msgstr "कोना 1 - Y"
 
-#: src/geom_edit.c:1681
+#: src/geom_edit.c:1671
 msgid "Corner 1 - Z"
 msgstr "कोना 1 - Z"
 
-#: src/geom_edit.c:1683
+#: src/geom_edit.c:1673
 msgid "Corner 2 - X"
 msgstr "कोना 2 - X"
 
-#: src/geom_edit.c:1685
+#: src/geom_edit.c:1675
 msgid "Corner 2 - Y"
 msgstr "कोना 2 - Y"
 
-#: src/geom_edit.c:1687
+#: src/geom_edit.c:1677
 msgid "Corner 2 - Z"
 msgstr "कोना 2 - Z"
 
-#: src/geom_edit.c:3491
+#: src/geom_edit.c:3453
 msgid "SY Card Editor"
 msgstr "SY कार्ड संपादक"
 
-#: src/geom_edit.c:3504
+#: src/geom_edit.c:3465
 msgid "SY definition (e.g. FREQ=146, LAMBDA=300/FREQ):"
 msgstr "SY परिभाषा (उदा. FREQ=146, LAMBDA=300/FREQ):"
 
-#: src/geom_edit.c:3640
+#: src/geometry.c:103
 #, c-format
-msgid "NEC2 editor window not open"
-msgstr "NEC2 संपादक विंडो खुली नहीं है"
+msgid "Segments coincide: %s with %s"
+msgstr "Segment संपाती हैं: %s और %s"
+
+#: src/geometry.c:111
+#, c-format
+msgid ""
+"Segment ends nearly meet: are %3$s m apart, NEC2 joins ends within %4$s m, "
+"%1$s and %2$s"
+msgstr ""
+"Segment के सिरे लगभग मिलते हैं: %3$s m की दूरी पर हैं, NEC2 %4$s m के भीतर के सिरों को "
+"जोड़ता है, %1$s और %2$s"
 
 #: src/geometry.c:120
 #, c-format
-msgid "Number of segments < 1"
-msgstr "segment की संख्या < 1"
+msgid ""
+"Segment too short beside neighbor: %1$s is %3$s m, expected at least %4$s m, "
+"%5$s%% of %2$s"
+msgstr ""
+"पड़ोसी की तुलना में segment बहुत छोटा: %1$s %3$s m लंबा है, कम से कम %4$s m अपेक्षित, "
+"%2$s का %5$s%%"
 
-#: src/geometry.c:297
+#: src/geometry.c:123
+#, c-format
+msgid ""
+"Segment too short beside neighbor: %1$s are %3$s m, expected at least %4$s "
+"m, %5$s%% of %2$s"
+msgstr ""
+"पड़ोसी की तुलना में segment बहुत छोटे: %1$s %3$s m लंबे हैं, कम से कम %4$s m अपेक्षित, "
+"%2$s का %5$s%%"
+
+#: src/geometry.c:132
+#, c-format
+msgid "Segment too short: %s is %s m, expected at least %s m (%s λ) at %s MHz"
+msgstr "Segment बहुत छोटा: %s %s m लंबा है, कम से कम %s m (%s λ) अपेक्षित, %s MHz पर"
+
+#: src/geometry.c:135
+#, c-format
+msgid "Segment too short: %s are %s m, expected at least %s m (%s λ) at %s MHz"
+msgstr "Segment बहुत छोटे: %s %s m लंबे हैं, कम से कम %s m (%s λ) अपेक्षित, %s MHz पर"
+
+#: src/geometry.c:144
+#, c-format
+msgid "Segment too long: %s is %s m, expected at most %s m (%s λ) at %s MHz"
+msgstr "Segment बहुत लंबा: %s %s m लंबा है, अधिकतम %s m (%s λ) अपेक्षित, %s MHz पर"
+
+#: src/geometry.c:147
+#, c-format
+msgid "Segment too long: %s are %s m, expected at most %s m (%s λ) at %s MHz"
+msgstr "Segment बहुत लंबे: %s %s m लंबे हैं, अधिकतम %s m (%s λ) अपेक्षित, %s MHz पर"
+
+#: src/geometry.c:156
+#, c-format
+msgid ""
+"Segment long for fast-changing current: %s is %s m, expected at most %s m "
+"(%s λ) at %s MHz"
+msgstr ""
+"तेज़ी से बदलती धारा के लिए segment लंबा: %s %s m लंबा है, अधिकतम %s m (%s λ) "
+"अपेक्षित, %s MHz पर"
+
+#: src/geometry.c:159
+#, c-format
+msgid ""
+"Segment long for fast-changing current: %s are %s m, expected at most %s m "
+"(%s λ) at %s MHz"
+msgstr ""
+"तेज़ी से बदलती धारा के लिए segment लंबे: %s %s m लंबे हैं, अधिकतम %s m (%s λ) अपेक्षित, "
+"%s MHz पर"
+
+#: src/geometry.c:168
+#, c-format
+msgid ""
+"Segment too thick for thin-wire kernel: %s has length/radius %s, expected at "
+"least %s, or %s with an EK card"
+msgstr ""
+"पतले तार के कर्नेल के लिए segment बहुत मोटा: %s का लंबाई/त्रिज्या अनुपात %s है, कम से कम "
+"%s अपेक्षित, या EK कार्ड के साथ %s"
+
+#: src/geometry.c:171
+#, c-format
+msgid ""
+"Segment too thick for thin-wire kernel: %s have length/radius %s, expected "
+"at least %s, or %s with an EK card"
+msgstr ""
+"पतले तार के कर्नेल के लिए segment बहुत मोटे: %s का लंबाई/त्रिज्या अनुपात %s है, कम से कम "
+"%s अपेक्षित, या EK कार्ड के साथ %s"
+
+#: src/geometry.c:180
+#, c-format
+msgid ""
+"Segment too thick for extended kernel: %s has length/radius %s, expected at "
+"least %s"
+msgstr ""
+"विस्तारित कर्नेल के लिए segment बहुत मोटा: %s का लंबाई/त्रिज्या अनुपात %s है, कम से कम "
+"%s अपेक्षित"
+
+#: src/geometry.c:183
+#, c-format
+msgid ""
+"Segment too thick for extended kernel: %s have length/radius %s, expected at "
+"least %s"
+msgstr ""
+"विस्तारित कर्नेल के लिए segment बहुत मोटे: %s का लंबाई/त्रिज्या अनुपात %s है, कम से कम "
+"%s अपेक्षित"
+
+#: src/geometry.c:192
+#, c-format
+msgid ""
+"Thin-wire kernel imprecise: %s has length/radius %s, expected at least %s, "
+"or %s with an EK card, for error within 1%%"
+msgstr ""
+"पतले तार का कर्नेल अपरिशुद्ध: %s का लंबाई/त्रिज्या अनुपात %s है, 1%% के भीतर त्रुटि के लिए "
+"कम से कम %s अपेक्षित, या EK कार्ड के साथ %s"
+
+#: src/geometry.c:195
+#, c-format
+msgid ""
+"Thin-wire kernel imprecise: %s have length/radius %s, expected at least %s, "
+"or %s with an EK card, for error within 1%%"
+msgstr ""
+"पतले तार का कर्नेल अपरिशुद्ध: %s में से प्रत्येक का लंबाई/त्रिज्या अनुपात %s है, 1%% के भीतर "
+"त्रुटि के लिए कम से कम %s अपेक्षित, या EK कार्ड के साथ %s"
+
+#: src/geometry.c:204
+#, c-format
+msgid ""
+"Extended kernel imprecise: %s has length/radius %s, expected at least %s for "
+"error within 1%%"
+msgstr ""
+"विस्तारित कर्नेल अपरिशुद्ध: %s का लंबाई/त्रिज्या अनुपात %s है, 1%% के भीतर त्रुटि के लिए "
+"कम से कम %s अपेक्षित"
+
+#: src/geometry.c:207
+#, c-format
+msgid ""
+"Extended kernel imprecise: %s have length/radius %s, expected at least %s "
+"for error within 1%%"
+msgstr ""
+"विस्तारित कर्नेल अपरिशुद्ध: %s में से प्रत्येक का लंबाई/त्रिज्या अनुपात %s है, 1%% के भीतर "
+"त्रुटि के लिए कम से कम %s अपेक्षित"
+
+#: src/geometry.c:224
+#, c-format
+msgid ""
+"Segment below ground: tag %d segment %d reaches z = %.4g m, must be at least "
+"0 m"
+msgstr ""
+"Segment भूमि के नीचे: tag %d segment %d z = %.4g m तक पहुँचता है, कम से कम 0 m होना "
+"चाहिए"
+
+#: src/geometry.c:243
+#, c-format
+msgid ""
+"Segment in or across mirror plane: tag %d segment %d runs %s = %.4g to %.4g "
+"m, must stay on one side"
+msgstr ""
+"Segment दर्पण तल में या उसके आर-पार: tag %d segment %d %s = %.4g से %.4g m तक "
+"जाता है, एक ही ओर रहना चाहिए"
+
+#: src/geometry.c:262
+#, c-format
+msgid ""
+"Patch center in mirror plane: is at (%.4g, %.4g, %.4g) m, its %s must not be "
+"0"
+msgstr ""
+"Patch का केंद्र दर्पण तल में: (%.4g, %.4g, %.4g) m पर है, इसका %s 0 नहीं होना चाहिए"
+
+#: src/geometry.c:510
 #, c-format
 msgid "Error in conect(): np > n"
 msgstr "conect() में त्रुटि: np > n"
 
-#: src/geometry.c:328 src/geometry.c:379
-#, c-format
-msgid "geometry data error: segment %d extends below ground\n"
-msgstr "ज्यामिति डेटा त्रुटि: segment %d ग्राउंड से नीचे फैला है\n"
-
-#: src/geometry.c:332 src/geometry.c:383
+#: src/geometry.c:598
 #, c-format
 msgid ""
-"Geometry data error\n"
-"Segment extends below ground"
+"Segment lies in the ground: tag %d segment %d has both ends at z = 0 m, one "
+"end must be above 0 m"
 msgstr ""
-"ज्यामिति डेटा त्रुटि\n"
-"Segment ग्राउंड से नीचे फैला है"
+"Segment भूमि के तल में है: tag %d segment %d के दोनों सिरे z = 0 m पर हैं, एक सिरा 0 m "
+"से ऊपर होना चाहिए"
 
-#: src/geometry.c:392
-#, c-format
-msgid "geometry data error: segment %d lies in ground plane\n"
-msgstr "ज्यामिति डेटा त्रुटि: segment %d ग्राउंड प्लेन में है\n"
-
-#: src/geometry.c:396
-#, c-format
-msgid ""
-"Geometry data error\n"
-"Segment lies in ground plane"
-msgstr ""
-"ज्यामिति डेटा त्रुटि\n"
-"Segment ग्राउंड प्लेन में है"
-
-#: src/geometry.c:486
+#: src/geometry.c:689
 #, c-format
 msgid "Error: ipsym = 0"
 msgstr "त्रुटि: ipsym = 0"
 
-#: src/geometry.c:539
+#: src/geometry.c:745
 #, c-format
 msgid ""
-"Segment connection count exceeds a full mesh, which is unlikely: data.n=%ld "
-"segj.maxcon=%lu\n"
+"Segment connections too many: tag %d segment %d holds %d, must be at most "
+"%d, overlapping segments cause this"
 msgstr ""
-"Segment connection गणना पूर्ण मेश से अधिक है, जो असंभव है: data.n=%ld segj.maxcon="
-"%lu\n"
+"Segment के संयोजन बहुत अधिक: tag %d segment %d में %d हैं, अधिकतम %d होने चाहिए, "
+"अतिव्यापी segment इसका कारण हैं"
 
-#: src/geometry.c:544
+#: src/geometry.c:1369
 #, c-format
 msgid ""
-"Segment connection count exceeds a full mesh, which is unlikely!\n"
-"Check for overlapping or nearly-connected segments\n"
+"Quadrilateral patch not flat: its halves tilt %.4g° apart, must be at most "
+"%.4g°"
 msgstr ""
-"Segment connection गणना पूर्ण मेश से अधिक है, जो असंभव है!\n"
-"ओवरलैपिंग या लगभग-जुड़े segment की जाँच करें\n"
+"चतुर्भुज patch समतल नहीं: इसके आधे भागों के बीच %.4g° का झुकाव है, अधिकतम %.4g° होना "
+"चाहिए"
 
-#: src/geometry.c:786
-#, c-format
-msgid ""
-"check data, parameter specifying segment: position in a group of equal tags "
-"must not be zero\n"
-msgstr ""
-"डेटा जाँचें, segment निर्दिष्ट करने वाला पैरामीटर: समान tag के समूह में स्थिति शून्य नहीं "
-"होनी चाहिए\n"
-
-#: src/geometry.c:802
-#, c-format
-msgid "no segment has an itag of %d\n"
-msgstr "किसी segment का itag %d नहीं है\n"
-
-#: src/geometry.c:1083
-#, c-format
-msgid ""
-"Corners of quadrilateral\n"
-"patch do not lie in a plane"
-msgstr ""
-"चतुर्भुज patch के कोने\n"
-"एक समतल में नहीं हैं"
-
-#: src/geometry.c:1188 src/geometry.c:1271 src/geometry.c:1355
-#, c-format
-msgid "geometry data error: segment %d lies in plane of symmetry\n"
-msgstr "ज्यामिति डेटा त्रुटि: segment %d समरूपता के समतल में है\n"
-
-#: src/geometry.c:1192 src/geometry.c:1275 src/geometry.c:1359
-#, c-format
-msgid ""
-"Geometry data error\n"
-"Segment lies in plane of symmetry"
-msgstr ""
-"ज्यामिति डेटा त्रुटि\n"
-"Segment समरूपता के समतल में है"
-
-#: src/geometry.c:1228 src/geometry.c:1311 src/geometry.c:1392
-#, c-format
-msgid "geometry data error: patch %d lies in plane of symmetry\n"
-msgstr "ज्यामिति डेटा त्रुटि: patch %d समरूपता के समतल में है\n"
-
-#: src/geometry.c:1232 src/geometry.c:1315 src/geometry.c:1396
-#, c-format
-msgid ""
-"Geometry data error\n"
-"Patch lies in plane of symmetry"
-msgstr ""
-"ज्यामिति डेटा त्रुटि\n"
-"Patch समरूपता के समतल में है"
-
-#: src/geometry.c:1505
-msgid "Probable invalid segment geometry.\n"
-msgstr "संभावित अमान्य segment ज्यामिति।\n"
-
-#: src/geometry.c:1507
-#, c-format
-msgid ""
-"Invalid segment geometry.\n"
-"See warnings in the console for detail.\n"
-"Trying to continue..."
-msgstr ""
-"अमान्य segment ज्यामिति।\n"
-"विवरण के लिए कंसोल में चेतावनियाँ देखें।\n"
-"जारी रखने का प्रयास..."
-
-#: src/geometry.c:1538
-#, c-format
-msgid ""
-"tag=%d/seg=%d: endpoint distance=%.3e is too close (below connection "
-"threshold=%.3e); segment will connect to itself\n"
-msgstr ""
-"tag=%d/seg=%d: अंतिम बिंदु दूरी=%.3e बहुत निकट है (कनेक्शन थ्रेशोल्ड=%.3e से नीचे); "
-"segment स्वयं से जुड़ जाएगा\n"
-
-#: src/geometry.c:1543
-#, c-format
-msgid "tag=%d: suppressing additional self-connection warnings\n"
-msgstr "tag=%d: अतिरिक्त स्व-कनेक्शन चेतावनियाँ दबाई जा रही हैं\n"
-
-#: src/geometry.c:1589
-#, c-format
-msgid ""
-"tag=%d/seg=%d: coincides with tag=%d/seg=%d; NEC2 cannot separate the "
-"currents of coincident segments\n"
-msgstr ""
-"tag=%d/seg=%d: tag=%d/seg=%d के साथ संपाती है; NEC2 संपाती segment की धाराओं को "
-"अलग नहीं कर सकता\n"
-
-#: src/geometry.c:1594
-#, c-format
-msgid "tag=%d: suppressing additional coincident segment warnings\n"
-msgstr "tag=%d: संपाती segment की अतिरिक्त चेतावनियाँ दबाई जा रही हैं\n"
-
-#: src/geometry.c:1641
-#, c-format
-msgid ""
-"tag=%d/seg=%d: end gap=%.3e to tag=%d/seg=%d lies beyond connection "
-"threshold=%.3e but within %gx of it; NEC2 leaves these ends unconnected\n"
-msgstr ""
-"tag=%d/seg=%d: सिरे का gap=%.3e, tag=%d/seg=%d तक, संयोजन threshold=%.3e से "
-"अधिक है किंतु उसके %gx के भीतर है; NEC2 इन सिरों को असंयुक्त छोड़ता है\n"
-
-#: src/geometry.c:1647
-#, c-format
-msgid "tag=%d: suppressing additional near-miss junction warnings\n"
-msgstr "tag=%d: निकट-चूक जंक्शन की अतिरिक्त चेतावनियाँ दबाई जा रही हैं\n"
-
-#: src/geometry.c:1702
-#, c-format
-msgid ""
-"tag=%d/seg=%d: length=%.3e is too short (and close enough) to tag=%d/seg=%d "
-"length=%.3e that connection detection may fail or short\n"
-msgstr ""
-"tag=%d/seg=%d: लंबाई=%.3e बहुत छोटी है (और पर्याप्त निकट) tag=%d/seg=%d लंबाई=%.3e "
-"के लिए कि connection पहचान विफल या short हो सकती है\n"
-
-#: src/geometry.c:1708
-#, c-format
-msgid ""
-"tag=%d: suppressing additional connection detection may fail or short "
-"warnings\n"
-msgstr ""
-"tag=%d: अतिरिक्त connection पहचान विफल या short चेतावनियाँ दबाई जा रही हैं\n"
-
-#: src/geometry.c:1742
-#, c-format
-msgid ""
-"tag=%d/seg=%d: length/wavelength ratio of %.3f < 0.001; similarity of "
-"current components leads to numerical inaccuracies (min=0.001, fine=0.05, "
-"recommended <= 0.1)\n"
-msgstr ""
-"tag=%d/seg=%d: लंबाई/तरंगदैर्घ्य अनुपात %.3f < 0.001; धारा घटकों की समानता संख्यात्मक "
-"अशुद्धियों का कारण बनती है (न्यूनतम=0.001, उत्तम=0.05, अनुशंसित <= 0.1)\n"
-
-#: src/geometry.c:1747
-#, c-format
-msgid "tag=%d: suppressing additional short wavelength ratio errors\n"
-msgstr "tag=%d: अतिरिक्त लघु तरंगदैर्घ्य अनुपात त्रुटियाँ दबाई जा रही हैं\n"
-
-#: src/geometry.c:1762
-#, c-format
-msgid ""
-"tag=%d/seg=%d: length/wavelength ratio of %.3f > 0.1; current sampling "
-"resolution limited by segment spacing (min=0.001, fine=0.05, recommended <= "
-"0.1)\n"
-msgstr ""
-"tag=%d/seg=%d: लंबाई/तरंगदैर्घ्य अनुपात %.3f > 0.1; धारा सैंपलिंग रिज़ॉल्यूशन segment "
-"अंतराल द्वारा सीमित (न्यूनतम=0.001, उत्तम=0.05, अनुशंसित <= 0.1)\n"
-
-#: src/geometry.c:1767
-#, c-format
-msgid "tag=%d: suppressing additional long wavelength ratio warnings\n"
-msgstr "tag=%d: अतिरिक्त दीर्घ तरंगदैर्घ्य अनुपात चेतावनियाँ दबाई जा रही हैं\n"
-
-#: src/geometry.c:1782
-#, c-format
-msgid ""
-"tag=%d/seg=%d: length/wavelength ratio of %.3f > 0.05; shorter segments "
-"increase accuracy in regions of rapid current change (min=0.001, fine=0.05, "
-"recommended <=0.1)\n"
-msgstr ""
-"tag=%d/seg=%d: लंबाई/तरंगदैर्घ्य अनुपात %.3f > 0.05; तीव्र धारा परिवर्तन क्षेत्रों में छोटे "
-"segment सटीकता बढ़ाते हैं (न्यूनतम=0.001, उत्तम=0.05, अनुशंसित <=0.1)\n"
-
-#: src/geometry.c:1787
-#, c-format
-msgid "tag=%d: suppressing additional accuracy improvement suggestions\n"
-msgstr "tag=%d: अतिरिक्त सटीकता सुधार सुझाव दबाए जा रहे हैं\n"
-
-#: src/geometry.c:1818
-#, c-format
-msgid ""
-"tag=%d/seg=%d: length/radius ratio of %.1f < 2.0; standard thin-wire kernel "
-"field error exceeds 1%% by a large margin (min=2.0, 1%%accurate=8.0)\n"
-msgstr ""
-"tag=%d/seg=%d: लंबाई/त्रिज्या अनुपात %.1f < 2.0; मानक पतले-तार कर्नेल क्षेत्र त्रुटि 1%% "
-"से बहुत अधिक है (न्यूनतम=2.0, 1%%सटीक=8.0)\n"
-
-#: src/geometry.c:1823
-#, c-format
-msgid "tag=%d: suppressing additional standard kernel ratio errors\n"
-msgstr "tag=%d: अतिरिक्त मानक कर्नेल अनुपात त्रुटियाँ दबाई जा रही हैं\n"
-
-#: src/geometry.c:1838
-#, c-format
-msgid ""
-"tag=%d/seg=%d: length/radius ratio of %.1f < 8.0; standard thin-wire kernel "
-"field error exceeds 1%% (min=2.0, 1%%accurate=8.0)\n"
-msgstr ""
-"tag=%d/seg=%d: लंबाई/त्रिज्या अनुपात %.1f < 8.0; मानक पतले-तार कर्नेल क्षेत्र त्रुटि 1%% "
-"से अधिक है (न्यूनतम=2.0, 1%%सटीक=8.0)\n"
-
-#: src/geometry.c:1843
-#, c-format
-msgid "tag=%d: suppressing additional standard kernel ratio warnings\n"
-msgstr "tag=%d: अतिरिक्त मानक कर्नेल अनुपात चेतावनियाँ दबाई जा रही हैं\n"
-
-#: src/geometry.c:1859
-#, c-format
-msgid ""
-"tag=%d/seg=%d: length/radius ratio of %.1f < 0.5; extended thin-wire kernel "
-"field error exceeds 1%% by a large margin (min=0.5, 1%%accurate=2.0)\n"
-msgstr ""
-"tag=%d/seg=%d: लंबाई/त्रिज्या अनुपात %.1f < 0.5; विस्तारित पतले-तार कर्नेल क्षेत्र त्रुटि "
-"1%% से बहुत अधिक है (न्यूनतम=0.5, 1%%सटीक=2.0)\n"
-
-#: src/geometry.c:1864
-#, c-format
-msgid "tag=%d: suppressing additional extended kernel ratio errors\n"
-msgstr "tag=%d: अतिरिक्त विस्तारित कर्नेल अनुपात त्रुटियाँ दबाई जा रही हैं\n"
-
-#: src/geometry.c:1879
-#, c-format
-msgid ""
-"tag=%d/seg=%d: length/radius ratio of %.1f < 2.0; extended thin-wire kernel "
-"field error exceeds 1%% (min=0.5, 1%%accurate=2.0)\n"
-msgstr ""
-"tag=%d/seg=%d: लंबाई/त्रिज्या अनुपात %.1f < 2.0; विस्तारित पतले-तार कर्नेल क्षेत्र त्रुटि "
-"1%% से अधिक है (न्यूनतम=0.5, 1%%सटीक=2.0)\n"
-
-#: src/geometry.c:1884
-#, c-format
-msgid "tag=%d: suppressing additional extended kernel ratio warnings\n"
-msgstr "tag=%d: अतिरिक्त विस्तारित कर्नेल अनुपात चेतावनियाँ दबाई जा रही हैं\n"
-
-#: src/geometry.c:1901
+#: src/geometry.c:2010
 #, c-format
 msgid "Skipping overlap check for %d segments (use --force-verify to enable)\n"
 msgstr ""
 "%d segment के लिए ओवरलैप जाँच छोड़ी जा रही है (सक्षम करने के लिए --force-verify "
 "उपयोग करें)\n"
 
-#: src/geometry.c:1905
+#: src/geometry.c:2014
 #, c-format
 msgid "Forcing overlap check for %d segments\n"
 msgstr "%d segment के लिए ओवरलैप जाँच बाध्य की जा रही है\n"
 
-#: src/geometry.c:1917
-#, c-format
-msgid "skipping frequency-dependent checks - no frequency data\n"
-msgstr "आवृत्ति-निर्भर जाँचें छोड़ रहा है - कोई आवृत्ति डेटा नहीं\n"
-
-#: src/gnuplot.c:43
-msgid "Gnuplot Data"
-msgstr "Gnuplot डेटा"
-
-#: src/gnuplot.c:43 src/gnuplot.c:93 src/gnuplot.c:162
-#, c-format
+#: src/gnuplot.c:29
 msgid "Cannot save: the frequency sweep is incomplete"
 msgstr "सहेज नहीं सकते: आवृत्ति स्वीप अधूरा है"
 
-#: src/gnuplot.c:57
+#: src/gnuplot.c:31
+msgid ""
+"Cannot save: S-parameters need a feedpoint impedance, which this excitation "
+"does not provide"
+msgstr ""
+"सहेज नहीं सकते: S-parameters के लिए फ़ीडपॉइंट प्रतिबाधा आवश्यक है, जो यह उत्तेजन प्रदान "
+"नहीं करता।"
+
+#: src/gnuplot.c:95
+msgid "Gnuplot Data"
+msgstr "Gnuplot डेटा"
+
+#: src/gnuplot.c:109
 #, c-format
 msgid "# Reference impedance Z0 = %.2f Ohm\n"
 msgstr "# संदर्भ प्रतिबाधा Z0 = %.2f Ohm\n"
 
-#: src/gnuplot.c:59
+#: src/gnuplot.c:111
 #, c-format
 msgid ""
 "# To plot in gnuplot you can modify this command.  Presently it plots MHz vs "
@@ -4710,66 +4771,57 @@ msgstr ""
 "zreal और zimag प्लॉट करता है:\n"
 
 # xnec2c-exempt: notation
-#: src/gnuplot.c:60
+#: src/gnuplot.c:112
 #, c-format
 msgid ""
 "#    plot for [i=2:3]  'filename.gplot' using 1:i with lines smooth bezier "
 "title columnhead(i);\n"
 msgstr ""
 
-#: src/gnuplot.c:93 src/gnuplot.c:103
+#: src/gnuplot.c:146
 msgid "Touchstone Data"
 msgstr "Touchstone डेटा"
 
-#: src/gnuplot.c:104
-#, c-format
-msgid ""
-"Cannot save: S-parameters need a feedpoint impedance, which this excitation "
-"does not provide"
-msgstr ""
-"सहेज नहीं सकते: S-parameters के लिए फ़ीडपॉइंट प्रतिबाधा आवश्यक है, जो यह उत्तेजन प्रदान "
-"नहीं करता।"
-
-#: src/gnuplot.c:120
+#: src/gnuplot.c:162
 #, c-format
 msgid "! Reference impedance Z0 = %.2f Ohm\n"
 msgstr "! संदर्भ प्रतिबाधा Z0 = %.2f Ohm\n"
 
-#: src/gnuplot.c:162
+#: src/gnuplot.c:205
 msgid "CSV Data"
 msgstr "CSV डेटा"
 
-#: src/gnuplot.c:245
+#: src/gnuplot.c:288
 #, c-format
 msgid "# Near E field\n"
 msgstr "# निकट E क्षेत्र\n"
 
-#: src/gnuplot.c:272
+#: src/gnuplot.c:315
 #, c-format
 msgid "# Near H field\n"
 msgstr "# निकट H क्षेत्र\n"
 
-#: src/gnuplot.c:312
+#: src/gnuplot.c:355
 #, c-format
 msgid "# Poynting Vector\n"
 msgstr "# Poynting सदिश\n"
 
-#: src/gnuplot.c:373
+#: src/gnuplot.c:416
 #, c-format
 msgid "# Radiation Pattern\n"
 msgstr "# विकिरण प्रतिरूप\n"
 
-#: src/gnuplot.c:508
+#: src/gnuplot.c:551
 #, c-format
 msgid "# structure patch segments\n"
 msgstr "# संरचना patch segment\n"
 
-#: src/gnuplot.c:543
+#: src/gnuplot.c:586
 #, c-format
 msgid "# structure wire segments\n"
 msgstr "# संरचना wire segment\n"
 
-#: src/gnuplot.c:573
+#: src/gnuplot.c:616
 #, c-format
 msgid ""
 "View with: gnuplot -e \"set terminal qt; splot '%s' with lines; pause mouse "
@@ -4778,11 +4830,11 @@ msgstr ""
 "इसके साथ देखें: gnuplot -e \"set terminal qt; splot '%s' with lines; pause mouse "
 "close\"\n"
 
-#: src/gnuplot.c:585
+#: src/gnuplot.c:628
 msgid "Save Currents and Charges to CSV"
 msgstr "धाराओं और आवेशों को CSV में सहेजें"
 
-#: src/gnuplot.c:586
+#: src/gnuplot.c:629
 #, c-format
 msgid ""
 "You must enable current data by clicking \"Currents\" or \"Charges\"in the "
@@ -4791,11 +4843,11 @@ msgstr ""
 "आपको मुख्य xnec2c विंडो में \"Currents\" या \"Charges\" पर क्लिक करके धारा डेटा सक्षम "
 "करना होगा।"
 
-#: src/gnuplot.c:651 src/gnuplot.c:661
+#: src/gnuplot.c:694 src/gnuplot.c:704
 msgid "Save Patch Currents to CSV"
 msgstr "Patch धाराओं को CSV में सहेजें"
 
-#: src/gnuplot.c:652
+#: src/gnuplot.c:695
 #, c-format
 msgid ""
 "You must enable current data by clicking \"Currents\" or \"Charges\" in the "
@@ -4804,307 +4856,266 @@ msgstr ""
 "आपको मुख्य xnec2c विंडो में \"Currents\" या \"Charges\" पर क्लिक करके धारा डेटा सक्षम "
 "करना होगा।"
 
-#: src/gnuplot.c:662
+#: src/gnuplot.c:705
 #, c-format
 msgid "No surface patches in this model."
 msgstr "इस मॉडल में कोई सरफेस patch नहीं हैं।"
 
-#: src/ground.c:110
-#, c-format
-msgid "b less than a"
-msgstr "b, a से कम है"
-
-#: src/ground.c:235
-#, c-format
-msgid "step size limited at z = %12.5E\n"
-msgstr "z = %12.5E पर चरण आकार सीमित\n"
-
-#: src/input.c:161
+#: src/input.c:74
 #, c-format
 msgid ""
-"Error reading Comments\n"
-"Unexpected EOF (End of File)"
+"Segment lacks length or radius: %s is %s m long with radius %s m, both must "
+"be above 0 m"
 msgstr ""
-"टिप्पणियाँ पढ़ने में त्रुटि\n"
-"अप्रत्याशित EOF (फ़ाइल का अंत)"
+"Segment में लंबाई या त्रिज्या नहीं: %s %s m लंबा है और त्रिज्या %s m है, दोनों 0 m से "
+"अधिक होनी चाहिए"
 
-#: src/input.c:175
+#: src/input.c:77
 #, c-format
 msgid ""
-"Error reading Comments\n"
-"Comment mnemonic short or missing"
+"Segment lacks length or radius: %s are %s m long with radius %s m, both must "
+"be above 0 m"
 msgstr ""
-"टिप्पणियाँ पढ़ने में त्रुटि\n"
-"टिप्पणी स्मरक छोटा या अनुपस्थित"
+"Segment में लंबाई या त्रिज्या नहीं: %s %s m लंबे हैं और त्रिज्या %s m है, दोनों 0 m से अधिक "
+"होनी चाहिए"
 
-#: src/input.c:186
+#: src/input.c:246
+#, c-format
+msgid "Spurious character %s: column %d, delete it"
+msgstr "अवांछित वर्ण %s: स्तंभ %d, इसे हटाएं"
+
+#: src/input.c:260
 #, c-format
 msgid ""
-"Read_Comments():\n"
-" Error reading input file\n"
-"Comment mnemonic incorrect"
+"Card name incomplete: holds %d of its 2 letters, a line must start with a "
+"card name"
 msgstr ""
-"Read_Comments():\n"
-" इनपुट फ़ाइल पढ़ने में त्रुटि\n"
-"टिप्पणी स्मरक गलत है"
+"कार्ड का नाम अपूर्ण: इसके 2 अक्षरों में से %d मौजूद, पंक्ति कार्ड के नाम से शुरू होनी चाहिए"
 
-#: src/input.c:253
-#, c-format
-msgid "%s data card error: Spurious character '%c' at column %d\n"
-msgstr "%s डेटा कार्ड त्रुटि: अनावश्यक वर्ण '%c' कॉलम %d पर\n"
-
-#: src/input.c:359
-#, c-format
-msgid "%s: expression evaluation failed for \"%s\"\n"
-msgstr "%s: \"%s\" के लिए व्यंजक मूल्यांकन विफल\n"
-
-#: src/input.c:403
-#, c-format
-msgid "SY card: no line content available"
-msgstr "SY कार्ड: कोई लाइन सामग्री उपलब्ध नहीं"
-
-#: src/input.c:420
-#, c-format
-msgid "SY card: missing '=' in definition"
-msgstr "SY कार्ड: परिभाषा में '=' गायब है"
-
-#: src/input.c:459
-#, c-format
-msgid "SY card: symbol definition failed for %s=%s\n"
-msgstr "SY कार्ड: %s=%s के लिए प्रतीक परिभाषा विफल\n"
-
-#: src/input.c:608
+#: src/input.c:276
 #, c-format
 msgid ""
-"GC card follows a GW card\n"
-"with non-zero wire radius"
-msgstr ""
-"GC कार्ड गैर-शून्य तार त्रिज्या वाले\n"
-"GW कार्ड के बाद है"
+"Card name unknown: xnec2c reads no geometry or command card of this name"
+msgstr "कार्ड का नाम अज्ञात: xnec2c इस नाम का कोई ज्यामिति या कमांड कार्ड नहीं पढ़ता"
 
-#: src/input.c:622
+#: src/input.c:366
+#, c-format
+msgid "%s, in \"%s\""
+msgstr "%s, \"%s\" में"
+
+#: src/input.c:475
+#, c-format
+msgid "Symbol %s overridden: Symbol Overrides sets %g, this card sets %g"
+msgstr ""
+"प्रतीक %s ओवरराइड किया गया: प्रतीक ओवरराइड %g सेट करता है, यह कार्ड %g सेट करता है"
+
+#: src/input.c:502
+#, c-format
+msgid "Symbol definition missing: the card is empty, must hold name=value"
+msgstr "प्रतीक परिभाषा अनुपस्थित: कार्ड खाली है, इसमें नाम=मान होना चाहिए"
+
+#: src/input.c:521
+#, c-format
+msgid "Symbol definition %d incomplete: holds no =, must be name=value"
+msgstr "प्रतीक परिभाषा %d अपूर्ण: इसमें = नहीं है, नाम=मान होना चाहिए"
+
+#: src/input.c:681
+#, c-format
+msgid "Tag increment (ITI) negative: is %d, must be at least %d"
+msgstr "Tag वृद्धि (ITI) ऋणात्मक: %d है, कम से कम %d होनी चाहिए"
+
+#: src/input.c:704
+#, c-format
+msgid "First field (I1) not blank: is %d, must be 0 on this card"
+msgstr "पहला फ़ील्ड (I1) रिक्त नहीं: %d है, इस कार्ड पर 0 होना चाहिए"
+
+#: src/input.c:814
 #, c-format
 msgid ""
-"Geometry data error\n"
-"No GC card for tapered wire"
+"GC card unexpected: GW line %d sets radius %g m, a taper requires radius 0"
 msgstr ""
-"ज्यामिति डेटा त्रुटि\n"
-"टेपर्ड वायर के लिए GC कार्ड नहीं है"
+"GC कार्ड अप्रत्याशित: GW पंक्ति %d त्रिज्या %g m सेट करती है, टेपर के लिए त्रिज्या 0 "
+"आवश्यक है"
 
-#: src/input.c:653
-#, c-format
-msgid "No GW card before GC card"
-msgstr "GC कार्ड से पहले कोई GW कार्ड नहीं"
-
-#: src/input.c:662
-#, c-format
-msgid "Geometry GX data card error"
-msgstr "ज्यामिति GX डेटा कार्ड त्रुटि"
-
-#: src/input.c:686
-#, c-format
-msgid "Geometry GR data card error"
-msgstr "ज्यामिति GR डेटा कार्ड त्रुटि"
-
-#: src/input.c:744
-#, c-format
-msgid "No geometry data cards"
-msgstr "कोई ज्यामिति डेटा कार्ड नहीं"
-
-#: src/input.c:757
-#, c-format
-msgid "Probable invalid segment geometry (see above)\n"
-msgstr "संभावित अमान्य segment ज्यामिति (ऊपर देखें)\n"
-
-#: src/input.c:760
-#, c-format
-msgid "verify_segments() passed\n"
-msgstr "verify_segments() पास हुआ\n"
-
-#: src/input.c:797
-#, c-format
-msgid "segment data error: tag=%d si=%f, bi=%f\n"
-msgstr "Segment डेटा त्रुटि: tag=%d si=%f, bi=%f\n"
-
-#: src/input.c:802
-#, c-format
-msgid "Segment data error, zero-length line?  See console."
-msgstr "Segment डेटा त्रुटि, शून्य-लंबाई वाली लाइन? कंसोल देखें।"
-
-#: src/input.c:870
-#, c-format
-msgid "Patch data error"
-msgstr "Patch डेटा त्रुटि"
-
-#: src/input.c:900
+#: src/input.c:828
 #, c-format
 msgid ""
-"SC card follows an SP card\n"
-"with arbitrary patch type"
+"Wire radius (RAD) missing: is 0, must be above 0 unless a readable GC card "
+"follows"
 msgstr ""
-"SC कार्ड यादृच्छिक patch प्रकार वाले\n"
-"SP कार्ड के बाद है"
+"तार की त्रिज्या (RAD) अनुपस्थित: 0 है, 0 से अधिक होनी चाहिए, जब तक कि इसके बाद "
+"पठनीय GC कार्ड न हो"
 
-#: src/input.c:923 src/input.c:946 src/input.c:967 src/input.c:987
-#: src/input.c:995
-#, c-format
-msgid "Patch data card error"
-msgstr "Patch डेटा कार्ड त्रुटि"
-
-#: src/input.c:1047
-#, c-format
-msgid "Ignoring CM card in geometry"
-msgstr "ज्यामिति में CM कार्ड को अनदेखा किया जा रहा है"
-
-#: src/input.c:1059
-#, c-format
-msgid "geometry data card error (nwire=%d)\n"
-msgstr "ज्यामिति डेटा कार्ड त्रुटि (nwire=%d)\n"
-
-# xnec2c-exempt: symbol
-#: src/input.c:1060
-#, c-format
-msgid "%2s %3d %5d %10.5f %10.5f %10.5f %10.5f %10.5f %10.5f %10.5f\n"
-msgstr ""
-
-#: src/input.c:1075
-#, c-format
-msgid "Unrecognized geometry card"
-msgstr "अपरिचित ज्यामिति कार्ड"
-
-#: src/input.c:1100
-#, c-format
-msgid "Failed to initialize symbol table\n"
-msgstr "प्रतीक तालिका को आरंभ करने में विफल\n"
-
-#: src/input.c:1101
-#, c-format
-msgid "Failed to initialize symbol table"
-msgstr "प्रतीक तालिका को आरंभ करने में विफल"
-
-#: src/input.c:1235
-#, c-format
-msgid "No FR card: computing one step at the NEC-2 default %g MHz\n"
-msgstr "FR कार्ड नहीं है: NEC-2 डिफ़ॉल्ट %g MHz पर एक चरण की गणना की जा रही है।\n"
-
-#: src/input.c:1294
+#: src/input.c:858
 #, c-format
 msgid ""
-"Theta > 90 deg. with ground specified\n"
-"Please check RP card data and correct"
+"GC card unexpected: follows no readable GW card, a taper must directly "
+"follow its wire"
 msgstr ""
-"ग्राउंड निर्दिष्ट होने पर Theta > 90 डिग्री\n"
-"कृपया RP कार्ड डेटा की जाँच करें और सही करें"
+"GC कार्ड अप्रत्याशित: किसी पठनीय GW कार्ड के बाद नहीं आता, टेपर अपने तार के ठीक बाद "
+"होना चाहिए"
 
-#: src/input.c:1303 src/radiation.c:912
+#: src/input.c:867
+#, c-format
+msgid "Reflection digits (I2) negative: is %d, must be at least %d"
+msgstr "प्रतिबिंबन अंक (I2) ऋणात्मक: %d है, कम से कम %d होना चाहिए"
+
+#: src/input.c:889
+#, c-format
+msgid "Cylinder copy count (I2) negative: is %d, must be at least %d"
+msgstr "बेलन प्रतिलिपि संख्या (I2) ऋणात्मक: %d है, कम से कम %d होनी चाहिए"
+
+#: src/input.c:953
 #, c-format
 msgid ""
-"Theta > 90 deg with ground specified\n"
-"Please check RP card data and correct"
+"Structure empty: no card above GE creates a wire or patch, at least one must"
 msgstr ""
-"ग्राउंड निर्दिष्ट होने पर Theta > 90 डिग्री\n"
-"कृपया RP कार्ड डेटा की जाँच करें और सही करें"
+"संरचना खाली: GE से ऊपर का कोई कार्ड तार या patch नहीं बनाता, कम से कम एक को बनाना "
+"चाहिए"
 
-#: src/input.c:1437
+#: src/input.c:1050
 #, c-format
-msgid "CP card is ignored: coupling calculation not implemented\n"
-msgstr "CP कार्ड अनदेखा किया गया है: युग्मन गणना लागू नहीं है।\n"
+msgid "Copy count (NRPT) negative: is %d, must be at least %d"
+msgstr "प्रतिलिपि संख्या (NRPT) ऋणात्मक: %d है, कम से कम %d होनी चाहिए"
 
-#: src/input.c:1537
+#: src/input.c:1057
 #, c-format
-msgid "Skipping duplicate FR card at %g MHz\n"
-msgstr "%g MHz पर डुप्लिकेट FR कार्ड छोड़ा जा रहा है\n"
+msgid "First tag moved (ITS) out of range: is %g, must be from 0 to %d"
+msgstr "स्थानांतरित पहला tag (ITS) सीमा से बाहर: %g है, 0 से %d तक होना चाहिए"
 
-#: src/input.c:1602
+#: src/input.c:1091
 #, c-format
 msgid ""
-"Fix the GE/GN cards:\n"
-"The GE card specifies that a ground is present, but the GN indicates "
-"otherwise."
+"SC card missing: patch shape (NS) is %d, so a readable SC card must follow"
 msgstr ""
-"GE/GN कार्ड को ठीक करें:\n"
-"GE कार्ड इंगित करता है कि ग्राउंड मौजूद है, लेकिन GN अन्यथा इंगित करता है।"
+"SC कार्ड अनुपस्थित: patch आकृति (NS) %d है, इसलिए इसके बाद पठनीय SC कार्ड होना चाहिए"
 
-#: src/input.c:1646
+#: src/input.c:1123
 #, c-format
 msgid ""
-"data fault on loading card no %d: itag step1 %d is greater than itag step2 "
-"%d\n"
-msgstr "लोडिंग कार्ड संख्या %d पर डेटा दोष: itag step1 %d, itag step2 %d से अधिक है\n"
+"SC card unexpected: SP line %d sets patch shape (NS) %d, which takes no SC "
+"card"
+msgstr ""
+"SC कार्ड अप्रत्याशित: SP पंक्ति %d patch आकृति (NS) %d सेट करती है, जो SC कार्ड नहीं "
+"लेती"
 
-#: src/input.c:1796
+#: src/input.c:1165
 #, c-format
 msgid ""
-"Segment number\n"
-"error in NT or TL card"
+"SC card missing: an SM surface needs its third corner, so a readable SC card "
+"must follow"
 msgstr ""
-"NT या TL कार्ड में\n"
-"Segment संख्या त्रुटि"
+"SC कार्ड अनुपस्थित: SM सतह को अपना तीसरा कोना चाहिए, इसलिए इसके बाद पठनीय SC "
+"कार्ड होना चाहिए"
 
-#: src/input.c:1841
+#: src/input.c:1187
 #, c-format
-msgid "PQ and PT cards are ignored: printing to file not implemented\n"
-msgstr "PQ और PT कार्ड अनदेखे किए गए हैं: फ़ाइल में मुद्रण लागू नहीं है।\n"
+msgid "Patch count (NX) too small: is %d, must be at least %d"
+msgstr "Patch संख्या (NX) बहुत कम: %d है, कम से कम %d होनी चाहिए"
 
-#: src/input.c:1845
+#: src/input.c:1190
 #, c-format
-msgid "PL card is ignored: plotting to file not supported\n"
-msgstr "PL कार्ड अनदेखा किया गया है: फ़ाइल में प्लॉटिंग समर्थित नहीं है।\n"
+msgid "Patch count (NY) too small: is %d, must be at least %d"
+msgstr "Patch संख्या (NY) बहुत कम: %d है, कम से कम %d होनी चाहिए"
 
-#: src/input.c:1938
-msgid "Geometry card in command section"
-msgstr "कमांड सेक्शन में ज्यामिति कार्ड"
+#: src/input.c:1211
+#, c-format
+msgid ""
+"SC card unexpected: continues no patch above it, only SP shapes (NS) 1 and 3 "
+"chain SC cards"
+msgstr ""
+"SC कार्ड अप्रत्याशित: अपने ऊपर के किसी patch को जारी नहीं रखता, केवल SP आकृतियाँ (NS) "
+"1 और 3 SC कार्डों की शृंखला बनाती हैं"
 
-#: src/input.c:1941
-msgid "Unrecognized command card"
-msgstr "अपरिचित कमांड कार्ड"
+#: src/input.c:1226
+#, c-format
+msgid "Patch shape (NS) unknown: is %d, must be 1 or 3 on a chained SC card"
+msgstr "Patch आकृति (NS) अज्ञात: %d है, शृंखलाबद्ध SC कार्ड पर 1 या 3 होनी चाहिए"
 
-#: src/input.c:1993
+#: src/input.c:1284
+#, c-format
+msgid ""
+"CT comment ignored: xnec2c reads comments from the CM cards above the "
+"geometry"
+msgstr ""
+"CT टिप्पणी अनदेखी की गई: xnec2c टिप्पणियाँ ज्यामिति से ऊपर के CM कार्डों से पढ़ता है"
+
+#: src/input.c:1304
+#, c-format
+msgid ""
+"GE card missing: %s is a command card, the geometry must end with a GE card"
+msgstr "GE कार्ड अनुपस्थित: %s एक कमांड कार्ड है, ज्यामिति GE कार्ड से समाप्त होनी चाहिए"
+
+#: src/input.c:1475
+#, c-format
+msgid ""
+"FR card missing: no card sets a frequency, so xnec2c computes %g MHz, the "
+"NEC-2 default"
+msgstr ""
+"FR कार्ड अनुपस्थित: कोई कार्ड आवृत्ति सेट नहीं करता, इसलिए xnec2c %g MHz की गणना "
+"करता है, जो NEC-2 का डिफ़ॉल्ट है"
+
+#: src/input.c:1540
+#, c-format
+msgid "Theta start (THETS) too large: is %g°, must be at most %g° over ground"
+msgstr "थीटा का आरंभ (THETS) बहुत बड़ा: %g° है, ग्राउंड के ऊपर अधिकतम %g° होना चाहिए"
+
+#: src/input.c:1549
+#, c-format
+msgid ""
+"Theta range too large: ends at %g°, expected at most %g° over ground, so "
+"xnec2c drops the rest"
+msgstr ""
+"थीटा परास बहुत बड़ा: %g° पर समाप्त होता है, ग्राउंड के ऊपर अधिकतम %g° अपेक्षित, इसलिए "
+"xnec2c शेष को छोड़ देता है"
+
+#: src/input.c:1675
+#, c-format
+msgid ""
+"CP card unsupported: xnec2c computes no antenna coupling, remove the card"
+msgstr "CP कार्ड असमर्थित: xnec2c एंटीना युग्मन की गणना नहीं करता, कार्ड हटाएं"
+
+#: src/input.c:1777
+#, c-format
+msgid ""
+"FR card repeated: an earlier FR card sweeps the same steps from %g MHz, so "
+"xnec2c skips this one"
+msgstr ""
+"FR कार्ड दोहराया गया: पहले का एक FR कार्ड %g MHz से इन्हीं चरणों का स्वीप करता है, "
+"इसलिए xnec2c इस कार्ड को छोड़ देता है"
+
+#: src/input.c:1849
+#, c-format
+msgid ""
+"Ground mismatch: GE line %d sets a ground, this GN card sets free space "
+"(IPERF -1)"
+msgstr ""
+"ग्राउंड बेमेल: GE पंक्ति %d ग्राउंड सेट करती है, यह GN कार्ड मुक्त आकाश (IPERF -1) सेट "
+"करता है"
+
+#: src/input.c:2087
+#, c-format
+msgid "%s card unsupported: xnec2c writes no printed report, remove the card"
+msgstr "%s कार्ड असमर्थित: xnec2c मुद्रित रिपोर्ट नहीं लिखता, कार्ड हटाएं"
+
+#: src/input.c:2093
+#, c-format
+msgid "PL card unsupported: xnec2c writes no NEC-2 plot file, remove the card"
+msgstr "PL कार्ड असमर्थित: xnec2c NEC-2 प्लॉट फ़ाइल नहीं लिखता, कार्ड हटाएं"
+
+#: src/input.c:2187
+#, c-format
+msgid ""
+"%s card misplaced: stands among the command cards, must stand above the GE "
+"card"
+msgstr "%s कार्ड गलत स्थान पर: कमांड कार्डों के बीच है, GE कार्ड से ऊपर होना चाहिए"
+
+#: src/input.c:2251
 #, c-format
 msgid ""
 "Missing or surface-wave RP card: Radiation pattern and gain calculations "
 "disabled\n"
 msgstr "गायब या सरफेस-वेव RP कार्ड: विकिरण प्रतिरूप और लाभ गणनाएँ अक्षम\n"
-
-#: src/input.c:2020
-#, c-format
-msgid "Unexpected exit from while loop"
-msgstr "while लूप से अप्रत्याशित निकास"
-
-#: src/input.c:2144
-#, c-format
-msgid ""
-"Command data card error\n"
-"Mnemonic code too short or missing"
-msgstr ""
-"कमांड डेटा कार्ड त्रुटि\n"
-"निमोनिक कोड बहुत छोटा है या गायब है"
-
-#: src/input.c:2182 src/input.c:2419
-#, c-format
-msgid ""
-"Data card error\n"
-"Spurious character in card"
-msgstr ""
-"डेटा कार्ड त्रुटि\n"
-"कार्ड में अनावश्यक वर्ण"
-
-#: src/input.c:2195 src/input.c:2228
-msgid "command data"
-msgstr "कमांड डेटा"
-
-#: src/input.c:2390
-#, c-format
-msgid ""
-"Geometry data card error\n"
-"Card's mnemonic code too short or missing"
-msgstr ""
-"ज्यामिति डेटा कार्ड त्रुटि\n"
-"कार्ड का निमोनिक कोड बहुत छोटा है या गायब है"
-
-#: src/input.c:2432 src/input.c:2464
-msgid "geometry data"
-msgstr "ज्यामिति डेटा"
 
 #: src/interface.c:138
 #, c-format
@@ -5125,11 +5136,6 @@ msgstr "xnec2c आवृत्ति प्लॉट: %s"
 #, c-format
 msgid "xnec2c Radiation Pattern: %s"
 msgstr "xnec2c विकिरण प्रतिरूप: %s"
-
-#: src/interface.c:171
-#, c-format
-msgid "Fatal Error: builder could not find object '%s'"
-msgstr "गंभीर त्रुटि: builder ऑब्जेक्ट '%s' नहीं ढूँढ सका"
 
 #: src/interface.c:221
 #, c-format
@@ -5159,56 +5165,56 @@ msgstr ""
 msgid "failed to load animate.glade: %s\n"
 msgstr "animate.glade लोड करने में विफल: %s\n"
 
-#: src/main.c:116
+#: src/main.c:119
 msgid "none (no display)"
 msgstr "कोई नहीं (प्रदर्शन नहीं)"
 
-#: src/main.c:119
+#: src/main.c:122
 #, c-format
 msgid "Detected %s windowing backend\n"
 msgstr "विंडोइंग बैकएंड पाया गया: %s\n"
 
-#: src/main.c:127
+#: src/main.c:130
 #, c-format
 msgid "--batch and --optimize are mutual exclusive.\n"
 msgstr "--batch और --optimize परस्पर अनन्य हैं।\n"
 
-#: src/main.c:147
+#: src/main.c:150
 #, c-format
 msgid "input file path name too long ( > %d char )\n"
 msgstr "इनपुट फ़ाइल पथ नाम बहुत लंबा है ( > %d वर्ण )\n"
 
-#: src/main.c:154
+#: src/main.c:157
 #, c-format
 msgid "unexpected argument '%s' does not appear to be a .nec file\n"
 msgstr "अप्रत्याशित तर्क '%s' एक .nec फ़ाइल प्रतीत नहीं होती\n"
 
-#: src/main.c:161
+#: src/main.c:164
 #, c-format
 msgid "unexpected argument: %s\n"
 msgstr "अप्रत्याशित तर्क: %s\n"
 
-#: src/main.c:167
+#: src/main.c:170
 #, c-format
 msgid "batch mode requires an input file\n"
 msgstr "बैच मोड के लिए एक इनपुट फ़ाइल आवश्यक है\n"
 
-#: src/main.c:177
+#: src/main.c:180
 #, c-format
 msgid "cannot open display: a running X11 or Wayland session is required\n"
 msgstr "डिस्प्ले नहीं खोला जा सकता: एक चालू X11 या Wayland सत्र आवश्यक है\n"
 
-#: src/main.c:200
+#: src/main.c:203
 #, c-format
 msgid "Forking %d jobs across %d processors.\n"
 msgstr "%d जॉब को %d प्रोसेसरों पर fork किया जा रहा है।\n"
 
-#: src/main.c:213 src/main.c:221
+#: src/main.c:216 src/main.c:224
 #, c-format
 msgid "exiting after fatal error: pipe() failed"
 msgstr "घातक त्रुटि के बाद बाहर निकल रहा है: pipe() विफल"
 
-#: src/main.c:230
+#: src/main.c:233
 #, c-format
 msgid "exiting after fatal error: fork() failed"
 msgstr "घातक त्रुटि के बाद बाहर निकल रहा है: fork() विफल"
@@ -5222,27 +5228,27 @@ msgstr ""
 "MKL थ्रेडिंग लाइब्रेरी बदलने के लिए पुनः आरंभ करें।"
 
 # xnec2c-exempt: symbol
-#: src/mathlib.c:367 src/utils.c:789
+#: src/mathlib.c:386 src/utils.c:988
 #, c-format
 msgid "%s: %s\n"
 msgstr ""
 
-#: src/mathlib.c:372
+#: src/mathlib.c:391
 #, c-format
 msgid "%s: opened %s\n"
 msgstr "%s: %s खोला\n"
 
-#: src/mathlib.c:380
+#: src/mathlib.c:399
 #, c-format
 msgid "%s: library not found or nonfunctional, skipping: %s\n"
 msgstr "%s: लाइब्रेरी नहीं मिली या गैर-कार्यात्मक, छोड़ रहा है: %s\n"
 
-#: src/mathlib.c:405
+#: src/mathlib.c:424
 #, c-format
 msgid "  %s: unable to bind %s: %s\n"
 msgstr "  %s: %s को बाइंड करने में असमर्थ: %s\n"
 
-#: src/mathlib.c:433
+#: src/mathlib.c:452
 #, c-format
 msgid ""
 "%s=%s is set, so thread counts are not chosen per job, which affects "
@@ -5251,67 +5257,62 @@ msgstr ""
 "%s=%s सेट है, इसलिए प्रति जॉब थ्रेड संख्याएँ नहीं चुनी जातीं, जिससे प्रदर्शन प्रभावित होता "
 "है।\n"
 
-#: src/mathlib.c:453
+#: src/mathlib.c:472
 #, c-format
 msgid "%s: loaded\n"
 msgstr "%s: लोड हुआ\n"
 
-#: src/mathlib.c:523
+#: src/mathlib.c:542
 #, c-format
 msgid "Migrated legacy mathlib index %d to ID '%s'\n"
 msgstr "लेगेसी mathlib इंडेक्स %d को ID '%s' में माइग्रेट किया\n"
 
-#: src/mathlib.c:528
+#: src/mathlib.c:547
 #, c-format
 msgid ""
 "Legacy mathlib index %d out of range [0-%d], triggering first-run scan\n"
 msgstr "लेगेसी mathlib इंडेक्स %d सीमा से बाहर [0-%d], प्रथम-रन स्कैन चालू कर रहा है\n"
 
-#: src/mathlib.c:576
+#: src/mathlib.c:595
 #, c-format
 msgid "Mathlib ID '%s' not found in available libraries.\n"
 msgstr "Mathlib ID '%s' उपलब्ध लाइब्रेरी में नहीं मिला।\n"
 
-#: src/mathlib.c:578
+#: src/mathlib.c:597
 #, c-format
 msgid "Mathlib '%s' is not available.\n"
 msgstr "Mathlib '%s' उपलब्ध नहीं है।\n"
 
-#: src/mathlib.c:583
+#: src/mathlib.c:602
 #, c-format
 msgid "Selected first available mathlib: %s\n"
 msgstr "पहली उपलब्ध mathlib चुनी: %s\n"
 
-#: src/mathlib.c:683
+#: src/mathlib.c:702
 #, c-format
 msgid "[%d]: mathlib.available=0, skipping: %s\n"
 msgstr "[%d]: mathlib.available=0, छोड़ा जा रहा है: %s\n"
 
-#: src/mathlib.c:733
-msgid "Batch Math Library"
-msgstr "बैच गणित लाइब्रेरी"
-
-#: src/mathlib.c:734
-#, c-format
+#: src/mathlib.c:751
 msgid ""
 "Selecting a batched math library has no effect unless -j is specified on the "
 "command line. (However, this selection will be saved for next time xnec2c is "
-"opened.)\n"
+"opened.)"
 msgstr ""
-"बैच गणित लाइब्रेरी का चयन करने का कोई प्रभाव नहीं होता जब तक कमांड लाइन पर -j "
-"निर्दिष्ट न हो। (हालांकि, यह चयन अगली बार xnec2c खुलने पर सहेजा जाएगा।)\n"
+"कमांड लाइन पर -j निर्दिष्ट किए बिना बैच गणित लाइब्रेरी चुनने का कोई प्रभाव नहीं होता। "
+"(फिर भी, यह चयन xnec2c के अगली बार खुलने के लिए सहेजा जाएगा।)"
 
 # xnec2c-exempt: name
-#: src/mathlib.c:773
+#: src/mathlib.c:806
 #, c-format
 msgid "%s: benchmark=%d\n"
 msgstr ""
 
-#: src/mathlib.c:844
+#: src/mathlib.c:881
 msgid "Mathlib Help"
 msgstr "Mathlib सहायता"
 
-#: src/mathlib.c:845
+#: src/mathlib.c:882
 msgid ""
 "Accelerated math libraries such as ATLAS, OpenBLAS and Intel MKL can speed "
 "up xnec2c EM simulations if available on your platform. Library detection "
@@ -5381,12 +5382,11 @@ msgstr ""
 "\n"
 "यह पाठ टर्मिनल में उपलब्ध है, जहाँ से आप इसे कॉपी और पेस्ट कर सकते हैं।\n"
 
-#: src/mathlib.c:880
+#: src/mathlib.c:917
 msgid "Mathlib Benchmark Help"
 msgstr "Mathlib बेंचमार्क सहायता"
 
-#: src/mathlib.c:882
-#, c-format
+#: src/mathlib.c:919
 msgid ""
 "Jobs are forked and run in parallel by xnec2c, whereas threads are used by "
 "the mathlib implementation to parallelize the linear algebra calculation of "
@@ -5476,12 +5476,19 @@ msgstr ""
 "जिसके आगे एक मैट्रिक्स हल को लाभ मिलना बंद हो जाता है; यही संख्या तब महत्त्वपूर्ण है जब "
 "किसी स्वीप में गणना के लिए आपके प्रोसेसरों से कम आवृत्तियाँ बची हों।\n"
 
-#: src/mathlib.c:981 src/mathlib.c:991 src/mathlib.c:998 src/mathlib.c:1004
-#: src/mathlib.c:1021 src/mathlib.c:1026 src/mathlib.c:1149
-msgid "Mathlib Benchmark"
-msgstr "Mathlib बेंचमार्क"
+#: src/mathlib.c:1010
+msgid "Benchmarks are disabled while optimization is activated."
+msgstr "अनुकूलन सक्रिय होने पर बेंचमार्क अक्षम हैं।"
 
-#: src/mathlib.c:982
+#: src/mathlib.c:1012
+msgid "You must load a NEC2 input file before running benchmarks."
+msgstr "बेंचमार्क चलाने से पहले NEC2 इनपुट फ़ाइल लोड करनी होगी।"
+
+#: src/mathlib.c:1014
+msgid "You must select at least one math library to benchmark"
+msgstr "बेंचमार्क के लिए कम से कम एक गणित लाइब्रेरी चुनें"
+
+#: src/mathlib.c:1040
 #, c-format
 msgid ""
 "%s=%s states the thread count of every library that honors it, so a thread "
@@ -5492,18 +5499,7 @@ msgstr ""
 "बेंचमार्क प्रत्येक पास में समान संख्या मापता है। थ्रेड संख्याओं का बेंचमार्क करने के लिए इसे अनसेट "
 "करें और पुनः आरंभ करें।"
 
-#: src/mathlib.c:992
-#, c-format
-msgid "Benchmarks are disabled while optimization is activated."
-msgstr "अनुकूलन सक्रिय होने पर बेंचमार्क अक्षम हैं।"
-
-#: src/mathlib.c:999
-#, c-format
-msgid "You must load a NEC2 input file before running benchmarks."
-msgstr "बेंचमार्क चलाने से पहले NEC2 इनपुट फ़ाइल लोड करनी होगी।"
-
-#: src/mathlib.c:1005
-#, c-format
+#: src/mathlib.c:1064
 msgid ""
 "Choosing a benchmark other than \"Single Job\" has no effect unless -j is "
 "specified on the command line."
@@ -5511,16 +5507,15 @@ msgstr ""
 "\"Single Job\" के अलावा कोई बेंचमार्क चुनने का प्रभाव तभी होता है जब कमांड लाइन पर -j "
 "निर्दिष्ट हो।"
 
-#: src/mathlib.c:1022
-#, c-format
-msgid "You must select at least one math library to benchmark"
-msgstr "बेंचमार्क के लिए कम से कम एक गणित लाइब्रेरी चुनें"
+#: src/mathlib.c:1104 src/mathlib.c:1108 src/mathlib.c:1235
+msgid "Mathlib Benchmark"
+msgstr "Mathlib बेंचमार्क"
 
-#: src/mathlib.c:1027
+#: src/mathlib.c:1109
 msgid "Run the benchmark now?"
 msgstr "क्या बेंचमार्क अभी चलाएँ?"
 
-#: src/mathlib.c:1028
+#: src/mathlib.c:1110
 #, c-format
 msgid ""
 "This will run a frequency loop benchmark for each detected linear algebra "
@@ -5569,26 +5564,26 @@ msgstr ""
 "\n"
 "बेंचमार्क पूरा होने पर यह संवाद बंद हो जाएगा।"
 
-#: src/mathlib.c:1088
+#: src/mathlib.c:1170
 #, c-format
 msgid "Starting %s benchmark (%s %d)\n"
 msgstr "%s बेंचमार्क आरंभ हो रहा है (%s %d)।\n"
 
-#: src/mathlib.c:1098
+#: src/mathlib.c:1180
 #, c-format
-msgid "Benchmark sweep did not run: FR_cards=%d steps_total=%d\n"
-msgstr "बेंचमार्क स्वीप नहीं चला: FR_cards=%d steps_total=%d।\n"
+msgid "Benchmark sweep did not run: FR_cards=%d steps_total=%d sweep=%s\n"
+msgstr "बेंचमार्क स्वीप नहीं चला: FR_cards=%d steps_total=%d sweep=%s\n"
 
-#: src/mathlib.c:1103
+#: src/mathlib.c:1189
 #, c-format
 msgid "   %f seconds (%s %2d) %c\n"
 msgstr "   %f सेकंड (%s %2d) %c\n"
 
-#: src/mathlib.c:1132
+#: src/mathlib.c:1218
 msgid "measured once: this library keeps the thread count it was built with"
 msgstr "एक बार मापा गया: यह लाइब्रेरी अपनी निर्मित थ्रेड संख्या बनाए रखती है।"
 
-#: src/mathlib.c:1144
+#: src/mathlib.c:1230
 #, c-format
 msgid ""
 "\n"
@@ -5597,7 +5592,7 @@ msgstr ""
 "\n"
 "सर्वोत्तम गणित लाइब्रेरी: %s (%s %d): %f सेकंड\n"
 
-#: src/mathlib.c:1147
+#: src/mathlib.c:1233
 #, c-format
 msgid ""
 "\n"
@@ -5606,7 +5601,7 @@ msgstr ""
 "\n"
 "कोई परिणाम नहीं मिला?  यह एक बग है।"
 
-#: src/mathlib.c:1200
+#: src/mathlib.c:1293
 #, c-format
 msgid ""
 "\n"
@@ -5632,39 +5627,28 @@ msgstr ""
 "* \n"
 "* अधिक जानकारी के लिए mkl_set_threading_layer() पर Intel का दस्तावेज़ देखें।\n"
 
-#: src/mathlib.c:1433
+#: src/mathlib.c:1526
 #, c-format
 msgid "%s: thread count cannot be bounded, dlsym(%s): %s\n"
 msgstr "%s: थ्रेड संख्या सीमाबद्ध नहीं की जा सकती, dlsym(%s): %s।\n"
 
 # xnec2c-exempt: name
-#: src/mathlib.c:1481
+#: src/mathlib.c:1574
 #, c-format
 msgid "dlsym(mkl_set_threading_layer): %s\n"
 msgstr ""
 
-# xnec2c-exempt: notation
-#: src/matrix.c:1239
-#, c-format
-msgid "pivot(%d)= %16.8E\n"
-msgstr ""
-
-#: src/matrix.c:1273
-#, c-format
-msgid "LU Decomposition Failed: %d\n"
-msgstr "LU विघटन विफल: %d\n"
-
-#: src/matrix.c:1352
+#: src/matrix.c:1450
 #, c-format
 msgid "symmetry error - nrow:%d ncol:%d\n"
 msgstr "सममिति त्रुटि - nrow:%d ncol:%d\n"
 
-#: src/matrix.c:1353
+#: src/matrix.c:1451
 #, c-format
 msgid "Symmetry error"
 msgstr "सममिति त्रुटि"
 
-#: src/matrix.c:1457
+#: src/matrix.c:1555
 #, c-format
 msgid "Solving Failed: %d\n"
 msgstr "हल करना विफल: %d\n"
@@ -6034,67 +6018,21 @@ msgstr ""
 msgid "mem-report %s:   frame %d %s\n"
 msgstr "mem-report %s:   फ़्रेम %d %s\n"
 
-#: src/nec2_model.c:297 src/nec2_model.c:301 src/nec2_model.c:305
+#: src/nec2_model.c:321 src/nec2_model.c:325 src/nec2_model.c:329
 msgid "Card"
 msgstr "कार्ड"
 
-#: src/nec2_model.c:409
+#: src/nec2_model.c:433
 msgid "--- NEC2 Input File created or edited by "
 msgstr "--- NEC2 इनपुट फ़ाइल द्वारा निर्मित या संपादित "
 
-#: src/nec2_model.c:426
+#: src/nec2_model.c:450
 msgid "--- End Comments ---"
 msgstr "--- टिप्पणियाँ समाप्त ---"
 
-#: src/nec2_model.c:592
-#, c-format
-msgid ""
-"List_Comments():\n"
-"Error reading input file\n"
-"Unexpected EOF (End of File)"
-msgstr ""
-"List_Comments():\n"
-"इनपुट फ़ाइल पढ़ने में त्रुटि\n"
-"अप्रत्याशित EOF (फ़ाइल का अंत)"
-
-#: src/nec2_model.c:602
-#, c-format
-msgid ""
-"List_Comments():\n"
-"Error reading input file\n"
-"Comment mnemonic short or missing"
-msgstr ""
-"List_Comments():\n"
-"इनपुट फ़ाइल पढ़ने में त्रुटि\n"
-"टिप्पणी स्मरक छोटा या अनुपस्थित"
-
-#: src/nec2_model.c:902
+#: src/nec2_model.c:1050
 msgid "End Comments"
 msgstr "टिप्पणियाँ समाप्त"
-
-#: src/network.c:653
-#, c-format
-msgid "improper load type chosen, requested type is %d\n"
-msgstr "अनुचित लोड प्रकार चुना गया, अनुरोधित प्रकार %d है\n"
-
-#: src/network.c:654
-#, c-format
-msgid "Improper load type chose"
-msgstr "अनुचित लोड प्रकार चुना गया"
-
-#: src/network.c:742
-#, c-format
-msgid "loading data card error, no segment has an itag = %d\n"
-msgstr "डेटा कार्ड लोड करने में त्रुटि, किसी भी segment में itag = %d नहीं है\n"
-
-#: src/network.c:743
-#, c-format
-msgid ""
-"Loading data card\n"
-"Tag number mismatch error"
-msgstr ""
-"डेटा कार्ड लोड हो रहा है\n"
-"Tag नंबर मेल नहीं खाता त्रुटि"
 
 #: src/opengl-engine/opengl_axes.c:130
 #, c-format
@@ -6476,78 +6414,59 @@ msgstr "परिकलित: weight × reduce(transform(value, target, exp))"
 msgid "Remove this objective"
 msgstr "यह उद्देश्य हटाएँ"
 
-#: src/opt_ui_goals.c:321
+#: src/opt_ui_goals.c:322
 msgid "Measurement"
 msgstr "मापन"
 
-#: src/opt_ui_goals.c:322 src/sy_overrides.c:819
+#: src/opt_ui_goals.c:323 src/sy_overrides.c:825
 msgid "Value"
 msgstr "मान"
 
-#: src/opt_ui_goals.c:323
+#: src/opt_ui_goals.c:324
 msgid "Transform →"
 msgstr "रूपांतरण →"
 
-#: src/opt_ui_goals.c:324
+#: src/opt_ui_goals.c:325
 msgid "Target"
 msgstr "लक्ष्य"
 
-#: src/opt_ui_goals.c:325
+#: src/opt_ui_goals.c:326
 msgid "Exp →"
 msgstr "घातांक →"
 
-#: src/opt_ui_goals.c:326
+#: src/opt_ui_goals.c:327
 msgid "Reduce →"
 msgstr "समेकन →"
 
-#: src/opt_ui_goals.c:327
+#: src/opt_ui_goals.c:328
 msgid "Weight"
 msgstr "भार"
 
-#: src/opt_ui_goals.c:328
+#: src/opt_ui_goals.c:329
 msgid "MHz lo"
 msgstr "निचली सीमा MHz"
 
-#: src/opt_ui_goals.c:329
+#: src/opt_ui_goals.c:330
 msgid "MHz hi →"
 msgstr "ऊपरी सीमा MHz →"
 
-#: src/opt_ui_goals.c:330
+#: src/opt_ui_goals.c:331
 msgid "Formula →"
 msgstr "सूत्र →"
 
-#: src/opt_ui_goals.c:331
+#: src/opt_ui_goals.c:332
 msgid "Score"
 msgstr "स्कोर"
 
-#: src/opt_ui_goals.c:360
+#: src/opt_ui_goals.c:361
 msgid "Optimizer minimizes this value"
 msgstr "अनुकूलक इस मान को न्यूनतम करता है।"
 
-#: src/opt_ui_goals.c:367
+#: src/opt_ui_goals.c:368
 msgid "+ Add Metric"
 msgstr "+ मापदंड जोड़ें"
 
-#: src/opt_ui_session.c:95
-#, c-format
-msgid "%s  [Complete]"
-msgstr "%s  [पूर्ण]"
-
-#: src/opt_ui_session.c:99
-#, c-format
-msgid "opt_ui: optimization finished, best fitness: %.6g\n"
-msgstr "opt_ui: अनुकूलन पूर्ण, सर्वश्रेष्ठ फिटनेस: %.6g\n"
-
-#: src/opt_ui_session.c:138
-#, c-format
-msgid ""
-"No variables are flagged for optimization.\n"
-"Check the Opt column for variables to optimize."
-msgstr ""
-"अनुकूलन के लिए कोई चर चिह्नित नहीं है।\n"
-"अनुकूलित किए जाने वाले चरों के लिए अनुकूलन स्तंभ में सही का निशान लगाएँ।"
-
-#: src/opt_ui_session.c:171
+#: src/opt_ui_session.c:76
 #, c-format
 msgid ""
 "%d variable(s) have min >= max: %s\n"
@@ -6556,8 +6475,7 @@ msgstr ""
 "%d चरों में न्यूनतम >= अधिकतम है: %s\n"
 "अनुकूलित किए जाने वाले हर चर के लिए न्यूनतम और अधिकतम के अलग-अलग मान तय करें।"
 
-#: src/opt_ui_session.c:201
-#, c-format
+#: src/opt_ui_session.c:116
 msgid ""
 "No fitness goals are enabled.\n"
 "Check at least one metric in the Fitness Goals grid."
@@ -6565,11 +6483,37 @@ msgstr ""
 "उपयुक्तता का कोई लक्ष्य सक्षम नहीं है।\n"
 "उपयुक्तता लक्ष्य तालिका में कम से कम एक मापदंड पर सही का निशान लगाएँ।"
 
-#: src/opt_ui_session.c:292
+#: src/opt_ui_session.c:143
+msgid ""
+"No variables are flagged for optimization.\n"
+"Check the Opt column for variables to optimize."
+msgstr ""
+"अनुकूलन के लिए कोई चर चिह्नित नहीं है।\n"
+"अनुकूलित किए जाने वाले चरों के लिए अनुकूलन स्तंभ में सही का निशान लगाएँ।"
+
+#: src/opt_ui_session.c:182
+msgid ""
+"An optimization is running.\n"
+"Wait for it to finish or press Cancel Optimization."
+msgstr ""
+"अनुकूलन चल रहा है।\n"
+"इसके पूरा होने की प्रतीक्षा करें या अनुकूलन रद्द करें दबाएं।"
+
+#: src/opt_ui_session.c:255
+#, c-format
+msgid "%s  [Complete]"
+msgstr "%s  [पूर्ण]"
+
+#: src/opt_ui_session.c:259
+#, c-format
+msgid "opt_ui: optimization finished, best fitness: %.6g\n"
+msgstr "opt_ui: अनुकूलन पूर्ण, सर्वश्रेष्ठ फिटनेस: %.6g\n"
+
+#: src/opt_ui_session.c:393
 msgid "Starting..."
 msgstr "शुरू हो रहा है..."
 
-#: src/opt_ui_session.c:302
+#: src/opt_ui_session.c:403
 #, c-format
 msgid ""
 "Optimization failed to start.\n"
@@ -6578,7 +6522,7 @@ msgstr ""
 "अनुकूलन शुरू नहीं हो सका।\n"
 "विवरण के लिए टर्मिनल देखें।"
 
-#: src/opt_ui_session.c:349
+#: src/opt_ui_session.c:450
 #, c-format
 msgid ""
 "Pass %d/%d  Iter %d  Evals %d  Fitness %.6g  Best %.6g  Stagnant %d  Cache "
@@ -6898,15 +6842,7 @@ msgstr "var '%s' का round_result आकार मेल नहीं खा�
 msgid "var '%s' round_result has element <= 0\n"
 msgstr "var '%s' के round_result में तत्व <= 0 है\n"
 
-#: src/radiation.c:1095
-#, c-format
-msgid ""
-"Average gain %.4f exceeds expected %.4f; check RP theta/phi ranges or model "
-"geometry\n"
-msgstr ""
-"औसत लाभ %.4f अपेक्षित %.4f से अधिक है; RP theta/phi परिसर या मॉडल ज्यामिति जाँचें\n"
-
-#: src/radiation.c:1099
+#: src/radiation.c:1122
 #, c-format
 msgid ""
 "Average gain: %.4f (%.2f dBi), efficiency: %.1f%%, solid angle: %.4f * pi "
@@ -6955,12 +6891,12 @@ msgstr ""
 "लाभ रीडआउट %s पर स्केल किए गए हैं, पिछले सत्र से पुनर्स्थापित; कुल लाभ पढ़ने के लिए कुल लाभ "
 "चुनें\n"
 
-#: src/rc_config.c:1558
+#: src/rc_config.c:1561
 #, c-format
 msgid "stat failed for %s: %s\n"
 msgstr "%s के लिए stat विफल: %s\n"
 
-#: src/rc_config.c:1564
+#: src/rc_config.c:1567
 #, c-format
 msgid ""
 "Fixed %s directory permissions from 0%o to 0%o from bug introduced in "
@@ -6969,47 +6905,47 @@ msgstr ""
 "4e62893b में शुरू हुई bug के कारण %s डायरेक्टरी की permissions 0%o से 0%o में ठीक की "
 "गईं।\n"
 
-#: src/rc_config.c:1597
+#: src/rc_config.c:1600
 #, c-format
 msgid "%s:%d: Line not parsed: %s\n"
 msgstr "%s:%d: लाइन पार्स नहीं हुई: %s\n"
 
-#: src/rc_config.c:1603
+#: src/rc_config.c:1606
 #, c-format
 msgid "%s:%d: Early end of file for %s: %s \n"
 msgstr "%s:%d: %s के लिए फ़ाइल का शीघ्र अंत: %s \n"
 
-#: src/rc_config.c:1628
+#: src/rc_config.c:1631
 #, c-format
 msgid "%s:%d: parse error (%s): %s \n"
 msgstr "%s:%d: पार्स त्रुटि (%s): %s \n"
 
-#: src/rc_config.c:1642
+#: src/rc_config.c:1645
 #, c-format
 msgid "Invalid sky model index %d in config, resetting to default\n"
 msgstr "कॉन्फ़िग में अमान्य sky मॉडल इंडेक्स %d, डिफ़ॉल्ट पर रीसेट हो रहा है\n"
 
-#: src/rc_config.c:1648
+#: src/rc_config.c:1651
 #, c-format
 msgid "Invalid earth model index %d in config, resetting to default\n"
 msgstr "कॉन्फ़िग में अमान्य earth मॉडल इंडेक्स %d, डिफ़ॉल्ट पर रीसेट हो रहा है\n"
 
-#: src/rc_config.c:1654
+#: src/rc_config.c:1657
 #, c-format
 msgid "Invalid interp method %d in config, resetting to default\n"
 msgstr "कॉन्फ़िग में अमान्य interp विधि %d, डिफ़ॉल्ट पर रीसेट हो रहा है\n"
 
-#: src/rc_config.c:1662
+#: src/rc_config.c:1665
 #, c-format
 msgid "Invalid flow visualization mode %d in config, resetting to default\n"
 msgstr "config में अमान्य प्रवाह विज़ुअलाइज़ेशन मोड %d, डिफ़ॉल्ट पर रीसेट किया जा रहा है\n"
 
-#: src/rc_config.c:1827
+#: src/rc_config.c:1830
 #, c-format
 msgid "batch mode: skipping configuration save\n"
 msgstr "बैच मोड: कॉन्फ़िगरेशन सहेजना छोड़ा जा रहा है\n"
 
-#: src/rc_config.c:1849
+#: src/rc_config.c:1852
 #, c-format
 msgid "cannot open xnec2c's config file %s: %s\n"
 msgstr "xnec2c की कॉन्फ़िग फ़ाइल %s नहीं खोली जा सकती: %s\n"
@@ -7050,21 +6986,7 @@ msgstr "भूमि मॉडल"
 msgid "Interpolation"
 msgstr "प्रक्षेप"
 
-#: src/rdpattern_ui.c:42
-msgid ""
-"Animation requires near field data.\n"
-"\n"
-"E-field animation: Add NE card to NEC file\n"
-"H-field animation: Add NH card to NEC file\n"
-"Poynting vector: Add both NE and NH cards"
-msgstr ""
-"एनिमेशन के लिए निकट क्षेत्र डेटा आवश्यक है।\n"
-"\n"
-"E-क्षेत्र एनिमेशन: NEC फ़ाइल में NE कार्ड जोड़ें\n"
-"H-क्षेत्र एनिमेशन: NEC फ़ाइल में NH कार्ड जोड़ें\n"
-"Poynting सदिश: NE और NH दोनों कार्ड जोड़ें"
-
-#: src/rdpattern_ui.c:62
+#: src/rdpattern_ui.c:52
 msgid ""
 "Choose the static near-field vector presentation.\n"
 "Close the animation window to enable this setting."
@@ -7072,7 +6994,7 @@ msgstr ""
 "स्थिर निकट-क्षेत्र सदिश प्रस्तुति चुनें।\n"
 "यह सेटिंग सक्षम करने के लिए एनिमेशन विंडो बंद करें।"
 
-#: src/rdpattern_ui.c:64
+#: src/rdpattern_ui.c:54
 msgid ""
 "Choose the static near-field vector presentation.\n"
 "Applies while the animation window is closed."
@@ -7080,22 +7002,22 @@ msgstr ""
 "स्थिर निकट-क्षेत्र सदिश प्रस्तुति चुनें।\n"
 "यह तब लागू होता है जब एनिमेशन विंडो बंद हो।"
 
-#: src/rdpattern_ui.c:132
+#: src/rdpattern_ui.c:122
 #, c-format
 msgid "gain_style %d out of range [0..%d], defaulting to GS_LINP\n"
 msgstr "gain_style %d सीमा से बाहर [0..%d], GS_LINP पर डिफ़ॉल्ट\n"
 
-#: src/rdpattern_ui.c:547
+#: src/rdpattern_ui.c:507
 msgid "Gain in the direction of the viewer, for the current view angles."
 msgstr "वर्तमान दृश्य कोणों के लिए, दर्शक की दिशा में लाभ।"
 
-#: src/rdpattern_ui.c:549
+#: src/rdpattern_ui.c:509
 msgid ""
 "Brightness temperature in the direction of the viewer, for the current view "
 "angles."
 msgstr "वर्तमान दृश्य कोणों के लिए, दर्शक की दिशा में चमक तापमान।"
 
-#: src/rdpattern_ui.c:569 src/rdpattern_ui.c:575
+#: src/rdpattern_ui.c:529 src/rdpattern_ui.c:535
 msgid ""
 "Observation elevation angle. Shifts sky/earth boundary for antenna "
 "temperature evaluation. 0° = horizon."
@@ -7103,7 +7025,7 @@ msgstr ""
 "प्रेक्षण उन्नयन कोण। एंटीना तापमान मूल्यांकन के लिए आकाश/पृथ्वी सीमा स्थानांतरित करता है। "
 "0° = क्षितिज।"
 
-#: src/rdpattern_ui.c:572 src/rdpattern_ui.c:578
+#: src/rdpattern_ui.c:532 src/rdpattern_ui.c:538
 msgid ""
 "Observation elevation for antenna temperature.\n"
 "Select Gain Style → Noise Temperature to enable."
@@ -7111,13 +7033,13 @@ msgstr ""
 "एंटीना तापमान के लिए प्रेक्षण उन्नयन।\n"
 "सक्षम करने के लिए Gain Style → Noise Temperature चुनें।"
 
-#: src/rdpattern_ui.c:581
+#: src/rdpattern_ui.c:541
 msgid ""
 "Independent sky, earth, and interpolation selectors for noise temperature "
 "models."
 msgstr "शोर तापमान मॉडल के लिए स्वतंत्र sky, earth और interpolation चयनकर्ता।"
 
-#: src/rdpattern_ui.c:583
+#: src/rdpattern_ui.c:543
 msgid ""
 "Sky and earth noise temperature models.\n"
 "Select Gain Style → Noise Temperature to enable."
@@ -7125,83 +7047,83 @@ msgstr ""
 "आकाश और पृथ्वी शोर तापमान मॉडल।\n"
 "सक्षम करने के लिए Gain Style → Noise Temperature चुनें।"
 
-#: src/rdpattern_ui.c:725
+#: src/rdpattern_ui.c:686
 msgid "Shift+Scroll to Scale Structure"
 msgstr "संरचना स्केल करने के लिए Shift+Scroll"
 
-#: src/rdpattern_ui.c:866
+#: src/rdpattern_ui.c:827
 msgid "Total Gain"
 msgstr "कुल लाभ"
 
-#: src/rdpattern_ui.c:867
+#: src/rdpattern_ui.c:828
 msgid "Horizontal Polarization"
 msgstr "क्षैतिज ध्रुवण"
 
-#: src/rdpattern_ui.c:868
+#: src/rdpattern_ui.c:829
 msgid "Vertical Polarization"
 msgstr "ऊर्ध्वाधर ध्रुवण"
 
-#: src/rdpattern_ui.c:869
+#: src/rdpattern_ui.c:830
 msgid "RH Circular Polarization"
 msgstr "RH वृत्तीय ध्रुवण"
 
-#: src/rdpattern_ui.c:870
+#: src/rdpattern_ui.c:831
 msgid "LH Circular Polarization"
 msgstr "LH वृत्तीय ध्रुवण"
 
-#: src/rdpattern_ui.c:921
+#: src/rdpattern_ui.c:882
 msgid "Linear Power"
 msgstr "रैखिक शक्ति"
 
-#: src/rdpattern_ui.c:922
+#: src/rdpattern_ui.c:883
 msgid "Linear Voltage"
 msgstr "रैखिक वोल्टेज"
 
-#: src/rdpattern_ui.c:923
+#: src/rdpattern_ui.c:884
 msgid "ARRL Scale"
 msgstr "ARRL स्केल"
 
-#: src/rdpattern_ui.c:924
+#: src/rdpattern_ui.c:885
 msgid "Logarithmic Scale"
 msgstr "लघुगणकीय स्केल"
 
-#: src/rdpattern_ui.c:925
+#: src/rdpattern_ui.c:886
 msgid "Noise Temperature"
 msgstr "शोर तापमान"
 
-#: src/rdpattern_ui.c:926
+#: src/rdpattern_ui.c:887
 msgid "Noise Temp (log scale)"
 msgstr "शोर तापमान (लघुगणकीय स्केल)"
 
-#: src/rdpattern_ui.c:944
+#: src/rdpattern_ui.c:905
 msgid "Radiation Pattern: - "
 msgstr "विकिरण प्रतिरूप: - "
 
-#: src/rdpattern_ui.c:956
+#: src/rdpattern_ui.c:917
 msgid " - Sky:"
 msgstr " - आकाश:"
 
-#: src/rdpattern_ui.c:958
+#: src/rdpattern_ui.c:919
 msgid " - Earth:"
 msgstr " - भूमि:"
 
-#: src/rdpattern_ui.c:968
+#: src/rdpattern_ui.c:929
 msgid "Near Fields:"
 msgstr "निकट क्षेत्र:"
 
-#: src/rdpattern_ui.c:970
+#: src/rdpattern_ui.c:931
 msgid " - E Field"
 msgstr " - E क्षेत्र"
 
-#: src/rdpattern_ui.c:972
+#: src/rdpattern_ui.c:933
 msgid " - H Field"
 msgstr " - H क्षेत्र"
 
-#: src/rdpattern_ui.c:974
+#: src/rdpattern_ui.c:935
 msgid " - Poynting Vector"
 msgstr " - Poynting सदिश"
 
-#: src/rdpattern_ui.c:985
+#: src/rdpattern_ui.c:946
 msgid "Frequency Data Plots - "
 msgstr "आवृत्ति डेटा प्लॉट - "
 
@@ -7305,7 +7227,7 @@ msgstr "सामान्य"
 msgid "Color"
 msgstr "रंग"
 
-#: src/settings/render_settings_common.c:142 src/sy_overrides.c:1140
+#: src/settings/render_settings_common.c:142 src/sy_overrides.c:1146
 #, c-format
 msgid "failed to load glade: %s\n"
 msgstr "glade लोड करने में विफल: %s\n"
@@ -7354,16 +7276,6 @@ msgstr "समाप्ति अनुरोध प्राप्त हुआ
 #, c-format
 msgid "default exit with signal: %d\n"
 msgstr "सिग्नल के साथ डिफ़ॉल्ट निकास: %d\n"
-
-#: src/somnec.c:302
-#, c-format
-msgid "Hankel not valid for z = 0"
-msgstr "Hankel z = 0 के लिए मान्य नहीं है"
-
-#: src/somnec.c:807
-#, c-format
-msgid "No convergence"
-msgstr "अभिसरण नहीं हुआ"
 
 #: src/sy_expr.c:137
 msgid "(further errors suppressed)\n"
@@ -7433,54 +7345,61 @@ msgstr "विकृत लाइन (कोई कोलन नहीं): %s"
 msgid "Loaded %d symbol overrides from %s\n"
 msgstr "%d प्रतीक ओवरराइड %s से लोड किए गए\n"
 
-#: src/sy_expr.c:1471
+#: src/sy_expr.c:1510
 #, c-format
 msgid "cannot open %s for writing: %s\n"
 msgstr "लेखन हेतु %s खोलने में असमर्थ: %s\n"
 
-#: src/sy_expr.c:1493
+#: src/sy_expr.c:1532
 #, c-format
 msgid "Saved %d symbol overrides to %s\n"
 msgstr "%d प्रतीक ओवरराइड %s में सहेजे गए\n"
 
-#: src/sy_overrides.c:819
+#: src/sy_overrides.c:825
 msgid "Symbol"
 msgstr "प्रतीक"
 
-#: src/sy_overrides.c:819
+#: src/sy_overrides.c:825
 msgid "Override"
 msgstr "ओवरराइड करें"
 
-#: src/sy_overrides.c:819
+#: src/sy_overrides.c:825
 msgid "Opt"
 msgstr "अनुकूलन"
 
-#: src/sy_overrides.c:819
+#: src/sy_overrides.c:825
 msgid "Min"
 msgstr "न्यूनतम"
 
-#: src/sy_overrides.c:819
+#: src/sy_overrides.c:825
 msgid "Max"
 msgstr "अधिकतम"
 
-#: src/sy_overrides.c:819
+#: src/sy_overrides.c:825
 msgid "Expression"
 msgstr "व्यंजक"
 
-#: src/sy_overrides.c:1154
+#: src/sy_overrides.c:1160
 #, c-format
 msgid "failed to get widgets from glade\n"
 msgstr "glade से विजेट प्राप्त करने में विफल\n"
 
-#: src/sy_overrides.c:1272
+#: src/sy_overrides.c:1376
+#, c-format
+msgid "Symbol Overrides lists no symbol %s, so no override box takes focus\n"
+msgstr ""
+"प्रतीक ओवरराइड में प्रतीक %s सूचीबद्ध नहीं है, इसलिए किसी ओवरराइड बॉक्स को फ़ोकस नहीं "
+"मिलता\n"
+
+#: src/sy_overrides.c:1426
 msgid "Input Symbols"
 msgstr "इनपुट प्रतीक"
 
-#: src/sy_overrides.c:1289
+#: src/sy_overrides.c:1443
 msgid "Calculated Symbols"
 msgstr "परिकलित प्रतीक"
 
-#: src/sy_overrides.c:1534
+#: src/sy_overrides.c:1691
 msgid ""
 "Controls whether this parameter overrides the NEC model value.\n"
 "Uncheck Opt to control independently."
@@ -7523,47 +7442,39 @@ msgstr "theme '%s' नहीं मिली, legacy उपयोग किय�
 msgid "width '%s' invalid, keeping current value\n"
 msgstr "width '%s' अमान्य, वर्तमान मान बनाए रखा जा रहा है\n"
 
-#: src/utils.c:300 src/utils.c:305
-#, c-format
-msgid ""
-"\n"
-"=== Notice: %s ===\n"
-"%s\n"
-"\n"
-msgstr ""
-"\n"
-"=== सूचना: %s ===\n"
-"%s\n"
-"\n"
-
-#: src/utils.c:452 src/utils.c:454
+#: src/utils.c:638 src/utils.c:640
 #, c-format
 msgid "Stop during freq loop, deadlock prevented: %s\n"
 msgstr "आवृत्ति लूप के दौरान रोकें, डेडलॉक रोका गया: %s\n"
 
-#: src/utils.c:744
+#: src/utils.c:943
 #, c-format
 msgid "applying an OpenMP budget of %d threads\n"
 msgstr "%d थ्रेड्स का OpenMP बजट लागू किया जा रहा है।\n"
 
-#: src/utils.c:759
+#: src/utils.c:958
 #, c-format
 msgid "%s[%d]: %f seconds\n"
 msgstr "%s[%d]: %f सेकंड\n"
 
-#: src/utils.c:1224
+#: src/utils.c:983
+#, c-format
+msgid "xnec2c[%d]: %s: Failed to open file: %s\n"
+msgstr "xnec2c[%d]: %s: फ़ाइल खोलने में विफल: %s\n"
+
+#: src/utils.c:1423
 #, c-format
 msgid "  Backtrace:\n"
 msgstr "  बैकट्रेस:\n"
 
 # xnec2c-exempt: symbol
-#: src/utils.c:1226
+#: src/utils.c:1425
 #, c-format
 msgid "    %d. %s\n"
 msgstr ""
 
 # xnec2c-exempt: symbol
-#: src/utils.c:1253
+#: src/utils.c:1452
 #, c-format
 msgid "%s:\n"
 msgstr ""
@@ -7604,147 +7515,130 @@ msgstr ""
 "validation: reproducibility हेतु संरचना दर्शक को डिफ़ॉल्ट orientation पर रीसेट किया "
 "गया\n"
 
-#: src/validation_dump.c:621 src/validation_dump.c:627
+#: src/validation_dump.c:621
 msgid "Validation Tree"
 msgstr "सत्यापन ट्री"
 
 #: src/validation_dump.c:621
 #, c-format
-msgid "Cannot save: frequency loop not done"
-msgstr "सहेजा नहीं जा सकता: आवृत्ति लूप पूर्ण नहीं हुआ है"
-
-#: src/validation_dump.c:627
-#, c-format
 msgid "Cannot create output directory"
 msgstr "आउटपुट डायरेक्टरी नहीं बनाई जा सकती"
 
-#: src/validation_dump.c:659
+#: src/validation_dump.c:653
 #, c-format
 msgid "validation tree written to: %s\n"
 msgstr "सत्यापन ट्री यहाँ लिखी गई: %s\n"
 
-#: src/xnec2c.c:319
-#, c-format
-msgid ""
-"complex dielectric constant from file: %12.5E%+12.5Ej, requested: %12.5E"
-"%+12.5Ej\n"
-msgstr "फ़ाइल से जटिल परावैद्युत स्थिरांक: %12.5E%+12.5Ej, अनुरोधित: %12.5E%+12.5Ej\n"
-
-#: src/xnec2c.c:322
-#, c-format
-msgid "Ground_Parameters():Error in ground parameters"
-msgstr "Ground_Parameters(): ग्राउंड पैरामीटर में त्रुटि"
-
-#: src/xnec2c.c:793
+#: src/xnec2c.c:810
 #, c-format
 msgid "%.6f MHz: %f seconds. (%s)\n"
 msgstr "%.6f MHz: %f सेकंड। (%s)\n"
 
-#: src/xnec2c.c:1124
+#: src/xnec2c.c:1175
 #, c-format
 msgid ""
 "step %d raced: dispatched %.6f MHz, current %.6f MHz; will recalculate\n"
 msgstr "step %d raced: %.6f MHz भेजी गई, वर्तमान %.6f MHz; पुनर्गणना की जाएगी\n"
 
-#: src/xnec2c.c:1283
+#: src/xnec2c.c:1412
 #, c-format
 msgid "child %d has invalid pipe fd during forked collect\n"
 msgstr "child %d का forked collect के दौरान अमान्य pipe fd है\n"
 
-#: src/xnec2c.c:1331
+#: src/xnec2c.c:1460
 #, c-format
 msgid "Failed to read data from forked child\n"
 msgstr "फोर्क किए गए चाइल्ड से डेटा पढ़ने में विफल\n"
 
-#: src/xnec2c.c:1600
+#: src/xnec2c.c:1729
 #, c-format
 msgid "nearest step %g MHz differs from requested %g MHz\n"
 msgstr "निकटतम चरण %g MHz अनुरोधित %g MHz से भिन्न है\n"
 
-#: src/xnec2c.c:1604
+#: src/xnec2c.c:1733
 #, c-format
 msgid "post-sweep frequency set to %.4f MHz (VSWR %.2f)\n"
 msgstr "स्वीप-पश्चात आवृत्ति %.4f MHz पर सेट है (VSWR %.2f)\n"
 
-#: src/xnec2c.c:1642
+#: src/xnec2c.c:1774
 #, c-format
 msgid "Frequency loop elapsed time: %f seconds. (%s)\n"
 msgstr "आवृत्ति लूप बीता समय: %f सेकंड। (%s)\n"
 
-#: src/xnec2c.c:1687
+#: src/xnec2c.c:1823
 #, c-format
 msgid "batch canvas %d drew no frame at %dx%d\n"
 msgstr "बैच कैनवास %d ने %dx%d पर कोई फ़्रेम नहीं बनाया\n"
 
-#: src/xnec2c.c:1816
+#: src/xnec2c.c:1952
 #, c-format
 msgid "radiation pattern PNG capture: no computed step for %s\n"
 msgstr "विकिरण प्रतिरूप PNG कैप्चर: %s के लिए कोई परिकलित चरण नहीं\n"
 
-#: src/xnec2c.c:1887
+#: src/xnec2c.c:2023
 #, c-format
 msgid "radiation pattern PNG capture failed for %s\n"
 msgstr "%s के लिए विकिरण प्रतिरूप PNG कैप्चर विफल\n"
 
-#: src/xnec2c.c:1893
+#: src/xnec2c.c:2029
 #, c-format
 msgid "radiation pattern PNG save failed for %s: %s\n"
 msgstr "%s के लिए विकिरण प्रतिरूप PNG सहेजना विफल: %s\n"
 
-#: src/xnec2c.c:1898
+#: src/xnec2c.c:2034
 #, c-format
 msgid "wrote radiation pattern PNG: %s\n"
 msgstr "विकिरण प्रतिरूप PNG लिखा गया: %s\n"
 
-#: src/xnec2c.c:1935
+#: src/xnec2c.c:2071
 #, c-format
 msgid "multiple radiation pattern PNG formats require a .png filename: %s\n"
 msgstr "कई विकिरण प्रतिरूप PNG फ़ॉर्मेट के लिए .png फ़ाइलनाम आवश्यक है: %s\n"
 
-#: src/xnec2c.c:1992
+#: src/xnec2c.c:2128
 #, c-format
 msgid "--%s capture failed for %s\n"
 msgstr "--%s %s के लिए कैप्चर विफल रहा\n"
 
-#: src/xnec2c.c:1996
+#: src/xnec2c.c:2132
 #, c-format
 msgid "--%s save failed for %s: %s\n"
 msgstr "--%s %s के लिए सहेजना विफल रहा: %s\n"
 
-#: src/xnec2c.c:2001
+#: src/xnec2c.c:2137
 #, c-format
 msgid "--%s wrote %s\n"
 msgstr "--%s %s लिखा गया\n"
 
-#: src/xnec2c.c:2042
+#: src/xnec2c.c:2178
 #, c-format
 msgid "--write-rdpat-png requires --batch\n"
 msgstr "--write-rdpat-png के लिए --batch आवश्यक है\n"
 
-#: src/xnec2c.c:2051
+#: src/xnec2c.c:2187
 #, c-format
 msgid "--%s requires --batch\n"
 msgstr "--%s के लिए --batch आवश्यक है\n"
 
-#: src/xnec2c.c:2131
+#: src/xnec2c.c:2268
 #, c-format
 msgid "sweep runs %d workers of %d threads each\n"
 msgstr "स्वीप %d कार्यकर्ता चलाता है, प्रत्येक में %d थ्रेड्स हैं।\n"
 
-#: src/xnec2c.c:2425
+#: src/xnec2c.c:2585
 #, c-format
 msgid "failed to start Frequency_Loop_Thread\n"
 msgstr "Frequency_Loop_Thread प्रारंभ करने में विफल\n"
 
-#: src/xnec2c.c:2605
+#: src/xnec2c.c:2780
 msgid "Frequency Sweep"
 msgstr "फ़्रीक्वेंसी स्वीप"
 
-#: src/xnec2c.c:2606
+#: src/xnec2c.c:2781
 msgid "Recalculate the frequency sweep?"
 msgstr "क्या फ़्रीक्वेंसी स्वीप की पुनर्गणना करें?"
 
-#: src/xnec2c.c:2607
+#: src/xnec2c.c:2782
 #, c-format
 msgid ""
 "The sweep is calculated in full.  Running it again discards every calculated "

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xnec2c 4.4.18\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 10:57-0800\n"
+"POT-Creation-Date: 2026-12-22 19:40-0800\n"
 "PO-Revision-Date: 2025-12-28 20:37-0800\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -63,16 +63,16 @@ msgstr "Stânga"
 msgid "Animated"
 msgstr "Animat"
 
-#: resources/animate.glade:114 resources/xnec2c.glade:11114
+#: resources/animate.glade:114 resources/xnec2c.glade:11119
 msgid "_Reference Phase"
 msgstr "Faza de _referință"
 
-#: resources/animate.glade:125 resources/xnec2c.glade:11125
+#: resources/animate.glade:125 resources/xnec2c.glade:11130
 msgid "_LIC Texture"
 msgstr "Textură _LIC"
 
-#: resources/animate.glade:136 resources/xnec2c.glade:11136
-#: resources/xnec2c.glade:12395
+#: resources/animate.glade:136 resources/xnec2c.glade:11141
+#: resources/xnec2c.glade:12400
 msgid "_Wireframe"
 msgstr "_Cadru de sârmă"
 
@@ -82,16 +82,15 @@ msgstr "_Cadru de sârmă"
 msgid "Static"
 msgstr ""
 
-#: resources/animate.glade:161 resources/xnec2c.glade:11161
+#: resources/animate.glade:161 resources/xnec2c.glade:11166
 msgid "Polarization _Axis"
 msgstr "Axă de _polarizare"
 
-#: resources/animate.glade:172 resources/xnec2c.glade:11172
+#: resources/animate.glade:172 resources/xnec2c.glade:11177
 msgid "Peak _Magnitude"
 msgstr "_Magnitudine de vârf"
 
-#: resources/animate.glade:185 src/rdpattern_ui.c:404 src/rdpattern_ui.c:412
-#: src/rdpattern_ui.c:419
+#: resources/animate.glade:185
 msgid "Near Field Animation"
 msgstr "Animație câmp apropiat"
 
@@ -152,7 +151,7 @@ msgstr ""
 "Afișează geometria structurii simple, fără colorare în funcție de vreo "
 "mărime."
 
-#: resources/animate.glade:498 resources/xnec2c.glade:11279
+#: resources/animate.glade:498 resources/xnec2c.glade:11284
 msgid "Currents"
 msgstr "Curenți"
 
@@ -160,7 +159,7 @@ msgstr "Curenți"
 msgid "Animate current magnitude and direction along the wires."
 msgstr "Animează magnitudinea și direcția curentului de-a lungul firelor."
 
-#: resources/animate.glade:515 resources/xnec2c.glade:11294
+#: resources/animate.glade:515 resources/xnec2c.glade:11299
 msgid "Charges"
 msgstr "Sarcini"
 
@@ -554,8 +553,8 @@ msgstr ""
 "sunt limitate la culoarea de bază."
 
 # xnec2c-exempt: notation
-#: resources/settings/color_settings.glade:285 resources/xnec2c.glade:11819
-#: resources/xnec2c.glade:13176
+#: resources/settings/color_settings.glade:285 resources/xnec2c.glade:11824
+#: resources/xnec2c.glade:13181
 msgid "dB"
 msgstr ""
 
@@ -857,7 +856,7 @@ msgid "Radiation Pattern"
 msgstr "Diagramă de radiație"
 
 #: resources/settings/opengl_settings.glade:289
-#: resources/settings/opengl_settings.glade:363 resources/xnec2c.glade:7379
+#: resources/settings/opengl_settings.glade:363 resources/xnec2c.glade:7381
 msgid "Surface"
 msgstr "Suprafață"
 
@@ -936,8 +935,8 @@ msgstr "_Închide"
 msgid "Symbol Overrides"
 msgstr "Suprascrieri simboluri"
 
-#: resources/sy_overrides.glade:82 src/opt_ui_session.c:137
-#: src/opt_ui_session.c:170 src/opt_ui_session.c:200 src/opt_ui_session.c:301
+#: resources/sy_overrides.glade:82 src/opt_ui_session.c:299
+#: src/opt_ui_session.c:402
 msgid "Optimization"
 msgstr "Optimizare"
 
@@ -1035,11 +1034,11 @@ msgid "Automatically apply changes and reload model after 300ms delay"
 msgstr ""
 "Aplică automat modificările și reîncarcă modelul după o întârziere de 300ms"
 
-#: resources/sy_overrides.glade:714 src/geom_edit.c:3496
+#: resources/sy_overrides.glade:714 src/geom_edit.c:3457
 msgid "_Apply"
 msgstr "_Aplică"
 
-#: resources/sy_overrides.glade:729 src/geom_edit.c:3495
+#: resources/sy_overrides.glade:729 src/geom_edit.c:3456
 msgid "_Cancel"
 msgstr "_Anulare"
 
@@ -1093,21 +1092,21 @@ msgid "Arc Element (GA card)"
 msgstr "Element de arc (card GA)"
 
 #: resources/xnec2c.glade:134 resources/xnec2c.glade:1131
-#: resources/xnec2c.glade:3558 resources/xnec2c.glade:14893 src/cmnd_edit.c:579
+#: resources/xnec2c.glade:3558 resources/xnec2c.glade:14898 src/cmnd_edit.c:624
 msgid "Tag Number"
 msgstr "Număr tag"
 
-#: resources/xnec2c.glade:147 resources/xnec2c.glade:14988
+#: resources/xnec2c.glade:147 resources/xnec2c.glade:14993
 msgid "No. Segments"
 msgstr "Nr. segmente"
 
 #: resources/xnec2c.glade:160 resources/xnec2c.glade:3584
-#: resources/xnec2c.glade:15084
+#: resources/xnec2c.glade:15089
 msgid "Segs % lambda"
 msgstr "Segmente % lambda"
 
 #: resources/xnec2c.glade:173 resources/xnec2c.glade:3597
-#: resources/xnec2c.glade:15180
+#: resources/xnec2c.glade:15185
 msgid "Wire Diameter"
 msgstr "Diametru fir"
 
@@ -1124,7 +1123,7 @@ msgid "End 2 Angle"
 msgstr "Unghi capăt 2"
 
 #: resources/xnec2c.glade:300 resources/xnec2c.glade:3794
-#: resources/xnec2c.glade:15245 src/cmnd_edit.c:2393
+#: resources/xnec2c.glade:15250 src/cmnd_edit.c:2435
 msgid "Conductivity S/m"
 msgstr "Conductivitate S/m"
 
@@ -1138,11 +1137,11 @@ msgstr "Date arc de fir"
 #: resources/xnec2c.glade:2642 resources/xnec2c.glade:3328
 #: resources/xnec2c.glade:4128 resources/xnec2c.glade:4327
 #: resources/xnec2c.glade:4488 resources/xnec2c.glade:5020
-#: resources/xnec2c.glade:5656 resources/xnec2c.glade:7133
-#: resources/xnec2c.glade:8040 resources/xnec2c.glade:9046
-#: resources/xnec2c.glade:9326 resources/xnec2c.glade:13586
-#: resources/xnec2c.glade:14099 resources/xnec2c.glade:14698
-#: resources/xnec2c.glade:15534 resources/xnec2c.glade:15734
+#: resources/xnec2c.glade:5656 resources/xnec2c.glade:7135
+#: resources/xnec2c.glade:8042 resources/xnec2c.glade:9048
+#: resources/xnec2c.glade:9328 resources/xnec2c.glade:13591
+#: resources/xnec2c.glade:14104 resources/xnec2c.glade:14703
+#: resources/xnec2c.glade:15539 resources/xnec2c.glade:15739
 msgid "Delete Card"
 msgstr "Șterge card"
 
@@ -1150,7 +1149,7 @@ msgstr "Șterge card"
 msgid "Cylindrical Structure (GR card)"
 msgstr "Structură cilindrică (card GR)"
 
-#: resources/xnec2c.glade:568 resources/xnec2c.glade:9226
+#: resources/xnec2c.glade:568 resources/xnec2c.glade:9228
 msgid "Tag Number Increment"
 msgstr "Increment număr tag"
 
@@ -1214,7 +1213,7 @@ msgstr "Impedanța segmentului sursă"
 msgid "Print Control"
 msgstr "Control imprimare"
 
-#: resources/xnec2c.glade:1144 src/cmnd_edit.c:580
+#: resources/xnec2c.glade:1144 src/cmnd_edit.c:625
 msgid "Segment Number"
 msgstr "Număr segment"
 
@@ -1444,8 +1443,8 @@ msgid "5.00"
 msgstr ""
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:3672 resources/xnec2c.glade:11852
-#: resources/xnec2c.glade:13052
+#: resources/xnec2c.glade:3672 resources/xnec2c.glade:11857
+#: resources/xnec2c.glade:13057
 msgid "1"
 msgstr ""
 
@@ -1503,7 +1502,7 @@ msgstr "Rază în Y (B2)"
 msgid "GH Card"
 msgstr "Card GH"
 
-#: resources/xnec2c.glade:4201 resources/xnec2c.glade:15608
+#: resources/xnec2c.glade:4201 resources/xnec2c.glade:15613
 msgid "Interaction Approx Range (KH Card)"
 msgstr "Interval aprox. interacțiune (card KH)"
 
@@ -1622,8 +1621,8 @@ msgid "NX"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:5336 resources/xnec2c.glade:11309
-#: resources/xnec2c.glade:12587
+#: resources/xnec2c.glade:5336 resources/xnec2c.glade:11314
+#: resources/xnec2c.glade:12592
 msgid "X"
 msgstr ""
 
@@ -1638,8 +1637,8 @@ msgid "NY"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:5431 resources/xnec2c.glade:11324
-#: resources/xnec2c.glade:12602
+#: resources/xnec2c.glade:5431 resources/xnec2c.glade:11329
+#: resources/xnec2c.glade:12607
 msgid "Y"
 msgstr ""
 
@@ -1654,8 +1653,8 @@ msgid "NZ"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:5526 resources/xnec2c.glade:11339
-#: resources/xnec2c.glade:12617
+#: resources/xnec2c.glade:5526 resources/xnec2c.glade:11344
+#: resources/xnec2c.glade:12622
 msgid "Z"
 msgstr ""
 
@@ -1690,7 +1689,7 @@ msgstr ""
 msgid "File Save"
 msgstr "Salvare fișier"
 
-#: resources/xnec2c.glade:5968 src/nec2_model.c:297
+#: resources/xnec2c.glade:5968 src/nec2_model.c:321
 msgid "Comments"
 msgstr "Comentarii"
 
@@ -1728,7 +1727,7 @@ msgstr "Reflectare"
 msgid "Scale"
 msgstr "Scalare"
 
-#: resources/xnec2c.glade:6107 resources/xnec2c.glade:6392
+#: resources/xnec2c.glade:6107 resources/xnec2c.glade:6393
 msgid "Add Var (SY)"
 msgstr "Adaugă Var (SY)"
 
@@ -1736,76 +1735,76 @@ msgstr "Adaugă Var (SY)"
 msgid "Edit Geometry Data"
 msgstr "Editare date geometrie"
 
-#: resources/xnec2c.glade:6182
+#: resources/xnec2c.glade:6183
 msgid "Geometry"
 msgstr "Geometrie"
 
-#: resources/xnec2c.glade:6209
+#: resources/xnec2c.glade:6210
 msgid "Excitation"
 msgstr "Excitație"
 
-#: resources/xnec2c.glade:6223
+#: resources/xnec2c.glade:6224
 msgid "Radiation"
 msgstr "Radiație"
 
-#: resources/xnec2c.glade:6237
+#: resources/xnec2c.glade:6238
 msgid "Frequency"
 msgstr "Frecvență"
 
-#: resources/xnec2c.glade:6251
+#: resources/xnec2c.glade:6252
 msgid "Near Fields"
 msgstr "Câmpuri apropiate"
 
-#: resources/xnec2c.glade:6265
+#: resources/xnec2c.glade:6266
 msgid "Ground (GN)"
 msgstr "Masă (GN)"
 
-#: resources/xnec2c.glade:6279
+#: resources/xnec2c.glade:6280
 msgid "Ground (GD)"
 msgstr "Masă (GD)"
 
-#: resources/xnec2c.glade:6293
+#: resources/xnec2c.glade:6294
 msgid "Loading"
 msgstr "Încărcare"
 
-#: resources/xnec2c.glade:6307
+#: resources/xnec2c.glade:6308
 msgid "Kernel"
 msgstr "Nucleu"
 
-#: resources/xnec2c.glade:6321
+#: resources/xnec2c.glade:6322
 msgid "Network"
 msgstr "Rețea"
 
-#: resources/xnec2c.glade:6335
+#: resources/xnec2c.glade:6336
 msgid "Interaction"
 msgstr "Interacțiune"
 
-#: resources/xnec2c.glade:6349
+#: resources/xnec2c.glade:6350
 msgid "Transm. Line"
 msgstr "Linie transm."
 
-#: resources/xnec2c.glade:6364
+#: resources/xnec2c.glade:6365
 msgid "Execute"
 msgstr "Execută"
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:6378
+#: resources/xnec2c.glade:6379
 msgid "Z₀"
 msgstr ""
 
-#: resources/xnec2c.glade:6412
+#: resources/xnec2c.glade:6413
 msgid "Edit Control Commands"
 msgstr "Editare comenzi de control"
 
-#: resources/xnec2c.glade:6467
+#: resources/xnec2c.glade:6469
 msgid "Commands"
 msgstr "Comenzi"
 
-#: resources/xnec2c.glade:6514
+#: resources/xnec2c.glade:6516
 msgid "Unsaved Data"
 msgstr "Date nesalvate"
 
-#: resources/xnec2c.glade:6590
+#: resources/xnec2c.glade:6592
 msgid ""
 "Unsaved data in NEC2 Editor.\n"
 "Save NEC2 Editor data first?\n"
@@ -1813,385 +1812,385 @@ msgstr ""
 "Date nesalvate în Editorul NEC2.\n"
 "Salvați mai întâi datele din Editorul NEC2?\n"
 
-#: resources/xnec2c.glade:6689
+#: resources/xnec2c.glade:6691
 msgid "Network Command (NT Card)"
 msgstr "Comandă rețea (card NT)"
 
-#: resources/xnec2c.glade:6718
+#: resources/xnec2c.glade:6720
 msgid "Tag Number, Port 1  "
 msgstr "Număr tag, port 1  "
 
-#: resources/xnec2c.glade:6749
+#: resources/xnec2c.glade:6751
 msgid "Tag Number, Port 2  "
 msgstr "Număr tag, port 2  "
 
-#: resources/xnec2c.glade:6780
+#: resources/xnec2c.glade:6782
 msgid "Segment Num, Port 1"
 msgstr "Num. segment, port 1"
 
-#: resources/xnec2c.glade:6811
+#: resources/xnec2c.glade:6813
 msgid "Segment Num, Port 2"
 msgstr "Num. segment, port 2"
 
-#: resources/xnec2c.glade:6846 resources/xnec2c.glade:14394
+#: resources/xnec2c.glade:6848 resources/xnec2c.glade:14399
 msgid "Segment Identity"
 msgstr "Identitate segment"
 
-#: resources/xnec2c.glade:6876
+#: resources/xnec2c.glade:6878
 msgid "Element 1,1 Real Part"
 msgstr "Element 1,1 parte reală"
 
-#: resources/xnec2c.glade:6908
+#: resources/xnec2c.glade:6910
 msgid "Element 1,2 Real Part"
 msgstr "Element 1,2 parte reală"
 
-#: resources/xnec2c.glade:6940
+#: resources/xnec2c.glade:6942
 msgid "Element 2,2 Real Part"
 msgstr "Element 2,2 parte reală"
 
-#: resources/xnec2c.glade:6972
+#: resources/xnec2c.glade:6974
 msgid "Element 1,1 Imag Part"
 msgstr "Element 1,1 parte imaginară"
 
-#: resources/xnec2c.glade:7004
+#: resources/xnec2c.glade:7006
 msgid "Element 1,2 Imag Part"
 msgstr "Element 1,2 parte imaginară"
 
-#: resources/xnec2c.glade:7036
+#: resources/xnec2c.glade:7038
 msgid "Element 2,2 Imag Part"
 msgstr "Element 2,2 parte imaginară"
 
-#: resources/xnec2c.glade:7072
+#: resources/xnec2c.glade:7074
 msgid "Admittance Matrix Elements"
 msgstr "Elemente matrice de admitanță"
 
-#: resources/xnec2c.glade:7287
+#: resources/xnec2c.glade:7289
 msgid "Patch Element (SP & SC Cards)"
 msgstr "Element patch (carduri SP și SC)"
 
-#: resources/xnec2c.glade:7311
+#: resources/xnec2c.glade:7313
 msgid "Arbitrary"
 msgstr "Arbitrar"
 
-#: resources/xnec2c.glade:7328
+#: resources/xnec2c.glade:7330
 msgid "Rectangle"
 msgstr "Dreptunghi"
 
-#: resources/xnec2c.glade:7345
+#: resources/xnec2c.glade:7347
 msgid "Triangle"
 msgstr "Triunghi"
 
-#: resources/xnec2c.glade:7362
+#: resources/xnec2c.glade:7364
 msgid "Quadrilateral"
 msgstr "Patrulater"
 
-#: resources/xnec2c.glade:7402
+#: resources/xnec2c.glade:7404
 msgid "Patch Type"
 msgstr "Tip patch"
 
-#: resources/xnec2c.glade:7432
+#: resources/xnec2c.glade:7434
 msgid "Corners 1-2 sub-division (NX)"
 msgstr "Subdiviziune colțuri 1-2 (NX)"
 
-#: resources/xnec2c.glade:7463
+#: resources/xnec2c.glade:7465
 msgid "Corners 2-3 sub-division (NY)"
 msgstr "Subdiviziune colțuri 2-3 (NY)"
 
-#: resources/xnec2c.glade:7498
+#: resources/xnec2c.glade:7500
 msgid "Surface Sub-division"
 msgstr "Subdiviziune suprafață"
 
-#: resources/xnec2c.glade:7528 src/geom_edit.c:1662
+#: resources/xnec2c.glade:7530 src/geom_edit.c:1652
 msgid "Center - X"
 msgstr "Centru - X"
 
-#: resources/xnec2c.glade:7560 src/geom_edit.c:1668
+#: resources/xnec2c.glade:7562 src/geom_edit.c:1658
 msgid "Normal - Elev."
 msgstr "Normală - Elev."
 
-#: resources/xnec2c.glade:7592 src/geom_edit.c:1664
+#: resources/xnec2c.glade:7594 src/geom_edit.c:1654
 msgid "Center - Y"
 msgstr "Centru - Y"
 
-#: resources/xnec2c.glade:7624 src/geom_edit.c:1670
+#: resources/xnec2c.glade:7626 src/geom_edit.c:1660
 msgid "Normal - Azim."
 msgstr "Normală - Azim."
 
-#: resources/xnec2c.glade:7656 src/geom_edit.c:1666
+#: resources/xnec2c.glade:7658 src/geom_edit.c:1656
 msgid "Center - Z"
 msgstr "Centru - Z"
 
-#: resources/xnec2c.glade:7688 src/geom_edit.c:1672
+#: resources/xnec2c.glade:7690 src/geom_edit.c:1662
 msgid "Patch Area"
 msgstr "Aria patch-ului"
 
-#: resources/xnec2c.glade:7724
+#: resources/xnec2c.glade:7726
 msgid "SP/SM Cards"
 msgstr "Carduri SP/SM"
 
-#: resources/xnec2c.glade:7760
+#: resources/xnec2c.glade:7762
 msgid "Corner 3 - X"
 msgstr "Colț 3 - X"
 
-#: resources/xnec2c.glade:7792
+#: resources/xnec2c.glade:7794
 msgid "Corner 3 - Y"
 msgstr "Colț 3 - Y"
 
-#: resources/xnec2c.glade:7824
+#: resources/xnec2c.glade:7826
 msgid "Corner 3 - Z"
 msgstr "Colț 3 - Z"
 
-#: resources/xnec2c.glade:7872
+#: resources/xnec2c.glade:7874
 msgid "Corner 4 - X"
 msgstr "Colț 4 - X"
 
-#: resources/xnec2c.glade:7904
+#: resources/xnec2c.glade:7906
 msgid "Corner 4 - Y"
 msgstr "Colț 4 - Y"
 
-#: resources/xnec2c.glade:7936
+#: resources/xnec2c.glade:7938
 msgid "Corner 4 - Z"
 msgstr "Colț 4 - Z"
 
-#: resources/xnec2c.glade:7979
+#: resources/xnec2c.glade:7981
 msgid "SC Card"
 msgstr "Card SC"
 
-#: resources/xnec2c.glade:8195
+#: resources/xnec2c.glade:8197
 msgid "Quit xnec2c?"
 msgstr "Ieșiți din xnec2c?"
 
-#: resources/xnec2c.glade:8274
+#: resources/xnec2c.glade:8276
 msgid "Radiation Pattern (RP Card)"
 msgstr "Diagramă de radiație (card RP)"
 
-#: resources/xnec2c.glade:8301
+#: resources/xnec2c.glade:8303
 msgid "Normal (Space) Wave"
 msgstr "Undă normală (spațiu)"
 
-#: resources/xnec2c.glade:8317
+#: resources/xnec2c.glade:8319
 msgid "Space + Ground Wave"
 msgstr "Undă spațiu + sol"
 
-#: resources/xnec2c.glade:8333
+#: resources/xnec2c.glade:8335
 msgid "Linear Cliff"
 msgstr "Abrupt liniar"
 
-#: resources/xnec2c.glade:8349
+#: resources/xnec2c.glade:8351
 msgid "Radial wire screen"
 msgstr "Ecran de fire radiale"
 
-#: resources/xnec2c.glade:8365
+#: resources/xnec2c.glade:8367
 msgid "Circular Cliff + Radials"
 msgstr "Abrupt circular + radiale"
 
-#: resources/xnec2c.glade:8381
+#: resources/xnec2c.glade:8383
 msgid "Circular Cliff"
 msgstr "Abrupt circular"
 
-#: resources/xnec2c.glade:8397
+#: resources/xnec2c.glade:8399
 msgid "Linear Cliff + Radials"
 msgstr "Abrupt liniar + radiale"
 
-#: resources/xnec2c.glade:8415
+#: resources/xnec2c.glade:8417
 msgid "<b>See GN/GD Card Documentation</b>"
 msgstr "<b>Consultați documentația cardurilor GN/GD</b>"
 
-#: resources/xnec2c.glade:8433
+#: resources/xnec2c.glade:8435
 msgid "Wave Type and Ground (I1)"
 msgstr "Tip undă și masă (I1)"
 
-#: resources/xnec2c.glade:8461
+#: resources/xnec2c.glade:8463
 msgid "Major & Minor Axis & Total Gain"
 msgstr "Axa majoră și minoră și câștig total"
 
-#: resources/xnec2c.glade:8477
+#: resources/xnec2c.glade:8479
 msgid "Vertical, Horizontal & Total Gain"
 msgstr "Câștig vertical, orizontal și total"
 
-#: resources/xnec2c.glade:8493
+#: resources/xnec2c.glade:8495
 msgid "Major Axis Gain Normalized"
 msgstr "Câștig axă majoră normalizat"
 
-#: resources/xnec2c.glade:8509
+#: resources/xnec2c.glade:8511
 msgid "Vertical Axis Gain Normalized"
 msgstr "Câștig axă verticală normalizat"
 
-#: resources/xnec2c.glade:8525
+#: resources/xnec2c.glade:8527
 msgid "Total Gain Normalized"
 msgstr "Câștig total normalizat"
 
-#: resources/xnec2c.glade:8541
+#: resources/xnec2c.glade:8543
 msgid "Print/Normalize Directive Gain"
 msgstr "Afișare/normalizare câștig directiv"
 
-#: resources/xnec2c.glade:8557
+#: resources/xnec2c.glade:8559
 msgid "No Normalized Gain"
 msgstr "Fără câștig normalizat"
 
-#: resources/xnec2c.glade:8573
+#: resources/xnec2c.glade:8575
 msgid "Minor Axis Gain Normalized"
 msgstr "Câștig axă minoră normalizat"
 
-#: resources/xnec2c.glade:8589
+#: resources/xnec2c.glade:8591
 msgid "Horizontal Axis Gain Normalized"
 msgstr "Câștig axă orizontală normalizat"
 
-#: resources/xnec2c.glade:8605
+#: resources/xnec2c.glade:8607
 msgid "Print/Normalize Power Gain"
 msgstr "Tipărire/normalizare câștig de putere"
 
-#: resources/xnec2c.glade:8621
+#: resources/xnec2c.glade:8623
 msgid "No Gain Averaging"
 msgstr "Fără medierea câștigului"
 
-#: resources/xnec2c.glade:8637
+#: resources/xnec2c.glade:8639
 msgid "Points in Average Not Printed"
 msgstr "Punctele din medie netipărite"
 
-#: resources/xnec2c.glade:8653
+#: resources/xnec2c.glade:8655
 msgid "Average Gain Computed"
 msgstr "Câștig mediu calculat"
 
-#: resources/xnec2c.glade:8671
+#: resources/xnec2c.glade:8673
 msgid "<b>See RP Card Documentation</b>"
 msgstr "<b>Consultați documentația cardului RP</b>"
 
-#: resources/xnec2c.glade:8689
+#: resources/xnec2c.glade:8691
 msgid "Data Output Control (XNDA)"
 msgstr "Controlul ieșirii datelor (XNDA)"
 
-#: resources/xnec2c.glade:8719
+#: resources/xnec2c.glade:8721
 msgid "Points in Theta"
 msgstr "Puncte în Theta"
 
-#: resources/xnec2c.glade:8733 src/cmnd_edit.c:2120
+#: resources/xnec2c.glade:8735 src/cmnd_edit.c:2162
 msgid "Initial Theta (deg)"
 msgstr "Theta inițial (deg)"
 
-#: resources/xnec2c.glade:8746 src/cmnd_edit.c:2121 src/cmnd_edit.c:3127
+#: resources/xnec2c.glade:8748 src/cmnd_edit.c:2163 src/cmnd_edit.c:3157
 msgid "Increment in Theta"
 msgstr "Increment în Theta"
 
-#: resources/xnec2c.glade:8815 src/cmnd_edit.c:2119
+#: resources/xnec2c.glade:8817 src/cmnd_edit.c:2161
 msgid "Points in Phi"
 msgstr "Puncte în Phi"
 
-#: resources/xnec2c.glade:8828
+#: resources/xnec2c.glade:8830
 msgid "Initial Phi (deg)"
 msgstr "Phi inițial (deg)"
 
-#: resources/xnec2c.glade:8841 src/cmnd_edit.c:3126
+#: resources/xnec2c.glade:8843 src/cmnd_edit.c:3156
 msgid "Increment in Phi"
 msgstr "Increment în Phi"
 
-#: resources/xnec2c.glade:8910
+#: resources/xnec2c.glade:8912
 msgid "Field Point Distance"
 msgstr "Distanța punctului de câmp"
 
-#: resources/xnec2c.glade:8942
+#: resources/xnec2c.glade:8944
 msgid "Gain Normalization"
 msgstr "Normalizare câștig"
 
-#: resources/xnec2c.glade:8984
+#: resources/xnec2c.glade:8986
 msgid "Radiation Pattern Parameters"
 msgstr "Parametrii diagramei de radiație"
 
-#: resources/xnec2c.glade:9151
+#: resources/xnec2c.glade:9153
 msgid "Reflect Structure (GX card)"
 msgstr "Reflectare structură (card GX)"
 
-#: resources/xnec2c.glade:9179
+#: resources/xnec2c.glade:9181
 msgid "Reflect in YZ plane"
 msgstr "Reflectare în planul YZ"
 
-#: resources/xnec2c.glade:9194
+#: resources/xnec2c.glade:9196
 msgid "Reflect in XY plane"
 msgstr "Reflectare în planul XY"
 
-#: resources/xnec2c.glade:9209
+#: resources/xnec2c.glade:9211
 msgid "Reflect in XZ plane"
 msgstr "Reflectare în planul XZ"
 
-#: resources/xnec2c.glade:9265
+#: resources/xnec2c.glade:9267
 msgid "Reflect Options"
 msgstr "Opțiuni de reflectare"
 
-#: resources/xnec2c.glade:9401
+#: resources/xnec2c.glade:9403
 msgid "Xnec2c: Frequency Data Plots"
 msgstr "Xnec2c: Grafice date frecvență"
 
-#: resources/xnec2c.glade:9427 resources/xnec2c.glade:10455
-#: resources/xnec2c.glade:12076
+#: resources/xnec2c.glade:9429 resources/xnec2c.glade:10458
+#: resources/xnec2c.glade:12081
 msgid "_File"
 msgstr "_Fișier"
 
-#: resources/xnec2c.glade:9489 resources/xnec2c.glade:10517
-#: resources/xnec2c.glade:12138
+#: resources/xnec2c.glade:9492 resources/xnec2c.glade:10521
+#: resources/xnec2c.glade:12143
 msgid "Save as _gnuplot"
 msgstr "Salvare ca _gnuplot"
 
-#: resources/xnec2c.glade:9500 resources/xnec2c.glade:12148
+#: resources/xnec2c.glade:9503 resources/xnec2c.glade:12153
 msgid "Save as _CSV"
 msgstr "Salvare ca _CSV"
 
-#: resources/xnec2c.glade:9512
+#: resources/xnec2c.glade:9515
 msgid "Save as _Touchstone (.SnP)"
 msgstr "Salvare ca _Touchstone (.SnP)"
 
-#: resources/xnec2c.glade:9519
+#: resources/xnec2c.glade:9522
 msgid "Save as S_1P: Reflection Only"
 msgstr "Salvare ca S_1P: doar reflexie"
 
-#: resources/xnec2c.glade:9529
+#: resources/xnec2c.glade:9532
 msgid "Save as S2P: _Max Gain (S21)"
 msgstr "Salvare ca S2P: câștig _maxim (S21)"
 
-#: resources/xnec2c.glade:9539
+#: resources/xnec2c.glade:9542
 msgid "Save as S2P: _Viewer Gain (S21)"
 msgstr "Salvare ca S2P: câștig _observator (S21)"
 
-#: resources/xnec2c.glade:9576 resources/xnec2c.glade:10892
-#: resources/xnec2c.glade:12182
+#: resources/xnec2c.glade:9579 resources/xnec2c.glade:10897
+#: resources/xnec2c.glade:12187
 msgid "_View"
 msgstr "_Vizualizare"
 
-#: resources/xnec2c.glade:9585 resources/xnec2c.glade:10920
-#: resources/xnec2c.glade:12190
+#: resources/xnec2c.glade:9588 resources/xnec2c.glade:10925
+#: resources/xnec2c.glade:12195
 msgid "_Polarization"
 msgstr "_Polarizare"
 
 # xnec2c-exempt: loanword
-#: resources/xnec2c.glade:9599 resources/xnec2c.glade:10934
-#: resources/xnec2c.glade:12204
+#: resources/xnec2c.glade:9602 resources/xnec2c.glade:10939
+#: resources/xnec2c.glade:12209
 msgid "_Total"
 msgstr ""
 
-#: resources/xnec2c.glade:9610 resources/xnec2c.glade:10945
-#: resources/xnec2c.glade:12215
+#: resources/xnec2c.glade:9613 resources/xnec2c.glade:10950
+#: resources/xnec2c.glade:12220
 msgid "_Horizontal"
 msgstr "_Orizontală"
 
-#: resources/xnec2c.glade:9621 resources/xnec2c.glade:10956
-#: resources/xnec2c.glade:12226
+#: resources/xnec2c.glade:9624 resources/xnec2c.glade:10961
+#: resources/xnec2c.glade:12231
 msgid "_Vertical"
 msgstr "_Verticală"
 
-#: resources/xnec2c.glade:9632 resources/xnec2c.glade:10967
-#: resources/xnec2c.glade:12237
+#: resources/xnec2c.glade:9635 resources/xnec2c.glade:10972
+#: resources/xnec2c.glade:12242
 msgid "_Right Hand"
 msgstr "Mână _dreaptă"
 
-#: resources/xnec2c.glade:9643 resources/xnec2c.glade:10978
-#: resources/xnec2c.glade:12248
+#: resources/xnec2c.glade:9646 resources/xnec2c.glade:10983
+#: resources/xnec2c.glade:12253
 msgid "_Left Hand"
 msgstr "Mână _stângă"
 
-#: resources/xnec2c.glade:9658
+#: resources/xnec2c.glade:9661
 msgid "Max Gain _Second Trace"
 msgstr "Câștig maxim, a _doua curbă"
 
-#: resources/xnec2c.glade:9667
+#: resources/xnec2c.glade:9670
 msgid ""
 "Plot the front-to-back ratio beside Max Gain: peak gain over the gain in the "
 "opposite direction."
@@ -2199,11 +2198,11 @@ msgstr ""
 "Trasează raportul față-spate alături de câștigul maxim: câștigul de vârf "
 "raportat la câștigul din direcția opusă."
 
-#: resources/xnec2c.glade:9668
+#: resources/xnec2c.glade:9671
 msgid "F/_B Ratio"
 msgstr "Raport F/_B"
 
-#: resources/xnec2c.glade:9678
+#: resources/xnec2c.glade:9681
 msgid ""
 "Plot the front-to-rear ratio beside Max Gain: peak gain over the strongest "
 "gain at the same elevation more than 90° away in azimuth."
@@ -2212,83 +2211,83 @@ msgstr ""
 "raportat la cel mai puternic câștig la aceeași elevație, la mai mult de 90° "
 "distanță în azimut."
 
-#: resources/xnec2c.glade:9679
+#: resources/xnec2c.glade:9682
 msgid "F/_R Ratio"
 msgstr "Raport F/_R"
 
-#: resources/xnec2c.glade:9690
+#: resources/xnec2c.glade:9693
 msgid "_Net Gain"
 msgstr "Câștig _net"
 
-#: resources/xnec2c.glade:9705
+#: resources/xnec2c.glade:9708
 msgid "Show _Min/Max Values"
 msgstr "Afișare valori _Min/Max"
 
-#: resources/xnec2c.glade:9714
+#: resources/xnec2c.glade:9717
 msgid "Show _S11 (dB) Values"
 msgstr "Afișare valori _S11 (dB)"
 
-#: resources/xnec2c.glade:9723
+#: resources/xnec2c.glade:9726
 msgid "Clamp _VSWR Graph to 10"
 msgstr "Limitare grafic _VSWR la 10"
 
-#: resources/xnec2c.glade:9732
+#: resources/xnec2c.glade:9735
 msgid "Show Ta instead of TA"
 msgstr "Afișare Ta în loc de TA"
 
-#: resources/xnec2c.glade:9741
+#: resources/xnec2c.glade:9744
 msgid "Round _X Axis Frequency Values"
 msgstr "Rotunjire valori frecvență a_xa X"
 
-#: resources/xnec2c.glade:9750
+#: resources/xnec2c.glade:9753
 msgid "S_wap Left/Right Click Frequency Selection"
 msgstr "S_chimbă selecția frecvenței clic stânga/dreapta"
 
-#: resources/xnec2c.glade:9774 resources/xnec2c.glade:9976
+#: resources/xnec2c.glade:9777 resources/xnec2c.glade:9979
 #: src/measurements.c:490
 msgid "Max Gain"
 msgstr "Câștig maxim"
 
-#: resources/xnec2c.glade:9789
+#: resources/xnec2c.glade:9792
 msgid "Direction"
 msgstr "Direcție"
 
-#: resources/xnec2c.glade:9804
+#: resources/xnec2c.glade:9807
 msgid "Viewer"
 msgstr "Observator"
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:9819 resources/xnec2c.glade:10081
+#: resources/xnec2c.glade:9822 resources/xnec2c.glade:10084
 #: src/freqplots/freqplots_core.c:65 src/freqplots/graphs/vswr_graph.c:55
 msgid "VSWR"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:9834
+#: resources/xnec2c.glade:9837
 msgid "Zr/Zi"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:9849
+#: resources/xnec2c.glade:9852
 msgid "Zm/Zph"
 msgstr ""
 
 # xnec2c-exempt: name
-#: resources/xnec2c.glade:9864
+#: resources/xnec2c.glade:9867
 msgid "Smith"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:9879
+#: resources/xnec2c.glade:9882
 msgid "G/Ta"
 msgstr ""
 
 # xnec2c-exempt: name
-#: resources/xnec2c.glade:9893
+#: resources/xnec2c.glade:9896
 msgid "AGT"
 msgstr ""
 
-#: resources/xnec2c.glade:9897
+#: resources/xnec2c.glade:9900
 msgid ""
 "Plots the average power gain over the directions the radiation pattern "
 "samples, at each frequency.\n"
@@ -2318,11 +2317,11 @@ msgstr ""
 "Secțiunea \"Validating a Model\" din manual explică rularea și citirea "
 "testului."
 
-#: resources/xnec2c.glade:9912
+#: resources/xnec2c.glade:9915
 msgid "Cond"
 msgstr "Cond."
 
-#: resources/xnec2c.glade:9916
+#: resources/xnec2c.glade:9919
 msgid ""
 "Plots the precision lost solving the antenna at each frequency, in decimal "
 "digits.\n"
@@ -2352,190 +2351,190 @@ msgstr ""
 "curba AGT."
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:9960 resources/xnec2c.glade:9995
-#: resources/xnec2c.glade:10030 resources/xnec2c.glade:10065
-#: resources/xnec2c.glade:10287 resources/xnec2c.glade:10322
-#: resources/xnec2c.glade:10357 resources/xnec2c.glade:13311
+#: resources/xnec2c.glade:9963 resources/xnec2c.glade:9998
+#: resources/xnec2c.glade:10033 resources/xnec2c.glade:10068
+#: resources/xnec2c.glade:10290 resources/xnec2c.glade:10325
+#: resources/xnec2c.glade:10360 resources/xnec2c.glade:13316
 msgid " - - -"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:10011 src/freqplots/graphs/impedance_graph.c:76
+#: resources/xnec2c.glade:10014 src/freqplots/graphs/impedance_graph.c:76
 msgid "Z-imag"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:10046 src/freqplots/graphs/impedance_graph.c:74
+#: resources/xnec2c.glade:10049 src/freqplots/graphs/impedance_graph.c:74
 msgid "Z-real"
 msgstr ""
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:10101
+#: resources/xnec2c.glade:10104
 msgid " - - - - "
 msgstr ""
 
-#: resources/xnec2c.glade:10117
+#: resources/xnec2c.glade:10120
 msgid "Freq MHz"
 msgstr "Frecv MHz"
 
 # xnec2c-exempt: loanword
-#: resources/xnec2c.glade:10156 resources/xnec2c.glade:10169
+#: resources/xnec2c.glade:10159 resources/xnec2c.glade:10172
 msgid "Port"
 msgstr ""
 
-#: resources/xnec2c.glade:10181
+#: resources/xnec2c.glade:10184
 msgid "Tx Line Z<sub>0</sub>"
 msgstr "Z<sub>0</sub> linie Tx"
 
-#: resources/xnec2c.glade:10196 resources/xnec2c.glade:11867
-#: resources/xnec2c.glade:13083
+#: resources/xnec2c.glade:10199 resources/xnec2c.glade:11872
+#: resources/xnec2c.glade:13088
 msgid "Freq Loop"
 msgstr "Buclă frecvență"
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:10268 resources/xnec2c.glade:13189
+#: resources/xnec2c.glade:10271 resources/xnec2c.glade:13194
 msgid "T<sub>A</sub>(Elev.°)"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:10303
+#: resources/xnec2c.glade:10306
 msgid "T<sub>a</sub>"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:10338
+#: resources/xnec2c.glade:10341
 msgid "G/T<sub>a</sub>"
 msgstr ""
 
-#: resources/xnec2c.glade:10410
+#: resources/xnec2c.glade:10413
 msgid "Frequency Data Plots"
 msgstr "Grafice date frecvență"
 
-#: resources/xnec2c.glade:10528
+#: resources/xnec2c.glade:10532
 msgid "Save _Currents/Charges as CSV"
 msgstr "Salvare _Curenți/sarcini ca CSV"
 
-#: resources/xnec2c.glade:10547
+#: resources/xnec2c.glade:10551
 msgid "Optimization Settings"
 msgstr "Setări optimizare"
 
-#: resources/xnec2c.glade:10562
+#: resources/xnec2c.glade:10566
 msgid "Reload and write data on .NEC file changes"
 msgstr "Reîncarcă și scrie date la modificări fișier .NEC"
 
-#: resources/xnec2c.glade:10569
+#: resources/xnec2c.glade:10573
 msgid "_Write files selected below, now."
 msgstr "_Scrie fișierele selectate mai jos, acum."
 
-#: resources/xnec2c.glade:10584
+#: resources/xnec2c.glade:10588
 msgid "After calculation, write <file>.csv"
 msgstr "După calcul, scrie <file>.csv"
 
-#: resources/xnec2c.glade:10593
+#: resources/xnec2c.glade:10597
 msgid "After calculation, write <file>.s_1p"
 msgstr "După calcul, scrie <file>.s_1p"
 
-#: resources/xnec2c.glade:10602
+#: resources/xnec2c.glade:10606
 msgid "After calculation, write <file>-_maxgain.s2p"
 msgstr "După calcul, scrie <file>-_maxgain.s2p"
 
-#: resources/xnec2c.glade:10611
+#: resources/xnec2c.glade:10615
 msgid "After calculation, write <file>-_viewergain.s2p"
 msgstr "După calcul, scrie <file>-_viewergain.s2p"
 
-#: resources/xnec2c.glade:10620
+#: resources/xnec2c.glade:10624
 msgid "After calculation, write <file>-_radpattern.csv"
 msgstr "După calcul, scrie <file>-_radpattern.csv"
 
-#: resources/xnec2c.glade:10629
+#: resources/xnec2c.glade:10633
 msgid "After calculation, write <file>-_currents.csv"
 msgstr "După calcul, scrie <file>-_currents.csv"
 
-#: resources/xnec2c.glade:10638
+#: resources/xnec2c.glade:10642
 msgid "After calculation, write <file>-_structure.gplot"
 msgstr "După calcul, scrie <file>-_structure.gplot"
 
-#: resources/xnec2c.glade:10647
+#: resources/xnec2c.glade:10651
 msgid "After calculation, write <file>-_patch-currents.csv"
 msgstr "După calcul, scrie <file>-_patch-currents.csv"
 
-#: resources/xnec2c.glade:10662
+#: resources/xnec2c.glade:10666
 msgid "_Math Libraries"
 msgstr "Biblioteci _matematice"
 
-#: resources/xnec2c.glade:10671
+#: resources/xnec2c.glade:10675
 msgid "_Interactive"
 msgstr "_Interactiv"
 
-#: resources/xnec2c.glade:10691
+#: resources/xnec2c.glade:10695
 msgid "_Batch"
 msgstr "_Lot"
 
-#: resources/xnec2c.glade:10717
+#: resources/xnec2c.glade:10721
 msgid "Mathlib _Help"
 msgstr "_Ajutor Mathlib"
 
-#: resources/xnec2c.glade:10730
+#: resources/xnec2c.glade:10734
 msgid "Mathlib _Benchmarks"
 msgstr "_Benchmark-uri Mathlib"
 
-#: resources/xnec2c.glade:10741
+#: resources/xnec2c.glade:10746
 msgid "_Selected Mathlibs"
 msgstr "Mathlib-uri _selectate"
 
-#: resources/xnec2c.glade:10755
+#: resources/xnec2c.glade:10760
 msgid "Select All/None"
 msgstr "Selectare tot/nimic"
 
-#: resources/xnec2c.glade:10780
+#: resources/xnec2c.glade:10785
 msgid "_Parallel (-j N):\t\tO(N/J)"
 msgstr "_Paralel (-j N):\t\tO(N/J)"
 
-#: resources/xnec2c.glade:10789
+#: resources/xnec2c.glade:10794
 msgid "_Single Job (-j 1):\tO(N)"
 msgstr "Job _singular (-j 1):\tO(N)"
 
-#: resources/xnec2c.glade:10798
+#: resources/xnec2c.glade:10803
 msgid "_Iterate -j N/=2:\tO(N*log2(J))"
 msgstr "_Iterare -j N/=2:\tO(N*log2(J))"
 
-#: resources/xnec2c.glade:10807
+#: resources/xnec2c.glade:10812
 msgid "_Iterate -j N-=1:\tO(N*J)"
 msgstr "_Iterare -j N-=1:\tO(N*J)"
 
-#: resources/xnec2c.glade:10816
+#: resources/xnec2c.glade:10821
 msgid "_Threads (-j 1, --threads N/=2):\tO(N*log2(T))"
 msgstr "_Fire de execuție (-j 1, --threads N/=2):\\\tO(N*log2(T))"
 
-#: resources/xnec2c.glade:10831
+#: resources/xnec2c.glade:10836
 msgid "Benchmark _Help"
 msgstr "_Ajutor Benchmark"
 
-#: resources/xnec2c.glade:10850
+#: resources/xnec2c.glade:10855
 msgid "Begin Frequency Loop at Startup"
 msgstr "Începe bucla de frecvență la pornire"
 
-#: resources/xnec2c.glade:10861
+#: resources/xnec2c.glade:10866
 msgid "Confirm Quit"
 msgstr "Confirmare ieșire"
 
-#: resources/xnec2c.glade:10900
+#: resources/xnec2c.glade:10905
 msgid "_Radiation Pattern"
 msgstr "Diagramă de _radiație"
 
-#: resources/xnec2c.glade:10910
+#: resources/xnec2c.glade:10915
 msgid "_Frequency Plots"
 msgstr "Grafice _frecvență"
 
-#: resources/xnec2c.glade:10993
+#: resources/xnec2c.glade:10998
 msgid "_Visualization"
 msgstr "_Vizualizare"
 
-#: resources/xnec2c.glade:11009
+#: resources/xnec2c.glade:11014
 msgid "Color Scale"
 msgstr "Scală de culoare"
 
-#: resources/xnec2c.glade:11016
+#: resources/xnec2c.glade:11021
 msgid ""
 "Power transfer n^γ relative to this frequency step's peak.\n"
 "γ = 0.5 expands weak regions, γ = 1 is linear amplitude, γ = 2 shows the "
@@ -2551,11 +2550,11 @@ msgstr ""
 "q|² cu energia electrostatică înmagazinată.\n"
 "Ajustați γ în dialogul de animație."
 
-#: resources/xnec2c.glade:11017
+#: resources/xnec2c.glade:11022
 msgid "_Power"
 msgstr "_Putere"
 
-#: resources/xnec2c.glade:11028
+#: resources/xnec2c.glade:11033
 msgid ""
 "Logarithmic scale over a user-set range R below the peak.\n"
 "Reveals weak detail that linear display hides; adjust R in the animate "
@@ -2566,11 +2565,11 @@ msgstr ""
 "dialogul de animație."
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:11029
+#: resources/xnec2c.glade:11034
 msgid "_dB"
 msgstr ""
 
-#: resources/xnec2c.glade:11040
+#: resources/xnec2c.glade:11045
 msgid ""
 "Inverse hyperbolic sine transfer: linear below the softening knee k, "
 "logarithmic above.\n"
@@ -2581,11 +2580,11 @@ msgstr ""
 "Ajustați k în dialogul de animație."
 
 # xnec2c-exempt: name
-#: resources/xnec2c.glade:11041
+#: resources/xnec2c.glade:11046
 msgid "_Asinh"
 msgstr ""
 
-#: resources/xnec2c.glade:11052
+#: resources/xnec2c.glade:11057
 msgid ""
 "μ-law companding transfer: lifts weak detail with bounded compression.\n"
 "Adjust the compression in the animate dialog."
@@ -2595,11 +2594,11 @@ msgstr ""
 "Ajustați compresia în dialogul de animație."
 
 # xnec2c-exempt: name
-#: resources/xnec2c.glade:11053
+#: resources/xnec2c.glade:11058
 msgid "μ-_law"
 msgstr ""
 
-#: resources/xnec2c.glade:11064
+#: resources/xnec2c.glade:11069
 msgid ""
 "Reinhard rational soft-compressor with knee k.\n"
 "Adjust k in the animate dialog."
@@ -2608,11 +2607,11 @@ msgstr ""
 "Ajustați k în dialogul de animație."
 
 # xnec2c-exempt: name
-#: resources/xnec2c.glade:11065
+#: resources/xnec2c.glade:11070
 msgid "_Reinhard"
 msgstr ""
 
-#: resources/xnec2c.glade:11076
+#: resources/xnec2c.glade:11081
 msgid ""
 "Hyperbolic tangent transfer with contrast steepness a.\n"
 "Adjust a in the animate dialog."
@@ -2621,11 +2620,11 @@ msgstr ""
 "Ajustați a în dialogul de animație."
 
 # xnec2c-exempt: name
-#: resources/xnec2c.glade:11077
+#: resources/xnec2c.glade:11082
 msgid "_Sigmoid"
 msgstr ""
 
-#: resources/xnec2c.glade:11088
+#: resources/xnec2c.glade:11093
 msgid ""
 "Full brightness for every magnitude; the color projection alone sets the "
 "rendering."
@@ -2633,47 +2632,47 @@ msgstr ""
 "Luminozitate maximă pentru fiecare magnitudine; doar proiecția de culoare "
 "stabilește redarea."
 
-#: resources/xnec2c.glade:11089
+#: resources/xnec2c.glade:11094
 msgid "_None"
 msgstr "_Fără"
 
-#: resources/xnec2c.glade:11107
+#: resources/xnec2c.glade:11112
 msgid "Patch Flow — Animated"
 msgstr "Flux patch — animat"
 
-#: resources/xnec2c.glade:11154
+#: resources/xnec2c.glade:11159
 msgid "Patch Flow — Static"
 msgstr "Flux patch — static"
 
-#: resources/xnec2c.glade:11187
+#: resources/xnec2c.glade:11192
 msgid "A_nimate"
 msgstr "A_nimează"
 
-#: resources/xnec2c.glade:11196 resources/xnec2c.glade:12512
+#: resources/xnec2c.glade:11201 resources/xnec2c.glade:12517
 msgid "Common _Projection"
 msgstr "_Proiecție comună"
 
-#: resources/xnec2c.glade:11206 resources/xnec2c.glade:12522
+#: resources/xnec2c.glade:11211 resources/xnec2c.glade:12527
 msgid "Common _Pan"
 msgstr "_Panoramare comună"
 
-#: resources/xnec2c.glade:11223
+#: resources/xnec2c.glade:11228
 msgid "_Symbol Overrides"
 msgstr "_Suprascrieri simboluri"
 
-#: resources/xnec2c.glade:11232
+#: resources/xnec2c.glade:11237
 msgid "Rendering _Settings..."
 msgstr "Setări _randare..."
 
-#: resources/xnec2c.glade:11243
+#: resources/xnec2c.glade:11248
 msgid "_Help"
 msgstr "_Ajutor"
 
-#: resources/xnec2c.glade:11252
+#: resources/xnec2c.glade:11257
 msgid "_About"
 msgstr "_Despre"
 
-#: resources/xnec2c.glade:11378
+#: resources/xnec2c.glade:11383
 msgid ""
 "Errors and warnings found in the NEC2 deck at its last load.\n"
 "Click to list them in the NEC2 editor."
@@ -2682,369 +2681,369 @@ msgstr ""
 "Faceți clic pentru a le lista în editorul NEC2."
 
 # xnec2c-exempt: loanword
-#: resources/xnec2c.glade:11542
+#: resources/xnec2c.glade:11547
 msgid " Zoom"
 msgstr ""
 
-#: resources/xnec2c.glade:11709 resources/xnec2c.glade:11770
-#: resources/xnec2c.glade:11818
+#: resources/xnec2c.glade:11714 resources/xnec2c.glade:11775
+#: resources/xnec2c.glade:11823
 msgid ""
 "Gain in the direction of the structure viewer, for the current view angles."
 msgstr ""
 "Câștigul în direcția vizualizatorului structurii, pentru unghiurile de "
 "vizualizare curente."
 
-#: resources/xnec2c.glade:11710 resources/xnec2c.glade:13019
-#: src/freqplots/freqplots_core.c:62 src/rdpattern_ui.c:534
+#: resources/xnec2c.glade:11715 resources/xnec2c.glade:13024
+#: src/freqplots/freqplots_core.c:62 src/rdpattern_ui.c:494
 msgid "Gain"
 msgstr "Câștig"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:11725 resources/xnec2c.glade:11741
-#: resources/xnec2c.glade:13032 resources/xnec2c.glade:13293
+#: resources/xnec2c.glade:11730 resources/xnec2c.glade:11746
+#: resources/xnec2c.glade:13037 resources/xnec2c.glade:13298
 msgid "0.0"
 msgstr ""
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:11776
+#: resources/xnec2c.glade:11781
 msgid "- - - "
 msgstr ""
 
-#: resources/xnec2c.glade:11833 resources/xnec2c.glade:13068
+#: resources/xnec2c.glade:11838 resources/xnec2c.glade:13073
 msgid "Step"
 msgstr "Pas"
 
-#: resources/xnec2c.glade:11957 resources/xnec2c.glade:13116
+#: resources/xnec2c.glade:11962 resources/xnec2c.glade:13121
 msgid "Apply Freq"
 msgstr "Aplică frecv."
 
-#: resources/xnec2c.glade:11977
+#: resources/xnec2c.glade:11982
 msgid "Frequency Mhz"
 msgstr "Frecvență MHz"
 
-#: resources/xnec2c.glade:12030
+#: resources/xnec2c.glade:12035
 msgid "Structure Geometry"
 msgstr "Geometria structurii"
 
-#: resources/xnec2c.glade:12049
+#: resources/xnec2c.glade:12054
 msgid "Xnec2c: Radiation Patterns"
 msgstr "Xnec2c: Diagrame de radiație"
 
-#: resources/xnec2c.glade:12263
+#: resources/xnec2c.glade:12268
 msgid "_Gain Scaling"
 msgstr "Scalare _câștig"
 
-#: resources/xnec2c.glade:12278
+#: resources/xnec2c.glade:12283
 msgid "Linear _Power"
 msgstr "_Putere liniară"
 
-#: resources/xnec2c.glade:12289
+#: resources/xnec2c.glade:12294
 msgid "Linear _Voltage"
 msgstr "_Tensiune liniară"
 
-#: resources/xnec2c.glade:12300
+#: resources/xnec2c.glade:12305
 msgid "_ARRL Style"
 msgstr "Stil _ARRL"
 
-#: resources/xnec2c.glade:12311
+#: resources/xnec2c.glade:12316
 msgid "_Logarithmic"
 msgstr "_Logaritmic"
 
-#: resources/xnec2c.glade:12322
+#: resources/xnec2c.glade:12327
 msgid "_Noise Temperature"
 msgstr "Temperatură de _zgomot"
 
-#: resources/xnec2c.glade:12333
+#: resources/xnec2c.glade:12338
 msgid "Noise Temp (_log scale)"
 msgstr "Temp. zgomot (scară _log)"
 
-#: resources/xnec2c.glade:12348
+#: resources/xnec2c.glade:12353
 msgid "Noise _Models"
 msgstr "Modele de _zgomot"
 
-#: resources/xnec2c.glade:12367
+#: resources/xnec2c.glade:12372
 msgid "_Gradient Key"
 msgstr "_Legendă gradient"
 
-#: resources/xnec2c.glade:12377
+#: resources/xnec2c.glade:12382
 msgid "Draw St_yle"
 msgstr "Stil de _desenare"
 
-#: resources/xnec2c.glade:12386
+#: resources/xnec2c.glade:12391
 msgid "S_urface"
 msgstr "S_uprafață"
 
-#: resources/xnec2c.glade:12405
+#: resources/xnec2c.glade:12410
 msgid "_Both"
 msgstr "Am_bele"
 
-#: resources/xnec2c.glade:12420
+#: resources/xnec2c.glade:12425
 msgid "_Near Field"
 msgstr "Câmp _apropiat"
 
-#: resources/xnec2c.glade:12435
+#: resources/xnec2c.glade:12440
 msgid "Near _E Field"
 msgstr "Câmp _E apropiat"
 
-#: resources/xnec2c.glade:12445
+#: resources/xnec2c.glade:12450
 msgid "Near _H Field"
 msgstr "Câmp _H apropiat"
 
-#: resources/xnec2c.glade:12455
+#: resources/xnec2c.glade:12460
 msgid "_Poynting Vector"
 msgstr "_Vector Poynting"
 
-#: resources/xnec2c.glade:12464
+#: resources/xnec2c.glade:12469
 msgid "_Animate Dialog"
 msgstr "_Dialog animație"
 
-#: resources/xnec2c.glade:12473
+#: resources/xnec2c.glade:12478
 msgid "_Total Field"
 msgstr "_Câmp total"
 
-#: resources/xnec2c.glade:12482
+#: resources/xnec2c.glade:12487
 msgid "_Peak Value"
 msgstr "_Valoare de vârf"
 
-#: resources/xnec2c.glade:12493
+#: resources/xnec2c.glade:12498
 msgid "_Instantaneous (φ=0)"
 msgstr "_Instantaneu (φ=0)"
 
-#: resources/xnec2c.glade:12533
+#: resources/xnec2c.glade:12538
 msgid "_Overlay Structure"
 msgstr "_Suprapunere structură"
 
-#: resources/xnec2c.glade:12557
+#: resources/xnec2c.glade:12562
 msgid "Gain Pattern"
 msgstr "Diagramă de câștig"
 
-#: resources/xnec2c.glade:12572
+#: resources/xnec2c.glade:12577
 msgid "E/H Fields"
 msgstr "Câmpuri E/H"
 
 # xnec2c-exempt: loanword
-#: resources/xnec2c.glade:12755
+#: resources/xnec2c.glade:12760
 msgid "Zoom % "
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:12794
+#: resources/xnec2c.glade:12799
 msgid "Elev.°"
 msgstr ""
 
-#: resources/xnec2c.glade:13136
+#: resources/xnec2c.glade:13141
 msgid "Frequency MHz"
 msgstr "Frecvență MHz"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:13153
+#: resources/xnec2c.glade:13158
 msgid "0.010"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:13207 resources/xnec2c.glade:13240
-#: resources/xnec2c.glade:13275
+#: resources/xnec2c.glade:13212 resources/xnec2c.glade:13245
+#: resources/xnec2c.glade:13280
 msgid "— K"
 msgstr ""
 
-#: resources/xnec2c.glade:13222
+#: resources/xnec2c.glade:13227
 msgid "T<sub>earth</sub>"
 msgstr "T<sub>pământ</sub>"
 
-#: resources/xnec2c.glade:13257
+#: resources/xnec2c.glade:13262
 msgid "T<sub>sky</sub>"
 msgstr "T<sub>cer</sub>"
 
-#: resources/xnec2c.glade:13377 src/rdpattern_ui.c:939
+#: resources/xnec2c.glade:13382 src/rdpattern_ui.c:900
 msgid "Radiation Patterns"
 msgstr "Diagrame de radiație"
 
-#: resources/xnec2c.glade:13412
+#: resources/xnec2c.glade:13417
 msgid "Scale Structure (GS card)"
 msgstr "Scalare structură (card GS)"
 
-#: resources/xnec2c.glade:13443
+#: resources/xnec2c.glade:13448
 msgid "Structure Scale Factor"
 msgstr "Factor de scalare structură"
 
-#: resources/xnec2c.glade:13456
+#: resources/xnec2c.glade:13461
 msgid "From Tag No."
 msgstr "De la tag nr."
 
-#: resources/xnec2c.glade:13506
+#: resources/xnec2c.glade:13511
 msgid "To Tag No."
 msgstr "Până la tag nr."
 
-#: resources/xnec2c.glade:13541
+#: resources/xnec2c.glade:13546
 msgid "Scale Structure"
 msgstr "Scalare structură"
 
-#: resources/xnec2c.glade:13718
+#: resources/xnec2c.glade:13723
 msgid "Co-ordinate Transformation (GM card)"
 msgstr "Transformare coordonate (card GM)"
 
-#: resources/xnec2c.glade:13748
+#: resources/xnec2c.glade:13753
 msgid "Tag Increment"
 msgstr "Increment tag"
 
-#: resources/xnec2c.glade:13779
+#: resources/xnec2c.glade:13784
 msgid "Rotate about X"
 msgstr "Rotire în jurul X"
 
-#: resources/xnec2c.glade:13811
+#: resources/xnec2c.glade:13816
 msgid "Move along X"
 msgstr "Deplasare pe X"
 
-#: resources/xnec2c.glade:13843
+#: resources/xnec2c.glade:13848
 msgid "New Structures"
 msgstr "Structuri noi"
 
-#: resources/xnec2c.glade:13874
+#: resources/xnec2c.glade:13879
 msgid "Rotate about Y"
 msgstr "Rotire în jurul Y"
 
-#: resources/xnec2c.glade:13906
+#: resources/xnec2c.glade:13911
 msgid "Move along Y"
 msgstr "Deplasare pe Y"
 
-#: resources/xnec2c.glade:13938
+#: resources/xnec2c.glade:13943
 msgid "Start From Tag"
 msgstr "Pornire de la tag"
 
-#: resources/xnec2c.glade:13970
+#: resources/xnec2c.glade:13975
 msgid "Rotate about Z"
 msgstr "Rotire în jurul Z"
 
-#: resources/xnec2c.glade:14002
+#: resources/xnec2c.glade:14007
 msgid "Move along Z"
 msgstr "Deplasare pe Z"
 
-#: resources/xnec2c.glade:14038
+#: resources/xnec2c.glade:14043
 msgid "Co-ordinate Transformation Data"
 msgstr "Date transformare coordonate"
 
-#: resources/xnec2c.glade:14234
+#: resources/xnec2c.glade:14239
 msgid "Trans. Line Command (TL Card)"
 msgstr "Comandă linie de transmisie (card TL)"
 
-#: resources/xnec2c.glade:14264
+#: resources/xnec2c.glade:14269
 msgid "Tag Number, End 1  "
 msgstr "Număr tag, capăt 1  "
 
-#: resources/xnec2c.glade:14296
+#: resources/xnec2c.glade:14301
 msgid "Tag Number, End 2  "
 msgstr "Număr tag, capăt 2  "
 
-#: resources/xnec2c.glade:14327
+#: resources/xnec2c.glade:14332
 msgid "Segment Num, End 1"
 msgstr "Nr. segment, capăt 1"
 
-#: resources/xnec2c.glade:14359
+#: resources/xnec2c.glade:14364
 msgid "Segment Num, End 2"
 msgstr "Nr. segment, capăt 2"
 
-#: resources/xnec2c.glade:14423
+#: resources/xnec2c.glade:14428
 msgid "Crossed Transmission Line"
 msgstr "Linie de transmisie încrucișată"
 
-#: resources/xnec2c.glade:14441
+#: resources/xnec2c.glade:14446
 msgid "Characteristic Impedance"
 msgstr "Impedanță caracteristică"
 
-#: resources/xnec2c.glade:14473
+#: resources/xnec2c.glade:14478
 msgid "End 1 Y Real Part (S)"
 msgstr "Capăt 1 Y parte reală (S)"
 
-#: resources/xnec2c.glade:14505
+#: resources/xnec2c.glade:14510
 msgid "End 2 Y Real Part (S)"
 msgstr "Capăt 2 Y parte reală (S)"
 
-#: resources/xnec2c.glade:14537
+#: resources/xnec2c.glade:14542
 msgid "Length of Tx Line (m)"
 msgstr "Lungime linie Tx (m)"
 
-#: resources/xnec2c.glade:14569
+#: resources/xnec2c.glade:14574
 msgid "End 1 Y Imag Part (S)"
 msgstr "Capăt 1 Y parte imaginară (S)"
 
-#: resources/xnec2c.glade:14601
+#: resources/xnec2c.glade:14606
 msgid "End 2 Y Imag Part (S)"
 msgstr "Capăt 2 Y parte imaginară (S)"
 
-#: resources/xnec2c.glade:14637
+#: resources/xnec2c.glade:14642
 msgid "Transmission Line"
 msgstr "Linie de transmisie"
 
-#: resources/xnec2c.glade:14864
+#: resources/xnec2c.glade:14869
 msgid "Wire Element (GW & GC cards)"
 msgstr "Element fir (carduri GW & GC)"
 
-#: resources/xnec2c.glade:14924
+#: resources/xnec2c.glade:14929
 msgid "Wire X1"
 msgstr "Fir X1"
 
-#: resources/xnec2c.glade:14956
+#: resources/xnec2c.glade:14961
 msgid "Wire X2"
 msgstr "Fir X2"
 
-#: resources/xnec2c.glade:15019
+#: resources/xnec2c.glade:15024
 msgid "Wire Y1"
 msgstr "Fir Y1"
 
-#: resources/xnec2c.glade:15052
+#: resources/xnec2c.glade:15057
 msgid "Wire Y2"
 msgstr "Fir Y2"
 
-#: resources/xnec2c.glade:15116
+#: resources/xnec2c.glade:15121
 msgid "Wire Z1"
 msgstr "Fir Z1"
 
-#: resources/xnec2c.glade:15148
+#: resources/xnec2c.glade:15153
 msgid "Wire Z2"
 msgstr "Fir Z2"
 
-#: resources/xnec2c.glade:15213
+#: resources/xnec2c.glade:15218
 msgid "Wire Length"
 msgstr "Lungime fir"
 
-#: resources/xnec2c.glade:15284
+#: resources/xnec2c.glade:15289
 msgid "Wire Data"
 msgstr "Date fir"
 
-#: resources/xnec2c.glade:15296
+#: resources/xnec2c.glade:15301
 msgid "Tapered Wire"
 msgstr "Fir conic"
 
-#: resources/xnec2c.glade:15338
+#: resources/xnec2c.glade:15343
 msgid "Length Taper"
 msgstr "Conicitate lungime"
 
-#: resources/xnec2c.glade:15370
+#: resources/xnec2c.glade:15375
 msgid "Diameter Seg 1"
 msgstr "Diametru seg 1"
 
-#: resources/xnec2c.glade:15402
+#: resources/xnec2c.glade:15407
 msgid "Diameter Seg N"
 msgstr "Diametru seg N"
 
-#: resources/xnec2c.glade:15434
+#: resources/xnec2c.glade:15439
 msgid "Diam. Taper"
 msgstr "Conicitate diam."
 
-#: resources/xnec2c.glade:15470
+#: resources/xnec2c.glade:15475
 msgid "Wire Taper Data"
 msgstr "Date conicitate fir"
 
-#: resources/xnec2c.glade:15635
+#: resources/xnec2c.glade:15640
 msgid "Impedance (Zo) Ohm"
 msgstr "Impedanță (Zo) Ohm"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:15650
+#: resources/xnec2c.glade:15655
 msgid "50.00"
 msgstr ""
 
-#: resources/xnec2c.glade:15673
+#: resources/xnec2c.glade:15678
 msgid "Transmission Line Impedance (Zo)"
 msgstr "Impedanță linie de transmisie (Zo)"
 
@@ -3428,9 +3427,9 @@ msgid "config file does not exist or is not readable: %s\n"
 msgstr "fișierul de configurare nu există sau nu poate fi citit: %s\n"
 
 # xnec2c-exempt: symbol
-#: src/args.c:898 src/geometry.c:809 src/mathlib.c:844 src/mathlib.c:1149
-#: src/rdpattern_ui.c:404 src/rdpattern_ui.c:412 src/rdpattern_ui.c:419
-#: src/sy_expr.c:142 src/sy_expr.c:172 src/utils.c:785 src/xnec2c.c:1154
+#: src/args.c:898 src/callback_func.c:1217 src/callbacks.c:533 src/gnuplot.c:95
+#: src/gnuplot.c:146 src/gnuplot.c:205 src/mathlib.c:1104
+#: src/opt_ui_session.c:299 src/sy_expr.c:142 src/utils.c:984
 #, c-format
 msgid "%s"
 msgstr ""
@@ -3475,47 +3474,21 @@ msgid ""
 "stroke=%.2fms flush=%.2fms total=%.2fms cap=%d\n"
 msgstr ""
 
-#: src/calculations.c:117 src/calculations.c:1290
-#, c-format
-msgid "segment connection error for segment %5d\n"
-msgstr "eroare de conexiune a segmentului pentru segmentul %5d\n"
+#: src/callback_func.c:43
+msgid "No open NEC2 input file"
+msgstr "Niciun fișier NEC2 de intrare deschis"
 
-#: src/calculations.c:118
-#, c-format
-msgid "Segment connection error in tbf()"
-msgstr "Eroare de conexiune a segmentului în tbf()"
-
-#: src/calculations.c:908
-#, c-format
-msgid "step size limited at z= %10.5f\n"
-msgstr "dimensiunea pasului limitată la Z= %10.5f\n"
-
-#: src/calculations.c:1072
-#, c-format
-msgid "segment connection error for segment %d\n"
-msgstr "eroare de conexiune a segmentului pentru segmentul %d\n"
-
-#: src/calculations.c:1073
-#, c-format
-msgid "Segment connection error in sbf()"
-msgstr "Eroare de conexiune a segmentului în sbf()"
-
-#: src/calculations.c:1291
-#, c-format
-msgid "Segment connection error in trio()"
-msgstr "Eroare de conexiune a segmentului în trio()"
-
-#: src/callback_func.c:80
+#: src/callback_func.c:124
 #, c-format
 msgid "failed to capture image for %s\n"
 msgstr "capturarea imaginii pentru %s a eșuat\n"
 
-#: src/callback_func.c:86
+#: src/callback_func.c:130
 #, c-format
 msgid "failed to save image %s: %s\n"
 msgstr "salvarea imaginii %s a eșuat: %s\n"
 
-#: src/callback_func.c:150
+#: src/callback_func.c:194
 msgid ""
 "The frequency loop is running\n"
 "Are you sure you wish to end the calculation?"
@@ -3523,7 +3496,7 @@ msgstr ""
 "Bucla de frecvență rulează\n"
 "Sunteți sigur că doriți să încheiați calculul?"
 
-#: src/callback_func.c:154
+#: src/callback_func.c:198
 msgid ""
 "The frequency loop is running\n"
 "Are you sure you wish to close this window?"
@@ -3531,25 +3504,25 @@ msgstr ""
 "Bucla de frecvență rulează\n"
 "Sunteți sigur că doriți să închideți această fereastră?"
 
-#: src/callback_func.c:378
+#: src/callback_func.c:488
 #, c-format
 msgid "%s — %s%s, Tag Number %d"
 msgstr "%s — %s%s, număr tag %d"
 
 # xnec2c-exempt: symbol
-#: src/callback_func.c:384
+#: src/callback_func.c:494
 #, c-format
 msgid "%s — %s%s"
 msgstr ""
 
-#: src/callback_func.c:413
+#: src/callback_func.c:523
 #, c-format
 msgid "Card field %s holds %d, which none of its radio buttons shows\n"
 msgstr ""
 "Câmpul de card %s conține %d, valoare pe care niciunul dintre butoanele sale "
 "radio nu o afișează\n"
 
-#: src/callback_func.c:742
+#: src/callback_func.c:853
 #, c-format
 msgid ""
 "Excitation type %d has no feedpoint: VSWR and impedance plots are hidden.\n"
@@ -3557,71 +3530,64 @@ msgstr ""
 "Tipul de excitație %d nu are punct de alimentare: graficele VSWR și "
 "impedanță sunt ascunse.\n"
 
-#: src/callback_func.c:806
+#: src/callback_func.c:917
 msgid "View Currents"
 msgstr "Vizualizare curenți"
 
-#: src/callback_func.c:808
+#: src/callback_func.c:919
 msgid "View Charges"
 msgstr "Vizualizare sarcini"
 
-#: src/callback_func.c:810
+#: src/callback_func.c:921
 msgid "View Geometry"
 msgstr "Vizualizare geometrie"
 
-#: src/callback_func.c:868
+#: src/callback_func.c:979
 msgid "PNG images (*.png)"
 msgstr "Imagini PNG (*.png)"
 
-#: src/callback_func.c:870
+#: src/callback_func.c:981
 msgid "GNUplot files (*.gplot)"
 msgstr "Fișiere GNUplot (*.gplot)"
 
-#: src/callback_func.c:872
+#: src/callback_func.c:983
 msgid "NEC2 files (*.nec)"
 msgstr "Fișiere NEC2 (*.nec)"
 
-#: src/callback_func.c:874
+#: src/callback_func.c:985
 msgid "Touchstone 1-port files (*.s1p)"
 msgstr "Fișiere Touchstone 1-port (*.s1p)"
 
-#: src/callback_func.c:876
+#: src/callback_func.c:987
 msgid "Touchstone 2-port files (*.s2p)"
 msgstr "Fișiere Touchstone 2-port (*.s2p)"
 
-#: src/callback_func.c:878
+#: src/callback_func.c:989
 msgid "Comma-separated CSV files (*.csv)"
 msgstr "Fișiere CSV separate prin virgulă (*.csv)"
 
-#: src/callbacks.c:83 src/callbacks.c:99 src/freqplots/freqplots_core.c:69
-msgid "Antenna Temperature"
-msgstr "Temperatură de antenă"
+#: src/callbacks.c:55
+msgid ""
+"xnec2c was built without inotify support: the optimizer cannot be enabled."
+msgstr ""
+"xnec2c a fost compilat fără suport inotify: optimizatorul nu poate fi "
+"activat."
 
-#: src/callbacks.c:84
+#: src/callbacks.c:112
 #, c-format
 msgid ""
-"Ground plane detected in model. Ta results will overcount ground effects. "
-"Free-space models are standard for antenna temperature evaluation."
+"Antenna temperature (Ta) overcounts ground: the model sets a ground, "
+"expected free space"
 msgstr ""
-"Plan de masă detectat în model. Rezultatele Ta vor supraestima efectele de "
-"masă. Modelele în spațiu liber sunt standard pentru evaluarea temperaturii "
-"antenei."
+"Temperatura antenei (Ta) supraevaluează contribuția solului: modelul "
+"definește o masă, se aștepta spațiu liber"
 
-#: src/callbacks.c:100
-#, c-format
-msgid ""
-"Max gain at θ=%.0f° (%.0f° from XY plane). Convention assumes beam in XY "
-"plane with observation elevation set by spinbutton."
-msgstr ""
-"Câștig maxim la θ=%.0f° (%.0f° de la planul XY). Convenția presupune "
-"fasciculul în planul XY cu elevația de observare setată prin butonul rotativ."
-
-#: src/callbacks.c:186 src/callbacks.c:503 src/callbacks.c:1637
-#: src/callbacks.c:1806
+#: src/callbacks.c:221 src/callbacks.c:582 src/callbacks.c:1726
+#: src/callbacks.c:1887
 msgid "Are you sure you wish to quit xnec2c?"
 msgstr "Sunteți sigur că doriți să ieșiți din xnec2c?"
 
-#: src/callbacks.c:290
+#: src/callbacks.c:325
 msgid ""
 "A new NEC2 input file may not be created\n"
 "while the Frequency Loop is running"
@@ -3629,7 +3595,7 @@ msgstr ""
 "Nu se poate crea un fișier NEC2 de intrare nou\n"
 "cât timp bucla de frecvență rulează"
 
-#: src/callbacks.c:327
+#: src/callbacks.c:364
 msgid ""
 "A new NEC2 input file may not be opened\n"
 "while the Frequency Loop is running"
@@ -3637,49 +3603,32 @@ msgstr ""
 "Nu se poate deschide un fișier NEC2 de intrare nou\n"
 "cât timp bucla de frecvență rulează"
 
-#: src/callbacks.c:446
+#: src/callbacks.c:488
+msgid ""
+"No files are selected for writing. However, xnec2c will still reload and "
+"recalculate the input file on modification when triggered by inotify. Select "
+"files for writing in \"File->Optimization Settings\"."
+msgstr ""
+"Niciun fișier nu este selectat pentru scriere. Totuși, xnec2c va reîncărca "
+"și va recalcula în continuare fișierul de intrare la modificare, când este "
+"declanșat de inotify. Selectați fișierele pentru scriere în \"Fișier->Setări "
+"optimizare\"."
+
+#: src/callbacks.c:533
 msgid "xnec2c geometry optimizer"
 msgstr "optimizator de geometrie xnec2c"
 
-#: src/callbacks.c:447
-#, c-format
-msgid ""
-"xnec2c was built without inotify support: the optimizer cannot be enabled."
-msgstr ""
-"xnec2c a fost compilat fără suport inotify: optimizatorul nu poate fi "
-"activat."
-
-#: src/callbacks.c:467
-msgid "Xnec2c Optimizer"
-msgstr "Optimizator Xnec2c"
-
-#: src/callbacks.c:467
-#, c-format
-msgid ""
-"No files are selected for writing. However, xnec2c will still reload and "
-"recalculate the input file on modification when triggered by inotify.Select "
-"files for writing in \"File->Optimization Settings\"."
-msgstr ""
-"Nu sunt selectate fișiere pentru scriere. Totuși, xnec2c va reîncărca și "
-"recalcula fișierul de intrare la modificare când este declanșat de inotify. "
-"Selectați fișierele pentru scriere în \"Fișier->Setări Optimizare\"."
-
-#: src/callbacks.c:934 src/callbacks.c:1251 src/callbacks.c:1832
+#: src/callbacks.c:1013 src/callbacks.c:1340 src/callbacks.c:1913
 msgid "Are you sure you wish to close this window?"
 msgstr "Sunteți sigur că doriți să închideți această fereastră?"
 
-#: src/callbacks.c:1465
+#: src/callbacks.c:1554
 #, c-format
 msgid "OpenGL is not available on this display; cannot enable renderer.\n"
 msgstr ""
 "OpenGL nu este disponibil pe acest display; nu se poate activa renderul.\n"
 
-#: src/callbacks.c:1772
-#, c-format
-msgid "No open NEC2 input file"
-msgstr "Niciun fișier NEC2 de intrare deschis"
-
-#: src/callbacks.c:1865 src/callbacks.c:1893
+#: src/callbacks.c:1947 src/callbacks.c:1975
 msgid ""
 "NEC2 Editor's data may not be saved\n"
 "while the Frequency Loop is running"
@@ -3688,7 +3637,7 @@ msgstr ""
 "cât timp bucla de frecvență rulează"
 
 # xnec2c-exempt: name
-#: src/callbacks.c:1877 src/callbacks.c:1901
+#: src/callbacks.c:1959 src/callbacks.c:1983
 msgid "untitled.nec"
 msgstr ""
 
@@ -3708,193 +3657,193 @@ msgid "far-field contribution needs radiation pattern data\n"
 msgstr ""
 "contribuția câmpului îndepărtat necesită date de diagramă de radiație\n"
 
-#: src/cmnd_edit.c:581
+#: src/cmnd_edit.c:626
 msgid "Voltage Real Part"
 msgstr "Partea reală a tensiunii"
 
-#: src/cmnd_edit.c:582
+#: src/cmnd_edit.c:627
 msgid "Voltage Imaginary Part"
 msgstr "Partea imaginară a tensiunii"
 
-#: src/cmnd_edit.c:583 src/cmnd_edit.c:2131
+#: src/cmnd_edit.c:628 src/cmnd_edit.c:2173
 msgid "Normalization Factor"
 msgstr "Factor de normalizare"
 
-#: src/cmnd_edit.c:584 src/cmnd_edit.c:585 src/cmnd_edit.c:586
-#: src/cmnd_edit.c:622 src/cmnd_edit.c:623 src/cmnd_edit.c:2383
-#: src/cmnd_edit.c:2394 src/cmnd_edit.c:2395
+#: src/cmnd_edit.c:629 src/cmnd_edit.c:630 src/cmnd_edit.c:631
+#: src/cmnd_edit.c:667 src/cmnd_edit.c:668 src/cmnd_edit.c:2425
+#: src/cmnd_edit.c:2436 src/cmnd_edit.c:2437
 msgid "  ** NOT USED **"
 msgstr "  ** NEUTILIZAT **"
 
-#: src/cmnd_edit.c:604
+#: src/cmnd_edit.c:649
 msgid "Num of Theta Angles"
 msgstr "Număr de unghiuri Theta"
 
-#: src/cmnd_edit.c:605
+#: src/cmnd_edit.c:650
 msgid "Num of Phi Angles"
 msgstr "Număr de unghiuri Phi"
 
-#: src/cmnd_edit.c:606
+#: src/cmnd_edit.c:651
 msgid "Theta Angle (deg)"
 msgstr "Unghi Theta (deg)"
 
-#: src/cmnd_edit.c:607
+#: src/cmnd_edit.c:652
 msgid "Phi Angle (deg)"
 msgstr "Unghi Phi (deg)"
 
-#: src/cmnd_edit.c:608
+#: src/cmnd_edit.c:653
 msgid "Eta Angle (deg)"
 msgstr "Unghi Eta (deg)"
 
-#: src/cmnd_edit.c:609
+#: src/cmnd_edit.c:654
 msgid "Theta Increment (deg)"
 msgstr "Increment Theta (deg)"
 
-#: src/cmnd_edit.c:610
+#: src/cmnd_edit.c:655
 msgid "Phi Increment (deg)"
 msgstr "Increment Phi (deg)"
 
-#: src/cmnd_edit.c:611
+#: src/cmnd_edit.c:656
 msgid "Minor/Major Axis"
 msgstr "Axa minoră/majoră"
 
-#: src/cmnd_edit.c:624
+#: src/cmnd_edit.c:669
 msgid "X Position (m)"
 msgstr "Poziție X (m)"
 
-#: src/cmnd_edit.c:625
+#: src/cmnd_edit.c:670
 msgid "Y Position (m)"
 msgstr "Poziție Y (m)"
 
-#: src/cmnd_edit.c:626
+#: src/cmnd_edit.c:671
 msgid "Z Position (m)"
 msgstr "Poziție Z (m)"
 
-#: src/cmnd_edit.c:627
+#: src/cmnd_edit.c:672
 msgid "alpha Angle (deg)"
 msgstr "Unghi alfa (deg)"
 
-#: src/cmnd_edit.c:628
+#: src/cmnd_edit.c:673
 msgid "beta Angle (deg)"
 msgstr "Unghi beta (deg)"
 
-#: src/cmnd_edit.c:629
+#: src/cmnd_edit.c:674
 msgid "Current Moment (A.m)"
 msgstr "Moment de curent (A.m)"
 
-#: src/cmnd_edit.c:2108
+#: src/cmnd_edit.c:2150
 msgid "Points in Z"
 msgstr "Puncte în Z"
 
-#: src/cmnd_edit.c:2109
+#: src/cmnd_edit.c:2151
 msgid "Initial Z (m)"
 msgstr "Z inițial (m)"
 
-#: src/cmnd_edit.c:2110
+#: src/cmnd_edit.c:2152
 msgid "Increment in Z"
 msgstr "Increment în Z"
 
-#: src/cmnd_edit.c:2111
+#: src/cmnd_edit.c:2153
 msgid "Field Point R (m)"
 msgstr "Punct de câmp R (m)"
 
-#: src/cmnd_edit.c:2122
+#: src/cmnd_edit.c:2164
 msgid "R (m) (Optional)"
 msgstr "R (m) (Opțional)"
 
-#: src/cmnd_edit.c:2135
+#: src/cmnd_edit.c:2177
 msgid "** NOT USED **"
 msgstr "** NEUTILIZAT **"
 
-#: src/cmnd_edit.c:2357 src/cmnd_edit.c:2381
+#: src/cmnd_edit.c:2399 src/cmnd_edit.c:2423
 msgid "Resistance Ohm"
 msgstr "Rezistență Ohm"
 
-#: src/cmnd_edit.c:2358
+#: src/cmnd_edit.c:2400
 msgid "Inductance uH"
 msgstr "Inductanță uH"
 
-#: src/cmnd_edit.c:2359
+#: src/cmnd_edit.c:2401
 msgid "Capacitance pF"
 msgstr "Capacitate pF"
 
-#: src/cmnd_edit.c:2369
+#: src/cmnd_edit.c:2411
 msgid "Resistance Ohm/m"
 msgstr "Rezistență Ohm/m"
 
-#: src/cmnd_edit.c:2370
+#: src/cmnd_edit.c:2412
 msgid "Inductance uH/m"
 msgstr "Inductanță uH/m"
 
-#: src/cmnd_edit.c:2371
+#: src/cmnd_edit.c:2413
 msgid "Capacitance pF/m"
 msgstr "Capacitate pF/m"
 
-#: src/cmnd_edit.c:2382
+#: src/cmnd_edit.c:2424
 msgid "Reactance Ohm"
 msgstr "Reactanță Ohm"
 
-#: src/cmnd_edit.c:3103
+#: src/cmnd_edit.c:3133
 msgid "Points in X-axis"
 msgstr "Puncte pe axa X"
 
-#: src/cmnd_edit.c:3104
+#: src/cmnd_edit.c:3134
 msgid "Points in Y-axis"
 msgstr "Puncte pe axa Y"
 
-#: src/cmnd_edit.c:3105
+#: src/cmnd_edit.c:3135
 msgid "Points in Z-axis"
 msgstr "Puncte pe axa Z"
 
-#: src/cmnd_edit.c:3106
+#: src/cmnd_edit.c:3136
 msgid "First Point X (m)"
 msgstr "Primul punct X (m)"
 
-#: src/cmnd_edit.c:3107
+#: src/cmnd_edit.c:3137
 msgid "First Point Y (m)"
 msgstr "Primul punct Y (m)"
 
-#: src/cmnd_edit.c:3108
+#: src/cmnd_edit.c:3138
 msgid "First Point Z (m)"
 msgstr "Primul punct Z (m)"
 
-#: src/cmnd_edit.c:3109
+#: src/cmnd_edit.c:3139
 msgid "Increment in X (m)"
 msgstr "Increment în X (m)"
 
-#: src/cmnd_edit.c:3110
+#: src/cmnd_edit.c:3140
 msgid "Increment in Y (m)"
 msgstr "Increment în Y (m)"
 
-#: src/cmnd_edit.c:3111
+#: src/cmnd_edit.c:3141
 msgid "Increment in Z (m)"
 msgstr "Increment în Z (m)"
 
-#: src/cmnd_edit.c:3119
+#: src/cmnd_edit.c:3149
 msgid "Points along R"
 msgstr "Puncte de-a lungul lui R"
 
-#: src/cmnd_edit.c:3120
+#: src/cmnd_edit.c:3150
 msgid "Points along Phi"
 msgstr "Puncte de-a lungul lui Phi"
 
-#: src/cmnd_edit.c:3121
+#: src/cmnd_edit.c:3151
 msgid "Points along Theta"
 msgstr "Puncte de-a lungul lui Theta"
 
-#: src/cmnd_edit.c:3122
+#: src/cmnd_edit.c:3152
 msgid "First Point R (m)"
 msgstr "Primul punct R (m)"
 
-#: src/cmnd_edit.c:3123
+#: src/cmnd_edit.c:3153
 msgid "First Point Phi"
 msgstr "Primul punct Phi"
 
-#: src/cmnd_edit.c:3124
+#: src/cmnd_edit.c:3154
 msgid "First Point Theta"
 msgstr "Primul punct Theta"
 
-#: src/cmnd_edit.c:3125
+#: src/cmnd_edit.c:3155
 msgid "Increment in R (m)"
 msgstr "Increment în R (m)"
 
@@ -3927,193 +3876,420 @@ msgstr ""
 msgid "invalid color tone %d, using power\n"
 msgstr "familie de culoare invalidă %d, se folosește putere\n"
 
-#: src/deck/deck_check.c:135
+#: src/deck/deck_check.c:138
+#, c-format
+msgid "Tag number (ITG) negative: is %d, must be at least 0"
+msgstr "Număr de tag (ITG) negativ: este %d, trebuie să fie cel puțin 0"
+
+#: src/deck/deck_check.c:145
+#, c-format
+msgid "Segment count (NS) too small: is %d, must be at least 1"
+msgstr "Număr de segmente (NS) prea mic: este %d, trebuie să fie cel puțin 1"
+
+#: src/deck/deck_check.c:151
 #, c-format
 msgid ""
-"Geometry data error\n"
-"Tag number is negative"
+"Segment count (NS) too large: is %d, expected at most %d, as its matrix "
+"needs terabytes"
 msgstr ""
-"Eroare de date de geometrie\n"
-"Numărul tag este negativ"
+"Număr de segmente (NS) prea mare: este %d, se aștepta cel mult %d, deoarece "
+"matricea sa necesită terabyți"
 
-#: src/deck/deck_check.c:143
+#: src/deck/deck_check.c:183
+#, c-format
+msgid "Arc span too large: is %g°, must be at most %g°"
+msgstr "Deschidere a arcului prea mare: este %g°, trebuie să fie cel mult %g°"
+
+#: src/deck/deck_check.c:216
+msgid "First taper radius (RAD1) missing: is 0, must be above 0"
+msgstr ""
+"Prima rază a conicității (RAD1) lipsește: este 0, trebuie să fie peste 0"
+
+#: src/deck/deck_check.c:221
+msgid "Last taper radius (RAD2) missing: is 0, must be above 0"
+msgstr ""
+"Ultima rază a conicității (RAD2) lipsește: este 0, trebuie să fie peste 0"
+
+#: src/deck/deck_check.c:248
+#, c-format
+msgid "GF card unsupported: xnec2c computes no NGF solution, remove the card"
+msgstr "Card GF neacceptat: xnec2c nu calculează soluții NGF, eliminați cardul"
+
+#: src/deck/deck_check.c:276
 #, c-format
 msgid ""
-"Geometry data error\n"
-"Number of segments is less than 1"
+"First tag moved (ITS) not found: is %d, and no card above this one creates it"
 msgstr ""
-"Eroare date geometrie\n"
-"Numărul de segmente este mai mic decât 1"
+"Primul tag deplasat (ITS) nu a fost găsit: este %d și niciun card de "
+"deasupra acestuia nu îl creează"
 
-#: src/deck/deck_check.c:149
+#: src/deck/deck_check.c:384
 #, c-format
-msgid "warning - number of segments is greater than 1000000\n"
-msgstr "avertisment - numărul de segmente este mai mare decât 1000000\n"
+msgid "Frequency too low: is %g MHz, must be above 0 MHz"
+msgstr "Frecvență prea mică: este %g MHz, trebuie să fie peste 0 MHz"
 
-#: src/deck/deck_check.c:175 src/geometry.c:158
-#, c-format
-msgid "Arc angle exceeds 360 degrees"
-msgstr "Unghiul arcului depășește 360 de grade"
-
-#: src/deck/deck_check.c:209
-#, c-format
-msgid "Geometry GC data card error"
-msgstr "Eroare card date geometrie GC"
-
-#: src/deck/deck_check.c:233
+#: src/deck/deck_check.c:392
 #, c-format
 msgid ""
-"\"GF\" card (NGF solution)\n"
-"is not supported"
+"Frequency range reversed: is %g to %g MHz, expected lowest first, so xnec2c "
+"swaps them"
 msgstr ""
-"Cardul \"GF\" (soluție NGF)\n"
-"nu este suportat"
+"Interval de frecvență inversat: este de la %g la %g MHz, se aștepta întâi "
+"valoarea cea mai mică, deci xnec2c le interschimbă"
 
-#: src/deck/deck_check.c:262 src/input.c:843
+#: src/deck/deck_check.c:406
 #, c-format
-msgid "Move GM data card error"
-msgstr "Eroare card date mutare GM"
+msgid "Frequency multiplier negative: is %g, must be above 1"
+msgstr "Multiplicator de frecvență negativ: este %g, trebuie să fie peste 1"
 
-#: src/deck/deck_check.c:351
-#, c-format
-msgid ""
-"Max frequency <= Min frequency in FR card\n"
-"Please check FR card data and correct"
-msgstr ""
-"Frecvența maximă <= Frecvența minimă în cardul FR\n"
-"Verificați datele cardului FR și corectați"
-
-#: src/deck/deck_check.c:417
+#: src/deck/deck_check.c:413
 #, c-format
 msgid ""
-"radial wire g.s. approximation\n"
-"may not be used with Sommerfeld ground option"
+"Last frequency too low: is %g MHz, must be above the first frequency, %g MHz"
 msgstr ""
-"aproximarea g.s. cu fire radiale\n"
-"nu poate fi utilizată cu opțiunea de sol Sommerfeld"
+"Ultima frecvență prea mică: este %g MHz, trebuie să fie peste prima "
+"frecvență, %g MHz"
 
-#: src/deck/deck_check.c:447
+#: src/deck/deck_check.c:443
 #, c-format
 msgid ""
-"Data fault on loading card\n"
-"itag step1 is greater than itag step2"
+"Radial wire count (NRADL) too large: is %d, must be 0 over Sommerfeld ground "
+"(IPERF 2)"
 msgstr ""
-"Eroare date pe cardul de încărcare\n"
-"itag step1 este mai mare decât itag step2"
+"Număr de radiale (NRADL) prea mare: este %d, trebuie să fie 0 peste masă "
+"Sommerfeld (IPERF 2)"
 
-#: src/deck/deck_check.c:474
+#: src/deck/deck_check.c:473
 #, c-format
 msgid ""
-"Transmission Line impedance = 0\n"
-"is not valid. Please correct NT or TL card"
+"Segment range reversed: is %d to %d, expected lowest first, so xnec2c swaps "
+"them"
 msgstr ""
-"Impedanța liniei de transmisie = 0\n"
-"nu este validă. Corectați cardul NT sau TL"
+"Interval de segmente inversat: este de la %d la %d, se aștepta întâi "
+"valoarea cea mai mică, deci xnec2c le interschimbă"
 
-#: src/deck/deck_check.c:530
+#: src/deck/deck_check.c:502
+#, c-format
+msgid "Load type (LDTYP) unknown: is %d, must be from -1 to 5"
+msgstr ""
+"Tip de impedanță de sarcină (LDTYP) necunoscut: este %d, trebuie să fie de "
+"la -1 la 5"
+
+#: src/deck/deck_check.c:553
 #, c-format
 msgid ""
-"Surface wave option (I1=1)\n"
-"of RP command not implemented"
+"Line impedance (ZC) missing: is 0 Ω, must be nonzero, negative for a crossed "
+"line"
 msgstr ""
-"Opțiunea undă de suprafață (I1=1)\n"
-"din comanda RP nu este implementată"
+"Impedanța liniei (ZC) lipsește: este 0 Ω, trebuie să fie nenulă, negativă "
+"pentru o linie încrucișată"
 
-#: src/deck/deck_check.c:537
-msgid "NTH below 1; computing one theta angle"
-msgstr "NTH sub 1; se calculează un singur unghi theta"
-
-#: src/deck/deck_check.c:539
-msgid "NPH below 1; computing one phi angle"
-msgstr "NPH sub 1; se calculează un singur unghi phi"
-
-#: src/deck/deck_check.c:699
+#: src/deck/deck_check.c:609
 #, c-format
 msgid ""
-"%s card: tag 0 selects segment %d by absolute position in the structure, not "
-"within a tagged wire; give the wire a tag number and reference the segment "
-"within that tag unless absolute positioning is intended\n"
+"Surface wave mode (I1) unsupported: is 1, expected 0 or 2 to 6, so xnec2c "
+"skips this card"
 msgstr ""
-"%s card: tag 0 selectează segmentul %d după poziția absolută în structură, "
-"nu în cadrul unui fir etichetat; atribuiți firului un număr tag și faceți "
-"referire la segment în cadrul acelui tag, cu excepția cazului în care se "
-"intenționează poziționarea absolută\n"
+"Mod de undă de suprafață (I1) neacceptat: este 1, se aștepta 0 sau de la 2 "
+"la 6, deci xnec2c omite acest card"
 
-#: src/deck/deck_check.c:709 src/geometry.c:787
+#: src/deck/deck_check.c:617
 #, c-format
 msgid ""
-"Parameter specifying segment\n"
-"position in a group of equal tags is zero"
+"Theta angle count (NTH) too small: is %d, expected at least 1, computing 1"
 msgstr ""
-"Parametrul care specifică poziția\n"
-"segmentului într-un grup de tag-uri egale este zero"
+"Număr de unghiuri theta (NTH) prea mic: este %d, se aștepta cel puțin 1, se "
+"calculează 1"
 
-#: src/deck/deck_check.c:722 src/geometry.c:806
+#: src/deck/deck_check.c:621
 #, c-format
 msgid ""
-"Segment tag number error: No segment found with tag %d.\n"
-"You are referencing an unknown tag or segment in a control card.\n"
-"Valid tags in your geometry are those assigned to GW/GA/GH/SP cards."
+"Phi angle count (NPH) too small: is %d, expected at least 1, computing 1"
 msgstr ""
-"Eroare număr tag segment: Nu a fost găsit niciun segment cu tag-ul %d.\n"
-"Faceți referire la un tag sau segment necunoscut într-un card de control.\n"
-"Tag-urile valide în geometria dvs. sunt cele atribuite cardurilor GW/GA/GH/"
-"SP."
+"Număr de unghiuri phi (NPH) prea mic: este %d, se aștepta cel puțin 1, se "
+"calculează 1"
+
+#: src/deck/deck_check.c:768
+#, c-format
+msgid "Tag %d not found: lowest geometry tag is %d, highest is %d"
+msgstr ""
+"Tagul %d nu a fost găsit: cel mai mic tag din geometrie este %d, cel mai "
+"mare este %d"
+
+#: src/deck/deck_check.c:774
+#, c-format
+msgid "Tag %d not found: the geometry holds no tagged segment"
+msgstr "Tagul %d nu a fost găsit: geometria nu conține niciun segment cu tag"
+
+#: src/deck/deck_check.c:795
+#, c-format
+msgid ""
+"Segment chosen without a tag: segment %d of the whole structure is tag %d "
+"segment %d, expected that tag, as added wires shift the count"
+msgstr ""
+"Segment ales fără tag: segmentul %d din întreaga structură este tagul %d "
+"segmentul %d, se aștepta acel tag, deoarece firele adăugate decalează "
+"numărătoarea"
+
+#: src/deck/deck_check.c:802
+#, c-format
+msgid ""
+"Segment chosen without a tag: segment %d counts through the whole structure, "
+"expected a tagged wire, as added wires shift the count"
+msgstr ""
+"Segment ales fără tag: segmentul %d este numărat pe întreaga structură, se "
+"aștepta un fir cu tag, deoarece firele adăugate decalează numărătoarea"
+
+#: src/deck/deck_check.c:845
+#, c-format
+msgid "Segment position too small: is %d, must be at least %d"
+msgstr "Poziție a segmentului prea mică: este %d, trebuie să fie cel puțin %d"
+
+#: src/deck/deck_check.c:864
+#, c-format
+msgid ""
+"Segment position too large: is %d, must be at most %d, the segment count of "
+"tag %d"
+msgstr ""
+"Poziție a segmentului prea mare: este %d, trebuie să fie cel mult %d, "
+"numărul de segmente al tagului %d"
 
 # xnec2c-exempt: symbol
-#: src/deck/deck_problem.c:122 src/deck/deck_problem.c:126
-#: src/deck/deck_problem.c:130 src/deck/deck_problem.c:292 src/interface.c:227
-#: src/opt_file.c:342 src/opt_file.c:658 src/utils.c:417 src/utils.c:419
+#: src/deck/deck_problem.c:278 src/deck/deck_problem.c:282
+#: src/deck/deck_problem.c:286 src/deck/deck_problem.c:616 src/interface.c:227
+#: src/opt_file.c:342 src/opt_file.c:658 src/utils.c:603 src/utils.c:605
 #, c-format
 msgid "%s\n"
 msgstr ""
 
-#: src/deck/deck_text.c:289
-#, c-format
-msgid "Moved CM card from the geometry into the comments"
-msgstr "Cardul CM a fost mutat din geometrie în comentarii"
-
-#: src/deck/deck_text.c:293
-#, c-format
-msgid "Moved CM card from the commands into the comments"
-msgstr "Cardul CM a fost mutat din comenzi în comentarii"
-
-#: src/deck/deck_text.c:380
-#, c-format
-msgid "Comments lacked their CE card; inserted one"
-msgstr "Comentariilor le lipsea cardul CE; s-a inserat unul"
-
-#: src/deck/deck_text.c:406 src/input.c:1069
-#, c-format
-msgid "Command card in geometry section"
-msgstr "Card de comandă în secțiunea de geometrie"
-
-#: src/deck/deck_text.c:439 src/input.c:2372
+#: src/deck/deck_step_diag.c:57
 #, c-format
 msgid ""
-"Geometry data card error\n"
-"Unexpected EOF while reading input file\n"
-"Appending a default GE card"
+"Segment joined one way: tag %s segment %s joins one that does not join back, "
+"their ends must coincide"
 msgstr ""
-"Eroare card date geometrie\n"
-"EOF neașteptat la citirea fișierului de intrare\n"
-"Se adaugă un card GE implicit"
+"Segment conectat într-un singur sens: tagul %s segmentul %s se conectează la "
+"unul care nu se conectează înapoi, capetele lor trebuie să coincidă"
 
-#: src/deck/deck_text.c:446 src/input.c:2126
+#: src/deck/deck_step_diag.c:65
 #, c-format
 msgid ""
-"Command data card error\n"
-"Unexpected EOF while reading input file\n"
-"Appending a default EN card"
+"Matrix singular: coincident segments or conflicting network cards cause this"
 msgstr ""
-"Eroare card date comandă\n"
-"EOF neașteptat la citirea fișierului de intrare\n"
-"Se adaugă un card EN implicit"
+"Matrice singulară: cauza o constituie segmentele coincidente sau cardurile "
+"de rețea aflate în conflict"
 
-#: src/deck/deck_text.c:552 src/utils.c:784
+#: src/deck/deck_step_diag.c:72
 #, c-format
-msgid "xnec2c[%d]: %s: Failed to open file: %s\n"
-msgstr "xnec2c[%d]: %s: Deschiderea fișierului a eșuat: %s\n"
+msgid ""
+"Sommerfeld ground did not converge: dielectric constant is %s, conductivity "
+"%s S/m, IPERF 0 avoids this integral"
+msgstr ""
+"Masa Sommerfeld nu a convers: constanta dielectrică este %s, conductivitatea "
+"%s S/m, IPERF 0 evită această integrală"
+
+#: src/deck/deck_step_diag.c:80
+#, c-format
+msgid ""
+"Load (LD) matches no segment: sets tag %s segments %s to %s, the structure "
+"holds %s segments"
+msgstr ""
+"Impedanța de sarcină (LD) nu corespunde niciunui segment: specifică tagul %s "
+"segmentele de la %s la %s, structura conține %s segmente"
+
+#: src/deck/deck_step_diag.c:88
+#, c-format
+msgid "Computation stopped: an xnec2c internal check failed"
+msgstr "Calcul oprit: o verificare internă xnec2c a eșuat"
+
+#: src/deck/deck_step_diag.c:94
+#, c-format
+msgid "Run problems not itemized: %s"
+msgstr "Probleme de rulare nedetaliate: %s"
+
+#: src/deck/deck_step_diag.c:101
+#, c-format
+msgid ""
+"Beam outside XY plane: gain peaks at θ = %s°, expected within %s° of 90° for "
+"antenna temperature"
+msgstr ""
+"Fascicul în afara planului XY: câștigul este maxim la θ = %s°, se aștepta în "
+"limita a %s° față de 90° pentru temperatura antenei"
+
+#: src/deck/deck_step_diag.c:109
+#, c-format
+msgid "Average gain above lossless bound: is %s, expected at most %s"
+msgstr ""
+"Câștig mediu peste limita fără pierderi: este %s, se aștepta cel mult %s"
+
+#: src/deck/deck_step_diag.c:116
+#, c-format
+msgid ""
+"Field integral did not converge: a wire, field point or ground is too close "
+"to tag %s segment %s"
+msgstr ""
+"Integrala câmpului nu a convers: un fir, un punct de câmp sau masa este prea "
+"aproape de tagul %s segmentul %s"
+
+#: src/deck/deck_step_diag.c:124
+#, c-format
+msgid ""
+"Matrix nearly singular: pivot is %s, expected at least %s, first seen at tag "
+"%s segment %s, nearly coincident wires or patches cause this"
+msgstr ""
+"Matrice aproape singulară: pivotul este %s, se aștepta cel puțin %s, "
+"observat prima dată la tagul %s segmentul %s, cauza o constituie firele sau "
+"elementele Patch aproape coincidente"
+
+#: src/deck/deck_step_diag.c:132
+#, c-format
+msgid ""
+"Matrix nearly singular: pivot is %s, expected at least %s, first seen at the "
+"patch centered at (%s, %s, %s) m, nearly coincident wires or patches cause "
+"this"
+msgstr ""
+"Matrice aproape singulară: pivotul este %s, se aștepta cel puțin %s, "
+"observat prima dată la elementul Patch centrat la (%s, %s, %s) m, cauza o "
+"constituie firele sau elementele Patch aproape coincidente"
+
+#: src/deck/deck_step_diag.c:449
+#, c-format
+msgid "%s, at %.3f MHz"
+msgstr "%s, la %.3f MHz"
+
+#: src/deck/deck_step_diag.c:451
+#, c-format
+msgid "%s, at %.3f–%.3f MHz (all steps)"
+msgstr "%s, la %.3f–%.3f MHz (toți pașii)"
+
+#: src/deck/deck_step_diag.c:456
+#, c-format
+msgid "%s, at %.3f–%.3f MHz"
+msgstr "%s, la %.3f–%.3f MHz"
+
+#: src/deck/deck_text.c:400
+#, c-format
+msgid "CM card moved to the comments: stood among the geometry cards"
+msgstr "Card CM mutat la comentarii: se afla printre cardurile de geometrie"
+
+#: src/deck/deck_text.c:404
+#, c-format
+msgid "CM card moved to the comments: stood among the command cards"
+msgstr "Card CM mutat la comentarii: se afla printre cardurile de comandă"
+
+#: src/deck/deck_text.c:491
+#, c-format
+msgid "CE card added: the comments ended without one"
+msgstr "Card CE adăugat: comentariile se încheiau fără un astfel de card"
+
+#: src/deck/deck_text.c:517
+#, c-format
+msgid "GE card added: a command card followed the geometry cards without one"
+msgstr ""
+"Card GE adăugat: un card de comandă urma după cardurile de geometrie fără un "
+"astfel de card"
+
+#: src/deck/deck_text.c:565 src/input.c:2620
+#, c-format
+msgid "GE card added: the deck ended inside the geometry section"
+msgstr ""
+"Card GE adăugat: setul de carduri se încheia în interiorul secțiunii de "
+"geometrie"
+
+#: src/deck/deck_text.c:570 src/input.c:2381
+#, c-format
+msgid "EN card added: the deck ended inside the command section"
+msgstr ""
+"Card EN adăugat: setul de carduri se încheia în interiorul secțiunii de "
+"comandă"
+
+#: src/deck/deck_text.c:1268
+msgid "the whole structure"
+msgstr "întreaga structură"
+
+#: src/deck/deck_text.c:1272
+msgid "every patch"
+msgstr "fiecare Patch"
+
+#: src/deck/deck_text.c:1277
+#, c-format
+msgid "tag %d and all after it"
+msgstr "tagul %d și toate cele de după el"
+
+#: src/deck/deck_text.c:1281
+#, c-format
+msgid "tag %d"
+msgstr "tagul %d"
+
+#: src/deck/deck_text.c:1285
+#, c-format
+msgid "tags %d–%d"
+msgstr "tagurile %d–%d"
+
+#: src/deck/deck_text.c:1312
+#, c-format
+msgid "%s line %d moved %s"
+msgstr "%s linia %d a deplasat %s"
+
+#: src/deck/deck_text.c:1317
+#, c-format
+msgid "%s line %d moved %s, adding %d to each tag"
+msgstr "%s linia %d a deplasat %s, adăugând %d la fiecare tag"
+
+#: src/deck/deck_text.c:1323
+#, c-format
+msgid "%s line %d scaled %s by %g"
+msgstr "%s linia %d a scalat %s cu %g"
+
+#: src/deck/deck_text.c:1360
+#, c-format
+msgid "%s, after %s (%s line %d)"
+msgstr "%s, după %s (%s linia %d)"
+
+#: src/deck/deck_text.c:1368
+#, c-format
+msgid "%s, after %s line %d copied tag %d (%s line %d) as tag %d"
+msgstr "%s, după ce %s linia %d a copiat tagul %d (%s linia %d) ca tagul %d"
+
+#: src/deck/deck_text.c:1378
+#, c-format
+msgid "%s, after %s line %d copied the patch of %s line %d"
+msgstr "%s, după ce %s linia %d a copiat Patch-ul din %s linia %d"
+
+#: src/deck/deck_text.c:1410
+#, c-format
+msgid "%s, then %s"
+msgstr "%s, apoi %s"
+
+#: src/deck/deck_text.c:1415
+#, c-format
+msgid "%s, then %s line %d copied it as tag %d"
+msgstr "%s, apoi %s linia %d l-a copiat ca tagul %d"
+
+#: src/deck/deck_text.c:1422
+#, c-format
+msgid "%s, then %s line %d copied it"
+msgstr "%s, apoi %s linia %d l-a copiat"
+
+#: src/deck/deck_text.c:1794
+#, c-format
+msgid "tag %d segment %d"
+msgstr "tagul %d segmentul %d"
+
+#: src/deck/deck_text.c:1798
+#, c-format
+msgid "tag %d segments %d–%d"
+msgstr "tagul %d segmentele %d–%d"
+
+#: src/deck/deck_text.c:1820
+#, c-format
+msgid "%s (all)"
+msgstr "%s (toate)"
+
+#: src/deck/deck_text.c:1850
+#, c-format
+msgid "%s (%s line %d)"
+msgstr "%s (%s linia %d)"
 
 #: src/expr_edit.h:34
 msgid ""
@@ -4122,11 +4298,6 @@ msgid ""
 msgstr ""
 "Valoarea este controlată de o expresie SY.\n"
 "Editați cardul SY pentru a schimba această valoare."
-
-#: src/fields.c:938
-#, c-format
-msgid "step size limited at z= %10.5f"
-msgstr "dimensiunea pasului limitată la z= %10.5f"
 
 #: src/fork.c:337 src/fork.c:598
 #, c-format
@@ -4184,6 +4355,10 @@ msgstr "Impedanță (mag/fază)"
 #: src/freqplots/freqplots_core.c:68 src/freqplots/graphs/smith_graph.c:512
 msgid "Smith Chart"
 msgstr "Diagramă Smith"
+
+#: src/freqplots/freqplots_core.c:69
+msgid "Antenna Temperature"
+msgstr "Temperatură de antenă"
 
 #: src/freqplots/freqplots_core.c:70 src/measurements.c:509
 msgid "Average Gain"
@@ -4263,17 +4438,7 @@ msgstr ""
 msgid "Not available: excitation defines no feedpoint"
 msgstr "Indisponibil: excitația nu definește niciun punct de alimentare"
 
-#: src/freqplots/freqplots_graph.c:137 src/freqplots/graphs/smith_graph.c:565
-#, c-format
-msgid "memory allocation for points failed\n"
-msgstr "alocarea memoriei pentru puncte a eșuat\n"
-
-#: src/freqplots/freqplots_graph.c:138 src/freqplots/graphs/smith_graph.c:566
-#, c-format
-msgid "Draw_Graph():Memory allocation for points failed"
-msgstr "Draw_Graph():Alocarea memoriei pentru puncte a eșuat"
-
-#: src/freqplots/freqplots_graph.c:184
+#: src/freqplots/freqplots_graph.c:177
 #, c-format
 msgid ""
 "min:%.2f\n"
@@ -4453,382 +4618,283 @@ msgstr ""
 msgid "VSWR vs Frequency"
 msgstr "VSWR vs frecvență"
 
-#: src/geom_edit.c:1677
+#: src/geom_edit.c:1667
 msgid "Corner 1 - X"
 msgstr "Colț 1 - X"
 
-#: src/geom_edit.c:1679
+#: src/geom_edit.c:1669
 msgid "Corner 1 - Y"
 msgstr "Colț 1 - Y"
 
-#: src/geom_edit.c:1681
+#: src/geom_edit.c:1671
 msgid "Corner 1 - Z"
 msgstr "Colț 1 - Z"
 
-#: src/geom_edit.c:1683
+#: src/geom_edit.c:1673
 msgid "Corner 2 - X"
 msgstr "Colț 2 - X"
 
-#: src/geom_edit.c:1685
+#: src/geom_edit.c:1675
 msgid "Corner 2 - Y"
 msgstr "Colț 2 - Y"
 
-#: src/geom_edit.c:1687
+#: src/geom_edit.c:1677
 msgid "Corner 2 - Z"
 msgstr "Colț 2 - Z"
 
-#: src/geom_edit.c:3491
+#: src/geom_edit.c:3453
 msgid "SY Card Editor"
 msgstr "Editor card SY"
 
-#: src/geom_edit.c:3504
+#: src/geom_edit.c:3465
 msgid "SY definition (e.g. FREQ=146, LAMBDA=300/FREQ):"
 msgstr "Definiție SY (ex. FREQ=146, LAMBDA=300/FREQ):"
 
-#: src/geom_edit.c:3640
+#: src/geometry.c:103
 #, c-format
-msgid "NEC2 editor window not open"
-msgstr "Fereastra editorului NEC2 nu este deschisă"
+msgid "Segments coincide: %s with %s"
+msgstr "Segmente coincidente: %s cu %s"
+
+#: src/geometry.c:111
+#, c-format
+msgid ""
+"Segment ends nearly meet: are %3$s m apart, NEC2 joins ends within %4$s m, "
+"%1$s and %2$s"
+msgstr ""
+"Capetele segmentelor aproape se ating: sunt la %3$s m distanță, NEC2 unește "
+"capetele aflate la cel mult %4$s m, %1$s și %2$s"
 
 #: src/geometry.c:120
 #, c-format
-msgid "Number of segments < 1"
-msgstr "Număr de segmente < 1"
+msgid ""
+"Segment too short beside neighbor: %1$s is %3$s m, expected at least %4$s m, "
+"%5$s%% of %2$s"
+msgstr ""
+"Segment prea scurt față de cel vecin: %1$s are %3$s m, se aștepta cel puțin "
+"%4$s m, %5$s%% din %2$s"
 
-#: src/geometry.c:297
+#: src/geometry.c:123
+#, c-format
+msgid ""
+"Segment too short beside neighbor: %1$s are %3$s m, expected at least %4$s "
+"m, %5$s%% of %2$s"
+msgstr ""
+"Segment prea scurt față de cel vecin: %1$s au %3$s m, se aștepta cel puțin "
+"%4$s m, %5$s%% din %2$s"
+
+#: src/geometry.c:132
+#, c-format
+msgid "Segment too short: %s is %s m, expected at least %s m (%s λ) at %s MHz"
+msgstr ""
+"Segment prea scurt: %s are %s m, se aștepta cel puțin %s m (%s λ) la %s MHz"
+
+#: src/geometry.c:135
+#, c-format
+msgid "Segment too short: %s are %s m, expected at least %s m (%s λ) at %s MHz"
+msgstr ""
+"Segment prea scurt: %s au %s m, se aștepta cel puțin %s m (%s λ) la %s MHz"
+
+#: src/geometry.c:144
+#, c-format
+msgid "Segment too long: %s is %s m, expected at most %s m (%s λ) at %s MHz"
+msgstr ""
+"Segment prea lung: %s are %s m, se aștepta cel mult %s m (%s λ) la %s MHz"
+
+#: src/geometry.c:147
+#, c-format
+msgid "Segment too long: %s are %s m, expected at most %s m (%s λ) at %s MHz"
+msgstr ""
+"Segment prea lung: %s au %s m, se aștepta cel mult %s m (%s λ) la %s MHz"
+
+#: src/geometry.c:156
+#, c-format
+msgid ""
+"Segment long for fast-changing current: %s is %s m, expected at most %s m "
+"(%s λ) at %s MHz"
+msgstr ""
+"Segment lung pentru un curent cu variație rapidă: %s are %s m, se aștepta "
+"cel mult %s m (%s λ) la %s MHz"
+
+#: src/geometry.c:159
+#, c-format
+msgid ""
+"Segment long for fast-changing current: %s are %s m, expected at most %s m "
+"(%s λ) at %s MHz"
+msgstr ""
+"Segment lung pentru un curent cu variație rapidă: %s au %s m, se aștepta cel "
+"mult %s m (%s λ) la %s MHz"
+
+#: src/geometry.c:168
+#, c-format
+msgid ""
+"Segment too thick for thin-wire kernel: %s has length/radius %s, expected at "
+"least %s, or %s with an EK card"
+msgstr ""
+"Segment prea gros pentru nucleul de fir subțire: %s are raportul lungime/"
+"rază %s, se aștepta cel puțin %s sau %s cu un card EK"
+
+#: src/geometry.c:171
+#, c-format
+msgid ""
+"Segment too thick for thin-wire kernel: %s have length/radius %s, expected "
+"at least %s, or %s with an EK card"
+msgstr ""
+"Segment prea gros pentru nucleul de fir subțire: %s au raportul lungime/rază "
+"%s, se aștepta cel puțin %s sau %s cu un card EK"
+
+#: src/geometry.c:180
+#, c-format
+msgid ""
+"Segment too thick for extended kernel: %s has length/radius %s, expected at "
+"least %s"
+msgstr ""
+"Segment prea gros pentru nucleul extins: %s are raportul lungime/rază %s, se "
+"aștepta cel puțin %s"
+
+#: src/geometry.c:183
+#, c-format
+msgid ""
+"Segment too thick for extended kernel: %s have length/radius %s, expected at "
+"least %s"
+msgstr ""
+"Segment prea gros pentru nucleul extins: %s au raportul lungime/rază %s, se "
+"aștepta cel puțin %s"
+
+#: src/geometry.c:192
+#, c-format
+msgid ""
+"Thin-wire kernel imprecise: %s has length/radius %s, expected at least %s, "
+"or %s with an EK card, for error within 1%%"
+msgstr ""
+"Nucleu de fir subțire imprecis: %s are raportul lungime/rază %s, se aștepta "
+"cel puțin %s sau %s cu un card EK, pentru o eroare de cel mult 1%%"
+
+#: src/geometry.c:195
+#, c-format
+msgid ""
+"Thin-wire kernel imprecise: %s have length/radius %s, expected at least %s, "
+"or %s with an EK card, for error within 1%%"
+msgstr ""
+"Nucleu de fir subțire imprecis: %s au raportul lungime/rază %s, se aștepta "
+"cel puțin %s sau %s cu un card EK, pentru o eroare de cel mult 1%%"
+
+#: src/geometry.c:204
+#, c-format
+msgid ""
+"Extended kernel imprecise: %s has length/radius %s, expected at least %s for "
+"error within 1%%"
+msgstr ""
+"Nucleu extins imprecis: %s are raportul lungime/rază %s, se aștepta cel "
+"puțin %s pentru o eroare de cel mult 1%%"
+
+#: src/geometry.c:207
+#, c-format
+msgid ""
+"Extended kernel imprecise: %s have length/radius %s, expected at least %s "
+"for error within 1%%"
+msgstr ""
+"Nucleu extins imprecis: %s au raportul lungime/rază %s, se aștepta cel puțin "
+"%s pentru o eroare de cel mult 1%%"
+
+#: src/geometry.c:224
+#, c-format
+msgid ""
+"Segment below ground: tag %d segment %d reaches z = %.4g m, must be at least "
+"0 m"
+msgstr ""
+"Segment sub planul de masă: tagul %d segmentul %d ajunge la z = %.4g m, "
+"trebuie să fie cel puțin 0 m"
+
+#: src/geometry.c:243
+#, c-format
+msgid ""
+"Segment in or across mirror plane: tag %d segment %d runs %s = %.4g to %.4g "
+"m, must stay on one side"
+msgstr ""
+"Segment în planul de oglindire sau care îl traversează: tagul %d segmentul "
+"%d se întinde pe %s = %.4g până la %.4g m, trebuie să rămână de o singură "
+"parte"
+
+#: src/geometry.c:262
+#, c-format
+msgid ""
+"Patch center in mirror plane: is at (%.4g, %.4g, %.4g) m, its %s must not be "
+"0"
+msgstr ""
+"Centrul elementului Patch în planul de oglindire: este la (%.4g, %.4g, %.4g) "
+"m, coordonata %s nu trebuie să fie 0"
+
+#: src/geometry.c:510
 #, c-format
 msgid "Error in conect(): np > n"
 msgstr "Eroare în conect(): np > n"
 
-#: src/geometry.c:328 src/geometry.c:379
-#, c-format
-msgid "geometry data error: segment %d extends below ground\n"
-msgstr "eroare date geometrie: segmentul %d se extinde sub masă\n"
-
-#: src/geometry.c:332 src/geometry.c:383
+#: src/geometry.c:598
 #, c-format
 msgid ""
-"Geometry data error\n"
-"Segment extends below ground"
+"Segment lies in the ground: tag %d segment %d has both ends at z = 0 m, one "
+"end must be above 0 m"
 msgstr ""
-"Eroare date geometrie\n"
-"Segmentul se extinde sub masă"
+"Segment situat în planul de masă: tagul %d segmentul %d are ambele capete la "
+"z = 0 m, un capăt trebuie să fie peste 0 m"
 
-#: src/geometry.c:392
-#, c-format
-msgid "geometry data error: segment %d lies in ground plane\n"
-msgstr "eroare date geometrie: segmentul %d se află în planul de masă\n"
-
-#: src/geometry.c:396
-#, c-format
-msgid ""
-"Geometry data error\n"
-"Segment lies in ground plane"
-msgstr ""
-"Eroare date geometrie\n"
-"Segmentul se află în planul de masă"
-
-#: src/geometry.c:486
+#: src/geometry.c:689
 #, c-format
 msgid "Error: ipsym = 0"
 msgstr "Eroare: ipsym = 0"
 
-#: src/geometry.c:539
+#: src/geometry.c:745
 #, c-format
 msgid ""
-"Segment connection count exceeds a full mesh, which is unlikely: data.n=%ld "
-"segj.maxcon=%lu\n"
+"Segment connections too many: tag %d segment %d holds %d, must be at most "
+"%d, overlapping segments cause this"
 msgstr ""
-"Numărul de conexiuni ale segmentului depășește o rețea completă, ceea ce "
-"este improbabil: data.n=%ld segj.maxcon=%lu\n"
+"Prea multe conexiuni ale segmentului: tagul %d segmentul %d are %d, trebuie "
+"să fie cel mult %d, cauza o constituie segmentele suprapuse"
 
-#: src/geometry.c:544
+#: src/geometry.c:1369
 #, c-format
 msgid ""
-"Segment connection count exceeds a full mesh, which is unlikely!\n"
-"Check for overlapping or nearly-connected segments\n"
+"Quadrilateral patch not flat: its halves tilt %.4g° apart, must be at most "
+"%.4g°"
 msgstr ""
-"Numărul de conexiuni ale segmentului depășește o rețea completă, ceea ce "
-"este improbabil!\n"
-"Verificați segmentele suprapuse sau aproape conectate\n"
+"Element Patch patrulater neplan: jumătățile sale sunt înclinate cu %.4g° una "
+"față de alta, trebuie să fie cel mult %.4g°"
 
-#: src/geometry.c:786
-#, c-format
-msgid ""
-"check data, parameter specifying segment: position in a group of equal tags "
-"must not be zero\n"
-msgstr ""
-"verificați datele, parametrul care specifică segmentul: poziția într-un grup "
-"de tag-uri egale nu trebuie să fie zero\n"
-
-#: src/geometry.c:802
-#, c-format
-msgid "no segment has an itag of %d\n"
-msgstr "niciun segment nu are un itag de %d\n"
-
-#: src/geometry.c:1083
-#, c-format
-msgid ""
-"Corners of quadrilateral\n"
-"patch do not lie in a plane"
-msgstr ""
-"Colțurile patrulaterului\n"
-"patch-ul nu se află într-un plan"
-
-#: src/geometry.c:1188 src/geometry.c:1271 src/geometry.c:1355
-#, c-format
-msgid "geometry data error: segment %d lies in plane of symmetry\n"
-msgstr "eroare date geometrie: segmentul %d se află în planul de simetrie\n"
-
-#: src/geometry.c:1192 src/geometry.c:1275 src/geometry.c:1359
-#, c-format
-msgid ""
-"Geometry data error\n"
-"Segment lies in plane of symmetry"
-msgstr ""
-"Eroare date geometrie\n"
-"Segmentul se află în planul de simetrie"
-
-#: src/geometry.c:1228 src/geometry.c:1311 src/geometry.c:1392
-#, c-format
-msgid "geometry data error: patch %d lies in plane of symmetry\n"
-msgstr "eroare date geometrie: patch-ul %d se află în planul de simetrie\n"
-
-#: src/geometry.c:1232 src/geometry.c:1315 src/geometry.c:1396
-#, c-format
-msgid ""
-"Geometry data error\n"
-"Patch lies in plane of symmetry"
-msgstr ""
-"Eroare date geometrie\n"
-"Patch-ul se află în planul de simetrie"
-
-#: src/geometry.c:1505
-msgid "Probable invalid segment geometry.\n"
-msgstr "Geometrie segment probabil invalidă.\n"
-
-#: src/geometry.c:1507
-#, c-format
-msgid ""
-"Invalid segment geometry.\n"
-"See warnings in the console for detail.\n"
-"Trying to continue..."
-msgstr ""
-"Geometrie segment invalidă.\n"
-"Vedeți avertismentele din consolă pentru detalii.\n"
-"Se încearcă continuarea..."
-
-#: src/geometry.c:1538
-#, c-format
-msgid ""
-"tag=%d/seg=%d: endpoint distance=%.3e is too close (below connection "
-"threshold=%.3e); segment will connect to itself\n"
-msgstr ""
-"tag=%d/seg=%d: distanța punctului final=%.3e este prea mică (sub pragul de "
-"conexiune=%.3e); segmentul se va conecta la el însuși\n"
-
-#: src/geometry.c:1543
-#, c-format
-msgid "tag=%d: suppressing additional self-connection warnings\n"
-msgstr "tag=%d: suprimarea avertismentelor suplimentare de auto-conexiune\n"
-
-#: src/geometry.c:1589
-#, c-format
-msgid ""
-"tag=%d/seg=%d: coincides with tag=%d/seg=%d; NEC2 cannot separate the "
-"currents of coincident segments\n"
-msgstr ""
-"tag=%d/seg=%d: coincide cu tag=%d/seg=%d; NEC2 nu poate separa curenții "
-"segmentelor coincidente\n"
-
-#: src/geometry.c:1594
-#, c-format
-msgid "tag=%d: suppressing additional coincident segment warnings\n"
-msgstr ""
-"tag=%d: se suprimă avertismentele suplimentare despre segmente coincidente\n"
-
-#: src/geometry.c:1641
-#, c-format
-msgid ""
-"tag=%d/seg=%d: end gap=%.3e to tag=%d/seg=%d lies beyond connection "
-"threshold=%.3e but within %gx of it; NEC2 leaves these ends unconnected\n"
-msgstr ""
-"tag=%d/seg=%d: distanța de capăt gap=%.3e față de tag=%d/seg=%d depășește "
-"pragul de conectare threshold=%.3e, dar se încadrează în limita a %gx din "
-"acesta; NEC2 lasă aceste capete neconectate\n"
-
-#: src/geometry.c:1647
-#, c-format
-msgid "tag=%d: suppressing additional near-miss junction warnings\n"
-msgstr ""
-"tag=%d: se suprimă avertismentele suplimentare despre joncțiuni la limita "
-"conectării\n"
-
-#: src/geometry.c:1702
-#, c-format
-msgid ""
-"tag=%d/seg=%d: length=%.3e is too short (and close enough) to tag=%d/seg=%d "
-"length=%.3e that connection detection may fail or short\n"
-msgstr ""
-"tag=%d/seg=%d: lungimea=%.3e este prea mică (și suficient de aproape) de tag="
-"%d/seg=%d lungime=%.3e încât detectarea conexiunii poate eșua sau "
-"scurtcircuita\n"
-
-#: src/geometry.c:1708
-#, c-format
-msgid ""
-"tag=%d: suppressing additional connection detection may fail or short "
-"warnings\n"
-msgstr ""
-"tag=%d: suprimarea avertismentelor suplimentare de detectare conexiune "
-"eșuată sau scurtcircuit\n"
-
-#: src/geometry.c:1742
-#, c-format
-msgid ""
-"tag=%d/seg=%d: length/wavelength ratio of %.3f < 0.001; similarity of "
-"current components leads to numerical inaccuracies (min=0.001, fine=0.05, "
-"recommended <= 0.1)\n"
-msgstr ""
-"tag=%d/seg=%d: raportul lungime/lungime de undă de %.3f < 0.001; "
-"similaritatea componentelor de curent duce la inexactități numerice "
-"(min=0.001, bun=0.05, recomandat <= 0.1)\n"
-
-#: src/geometry.c:1747
-#, c-format
-msgid "tag=%d: suppressing additional short wavelength ratio errors\n"
-msgstr ""
-"tag=%d: suprimarea erorilor suplimentare de raport lungime de undă prea mic\n"
-
-#: src/geometry.c:1762
-#, c-format
-msgid ""
-"tag=%d/seg=%d: length/wavelength ratio of %.3f > 0.1; current sampling "
-"resolution limited by segment spacing (min=0.001, fine=0.05, recommended <= "
-"0.1)\n"
-msgstr ""
-"tag=%d/seg=%d: raportul lungime/lungime de undă de %.3f > 0.1; rezoluția de "
-"eșantionare a curentului limitată de distanța dintre segmente (min=0.001, "
-"bun=0.05, recomandat <= 0.1)\n"
-
-#: src/geometry.c:1767
-#, c-format
-msgid "tag=%d: suppressing additional long wavelength ratio warnings\n"
-msgstr ""
-"tag=%d: suprimarea avertismentelor suplimentare de raport lungime de undă "
-"prea mare\n"
-
-#: src/geometry.c:1782
-#, c-format
-msgid ""
-"tag=%d/seg=%d: length/wavelength ratio of %.3f > 0.05; shorter segments "
-"increase accuracy in regions of rapid current change (min=0.001, fine=0.05, "
-"recommended <=0.1)\n"
-msgstr ""
-"tag=%d/seg=%d: raportul lungime/lungime de undă de %.3f > 0.05; segmentele "
-"mai scurte cresc precizia în regiunile cu schimbare rapidă a curentului "
-"(min=0.001, bun=0.05, recomandat <=0.1)\n"
-
-#: src/geometry.c:1787
-#, c-format
-msgid "tag=%d: suppressing additional accuracy improvement suggestions\n"
-msgstr ""
-"tag=%d: suprimarea sugestiilor suplimentare de îmbunătățire a preciziei\n"
-
-#: src/geometry.c:1818
-#, c-format
-msgid ""
-"tag=%d/seg=%d: length/radius ratio of %.1f < 2.0; standard thin-wire kernel "
-"field error exceeds 1%% by a large margin (min=2.0, 1%%accurate=8.0)\n"
-msgstr ""
-"tag=%d/seg=%d: raportul lungime/rază de %.1f < 2.0; eroarea de câmp a "
-"kernelului standard de fir subțire depășește 1%% cu o marjă mare (min=2.0, "
-"1%%precizie=8.0)\n"
-
-#: src/geometry.c:1823
-#, c-format
-msgid "tag=%d: suppressing additional standard kernel ratio errors\n"
-msgstr "tag=%d: suprimarea erorilor suplimentare de raport kernel standard\n"
-
-#: src/geometry.c:1838
-#, c-format
-msgid ""
-"tag=%d/seg=%d: length/radius ratio of %.1f < 8.0; standard thin-wire kernel "
-"field error exceeds 1%% (min=2.0, 1%%accurate=8.0)\n"
-msgstr ""
-"tag=%d/seg=%d: raportul lungime/rază de %.1f < 8.0; eroarea de câmp a "
-"kernelului standard de fir subțire depășește 1%% (min=2.0, 1%%precizie=8.0)\n"
-
-#: src/geometry.c:1843
-#, c-format
-msgid "tag=%d: suppressing additional standard kernel ratio warnings\n"
-msgstr ""
-"tag=%d: suprimarea avertismentelor suplimentare de raport kernel standard\n"
-
-#: src/geometry.c:1859
-#, c-format
-msgid ""
-"tag=%d/seg=%d: length/radius ratio of %.1f < 0.5; extended thin-wire kernel "
-"field error exceeds 1%% by a large margin (min=0.5, 1%%accurate=2.0)\n"
-msgstr ""
-"tag=%d/seg=%d: raportul lungime/rază de %.1f < 0.5; eroarea de câmp a "
-"kernelului extins de fir subțire depășește 1%% cu o marjă mare (min=0.5, "
-"1%%precizie=2.0)\n"
-
-#: src/geometry.c:1864
-#, c-format
-msgid "tag=%d: suppressing additional extended kernel ratio errors\n"
-msgstr "tag=%d: suprimarea erorilor suplimentare de raport kernel extins\n"
-
-#: src/geometry.c:1879
-#, c-format
-msgid ""
-"tag=%d/seg=%d: length/radius ratio of %.1f < 2.0; extended thin-wire kernel "
-"field error exceeds 1%% (min=0.5, 1%%accurate=2.0)\n"
-msgstr ""
-"tag=%d/seg=%d: raportul lungime/rază de %.1f < 2.0; eroarea de câmp a "
-"kernelului extins de fir subțire depășește 1%% (min=0.5, 1%%precizie=2.0)\n"
-
-#: src/geometry.c:1884
-#, c-format
-msgid "tag=%d: suppressing additional extended kernel ratio warnings\n"
-msgstr ""
-"tag=%d: suprimarea avertismentelor suplimentare de raport kernel extins\n"
-
-#: src/geometry.c:1901
+#: src/geometry.c:2010
 #, c-format
 msgid "Skipping overlap check for %d segments (use --force-verify to enable)\n"
 msgstr ""
 "Se omite verificarea suprapunerii pentru %d segmente (utilizați --force-"
 "verify pentru activare)\n"
 
-#: src/geometry.c:1905
+#: src/geometry.c:2014
 #, c-format
 msgid "Forcing overlap check for %d segments\n"
 msgstr "Forțarea verificării suprapunerii pentru %d segmente\n"
 
-#: src/geometry.c:1917
-#, c-format
-msgid "skipping frequency-dependent checks - no frequency data\n"
-msgstr ""
-"verificările dependente de frecvență sunt omise - nu există date de "
-"frecvență\n"
-
-#: src/gnuplot.c:43
-msgid "Gnuplot Data"
-msgstr "Date Gnuplot"
-
-#: src/gnuplot.c:43 src/gnuplot.c:93 src/gnuplot.c:162
-#, c-format
+#: src/gnuplot.c:29
 msgid "Cannot save: the frequency sweep is incomplete"
 msgstr "Nu se poate salva: baleiajul de frecvență este incomplet"
 
-#: src/gnuplot.c:57
+#: src/gnuplot.c:31
+msgid ""
+"Cannot save: S-parameters need a feedpoint impedance, which this excitation "
+"does not provide"
+msgstr ""
+"Nu se poate salva: parametrii S necesită o impedanță de punct de alimentare, "
+"pe care această excitație nu o furnizează"
+
+#: src/gnuplot.c:95
+msgid "Gnuplot Data"
+msgstr "Date Gnuplot"
+
+#: src/gnuplot.c:109
 #, c-format
 msgid "# Reference impedance Z0 = %.2f Ohm\n"
 msgstr "# Impedanță de referință Z0 = %.2f Ohm\n"
 
-#: src/gnuplot.c:59
+#: src/gnuplot.c:111
 #, c-format
 msgid ""
 "# To plot in gnuplot you can modify this command.  Presently it plots MHz vs "
@@ -4838,66 +4904,57 @@ msgstr ""
 "prezent reprezintă MHz vs zreal și zimag:\n"
 
 # xnec2c-exempt: notation
-#: src/gnuplot.c:60
+#: src/gnuplot.c:112
 #, c-format
 msgid ""
 "#    plot for [i=2:3]  'filename.gplot' using 1:i with lines smooth bezier "
 "title columnhead(i);\n"
 msgstr ""
 
-#: src/gnuplot.c:93 src/gnuplot.c:103
+#: src/gnuplot.c:146
 msgid "Touchstone Data"
 msgstr "Date Touchstone"
 
-#: src/gnuplot.c:104
-#, c-format
-msgid ""
-"Cannot save: S-parameters need a feedpoint impedance, which this excitation "
-"does not provide"
-msgstr ""
-"Nu se poate salva: parametrii S necesită o impedanță de punct de alimentare, "
-"pe care această excitație nu o furnizează"
-
-#: src/gnuplot.c:120
+#: src/gnuplot.c:162
 #, c-format
 msgid "! Reference impedance Z0 = %.2f Ohm\n"
 msgstr "! Impedanță de referință Z0 = %.2f Ohm\n"
 
-#: src/gnuplot.c:162
+#: src/gnuplot.c:205
 msgid "CSV Data"
 msgstr "Date CSV"
 
-#: src/gnuplot.c:245
+#: src/gnuplot.c:288
 #, c-format
 msgid "# Near E field\n"
 msgstr "# Câmp E apropiat\n"
 
-#: src/gnuplot.c:272
+#: src/gnuplot.c:315
 #, c-format
 msgid "# Near H field\n"
 msgstr "# Câmp H apropiat\n"
 
-#: src/gnuplot.c:312
+#: src/gnuplot.c:355
 #, c-format
 msgid "# Poynting Vector\n"
 msgstr "# Vector Poynting\n"
 
-#: src/gnuplot.c:373
+#: src/gnuplot.c:416
 #, c-format
 msgid "# Radiation Pattern\n"
 msgstr "# Diagramă de radiație\n"
 
-#: src/gnuplot.c:508
+#: src/gnuplot.c:551
 #, c-format
 msgid "# structure patch segments\n"
 msgstr "# segmente patch structură\n"
 
-#: src/gnuplot.c:543
+#: src/gnuplot.c:586
 #, c-format
 msgid "# structure wire segments\n"
 msgstr "# segmente fir structură\n"
 
-#: src/gnuplot.c:573
+#: src/gnuplot.c:616
 #, c-format
 msgid ""
 "View with: gnuplot -e \"set terminal qt; splot '%s' with lines; pause mouse "
@@ -4906,11 +4963,11 @@ msgstr ""
 "Vizualizați cu: gnuplot -e \"set terminal qt; splot '%s' with lines; pause "
 "mouse close\"\n"
 
-#: src/gnuplot.c:585
+#: src/gnuplot.c:628
 msgid "Save Currents and Charges to CSV"
 msgstr "Salvează curenții și sarcinile în CSV"
 
-#: src/gnuplot.c:586
+#: src/gnuplot.c:629
 #, c-format
 msgid ""
 "You must enable current data by clicking \"Currents\" or \"Charges\"in the "
@@ -4919,11 +4976,11 @@ msgstr ""
 "Trebuie să activați datele de curent făcând clic pe \"Curenți\" sau \"Sarcini"
 "\" în fereastra principală xnec2c."
 
-#: src/gnuplot.c:651 src/gnuplot.c:661
+#: src/gnuplot.c:694 src/gnuplot.c:704
 msgid "Save Patch Currents to CSV"
 msgstr "Salvează curenții patch în CSV"
 
-#: src/gnuplot.c:652
+#: src/gnuplot.c:695
 #, c-format
 msgid ""
 "You must enable current data by clicking \"Currents\" or \"Charges\" in the "
@@ -4932,266 +4989,292 @@ msgstr ""
 "Trebuie să activați datele de curent făcând clic pe \"Curenți\" sau \"Sarcini"
 "\" în fereastra principală xnec2c."
 
-#: src/gnuplot.c:662
+#: src/gnuplot.c:705
 #, c-format
 msgid "No surface patches in this model."
 msgstr "Nu există suprafețe patch în acest model."
 
-#: src/ground.c:110
-#, c-format
-msgid "b less than a"
-msgstr "b mai mic decât a"
-
-#: src/ground.c:235
-#, c-format
-msgid "step size limited at z = %12.5E\n"
-msgstr "dimensiunea pasului limitată la Z = %12.5E\n"
-
-#: src/input.c:161
+#: src/input.c:74
 #, c-format
 msgid ""
-"Error reading Comments\n"
-"Unexpected EOF (End of File)"
+"Segment lacks length or radius: %s is %s m long with radius %s m, both must "
+"be above 0 m"
 msgstr ""
-"Eroare la citirea comentariilor\n"
-"EOF neașteptat (Sfârșit de fișier)"
+"Segment fără lungime sau rază: %s are lungimea de %s m și raza de %s m, "
+"ambele trebuie să fie peste 0 m"
 
-#: src/input.c:175
+#: src/input.c:77
 #, c-format
 msgid ""
-"Error reading Comments\n"
-"Comment mnemonic short or missing"
+"Segment lacks length or radius: %s are %s m long with radius %s m, both must "
+"be above 0 m"
 msgstr ""
-"Eroare la citirea comentariilor\n"
-"Mnemonicul comentariului scurt sau lipsă"
+"Segment fără lungime sau rază: %s au lungimea de %s m și raza de %s m, "
+"ambele trebuie să fie peste 0 m"
 
-#: src/input.c:186
+#: src/input.c:246
+#, c-format
+msgid "Spurious character %s: column %d, delete it"
+msgstr "Caracter parazit %s: coloana %d, ștergeți-l"
+
+#: src/input.c:260
 #, c-format
 msgid ""
-"Read_Comments():\n"
-" Error reading input file\n"
-"Comment mnemonic incorrect"
+"Card name incomplete: holds %d of its 2 letters, a line must start with a "
+"card name"
 msgstr ""
-"Read_Comments():\n"
-" Eroare la citirea fișierului de intrare\n"
-"Mnemonic comentariu incorect"
+"Nume de card incomplet: conține %d din cele 2 litere ale sale, o linie "
+"trebuie să înceapă cu un nume de card"
 
-#: src/input.c:253
-#, c-format
-msgid "%s data card error: Spurious character '%c' at column %d\n"
-msgstr "eroare card date %s: caracter neașteptat '%c' la coloana %d\n"
-
-#: src/input.c:359
-#, c-format
-msgid "%s: expression evaluation failed for \"%s\"\n"
-msgstr "%s: evaluarea expresiei a eșuat pentru \"%s\"\n"
-
-#: src/input.c:403
-#, c-format
-msgid "SY card: no line content available"
-msgstr "Card SY: conținut linie indisponibil"
-
-#: src/input.c:420
-#, c-format
-msgid "SY card: missing '=' in definition"
-msgstr "Card SY: lipsește '=' în definiție"
-
-#: src/input.c:459
-#, c-format
-msgid "SY card: symbol definition failed for %s=%s\n"
-msgstr "Card SY: definirea simbolului a eșuat pentru %s=%s\n"
-
-#: src/input.c:608
+#: src/input.c:276
 #, c-format
 msgid ""
-"GC card follows a GW card\n"
-"with non-zero wire radius"
+"Card name unknown: xnec2c reads no geometry or command card of this name"
 msgstr ""
-"Cardul GC urmează un card GW\n"
-"cu rază de fir nenulă"
+"Nume de card necunoscut: xnec2c nu citește niciun card de geometrie sau de "
+"comandă cu acest nume"
 
-#: src/input.c:622
+#: src/input.c:366
+#, c-format
+msgid "%s, in \"%s\""
+msgstr "%s, în \"%s\""
+
+#: src/input.c:475
+#, c-format
+msgid "Symbol %s overridden: Symbol Overrides sets %g, this card sets %g"
+msgstr ""
+"Simbolul %s este supus prevalării: Prevalări simboluri stabilește %g, acest "
+"card stabilește %g"
+
+#: src/input.c:502
+#, c-format
+msgid "Symbol definition missing: the card is empty, must hold name=value"
+msgstr ""
+"Definiția simbolului lipsește: cardul este gol, trebuie să conțină "
+"nume=valoare"
+
+#: src/input.c:521
+#, c-format
+msgid "Symbol definition %d incomplete: holds no =, must be name=value"
+msgstr ""
+"Definiția de simbol %d este incompletă: nu conține =, trebuie să fie "
+"nume=valoare"
+
+#: src/input.c:681
+#, c-format
+msgid "Tag increment (ITI) negative: is %d, must be at least %d"
+msgstr "Increment de tag (ITI) negativ: este %d, trebuie să fie cel puțin %d"
+
+#: src/input.c:704
+#, c-format
+msgid "First field (I1) not blank: is %d, must be 0 on this card"
+msgstr "Primul câmp (I1) nu este gol: este %d, trebuie să fie 0 pe acest card"
+
+#: src/input.c:814
 #, c-format
 msgid ""
-"Geometry data error\n"
-"No GC card for tapered wire"
+"GC card unexpected: GW line %d sets radius %g m, a taper requires radius 0"
 msgstr ""
-"Eroare date geometrie\n"
-"Lipsește cardul GC pentru fir conic"
+"Card GC neașteptat: GW linia %d stabilește raza %g m, o conicitate necesită "
+"raza 0"
 
-#: src/input.c:653
-#, c-format
-msgid "No GW card before GC card"
-msgstr "Niciun card GW înainte de cardul GC"
-
-#: src/input.c:662
-#, c-format
-msgid "Geometry GX data card error"
-msgstr "Eroare card date geometrie GX"
-
-#: src/input.c:686
-#, c-format
-msgid "Geometry GR data card error"
-msgstr "Eroare card date geometrie GR"
-
-#: src/input.c:744
-#, c-format
-msgid "No geometry data cards"
-msgstr "Nu există carduri de date geometrie"
-
-#: src/input.c:757
-#, c-format
-msgid "Probable invalid segment geometry (see above)\n"
-msgstr "Geometrie segment probabil invalidă (vedeți mai sus)\n"
-
-#: src/input.c:760
-#, c-format
-msgid "verify_segments() passed\n"
-msgstr "verify_segments() a trecut\n"
-
-#: src/input.c:797
-#, c-format
-msgid "segment data error: tag=%d si=%f, bi=%f\n"
-msgstr "eroare date segment: tag=%d si=%f, bi=%f\n"
-
-#: src/input.c:802
-#, c-format
-msgid "Segment data error, zero-length line?  See console."
-msgstr "Eroare date segment, linie de lungime zero? Vedeți consola."
-
-#: src/input.c:870
-#, c-format
-msgid "Patch data error"
-msgstr "Eroare date patch"
-
-#: src/input.c:900
+#: src/input.c:828
 #, c-format
 msgid ""
-"SC card follows an SP card\n"
-"with arbitrary patch type"
+"Wire radius (RAD) missing: is 0, must be above 0 unless a readable GC card "
+"follows"
 msgstr ""
-"Cardul SC urmează un card SP\n"
-"cu tip de patch arbitrar"
+"Raza firului (RAD) lipsește: este 0, trebuie să fie peste 0, cu excepția "
+"cazului în care urmează un card GC lizibil"
 
-#: src/input.c:923 src/input.c:946 src/input.c:967 src/input.c:987
-#: src/input.c:995
-#, c-format
-msgid "Patch data card error"
-msgstr "Eroare card date patch"
-
-#: src/input.c:1047
-#, c-format
-msgid "Ignoring CM card in geometry"
-msgstr "Se ignoră cardul CM din geometrie"
-
-#: src/input.c:1059
-#, c-format
-msgid "geometry data card error (nwire=%d)\n"
-msgstr "eroare card date geometrie (nwire=%d)\n"
-
-# xnec2c-exempt: symbol
-#: src/input.c:1060
-#, c-format
-msgid "%2s %3d %5d %10.5f %10.5f %10.5f %10.5f %10.5f %10.5f %10.5f\n"
-msgstr ""
-
-#: src/input.c:1075
-#, c-format
-msgid "Unrecognized geometry card"
-msgstr "Card de geometrie nerecunoscut"
-
-#: src/input.c:1100
-#, c-format
-msgid "Failed to initialize symbol table\n"
-msgstr "Inițializarea tabelei de simboluri a eșuat\n"
-
-#: src/input.c:1101
-#, c-format
-msgid "Failed to initialize symbol table"
-msgstr "Inițializarea tabelei de simboluri a eșuat"
-
-#: src/input.c:1235
-#, c-format
-msgid "No FR card: computing one step at the NEC-2 default %g MHz\n"
-msgstr ""
-"Fără card FR: se calculează un pas la valoarea implicită NEC-2 de %g MHz\n"
-
-#: src/input.c:1294
+#: src/input.c:858
 #, c-format
 msgid ""
-"Theta > 90 deg. with ground specified\n"
-"Please check RP card data and correct"
+"GC card unexpected: follows no readable GW card, a taper must directly "
+"follow its wire"
 msgstr ""
-"Theta > 90 grade cu plan de masă specificat\n"
-"Verificați datele cardului RP și corectați"
+"Card GC neașteptat: nu urmează după niciun card GW lizibil, o conicitate "
+"trebuie să urmeze imediat după firul său"
 
-#: src/input.c:1303 src/radiation.c:912
+#: src/input.c:867
+#, c-format
+msgid "Reflection digits (I2) negative: is %d, must be at least %d"
+msgstr ""
+"Cifre de reflectare (I2) negative: valoarea este %d, trebuie să fie cel "
+"puțin %d"
+
+#: src/input.c:889
+#, c-format
+msgid "Cylinder copy count (I2) negative: is %d, must be at least %d"
+msgstr ""
+"Număr de copii ale cilindrului (I2) negativ: este %d, trebuie să fie cel "
+"puțin %d"
+
+#: src/input.c:953
 #, c-format
 msgid ""
-"Theta > 90 deg with ground specified\n"
-"Please check RP card data and correct"
+"Structure empty: no card above GE creates a wire or patch, at least one must"
 msgstr ""
-"Theta > 90 grade cu plan de masă specificat\n"
-"Verificați datele cardului RP și corectați"
+"Structură goală: niciun card de deasupra cardului GE nu creează un fir sau "
+"un element Patch, cel puțin unul trebuie să o facă"
 
-#: src/input.c:1437
+#: src/input.c:1050
 #, c-format
-msgid "CP card is ignored: coupling calculation not implemented\n"
-msgstr "Cardul CP este ignorat: calculul cuplajului nu este implementat\n"
+msgid "Copy count (NRPT) negative: is %d, must be at least %d"
+msgstr "Număr de copii (NRPT) negativ: este %d, trebuie să fie cel puțin %d"
 
-#: src/input.c:1537
+#: src/input.c:1057
 #, c-format
-msgid "Skipping duplicate FR card at %g MHz\n"
-msgstr "Se omite cardul FR duplicat la %g MHz\n"
+msgid "First tag moved (ITS) out of range: is %g, must be from 0 to %d"
+msgstr ""
+"Primul tag deplasat (ITS) în afara intervalului: este %g, trebuie să fie de "
+"la 0 la %d"
 
-#: src/input.c:1602
+#: src/input.c:1091
 #, c-format
 msgid ""
-"Fix the GE/GN cards:\n"
-"The GE card specifies that a ground is present, but the GN indicates "
-"otherwise."
+"SC card missing: patch shape (NS) is %d, so a readable SC card must follow"
 msgstr ""
-"Corectați cardurile GE/GN:\n"
-"Cardul GE specifică prezența unui plan de masă, dar cardul GN indică altfel."
+"Cardul SC lipsește: forma elementului Patch (NS) este %d, deci trebuie să "
+"urmeze un card SC lizibil"
 
-#: src/input.c:1646
+#: src/input.c:1123
 #, c-format
 msgid ""
-"data fault on loading card no %d: itag step1 %d is greater than itag step2 "
-"%d\n"
+"SC card unexpected: SP line %d sets patch shape (NS) %d, which takes no SC "
+"card"
 msgstr ""
-"eroare date pe cardul de încărcare nr. %d: itag step1 %d este mai mare decât "
-"itag step2 %d\n"
+"Card SC neașteptat: SP linia %d stabilește forma elementului Patch (NS) %d, "
+"care nu admite niciun card SC"
 
-#: src/input.c:1796
+#: src/input.c:1165
 #, c-format
 msgid ""
-"Segment number\n"
-"error in NT or TL card"
+"SC card missing: an SM surface needs its third corner, so a readable SC card "
+"must follow"
 msgstr ""
-"Eroare număr segment\n"
-"în cardul NT sau TL"
+"Cardul SC lipsește: o suprafață SM necesită al 3-lea colț, deci trebuie să "
+"urmeze un card SC lizibil"
 
-#: src/input.c:1841
+#: src/input.c:1187
 #, c-format
-msgid "PQ and PT cards are ignored: printing to file not implemented\n"
+msgid "Patch count (NX) too small: is %d, must be at least %d"
 msgstr ""
-"Cardurile PQ și PT sunt ignorate: tipărirea în fișier nu este implementată\n"
+"Număr de elemente Patch (NX) prea mic: este %d, trebuie să fie cel puțin %d"
 
-#: src/input.c:1845
+#: src/input.c:1190
 #, c-format
-msgid "PL card is ignored: plotting to file not supported\n"
-msgstr "Cardul PL este ignorat: trasarea în fișier nu este acceptată\n"
+msgid "Patch count (NY) too small: is %d, must be at least %d"
+msgstr ""
+"Număr de elemente Patch (NY) prea mic: este %d, trebuie să fie cel puțin %d"
 
-#: src/input.c:1938
-msgid "Geometry card in command section"
-msgstr "Card de geometrie în secțiunea de comenzi"
+#: src/input.c:1211
+#, c-format
+msgid ""
+"SC card unexpected: continues no patch above it, only SP shapes (NS) 1 and 3 "
+"chain SC cards"
+msgstr ""
+"Card SC neașteptat: nu continuă niciun element Patch de deasupra, numai "
+"formele SP (NS) 1 și 3 înlănțuie carduri SC"
 
-#: src/input.c:1941
-msgid "Unrecognized command card"
-msgstr "Card de comandă nerecunoscut"
+#: src/input.c:1226
+#, c-format
+msgid "Patch shape (NS) unknown: is %d, must be 1 or 3 on a chained SC card"
+msgstr ""
+"Formă a elementului Patch (NS) necunoscută: este %d, trebuie să fie 1 sau 3 "
+"pe un card SC înlănțuit"
 
-#: src/input.c:1993
+#: src/input.c:1284
+#, c-format
+msgid ""
+"CT comment ignored: xnec2c reads comments from the CM cards above the "
+"geometry"
+msgstr ""
+"Comentariu CT ignorat: xnec2c citește comentariile din cardurile CM de "
+"deasupra geometriei"
+
+#: src/input.c:1304
+#, c-format
+msgid ""
+"GE card missing: %s is a command card, the geometry must end with a GE card"
+msgstr ""
+"Cardul GE lipsește: %s este un card de comandă, geometria trebuie să se "
+"încheie cu un card GE"
+
+#: src/input.c:1475
+#, c-format
+msgid ""
+"FR card missing: no card sets a frequency, so xnec2c computes %g MHz, the "
+"NEC-2 default"
+msgstr ""
+"Cardul FR lipsește: niciun card nu stabilește o frecvență, deci xnec2c "
+"calculează la %g MHz, valoarea implicită NEC-2"
+
+#: src/input.c:1540
+#, c-format
+msgid "Theta start (THETS) too large: is %g°, must be at most %g° over ground"
+msgstr ""
+"Valoare inițială theta (THETS) prea mare: este %g°, trebuie să fie cel mult "
+"%g° deasupra planului de masă"
+
+#: src/input.c:1549
+#, c-format
+msgid ""
+"Theta range too large: ends at %g°, expected at most %g° over ground, so "
+"xnec2c drops the rest"
+msgstr ""
+"Interval theta prea mare: se termină la %g°, se aștepta cel mult %g° "
+"deasupra planului de masă, deci xnec2c elimină restul"
+
+#: src/input.c:1675
+#, c-format
+msgid ""
+"CP card unsupported: xnec2c computes no antenna coupling, remove the card"
+msgstr ""
+"Card CP neacceptat: xnec2c nu calculează cuplajul dintre antene, eliminați "
+"cardul"
+
+#: src/input.c:1777
+#, c-format
+msgid ""
+"FR card repeated: an earlier FR card sweeps the same steps from %g MHz, so "
+"xnec2c skips this one"
+msgstr ""
+"Card FR repetat: un card FR anterior baleiază aceiași pași de la %g MHz, "
+"deci xnec2c îl omite pe acesta"
+
+#: src/input.c:1849
+#, c-format
+msgid ""
+"Ground mismatch: GE line %d sets a ground, this GN card sets free space "
+"(IPERF -1)"
+msgstr ""
+"Neconcordanță privind masa: GE linia %d stabilește o masă, acest card GN "
+"stabilește spațiu liber (IPERF -1)"
+
+#: src/input.c:2087
+#, c-format
+msgid "%s card unsupported: xnec2c writes no printed report, remove the card"
+msgstr ""
+"Card %s neacceptat: xnec2c nu scrie niciun raport tipărit, eliminați cardul"
+
+#: src/input.c:2093
+#, c-format
+msgid "PL card unsupported: xnec2c writes no NEC-2 plot file, remove the card"
+msgstr ""
+"Card PL neacceptat: xnec2c nu scrie niciun fișier de grafic NEC-2, eliminați "
+"cardul"
+
+#: src/input.c:2187
+#, c-format
+msgid ""
+"%s card misplaced: stands among the command cards, must stand above the GE "
+"card"
+msgstr ""
+"Card %s plasat greșit: se află printre cardurile de comandă, trebuie să se "
+"afle deasupra cardului GE"
+
+#: src/input.c:2251
 #, c-format
 msgid ""
 "Missing or surface-wave RP card: Radiation pattern and gain calculations "
@@ -5199,46 +5282,6 @@ msgid ""
 msgstr ""
 "Card RP lipsă sau pentru undă de suprafață: Calculele diagramei de radiație "
 "și câștigului sunt dezactivate\n"
-
-#: src/input.c:2020
-#, c-format
-msgid "Unexpected exit from while loop"
-msgstr "Ieșire neașteptată din bucla while"
-
-#: src/input.c:2144
-#, c-format
-msgid ""
-"Command data card error\n"
-"Mnemonic code too short or missing"
-msgstr ""
-"Eroare card date comandă\n"
-"Codul mnemonic este prea scurt sau lipsește"
-
-#: src/input.c:2182 src/input.c:2419
-#, c-format
-msgid ""
-"Data card error\n"
-"Spurious character in card"
-msgstr ""
-"Eroare card date\n"
-"Caracter neașteptat în card"
-
-#: src/input.c:2195 src/input.c:2228
-msgid "command data"
-msgstr "date de comandă"
-
-#: src/input.c:2390
-#, c-format
-msgid ""
-"Geometry data card error\n"
-"Card's mnemonic code too short or missing"
-msgstr ""
-"Eroare card date geometrie\n"
-"Codul mnemonic al cardului este prea scurt sau lipsește"
-
-#: src/input.c:2432 src/input.c:2464
-msgid "geometry data"
-msgstr "date de geometrie"
 
 #: src/interface.c:138
 #, c-format
@@ -5259,11 +5302,6 @@ msgstr "xnec2c Grafice frecvență: %s"
 #, c-format
 msgid "xnec2c Radiation Pattern: %s"
 msgstr "xnec2c Diagramă de radiație: %s"
-
-#: src/interface.c:171
-#, c-format
-msgid "Fatal Error: builder could not find object '%s'"
-msgstr "Eroare fatală: constructorul nu a găsit obiectul '%s'"
 
 #: src/interface.c:221
 #, c-format
@@ -5295,58 +5333,58 @@ msgstr ""
 msgid "failed to load animate.glade: %s\n"
 msgstr "eșec la încărcarea animate.glade: %s\n"
 
-#: src/main.c:116
+#: src/main.c:119
 msgid "none (no display)"
 msgstr "niciunul (fără afișare)"
 
-#: src/main.c:119
+#: src/main.c:122
 #, c-format
 msgid "Detected %s windowing backend\n"
 msgstr "Backend de fereastră detectat: %s\n"
 
-#: src/main.c:127
+#: src/main.c:130
 #, c-format
 msgid "--batch and --optimize are mutual exclusive.\n"
 msgstr "--batch și --optimize sunt mutual exclusive.\n"
 
-#: src/main.c:147
+#: src/main.c:150
 #, c-format
 msgid "input file path name too long ( > %d char )\n"
 msgstr "calea fișierului de intrare este prea lungă ( > %d caractere )\n"
 
-#: src/main.c:154
+#: src/main.c:157
 #, c-format
 msgid "unexpected argument '%s' does not appear to be a .nec file\n"
 msgstr "argumentul neașteptat '%s' nu pare a fi un fișier .nec\n"
 
-#: src/main.c:161
+#: src/main.c:164
 #, c-format
 msgid "unexpected argument: %s\n"
 msgstr "argument neașteptat: %s\n"
 
-#: src/main.c:167
+#: src/main.c:170
 #, c-format
 msgid "batch mode requires an input file\n"
 msgstr "modul lot necesită un fișier de intrare\n"
 
-#: src/main.c:177
+#: src/main.c:180
 #, c-format
 msgid "cannot open display: a running X11 or Wayland session is required\n"
 msgstr ""
 "nu se poate deschide display-ul: este necesară o sesiune X11 sau Wayland "
 "activă\n"
 
-#: src/main.c:200
+#: src/main.c:203
 #, c-format
 msgid "Forking %d jobs across %d processors.\n"
 msgstr "Se creează fork pentru %d lucrări pe %d procesoare.\n"
 
-#: src/main.c:213 src/main.c:221
+#: src/main.c:216 src/main.c:224
 #, c-format
 msgid "exiting after fatal error: pipe() failed"
 msgstr "se iese după eroare fatală: pipe() a eșuat"
 
-#: src/main.c:230
+#: src/main.c:233
 #, c-format
 msgid "exiting after fatal error: fork() failed"
 msgstr "se iese după eroare fatală: fork() a eșuat"
@@ -5360,27 +5398,27 @@ msgstr ""
 "Reporniți pentru a schimba biblioteca de fire MKL."
 
 # xnec2c-exempt: symbol
-#: src/mathlib.c:367 src/utils.c:789
+#: src/mathlib.c:386 src/utils.c:988
 #, c-format
 msgid "%s: %s\n"
 msgstr ""
 
-#: src/mathlib.c:372
+#: src/mathlib.c:391
 #, c-format
 msgid "%s: opened %s\n"
 msgstr "%s: deschis %s\n"
 
-#: src/mathlib.c:380
+#: src/mathlib.c:399
 #, c-format
 msgid "%s: library not found or nonfunctional, skipping: %s\n"
 msgstr "%s: bibliotecă negăsită sau nefuncțională, se omite: %s\n"
 
-#: src/mathlib.c:405
+#: src/mathlib.c:424
 #, c-format
 msgid "  %s: unable to bind %s: %s\n"
 msgstr "  %s: imposibil de legat %s: %s\n"
 
-#: src/mathlib.c:433
+#: src/mathlib.c:452
 #, c-format
 msgid ""
 "%s=%s is set, so thread counts are not chosen per job, which affects "
@@ -5389,17 +5427,17 @@ msgstr ""
 "%s=%s este definită, astfel numărul de fire de execuție nu este ales per "
 "lucrare, ceea ce afectează performanța\n"
 
-#: src/mathlib.c:453
+#: src/mathlib.c:472
 #, c-format
 msgid "%s: loaded\n"
 msgstr "%s: încărcat\n"
 
-#: src/mathlib.c:523
+#: src/mathlib.c:542
 #, c-format
 msgid "Migrated legacy mathlib index %d to ID '%s'\n"
 msgstr "Index mathlib moștenire %d migrat la ID '%s'\n"
 
-#: src/mathlib.c:528
+#: src/mathlib.c:547
 #, c-format
 msgid ""
 "Legacy mathlib index %d out of range [0-%d], triggering first-run scan\n"
@@ -5407,52 +5445,47 @@ msgstr ""
 "Index mathlib moștenire %d în afara intervalului [0-%d], declanșare scanare "
 "la prima rulare\n"
 
-#: src/mathlib.c:576
+#: src/mathlib.c:595
 #, c-format
 msgid "Mathlib ID '%s' not found in available libraries.\n"
 msgstr "ID Mathlib '%s' negăsit în bibliotecile disponibile.\n"
 
-#: src/mathlib.c:578
+#: src/mathlib.c:597
 #, c-format
 msgid "Mathlib '%s' is not available.\n"
 msgstr "Mathlib '%s' nu este disponibil.\n"
 
-#: src/mathlib.c:583
+#: src/mathlib.c:602
 #, c-format
 msgid "Selected first available mathlib: %s\n"
 msgstr "Selectat primul mathlib disponibil: %s\n"
 
-#: src/mathlib.c:683
+#: src/mathlib.c:702
 #, c-format
 msgid "[%d]: mathlib.available=0, skipping: %s\n"
 msgstr "[%d]: mathlib.available=0, se omite: %s\n"
 
-#: src/mathlib.c:733
-msgid "Batch Math Library"
-msgstr "Bibliotecă Matematică Lot"
-
-#: src/mathlib.c:734
-#, c-format
+#: src/mathlib.c:751
 msgid ""
 "Selecting a batched math library has no effect unless -j is specified on the "
 "command line. (However, this selection will be saved for next time xnec2c is "
-"opened.)\n"
+"opened.)"
 msgstr ""
-"Selectarea unei biblioteci matematice lot nu are efect dacă nu este "
-"specificat -j pe linia de comandă. (Totuși, această selecție va fi salvată "
-"pentru data viitoare când xnec2c este deschis.)\n"
+"Selectarea unei biblioteci matematice cu procesare în loturi nu are efect "
+"decât dacă -j este specificat în linia de comandă. (Totuși, această selecție "
+"va fi salvată pentru următoarea deschidere a xnec2c.)"
 
 # xnec2c-exempt: name
-#: src/mathlib.c:773
+#: src/mathlib.c:806
 #, c-format
 msgid "%s: benchmark=%d\n"
 msgstr ""
 
-#: src/mathlib.c:844
+#: src/mathlib.c:881
 msgid "Mathlib Help"
 msgstr "Ajutor Mathlib"
 
-#: src/mathlib.c:845
+#: src/mathlib.c:882
 msgid ""
 "Accelerated math libraries such as ATLAS, OpenBLAS and Intel MKL can speed "
 "up xnec2c EM simulations if available on your platform. Library detection "
@@ -5529,12 +5562,11 @@ msgstr ""
 "\n"
 "Textul este disponibil în terminal pentru copiere și lipire.\n"
 
-#: src/mathlib.c:880
+#: src/mathlib.c:917
 msgid "Mathlib Benchmark Help"
 msgstr "Ajutor Benchmark Mathlib"
 
-#: src/mathlib.c:882
-#, c-format
+#: src/mathlib.c:919
 msgid ""
 "Jobs are forked and run in parallel by xnec2c, whereas threads are used by "
 "the mathlib implementation to parallelize the linear algebra calculation of "
@@ -5635,12 +5667,22 @@ msgstr ""
 "baleiere are mai puține frecvențe rămase de calculat decât procesoare "
 "disponibile.\n"
 
-#: src/mathlib.c:981 src/mathlib.c:991 src/mathlib.c:998 src/mathlib.c:1004
-#: src/mathlib.c:1021 src/mathlib.c:1026 src/mathlib.c:1149
-msgid "Mathlib Benchmark"
-msgstr "Benchmark Mathlib"
+#: src/mathlib.c:1010
+msgid "Benchmarks are disabled while optimization is activated."
+msgstr "Benchmark-urile sunt dezactivate cât timp optimizarea este activată."
 
-#: src/mathlib.c:982
+#: src/mathlib.c:1012
+msgid "You must load a NEC2 input file before running benchmarks."
+msgstr ""
+"Trebuie să încărcați un fișier de intrare NEC2 înainte de a rula benchmark-"
+"uri."
+
+#: src/mathlib.c:1014
+msgid "You must select at least one math library to benchmark"
+msgstr ""
+"Trebuie să selectați cel puțin o bibliotecă matematică pentru benchmark"
+
+#: src/mathlib.c:1040
 #, c-format
 msgid ""
 "%s=%s states the thread count of every library that honors it, so a thread "
@@ -5652,20 +5694,7 @@ msgstr ""
 "fiecare trecere. Dezactivați-o și reporniți pentru a etalona numărul de fire "
 "de execuție."
 
-#: src/mathlib.c:992
-#, c-format
-msgid "Benchmarks are disabled while optimization is activated."
-msgstr "Benchmark-urile sunt dezactivate cât timp optimizarea este activată."
-
-#: src/mathlib.c:999
-#, c-format
-msgid "You must load a NEC2 input file before running benchmarks."
-msgstr ""
-"Trebuie să încărcați un fișier de intrare NEC2 înainte de a rula benchmark-"
-"uri."
-
-#: src/mathlib.c:1005
-#, c-format
+#: src/mathlib.c:1064
 msgid ""
 "Choosing a benchmark other than \"Single Job\" has no effect unless -j is "
 "specified on the command line."
@@ -5673,17 +5702,15 @@ msgstr ""
 "Alegerea unui benchmark altul decât \"Single Job\" nu are efect dacă -j nu "
 "este specificat pe linia de comandă."
 
-#: src/mathlib.c:1022
-#, c-format
-msgid "You must select at least one math library to benchmark"
-msgstr ""
-"Trebuie să selectați cel puțin o bibliotecă matematică pentru benchmark"
+#: src/mathlib.c:1104 src/mathlib.c:1108 src/mathlib.c:1235
+msgid "Mathlib Benchmark"
+msgstr "Benchmark Mathlib"
 
-#: src/mathlib.c:1027
+#: src/mathlib.c:1109
 msgid "Run the benchmark now?"
 msgstr "Rulați etalonul acum?"
 
-#: src/mathlib.c:1028
+#: src/mathlib.c:1110
 #, c-format
 msgid ""
 "This will run a frequency loop benchmark for each detected linear algebra "
@@ -5736,28 +5763,30 @@ msgstr ""
 "\n"
 "Acest dialog se va închide când etalonul se finalizează."
 
-#: src/mathlib.c:1088
+#: src/mathlib.c:1170
 #, c-format
 msgid "Starting %s benchmark (%s %d)\n"
 msgstr "Se pornește etalonul %s (%s %d)\n"
 
-#: src/mathlib.c:1098
+#: src/mathlib.c:1180
 #, c-format
-msgid "Benchmark sweep did not run: FR_cards=%d steps_total=%d\n"
-msgstr "Baleierea de etalonare nu a rulat: FR_cards=%d steps_total=%d\n"
+msgid "Benchmark sweep did not run: FR_cards=%d steps_total=%d sweep=%s\n"
+msgstr ""
+"Baleiajul de evaluare a performanței nu a rulat: FR_cards=%d steps_total=%d "
+"sweep=%s\n"
 
-#: src/mathlib.c:1103
+#: src/mathlib.c:1189
 #, c-format
 msgid "   %f seconds (%s %2d) %c\n"
 msgstr "   %f secunde (%s %2d) %c\n"
 
-#: src/mathlib.c:1132
+#: src/mathlib.c:1218
 msgid "measured once: this library keeps the thread count it was built with"
 msgstr ""
 "măsurată o dată: această bibliotecă păstrează numărul de fire de execuție cu "
 "care a fost construită"
 
-#: src/mathlib.c:1144
+#: src/mathlib.c:1230
 #, c-format
 msgid ""
 "\n"
@@ -5766,7 +5795,7 @@ msgstr ""
 "\n"
 "Cea mai rapidă bibliotecă matematică: %s (%s %d): %f secunde\n"
 
-#: src/mathlib.c:1147
+#: src/mathlib.c:1233
 #, c-format
 msgid ""
 "\n"
@@ -5775,7 +5804,7 @@ msgstr ""
 "\n"
 "Nu s-a găsit niciun rezultat? Acesta este un defect."
 
-#: src/mathlib.c:1200
+#: src/mathlib.c:1293
 #, c-format
 msgid ""
 "\n"
@@ -5805,39 +5834,28 @@ msgstr ""
 "* Consultați documentația Intel pentru mkl_set_threading_layer() pentru "
 "detalii.\n"
 
-#: src/mathlib.c:1433
+#: src/mathlib.c:1526
 #, c-format
 msgid "%s: thread count cannot be bounded, dlsym(%s): %s\n"
 msgstr "%s: numărul de fire de execuție nu poate fi limitat, dlsym(%s): %s\n"
 
 # xnec2c-exempt: name
-#: src/mathlib.c:1481
+#: src/mathlib.c:1574
 #, c-format
 msgid "dlsym(mkl_set_threading_layer): %s\n"
 msgstr ""
 
-# xnec2c-exempt: notation
-#: src/matrix.c:1239
-#, c-format
-msgid "pivot(%d)= %16.8E\n"
-msgstr ""
-
-#: src/matrix.c:1273
-#, c-format
-msgid "LU Decomposition Failed: %d\n"
-msgstr "Descompunerea LU a eșuat: %d\n"
-
-#: src/matrix.c:1352
+#: src/matrix.c:1450
 #, c-format
 msgid "symmetry error - nrow:%d ncol:%d\n"
 msgstr "eroare de simetrie - nrow:%d ncol:%d\n"
 
-#: src/matrix.c:1353
+#: src/matrix.c:1451
 #, c-format
 msgid "Symmetry error"
 msgstr "Eroare de simetrie"
 
-#: src/matrix.c:1457
+#: src/matrix.c:1555
 #, c-format
 msgid "Solving Failed: %d\n"
 msgstr "Rezolvarea a eșuat: %d\n"
@@ -6223,68 +6241,21 @@ msgid "mem-report %s:   frame %d %s\n"
 msgstr "mem-report %s:   cadru %d %s\n"
 
 # xnec2c-exempt: loanword
-#: src/nec2_model.c:297 src/nec2_model.c:301 src/nec2_model.c:305
+#: src/nec2_model.c:321 src/nec2_model.c:325 src/nec2_model.c:329
 msgid "Card"
 msgstr ""
 
-#: src/nec2_model.c:409
+#: src/nec2_model.c:433
 msgid "--- NEC2 Input File created or edited by "
 msgstr "--- Fișier de intrare NEC2 creat sau editat de "
 
-#: src/nec2_model.c:426
+#: src/nec2_model.c:450
 msgid "--- End Comments ---"
 msgstr "--- Sfârșit comentarii ---"
 
-#: src/nec2_model.c:592
-#, c-format
-msgid ""
-"List_Comments():\n"
-"Error reading input file\n"
-"Unexpected EOF (End of File)"
-msgstr ""
-"List_Comments():\n"
-"Eroare la citirea fișierului de intrare\n"
-"EOF neașteptat (Sfârșit de fișier)"
-
-#: src/nec2_model.c:602
-#, c-format
-msgid ""
-"List_Comments():\n"
-"Error reading input file\n"
-"Comment mnemonic short or missing"
-msgstr ""
-"List_Comments():\n"
-"Eroare la citirea fișierului de intrare\n"
-"Mnemonicul comentariului scurt sau lipsă"
-
-#: src/nec2_model.c:902
+#: src/nec2_model.c:1050
 msgid "End Comments"
 msgstr "Sfârșit comentarii"
-
-#: src/network.c:653
-#, c-format
-msgid "improper load type chosen, requested type is %d\n"
-msgstr "tip de sarcină necorespunzător ales, tipul solicitat este %d\n"
-
-#: src/network.c:654
-#, c-format
-msgid "Improper load type chose"
-msgstr "Tip de sarcină necorespunzător ales"
-
-#: src/network.c:742
-#, c-format
-msgid "loading data card error, no segment has an itag = %d\n"
-msgstr ""
-"eroare la cardul de date de încărcare, niciun segment nu are itag = %d\n"
-
-#: src/network.c:743
-#, c-format
-msgid ""
-"Loading data card\n"
-"Tag number mismatch error"
-msgstr ""
-"Încărcare card de date\n"
-"Eroare de nepotrivire a numărului de tag"
 
 #: src/opengl-engine/opengl_axes.c:130
 #, c-format
@@ -6674,78 +6645,59 @@ msgstr "Calcul: weight × reduce(transform(value, target, exp))"
 msgid "Remove this objective"
 msgstr "Eliminarea acestui obiectiv"
 
-#: src/opt_ui_goals.c:321
+#: src/opt_ui_goals.c:322
 msgid "Measurement"
 msgstr "Măsurare"
 
-#: src/opt_ui_goals.c:322 src/sy_overrides.c:819
+#: src/opt_ui_goals.c:323 src/sy_overrides.c:825
 msgid "Value"
 msgstr "Valoare"
 
-#: src/opt_ui_goals.c:323
+#: src/opt_ui_goals.c:324
 msgid "Transform →"
 msgstr "Transformare →"
 
-#: src/opt_ui_goals.c:324
+#: src/opt_ui_goals.c:325
 msgid "Target"
 msgstr "Țintă"
 
-#: src/opt_ui_goals.c:325
+#: src/opt_ui_goals.c:326
 msgid "Exp →"
 msgstr "Exponent →"
 
-#: src/opt_ui_goals.c:326
+#: src/opt_ui_goals.c:327
 msgid "Reduce →"
 msgstr "Reducere →"
 
-#: src/opt_ui_goals.c:327
+#: src/opt_ui_goals.c:328
 msgid "Weight"
 msgstr "Pondere"
 
-#: src/opt_ui_goals.c:328
+#: src/opt_ui_goals.c:329
 msgid "MHz lo"
 msgstr "Limită inferioară (MHz)"
 
-#: src/opt_ui_goals.c:329
+#: src/opt_ui_goals.c:330
 msgid "MHz hi →"
 msgstr "Limită superioară (MHz) →"
 
-#: src/opt_ui_goals.c:330
+#: src/opt_ui_goals.c:331
 msgid "Formula →"
 msgstr "Formulă →"
 
-#: src/opt_ui_goals.c:331
+#: src/opt_ui_goals.c:332
 msgid "Score"
 msgstr "Scor"
 
-#: src/opt_ui_goals.c:360
+#: src/opt_ui_goals.c:361
 msgid "Optimizer minimizes this value"
 msgstr "Optimizatorul minimizează această valoare"
 
-#: src/opt_ui_goals.c:367
+#: src/opt_ui_goals.c:368
 msgid "+ Add Metric"
 msgstr "+ Adăugare indicator"
 
-#: src/opt_ui_session.c:95
-#, c-format
-msgid "%s  [Complete]"
-msgstr "%s  [Finalizat]"
-
-#: src/opt_ui_session.c:99
-#, c-format
-msgid "opt_ui: optimization finished, best fitness: %.6g\n"
-msgstr "opt_ui: optimizare finalizată, aptitudine maximă: %.6g\n"
-
-#: src/opt_ui_session.c:138
-#, c-format
-msgid ""
-"No variables are flagged for optimization.\n"
-"Check the Opt column for variables to optimize."
-msgstr ""
-"Nicio variabilă nu este marcată pentru optimizare.\n"
-"Variabilele de optimizat se bifează în coloana Optimizare."
-
-#: src/opt_ui_session.c:171
+#: src/opt_ui_session.c:76
 #, c-format
 msgid ""
 "%d variable(s) have min >= max: %s\n"
@@ -6755,8 +6707,7 @@ msgstr ""
 "Se stabilesc valori minime și maxime diferite pentru fiecare variabilă "
 "optimizată."
 
-#: src/opt_ui_session.c:201
-#, c-format
+#: src/opt_ui_session.c:116
 msgid ""
 "No fitness goals are enabled.\n"
 "Check at least one metric in the Fitness Goals grid."
@@ -6764,11 +6715,37 @@ msgstr ""
 "Niciun obiectiv de optimizare nu este activat.\n"
 "Se bifează cel puțin un indicator în grila Obiective de optimizare."
 
-#: src/opt_ui_session.c:292
+#: src/opt_ui_session.c:143
+msgid ""
+"No variables are flagged for optimization.\n"
+"Check the Opt column for variables to optimize."
+msgstr ""
+"Nicio variabilă nu este marcată pentru optimizare.\n"
+"Variabilele de optimizat se bifează în coloana Optimizare."
+
+#: src/opt_ui_session.c:182
+msgid ""
+"An optimization is running.\n"
+"Wait for it to finish or press Cancel Optimization."
+msgstr ""
+"O optimizare este în curs.\n"
+"Așteptați finalizarea acesteia sau apăsați Anulează optimizarea."
+
+#: src/opt_ui_session.c:255
+#, c-format
+msgid "%s  [Complete]"
+msgstr "%s  [Finalizat]"
+
+#: src/opt_ui_session.c:259
+#, c-format
+msgid "opt_ui: optimization finished, best fitness: %.6g\n"
+msgstr "opt_ui: optimizare finalizată, aptitudine maximă: %.6g\n"
+
+#: src/opt_ui_session.c:393
 msgid "Starting..."
 msgstr "Se pornește…"
 
-#: src/opt_ui_session.c:302
+#: src/opt_ui_session.c:403
 #, c-format
 msgid ""
 "Optimization failed to start.\n"
@@ -6777,7 +6754,7 @@ msgstr ""
 "Optimizarea nu a putut fi pornită.\n"
 "Detaliile se găsesc în terminal."
 
-#: src/opt_ui_session.c:349
+#: src/opt_ui_session.c:450
 #, c-format
 msgid ""
 "Pass %d/%d  Iter %d  Evals %d  Fitness %.6g  Best %.6g  Stagnant %d  Cache "
@@ -7102,16 +7079,7 @@ msgstr "var '%s' nepotrivire dimensiune round_result\n"
 msgid "var '%s' round_result has element <= 0\n"
 msgstr "var '%s' round_result are element <= 0\n"
 
-#: src/radiation.c:1095
-#, c-format
-msgid ""
-"Average gain %.4f exceeds expected %.4f; check RP theta/phi ranges or model "
-"geometry\n"
-msgstr ""
-"Câștig mediu %.4f depășește valoarea așteptată %.4f; se verifică domeniile "
-"theta/phi ale cardului RP sau geometria modelului\n"
-
-#: src/radiation.c:1099
+#: src/radiation.c:1122
 #, c-format
 msgid ""
 "Average gain: %.4f (%.2f dBi), efficiency: %.1f%%, solid angle: %.4f * pi "
@@ -7161,12 +7129,12 @@ msgstr ""
 "citirile de câștig sunt scalate la %s, restaurate din sesiunea anterioară; "
 "selectați Câștig total pentru a citi câștigul total\n"
 
-#: src/rc_config.c:1558
+#: src/rc_config.c:1561
 #, c-format
 msgid "stat failed for %s: %s\n"
 msgstr "stat eșuat pentru %s: %s\n"
 
-#: src/rc_config.c:1564
+#: src/rc_config.c:1567
 #, c-format
 msgid ""
 "Fixed %s directory permissions from 0%o to 0%o from bug introduced in "
@@ -7175,49 +7143,49 @@ msgstr ""
 "Corectat permisiuni director %s de la 0%o la 0%o din cauza unui bug introdus "
 "în 4e62893b.\n"
 
-#: src/rc_config.c:1597
+#: src/rc_config.c:1600
 #, c-format
 msgid "%s:%d: Line not parsed: %s\n"
 msgstr "%s:%d: Linie neparsată: %s\n"
 
-#: src/rc_config.c:1603
+#: src/rc_config.c:1606
 #, c-format
 msgid "%s:%d: Early end of file for %s: %s \n"
 msgstr "%s:%d: Sfârșit de fișier prematur pentru %s: %s \n"
 
-#: src/rc_config.c:1628
+#: src/rc_config.c:1631
 #, c-format
 msgid "%s:%d: parse error (%s): %s \n"
 msgstr "%s:%d: eroare de parsare (%s): %s \n"
 
-#: src/rc_config.c:1642
+#: src/rc_config.c:1645
 #, c-format
 msgid "Invalid sky model index %d in config, resetting to default\n"
 msgstr "Index model cer invalid %d în configurație, resetare la implicit\n"
 
-#: src/rc_config.c:1648
+#: src/rc_config.c:1651
 #, c-format
 msgid "Invalid earth model index %d in config, resetting to default\n"
 msgstr "Index model pământ invalid %d în configurație, resetare la implicit\n"
 
-#: src/rc_config.c:1654
+#: src/rc_config.c:1657
 #, c-format
 msgid "Invalid interp method %d in config, resetting to default\n"
 msgstr "Metodă interpolare invalidă %d în configurație, resetare la implicit\n"
 
-#: src/rc_config.c:1662
+#: src/rc_config.c:1665
 #, c-format
 msgid "Invalid flow visualization mode %d in config, resetting to default\n"
 msgstr ""
 "Mod de vizualizare a fluxului nevalid %d în configurație, se resetează la "
 "valoarea implicită\n"
 
-#: src/rc_config.c:1827
+#: src/rc_config.c:1830
 #, c-format
 msgid "batch mode: skipping configuration save\n"
 msgstr "mod batch: se omite salvarea configurației\n"
 
-#: src/rc_config.c:1849
+#: src/rc_config.c:1852
 #, c-format
 msgid "cannot open xnec2c's config file %s: %s\n"
 msgstr "nu se poate deschide fișierul de configurare xnec2c %s: %s\n"
@@ -7260,21 +7228,7 @@ msgstr "Model de sol"
 msgid "Interpolation"
 msgstr "Interpolare"
 
-#: src/rdpattern_ui.c:42
-msgid ""
-"Animation requires near field data.\n"
-"\n"
-"E-field animation: Add NE card to NEC file\n"
-"H-field animation: Add NH card to NEC file\n"
-"Poynting vector: Add both NE and NH cards"
-msgstr ""
-"Animația necesită date de câmp apropiat.\n"
-"\n"
-"Animație câmp E: Adăugați cardul NE în fișierul NEC\n"
-"Animație câmp H: Adăugați cardul NH în fișierul NEC\n"
-"Vector Poynting: Adăugați ambele carduri NE și NH"
-
-#: src/rdpattern_ui.c:62
+#: src/rdpattern_ui.c:52
 msgid ""
 "Choose the static near-field vector presentation.\n"
 "Close the animation window to enable this setting."
@@ -7282,7 +7236,7 @@ msgstr ""
 "Alege prezentarea vectorilor statici de câmp apropiat.\n"
 "Închide fereastra de animație pentru a activa această setare."
 
-#: src/rdpattern_ui.c:64
+#: src/rdpattern_ui.c:54
 msgid ""
 "Choose the static near-field vector presentation.\n"
 "Applies while the animation window is closed."
@@ -7290,18 +7244,18 @@ msgstr ""
 "Alege prezentarea vectorilor statici de câmp apropiat.\n"
 "Se aplică cât timp fereastra de animație este închisă."
 
-#: src/rdpattern_ui.c:132
+#: src/rdpattern_ui.c:122
 #, c-format
 msgid "gain_style %d out of range [0..%d], defaulting to GS_LINP\n"
 msgstr "gain_style %d în afara intervalului [0..%d], implicit GS_LINP\n"
 
-#: src/rdpattern_ui.c:547
+#: src/rdpattern_ui.c:507
 msgid "Gain in the direction of the viewer, for the current view angles."
 msgstr ""
 "Câștigul în direcția vizualizatorului, pentru unghiurile de vizualizare "
 "curente."
 
-#: src/rdpattern_ui.c:549
+#: src/rdpattern_ui.c:509
 msgid ""
 "Brightness temperature in the direction of the viewer, for the current view "
 "angles."
@@ -7309,7 +7263,7 @@ msgstr ""
 "Temperatura de luminozitate în direcția vizualizatorului, pentru unghiurile "
 "de vizualizare curente."
 
-#: src/rdpattern_ui.c:569 src/rdpattern_ui.c:575
+#: src/rdpattern_ui.c:529 src/rdpattern_ui.c:535
 msgid ""
 "Observation elevation angle. Shifts sky/earth boundary for antenna "
 "temperature evaluation. 0° = horizon."
@@ -7317,7 +7271,7 @@ msgstr ""
 "Unghiul de elevare a observației. Deplasează limita cer/pământ pentru "
 "evaluarea temperaturii antenei. 0° = orizont."
 
-#: src/rdpattern_ui.c:572 src/rdpattern_ui.c:578
+#: src/rdpattern_ui.c:532 src/rdpattern_ui.c:538
 msgid ""
 "Observation elevation for antenna temperature.\n"
 "Select Gain Style → Noise Temperature to enable."
@@ -7325,7 +7279,7 @@ msgstr ""
 "Elevație de observație pentru temperatura antenei.\n"
 "Selectați Stil Câștig → Temperatură de Zgomot pentru a activa."
 
-#: src/rdpattern_ui.c:581
+#: src/rdpattern_ui.c:541
 msgid ""
 "Independent sky, earth, and interpolation selectors for noise temperature "
 "models."
@@ -7333,7 +7287,7 @@ msgstr ""
 "Selectoare independente cer, pământ și interpolare pentru modelele de "
 "temperatură de zgomot."
 
-#: src/rdpattern_ui.c:583
+#: src/rdpattern_ui.c:543
 msgid ""
 "Sky and earth noise temperature models.\n"
 "Select Gain Style → Noise Temperature to enable."
@@ -7341,83 +7295,83 @@ msgstr ""
 "Modele de temperatură de zgomot cer și pământ.\n"
 "Selectați Stil Câștig → Temperatură de Zgomot pentru a activa."
 
-#: src/rdpattern_ui.c:725
+#: src/rdpattern_ui.c:686
 msgid "Shift+Scroll to Scale Structure"
 msgstr "Shift+Scroll pentru scalarea structurii"
 
-#: src/rdpattern_ui.c:866
+#: src/rdpattern_ui.c:827
 msgid "Total Gain"
 msgstr "Câștig total"
 
-#: src/rdpattern_ui.c:867
+#: src/rdpattern_ui.c:828
 msgid "Horizontal Polarization"
 msgstr "Polarizare Orizontală"
 
-#: src/rdpattern_ui.c:868
+#: src/rdpattern_ui.c:829
 msgid "Vertical Polarization"
 msgstr "Polarizare Verticală"
 
-#: src/rdpattern_ui.c:869
+#: src/rdpattern_ui.c:830
 msgid "RH Circular Polarization"
 msgstr "Polarizare Circulară Dreapta"
 
-#: src/rdpattern_ui.c:870
+#: src/rdpattern_ui.c:831
 msgid "LH Circular Polarization"
 msgstr "Polarizare Circulară Stânga"
 
-#: src/rdpattern_ui.c:921
+#: src/rdpattern_ui.c:882
 msgid "Linear Power"
 msgstr "Putere Liniară"
 
-#: src/rdpattern_ui.c:922
+#: src/rdpattern_ui.c:883
 msgid "Linear Voltage"
 msgstr "Tensiune Liniară"
 
-#: src/rdpattern_ui.c:923
+#: src/rdpattern_ui.c:884
 msgid "ARRL Scale"
 msgstr "Scară ARRL"
 
-#: src/rdpattern_ui.c:924
+#: src/rdpattern_ui.c:885
 msgid "Logarithmic Scale"
 msgstr "Scară Logaritmică"
 
-#: src/rdpattern_ui.c:925
+#: src/rdpattern_ui.c:886
 msgid "Noise Temperature"
 msgstr "Temperatură de zgomot"
 
-#: src/rdpattern_ui.c:926
+#: src/rdpattern_ui.c:887
 msgid "Noise Temp (log scale)"
 msgstr "Temp. Zgomot (scară log)"
 
-#: src/rdpattern_ui.c:944
+#: src/rdpattern_ui.c:905
 msgid "Radiation Pattern: - "
 msgstr "Diagramă de radiație: - "
 
-#: src/rdpattern_ui.c:956
+#: src/rdpattern_ui.c:917
 msgid " - Sky:"
 msgstr " - Cer:"
 
-#: src/rdpattern_ui.c:958
+#: src/rdpattern_ui.c:919
 msgid " - Earth:"
 msgstr " - Pământ:"
 
-#: src/rdpattern_ui.c:968
+#: src/rdpattern_ui.c:929
 msgid "Near Fields:"
 msgstr "Câmpuri apropiate:"
 
-#: src/rdpattern_ui.c:970
+#: src/rdpattern_ui.c:931
 msgid " - E Field"
 msgstr " - Câmp E"
 
-#: src/rdpattern_ui.c:972
+#: src/rdpattern_ui.c:933
 msgid " - H Field"
 msgstr " - Câmp H"
 
-#: src/rdpattern_ui.c:974
+#: src/rdpattern_ui.c:935
 msgid " - Poynting Vector"
 msgstr " - Vector Poynting"
 
-#: src/rdpattern_ui.c:985
+#: src/rdpattern_ui.c:946
 msgid "Frequency Data Plots - "
 msgstr "Grafice date frecvență - "
 
@@ -7522,7 +7476,7 @@ msgstr "Setări generale"
 msgid "Color"
 msgstr "Culoare"
 
-#: src/settings/render_settings_common.c:142 src/sy_overrides.c:1140
+#: src/settings/render_settings_common.c:142 src/sy_overrides.c:1146
 #, c-format
 msgid "failed to load glade: %s\n"
 msgstr "eșec la încărcarea glade: %s\n"
@@ -7571,16 +7525,6 @@ msgstr "cerere de terminare primită, se iese\n"
 #, c-format
 msgid "default exit with signal: %d\n"
 msgstr "ieșire implicită cu semnalul: %d\n"
-
-#: src/somnec.c:302
-#, c-format
-msgid "Hankel not valid for z = 0"
-msgstr "Hankel nu este valid pentru Z = 0"
-
-#: src/somnec.c:807
-#, c-format
-msgid "No convergence"
-msgstr "Fără convergență"
 
 #: src/sy_expr.c:137
 msgid "(further errors suppressed)\n"
@@ -7650,54 +7594,61 @@ msgstr "linie malformată (fără două puncte): %s"
 msgid "Loaded %d symbol overrides from %s\n"
 msgstr "S-au încărcat %d suprascrieri de simboluri din %s\n"
 
-#: src/sy_expr.c:1471
+#: src/sy_expr.c:1510
 #, c-format
 msgid "cannot open %s for writing: %s\n"
 msgstr "nu se poate deschide %s pentru scriere: %s\n"
 
-#: src/sy_expr.c:1493
+#: src/sy_expr.c:1532
 #, c-format
 msgid "Saved %d symbol overrides to %s\n"
 msgstr "Salvate %d suprascrieri de simboluri în %s\n"
 
-#: src/sy_overrides.c:819
+#: src/sy_overrides.c:825
 msgid "Symbol"
 msgstr "Simbol"
 
-#: src/sy_overrides.c:819
+#: src/sy_overrides.c:825
 msgid "Override"
 msgstr "Prevalare"
 
-#: src/sy_overrides.c:819
+#: src/sy_overrides.c:825
 msgid "Opt"
 msgstr "Optimizare"
 
-#: src/sy_overrides.c:819
+#: src/sy_overrides.c:825
 msgid "Min"
 msgstr "Minim"
 
-#: src/sy_overrides.c:819
+#: src/sy_overrides.c:825
 msgid "Max"
 msgstr "Maxim"
 
-#: src/sy_overrides.c:819
+#: src/sy_overrides.c:825
 msgid "Expression"
 msgstr "Expresie"
 
-#: src/sy_overrides.c:1154
+#: src/sy_overrides.c:1160
 #, c-format
 msgid "failed to get widgets from glade\n"
 msgstr "eșec la obținerea widget-urilor din glade\n"
 
-#: src/sy_overrides.c:1272
+#: src/sy_overrides.c:1376
+#, c-format
+msgid "Symbol Overrides lists no symbol %s, so no override box takes focus\n"
+msgstr ""
+"Prevalări simboluri nu conține niciun simbol %s, deci nicio casetă de "
+"prevalare nu primește focalizarea\n"
+
+#: src/sy_overrides.c:1426
 msgid "Input Symbols"
 msgstr "Simboluri de intrare"
 
-#: src/sy_overrides.c:1289
+#: src/sy_overrides.c:1443
 msgid "Calculated Symbols"
 msgstr "Simboluri calculate"
 
-#: src/sy_overrides.c:1534
+#: src/sy_overrides.c:1691
 msgid ""
 "Controls whether this parameter overrides the NEC model value.\n"
 "Uncheck Opt to control independently."
@@ -7741,48 +7692,40 @@ msgstr "tema '%s' nu a fost găsită, se folosește cea veche\n"
 msgid "width '%s' invalid, keeping current value\n"
 msgstr "lățimea '%s' invalidă, se păstrează valoarea curentă\n"
 
-#: src/utils.c:300 src/utils.c:305
-#, c-format
-msgid ""
-"\n"
-"=== Notice: %s ===\n"
-"%s\n"
-"\n"
-msgstr ""
-"\n"
-"=== Notificare: %s ===\n"
-"%s\n"
-"\n"
-
-#: src/utils.c:452 src/utils.c:454
+#: src/utils.c:638 src/utils.c:640
 #, c-format
 msgid "Stop during freq loop, deadlock prevented: %s\n"
 msgstr "Stop în timpul buclei de frecvență, blocaj prevenit: %s\n"
 
-#: src/utils.c:744
+#: src/utils.c:943
 #, c-format
 msgid "applying an OpenMP budget of %d threads\n"
 msgstr "se aplică un buget OpenMP de %d fire de execuție\n"
 
-#: src/utils.c:759
+#: src/utils.c:958
 #, c-format
 msgid "%s[%d]: %f seconds\n"
 msgstr "%s[%d]: %f secunde\n"
 
+#: src/utils.c:983
+#, c-format
+msgid "xnec2c[%d]: %s: Failed to open file: %s\n"
+msgstr "xnec2c[%d]: %s: Deschiderea fișierului a eșuat: %s\n"
+
 # xnec2c-exempt: loanword
-#: src/utils.c:1224
+#: src/utils.c:1423
 #, c-format
 msgid "  Backtrace:\n"
 msgstr ""
 
 # xnec2c-exempt: symbol
-#: src/utils.c:1226
+#: src/utils.c:1425
 #, c-format
 msgid "    %d. %s\n"
 msgstr ""
 
 # xnec2c-exempt: symbol
-#: src/utils.c:1253
+#: src/utils.c:1452
 #, c-format
 msgid "%s:\n"
 msgstr ""
@@ -7823,153 +7766,134 @@ msgstr ""
 "validare: vizualizatorul de structură resetat la orientarea implicită pentru "
 "reproductibilitate\n"
 
-#: src/validation_dump.c:621 src/validation_dump.c:627
+#: src/validation_dump.c:621
 msgid "Validation Tree"
 msgstr "Arbore de validare"
 
 #: src/validation_dump.c:621
 #, c-format
-msgid "Cannot save: frequency loop not done"
-msgstr "Nu se poate salva: bucla de frecvență nu este finalizată"
-
-#: src/validation_dump.c:627
-#, c-format
 msgid "Cannot create output directory"
 msgstr "Nu se poate crea directorul de ieșire"
 
-#: src/validation_dump.c:659
+#: src/validation_dump.c:653
 #, c-format
 msgid "validation tree written to: %s\n"
 msgstr "arbore de validare scris în: %s\n"
 
-#: src/xnec2c.c:319
-#, c-format
-msgid ""
-"complex dielectric constant from file: %12.5E%+12.5Ej, requested: %12.5E"
-"%+12.5Ej\n"
-msgstr ""
-"constantă dielectrică complexă din fișier: %12.5E%+12.5Ej, solicitată: %12.5E"
-"%+12.5Ej\n"
-
-#: src/xnec2c.c:322
-#, c-format
-msgid "Ground_Parameters():Error in ground parameters"
-msgstr "Ground_Parameters():Eroare în parametrii de sol"
-
-#: src/xnec2c.c:793
+#: src/xnec2c.c:810
 #, c-format
 msgid "%.6f MHz: %f seconds. (%s)\n"
 msgstr "%.6f MHz: %f secunde. (%s)\n"
 
-#: src/xnec2c.c:1124
+#: src/xnec2c.c:1175
 #, c-format
 msgid ""
 "step %d raced: dispatched %.6f MHz, current %.6f MHz; will recalculate\n"
 msgstr ""
 "pasul %d în competiție: expediat %.6f MHz, curent %.6f MHz; se va recalcula\n"
 
-#: src/xnec2c.c:1283
+#: src/xnec2c.c:1412
 #, c-format
 msgid "child %d has invalid pipe fd during forked collect\n"
 msgstr ""
 "procesul copil %d are un fd de pipe invalid în timpul colectării ramificate\n"
 
-#: src/xnec2c.c:1331
+#: src/xnec2c.c:1460
 #, c-format
 msgid "Failed to read data from forked child\n"
 msgstr "Citirea datelor de la procesul copil ramificat a eșuat\n"
 
-#: src/xnec2c.c:1600
+#: src/xnec2c.c:1729
 #, c-format
 msgid "nearest step %g MHz differs from requested %g MHz\n"
 msgstr "pasul cel mai apropiat %g MHz diferă de cel solicitat %g MHz\n"
 
-#: src/xnec2c.c:1604
+#: src/xnec2c.c:1733
 #, c-format
 msgid "post-sweep frequency set to %.4f MHz (VSWR %.2f)\n"
 msgstr "frecvența după baleiere este stabilită la %.4f MHz (VSWR %.2f)\n"
 
-#: src/xnec2c.c:1642
+#: src/xnec2c.c:1774
 #, c-format
 msgid "Frequency loop elapsed time: %f seconds. (%s)\n"
 msgstr "Timp scurs buclă de frecvență: %f secunde. (%s)\n"
 
-#: src/xnec2c.c:1687
+#: src/xnec2c.c:1823
 #, c-format
 msgid "batch canvas %d drew no frame at %dx%d\n"
 msgstr "canvasul de lot %d nu a desenat niciun cadru la %dx%d\n"
 
-#: src/xnec2c.c:1816
+#: src/xnec2c.c:1952
 #, c-format
 msgid "radiation pattern PNG capture: no computed step for %s\n"
 msgstr "captură PNG diagramă de radiație: niciun pas calculat pentru %s\n"
 
-#: src/xnec2c.c:1887
+#: src/xnec2c.c:2023
 #, c-format
 msgid "radiation pattern PNG capture failed for %s\n"
 msgstr "captura PNG a diagramei de radiație a eșuat pentru %s\n"
 
-#: src/xnec2c.c:1893
+#: src/xnec2c.c:2029
 #, c-format
 msgid "radiation pattern PNG save failed for %s: %s\n"
 msgstr "salvarea PNG a diagramei de radiație a eșuat pentru %s: %s\n"
 
-#: src/xnec2c.c:1898
+#: src/xnec2c.c:2034
 #, c-format
 msgid "wrote radiation pattern PNG: %s\n"
 msgstr "PNG diagramă de radiație scris: %s\n"
 
-#: src/xnec2c.c:1935
+#: src/xnec2c.c:2071
 #, c-format
 msgid "multiple radiation pattern PNG formats require a .png filename: %s\n"
 msgstr ""
 "formatele PNG multiple pentru diagrama de radiație necesită un nume de "
 "fișier .png: %s\n"
 
-#: src/xnec2c.c:1992
+#: src/xnec2c.c:2128
 #, c-format
 msgid "--%s capture failed for %s\n"
 msgstr "--%s: captura a eșuat pentru %s\n"
 
-#: src/xnec2c.c:1996
+#: src/xnec2c.c:2132
 #, c-format
 msgid "--%s save failed for %s: %s\n"
 msgstr "--%s: salvarea a eșuat pentru %s: %s\n"
 
-#: src/xnec2c.c:2001
+#: src/xnec2c.c:2137
 #, c-format
 msgid "--%s wrote %s\n"
 msgstr "--%s: s-a scris %s\n"
 
-#: src/xnec2c.c:2042
+#: src/xnec2c.c:2178
 #, c-format
 msgid "--write-rdpat-png requires --batch\n"
 msgstr "--write-rdpat-png necesită --batch\n"
 
-#: src/xnec2c.c:2051
+#: src/xnec2c.c:2187
 #, c-format
 msgid "--%s requires --batch\n"
 msgstr "--%s necesită --batch\n"
 
-#: src/xnec2c.c:2131
+#: src/xnec2c.c:2268
 #, c-format
 msgid "sweep runs %d workers of %d threads each\n"
 msgstr "baleiajul rulează %d lucrători cu câte %d fire de execuție fiecare\n"
 
-#: src/xnec2c.c:2425
+#: src/xnec2c.c:2585
 #, c-format
 msgid "failed to start Frequency_Loop_Thread\n"
 msgstr "pornirea Frequency_Loop_Thread a eșuat\n"
 
-#: src/xnec2c.c:2605
+#: src/xnec2c.c:2780
 msgid "Frequency Sweep"
 msgstr "Baleiaj de frecvență"
 
-#: src/xnec2c.c:2606
+#: src/xnec2c.c:2781
 msgid "Recalculate the frequency sweep?"
 msgstr "Recalculați baleiajul de frecvență?"
 
-#: src/xnec2c.c:2607
+#: src/xnec2c.c:2782
 #, c-format
 msgid ""
 "The sweep is calculated in full.  Running it again discards every calculated "

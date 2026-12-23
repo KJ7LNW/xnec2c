@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xnec2c 4.4.18\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 10:57-0800\n"
+"POT-Creation-Date: 2026-12-22 19:40-0800\n"
 "PO-Revision-Date: 2025-12-28 20:37-0800\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -60,16 +60,16 @@ msgstr "Kairinė"
 msgid "Animated"
 msgstr "Animuotos"
 
-#: resources/animate.glade:114 resources/xnec2c.glade:11114
+#: resources/animate.glade:114 resources/xnec2c.glade:11119
 msgid "_Reference Phase"
 msgstr "_Atskaitos fazė"
 
-#: resources/animate.glade:125 resources/xnec2c.glade:11125
+#: resources/animate.glade:125 resources/xnec2c.glade:11130
 msgid "_LIC Texture"
 msgstr "_LIC tekstūra"
 
-#: resources/animate.glade:136 resources/xnec2c.glade:11136
-#: resources/xnec2c.glade:12395
+#: resources/animate.glade:136 resources/xnec2c.glade:11141
+#: resources/xnec2c.glade:12400
 msgid "_Wireframe"
 msgstr "Vielinis _karkasas"
 
@@ -78,16 +78,15 @@ msgstr "Vielinis _karkasas"
 msgid "Static"
 msgstr "Statinės"
 
-#: resources/animate.glade:161 resources/xnec2c.glade:11161
+#: resources/animate.glade:161 resources/xnec2c.glade:11166
 msgid "Polarization _Axis"
 msgstr "_Poliarizacijos ašis"
 
-#: resources/animate.glade:172 resources/xnec2c.glade:11172
+#: resources/animate.glade:172 resources/xnec2c.glade:11177
 msgid "Peak _Magnitude"
 msgstr "Didžiausias _dydis"
 
-#: resources/animate.glade:185 src/rdpattern_ui.c:404 src/rdpattern_ui.c:412
-#: src/rdpattern_ui.c:419
+#: resources/animate.glade:185
 msgid "Near Field Animation"
 msgstr "Artimojo lauko animacija"
 
@@ -146,7 +145,7 @@ msgstr "Nėra (geometrija)"
 msgid "Show the bare structure geometry with no quantity coloring."
 msgstr "Rodyti grynąją struktūros geometriją be dydžio spalvinimo."
 
-#: resources/animate.glade:498 resources/xnec2c.glade:11279
+#: resources/animate.glade:498 resources/xnec2c.glade:11284
 msgid "Currents"
 msgstr "Srovės"
 
@@ -154,7 +153,7 @@ msgstr "Srovės"
 msgid "Animate current magnitude and direction along the wires."
 msgstr "Animuoti srovės dydį ir kryptį išilgai laidų."
 
-#: resources/animate.glade:515 resources/xnec2c.glade:11294
+#: resources/animate.glade:515 resources/xnec2c.glade:11299
 msgid "Charges"
 msgstr "Krūviai"
 
@@ -540,8 +539,8 @@ msgstr ""
 "apkarpomos iki apatinės spalvos."
 
 # xnec2c-exempt: notation
-#: resources/settings/color_settings.glade:285 resources/xnec2c.glade:11819
-#: resources/xnec2c.glade:13176
+#: resources/settings/color_settings.glade:285 resources/xnec2c.glade:11824
+#: resources/xnec2c.glade:13181
 msgid "dB"
 msgstr ""
 
@@ -839,7 +838,7 @@ msgid "Radiation Pattern"
 msgstr "Spinduliuotės diagrama"
 
 #: resources/settings/opengl_settings.glade:289
-#: resources/settings/opengl_settings.glade:363 resources/xnec2c.glade:7379
+#: resources/settings/opengl_settings.glade:363 resources/xnec2c.glade:7381
 msgid "Surface"
 msgstr "Paviršius"
 
@@ -917,8 +916,8 @@ msgstr "_Uždaryti"
 msgid "Symbol Overrides"
 msgstr "Simbolių pakeitimai"
 
-#: resources/sy_overrides.glade:82 src/opt_ui_session.c:137
-#: src/opt_ui_session.c:170 src/opt_ui_session.c:200 src/opt_ui_session.c:301
+#: resources/sy_overrides.glade:82 src/opt_ui_session.c:299
+#: src/opt_ui_session.c:402
 msgid "Optimization"
 msgstr "Optimizavimas"
 
@@ -1015,11 +1014,11 @@ msgid "Automatically apply changes and reload model after 300ms delay"
 msgstr ""
 "Automatiškai taikyti pakeitimus ir įkelti modelį iš naujo po 300 ms delsimo"
 
-#: resources/sy_overrides.glade:714 src/geom_edit.c:3496
+#: resources/sy_overrides.glade:714 src/geom_edit.c:3457
 msgid "_Apply"
 msgstr "_Taikyti"
 
-#: resources/sy_overrides.glade:729 src/geom_edit.c:3495
+#: resources/sy_overrides.glade:729 src/geom_edit.c:3456
 msgid "_Cancel"
 msgstr "_Atšaukti"
 
@@ -1071,21 +1070,21 @@ msgid "Arc Element (GA card)"
 msgstr "Lanko elementas (GA kortelė)"
 
 #: resources/xnec2c.glade:134 resources/xnec2c.glade:1131
-#: resources/xnec2c.glade:3558 resources/xnec2c.glade:14893 src/cmnd_edit.c:579
+#: resources/xnec2c.glade:3558 resources/xnec2c.glade:14898 src/cmnd_edit.c:624
 msgid "Tag Number"
 msgstr "Žymės numeris"
 
-#: resources/xnec2c.glade:147 resources/xnec2c.glade:14988
+#: resources/xnec2c.glade:147 resources/xnec2c.glade:14993
 msgid "No. Segments"
 msgstr "Segmentų sk."
 
 #: resources/xnec2c.glade:160 resources/xnec2c.glade:3584
-#: resources/xnec2c.glade:15084
+#: resources/xnec2c.glade:15089
 msgid "Segs % lambda"
 msgstr "Segm. % lambda"
 
 #: resources/xnec2c.glade:173 resources/xnec2c.glade:3597
-#: resources/xnec2c.glade:15180
+#: resources/xnec2c.glade:15185
 msgid "Wire Diameter"
 msgstr "Laido skersmuo"
 
@@ -1102,7 +1101,7 @@ msgid "End 2 Angle"
 msgstr "2 galo kampas"
 
 #: resources/xnec2c.glade:300 resources/xnec2c.glade:3794
-#: resources/xnec2c.glade:15245 src/cmnd_edit.c:2393
+#: resources/xnec2c.glade:15250 src/cmnd_edit.c:2435
 msgid "Conductivity S/m"
 msgstr "Laidumas S/m"
 
@@ -1116,11 +1115,11 @@ msgstr "Laido lanko duomenys"
 #: resources/xnec2c.glade:2642 resources/xnec2c.glade:3328
 #: resources/xnec2c.glade:4128 resources/xnec2c.glade:4327
 #: resources/xnec2c.glade:4488 resources/xnec2c.glade:5020
-#: resources/xnec2c.glade:5656 resources/xnec2c.glade:7133
-#: resources/xnec2c.glade:8040 resources/xnec2c.glade:9046
-#: resources/xnec2c.glade:9326 resources/xnec2c.glade:13586
-#: resources/xnec2c.glade:14099 resources/xnec2c.glade:14698
-#: resources/xnec2c.glade:15534 resources/xnec2c.glade:15734
+#: resources/xnec2c.glade:5656 resources/xnec2c.glade:7135
+#: resources/xnec2c.glade:8042 resources/xnec2c.glade:9048
+#: resources/xnec2c.glade:9328 resources/xnec2c.glade:13591
+#: resources/xnec2c.glade:14104 resources/xnec2c.glade:14703
+#: resources/xnec2c.glade:15539 resources/xnec2c.glade:15739
 msgid "Delete Card"
 msgstr "Ištrinti kortelę"
 
@@ -1128,7 +1127,7 @@ msgstr "Ištrinti kortelę"
 msgid "Cylindrical Structure (GR card)"
 msgstr "Cilindrinė struktūra (GR kortelė)"
 
-#: resources/xnec2c.glade:568 resources/xnec2c.glade:9226
+#: resources/xnec2c.glade:568 resources/xnec2c.glade:9228
 msgid "Tag Number Increment"
 msgstr "Žymės numerio pokytis"
 
@@ -1192,7 +1191,7 @@ msgstr "Šaltinio segmento impedansas"
 msgid "Print Control"
 msgstr "Spausdinimo valdymas"
 
-#: resources/xnec2c.glade:1144 src/cmnd_edit.c:580
+#: resources/xnec2c.glade:1144 src/cmnd_edit.c:625
 msgid "Segment Number"
 msgstr "Segmento numeris"
 
@@ -1420,8 +1419,8 @@ msgid "5.00"
 msgstr ""
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:3672 resources/xnec2c.glade:11852
-#: resources/xnec2c.glade:13052
+#: resources/xnec2c.glade:3672 resources/xnec2c.glade:11857
+#: resources/xnec2c.glade:13057
 msgid "1"
 msgstr ""
 
@@ -1479,7 +1478,7 @@ msgstr "Spindulys Y kryptimi (B2)"
 msgid "GH Card"
 msgstr "GH kortelė"
 
-#: resources/xnec2c.glade:4201 resources/xnec2c.glade:15608
+#: resources/xnec2c.glade:4201 resources/xnec2c.glade:15613
 msgid "Interaction Approx Range (KH Card)"
 msgstr "Sąveikos aproks. diapazonas (KH kortelė)"
 
@@ -1597,8 +1596,8 @@ msgid "NX"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:5336 resources/xnec2c.glade:11309
-#: resources/xnec2c.glade:12587
+#: resources/xnec2c.glade:5336 resources/xnec2c.glade:11314
+#: resources/xnec2c.glade:12592
 msgid "X"
 msgstr ""
 
@@ -1613,8 +1612,8 @@ msgid "NY"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:5431 resources/xnec2c.glade:11324
-#: resources/xnec2c.glade:12602
+#: resources/xnec2c.glade:5431 resources/xnec2c.glade:11329
+#: resources/xnec2c.glade:12607
 msgid "Y"
 msgstr ""
 
@@ -1629,8 +1628,8 @@ msgid "NZ"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:5526 resources/xnec2c.glade:11339
-#: resources/xnec2c.glade:12617
+#: resources/xnec2c.glade:5526 resources/xnec2c.glade:11344
+#: resources/xnec2c.glade:12622
 msgid "Z"
 msgstr ""
 
@@ -1665,7 +1664,7 @@ msgstr ""
 msgid "File Save"
 msgstr "Išsaugoti failą"
 
-#: resources/xnec2c.glade:5968 src/nec2_model.c:297
+#: resources/xnec2c.glade:5968 src/nec2_model.c:321
 msgid "Comments"
 msgstr "Komentarai"
 
@@ -1701,7 +1700,7 @@ msgstr "Atspindėti"
 msgid "Scale"
 msgstr "Mastelis"
 
-#: resources/xnec2c.glade:6107 resources/xnec2c.glade:6392
+#: resources/xnec2c.glade:6107 resources/xnec2c.glade:6393
 msgid "Add Var (SY)"
 msgstr "Pridėti kint. (SY)"
 
@@ -1709,76 +1708,76 @@ msgstr "Pridėti kint. (SY)"
 msgid "Edit Geometry Data"
 msgstr "Redaguoti geometrijos duomenis"
 
-#: resources/xnec2c.glade:6182
+#: resources/xnec2c.glade:6183
 msgid "Geometry"
 msgstr "Geometrija"
 
-#: resources/xnec2c.glade:6209
+#: resources/xnec2c.glade:6210
 msgid "Excitation"
 msgstr "Sužadinimas"
 
-#: resources/xnec2c.glade:6223
+#: resources/xnec2c.glade:6224
 msgid "Radiation"
 msgstr "Spinduliuotė"
 
-#: resources/xnec2c.glade:6237
+#: resources/xnec2c.glade:6238
 msgid "Frequency"
 msgstr "Dažnis"
 
-#: resources/xnec2c.glade:6251
+#: resources/xnec2c.glade:6252
 msgid "Near Fields"
 msgstr "Artimieji laukai"
 
-#: resources/xnec2c.glade:6265
+#: resources/xnec2c.glade:6266
 msgid "Ground (GN)"
 msgstr "Žemė (GN)"
 
-#: resources/xnec2c.glade:6279
+#: resources/xnec2c.glade:6280
 msgid "Ground (GD)"
 msgstr "Žemė (GD)"
 
-#: resources/xnec2c.glade:6293
+#: resources/xnec2c.glade:6294
 msgid "Loading"
 msgstr "Apkrova"
 
-#: resources/xnec2c.glade:6307
+#: resources/xnec2c.glade:6308
 msgid "Kernel"
 msgstr "Branduolys"
 
-#: resources/xnec2c.glade:6321
+#: resources/xnec2c.glade:6322
 msgid "Network"
 msgstr "Tinklas"
 
-#: resources/xnec2c.glade:6335
+#: resources/xnec2c.glade:6336
 msgid "Interaction"
 msgstr "Sąveika"
 
-#: resources/xnec2c.glade:6349
+#: resources/xnec2c.glade:6350
 msgid "Transm. Line"
 msgstr "Perdav. linija"
 
-#: resources/xnec2c.glade:6364
+#: resources/xnec2c.glade:6365
 msgid "Execute"
 msgstr "Vykdyti"
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:6378
+#: resources/xnec2c.glade:6379
 msgid "Z₀"
 msgstr ""
 
-#: resources/xnec2c.glade:6412
+#: resources/xnec2c.glade:6413
 msgid "Edit Control Commands"
 msgstr "Redaguoti valdymo komandas"
 
-#: resources/xnec2c.glade:6467
+#: resources/xnec2c.glade:6469
 msgid "Commands"
 msgstr "Komandos"
 
-#: resources/xnec2c.glade:6514
+#: resources/xnec2c.glade:6516
 msgid "Unsaved Data"
 msgstr "Neišsaugoti duomenys"
 
-#: resources/xnec2c.glade:6590
+#: resources/xnec2c.glade:6592
 msgid ""
 "Unsaved data in NEC2 Editor.\n"
 "Save NEC2 Editor data first?\n"
@@ -1786,384 +1785,384 @@ msgstr ""
 "Neišsaugoti duomenys NEC2 redaktoriuje.\n"
 "Pirmiausia išsaugoti NEC2 redaktoriaus duomenis?\n"
 
-#: resources/xnec2c.glade:6689
+#: resources/xnec2c.glade:6691
 msgid "Network Command (NT Card)"
 msgstr "Tinklo komanda (NT kortelė)"
 
-#: resources/xnec2c.glade:6718
+#: resources/xnec2c.glade:6720
 msgid "Tag Number, Port 1  "
 msgstr "Žymos numeris, 1 prievadas  "
 
-#: resources/xnec2c.glade:6749
+#: resources/xnec2c.glade:6751
 msgid "Tag Number, Port 2  "
 msgstr "Žymos numeris, 2 prievadas  "
 
-#: resources/xnec2c.glade:6780
+#: resources/xnec2c.glade:6782
 msgid "Segment Num, Port 1"
 msgstr "Segmento Nr., 1 prievadas"
 
-#: resources/xnec2c.glade:6811
+#: resources/xnec2c.glade:6813
 msgid "Segment Num, Port 2"
 msgstr "Segmento Nr., 2 prievadas"
 
-#: resources/xnec2c.glade:6846 resources/xnec2c.glade:14394
+#: resources/xnec2c.glade:6848 resources/xnec2c.glade:14399
 msgid "Segment Identity"
 msgstr "Segmento tapatybė"
 
-#: resources/xnec2c.glade:6876
+#: resources/xnec2c.glade:6878
 msgid "Element 1,1 Real Part"
 msgstr "Elemento 1,1 realioji dalis"
 
-#: resources/xnec2c.glade:6908
+#: resources/xnec2c.glade:6910
 msgid "Element 1,2 Real Part"
 msgstr "Elemento 1,2 realioji dalis"
 
-#: resources/xnec2c.glade:6940
+#: resources/xnec2c.glade:6942
 msgid "Element 2,2 Real Part"
 msgstr "Elemento 2,2 realioji dalis"
 
-#: resources/xnec2c.glade:6972
+#: resources/xnec2c.glade:6974
 msgid "Element 1,1 Imag Part"
 msgstr "Elemento 1,1 menamoji dalis"
 
-#: resources/xnec2c.glade:7004
+#: resources/xnec2c.glade:7006
 msgid "Element 1,2 Imag Part"
 msgstr "Elemento 1,2 menamoji dalis"
 
-#: resources/xnec2c.glade:7036
+#: resources/xnec2c.glade:7038
 msgid "Element 2,2 Imag Part"
 msgstr "Elemento 2,2 menamoji dalis"
 
-#: resources/xnec2c.glade:7072
+#: resources/xnec2c.glade:7074
 msgid "Admittance Matrix Elements"
 msgstr "Laidumo matricos elementai"
 
-#: resources/xnec2c.glade:7287
+#: resources/xnec2c.glade:7289
 msgid "Patch Element (SP & SC Cards)"
 msgstr "Lopinėlio elementas (SP ir SC kortelės)"
 
-#: resources/xnec2c.glade:7311
+#: resources/xnec2c.glade:7313
 msgid "Arbitrary"
 msgstr "Laisvos formos"
 
-#: resources/xnec2c.glade:7328
+#: resources/xnec2c.glade:7330
 msgid "Rectangle"
 msgstr "Stačiakampis"
 
-#: resources/xnec2c.glade:7345
+#: resources/xnec2c.glade:7347
 msgid "Triangle"
 msgstr "Trikampis"
 
-#: resources/xnec2c.glade:7362
+#: resources/xnec2c.glade:7364
 msgid "Quadrilateral"
 msgstr "Keturkampis"
 
-#: resources/xnec2c.glade:7402
+#: resources/xnec2c.glade:7404
 msgid "Patch Type"
 msgstr "Lopinėlio tipas"
 
-#: resources/xnec2c.glade:7432
+#: resources/xnec2c.glade:7434
 msgid "Corners 1-2 sub-division (NX)"
 msgstr "1-2 kampų padalijimas (NX)"
 
-#: resources/xnec2c.glade:7463
+#: resources/xnec2c.glade:7465
 msgid "Corners 2-3 sub-division (NY)"
 msgstr "2-3 kampų padalijimas (NY)"
 
-#: resources/xnec2c.glade:7498
+#: resources/xnec2c.glade:7500
 msgid "Surface Sub-division"
 msgstr "Paviršiaus padalijimas"
 
-#: resources/xnec2c.glade:7528 src/geom_edit.c:1662
+#: resources/xnec2c.glade:7530 src/geom_edit.c:1652
 msgid "Center - X"
 msgstr "Centras - X"
 
-#: resources/xnec2c.glade:7560 src/geom_edit.c:1668
+#: resources/xnec2c.glade:7562 src/geom_edit.c:1658
 msgid "Normal - Elev."
 msgstr "Normalė - Elev."
 
-#: resources/xnec2c.glade:7592 src/geom_edit.c:1664
+#: resources/xnec2c.glade:7594 src/geom_edit.c:1654
 msgid "Center - Y"
 msgstr "Centras - Y"
 
-#: resources/xnec2c.glade:7624 src/geom_edit.c:1670
+#: resources/xnec2c.glade:7626 src/geom_edit.c:1660
 msgid "Normal - Azim."
 msgstr "Normalė - Azim."
 
-#: resources/xnec2c.glade:7656 src/geom_edit.c:1666
+#: resources/xnec2c.glade:7658 src/geom_edit.c:1656
 msgid "Center - Z"
 msgstr "Centras - Z"
 
-#: resources/xnec2c.glade:7688 src/geom_edit.c:1672
+#: resources/xnec2c.glade:7690 src/geom_edit.c:1662
 msgid "Patch Area"
 msgstr "Lopinėlio plotas"
 
-#: resources/xnec2c.glade:7724
+#: resources/xnec2c.glade:7726
 msgid "SP/SM Cards"
 msgstr "SP/SM kortelės"
 
-#: resources/xnec2c.glade:7760
+#: resources/xnec2c.glade:7762
 msgid "Corner 3 - X"
 msgstr "3 kampas - X"
 
-#: resources/xnec2c.glade:7792
+#: resources/xnec2c.glade:7794
 msgid "Corner 3 - Y"
 msgstr "3 kampas - Y"
 
-#: resources/xnec2c.glade:7824
+#: resources/xnec2c.glade:7826
 msgid "Corner 3 - Z"
 msgstr "3 kampas - Z"
 
-#: resources/xnec2c.glade:7872
+#: resources/xnec2c.glade:7874
 msgid "Corner 4 - X"
 msgstr "4 kampas - X"
 
-#: resources/xnec2c.glade:7904
+#: resources/xnec2c.glade:7906
 msgid "Corner 4 - Y"
 msgstr "4 kampas - Y"
 
-#: resources/xnec2c.glade:7936
+#: resources/xnec2c.glade:7938
 msgid "Corner 4 - Z"
 msgstr "4 kampas - Z"
 
-#: resources/xnec2c.glade:7979
+#: resources/xnec2c.glade:7981
 msgid "SC Card"
 msgstr "SC kortelė"
 
-#: resources/xnec2c.glade:8195
+#: resources/xnec2c.glade:8197
 msgid "Quit xnec2c?"
 msgstr "Išeiti iš xnec2c?"
 
-#: resources/xnec2c.glade:8274
+#: resources/xnec2c.glade:8276
 msgid "Radiation Pattern (RP Card)"
 msgstr "Spinduliuotės diagrama (RP kortelė)"
 
-#: resources/xnec2c.glade:8301
+#: resources/xnec2c.glade:8303
 msgid "Normal (Space) Wave"
 msgstr "Įprastinė (erdvinė) banga"
 
-#: resources/xnec2c.glade:8317
+#: resources/xnec2c.glade:8319
 msgid "Space + Ground Wave"
 msgstr "Erdvinė + žemės banga"
 
-#: resources/xnec2c.glade:8333
+#: resources/xnec2c.glade:8335
 msgid "Linear Cliff"
 msgstr "Tiesinis skardis"
 
-#: resources/xnec2c.glade:8349
+#: resources/xnec2c.glade:8351
 msgid "Radial wire screen"
 msgstr "Radialinių laidų ekranas"
 
-#: resources/xnec2c.glade:8365
+#: resources/xnec2c.glade:8367
 msgid "Circular Cliff + Radials"
 msgstr "Žiedinis skardis + radialai"
 
-#: resources/xnec2c.glade:8381
+#: resources/xnec2c.glade:8383
 msgid "Circular Cliff"
 msgstr "Žiedinis skardis"
 
-#: resources/xnec2c.glade:8397
+#: resources/xnec2c.glade:8399
 msgid "Linear Cliff + Radials"
 msgstr "Tiesinis skardis + radialai"
 
-#: resources/xnec2c.glade:8415
+#: resources/xnec2c.glade:8417
 msgid "<b>See GN/GD Card Documentation</b>"
 msgstr "<b>Žr. GN/GD kortelių dokumentaciją</b>"
 
-#: resources/xnec2c.glade:8433
+#: resources/xnec2c.glade:8435
 msgid "Wave Type and Ground (I1)"
 msgstr "Bangos tipas ir žemė (I1)"
 
-#: resources/xnec2c.glade:8461
+#: resources/xnec2c.glade:8463
 msgid "Major & Minor Axis & Total Gain"
 msgstr "Pagrindinė ir šalutinė ašis ir bendras stiprinimas"
 
-#: resources/xnec2c.glade:8477
+#: resources/xnec2c.glade:8479
 msgid "Vertical, Horizontal & Total Gain"
 msgstr "Vertikalus, horizontalus ir bendras stiprinimas"
 
-#: resources/xnec2c.glade:8493
+#: resources/xnec2c.glade:8495
 msgid "Major Axis Gain Normalized"
 msgstr "Pagrindinės ašies stiprinimas normalizuotas"
 
-#: resources/xnec2c.glade:8509
+#: resources/xnec2c.glade:8511
 msgid "Vertical Axis Gain Normalized"
 msgstr "Vertikalios ašies stiprinimas normalizuotas"
 
-#: resources/xnec2c.glade:8525
+#: resources/xnec2c.glade:8527
 msgid "Total Gain Normalized"
 msgstr "Bendras stiprinimas normalizuotas"
 
-#: resources/xnec2c.glade:8541
+#: resources/xnec2c.glade:8543
 msgid "Print/Normalize Directive Gain"
 msgstr "Spausdinti/normalizuoti kryptinį stiprinimą"
 
-#: resources/xnec2c.glade:8557
+#: resources/xnec2c.glade:8559
 msgid "No Normalized Gain"
 msgstr "Nenormalizuotas stiprinimas"
 
-#: resources/xnec2c.glade:8573
+#: resources/xnec2c.glade:8575
 msgid "Minor Axis Gain Normalized"
 msgstr "Normalizuotas mažosios ašies stiprinimas"
 
-#: resources/xnec2c.glade:8589
+#: resources/xnec2c.glade:8591
 msgid "Horizontal Axis Gain Normalized"
 msgstr "Normalizuotas horizontaliosios ašies stiprinimas"
 
-#: resources/xnec2c.glade:8605
+#: resources/xnec2c.glade:8607
 msgid "Print/Normalize Power Gain"
 msgstr "Spausdinti/normalizuoti galios stiprinimą"
 
-#: resources/xnec2c.glade:8621
+#: resources/xnec2c.glade:8623
 msgid "No Gain Averaging"
 msgstr "Be stiprinimo vidurkio"
 
-#: resources/xnec2c.glade:8637
+#: resources/xnec2c.glade:8639
 msgid "Points in Average Not Printed"
 msgstr "Vidurkio taškai nespausdinami"
 
-#: resources/xnec2c.glade:8653
+#: resources/xnec2c.glade:8655
 msgid "Average Gain Computed"
 msgstr "Vidutinis stiprinimas apskaičiuotas"
 
-#: resources/xnec2c.glade:8671
+#: resources/xnec2c.glade:8673
 msgid "<b>See RP Card Documentation</b>"
 msgstr "<b>Žr. RP kortelės dokumentaciją</b>"
 
-#: resources/xnec2c.glade:8689
+#: resources/xnec2c.glade:8691
 msgid "Data Output Control (XNDA)"
 msgstr "Duomenų išvesties valdymas (XNDA)"
 
-#: resources/xnec2c.glade:8719
+#: resources/xnec2c.glade:8721
 msgid "Points in Theta"
 msgstr "Taškų skaičius Theta"
 
-#: resources/xnec2c.glade:8733 src/cmnd_edit.c:2120
+#: resources/xnec2c.glade:8735 src/cmnd_edit.c:2162
 msgid "Initial Theta (deg)"
 msgstr "Pradinis Theta (laipsn.)"
 
-#: resources/xnec2c.glade:8746 src/cmnd_edit.c:2121 src/cmnd_edit.c:3127
+#: resources/xnec2c.glade:8748 src/cmnd_edit.c:2163 src/cmnd_edit.c:3157
 msgid "Increment in Theta"
 msgstr "Theta žingsnis"
 
-#: resources/xnec2c.glade:8815 src/cmnd_edit.c:2119
+#: resources/xnec2c.glade:8817 src/cmnd_edit.c:2161
 msgid "Points in Phi"
 msgstr "Taškai Phi"
 
-#: resources/xnec2c.glade:8828
+#: resources/xnec2c.glade:8830
 msgid "Initial Phi (deg)"
 msgstr "Pradinis Phi (laipsniai)"
 
-#: resources/xnec2c.glade:8841 src/cmnd_edit.c:3126
+#: resources/xnec2c.glade:8843 src/cmnd_edit.c:3156
 msgid "Increment in Phi"
 msgstr "Phi žingsnis"
 
-#: resources/xnec2c.glade:8910
+#: resources/xnec2c.glade:8912
 msgid "Field Point Distance"
 msgstr "Lauko taško atstumas"
 
-#: resources/xnec2c.glade:8942
+#: resources/xnec2c.glade:8944
 msgid "Gain Normalization"
 msgstr "Stiprinimo normalizavimas"
 
-#: resources/xnec2c.glade:8984
+#: resources/xnec2c.glade:8986
 msgid "Radiation Pattern Parameters"
 msgstr "Spinduliuotės diagramos parametrai"
 
-#: resources/xnec2c.glade:9151
+#: resources/xnec2c.glade:9153
 msgid "Reflect Structure (GX card)"
 msgstr "Atspindėti struktūrą (GX kortelė)"
 
-#: resources/xnec2c.glade:9179
+#: resources/xnec2c.glade:9181
 msgid "Reflect in YZ plane"
 msgstr "Atspindėti YZ plokštumoje"
 
-#: resources/xnec2c.glade:9194
+#: resources/xnec2c.glade:9196
 msgid "Reflect in XY plane"
 msgstr "Atspindėti XY plokštumoje"
 
-#: resources/xnec2c.glade:9209
+#: resources/xnec2c.glade:9211
 msgid "Reflect in XZ plane"
 msgstr "Atspindėti XZ plokštumoje"
 
-#: resources/xnec2c.glade:9265
+#: resources/xnec2c.glade:9267
 msgid "Reflect Options"
 msgstr "Atspindėjimo parinktys"
 
-#: resources/xnec2c.glade:9401
+#: resources/xnec2c.glade:9403
 msgid "Xnec2c: Frequency Data Plots"
 msgstr "Xnec2c: dažnio duomenų grafikai"
 
-#: resources/xnec2c.glade:9427 resources/xnec2c.glade:10455
-#: resources/xnec2c.glade:12076
+#: resources/xnec2c.glade:9429 resources/xnec2c.glade:10458
+#: resources/xnec2c.glade:12081
 msgid "_File"
 msgstr "_Failas"
 
-#: resources/xnec2c.glade:9489 resources/xnec2c.glade:10517
-#: resources/xnec2c.glade:12138
+#: resources/xnec2c.glade:9492 resources/xnec2c.glade:10521
+#: resources/xnec2c.glade:12143
 msgid "Save as _gnuplot"
 msgstr "Išsaugoti kaip _gnuplot"
 
-#: resources/xnec2c.glade:9500 resources/xnec2c.glade:12148
+#: resources/xnec2c.glade:9503 resources/xnec2c.glade:12153
 msgid "Save as _CSV"
 msgstr "Išsaugoti kaip _CSV"
 
-#: resources/xnec2c.glade:9512
+#: resources/xnec2c.glade:9515
 msgid "Save as _Touchstone (.SnP)"
 msgstr "Išsaugoti kaip _Touchstone (.SnP)"
 
-#: resources/xnec2c.glade:9519
+#: resources/xnec2c.glade:9522
 msgid "Save as S_1P: Reflection Only"
 msgstr "Išsaugoti kaip S_1P: tik atspindys"
 
-#: resources/xnec2c.glade:9529
+#: resources/xnec2c.glade:9532
 msgid "Save as S2P: _Max Gain (S21)"
 msgstr "Išsaugoti kaip S2P: _maks. stiprinimas (S21)"
 
-#: resources/xnec2c.glade:9539
+#: resources/xnec2c.glade:9542
 msgid "Save as S2P: _Viewer Gain (S21)"
 msgstr "Išsaugoti kaip S2P: _peržiūros stiprinimas (S21)"
 
-#: resources/xnec2c.glade:9576 resources/xnec2c.glade:10892
-#: resources/xnec2c.glade:12182
+#: resources/xnec2c.glade:9579 resources/xnec2c.glade:10897
+#: resources/xnec2c.glade:12187
 msgid "_View"
 msgstr "_Rodymas"
 
-#: resources/xnec2c.glade:9585 resources/xnec2c.glade:10920
-#: resources/xnec2c.glade:12190
+#: resources/xnec2c.glade:9588 resources/xnec2c.glade:10925
+#: resources/xnec2c.glade:12195
 msgid "_Polarization"
 msgstr "_Poliarizacija"
 
-#: resources/xnec2c.glade:9599 resources/xnec2c.glade:10934
-#: resources/xnec2c.glade:12204
+#: resources/xnec2c.glade:9602 resources/xnec2c.glade:10939
+#: resources/xnec2c.glade:12209
 msgid "_Total"
 msgstr "_Bendra"
 
-#: resources/xnec2c.glade:9610 resources/xnec2c.glade:10945
-#: resources/xnec2c.glade:12215
+#: resources/xnec2c.glade:9613 resources/xnec2c.glade:10950
+#: resources/xnec2c.glade:12220
 msgid "_Horizontal"
 msgstr "_Horizontali"
 
-#: resources/xnec2c.glade:9621 resources/xnec2c.glade:10956
-#: resources/xnec2c.glade:12226
+#: resources/xnec2c.glade:9624 resources/xnec2c.glade:10961
+#: resources/xnec2c.glade:12231
 msgid "_Vertical"
 msgstr "_Vertikali"
 
-#: resources/xnec2c.glade:9632 resources/xnec2c.glade:10967
-#: resources/xnec2c.glade:12237
+#: resources/xnec2c.glade:9635 resources/xnec2c.glade:10972
+#: resources/xnec2c.glade:12242
 msgid "_Right Hand"
 msgstr "_Dešinė ranka"
 
-#: resources/xnec2c.glade:9643 resources/xnec2c.glade:10978
-#: resources/xnec2c.glade:12248
+#: resources/xnec2c.glade:9646 resources/xnec2c.glade:10983
+#: resources/xnec2c.glade:12253
 msgid "_Left Hand"
 msgstr "_Kairė ranka"
 
-#: resources/xnec2c.glade:9658
+#: resources/xnec2c.glade:9661
 msgid "Max Gain _Second Trace"
 msgstr "Didžiausias stiprinimas (_antroji kreivė)"
 
-#: resources/xnec2c.glade:9667
+#: resources/xnec2c.glade:9670
 msgid ""
 "Plot the front-to-back ratio beside Max Gain: peak gain over the gain in the "
 "opposite direction."
@@ -2171,11 +2170,11 @@ msgstr ""
 "Brėžia priekio ir galo santykį šalia didžiausio stiprinimo: didžiausias "
 "stiprinimas, padalytas iš stiprinimo priešinga kryptimi."
 
-#: resources/xnec2c.glade:9668
+#: resources/xnec2c.glade:9671
 msgid "F/_B Ratio"
 msgstr "F/B _santykis"
 
-#: resources/xnec2c.glade:9678
+#: resources/xnec2c.glade:9681
 msgid ""
 "Plot the front-to-rear ratio beside Max Gain: peak gain over the strongest "
 "gain at the same elevation more than 90° away in azimuth."
@@ -2184,83 +2183,83 @@ msgstr ""
 "stiprinimas, padalytas iš stipriausio stiprinimo tame pačiame pakilimo kampe "
 "daugiau kaip 90° atokiau azimutu."
 
-#: resources/xnec2c.glade:9679
+#: resources/xnec2c.glade:9682
 msgid "F/_R Ratio"
 msgstr "F/R _santykis"
 
-#: resources/xnec2c.glade:9690
+#: resources/xnec2c.glade:9693
 msgid "_Net Gain"
 msgstr "_Grynasis stiprinimas"
 
-#: resources/xnec2c.glade:9705
+#: resources/xnec2c.glade:9708
 msgid "Show _Min/Max Values"
 msgstr "Rodyti _min./maks. reikšmes"
 
-#: resources/xnec2c.glade:9714
+#: resources/xnec2c.glade:9717
 msgid "Show _S11 (dB) Values"
 msgstr "Rodyti _S11 (dB) reikšmes"
 
-#: resources/xnec2c.glade:9723
+#: resources/xnec2c.glade:9726
 msgid "Clamp _VSWR Graph to 10"
 msgstr "Apriboti _VSWR grafiką iki 10"
 
-#: resources/xnec2c.glade:9732
+#: resources/xnec2c.glade:9735
 msgid "Show Ta instead of TA"
 msgstr "Rodyti Ta vietoj TA"
 
-#: resources/xnec2c.glade:9741
+#: resources/xnec2c.glade:9744
 msgid "Round _X Axis Frequency Values"
 msgstr "Apvalinti _X ašies dažnio reikšmes"
 
-#: resources/xnec2c.glade:9750
+#: resources/xnec2c.glade:9753
 msgid "S_wap Left/Right Click Frequency Selection"
 msgstr "S_ukeisti kairio/dešinio pelės paspaudimo dažnio pasirinkimą"
 
-#: resources/xnec2c.glade:9774 resources/xnec2c.glade:9976
+#: resources/xnec2c.glade:9777 resources/xnec2c.glade:9979
 #: src/measurements.c:490
 msgid "Max Gain"
 msgstr "Maks. stiprinimas"
 
-#: resources/xnec2c.glade:9789
+#: resources/xnec2c.glade:9792
 msgid "Direction"
 msgstr "Kryptis"
 
-#: resources/xnec2c.glade:9804
+#: resources/xnec2c.glade:9807
 msgid "Viewer"
 msgstr "Peržiūra"
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:9819 resources/xnec2c.glade:10081
+#: resources/xnec2c.glade:9822 resources/xnec2c.glade:10084
 #: src/freqplots/freqplots_core.c:65 src/freqplots/graphs/vswr_graph.c:55
 msgid "VSWR"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:9834
+#: resources/xnec2c.glade:9837
 msgid "Zr/Zi"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:9849
+#: resources/xnec2c.glade:9852
 msgid "Zm/Zph"
 msgstr ""
 
 # xnec2c-exempt: name
-#: resources/xnec2c.glade:9864
+#: resources/xnec2c.glade:9867
 msgid "Smith"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:9879
+#: resources/xnec2c.glade:9882
 msgid "G/Ta"
 msgstr ""
 
 # xnec2c-exempt: name
-#: resources/xnec2c.glade:9893
+#: resources/xnec2c.glade:9896
 msgid "AGT"
 msgstr ""
 
-#: resources/xnec2c.glade:9897
+#: resources/xnec2c.glade:9900
 msgid ""
 "Plots the average power gain over the directions the radiation pattern "
 "samples, at each frequency.\n"
@@ -2289,11 +2288,11 @@ msgstr ""
 "kryptis, kuriomis jis spinduliuoja, rodmuo yra 100.\n"
 "Kaip atlikti ir skaityti bandymą, žr. vadovo skyrių „Modelio validavimas“."
 
-#: resources/xnec2c.glade:9912
+#: resources/xnec2c.glade:9915
 msgid "Cond"
 msgstr "Sąlyg."
 
-#: resources/xnec2c.glade:9916
+#: resources/xnec2c.glade:9919
 msgid ""
 "Plots the precision lost solving the antenna at each frequency, in decimal "
 "digits.\n"
@@ -2323,186 +2322,186 @@ msgstr ""
 "validavimas“."
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:9960 resources/xnec2c.glade:9995
-#: resources/xnec2c.glade:10030 resources/xnec2c.glade:10065
-#: resources/xnec2c.glade:10287 resources/xnec2c.glade:10322
-#: resources/xnec2c.glade:10357 resources/xnec2c.glade:13311
+#: resources/xnec2c.glade:9963 resources/xnec2c.glade:9998
+#: resources/xnec2c.glade:10033 resources/xnec2c.glade:10068
+#: resources/xnec2c.glade:10290 resources/xnec2c.glade:10325
+#: resources/xnec2c.glade:10360 resources/xnec2c.glade:13316
 msgid " - - -"
 msgstr ""
 
-#: resources/xnec2c.glade:10011 src/freqplots/graphs/impedance_graph.c:76
+#: resources/xnec2c.glade:10014 src/freqplots/graphs/impedance_graph.c:76
 msgid "Z-imag"
 msgstr "Z-menam"
 
-#: resources/xnec2c.glade:10046 src/freqplots/graphs/impedance_graph.c:74
+#: resources/xnec2c.glade:10049 src/freqplots/graphs/impedance_graph.c:74
 msgid "Z-real"
 msgstr "Z-reali"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:10101
+#: resources/xnec2c.glade:10104
 msgid " - - - - "
 msgstr ""
 
-#: resources/xnec2c.glade:10117
+#: resources/xnec2c.glade:10120
 msgid "Freq MHz"
 msgstr "Dažnis MHz"
 
-#: resources/xnec2c.glade:10156 resources/xnec2c.glade:10169
+#: resources/xnec2c.glade:10159 resources/xnec2c.glade:10172
 msgid "Port"
 msgstr "Prievadas"
 
-#: resources/xnec2c.glade:10181
+#: resources/xnec2c.glade:10184
 msgid "Tx Line Z<sub>0</sub>"
 msgstr "Perd. linijos Z<sub>0</sub>"
 
-#: resources/xnec2c.glade:10196 resources/xnec2c.glade:11867
-#: resources/xnec2c.glade:13083
+#: resources/xnec2c.glade:10199 resources/xnec2c.glade:11872
+#: resources/xnec2c.glade:13088
 msgid "Freq Loop"
 msgstr "Dažnio ciklas"
 
-#: resources/xnec2c.glade:10268 resources/xnec2c.glade:13189
+#: resources/xnec2c.glade:10271 resources/xnec2c.glade:13194
 msgid "T<sub>A</sub>(Elev.°)"
 msgstr "T<sub>A</sub>(Pakėl.°)"
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:10303
+#: resources/xnec2c.glade:10306
 msgid "T<sub>a</sub>"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:10338
+#: resources/xnec2c.glade:10341
 msgid "G/T<sub>a</sub>"
 msgstr ""
 
-#: resources/xnec2c.glade:10410
+#: resources/xnec2c.glade:10413
 msgid "Frequency Data Plots"
 msgstr "Dažnio duomenų grafikai"
 
-#: resources/xnec2c.glade:10528
+#: resources/xnec2c.glade:10532
 msgid "Save _Currents/Charges as CSV"
 msgstr "Išsaugoti _sroves/krūvius kaip CSV"
 
-#: resources/xnec2c.glade:10547
+#: resources/xnec2c.glade:10551
 msgid "Optimization Settings"
 msgstr "Optimizavimo nustatymai"
 
-#: resources/xnec2c.glade:10562
+#: resources/xnec2c.glade:10566
 msgid "Reload and write data on .NEC file changes"
 msgstr "Perkrauti ir įrašyti duomenis pasikeitus .NEC failui"
 
-#: resources/xnec2c.glade:10569
+#: resources/xnec2c.glade:10573
 msgid "_Write files selected below, now."
 msgstr "Į_rašyti žemiau pasirinktus failus dabar."
 
-#: resources/xnec2c.glade:10584
+#: resources/xnec2c.glade:10588
 msgid "After calculation, write <file>.csv"
 msgstr "Po skaičiavimo įrašyti <file>.csv"
 
-#: resources/xnec2c.glade:10593
+#: resources/xnec2c.glade:10597
 msgid "After calculation, write <file>.s_1p"
 msgstr "Po skaičiavimo įrašyti <file>.s_1p"
 
-#: resources/xnec2c.glade:10602
+#: resources/xnec2c.glade:10606
 msgid "After calculation, write <file>-_maxgain.s2p"
 msgstr "Po skaičiavimo įrašyti <file>-_maxgain.s2p"
 
-#: resources/xnec2c.glade:10611
+#: resources/xnec2c.glade:10615
 msgid "After calculation, write <file>-_viewergain.s2p"
 msgstr "Po skaičiavimo įrašyti <file>-_viewergain.s2p"
 
-#: resources/xnec2c.glade:10620
+#: resources/xnec2c.glade:10624
 msgid "After calculation, write <file>-_radpattern.csv"
 msgstr "Po skaičiavimo įrašyti <file>-_radpattern.csv"
 
-#: resources/xnec2c.glade:10629
+#: resources/xnec2c.glade:10633
 msgid "After calculation, write <file>-_currents.csv"
 msgstr "Po skaičiavimo įrašyti <file>-_currents.csv"
 
-#: resources/xnec2c.glade:10638
+#: resources/xnec2c.glade:10642
 msgid "After calculation, write <file>-_structure.gplot"
 msgstr "Po skaičiavimo įrašyti <file>-_structure.gplot"
 
-#: resources/xnec2c.glade:10647
+#: resources/xnec2c.glade:10651
 msgid "After calculation, write <file>-_patch-currents.csv"
 msgstr "Po skaičiavimo įrašyti <file>-_patch-currents.csv"
 
-#: resources/xnec2c.glade:10662
+#: resources/xnec2c.glade:10666
 msgid "_Math Libraries"
 msgstr "_Matematikos bibliotekos"
 
-#: resources/xnec2c.glade:10671
+#: resources/xnec2c.glade:10675
 msgid "_Interactive"
 msgstr "_Interaktyvus"
 
-#: resources/xnec2c.glade:10691
+#: resources/xnec2c.glade:10695
 msgid "_Batch"
 msgstr "_Paketinis"
 
-#: resources/xnec2c.glade:10717
+#: resources/xnec2c.glade:10721
 msgid "Mathlib _Help"
 msgstr "Mathlib _pagalba"
 
-#: resources/xnec2c.glade:10730
+#: resources/xnec2c.glade:10734
 msgid "Mathlib _Benchmarks"
 msgstr "Mathlib _testai"
 
-#: resources/xnec2c.glade:10741
+#: resources/xnec2c.glade:10746
 msgid "_Selected Mathlibs"
 msgstr "_Pasirinktos Mathlibs"
 
-#: resources/xnec2c.glade:10755
+#: resources/xnec2c.glade:10760
 msgid "Select All/None"
 msgstr "Pasirinkti visus/nė vieno"
 
-#: resources/xnec2c.glade:10780
+#: resources/xnec2c.glade:10785
 msgid "_Parallel (-j N):\t\tO(N/J)"
 msgstr "_Lygiagretus (-j N):\t\tO(N/J)"
 
-#: resources/xnec2c.glade:10789
+#: resources/xnec2c.glade:10794
 msgid "_Single Job (-j 1):\tO(N)"
 msgstr "_Viena užduotis (-j 1):\tO(N)"
 
-#: resources/xnec2c.glade:10798
+#: resources/xnec2c.glade:10803
 msgid "_Iterate -j N/=2:\tO(N*log2(J))"
 msgstr "_Iteruoti -j N/=2:\tO(N*log2(J))"
 
-#: resources/xnec2c.glade:10807
+#: resources/xnec2c.glade:10812
 msgid "_Iterate -j N-=1:\tO(N*J)"
 msgstr "_Iteruoti -j N-=1:\tO(N*J)"
 
-#: resources/xnec2c.glade:10816
+#: resources/xnec2c.glade:10821
 msgid "_Threads (-j 1, --threads N/=2):\tO(N*log2(T))"
 msgstr "_Gijos (-j 1, --threads N/=2):\\\tO(N*log2(T))"
 
-#: resources/xnec2c.glade:10831
+#: resources/xnec2c.glade:10836
 msgid "Benchmark _Help"
 msgstr "Testų _pagalba"
 
-#: resources/xnec2c.glade:10850
+#: resources/xnec2c.glade:10855
 msgid "Begin Frequency Loop at Startup"
 msgstr "Pradėti dažnio ciklą paleidžiant"
 
-#: resources/xnec2c.glade:10861
+#: resources/xnec2c.glade:10866
 msgid "Confirm Quit"
 msgstr "Patvirtinti išėjimą"
 
-#: resources/xnec2c.glade:10900
+#: resources/xnec2c.glade:10905
 msgid "_Radiation Pattern"
 msgstr "_Spinduliuotės diagrama"
 
-#: resources/xnec2c.glade:10910
+#: resources/xnec2c.glade:10915
 msgid "_Frequency Plots"
 msgstr "_Dažnio grafikai"
 
-#: resources/xnec2c.glade:10993
+#: resources/xnec2c.glade:10998
 msgid "_Visualization"
 msgstr "_Vizualizacija"
 
-#: resources/xnec2c.glade:11009
+#: resources/xnec2c.glade:11014
 msgid "Color Scale"
 msgstr "Spalvų mastelis"
 
-#: resources/xnec2c.glade:11016
+#: resources/xnec2c.glade:11021
 msgid ""
 "Power transfer n^γ relative to this frequency step's peak.\n"
 "γ = 0.5 expands weak regions, γ = 1 is linear amplitude, γ = 2 shows the "
@@ -2518,11 +2517,11 @@ msgstr ""
 "sukauptai elektrostatinei energijai.\n"
 "Reguliuokite γ animacijos dialogo lange."
 
-#: resources/xnec2c.glade:11017
+#: resources/xnec2c.glade:11022
 msgid "_Power"
 msgstr "_Galia"
 
-#: resources/xnec2c.glade:11028
+#: resources/xnec2c.glade:11033
 msgid ""
 "Logarithmic scale over a user-set range R below the peak.\n"
 "Reveals weak detail that linear display hides; adjust R in the animate "
@@ -2533,11 +2532,11 @@ msgstr ""
 "animacijos dialogo lange."
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:11029
+#: resources/xnec2c.glade:11034
 msgid "_dB"
 msgstr ""
 
-#: resources/xnec2c.glade:11040
+#: resources/xnec2c.glade:11045
 msgid ""
 "Inverse hyperbolic sine transfer: linear below the softening knee k, "
 "logarithmic above.\n"
@@ -2548,11 +2547,11 @@ msgstr ""
 "Reguliuokite k animacijos dialogo lange."
 
 # xnec2c-exempt: name
-#: resources/xnec2c.glade:11041
+#: resources/xnec2c.glade:11046
 msgid "_Asinh"
 msgstr ""
 
-#: resources/xnec2c.glade:11052
+#: resources/xnec2c.glade:11057
 msgid ""
 "μ-law companding transfer: lifts weak detail with bounded compression.\n"
 "Adjust the compression in the animate dialog."
@@ -2562,11 +2561,11 @@ msgstr ""
 "Reguliuokite suspaudimą animacijos dialogo lange."
 
 # xnec2c-exempt: name
-#: resources/xnec2c.glade:11053
+#: resources/xnec2c.glade:11058
 msgid "μ-_law"
 msgstr ""
 
-#: resources/xnec2c.glade:11064
+#: resources/xnec2c.glade:11069
 msgid ""
 "Reinhard rational soft-compressor with knee k.\n"
 "Adjust k in the animate dialog."
@@ -2575,11 +2574,11 @@ msgstr ""
 "Reguliuokite k animacijos dialogo lange."
 
 # xnec2c-exempt: name
-#: resources/xnec2c.glade:11065
+#: resources/xnec2c.glade:11070
 msgid "_Reinhard"
 msgstr ""
 
-#: resources/xnec2c.glade:11076
+#: resources/xnec2c.glade:11081
 msgid ""
 "Hyperbolic tangent transfer with contrast steepness a.\n"
 "Adjust a in the animate dialog."
@@ -2587,11 +2586,11 @@ msgstr ""
 "Hiperbolinio tangento perdavimas su kontrasto statumu a.\n"
 "Reguliuokite a animacijos dialogo lange."
 
-#: resources/xnec2c.glade:11077
+#: resources/xnec2c.glade:11082
 msgid "_Sigmoid"
 msgstr "_Sigmoidas"
 
-#: resources/xnec2c.glade:11088
+#: resources/xnec2c.glade:11093
 msgid ""
 "Full brightness for every magnitude; the color projection alone sets the "
 "rendering."
@@ -2599,47 +2598,47 @@ msgstr ""
 "Pilnas ryškumas kiekvienai reikšmei; atvaizdavimą lemia tik spalvų "
 "projekcija."
 
-#: resources/xnec2c.glade:11089
+#: resources/xnec2c.glade:11094
 msgid "_None"
 msgstr "_Nėra"
 
-#: resources/xnec2c.glade:11107
+#: resources/xnec2c.glade:11112
 msgid "Patch Flow — Animated"
 msgstr "Lopinėlių tekėjimas — animuotas"
 
-#: resources/xnec2c.glade:11154
+#: resources/xnec2c.glade:11159
 msgid "Patch Flow — Static"
 msgstr "Lopinėlių tekėjimas — statinis"
 
-#: resources/xnec2c.glade:11187
+#: resources/xnec2c.glade:11192
 msgid "A_nimate"
 msgstr "A_nimuoti"
 
-#: resources/xnec2c.glade:11196 resources/xnec2c.glade:12512
+#: resources/xnec2c.glade:11201 resources/xnec2c.glade:12517
 msgid "Common _Projection"
 msgstr "Bendra _projekcija"
 
-#: resources/xnec2c.glade:11206 resources/xnec2c.glade:12522
+#: resources/xnec2c.glade:11211 resources/xnec2c.glade:12527
 msgid "Common _Pan"
 msgstr "Bendras _slinkimas"
 
-#: resources/xnec2c.glade:11223
+#: resources/xnec2c.glade:11228
 msgid "_Symbol Overrides"
 msgstr "_Simbolių pakeitimai"
 
-#: resources/xnec2c.glade:11232
+#: resources/xnec2c.glade:11237
 msgid "Rendering _Settings..."
 msgstr "Atvaizdavimo _nustatymai..."
 
-#: resources/xnec2c.glade:11243
+#: resources/xnec2c.glade:11248
 msgid "_Help"
 msgstr "_Pagalba"
 
-#: resources/xnec2c.glade:11252
+#: resources/xnec2c.glade:11257
 msgid "_About"
 msgstr "_Apie"
 
-#: resources/xnec2c.glade:11378
+#: resources/xnec2c.glade:11383
 msgid ""
 "Errors and warnings found in the NEC2 deck at its last load.\n"
 "Click to list them in the NEC2 editor."
@@ -2647,365 +2646,365 @@ msgstr ""
 "Klaidos ir įspėjimai, rasti NEC2 rinkinyje paskutinio įkėlimo metu.\n"
 "Spustelėkite, kad išvardytumėte juos NEC2 redaktoriuje."
 
-#: resources/xnec2c.glade:11542
+#: resources/xnec2c.glade:11547
 msgid " Zoom"
 msgstr " Mastelis"
 
-#: resources/xnec2c.glade:11709 resources/xnec2c.glade:11770
-#: resources/xnec2c.glade:11818
+#: resources/xnec2c.glade:11714 resources/xnec2c.glade:11775
+#: resources/xnec2c.glade:11823
 msgid ""
 "Gain in the direction of the structure viewer, for the current view angles."
 msgstr "Stiprinimas struktūros peržiūros kryptimi, esamiems žiūros kampams."
 
-#: resources/xnec2c.glade:11710 resources/xnec2c.glade:13019
-#: src/freqplots/freqplots_core.c:62 src/rdpattern_ui.c:534
+#: resources/xnec2c.glade:11715 resources/xnec2c.glade:13024
+#: src/freqplots/freqplots_core.c:62 src/rdpattern_ui.c:494
 msgid "Gain"
 msgstr "Stiprinimas"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:11725 resources/xnec2c.glade:11741
-#: resources/xnec2c.glade:13032 resources/xnec2c.glade:13293
+#: resources/xnec2c.glade:11730 resources/xnec2c.glade:11746
+#: resources/xnec2c.glade:13037 resources/xnec2c.glade:13298
 msgid "0.0"
 msgstr ""
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:11776
+#: resources/xnec2c.glade:11781
 msgid "- - - "
 msgstr ""
 
-#: resources/xnec2c.glade:11833 resources/xnec2c.glade:13068
+#: resources/xnec2c.glade:11838 resources/xnec2c.glade:13073
 msgid "Step"
 msgstr "Žingsnis"
 
-#: resources/xnec2c.glade:11957 resources/xnec2c.glade:13116
+#: resources/xnec2c.glade:11962 resources/xnec2c.glade:13121
 msgid "Apply Freq"
 msgstr "Taikyti dažnį"
 
-#: resources/xnec2c.glade:11977
+#: resources/xnec2c.glade:11982
 msgid "Frequency Mhz"
 msgstr "Dažnis MHz"
 
-#: resources/xnec2c.glade:12030
+#: resources/xnec2c.glade:12035
 msgid "Structure Geometry"
 msgstr "Struktūros geometrija"
 
-#: resources/xnec2c.glade:12049
+#: resources/xnec2c.glade:12054
 msgid "Xnec2c: Radiation Patterns"
 msgstr "Xnec2c: spinduliuotės diagramos"
 
-#: resources/xnec2c.glade:12263
+#: resources/xnec2c.glade:12268
 msgid "_Gain Scaling"
 msgstr "_Stiprinimo skalė"
 
-#: resources/xnec2c.glade:12278
+#: resources/xnec2c.glade:12283
 msgid "Linear _Power"
 msgstr "Tiesinė _galia"
 
-#: resources/xnec2c.glade:12289
+#: resources/xnec2c.glade:12294
 msgid "Linear _Voltage"
 msgstr "Tiesinė į_tampa"
 
-#: resources/xnec2c.glade:12300
+#: resources/xnec2c.glade:12305
 msgid "_ARRL Style"
 msgstr "_ARRL stilius"
 
-#: resources/xnec2c.glade:12311
+#: resources/xnec2c.glade:12316
 msgid "_Logarithmic"
 msgstr "_Logaritminis"
 
-#: resources/xnec2c.glade:12322
+#: resources/xnec2c.glade:12327
 msgid "_Noise Temperature"
 msgstr "Triukšmo _temperatūra"
 
-#: resources/xnec2c.glade:12333
+#: resources/xnec2c.glade:12338
 msgid "Noise Temp (_log scale)"
 msgstr "Triukšmo temp. (_log skalė)"
 
-#: resources/xnec2c.glade:12348
+#: resources/xnec2c.glade:12353
 msgid "Noise _Models"
 msgstr "Triukšmo _modeliai"
 
-#: resources/xnec2c.glade:12367
+#: resources/xnec2c.glade:12372
 msgid "_Gradient Key"
 msgstr "_Gradiento legenda"
 
-#: resources/xnec2c.glade:12377
+#: resources/xnec2c.glade:12382
 msgid "Draw St_yle"
 msgstr "Braižymo s_tilius"
 
-#: resources/xnec2c.glade:12386
+#: resources/xnec2c.glade:12391
 msgid "S_urface"
 msgstr "_Paviršius"
 
-#: resources/xnec2c.glade:12405
+#: resources/xnec2c.glade:12410
 msgid "_Both"
 msgstr "_Abu"
 
-#: resources/xnec2c.glade:12420
+#: resources/xnec2c.glade:12425
 msgid "_Near Field"
 msgstr "_Artimasis laukas"
 
-#: resources/xnec2c.glade:12435
+#: resources/xnec2c.glade:12440
 msgid "Near _E Field"
 msgstr "Artimasis _E laukas"
 
-#: resources/xnec2c.glade:12445
+#: resources/xnec2c.glade:12450
 msgid "Near _H Field"
 msgstr "Artimasis _H laukas"
 
-#: resources/xnec2c.glade:12455
+#: resources/xnec2c.glade:12460
 msgid "_Poynting Vector"
 msgstr "_Poynting vektorius"
 
-#: resources/xnec2c.glade:12464
+#: resources/xnec2c.glade:12469
 msgid "_Animate Dialog"
 msgstr "_Animacijos dialogas"
 
-#: resources/xnec2c.glade:12473
+#: resources/xnec2c.glade:12478
 msgid "_Total Field"
 msgstr "_Bendras laukas"
 
-#: resources/xnec2c.glade:12482
+#: resources/xnec2c.glade:12487
 msgid "_Peak Value"
 msgstr "_Didžiausia reikšmė"
 
-#: resources/xnec2c.glade:12493
+#: resources/xnec2c.glade:12498
 msgid "_Instantaneous (φ=0)"
 msgstr "_Momentinis (φ=0)"
 
-#: resources/xnec2c.glade:12533
+#: resources/xnec2c.glade:12538
 msgid "_Overlay Structure"
 msgstr "_Perdengti struktūrą"
 
-#: resources/xnec2c.glade:12557
+#: resources/xnec2c.glade:12562
 msgid "Gain Pattern"
 msgstr "Stiprinimo diagrama"
 
-#: resources/xnec2c.glade:12572
+#: resources/xnec2c.glade:12577
 msgid "E/H Fields"
 msgstr "E/H laukai"
 
-#: resources/xnec2c.glade:12755
+#: resources/xnec2c.glade:12760
 msgid "Zoom % "
 msgstr "Mastelis % "
 
-#: resources/xnec2c.glade:12794
+#: resources/xnec2c.glade:12799
 msgid "Elev.°"
 msgstr "Pakėl.°"
 
-#: resources/xnec2c.glade:13136
+#: resources/xnec2c.glade:13141
 msgid "Frequency MHz"
 msgstr "Dažnis MHz"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:13153
+#: resources/xnec2c.glade:13158
 msgid "0.010"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:13207 resources/xnec2c.glade:13240
-#: resources/xnec2c.glade:13275
+#: resources/xnec2c.glade:13212 resources/xnec2c.glade:13245
+#: resources/xnec2c.glade:13280
 msgid "— K"
 msgstr ""
 
-#: resources/xnec2c.glade:13222
+#: resources/xnec2c.glade:13227
 msgid "T<sub>earth</sub>"
 msgstr "T<sub>žemės</sub>"
 
-#: resources/xnec2c.glade:13257
+#: resources/xnec2c.glade:13262
 msgid "T<sub>sky</sub>"
 msgstr "T<sub>dangaus</sub>"
 
-#: resources/xnec2c.glade:13377 src/rdpattern_ui.c:939
+#: resources/xnec2c.glade:13382 src/rdpattern_ui.c:900
 msgid "Radiation Patterns"
 msgstr "Spinduliuotės diagramos"
 
-#: resources/xnec2c.glade:13412
+#: resources/xnec2c.glade:13417
 msgid "Scale Structure (GS card)"
 msgstr "Struktūros mastelis (GS kortelė)"
 
-#: resources/xnec2c.glade:13443
+#: resources/xnec2c.glade:13448
 msgid "Structure Scale Factor"
 msgstr "Struktūros mastelio koeficientas"
 
-#: resources/xnec2c.glade:13456
+#: resources/xnec2c.glade:13461
 msgid "From Tag No."
 msgstr "Nuo žymos Nr."
 
-#: resources/xnec2c.glade:13506
+#: resources/xnec2c.glade:13511
 msgid "To Tag No."
 msgstr "Iki žymos Nr."
 
-#: resources/xnec2c.glade:13541
+#: resources/xnec2c.glade:13546
 msgid "Scale Structure"
 msgstr "Keisti struktūros mastelį"
 
-#: resources/xnec2c.glade:13718
+#: resources/xnec2c.glade:13723
 msgid "Co-ordinate Transformation (GM card)"
 msgstr "Koordinačių transformacija (GM kortelė)"
 
-#: resources/xnec2c.glade:13748
+#: resources/xnec2c.glade:13753
 msgid "Tag Increment"
 msgstr "Žymos prieaugis"
 
-#: resources/xnec2c.glade:13779
+#: resources/xnec2c.glade:13784
 msgid "Rotate about X"
 msgstr "Sukti apie X"
 
-#: resources/xnec2c.glade:13811
+#: resources/xnec2c.glade:13816
 msgid "Move along X"
 msgstr "Perkelti išilgai X"
 
-#: resources/xnec2c.glade:13843
+#: resources/xnec2c.glade:13848
 msgid "New Structures"
 msgstr "Naujos struktūros"
 
-#: resources/xnec2c.glade:13874
+#: resources/xnec2c.glade:13879
 msgid "Rotate about Y"
 msgstr "Sukti apie Y"
 
-#: resources/xnec2c.glade:13906
+#: resources/xnec2c.glade:13911
 msgid "Move along Y"
 msgstr "Perkelti išilgai Y"
 
-#: resources/xnec2c.glade:13938
+#: resources/xnec2c.glade:13943
 msgid "Start From Tag"
 msgstr "Pradėti nuo žymos"
 
-#: resources/xnec2c.glade:13970
+#: resources/xnec2c.glade:13975
 msgid "Rotate about Z"
 msgstr "Sukti apie Z"
 
-#: resources/xnec2c.glade:14002
+#: resources/xnec2c.glade:14007
 msgid "Move along Z"
 msgstr "Perkelti išilgai Z"
 
-#: resources/xnec2c.glade:14038
+#: resources/xnec2c.glade:14043
 msgid "Co-ordinate Transformation Data"
 msgstr "Koordinačių transformacijos duomenys"
 
-#: resources/xnec2c.glade:14234
+#: resources/xnec2c.glade:14239
 msgid "Trans. Line Command (TL Card)"
 msgstr "Perdavimo linijos komanda (TL kortelė)"
 
-#: resources/xnec2c.glade:14264
+#: resources/xnec2c.glade:14269
 msgid "Tag Number, End 1  "
 msgstr "Žymos numeris, galas 1  "
 
-#: resources/xnec2c.glade:14296
+#: resources/xnec2c.glade:14301
 msgid "Tag Number, End 2  "
 msgstr "Žymos numeris, galas 2  "
 
-#: resources/xnec2c.glade:14327
+#: resources/xnec2c.glade:14332
 msgid "Segment Num, End 1"
 msgstr "Segmento Nr., galas 1"
 
-#: resources/xnec2c.glade:14359
+#: resources/xnec2c.glade:14364
 msgid "Segment Num, End 2"
 msgstr "Segmento Nr., galas 2"
 
-#: resources/xnec2c.glade:14423
+#: resources/xnec2c.glade:14428
 msgid "Crossed Transmission Line"
 msgstr "Sukryžiuota perdavimo linija"
 
-#: resources/xnec2c.glade:14441
+#: resources/xnec2c.glade:14446
 msgid "Characteristic Impedance"
 msgstr "Charakterinė varža"
 
-#: resources/xnec2c.glade:14473
+#: resources/xnec2c.glade:14478
 msgid "End 1 Y Real Part (S)"
 msgstr "Galas 1 Y realioji dalis (S)"
 
-#: resources/xnec2c.glade:14505
+#: resources/xnec2c.glade:14510
 msgid "End 2 Y Real Part (S)"
 msgstr "Galas 2 Y realioji dalis (S)"
 
-#: resources/xnec2c.glade:14537
+#: resources/xnec2c.glade:14542
 msgid "Length of Tx Line (m)"
 msgstr "Perdavimo linijos ilgis (m)"
 
-#: resources/xnec2c.glade:14569
+#: resources/xnec2c.glade:14574
 msgid "End 1 Y Imag Part (S)"
 msgstr "Galas 1 Y menamoji dalis (S)"
 
-#: resources/xnec2c.glade:14601
+#: resources/xnec2c.glade:14606
 msgid "End 2 Y Imag Part (S)"
 msgstr "Galas 2 Y menamoji dalis (S)"
 
-#: resources/xnec2c.glade:14637
+#: resources/xnec2c.glade:14642
 msgid "Transmission Line"
 msgstr "Perdavimo linija"
 
-#: resources/xnec2c.glade:14864
+#: resources/xnec2c.glade:14869
 msgid "Wire Element (GW & GC cards)"
 msgstr "Laido elementas (GW ir GC kortelės)"
 
-#: resources/xnec2c.glade:14924
+#: resources/xnec2c.glade:14929
 msgid "Wire X1"
 msgstr "Laido X1"
 
-#: resources/xnec2c.glade:14956
+#: resources/xnec2c.glade:14961
 msgid "Wire X2"
 msgstr "Laido X2"
 
-#: resources/xnec2c.glade:15019
+#: resources/xnec2c.glade:15024
 msgid "Wire Y1"
 msgstr "Laido Y1"
 
-#: resources/xnec2c.glade:15052
+#: resources/xnec2c.glade:15057
 msgid "Wire Y2"
 msgstr "Laido Y2"
 
-#: resources/xnec2c.glade:15116
+#: resources/xnec2c.glade:15121
 msgid "Wire Z1"
 msgstr "Laido Z1"
 
-#: resources/xnec2c.glade:15148
+#: resources/xnec2c.glade:15153
 msgid "Wire Z2"
 msgstr "Laido Z2"
 
-#: resources/xnec2c.glade:15213
+#: resources/xnec2c.glade:15218
 msgid "Wire Length"
 msgstr "Laido ilgis"
 
-#: resources/xnec2c.glade:15284
+#: resources/xnec2c.glade:15289
 msgid "Wire Data"
 msgstr "Laido duomenys"
 
-#: resources/xnec2c.glade:15296
+#: resources/xnec2c.glade:15301
 msgid "Tapered Wire"
 msgstr "Kūginis laidas"
 
-#: resources/xnec2c.glade:15338
+#: resources/xnec2c.glade:15343
 msgid "Length Taper"
 msgstr "Ilgio siaurėjimas"
 
-#: resources/xnec2c.glade:15370
+#: resources/xnec2c.glade:15375
 msgid "Diameter Seg 1"
 msgstr "Segmento 1 skersmuo"
 
-#: resources/xnec2c.glade:15402
+#: resources/xnec2c.glade:15407
 msgid "Diameter Seg N"
 msgstr "Segmento N skersmuo"
 
-#: resources/xnec2c.glade:15434
+#: resources/xnec2c.glade:15439
 msgid "Diam. Taper"
 msgstr "Skersmens siaurėjimas"
 
-#: resources/xnec2c.glade:15470
+#: resources/xnec2c.glade:15475
 msgid "Wire Taper Data"
 msgstr "Laido siaurėjimo duomenys"
 
-#: resources/xnec2c.glade:15635
+#: resources/xnec2c.glade:15640
 msgid "Impedance (Zo) Ohm"
 msgstr "Varža (Zo) Ω"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:15650
+#: resources/xnec2c.glade:15655
 msgid "50.00"
 msgstr ""
 
-#: resources/xnec2c.glade:15673
+#: resources/xnec2c.glade:15678
 msgid "Transmission Line Impedance (Zo)"
 msgstr "Perdavimo linijos varža (Zo)"
 
@@ -3386,9 +3385,9 @@ msgid "config file does not exist or is not readable: %s\n"
 msgstr "konfigūracijos failas neegzistuoja arba neperskaitomas: %s\n"
 
 # xnec2c-exempt: symbol
-#: src/args.c:898 src/geometry.c:809 src/mathlib.c:844 src/mathlib.c:1149
-#: src/rdpattern_ui.c:404 src/rdpattern_ui.c:412 src/rdpattern_ui.c:419
-#: src/sy_expr.c:142 src/sy_expr.c:172 src/utils.c:785 src/xnec2c.c:1154
+#: src/args.c:898 src/callback_func.c:1217 src/callbacks.c:533 src/gnuplot.c:95
+#: src/gnuplot.c:146 src/gnuplot.c:205 src/mathlib.c:1104
+#: src/opt_ui_session.c:299 src/sy_expr.c:142 src/utils.c:984
 #, c-format
 msgid "%s"
 msgstr ""
@@ -3431,47 +3430,21 @@ msgid ""
 "stroke=%.2fms flush=%.2fms total=%.2fms cap=%d\n"
 msgstr ""
 
-#: src/calculations.c:117 src/calculations.c:1290
-#, c-format
-msgid "segment connection error for segment %5d\n"
-msgstr "segmento sujungimo klaida segmente %5d\n"
+#: src/callback_func.c:43
+msgid "No open NEC2 input file"
+msgstr "Nėra atidaryto NEC2 įvesties failo"
 
-#: src/calculations.c:118
-#, c-format
-msgid "Segment connection error in tbf()"
-msgstr "Segmento sujungimo klaida funkcijoje tbf()"
-
-#: src/calculations.c:908
-#, c-format
-msgid "step size limited at z= %10.5f\n"
-msgstr "žingsnio dydis apribotas ties Z= %10.5f\n"
-
-#: src/calculations.c:1072
-#, c-format
-msgid "segment connection error for segment %d\n"
-msgstr "segmento sujungimo klaida segmente %d\n"
-
-#: src/calculations.c:1073
-#, c-format
-msgid "Segment connection error in sbf()"
-msgstr "Segmento sujungimo klaida funkcijoje sbf()"
-
-#: src/calculations.c:1291
-#, c-format
-msgid "Segment connection error in trio()"
-msgstr "Segmento sujungimo klaida funkcijoje trio()"
-
-#: src/callback_func.c:80
+#: src/callback_func.c:124
 #, c-format
 msgid "failed to capture image for %s\n"
 msgstr "nepavyko fiksuoti vaizdo %s\n"
 
-#: src/callback_func.c:86
+#: src/callback_func.c:130
 #, c-format
 msgid "failed to save image %s: %s\n"
 msgstr "nepavyko įrašyti vaizdo %s: %s\n"
 
-#: src/callback_func.c:150
+#: src/callback_func.c:194
 msgid ""
 "The frequency loop is running\n"
 "Are you sure you wish to end the calculation?"
@@ -3479,7 +3452,7 @@ msgstr ""
 "Vykdomas dažnio ciklas\n"
 "Ar tikrai norite nutraukti skaičiavimą?"
 
-#: src/callback_func.c:154
+#: src/callback_func.c:198
 msgid ""
 "The frequency loop is running\n"
 "Are you sure you wish to close this window?"
@@ -3487,25 +3460,25 @@ msgstr ""
 "Vykdomas dažnio ciklas\n"
 "Ar tikrai norite uždaryti šį langą?"
 
-#: src/callback_func.c:378
+#: src/callback_func.c:488
 #, c-format
 msgid "%s — %s%s, Tag Number %d"
 msgstr "%s — %s%s, žymos numeris %d"
 
 # xnec2c-exempt: symbol
-#: src/callback_func.c:384
+#: src/callback_func.c:494
 #, c-format
 msgid "%s — %s%s"
 msgstr ""
 
-#: src/callback_func.c:413
+#: src/callback_func.c:523
 #, c-format
 msgid "Card field %s holds %d, which none of its radio buttons shows\n"
 msgstr ""
 "Kortelės laukelyje %s yra %d, ir šios reikšmės nerodo nė vienas jo "
 "pasirinkimo mygtukas\n"
 
-#: src/callback_func.c:742
+#: src/callback_func.c:853
 #, c-format
 msgid ""
 "Excitation type %d has no feedpoint: VSWR and impedance plots are hidden.\n"
@@ -3513,71 +3486,63 @@ msgstr ""
 "Sužadinimo tipas %d neturi maitinimo taško: VSWR ir varžos grafikai "
 "paslėpti.\n"
 
-#: src/callback_func.c:806
+#: src/callback_func.c:917
 msgid "View Currents"
 msgstr "Rodyti sroves"
 
-#: src/callback_func.c:808
+#: src/callback_func.c:919
 msgid "View Charges"
 msgstr "Rodyti krūvius"
 
-#: src/callback_func.c:810
+#: src/callback_func.c:921
 msgid "View Geometry"
 msgstr "Rodyti geometriją"
 
-#: src/callback_func.c:868
+#: src/callback_func.c:979
 msgid "PNG images (*.png)"
 msgstr "PNG paveikslėliai (*.png)"
 
-#: src/callback_func.c:870
+#: src/callback_func.c:981
 msgid "GNUplot files (*.gplot)"
 msgstr "GNUplot failai (*.gplot)"
 
-#: src/callback_func.c:872
+#: src/callback_func.c:983
 msgid "NEC2 files (*.nec)"
 msgstr "NEC2 failai (*.nec)"
 
-#: src/callback_func.c:874
+#: src/callback_func.c:985
 msgid "Touchstone 1-port files (*.s1p)"
 msgstr "Touchstone 1 prievado failai (*.s1p)"
 
-#: src/callback_func.c:876
+#: src/callback_func.c:987
 msgid "Touchstone 2-port files (*.s2p)"
 msgstr "Touchstone 2 prievadų failai (*.s2p)"
 
-#: src/callback_func.c:878
+#: src/callback_func.c:989
 msgid "Comma-separated CSV files (*.csv)"
 msgstr "Kableliais atskirti CSV failai (*.csv)"
 
-#: src/callbacks.c:83 src/callbacks.c:99 src/freqplots/freqplots_core.c:69
-msgid "Antenna Temperature"
-msgstr "Antenos temperatūra"
+#: src/callbacks.c:55
+msgid ""
+"xnec2c was built without inotify support: the optimizer cannot be enabled."
+msgstr ""
+"xnec2c sukompiliuotas be inotify palaikymo: optimizatoriaus negalima įjungti."
 
-#: src/callbacks.c:84
+#: src/callbacks.c:112
 #, c-format
 msgid ""
-"Ground plane detected in model. Ta results will overcount ground effects. "
-"Free-space models are standard for antenna temperature evaluation."
+"Antenna temperature (Ta) overcounts ground: the model sets a ground, "
+"expected free space"
 msgstr ""
-"Modelyje aptikta įžeminimo plokštuma. Ta rezultatai per daug įskaičiuos "
-"žemės poveikį. Laisvos erdvės modeliai yra standartiniai antenos "
-"temperatūros vertinimui."
+"Antenos temperatūroje (Ta) įžeminimas įskaitomas per daug: modelis nustato "
+"įžeminimą, tikimasi laisvosios erdvės"
 
-#: src/callbacks.c:100
-#, c-format
-msgid ""
-"Max gain at θ=%.0f° (%.0f° from XY plane). Convention assumes beam in XY "
-"plane with observation elevation set by spinbutton."
-msgstr ""
-"Maks. stiprinimas ties θ=%.0f° (%.0f° nuo XY plokštumos). Konvencija numato "
-"spindulį XY plokštumoje su stebėjimo pakėlimo kampu, nustatytu sukikliu."
-
-#: src/callbacks.c:186 src/callbacks.c:503 src/callbacks.c:1637
-#: src/callbacks.c:1806
+#: src/callbacks.c:221 src/callbacks.c:582 src/callbacks.c:1726
+#: src/callbacks.c:1887
 msgid "Are you sure you wish to quit xnec2c?"
 msgstr "Ar tikrai norite išeiti iš xnec2c?"
 
-#: src/callbacks.c:290
+#: src/callbacks.c:325
 msgid ""
 "A new NEC2 input file may not be created\n"
 "while the Frequency Loop is running"
@@ -3585,7 +3550,7 @@ msgstr ""
 "Naujas NEC2 įvesties failas negali būti sukurtas\n"
 "kol vykdomas dažnio ciklas"
 
-#: src/callbacks.c:327
+#: src/callbacks.c:364
 msgid ""
 "A new NEC2 input file may not be opened\n"
 "while the Frequency Loop is running"
@@ -3593,48 +3558,31 @@ msgstr ""
 "Naujas NEC2 įvesties failas negali būti atidarytas\n"
 "kol vykdomas dažnio ciklas"
 
-#: src/callbacks.c:446
+#: src/callbacks.c:488
+msgid ""
+"No files are selected for writing. However, xnec2c will still reload and "
+"recalculate the input file on modification when triggered by inotify. Select "
+"files for writing in \"File->Optimization Settings\"."
+msgstr ""
+"Nepasirinkta jokių failų rašymui. Tačiau xnec2c vis tiek iš naujo įkels ir "
+"perskaičiuos pakeistą įvesties failą, kai apie pakeitimą praneš inotify. "
+"Rašytinus failus pasirinkite meniu \"Failas->Optimizavimo nustatymai\"."
+
+#: src/callbacks.c:533
 msgid "xnec2c geometry optimizer"
 msgstr "xnec2c geometrijos optimizatorius"
 
-#: src/callbacks.c:447
-#, c-format
-msgid ""
-"xnec2c was built without inotify support: the optimizer cannot be enabled."
-msgstr ""
-"xnec2c sukompiliuotas be inotify palaikymo: optimizatoriaus negalima įjungti."
-
-#: src/callbacks.c:467
-msgid "Xnec2c Optimizer"
-msgstr "Xnec2c optimizatorius"
-
-#: src/callbacks.c:467
-#, c-format
-msgid ""
-"No files are selected for writing. However, xnec2c will still reload and "
-"recalculate the input file on modification when triggered by inotify.Select "
-"files for writing in \"File->Optimization Settings\"."
-msgstr ""
-"Nepasirinkti failai įrašymui. Tačiau xnec2c vis tiek perkraus ir "
-"perskaičiuos įvesties failą, kai bus modifikuotas ir inotify tai aptiks. "
-"Pasirinkite failus įrašymui \"Failas->Optimizavimo nustatymai\"."
-
-#: src/callbacks.c:934 src/callbacks.c:1251 src/callbacks.c:1832
+#: src/callbacks.c:1013 src/callbacks.c:1340 src/callbacks.c:1913
 msgid "Are you sure you wish to close this window?"
 msgstr "Ar tikrai norite uždaryti šį langą?"
 
-#: src/callbacks.c:1465
+#: src/callbacks.c:1554
 #, c-format
 msgid "OpenGL is not available on this display; cannot enable renderer.\n"
 msgstr ""
 "OpenGL šiame ekrane nepasiekiamas; nepavyko įjungti atvaizdavimo modulio.\n"
 
-#: src/callbacks.c:1772
-#, c-format
-msgid "No open NEC2 input file"
-msgstr "Nėra atidaryto NEC2 įvesties failo"
-
-#: src/callbacks.c:1865 src/callbacks.c:1893
+#: src/callbacks.c:1947 src/callbacks.c:1975
 msgid ""
 "NEC2 Editor's data may not be saved\n"
 "while the Frequency Loop is running"
@@ -3642,7 +3590,7 @@ msgstr ""
 "NEC2 redaktoriaus duomenys negali būti išsaugoti\n"
 "kol vykdomas dažnio ciklas"
 
-#: src/callbacks.c:1877 src/callbacks.c:1901
+#: src/callbacks.c:1959 src/callbacks.c:1983
 msgid "untitled.nec"
 msgstr "be_pavadinimo.nec"
 
@@ -3661,193 +3609,193 @@ msgstr "neteisingas segmento mastelio kodas %d, naudojamas modelio spindulys\n"
 msgid "far-field contribution needs radiation pattern data\n"
 msgstr "tolimojo lauko indėliui reikia spinduliuotės diagramos duomenų\n"
 
-#: src/cmnd_edit.c:581
+#: src/cmnd_edit.c:626
 msgid "Voltage Real Part"
 msgstr "Įtampos realioji dalis"
 
-#: src/cmnd_edit.c:582
+#: src/cmnd_edit.c:627
 msgid "Voltage Imaginary Part"
 msgstr "Įtampos menamoji dalis"
 
-#: src/cmnd_edit.c:583 src/cmnd_edit.c:2131
+#: src/cmnd_edit.c:628 src/cmnd_edit.c:2173
 msgid "Normalization Factor"
 msgstr "Normalizavimo koeficientas"
 
-#: src/cmnd_edit.c:584 src/cmnd_edit.c:585 src/cmnd_edit.c:586
-#: src/cmnd_edit.c:622 src/cmnd_edit.c:623 src/cmnd_edit.c:2383
-#: src/cmnd_edit.c:2394 src/cmnd_edit.c:2395
+#: src/cmnd_edit.c:629 src/cmnd_edit.c:630 src/cmnd_edit.c:631
+#: src/cmnd_edit.c:667 src/cmnd_edit.c:668 src/cmnd_edit.c:2425
+#: src/cmnd_edit.c:2436 src/cmnd_edit.c:2437
 msgid "  ** NOT USED **"
 msgstr "  ** NENAUDOJAMA **"
 
-#: src/cmnd_edit.c:604
+#: src/cmnd_edit.c:649
 msgid "Num of Theta Angles"
 msgstr "Theta kampų skaičius"
 
-#: src/cmnd_edit.c:605
+#: src/cmnd_edit.c:650
 msgid "Num of Phi Angles"
 msgstr "Phi kampų skaičius"
 
-#: src/cmnd_edit.c:606
+#: src/cmnd_edit.c:651
 msgid "Theta Angle (deg)"
 msgstr "Theta kampas (laipsn.)"
 
-#: src/cmnd_edit.c:607
+#: src/cmnd_edit.c:652
 msgid "Phi Angle (deg)"
 msgstr "Phi kampas (laipsn.)"
 
-#: src/cmnd_edit.c:608
+#: src/cmnd_edit.c:653
 msgid "Eta Angle (deg)"
 msgstr "Eta kampas (laipsn.)"
 
-#: src/cmnd_edit.c:609
+#: src/cmnd_edit.c:654
 msgid "Theta Increment (deg)"
 msgstr "Theta žingsnis (laipsn.)"
 
-#: src/cmnd_edit.c:610
+#: src/cmnd_edit.c:655
 msgid "Phi Increment (deg)"
 msgstr "Phi žingsnis (laipsn.)"
 
-#: src/cmnd_edit.c:611
+#: src/cmnd_edit.c:656
 msgid "Minor/Major Axis"
 msgstr "Mažoji/didžioji ašis"
 
-#: src/cmnd_edit.c:624
+#: src/cmnd_edit.c:669
 msgid "X Position (m)"
 msgstr "X padėtis (m)"
 
-#: src/cmnd_edit.c:625
+#: src/cmnd_edit.c:670
 msgid "Y Position (m)"
 msgstr "Y padėtis (m)"
 
-#: src/cmnd_edit.c:626
+#: src/cmnd_edit.c:671
 msgid "Z Position (m)"
 msgstr "Z padėtis (m)"
 
-#: src/cmnd_edit.c:627
+#: src/cmnd_edit.c:672
 msgid "alpha Angle (deg)"
 msgstr "alfa kampas (laipsn.)"
 
-#: src/cmnd_edit.c:628
+#: src/cmnd_edit.c:673
 msgid "beta Angle (deg)"
 msgstr "beta kampas (laipsn.)"
 
-#: src/cmnd_edit.c:629
+#: src/cmnd_edit.c:674
 msgid "Current Moment (A.m)"
 msgstr "Srovės momentas (A.m)"
 
-#: src/cmnd_edit.c:2108
+#: src/cmnd_edit.c:2150
 msgid "Points in Z"
 msgstr "Taškai Z ašyje"
 
-#: src/cmnd_edit.c:2109
+#: src/cmnd_edit.c:2151
 msgid "Initial Z (m)"
 msgstr "Pradinis Z (m)"
 
-#: src/cmnd_edit.c:2110
+#: src/cmnd_edit.c:2152
 msgid "Increment in Z"
 msgstr "Z žingsnis"
 
-#: src/cmnd_edit.c:2111
+#: src/cmnd_edit.c:2153
 msgid "Field Point R (m)"
 msgstr "Lauko taškas R (m)"
 
-#: src/cmnd_edit.c:2122
+#: src/cmnd_edit.c:2164
 msgid "R (m) (Optional)"
 msgstr "R (m) (Neprivaloma)"
 
-#: src/cmnd_edit.c:2135
+#: src/cmnd_edit.c:2177
 msgid "** NOT USED **"
 msgstr "** NENAUDOJAMA **"
 
-#: src/cmnd_edit.c:2357 src/cmnd_edit.c:2381
+#: src/cmnd_edit.c:2399 src/cmnd_edit.c:2423
 msgid "Resistance Ohm"
 msgstr "Varža Ohm"
 
-#: src/cmnd_edit.c:2358
+#: src/cmnd_edit.c:2400
 msgid "Inductance uH"
 msgstr "Induktyvumas uH"
 
-#: src/cmnd_edit.c:2359
+#: src/cmnd_edit.c:2401
 msgid "Capacitance pF"
 msgstr "Talpa pF"
 
-#: src/cmnd_edit.c:2369
+#: src/cmnd_edit.c:2411
 msgid "Resistance Ohm/m"
 msgstr "Varža Ohm/m"
 
-#: src/cmnd_edit.c:2370
+#: src/cmnd_edit.c:2412
 msgid "Inductance uH/m"
 msgstr "Induktyvumas uH/m"
 
-#: src/cmnd_edit.c:2371
+#: src/cmnd_edit.c:2413
 msgid "Capacitance pF/m"
 msgstr "Talpa pF/m"
 
-#: src/cmnd_edit.c:2382
+#: src/cmnd_edit.c:2424
 msgid "Reactance Ohm"
 msgstr "Reaktansas Ohm"
 
-#: src/cmnd_edit.c:3103
+#: src/cmnd_edit.c:3133
 msgid "Points in X-axis"
 msgstr "Taškai X ašyje"
 
-#: src/cmnd_edit.c:3104
+#: src/cmnd_edit.c:3134
 msgid "Points in Y-axis"
 msgstr "Taškai Y ašyje"
 
-#: src/cmnd_edit.c:3105
+#: src/cmnd_edit.c:3135
 msgid "Points in Z-axis"
 msgstr "Taškai Z ašyje"
 
-#: src/cmnd_edit.c:3106
+#: src/cmnd_edit.c:3136
 msgid "First Point X (m)"
 msgstr "Pirmasis taškas X (m)"
 
-#: src/cmnd_edit.c:3107
+#: src/cmnd_edit.c:3137
 msgid "First Point Y (m)"
 msgstr "Pirmasis taškas Y (m)"
 
-#: src/cmnd_edit.c:3108
+#: src/cmnd_edit.c:3138
 msgid "First Point Z (m)"
 msgstr "Pirmasis taškas Z (m)"
 
-#: src/cmnd_edit.c:3109
+#: src/cmnd_edit.c:3139
 msgid "Increment in X (m)"
 msgstr "X žingsnis (m)"
 
-#: src/cmnd_edit.c:3110
+#: src/cmnd_edit.c:3140
 msgid "Increment in Y (m)"
 msgstr "Y žingsnis (m)"
 
-#: src/cmnd_edit.c:3111
+#: src/cmnd_edit.c:3141
 msgid "Increment in Z (m)"
 msgstr "Z žingsnis (m)"
 
-#: src/cmnd_edit.c:3119
+#: src/cmnd_edit.c:3149
 msgid "Points along R"
 msgstr "Taškai išilgai R"
 
-#: src/cmnd_edit.c:3120
+#: src/cmnd_edit.c:3150
 msgid "Points along Phi"
 msgstr "Taškai išilgai Phi"
 
-#: src/cmnd_edit.c:3121
+#: src/cmnd_edit.c:3151
 msgid "Points along Theta"
 msgstr "Taškai išilgai Theta"
 
-#: src/cmnd_edit.c:3122
+#: src/cmnd_edit.c:3152
 msgid "First Point R (m)"
 msgstr "Pirmasis taškas R (m)"
 
-#: src/cmnd_edit.c:3123
+#: src/cmnd_edit.c:3153
 msgid "First Point Phi"
 msgstr "Pirmasis taškas Phi"
 
-#: src/cmnd_edit.c:3124
+#: src/cmnd_edit.c:3154
 msgid "First Point Theta"
 msgstr "Pirmasis taškas Theta"
 
-#: src/cmnd_edit.c:3125
+#: src/cmnd_edit.c:3155
 msgid "Increment in R (m)"
 msgstr "R žingsnis (m)"
 
@@ -3878,192 +3826,415 @@ msgstr ""
 msgid "invalid color tone %d, using power\n"
 msgstr "neteisinga spalvų šeima %d, naudojama galia\n"
 
-#: src/deck/deck_check.c:135
+#: src/deck/deck_check.c:138
+#, c-format
+msgid "Tag number (ITG) negative: is %d, must be at least 0"
+msgstr "Žymos numeris (ITG) neigiamas: yra %d, turi būti ne mažesnis kaip 0"
+
+#: src/deck/deck_check.c:145
+#, c-format
+msgid "Segment count (NS) too small: is %d, must be at least 1"
+msgstr "Segmentų skaičius (NS) per mažas: yra %d, turi būti ne mažesnis kaip 1"
+
+#: src/deck/deck_check.c:151
 #, c-format
 msgid ""
-"Geometry data error\n"
-"Tag number is negative"
+"Segment count (NS) too large: is %d, expected at most %d, as its matrix "
+"needs terabytes"
 msgstr ""
-"Geometrijos duomenų klaida\n"
-"Žymos numeris yra neigiamas"
+"Segmentų skaičius (NS) per didelis: yra %d, tikimasi ne daugiau kaip %d, nes "
+"jo matricai reikia terabaitų"
 
-#: src/deck/deck_check.c:143
+#: src/deck/deck_check.c:183
+#, c-format
+msgid "Arc span too large: is %g°, must be at most %g°"
+msgstr "Lanko kampas per didelis: yra %g°, turi būti ne didesnis kaip %g°"
+
+#: src/deck/deck_check.c:216
+msgid "First taper radius (RAD1) missing: is 0, must be above 0"
+msgstr ""
+"Trūksta pirmojo smailėjimo spindulio (RAD1): yra 0, turi būti didesnis už 0"
+
+#: src/deck/deck_check.c:221
+msgid "Last taper radius (RAD2) missing: is 0, must be above 0"
+msgstr ""
+"Trūksta paskutinio smailėjimo spindulio (RAD2): yra 0, turi būti didesnis už "
+"0"
+
+#: src/deck/deck_check.c:248
+#, c-format
+msgid "GF card unsupported: xnec2c computes no NGF solution, remove the card"
+msgstr ""
+"GF kortelė nepalaikoma: xnec2c neskaičiuoja NGF sprendinio, kortelę reikia "
+"pašalinti"
+
+#: src/deck/deck_check.c:276
 #, c-format
 msgid ""
-"Geometry data error\n"
-"Number of segments is less than 1"
+"First tag moved (ITS) not found: is %d, and no card above this one creates it"
 msgstr ""
-"Geometrijos duomenų klaida\n"
-"Segmentų skaičius mažesnis nei 1"
+"Pirmoji perkeliama žyma (ITS) nerasta: yra %d, o jokia aukščiau esanti "
+"kortelė jos nesukuria"
 
-#: src/deck/deck_check.c:149
+#: src/deck/deck_check.c:384
 #, c-format
-msgid "warning - number of segments is greater than 1000000\n"
-msgstr "įspėjimas - segmentų skaičius didesnis nei 1000000\n"
+msgid "Frequency too low: is %g MHz, must be above 0 MHz"
+msgstr "Dažnis per mažas: yra %g MHz, turi būti didesnis už 0 MHz"
 
-#: src/deck/deck_check.c:175 src/geometry.c:158
-#, c-format
-msgid "Arc angle exceeds 360 degrees"
-msgstr "Lanko kampas viršija 360 laipsnių"
-
-#: src/deck/deck_check.c:209
-#, c-format
-msgid "Geometry GC data card error"
-msgstr "Geometrijos GC duomenų kortelės klaida"
-
-#: src/deck/deck_check.c:233
+#: src/deck/deck_check.c:392
 #, c-format
 msgid ""
-"\"GF\" card (NGF solution)\n"
-"is not supported"
+"Frequency range reversed: is %g to %g MHz, expected lowest first, so xnec2c "
+"swaps them"
 msgstr ""
-"\"GF\" kortelė (NGF sprendimas)\n"
-"nepalaikoma"
+"Dažnių diapazonas apverstas: yra nuo %g iki %g MHz, pirmasis turi būti "
+"mažiausias, todėl xnec2c juos sukeičia"
 
-#: src/deck/deck_check.c:262 src/input.c:843
+#: src/deck/deck_check.c:406
 #, c-format
-msgid "Move GM data card error"
-msgstr "Perkėlimo GM duomenų kortelės klaida"
+msgid "Frequency multiplier negative: is %g, must be above 1"
+msgstr "Dažnio daugiklis neigiamas: yra %g, turi būti didesnis už 1"
 
-#: src/deck/deck_check.c:351
-#, c-format
-msgid ""
-"Max frequency <= Min frequency in FR card\n"
-"Please check FR card data and correct"
-msgstr ""
-"Maks. dažnis <= Min. dažnis FR kortelėje\n"
-"Patikrinkite FR kortelės duomenis ir pataisykite"
-
-#: src/deck/deck_check.c:417
+#: src/deck/deck_check.c:413
 #, c-format
 msgid ""
-"radial wire g.s. approximation\n"
-"may not be used with Sommerfeld ground option"
+"Last frequency too low: is %g MHz, must be above the first frequency, %g MHz"
 msgstr ""
-"radialinių laidų g.s. aproksimacija\n"
-"negalima naudoti su Sommerfeld įžeminimo parinktimi"
+"Paskutinis dažnis per mažas: yra %g MHz, turi būti didesnis už pirmąjį "
+"dažnį, %g MHz"
 
-#: src/deck/deck_check.c:447
+#: src/deck/deck_check.c:443
 #, c-format
 msgid ""
-"Data fault on loading card\n"
-"itag step1 is greater than itag step2"
+"Radial wire count (NRADL) too large: is %d, must be 0 over Sommerfeld ground "
+"(IPERF 2)"
 msgstr ""
-"Duomenų klaida apkrovos kortelėje\n"
-"itag step1 didesnis nei itag step2"
+"Spindulinių laidų skaičius (NRADL) per didelis: yra %d, virš Sommerfeldo "
+"įžeminimo (IPERF 2) turi būti 0"
 
-#: src/deck/deck_check.c:474
+#: src/deck/deck_check.c:473
 #, c-format
 msgid ""
-"Transmission Line impedance = 0\n"
-"is not valid. Please correct NT or TL card"
+"Segment range reversed: is %d to %d, expected lowest first, so xnec2c swaps "
+"them"
 msgstr ""
-"Perdavimo linijos varža = 0\n"
-"neteisinga. Pataisykite NT arba TL kortelę"
+"Segmentų diapazonas apverstas: yra nuo %d iki %d, pirmasis turi būti "
+"mažiausias, todėl xnec2c juos sukeičia"
 
-#: src/deck/deck_check.c:530
+#: src/deck/deck_check.c:502
+#, c-format
+msgid "Load type (LDTYP) unknown: is %d, must be from -1 to 5"
+msgstr "Apkrovos tipas (LDTYP) nežinomas: yra %d, turi būti nuo -1 iki 5"
+
+#: src/deck/deck_check.c:553
 #, c-format
 msgid ""
-"Surface wave option (I1=1)\n"
-"of RP command not implemented"
+"Line impedance (ZC) missing: is 0 Ω, must be nonzero, negative for a crossed "
+"line"
 msgstr ""
-"Paviršinės bangos parinktis (I1=1)\n"
-"RP komandoje neįgyvendinta"
+"Trūksta linijos varžos (ZC): yra 0 Ω, turi būti nelygi nuliui, sukryžiuotos "
+"linijos – neigiama"
 
-#: src/deck/deck_check.c:537
-msgid "NTH below 1; computing one theta angle"
-msgstr "NTH mažesnis už 1; skaičiuojamas vienas theta kampas"
-
-#: src/deck/deck_check.c:539
-msgid "NPH below 1; computing one phi angle"
-msgstr "NPH mažesnis už 1; skaičiuojamas vienas phi kampas"
-
-#: src/deck/deck_check.c:699
+#: src/deck/deck_check.c:609
 #, c-format
 msgid ""
-"%s card: tag 0 selects segment %d by absolute position in the structure, not "
-"within a tagged wire; give the wire a tag number and reference the segment "
-"within that tag unless absolute positioning is intended\n"
+"Surface wave mode (I1) unsupported: is 1, expected 0 or 2 to 6, so xnec2c "
+"skips this card"
 msgstr ""
-"%s kortelė: žyma 0 parenka segmentą %d pagal absoliučią padėtį struktūroje, "
-"o ne pažymėtame laide; suteikite laidui žymos numerį ir nurodykite segmentą "
-"pagal tą žymą, nebent numatyta absoliuti padėtis\n"
+"Paviršinės bangos režimas (I1) nepalaikomas: yra 1, tikimasi 0 arba nuo 2 "
+"iki 6, todėl xnec2c šią kortelę praleidžia"
 
-#: src/deck/deck_check.c:709 src/geometry.c:787
+#: src/deck/deck_check.c:617
 #, c-format
 msgid ""
-"Parameter specifying segment\n"
-"position in a group of equal tags is zero"
+"Theta angle count (NTH) too small: is %d, expected at least 1, computing 1"
 msgstr ""
-"Segmentą nurodantis parametras\n"
-"pozicija vienodų žymų grupėje yra nulis"
+"Teta kampų skaičius (NTH) per mažas: yra %d, tikimasi ne mažiau kaip 1, "
+"skaičiuojamas 1"
 
-#: src/deck/deck_check.c:722 src/geometry.c:806
+#: src/deck/deck_check.c:621
 #, c-format
 msgid ""
-"Segment tag number error: No segment found with tag %d.\n"
-"You are referencing an unknown tag or segment in a control card.\n"
-"Valid tags in your geometry are those assigned to GW/GA/GH/SP cards."
+"Phi angle count (NPH) too small: is %d, expected at least 1, computing 1"
 msgstr ""
-"Segmento žymos numerio klaida: Nerastas segmentas su žyma %d.\n"
-"Jūs nurodote nežinomą žymą arba segmentą valdymo kortelėje.\n"
-"Tinkamos žymos jūsų geometrijoje yra tos, kurios priskirtos GW/GA/GH/SP "
-"kortelėms."
+"Fi kampų skaičius (NPH) per mažas: yra %d, tikimasi ne mažiau kaip 1, "
+"skaičiuojamas 1"
+
+#: src/deck/deck_check.c:768
+#, c-format
+msgid "Tag %d not found: lowest geometry tag is %d, highest is %d"
+msgstr "Žyma %d nerasta: mažiausia geometrijos žyma yra %d, didžiausia – %d"
+
+#: src/deck/deck_check.c:774
+#, c-format
+msgid "Tag %d not found: the geometry holds no tagged segment"
+msgstr "Žyma %d nerasta: geometrijoje nėra jokio pažymėto segmento"
+
+#: src/deck/deck_check.c:795
+#, c-format
+msgid ""
+"Segment chosen without a tag: segment %d of the whole structure is tag %d "
+"segment %d, expected that tag, as added wires shift the count"
+msgstr ""
+"Segmentas pasirinktas be žymos: visos struktūros segmentas %d yra žymos %d "
+"segmentas %d, tikėtasi tos žymos, nes pridėti laidai pastumia numeraciją"
+
+#: src/deck/deck_check.c:802
+#, c-format
+msgid ""
+"Segment chosen without a tag: segment %d counts through the whole structure, "
+"expected a tagged wire, as added wires shift the count"
+msgstr ""
+"Segmentas pasirinktas be žymos: segmentas %d skaičiuojamas per visą "
+"struktūrą, tikėtasi laido su žyma, nes pridėti laidai pastumia numeraciją"
+
+#: src/deck/deck_check.c:845
+#, c-format
+msgid "Segment position too small: is %d, must be at least %d"
+msgstr "Segmento padėtis per maža: yra %d, turi būti ne mažesnė kaip %d"
+
+#: src/deck/deck_check.c:864
+#, c-format
+msgid ""
+"Segment position too large: is %d, must be at most %d, the segment count of "
+"tag %d"
+msgstr ""
+"Segmento padėtis per didelė: yra %d, turi būti ne didesnė kaip %d, tiek "
+"segmentų turi žyma %d"
 
 # xnec2c-exempt: symbol
-#: src/deck/deck_problem.c:122 src/deck/deck_problem.c:126
-#: src/deck/deck_problem.c:130 src/deck/deck_problem.c:292 src/interface.c:227
-#: src/opt_file.c:342 src/opt_file.c:658 src/utils.c:417 src/utils.c:419
+#: src/deck/deck_problem.c:278 src/deck/deck_problem.c:282
+#: src/deck/deck_problem.c:286 src/deck/deck_problem.c:616 src/interface.c:227
+#: src/opt_file.c:342 src/opt_file.c:658 src/utils.c:603 src/utils.c:605
 #, c-format
 msgid "%s\n"
 msgstr ""
 
-#: src/deck/deck_text.c:289
-#, c-format
-msgid "Moved CM card from the geometry into the comments"
-msgstr "CM kortelė perkelta iš geometrijos į komentarus"
-
-#: src/deck/deck_text.c:293
-#, c-format
-msgid "Moved CM card from the commands into the comments"
-msgstr "CM kortelė perkelta iš komandų į komentarus"
-
-#: src/deck/deck_text.c:380
-#, c-format
-msgid "Comments lacked their CE card; inserted one"
-msgstr "Komentaruose trūko CE kortelės; įterpta viena"
-
-#: src/deck/deck_text.c:406 src/input.c:1069
-#, c-format
-msgid "Command card in geometry section"
-msgstr "Komandos kortelė geometrijos skyriuje"
-
-#: src/deck/deck_text.c:439 src/input.c:2372
+#: src/deck/deck_step_diag.c:57
 #, c-format
 msgid ""
-"Geometry data card error\n"
-"Unexpected EOF while reading input file\n"
-"Appending a default GE card"
+"Segment joined one way: tag %s segment %s joins one that does not join back, "
+"their ends must coincide"
 msgstr ""
-"Geometrijos duomenų kortelės klaida\n"
-"Netikėta failo pabaiga skaitant įvesties failą\n"
-"Pridedama numatytoji GE kortelė"
+"Segmentas sujungtas tik viena kryptimi: žymos %s segmentas %s jungiasi su "
+"segmentu, kuris atgal nesijungia, jų galai turi sutapti"
 
-#: src/deck/deck_text.c:446 src/input.c:2126
+#: src/deck/deck_step_diag.c:65
 #, c-format
 msgid ""
-"Command data card error\n"
-"Unexpected EOF while reading input file\n"
-"Appending a default EN card"
+"Matrix singular: coincident segments or conflicting network cards cause this"
 msgstr ""
-"Komandos duomenų kortelės klaida\n"
-"Netikėta failo pabaiga skaitant įvesties failą\n"
-"Pridedama numatytoji EN kortelė"
+"Matrica išsigimusi: tai sukelia sutampantys segmentai arba nesuderinamos "
+"tinklo kortelės"
 
-#: src/deck/deck_text.c:552 src/utils.c:784
+#: src/deck/deck_step_diag.c:72
 #, c-format
-msgid "xnec2c[%d]: %s: Failed to open file: %s\n"
-msgstr "xnec2c[%d]: %s: Nepavyko atidaryti failo: %s\n"
+msgid ""
+"Sommerfeld ground did not converge: dielectric constant is %s, conductivity "
+"%s S/m, IPERF 0 avoids this integral"
+msgstr ""
+"Sommerfeldo įžeminimo skaičiavimas nekonvergavo: dielektrinė skvarba yra %s, "
+"laidumas %s S/m, IPERF 0 leidžia išvengti šio integralo"
+
+#: src/deck/deck_step_diag.c:80
+#, c-format
+msgid ""
+"Load (LD) matches no segment: sets tag %s segments %s to %s, the structure "
+"holds %s segments"
+msgstr ""
+"Apkrova (LD) neatitinka jokio segmento: nustato žymos %s segmentus nuo %s "
+"iki %s, struktūros segmentų skaičius yra %s"
+
+#: src/deck/deck_step_diag.c:88
+#, c-format
+msgid "Computation stopped: an xnec2c internal check failed"
+msgstr "Skaičiavimas sustabdytas: nepavyko vidinis xnec2c patikrinimas"
+
+#: src/deck/deck_step_diag.c:94
+#, c-format
+msgid "Run problems not itemized: %s"
+msgstr "Neišvardytos vykdymo problemos: %s"
+
+#: src/deck/deck_step_diag.c:101
+#, c-format
+msgid ""
+"Beam outside XY plane: gain peaks at θ = %s°, expected within %s° of 90° for "
+"antenna temperature"
+msgstr ""
+"Spinduliuotės pluoštas ne XY plokštumoje: stiprinimas didžiausias ties θ = %s"
+"°, antenos temperatūrai tikimasi ne didesnio kaip %s° nuokrypio nuo 90°"
+
+#: src/deck/deck_step_diag.c:109
+#, c-format
+msgid "Average gain above lossless bound: is %s, expected at most %s"
+msgstr ""
+"Vidutinis stiprinimas viršija ribą be nuostolių: yra %s, tikimasi ne daugiau "
+"kaip %s"
+
+#: src/deck/deck_step_diag.c:116
+#, c-format
+msgid ""
+"Field integral did not converge: a wire, field point or ground is too close "
+"to tag %s segment %s"
+msgstr ""
+"Lauko integralas nekonvergavo: laidas, lauko taškas arba įžeminimas yra per "
+"arti žymos %s segmento %s"
+
+#: src/deck/deck_step_diag.c:124
+#, c-format
+msgid ""
+"Matrix nearly singular: pivot is %s, expected at least %s, first seen at tag "
+"%s segment %s, nearly coincident wires or patches cause this"
+msgstr ""
+"Matrica beveik išsigimusi: pagrindinis elementas yra %s, tikimasi ne mažiau "
+"kaip %s, pirmą kartą aptikta ties žymos %s segmentu %s, tai sukelia beveik "
+"sutampantys laidai arba lopinėliai"
+
+#: src/deck/deck_step_diag.c:132
+#, c-format
+msgid ""
+"Matrix nearly singular: pivot is %s, expected at least %s, first seen at the "
+"patch centered at (%s, %s, %s) m, nearly coincident wires or patches cause "
+"this"
+msgstr ""
+"Matrica beveik išsigimusi: pagrindinis elementas yra %s, tikimasi ne mažiau "
+"kaip %s, pirmą kartą aptikta ties lopinėliu, kurio centras yra (%s, %s, %s) "
+"m, tai sukelia beveik sutampantys laidai arba lopinėliai"
+
+#: src/deck/deck_step_diag.c:449
+#, c-format
+msgid "%s, at %.3f MHz"
+msgstr "%s, esant %.3f MHz"
+
+#: src/deck/deck_step_diag.c:451
+#, c-format
+msgid "%s, at %.3f–%.3f MHz (all steps)"
+msgstr "%s, esant %.3f–%.3f MHz (visi žingsniai)"
+
+#: src/deck/deck_step_diag.c:456
+#, c-format
+msgid "%s, at %.3f–%.3f MHz"
+msgstr "%s, esant %.3f–%.3f MHz"
+
+#: src/deck/deck_text.c:400
+#, c-format
+msgid "CM card moved to the comments: stood among the geometry cards"
+msgstr "CM kortelė perkelta į komentarus: buvo tarp geometrijos kortelių"
+
+#: src/deck/deck_text.c:404
+#, c-format
+msgid "CM card moved to the comments: stood among the command cards"
+msgstr "CM kortelė perkelta į komentarus: buvo tarp komandų kortelių"
+
+#: src/deck/deck_text.c:491
+#, c-format
+msgid "CE card added: the comments ended without one"
+msgstr "CE kortelė pridėta: komentarai baigėsi be jos"
+
+#: src/deck/deck_text.c:517
+#, c-format
+msgid "GE card added: a command card followed the geometry cards without one"
+msgstr ""
+"GE kortelė pridėta: po geometrijos kortelių be jos ėjo komandos kortelė"
+
+#: src/deck/deck_text.c:565 src/input.c:2620
+#, c-format
+msgid "GE card added: the deck ended inside the geometry section"
+msgstr "GE kortelė pridėta: kortelių rinkinys baigėsi geometrijos dalyje"
+
+#: src/deck/deck_text.c:570 src/input.c:2381
+#, c-format
+msgid "EN card added: the deck ended inside the command section"
+msgstr "EN kortelė pridėta: kortelių rinkinys baigėsi komandų dalyje"
+
+#: src/deck/deck_text.c:1268
+msgid "the whole structure"
+msgstr "visą struktūrą"
+
+#: src/deck/deck_text.c:1272
+msgid "every patch"
+msgstr "kiekvieną lopinėlį"
+
+#: src/deck/deck_text.c:1277
+#, c-format
+msgid "tag %d and all after it"
+msgstr "žymą %d ir visas po jos"
+
+#: src/deck/deck_text.c:1281
+#, c-format
+msgid "tag %d"
+msgstr "žymą %d"
+
+#: src/deck/deck_text.c:1285
+#, c-format
+msgid "tags %d–%d"
+msgstr "žymas %d–%d"
+
+#: src/deck/deck_text.c:1312
+#, c-format
+msgid "%s line %d moved %s"
+msgstr "%s eilutė %d perkėlė %s"
+
+#: src/deck/deck_text.c:1317
+#, c-format
+msgid "%s line %d moved %s, adding %d to each tag"
+msgstr "%s eilutė %d perkėlė %s, pridėdama %d prie kiekvienos žymos"
+
+#: src/deck/deck_text.c:1323
+#, c-format
+msgid "%s line %d scaled %s by %g"
+msgstr "%s eilutė %d pakeitė mastelį (%s) koeficientu %g"
+
+#: src/deck/deck_text.c:1360
+#, c-format
+msgid "%s, after %s (%s line %d)"
+msgstr "%s, po %s (%s eilutė %d)"
+
+#: src/deck/deck_text.c:1368
+#, c-format
+msgid "%s, after %s line %d copied tag %d (%s line %d) as tag %d"
+msgstr ""
+"%s, po to, kai %s eilutė %d nukopijavo žymą %d (%s eilutė %d) kaip žymą %d"
+
+#: src/deck/deck_text.c:1378
+#, c-format
+msgid "%s, after %s line %d copied the patch of %s line %d"
+msgstr "%s, po to, kai %s eilutė %d nukopijavo lopinėlį (%s eilutė %d)"
+
+#: src/deck/deck_text.c:1410
+#, c-format
+msgid "%s, then %s"
+msgstr "%s, tada %s"
+
+#: src/deck/deck_text.c:1415
+#, c-format
+msgid "%s, then %s line %d copied it as tag %d"
+msgstr "%s, tada %s eilutė %d tai nukopijavo kaip žymą %d"
+
+#: src/deck/deck_text.c:1422
+#, c-format
+msgid "%s, then %s line %d copied it"
+msgstr "%s, tada %s eilutė %d tai nukopijavo"
+
+#: src/deck/deck_text.c:1794
+#, c-format
+msgid "tag %d segment %d"
+msgstr "žymos %d segmentas %d"
+
+#: src/deck/deck_text.c:1798
+#, c-format
+msgid "tag %d segments %d–%d"
+msgstr "žymos %d segmentai %d–%d"
+
+#: src/deck/deck_text.c:1820
+#, c-format
+msgid "%s (all)"
+msgstr "%s (visi)"
+
+#: src/deck/deck_text.c:1850
+#, c-format
+msgid "%s (%s line %d)"
+msgstr "%s (%s eilutė %d)"
 
 #: src/expr_edit.h:34
 msgid ""
@@ -4072,11 +4243,6 @@ msgid ""
 msgstr ""
 "Reikšmę valdo SY išraiška.\n"
 "Redaguokite SY kortelę, kad pakeistumėte šią reikšmę."
-
-#: src/fields.c:938
-#, c-format
-msgid "step size limited at z= %10.5f"
-msgstr "žingsnio dydis apribotas ties Z= %10.5f"
 
 #: src/fork.c:337 src/fork.c:598
 #, c-format
@@ -4134,6 +4300,10 @@ msgstr "Varža (mag./fazė)"
 #: src/freqplots/freqplots_core.c:68 src/freqplots/graphs/smith_graph.c:512
 msgid "Smith Chart"
 msgstr "Smith diagrama"
+
+#: src/freqplots/freqplots_core.c:69
+msgid "Antenna Temperature"
+msgstr "Antenos temperatūra"
 
 #: src/freqplots/freqplots_core.c:70 src/measurements.c:509
 msgid "Average Gain"
@@ -4213,17 +4383,7 @@ msgstr ""
 msgid "Not available: excitation defines no feedpoint"
 msgstr "Nepasiekiama: sužadinimas neapibrėžia maitinimo taško"
 
-#: src/freqplots/freqplots_graph.c:137 src/freqplots/graphs/smith_graph.c:565
-#, c-format
-msgid "memory allocation for points failed\n"
-msgstr "atminties paskirstymas taškams nepavyko\n"
-
-#: src/freqplots/freqplots_graph.c:138 src/freqplots/graphs/smith_graph.c:566
-#, c-format
-msgid "Draw_Graph():Memory allocation for points failed"
-msgstr "Draw_Graph():Atminties paskirstymas taškams nepavyko"
-
-#: src/freqplots/freqplots_graph.c:184
+#: src/freqplots/freqplots_graph.c:177
 #, c-format
 msgid ""
 "min:%.2f\n"
@@ -4403,371 +4563,288 @@ msgstr ""
 msgid "VSWR vs Frequency"
 msgstr "VSWR pagal dažnį"
 
-#: src/geom_edit.c:1677
+#: src/geom_edit.c:1667
 msgid "Corner 1 - X"
 msgstr "Kampas 1 - X"
 
-#: src/geom_edit.c:1679
+#: src/geom_edit.c:1669
 msgid "Corner 1 - Y"
 msgstr "Kampas 1 - Y"
 
-#: src/geom_edit.c:1681
+#: src/geom_edit.c:1671
 msgid "Corner 1 - Z"
 msgstr "Kampas 1 - Z"
 
-#: src/geom_edit.c:1683
+#: src/geom_edit.c:1673
 msgid "Corner 2 - X"
 msgstr "Kampas 2 - X"
 
-#: src/geom_edit.c:1685
+#: src/geom_edit.c:1675
 msgid "Corner 2 - Y"
 msgstr "Kampas 2 - Y"
 
-#: src/geom_edit.c:1687
+#: src/geom_edit.c:1677
 msgid "Corner 2 - Z"
 msgstr "Kampas 2 - Z"
 
-#: src/geom_edit.c:3491
+#: src/geom_edit.c:3453
 msgid "SY Card Editor"
 msgstr "SY kortelės redaktorius"
 
-#: src/geom_edit.c:3504
+#: src/geom_edit.c:3465
 msgid "SY definition (e.g. FREQ=146, LAMBDA=300/FREQ):"
 msgstr "SY apibrėžimas (pvz., FREQ=146, LAMBDA=300/FREQ):"
 
-#: src/geom_edit.c:3640
+#: src/geometry.c:103
 #, c-format
-msgid "NEC2 editor window not open"
-msgstr "NEC2 redaktoriaus langas neatidarytas"
+msgid "Segments coincide: %s with %s"
+msgstr "Segmentai sutampa: %s ir %s"
+
+#: src/geometry.c:111
+#, c-format
+msgid ""
+"Segment ends nearly meet: are %3$s m apart, NEC2 joins ends within %4$s m, "
+"%1$s and %2$s"
+msgstr ""
+"Segmentų galai beveik susiliečia: atstumas tarp jų yra %3$s m, NEC2 sujungia "
+"galus, nutolusius ne daugiau kaip %4$s m, %1$s ir %2$s"
 
 #: src/geometry.c:120
 #, c-format
-msgid "Number of segments < 1"
-msgstr "Segmentų skaičius < 1"
+msgid ""
+"Segment too short beside neighbor: %1$s is %3$s m, expected at least %4$s m, "
+"%5$s%% of %2$s"
+msgstr ""
+"Segmentas per trumpas, palyginti su gretimu: %1$s yra %3$s m, tikimasi ne "
+"mažiau kaip %4$s m, %5$s%% gretimo segmento ilgio (%2$s)"
 
-#: src/geometry.c:297
+#: src/geometry.c:123
+#, c-format
+msgid ""
+"Segment too short beside neighbor: %1$s are %3$s m, expected at least %4$s "
+"m, %5$s%% of %2$s"
+msgstr ""
+"Segmentai per trumpi, palyginti su gretimu: %1$s yra %3$s m, tikimasi ne "
+"mažiau kaip %4$s m, %5$s%% gretimo segmento ilgio (%2$s)"
+
+#: src/geometry.c:132
+#, c-format
+msgid "Segment too short: %s is %s m, expected at least %s m (%s λ) at %s MHz"
+msgstr ""
+"Segmentas per trumpas: %s yra %s m, tikimasi ne mažiau kaip %s m (%s λ), "
+"esant %s MHz"
+
+#: src/geometry.c:135
+#, c-format
+msgid "Segment too short: %s are %s m, expected at least %s m (%s λ) at %s MHz"
+msgstr ""
+"Segmentai per trumpi: %s yra %s m, tikimasi ne mažiau kaip %s m (%s λ), "
+"esant %s MHz"
+
+#: src/geometry.c:144
+#, c-format
+msgid "Segment too long: %s is %s m, expected at most %s m (%s λ) at %s MHz"
+msgstr ""
+"Segmentas per ilgas: %s yra %s m, tikimasi ne daugiau kaip %s m (%s λ), "
+"esant %s MHz"
+
+#: src/geometry.c:147
+#, c-format
+msgid "Segment too long: %s are %s m, expected at most %s m (%s λ) at %s MHz"
+msgstr ""
+"Segmentai per ilgi: %s yra %s m, tikimasi ne daugiau kaip %s m (%s λ), esant "
+"%s MHz"
+
+#: src/geometry.c:156
+#, c-format
+msgid ""
+"Segment long for fast-changing current: %s is %s m, expected at most %s m "
+"(%s λ) at %s MHz"
+msgstr ""
+"Segmentas ilgas sparčiai kintančiai srovei: %s yra %s m, tikimasi ne daugiau "
+"kaip %s m (%s λ), esant %s MHz"
+
+#: src/geometry.c:159
+#, c-format
+msgid ""
+"Segment long for fast-changing current: %s are %s m, expected at most %s m "
+"(%s λ) at %s MHz"
+msgstr ""
+"Segmentai ilgi sparčiai kintančiai srovei: %s yra %s m, tikimasi ne daugiau "
+"kaip %s m (%s λ), esant %s MHz"
+
+#: src/geometry.c:168
+#, c-format
+msgid ""
+"Segment too thick for thin-wire kernel: %s has length/radius %s, expected at "
+"least %s, or %s with an EK card"
+msgstr ""
+"Segmentas per storas plonojo laido branduoliui: %s turi ilgio ir spindulio "
+"santykį %s, tikimasi ne mažiau kaip %s arba %s su EK kortele"
+
+#: src/geometry.c:171
+#, c-format
+msgid ""
+"Segment too thick for thin-wire kernel: %s have length/radius %s, expected "
+"at least %s, or %s with an EK card"
+msgstr ""
+"Segmentai per stori plonojo laido branduoliui: %s turi ilgio ir spindulio "
+"santykį %s, tikimasi ne mažiau kaip %s arba %s su EK kortele"
+
+#: src/geometry.c:180
+#, c-format
+msgid ""
+"Segment too thick for extended kernel: %s has length/radius %s, expected at "
+"least %s"
+msgstr ""
+"Segmentas per storas išplėstiniam branduoliui: %s turi ilgio ir spindulio "
+"santykį %s, tikimasi ne mažiau kaip %s"
+
+#: src/geometry.c:183
+#, c-format
+msgid ""
+"Segment too thick for extended kernel: %s have length/radius %s, expected at "
+"least %s"
+msgstr ""
+"Segmentai per stori išplėstiniam branduoliui: %s turi ilgio ir spindulio "
+"santykį %s, tikimasi ne mažiau kaip %s"
+
+#: src/geometry.c:192
+#, c-format
+msgid ""
+"Thin-wire kernel imprecise: %s has length/radius %s, expected at least %s, "
+"or %s with an EK card, for error within 1%%"
+msgstr ""
+"Plonojo laido branduolys netikslus: segmento ilgio ir spindulio santykis "
+"(%s) yra %s, tikimasi ne mažiau kaip %s arba %s su EK kortele, kad paklaida "
+"neviršytų 1%%"
+
+#: src/geometry.c:195
+#, c-format
+msgid ""
+"Thin-wire kernel imprecise: %s have length/radius %s, expected at least %s, "
+"or %s with an EK card, for error within 1%%"
+msgstr ""
+"Plonojo laido branduolys netikslus: segmentų ilgio ir spindulio santykis "
+"(%s) yra %s, tikimasi ne mažiau kaip %s arba %s su EK kortele, kad paklaida "
+"neviršytų 1%%"
+
+#: src/geometry.c:204
+#, c-format
+msgid ""
+"Extended kernel imprecise: %s has length/radius %s, expected at least %s for "
+"error within 1%%"
+msgstr ""
+"Išplėstinis branduolys netikslus: segmento ilgio ir spindulio santykis (%s) "
+"yra %s, tikimasi ne mažiau kaip %s, kad paklaida neviršytų 1%%"
+
+#: src/geometry.c:207
+#, c-format
+msgid ""
+"Extended kernel imprecise: %s have length/radius %s, expected at least %s "
+"for error within 1%%"
+msgstr ""
+"Išplėstinis branduolys netikslus: segmentų ilgio ir spindulio santykis (%s) "
+"yra %s, tikimasi ne mažiau kaip %s, kad paklaida neviršytų 1%%"
+
+#: src/geometry.c:224
+#, c-format
+msgid ""
+"Segment below ground: tag %d segment %d reaches z = %.4g m, must be at least "
+"0 m"
+msgstr ""
+"Segmentas po žeme: žymos %d segmentas %d siekia z = %.4g m, turi būti ne "
+"mažiau kaip 0 m"
+
+#: src/geometry.c:243
+#, c-format
+msgid ""
+"Segment in or across mirror plane: tag %d segment %d runs %s = %.4g to %.4g "
+"m, must stay on one side"
+msgstr ""
+"Segmentas yra veidrodinėje plokštumoje arba ją kerta: žymos %d segmentas %d "
+"eina nuo %s = %.4g iki %.4g m, turi likti vienoje pusėje"
+
+#: src/geometry.c:262
+#, c-format
+msgid ""
+"Patch center in mirror plane: is at (%.4g, %.4g, %.4g) m, its %s must not be "
+"0"
+msgstr ""
+"Lopinėlio centras yra veidrodinėje plokštumoje: jo koordinatės (%.4g, %.4g, "
+"%.4g) m, %s negali būti 0"
+
+#: src/geometry.c:510
 #, c-format
 msgid "Error in conect(): np > n"
 msgstr "Klaida conect(): np > n"
 
-#: src/geometry.c:328 src/geometry.c:379
-#, c-format
-msgid "geometry data error: segment %d extends below ground\n"
-msgstr ""
-"geometrijos duomenų klaida: segmentas %d tęsiasi žemiau žemės paviršiaus\n"
-
-#: src/geometry.c:332 src/geometry.c:383
+#: src/geometry.c:598
 #, c-format
 msgid ""
-"Geometry data error\n"
-"Segment extends below ground"
+"Segment lies in the ground: tag %d segment %d has both ends at z = 0 m, one "
+"end must be above 0 m"
 msgstr ""
-"Geometrijos duomenų klaida\n"
-"Segmentas tęsiasi žemiau žemės paviršiaus"
+"Segmentas guli įžeminimo plokštumoje: žymos %d segmento %d abu galai yra "
+"ties z = 0 m, vienas galas turi būti aukščiau nei 0 m"
 
-#: src/geometry.c:392
-#, c-format
-msgid "geometry data error: segment %d lies in ground plane\n"
-msgstr "geometrijos duomenų klaida: segmentas %d yra įžeminimo plokštumoje\n"
-
-#: src/geometry.c:396
-#, c-format
-msgid ""
-"Geometry data error\n"
-"Segment lies in ground plane"
-msgstr ""
-"Geometrijos duomenų klaida\n"
-"Segmentas yra įžeminimo plokštumoje"
-
-#: src/geometry.c:486
+#: src/geometry.c:689
 #, c-format
 msgid "Error: ipsym = 0"
 msgstr "Klaida: ipsym = 0"
 
-#: src/geometry.c:539
+#: src/geometry.c:745
 #, c-format
 msgid ""
-"Segment connection count exceeds a full mesh, which is unlikely: data.n=%ld "
-"segj.maxcon=%lu\n"
+"Segment connections too many: tag %d segment %d holds %d, must be at most "
+"%d, overlapping segments cause this"
 msgstr ""
-"Segmentų jungčių skaičius viršija pilną tinklą, kas mažai tikėtina: data.n="
-"%ld segj.maxcon=%lu\n"
+"Per daug segmento jungčių: žymos %d segmentas %d jų turi %d, turi būti ne "
+"daugiau kaip %d, tai sukelia persidengiantys segmentai"
 
-#: src/geometry.c:544
+#: src/geometry.c:1369
 #, c-format
 msgid ""
-"Segment connection count exceeds a full mesh, which is unlikely!\n"
-"Check for overlapping or nearly-connected segments\n"
+"Quadrilateral patch not flat: its halves tilt %.4g° apart, must be at most "
+"%.4g°"
 msgstr ""
-"Segmentų jungčių skaičius viršija pilną tinklą, kas mažai tikėtina!\n"
-"Patikrinkite, ar nėra persidengiančių arba beveik sujungtų segmentų\n"
+"Keturkampis lopinėlis neplokščias: kampas tarp jo pusių yra %.4g°, turi būti "
+"ne didesnis kaip %.4g°"
 
-#: src/geometry.c:786
-#, c-format
-msgid ""
-"check data, parameter specifying segment: position in a group of equal tags "
-"must not be zero\n"
-msgstr ""
-"patikrinkite duomenis, segmentą nurodantis parametras: pozicija vienodų žymų "
-"grupėje negali būti nulis\n"
-
-#: src/geometry.c:802
-#, c-format
-msgid "no segment has an itag of %d\n"
-msgstr "joks segmentas neturi itag %d\n"
-
-#: src/geometry.c:1083
-#, c-format
-msgid ""
-"Corners of quadrilateral\n"
-"patch do not lie in a plane"
-msgstr ""
-"Keturkampio kampai\n"
-"lopinėlis nėra vienoje plokštumoje"
-
-#: src/geometry.c:1188 src/geometry.c:1271 src/geometry.c:1355
-#, c-format
-msgid "geometry data error: segment %d lies in plane of symmetry\n"
-msgstr "geometrijos duomenų klaida: segmentas %d yra simetrijos plokštumoje\n"
-
-#: src/geometry.c:1192 src/geometry.c:1275 src/geometry.c:1359
-#, c-format
-msgid ""
-"Geometry data error\n"
-"Segment lies in plane of symmetry"
-msgstr ""
-"Geometrijos duomenų klaida\n"
-"Segmentas yra simetrijos plokštumoje"
-
-#: src/geometry.c:1228 src/geometry.c:1311 src/geometry.c:1392
-#, c-format
-msgid "geometry data error: patch %d lies in plane of symmetry\n"
-msgstr "geometrijos duomenų klaida: lopinėlis %d yra simetrijos plokštumoje\n"
-
-#: src/geometry.c:1232 src/geometry.c:1315 src/geometry.c:1396
-#, c-format
-msgid ""
-"Geometry data error\n"
-"Patch lies in plane of symmetry"
-msgstr ""
-"Geometrijos duomenų klaida\n"
-"Lopinėlis yra simetrijos plokštumoje"
-
-#: src/geometry.c:1505
-msgid "Probable invalid segment geometry.\n"
-msgstr "Tikėtina neteisinga segmento geometrija.\n"
-
-#: src/geometry.c:1507
-#, c-format
-msgid ""
-"Invalid segment geometry.\n"
-"See warnings in the console for detail.\n"
-"Trying to continue..."
-msgstr ""
-"Neteisinga segmento geometrija.\n"
-"Žr. įspėjimus konsolėje.\n"
-"Bandoma tęsti..."
-
-#: src/geometry.c:1538
-#, c-format
-msgid ""
-"tag=%d/seg=%d: endpoint distance=%.3e is too close (below connection "
-"threshold=%.3e); segment will connect to itself\n"
-msgstr ""
-"tag=%d/seg=%d: galinio taško atstumas=%.3e yra per mažas (žemiau jungimo "
-"slenksčio=%.3e); segmentas susijungs su savimi\n"
-
-#: src/geometry.c:1543
-#, c-format
-msgid "tag=%d: suppressing additional self-connection warnings\n"
-msgstr "tag=%d: papildomi savijungos įspėjimai slopinami\n"
-
-#: src/geometry.c:1589
-#, c-format
-msgid ""
-"tag=%d/seg=%d: coincides with tag=%d/seg=%d; NEC2 cannot separate the "
-"currents of coincident segments\n"
-msgstr ""
-"tag=%d/seg=%d: sutampa su tag=%d/seg=%d; NEC2 negali atskirti sutampančių "
-"segmentų srovių\n"
-
-#: src/geometry.c:1594
-#, c-format
-msgid "tag=%d: suppressing additional coincident segment warnings\n"
-msgstr "tag=%d: toliau slopinami papildomi sutampančių segmentų įspėjimai\n"
-
-#: src/geometry.c:1641
-#, c-format
-msgid ""
-"tag=%d/seg=%d: end gap=%.3e to tag=%d/seg=%d lies beyond connection "
-"threshold=%.3e but within %gx of it; NEC2 leaves these ends unconnected\n"
-msgstr ""
-"tag=%d/seg=%d: galo gap=%.3e iki tag=%d/seg=%d yra už jungimo threshold=%.3e "
-"ribos, bet ne toliau kaip %gx nuo jos; NEC2 palieka šiuos galus nesujungtus\n"
-
-#: src/geometry.c:1647
-#, c-format
-msgid "tag=%d: suppressing additional near-miss junction warnings\n"
-msgstr "tag=%d: toliau slopinami papildomi beveik sujungtų jungčių įspėjimai\n"
-
-#: src/geometry.c:1702
-#, c-format
-msgid ""
-"tag=%d/seg=%d: length=%.3e is too short (and close enough) to tag=%d/seg=%d "
-"length=%.3e that connection detection may fail or short\n"
-msgstr ""
-"tag=%d/seg=%d: ilgis=%.3e yra per trumpas (ir pakankamai arti) iki tag=%d/"
-"seg=%d ilgis=%.3e, jungimo aptikimas gali nepavykti arba sutrumpėti\n"
-
-#: src/geometry.c:1708
-#, c-format
-msgid ""
-"tag=%d: suppressing additional connection detection may fail or short "
-"warnings\n"
-msgstr ""
-"tag=%d: papildomi jungimo aptikimo gali nepavykti arba sutrumpėti įspėjimai "
-"slopinami\n"
-
-#: src/geometry.c:1742
-#, c-format
-msgid ""
-"tag=%d/seg=%d: length/wavelength ratio of %.3f < 0.001; similarity of "
-"current components leads to numerical inaccuracies (min=0.001, fine=0.05, "
-"recommended <= 0.1)\n"
-msgstr ""
-"tag=%d/seg=%d: ilgio/bangos ilgio santykis %.3f < 0.001; srovės komponentų "
-"panašumas sukelia skaitines netikslybes (min=0.001, gerai=0.05, "
-"rekomenduojama <= 0.1)\n"
-
-#: src/geometry.c:1747
-#, c-format
-msgid "tag=%d: suppressing additional short wavelength ratio errors\n"
-msgstr "tag=%d: papildomos trumpo bangos ilgio santykio klaidos slopinamos\n"
-
-#: src/geometry.c:1762
-#, c-format
-msgid ""
-"tag=%d/seg=%d: length/wavelength ratio of %.3f > 0.1; current sampling "
-"resolution limited by segment spacing (min=0.001, fine=0.05, recommended <= "
-"0.1)\n"
-msgstr ""
-"tag=%d/seg=%d: ilgio/bangos ilgio santykis %.3f > 0.1; srovės diskretizavimo "
-"skyra ribojama segmentų tarpo (min=0.001, gerai=0.05, rekomenduojama <= "
-"0.1)\n"
-
-#: src/geometry.c:1767
-#, c-format
-msgid "tag=%d: suppressing additional long wavelength ratio warnings\n"
-msgstr "tag=%d: papildomi ilgo bangos ilgio santykio įspėjimai slopinami\n"
-
-#: src/geometry.c:1782
-#, c-format
-msgid ""
-"tag=%d/seg=%d: length/wavelength ratio of %.3f > 0.05; shorter segments "
-"increase accuracy in regions of rapid current change (min=0.001, fine=0.05, "
-"recommended <=0.1)\n"
-msgstr ""
-"tag=%d/seg=%d: ilgio/bangos ilgio santykis %.3f > 0.05; trumpesni segmentai "
-"padidina tikslumą sparčių srovės pokyčių srityse (min=0.001, gerai=0.05, "
-"rekomenduojama <=0.1)\n"
-
-#: src/geometry.c:1787
-#, c-format
-msgid "tag=%d: suppressing additional accuracy improvement suggestions\n"
-msgstr "tag=%d: papildomi tikslumo gerinimo pasiūlymai slopinami\n"
-
-#: src/geometry.c:1818
-#, c-format
-msgid ""
-"tag=%d/seg=%d: length/radius ratio of %.1f < 2.0; standard thin-wire kernel "
-"field error exceeds 1%% by a large margin (min=2.0, 1%%accurate=8.0)\n"
-msgstr ""
-"tag=%d/seg=%d: ilgio/spindulio santykis %.1f < 2.0; standartinio plono laido "
-"branduolio lauko paklaida žymiai viršija 1%% (min=2.0, 1%%tikslus=8.0)\n"
-
-#: src/geometry.c:1823
-#, c-format
-msgid "tag=%d: suppressing additional standard kernel ratio errors\n"
-msgstr ""
-"tag=%d: papildomos standartinio branduolio santykio klaidos slopinamos\n"
-
-#: src/geometry.c:1838
-#, c-format
-msgid ""
-"tag=%d/seg=%d: length/radius ratio of %.1f < 8.0; standard thin-wire kernel "
-"field error exceeds 1%% (min=2.0, 1%%accurate=8.0)\n"
-msgstr ""
-"tag=%d/seg=%d: ilgio/spindulio santykis %.1f < 8.0; standartinio plono laido "
-"branduolio lauko paklaida viršija 1%% (min=2.0, 1%%tikslus=8.0)\n"
-
-#: src/geometry.c:1843
-#, c-format
-msgid "tag=%d: suppressing additional standard kernel ratio warnings\n"
-msgstr ""
-"tag=%d: papildomi standartinio branduolio santykio įspėjimai slopinami\n"
-
-#: src/geometry.c:1859
-#, c-format
-msgid ""
-"tag=%d/seg=%d: length/radius ratio of %.1f < 0.5; extended thin-wire kernel "
-"field error exceeds 1%% by a large margin (min=0.5, 1%%accurate=2.0)\n"
-msgstr ""
-"tag=%d/seg=%d: ilgio/spindulio santykis %.1f < 0.5; išplėstinio plono laido "
-"branduolio lauko paklaida žymiai viršija 1%% (min=0.5, 1%%tikslus=2.0)\n"
-
-#: src/geometry.c:1864
-#, c-format
-msgid "tag=%d: suppressing additional extended kernel ratio errors\n"
-msgstr ""
-"tag=%d: papildomos išplėstinio branduolio santykio klaidos slopinamos\n"
-
-#: src/geometry.c:1879
-#, c-format
-msgid ""
-"tag=%d/seg=%d: length/radius ratio of %.1f < 2.0; extended thin-wire kernel "
-"field error exceeds 1%% (min=0.5, 1%%accurate=2.0)\n"
-msgstr ""
-"tag=%d/seg=%d: ilgio/spindulio santykis %.1f < 2.0; išplėstinio plono laido "
-"branduolio lauko paklaida viršija 1%% (min=0.5, 1%%tikslus=2.0)\n"
-
-#: src/geometry.c:1884
-#, c-format
-msgid "tag=%d: suppressing additional extended kernel ratio warnings\n"
-msgstr ""
-"tag=%d: papildomi išplėstinio branduolio santykio įspėjimai slopinami\n"
-
-#: src/geometry.c:1901
+#: src/geometry.c:2010
 #, c-format
 msgid "Skipping overlap check for %d segments (use --force-verify to enable)\n"
 msgstr ""
 "Praleidžiama persidengimo patikra %d segmentams (naudokite --force-verify "
 "įjungimui)\n"
 
-#: src/geometry.c:1905
+#: src/geometry.c:2014
 #, c-format
 msgid "Forcing overlap check for %d segments\n"
 msgstr "Priverstinė persidengimo patikra %d segmentams\n"
 
-#: src/geometry.c:1917
-#, c-format
-msgid "skipping frequency-dependent checks - no frequency data\n"
-msgstr "praleidžiamos nuo dažnio priklausomos patikros - nėra dažnio duomenų\n"
-
-#: src/gnuplot.c:43
-msgid "Gnuplot Data"
-msgstr "Gnuplot duomenys"
-
-#: src/gnuplot.c:43 src/gnuplot.c:93 src/gnuplot.c:162
-#, c-format
+#: src/gnuplot.c:29
 msgid "Cannot save: the frequency sweep is incomplete"
 msgstr "Nepavyko įrašyti: dažnio kaita nebaigta"
 
-#: src/gnuplot.c:57
+#: src/gnuplot.c:31
+msgid ""
+"Cannot save: S-parameters need a feedpoint impedance, which this excitation "
+"does not provide"
+msgstr ""
+"Nepavyko išsaugoti: S parametrams reikia maitinimo taško varžos, kurios šis "
+"sužadinimas nesuteikia"
+
+#: src/gnuplot.c:95
+msgid "Gnuplot Data"
+msgstr "Gnuplot duomenys"
+
+#: src/gnuplot.c:109
 #, c-format
 msgid "# Reference impedance Z0 = %.2f Ohm\n"
 msgstr "# Etaloninė varža Z0 = %.2f Ohm\n"
 
-#: src/gnuplot.c:59
+#: src/gnuplot.c:111
 #, c-format
 msgid ""
 "# To plot in gnuplot you can modify this command.  Presently it plots MHz vs "
@@ -4777,66 +4854,57 @@ msgstr ""
 "braižoma MHz prieš zreal ir zimag:\n"
 
 # xnec2c-exempt: notation
-#: src/gnuplot.c:60
+#: src/gnuplot.c:112
 #, c-format
 msgid ""
 "#    plot for [i=2:3]  'filename.gplot' using 1:i with lines smooth bezier "
 "title columnhead(i);\n"
 msgstr ""
 
-#: src/gnuplot.c:93 src/gnuplot.c:103
+#: src/gnuplot.c:146
 msgid "Touchstone Data"
 msgstr "Touchstone duomenys"
 
-#: src/gnuplot.c:104
-#, c-format
-msgid ""
-"Cannot save: S-parameters need a feedpoint impedance, which this excitation "
-"does not provide"
-msgstr ""
-"Nepavyko išsaugoti: S parametrams reikia maitinimo taško varžos, kurios šis "
-"sužadinimas nesuteikia"
-
-#: src/gnuplot.c:120
+#: src/gnuplot.c:162
 #, c-format
 msgid "! Reference impedance Z0 = %.2f Ohm\n"
 msgstr "! Etaloninė varža Z0 = %.2f Ohm\n"
 
-#: src/gnuplot.c:162
+#: src/gnuplot.c:205
 msgid "CSV Data"
 msgstr "CSV duomenys"
 
-#: src/gnuplot.c:245
+#: src/gnuplot.c:288
 #, c-format
 msgid "# Near E field\n"
 msgstr "# Artimasis E laukas\n"
 
-#: src/gnuplot.c:272
+#: src/gnuplot.c:315
 #, c-format
 msgid "# Near H field\n"
 msgstr "# Artimasis H laukas\n"
 
-#: src/gnuplot.c:312
+#: src/gnuplot.c:355
 #, c-format
 msgid "# Poynting Vector\n"
 msgstr "# Poynting vektorius\n"
 
-#: src/gnuplot.c:373
+#: src/gnuplot.c:416
 #, c-format
 msgid "# Radiation Pattern\n"
 msgstr "# Spinduliuotės diagrama\n"
 
-#: src/gnuplot.c:508
+#: src/gnuplot.c:551
 #, c-format
 msgid "# structure patch segments\n"
 msgstr "# struktūros lopinėlių segmentai\n"
 
-#: src/gnuplot.c:543
+#: src/gnuplot.c:586
 #, c-format
 msgid "# structure wire segments\n"
 msgstr "# struktūros laidų segmentai\n"
 
-#: src/gnuplot.c:573
+#: src/gnuplot.c:616
 #, c-format
 msgid ""
 "View with: gnuplot -e \"set terminal qt; splot '%s' with lines; pause mouse "
@@ -4845,11 +4913,11 @@ msgstr ""
 "Peržiūrėkite su: gnuplot -e \"set terminal qt; splot '%s' with lines; pause "
 "mouse close\"\n"
 
-#: src/gnuplot.c:585
+#: src/gnuplot.c:628
 msgid "Save Currents and Charges to CSV"
 msgstr "Išsaugoti sroves ir krūvius į CSV"
 
-#: src/gnuplot.c:586
+#: src/gnuplot.c:629
 #, c-format
 msgid ""
 "You must enable current data by clicking \"Currents\" or \"Charges\"in the "
@@ -4858,11 +4926,11 @@ msgstr ""
 "Turite įjungti srovių duomenis paspausdami \"Srovės\" arba \"Krūviai\" "
 "pagrindiniame xnec2c lange."
 
-#: src/gnuplot.c:651 src/gnuplot.c:661
+#: src/gnuplot.c:694 src/gnuplot.c:704
 msgid "Save Patch Currents to CSV"
 msgstr "Išsaugoti lopinėlių sroves į CSV"
 
-#: src/gnuplot.c:652
+#: src/gnuplot.c:695
 #, c-format
 msgid ""
 "You must enable current data by clicking \"Currents\" or \"Charges\" in the "
@@ -4871,266 +4939,291 @@ msgstr ""
 "Turite įjungti srovių duomenis paspausdami \"Srovės\" arba \"Krūviai\" "
 "pagrindiniame xnec2c lange."
 
-#: src/gnuplot.c:662
+#: src/gnuplot.c:705
 #, c-format
 msgid "No surface patches in this model."
 msgstr "Šiame modelyje nėra paviršinių lopinėlių."
 
-#: src/ground.c:110
-#, c-format
-msgid "b less than a"
-msgstr "b mažesnis nei a"
-
-#: src/ground.c:235
-#, c-format
-msgid "step size limited at z = %12.5E\n"
-msgstr "žingsnio dydis apribotas ties Z = %12.5E\n"
-
-#: src/input.c:161
+#: src/input.c:74
 #, c-format
 msgid ""
-"Error reading Comments\n"
-"Unexpected EOF (End of File)"
+"Segment lacks length or radius: %s is %s m long with radius %s m, both must "
+"be above 0 m"
 msgstr ""
-"Klaida skaitant komentarus\n"
-"Netikėtas EOF (failo pabaiga)"
+"Segmentui trūksta ilgio arba spindulio: %s yra %s m ilgio ir %s m spindulio, "
+"abu dydžiai turi būti didesni už 0 m"
 
-#: src/input.c:175
+#: src/input.c:77
 #, c-format
 msgid ""
-"Error reading Comments\n"
-"Comment mnemonic short or missing"
+"Segment lacks length or radius: %s are %s m long with radius %s m, both must "
+"be above 0 m"
 msgstr ""
-"Klaida skaitant komentarus\n"
-"Komentaro mnemonika per trumpa arba trūksta"
+"Segmentams trūksta ilgio arba spindulio: %s yra %s m ilgio ir %s m "
+"spindulio, abu dydžiai turi būti didesni už 0 m"
 
-#: src/input.c:186
+#: src/input.c:246
+#, c-format
+msgid "Spurious character %s: column %d, delete it"
+msgstr "Pašalinis simbolis %s: stulpelis %d, jį reikia ištrinti"
+
+#: src/input.c:260
 #, c-format
 msgid ""
-"Read_Comments():\n"
-" Error reading input file\n"
-"Comment mnemonic incorrect"
+"Card name incomplete: holds %d of its 2 letters, a line must start with a "
+"card name"
 msgstr ""
-"Read_Comments():\n"
-" Klaida skaitant įvesties failą\n"
-"Komentaro mnemonika neteisinga"
+"Kortelės pavadinimas neišsamus: yra %d iš 2 raidžių, eilutė turi prasidėti "
+"kortelės pavadinimu"
 
-#: src/input.c:253
-#, c-format
-msgid "%s data card error: Spurious character '%c' at column %d\n"
-msgstr "%s duomenų kortelės klaida: netikėtas simbolis '%c' stulpelyje %d\n"
-
-#: src/input.c:359
-#, c-format
-msgid "%s: expression evaluation failed for \"%s\"\n"
-msgstr "%s: išraiškos įvertinimas nepavyko \"%s\"\n"
-
-#: src/input.c:403
-#, c-format
-msgid "SY card: no line content available"
-msgstr "SY kortelė: nėra eilutės turinio"
-
-#: src/input.c:420
-#, c-format
-msgid "SY card: missing '=' in definition"
-msgstr "SY kortelė: trūksta '=' apibrėžime"
-
-#: src/input.c:459
-#, c-format
-msgid "SY card: symbol definition failed for %s=%s\n"
-msgstr "SY kortelė: simbolio apibrėžimas nepavyko %s=%s\n"
-
-#: src/input.c:608
+#: src/input.c:276
 #, c-format
 msgid ""
-"GC card follows a GW card\n"
-"with non-zero wire radius"
+"Card name unknown: xnec2c reads no geometry or command card of this name"
 msgstr ""
-"GC kortelė eina po GW kortelės\n"
-"su nenuliniu laido spinduliu"
+"Kortelės pavadinimas nežinomas: xnec2c neskaito jokios geometrijos ar "
+"komandos kortelės tokiu pavadinimu"
 
-#: src/input.c:622
+#: src/input.c:366
+#, c-format
+msgid "%s, in \"%s\""
+msgstr "%s, tekste \"%s\""
+
+#: src/input.c:475
+#, c-format
+msgid "Symbol %s overridden: Symbol Overrides sets %g, this card sets %g"
+msgstr ""
+"Simbolis %s nustelbtas: „Simbolių nustelbimai“ nustato %g, ši kortelė "
+"nustato %g"
+
+#: src/input.c:502
+#, c-format
+msgid "Symbol definition missing: the card is empty, must hold name=value"
+msgstr ""
+"Trūksta simbolio apibrėžties: kortelė tuščia, joje turi būti "
+"pavadinimas=reikšmė"
+
+#: src/input.c:521
+#, c-format
+msgid "Symbol definition %d incomplete: holds no =, must be name=value"
+msgstr ""
+"Simbolio apibrėžtis %d neišsami: joje nėra =, turi būti pavadinimas=reikšmė"
+
+#: src/input.c:681
+#, c-format
+msgid "Tag increment (ITI) negative: is %d, must be at least %d"
+msgstr "Žymos prieaugis (ITI) neigiamas: yra %d, turi būti ne mažesnis kaip %d"
+
+#: src/input.c:704
+#, c-format
+msgid "First field (I1) not blank: is %d, must be 0 on this card"
+msgstr "Pirmasis laukelis (I1) netuščias: yra %d, šioje kortelėje turi būti 0"
+
+#: src/input.c:814
 #, c-format
 msgid ""
-"Geometry data error\n"
-"No GC card for tapered wire"
+"GC card unexpected: GW line %d sets radius %g m, a taper requires radius 0"
 msgstr ""
-"Geometrijos duomenų klaida\n"
-"Nėra GC kortelės kūginiam laidui"
+"GC kortelė netikėta: GW eilutė %d nustato spindulį %g m, smailėjimui reikia "
+"spindulio 0"
 
-#: src/input.c:653
-#, c-format
-msgid "No GW card before GC card"
-msgstr "Nėra GW kortelės prieš GC kortelę"
-
-#: src/input.c:662
-#, c-format
-msgid "Geometry GX data card error"
-msgstr "Geometrijos GX duomenų kortelės klaida"
-
-#: src/input.c:686
-#, c-format
-msgid "Geometry GR data card error"
-msgstr "Geometrijos GR duomenų kortelės klaida"
-
-#: src/input.c:744
-#, c-format
-msgid "No geometry data cards"
-msgstr "Nėra geometrijos duomenų kortelių"
-
-#: src/input.c:757
-#, c-format
-msgid "Probable invalid segment geometry (see above)\n"
-msgstr "Tikėtina neteisinga segmento geometrija (žr. aukščiau)\n"
-
-#: src/input.c:760
-#, c-format
-msgid "verify_segments() passed\n"
-msgstr "verify_segments() sėkmingai\n"
-
-#: src/input.c:797
-#, c-format
-msgid "segment data error: tag=%d si=%f, bi=%f\n"
-msgstr "segmento duomenų klaida: tag=%d si=%f, bi=%f\n"
-
-#: src/input.c:802
-#, c-format
-msgid "Segment data error, zero-length line?  See console."
-msgstr "Segmento duomenų klaida, nulinės ilgio linija? Žr. konsolę."
-
-#: src/input.c:870
-#, c-format
-msgid "Patch data error"
-msgstr "Lopinėlio duomenų klaida"
-
-#: src/input.c:900
+#: src/input.c:828
 #, c-format
 msgid ""
-"SC card follows an SP card\n"
-"with arbitrary patch type"
+"Wire radius (RAD) missing: is 0, must be above 0 unless a readable GC card "
+"follows"
 msgstr ""
-"SC kortelė eina po SP kortelės\n"
-"su laisvos formos lopinėlio tipu"
+"Trūksta laido spindulio (RAD): yra 0, turi būti didesnis už 0, nebent toliau "
+"eina įskaitoma GC kortelė"
 
-#: src/input.c:923 src/input.c:946 src/input.c:967 src/input.c:987
-#: src/input.c:995
-#, c-format
-msgid "Patch data card error"
-msgstr "Lopinėlio duomenų kortelės klaida"
-
-#: src/input.c:1047
-#, c-format
-msgid "Ignoring CM card in geometry"
-msgstr "Ignoruojama CM kortelė geometrijoje"
-
-#: src/input.c:1059
-#, c-format
-msgid "geometry data card error (nwire=%d)\n"
-msgstr "geometrijos duomenų kortelės klaida (nwire=%d)\n"
-
-# xnec2c-exempt: symbol
-#: src/input.c:1060
-#, c-format
-msgid "%2s %3d %5d %10.5f %10.5f %10.5f %10.5f %10.5f %10.5f %10.5f\n"
-msgstr ""
-
-#: src/input.c:1075
-#, c-format
-msgid "Unrecognized geometry card"
-msgstr "Neatpažinta geometrijos kortelė"
-
-#: src/input.c:1100
-#, c-format
-msgid "Failed to initialize symbol table\n"
-msgstr "Nepavyko inicializuoti simbolių lentelės\n"
-
-#: src/input.c:1101
-#, c-format
-msgid "Failed to initialize symbol table"
-msgstr "Nepavyko inicializuoti simbolių lentelės"
-
-#: src/input.c:1235
-#, c-format
-msgid "No FR card: computing one step at the NEC-2 default %g MHz\n"
-msgstr ""
-"Nėra FR kortelės: skaičiuojamas vienas žingsnis numatytuoju NEC-2 %g MHz "
-"dažniu\n"
-
-#: src/input.c:1294
+#: src/input.c:858
 #, c-format
 msgid ""
-"Theta > 90 deg. with ground specified\n"
-"Please check RP card data and correct"
+"GC card unexpected: follows no readable GW card, a taper must directly "
+"follow its wire"
 msgstr ""
-"Theta > 90 laipsnių su nurodytu įžeminimu\n"
-"Patikrinkite RP kortelės duomenis ir pataisykite"
+"GC kortelė netikėta: prieš ją nėra įskaitomos GW kortelės, smailėjimas turi "
+"eiti iškart po savo laido"
 
-#: src/input.c:1303 src/radiation.c:912
+#: src/input.c:867
+#, c-format
+msgid "Reflection digits (I2) negative: is %d, must be at least %d"
+msgstr ""
+"Atspindžio skaitmenys (I2) neigiami: yra %d, turi būti ne mažiau kaip %d"
+
+#: src/input.c:889
+#, c-format
+msgid "Cylinder copy count (I2) negative: is %d, must be at least %d"
+msgstr ""
+"Cilindro kopijų skaičius (I2) neigiamas: yra %d, turi būti ne mažesnis kaip "
+"%d"
+
+#: src/input.c:953
 #, c-format
 msgid ""
-"Theta > 90 deg with ground specified\n"
-"Please check RP card data and correct"
+"Structure empty: no card above GE creates a wire or patch, at least one must"
 msgstr ""
-"Theta > 90 laipsnių su nurodytu įžeminimu\n"
-"Patikrinkite RP kortelės duomenis ir pataisykite"
+"Struktūra tuščia: jokia kortelė virš GE nesukuria laido ar lopinėlio, bent "
+"viena turi sukurti"
 
-#: src/input.c:1437
+#: src/input.c:1050
 #, c-format
-msgid "CP card is ignored: coupling calculation not implemented\n"
-msgstr "CP kortelė ignoruojama: ryšio skaičiavimas neįgyvendintas\n"
+msgid "Copy count (NRPT) negative: is %d, must be at least %d"
+msgstr ""
+"Kopijų skaičius (NRPT) neigiamas: yra %d, turi būti ne mažesnis kaip %d"
 
-#: src/input.c:1537
+#: src/input.c:1057
 #, c-format
-msgid "Skipping duplicate FR card at %g MHz\n"
-msgstr "Praleidžiama pasikartojanti FR kortelė ties %g MHz\n"
+msgid "First tag moved (ITS) out of range: is %g, must be from 0 to %d"
+msgstr ""
+"Pirmoji perkeliama žyma (ITS) už leistinų ribų: yra %g, turi būti nuo 0 iki "
+"%d"
 
-#: src/input.c:1602
+#: src/input.c:1091
 #, c-format
 msgid ""
-"Fix the GE/GN cards:\n"
-"The GE card specifies that a ground is present, but the GN indicates "
-"otherwise."
+"SC card missing: patch shape (NS) is %d, so a readable SC card must follow"
 msgstr ""
-"Pataisykite GE/GN korteles:\n"
-"GE kortelė nurodo, kad yra įžeminimas, bet GN nurodo priešingai."
+"Trūksta SC kortelės: lopinėlio forma (NS) yra %d, todėl toliau turi eiti "
+"įskaitoma SC kortelė"
 
-#: src/input.c:1646
+#: src/input.c:1123
 #, c-format
 msgid ""
-"data fault on loading card no %d: itag step1 %d is greater than itag step2 "
-"%d\n"
+"SC card unexpected: SP line %d sets patch shape (NS) %d, which takes no SC "
+"card"
 msgstr ""
-"duomenų klaida apkrovos kortelėje nr. %d: itag step1 %d didesnis nei itag "
-"step2 %d\n"
+"SC kortelė netikėta: SP eilutė %d nustato lopinėlio formą (NS) %d, kuriai SC "
+"kortelė nenaudojama"
 
-#: src/input.c:1796
+#: src/input.c:1165
 #, c-format
 msgid ""
-"Segment number\n"
-"error in NT or TL card"
+"SC card missing: an SM surface needs its third corner, so a readable SC card "
+"must follow"
 msgstr ""
-"Segmento numerio\n"
-"klaida NT arba TL kortelėje"
+"Trūksta SC kortelės: SM paviršiui reikia trečiojo kampo, todėl toliau turi "
+"eiti įskaitoma SC kortelė"
 
-#: src/input.c:1841
+#: src/input.c:1187
 #, c-format
-msgid "PQ and PT cards are ignored: printing to file not implemented\n"
-msgstr "PQ ir PT kortelės ignoruojamos: spausdinimas į failą neįgyvendintas\n"
+msgid "Patch count (NX) too small: is %d, must be at least %d"
+msgstr ""
+"Lopinėlių skaičius (NX) per mažas: yra %d, turi būti ne mažesnis kaip %d"
 
-#: src/input.c:1845
+#: src/input.c:1190
 #, c-format
-msgid "PL card is ignored: plotting to file not supported\n"
-msgstr "PL kortelė ignoruojama: braižymas į failą nepalaikomas\n"
+msgid "Patch count (NY) too small: is %d, must be at least %d"
+msgstr ""
+"Lopinėlių skaičius (NY) per mažas: yra %d, turi būti ne mažesnis kaip %d"
 
-#: src/input.c:1938
-msgid "Geometry card in command section"
-msgstr "Geometrijos kortelė komandų skyriuje"
+#: src/input.c:1211
+#, c-format
+msgid ""
+"SC card unexpected: continues no patch above it, only SP shapes (NS) 1 and 3 "
+"chain SC cards"
+msgstr ""
+"SC kortelė netikėta: ji netęsia jokio aukščiau esančio lopinėlio, SC "
+"korteles į grandinę jungia tik SP formos (NS) 1 ir 3"
 
-#: src/input.c:1941
-msgid "Unrecognized command card"
-msgstr "Neatpažinta komandų kortelė"
+#: src/input.c:1226
+#, c-format
+msgid "Patch shape (NS) unknown: is %d, must be 1 or 3 on a chained SC card"
+msgstr ""
+"Lopinėlio forma (NS) nežinoma: yra %d, į grandinę sujungtoje SC kortelėje "
+"turi būti 1 arba 3"
 
-#: src/input.c:1993
+#: src/input.c:1284
+#, c-format
+msgid ""
+"CT comment ignored: xnec2c reads comments from the CM cards above the "
+"geometry"
+msgstr ""
+"CT komentaras nepaisomas: xnec2c skaito komentarus iš CM kortelių, esančių "
+"virš geometrijos"
+
+#: src/input.c:1304
+#, c-format
+msgid ""
+"GE card missing: %s is a command card, the geometry must end with a GE card"
+msgstr ""
+"Trūksta GE kortelės: %s yra komandos kortelė, geometrija turi baigtis GE "
+"kortele"
+
+#: src/input.c:1475
+#, c-format
+msgid ""
+"FR card missing: no card sets a frequency, so xnec2c computes %g MHz, the "
+"NEC-2 default"
+msgstr ""
+"Trūksta FR kortelės: jokia kortelė nenustato dažnio, todėl xnec2c skaičiuoja "
+"%g MHz, numatytąją NEC-2 reikšmę"
+
+#: src/input.c:1540
+#, c-format
+msgid "Theta start (THETS) too large: is %g°, must be at most %g° over ground"
+msgstr ""
+"Pradinis teta kampas (THETS) per didelis: yra %g°, virš įžeminimo turi būti "
+"ne didesnis kaip %g°"
+
+#: src/input.c:1549
+#, c-format
+msgid ""
+"Theta range too large: ends at %g°, expected at most %g° over ground, so "
+"xnec2c drops the rest"
+msgstr ""
+"Teta diapazonas per didelis: baigiasi ties %g°, virš įžeminimo tikimasi ne "
+"daugiau kaip %g°, todėl xnec2c likusią dalį atmeta"
+
+#: src/input.c:1675
+#, c-format
+msgid ""
+"CP card unsupported: xnec2c computes no antenna coupling, remove the card"
+msgstr ""
+"CP kortelė nepalaikoma: xnec2c neskaičiuoja antenų tarpusavio ryšio, kortelę "
+"reikia pašalinti"
+
+#: src/input.c:1777
+#, c-format
+msgid ""
+"FR card repeated: an earlier FR card sweeps the same steps from %g MHz, so "
+"xnec2c skips this one"
+msgstr ""
+"FR kortelė pasikartoja: ankstesnė FR kortelė apima tuos pačius žingsnius nuo "
+"%g MHz, todėl xnec2c šią praleidžia"
+
+#: src/input.c:1849
+#, c-format
+msgid ""
+"Ground mismatch: GE line %d sets a ground, this GN card sets free space "
+"(IPERF -1)"
+msgstr ""
+"Įžeminimo neatitiktis: GE eilutė %d nustato įžeminimą, ši GN kortelė nustato "
+"laisvąją erdvę (IPERF -1)"
+
+#: src/input.c:2087
+#, c-format
+msgid "%s card unsupported: xnec2c writes no printed report, remove the card"
+msgstr ""
+"%s kortelė nepalaikoma: xnec2c nerašo spausdintinės ataskaitos, kortelę "
+"reikia pašalinti"
+
+#: src/input.c:2093
+#, c-format
+msgid "PL card unsupported: xnec2c writes no NEC-2 plot file, remove the card"
+msgstr ""
+"PL kortelė nepalaikoma: xnec2c nerašo NEC-2 grafiko failo, kortelę reikia "
+"pašalinti"
+
+#: src/input.c:2187
+#, c-format
+msgid ""
+"%s card misplaced: stands among the command cards, must stand above the GE "
+"card"
+msgstr ""
+"%s kortelė ne vietoje: yra tarp komandų kortelių, turi būti virš GE kortelės"
+
+#: src/input.c:2251
 #, c-format
 msgid ""
 "Missing or surface-wave RP card: Radiation pattern and gain calculations "
@@ -5138,46 +5231,6 @@ msgid ""
 msgstr ""
 "Trūksta arba paviršinės bangos RP kortelė: Spinduliuotės diagramos ir "
 "stiprinimo skaičiavimai išjungti\n"
-
-#: src/input.c:2020
-#, c-format
-msgid "Unexpected exit from while loop"
-msgstr "Netikėtas išėjimas iš while ciklo"
-
-#: src/input.c:2144
-#, c-format
-msgid ""
-"Command data card error\n"
-"Mnemonic code too short or missing"
-msgstr ""
-"Komandos duomenų kortelės klaida\n"
-"Mnemoninis kodas per trumpas arba jo nėra"
-
-#: src/input.c:2182 src/input.c:2419
-#, c-format
-msgid ""
-"Data card error\n"
-"Spurious character in card"
-msgstr ""
-"Duomenų kortelės klaida\n"
-"Netikėtas simbolis kortelėje"
-
-#: src/input.c:2195 src/input.c:2228
-msgid "command data"
-msgstr "komandų duomenys"
-
-#: src/input.c:2390
-#, c-format
-msgid ""
-"Geometry data card error\n"
-"Card's mnemonic code too short or missing"
-msgstr ""
-"Geometrijos duomenų kortelės klaida\n"
-"Kortelės mnemoninis kodas per trumpas arba jo nėra"
-
-#: src/input.c:2432 src/input.c:2464
-msgid "geometry data"
-msgstr "geometrijos duomenys"
 
 #: src/interface.c:138
 #, c-format
@@ -5198,11 +5251,6 @@ msgstr "xnec2c dažnio grafikai: %s"
 #, c-format
 msgid "xnec2c Radiation Pattern: %s"
 msgstr "xnec2c spinduliuotės diagrama: %s"
-
-#: src/interface.c:171
-#, c-format
-msgid "Fatal Error: builder could not find object '%s'"
-msgstr "Kritinė klaida: kūrėjas nerado objekto '%s'"
 
 #: src/interface.c:221
 #, c-format
@@ -5233,57 +5281,57 @@ msgstr ""
 msgid "failed to load animate.glade: %s\n"
 msgstr "nepavyko įkelti animate.glade: %s\n"
 
-#: src/main.c:116
+#: src/main.c:119
 msgid "none (no display)"
 msgstr "nėra (nerodoma)"
 
-#: src/main.c:119
+#: src/main.c:122
 #, c-format
 msgid "Detected %s windowing backend\n"
 msgstr "Aptikta %s langų posistemė\n"
 
-#: src/main.c:127
+#: src/main.c:130
 #, c-format
 msgid "--batch and --optimize are mutual exclusive.\n"
 msgstr "--batch ir --optimize yra tarpusavyje nesuderinami.\n"
 
-#: src/main.c:147
+#: src/main.c:150
 #, c-format
 msgid "input file path name too long ( > %d char )\n"
 msgstr "įvesties failo kelio pavadinimas per ilgas ( > %d simb. )\n"
 
-#: src/main.c:154
+#: src/main.c:157
 #, c-format
 msgid "unexpected argument '%s' does not appear to be a .nec file\n"
 msgstr "netikėtas argumentas '%s' neatrodo kaip .nec failas\n"
 
-#: src/main.c:161
+#: src/main.c:164
 #, c-format
 msgid "unexpected argument: %s\n"
 msgstr "netikėtas argumentas: %s\n"
 
-#: src/main.c:167
+#: src/main.c:170
 #, c-format
 msgid "batch mode requires an input file\n"
 msgstr "paketiniam režimui reikalingas įvesties failas\n"
 
-#: src/main.c:177
+#: src/main.c:180
 #, c-format
 msgid "cannot open display: a running X11 or Wayland session is required\n"
 msgstr ""
 "nepavyko atidaryti ekrano: reikalinga veikianti X11 arba Wayland sesija\n"
 
-#: src/main.c:200
+#: src/main.c:203
 #, c-format
 msgid "Forking %d jobs across %d processors.\n"
 msgstr "Fork kuriamos %d užduotys %d procesoriuose.\n"
 
-#: src/main.c:213 src/main.c:221
+#: src/main.c:216 src/main.c:224
 #, c-format
 msgid "exiting after fatal error: pipe() failed"
 msgstr "išeinama po kritinės klaidos: pipe() nepavyko"
 
-#: src/main.c:230
+#: src/main.c:233
 #, c-format
 msgid "exiting after fatal error: fork() failed"
 msgstr "išeinama po kritinės klaidos: fork() nepavyko"
@@ -5297,27 +5345,27 @@ msgstr ""
 "Paleiskite iš naujo, kad pakeistumėte MKL gijų biblioteką."
 
 # xnec2c-exempt: symbol
-#: src/mathlib.c:367 src/utils.c:789
+#: src/mathlib.c:386 src/utils.c:988
 #, c-format
 msgid "%s: %s\n"
 msgstr ""
 
-#: src/mathlib.c:372
+#: src/mathlib.c:391
 #, c-format
 msgid "%s: opened %s\n"
 msgstr "%s: atidaryta %s\n"
 
-#: src/mathlib.c:380
+#: src/mathlib.c:399
 #, c-format
 msgid "%s: library not found or nonfunctional, skipping: %s\n"
 msgstr "%s: biblioteka nerasta arba neveikianti, praleista: %s\n"
 
-#: src/mathlib.c:405
+#: src/mathlib.c:424
 #, c-format
 msgid "  %s: unable to bind %s: %s\n"
 msgstr "  %s: nepavyko susieti %s: %s\n"
 
-#: src/mathlib.c:433
+#: src/mathlib.c:452
 #, c-format
 msgid ""
 "%s=%s is set, so thread counts are not chosen per job, which affects "
@@ -5326,17 +5374,17 @@ msgstr ""
 "Nustatytas %s=%s, todėl gijų skaičius neparenkamas kiekvienai užduočiai, o "
 "tai veikia našumą\n"
 
-#: src/mathlib.c:453
+#: src/mathlib.c:472
 #, c-format
 msgid "%s: loaded\n"
 msgstr "%s: įkelta\n"
 
-#: src/mathlib.c:523
+#: src/mathlib.c:542
 #, c-format
 msgid "Migrated legacy mathlib index %d to ID '%s'\n"
 msgstr "Senas mathlib indeksas %d perkeltas į ID '%s'\n"
 
-#: src/mathlib.c:528
+#: src/mathlib.c:547
 #, c-format
 msgid ""
 "Legacy mathlib index %d out of range [0-%d], triggering first-run scan\n"
@@ -5344,52 +5392,47 @@ msgstr ""
 "Senas mathlib indeksas %d už ribų [0-%d], paleidžiamas pirmojo paleidimo "
 "nuskaitymas\n"
 
-#: src/mathlib.c:576
+#: src/mathlib.c:595
 #, c-format
 msgid "Mathlib ID '%s' not found in available libraries.\n"
 msgstr "Mathlib ID '%s' nerastas turimose bibliotekose.\n"
 
-#: src/mathlib.c:578
+#: src/mathlib.c:597
 #, c-format
 msgid "Mathlib '%s' is not available.\n"
 msgstr "Mathlib '%s' nepasiekiama.\n"
 
-#: src/mathlib.c:583
+#: src/mathlib.c:602
 #, c-format
 msgid "Selected first available mathlib: %s\n"
 msgstr "Pasirinkta pirmoji pasiekiama mathlib: %s\n"
 
-#: src/mathlib.c:683
+#: src/mathlib.c:702
 #, c-format
 msgid "[%d]: mathlib.available=0, skipping: %s\n"
 msgstr "[%d]: mathlib.available=0, praleidžiama: %s\n"
 
-#: src/mathlib.c:733
-msgid "Batch Math Library"
-msgstr "Paketinė matematikos biblioteka"
-
-#: src/mathlib.c:734
-#, c-format
+#: src/mathlib.c:751
 msgid ""
 "Selecting a batched math library has no effect unless -j is specified on the "
 "command line. (However, this selection will be saved for next time xnec2c is "
-"opened.)\n"
+"opened.)"
 msgstr ""
-"Paketinės matematikos bibliotekos pasirinkimas neturi jokio poveikio, nebent "
-"komandinėje eilutėje nurodytas parametras -j. (Tačiau šis pasirinkimas bus "
-"išsaugotas kitam xnec2c paleidimui.)\n"
+"Paketinės matematikos bibliotekos pasirinkimas neturi poveikio, jei komandų "
+"eilutėje nenurodyta -j. (Tačiau šis pasirinkimas bus įrašytas kitam xnec2c "
+"paleidimui.)"
 
 # xnec2c-exempt: name
-#: src/mathlib.c:773
+#: src/mathlib.c:806
 #, c-format
 msgid "%s: benchmark=%d\n"
 msgstr ""
 
-#: src/mathlib.c:844
+#: src/mathlib.c:881
 msgid "Mathlib Help"
 msgstr "Mathlib pagalba"
 
-#: src/mathlib.c:845
+#: src/mathlib.c:882
 msgid ""
 "Accelerated math libraries such as ATLAS, OpenBLAS and Intel MKL can speed "
 "up xnec2c EM simulations if available on your platform. Library detection "
@@ -5464,12 +5507,11 @@ msgstr ""
 "Šis tekstas pateikiamas terminale, kad jį būtų galima nukopijuoti ir "
 "įklijuoti.\n"
 
-#: src/mathlib.c:880
+#: src/mathlib.c:917
 msgid "Mathlib Benchmark Help"
 msgstr "Mathlib lyginamųjų testų pagalba"
 
-#: src/mathlib.c:882
-#, c-format
+#: src/mathlib.c:919
 msgid ""
 "Jobs are forked and run in parallel by xnec2c, whereas threads are used by "
 "the mathlib implementation to parallelize the linear algebra calculation of "
@@ -5568,12 +5610,19 @@ msgstr ""
 "svarbus, kai atliekant perėjimą lieka apskaičiuoti mažiau dažnių, nei turite "
 "procesorių.\n"
 
-#: src/mathlib.c:981 src/mathlib.c:991 src/mathlib.c:998 src/mathlib.c:1004
-#: src/mathlib.c:1021 src/mathlib.c:1026 src/mathlib.c:1149
-msgid "Mathlib Benchmark"
-msgstr "Mathlib lyginamasis testas"
+#: src/mathlib.c:1010
+msgid "Benchmarks are disabled while optimization is activated."
+msgstr "Lyginamieji testai išjungti, kol aktyvuotas optimizavimas."
 
-#: src/mathlib.c:982
+#: src/mathlib.c:1012
+msgid "You must load a NEC2 input file before running benchmarks."
+msgstr "Prieš vykdant lyginamuosius testus, būtina įkelti NEC2 įvesties failą."
+
+#: src/mathlib.c:1014
+msgid "You must select at least one math library to benchmark"
+msgstr "Reikia pasirinkti bent vieną matematikos biblioteką lyginamajam testui"
+
+#: src/mathlib.c:1040
 #, c-format
 msgid ""
 "%s=%s states the thread count of every library that honors it, so a thread "
@@ -5584,18 +5633,7 @@ msgstr ""
 "gijų etaloninis bandymas kiekvieno praėjimo metu matuoja tą patį skaičių. "
 "Panaikinkite jį ir paleiskite iš naujo, kad išbandytumėte gijų skaičius."
 
-#: src/mathlib.c:992
-#, c-format
-msgid "Benchmarks are disabled while optimization is activated."
-msgstr "Lyginamieji testai išjungti, kol aktyvuotas optimizavimas."
-
-#: src/mathlib.c:999
-#, c-format
-msgid "You must load a NEC2 input file before running benchmarks."
-msgstr "Prieš vykdant lyginamuosius testus, būtina įkelti NEC2 įvesties failą."
-
-#: src/mathlib.c:1005
-#, c-format
+#: src/mathlib.c:1064
 msgid ""
 "Choosing a benchmark other than \"Single Job\" has no effect unless -j is "
 "specified on the command line."
@@ -5603,16 +5641,15 @@ msgstr ""
 "Kito lyginamojo testo nei „Vienas darbas\" pasirinkimas neturi poveikio, "
 "nebent komandinėje eilutėje nurodytas parametras -j."
 
-#: src/mathlib.c:1022
-#, c-format
-msgid "You must select at least one math library to benchmark"
-msgstr "Reikia pasirinkti bent vieną matematikos biblioteką lyginamajam testui"
+#: src/mathlib.c:1104 src/mathlib.c:1108 src/mathlib.c:1235
+msgid "Mathlib Benchmark"
+msgstr "Mathlib lyginamasis testas"
 
-#: src/mathlib.c:1027
+#: src/mathlib.c:1109
 msgid "Run the benchmark now?"
 msgstr "Ar tikrai norite dabar vykdyti etaloninį bandymą?"
 
-#: src/mathlib.c:1028
+#: src/mathlib.c:1110
 #, c-format
 msgid ""
 "This will run a frequency loop benchmark for each detected linear algebra "
@@ -5663,28 +5700,30 @@ msgstr ""
 "\n"
 "Etaloniniam bandymui baigus šis dialogas bus užvertas."
 
-#: src/mathlib.c:1088
+#: src/mathlib.c:1170
 #, c-format
 msgid "Starting %s benchmark (%s %d)\n"
 msgstr "Pradedamas %s etaloninis bandymas (%s %d)\n"
 
-#: src/mathlib.c:1098
+#: src/mathlib.c:1180
 #, c-format
-msgid "Benchmark sweep did not run: FR_cards=%d steps_total=%d\n"
-msgstr "Etaloninis perėjimas nebuvo vykdytas: FR_cards=%d steps_total=%d\n"
+msgid "Benchmark sweep did not run: FR_cards=%d steps_total=%d sweep=%s\n"
+msgstr ""
+"Spartos testo dažnių perėjimas neįvykdytas: FR_cards=%d steps_total=%d sweep="
+"%s\n"
 
-#: src/mathlib.c:1103
+#: src/mathlib.c:1189
 #, c-format
 msgid "   %f seconds (%s %2d) %c\n"
 msgstr "   %f sekundės (%s %2d) %c\n"
 
-#: src/mathlib.c:1132
+#: src/mathlib.c:1218
 msgid "measured once: this library keeps the thread count it was built with"
 msgstr ""
 "Išmatuota vieną kartą: ši biblioteka išlaiko gijų skaičių, su kuriuo buvo "
 "sukurta"
 
-#: src/mathlib.c:1144
+#: src/mathlib.c:1230
 #, c-format
 msgid ""
 "\n"
@@ -5693,7 +5732,7 @@ msgstr ""
 "\n"
 "Greičiausia matematikos biblioteka: %s (%s %d): %f sekundės\n"
 
-#: src/mathlib.c:1147
+#: src/mathlib.c:1233
 #, c-format
 msgid ""
 "\n"
@@ -5702,7 +5741,7 @@ msgstr ""
 "\n"
 "Rezultato nerasta?  Tai defektas."
 
-#: src/mathlib.c:1200
+#: src/mathlib.c:1293
 #, c-format
 msgid ""
 "\n"
@@ -5731,39 +5770,28 @@ msgstr ""
 "* Žr. Intel dokumentaciją apie mkl_set_threading_layer() – daugiau "
 "informacijos.\n"
 
-#: src/mathlib.c:1433
+#: src/mathlib.c:1526
 #, c-format
 msgid "%s: thread count cannot be bounded, dlsym(%s): %s\n"
 msgstr "%s: gijų skaičiaus negalima apriboti, dlsym(%s): %s\n"
 
 # xnec2c-exempt: name
-#: src/mathlib.c:1481
+#: src/mathlib.c:1574
 #, c-format
 msgid "dlsym(mkl_set_threading_layer): %s\n"
 msgstr ""
 
-# xnec2c-exempt: notation
-#: src/matrix.c:1239
-#, c-format
-msgid "pivot(%d)= %16.8E\n"
-msgstr ""
-
-#: src/matrix.c:1273
-#, c-format
-msgid "LU Decomposition Failed: %d\n"
-msgstr "LU dekompozicija nepavyko: %d\n"
-
-#: src/matrix.c:1352
+#: src/matrix.c:1450
 #, c-format
 msgid "symmetry error - nrow:%d ncol:%d\n"
 msgstr "simetrijos klaida - nrow:%d ncol:%d\n"
 
-#: src/matrix.c:1353
+#: src/matrix.c:1451
 #, c-format
 msgid "Symmetry error"
 msgstr "Simetrijos klaida"
 
-#: src/matrix.c:1457
+#: src/matrix.c:1555
 #, c-format
 msgid "Solving Failed: %d\n"
 msgstr "Sprendimas nepavyko: %d\n"
@@ -6147,67 +6175,21 @@ msgstr "mem-report %s: serija=%llu vieta=%s dydis=%lu naudojama=%lu\n"
 msgid "mem-report %s:   frame %d %s\n"
 msgstr "mem-report %s:   kadras %d %s\n"
 
-#: src/nec2_model.c:297 src/nec2_model.c:301 src/nec2_model.c:305
+#: src/nec2_model.c:321 src/nec2_model.c:325 src/nec2_model.c:329
 msgid "Card"
 msgstr "Kortelė"
 
-#: src/nec2_model.c:409
+#: src/nec2_model.c:433
 msgid "--- NEC2 Input File created or edited by "
 msgstr "--- NEC2 įvesties failas sukurtas arba redaguotas "
 
-#: src/nec2_model.c:426
+#: src/nec2_model.c:450
 msgid "--- End Comments ---"
 msgstr "--- Komentarų pabaiga ---"
 
-#: src/nec2_model.c:592
-#, c-format
-msgid ""
-"List_Comments():\n"
-"Error reading input file\n"
-"Unexpected EOF (End of File)"
-msgstr ""
-"List_Comments():\n"
-"Klaida skaitant įvesties failą\n"
-"Netikėta EOF (failo pabaiga)"
-
-#: src/nec2_model.c:602
-#, c-format
-msgid ""
-"List_Comments():\n"
-"Error reading input file\n"
-"Comment mnemonic short or missing"
-msgstr ""
-"List_Comments():\n"
-"Klaida skaitant įvesties failą\n"
-"Komentaro mnemonika trumpa arba trūksta"
-
-#: src/nec2_model.c:902
+#: src/nec2_model.c:1050
 msgid "End Comments"
 msgstr "Komentarų pabaiga"
-
-#: src/network.c:653
-#, c-format
-msgid "improper load type chosen, requested type is %d\n"
-msgstr "pasirinktas netinkamas apkrovos tipas, prašomas tipas yra %d\n"
-
-#: src/network.c:654
-#, c-format
-msgid "Improper load type chose"
-msgstr "Pasirinktas netinkamas apkrovos tipas"
-
-#: src/network.c:742
-#, c-format
-msgid "loading data card error, no segment has an itag = %d\n"
-msgstr "duomenų kortelės įkėlimo klaida, joks segmentas neturi itag = %d\n"
-
-#: src/network.c:743
-#, c-format
-msgid ""
-"Loading data card\n"
-"Tag number mismatch error"
-msgstr ""
-"Duomenų kortelės įkėlimas\n"
-"Žymės numerio neatitikimo klaida"
 
 #: src/opengl-engine/opengl_axes.c:130
 #, c-format
@@ -6596,78 +6578,59 @@ msgstr "Skaičiuojama: weight × reduce(transform(value, target, exp))"
 msgid "Remove this objective"
 msgstr "Pašalinti šį tikslą"
 
-#: src/opt_ui_goals.c:321
+#: src/opt_ui_goals.c:322
 msgid "Measurement"
 msgstr "Matavimas"
 
-#: src/opt_ui_goals.c:322 src/sy_overrides.c:819
+#: src/opt_ui_goals.c:323 src/sy_overrides.c:825
 msgid "Value"
 msgstr "Reikšmė"
 
-#: src/opt_ui_goals.c:323
+#: src/opt_ui_goals.c:324
 msgid "Transform →"
 msgstr "Transformacija →"
 
-#: src/opt_ui_goals.c:324
+#: src/opt_ui_goals.c:325
 msgid "Target"
 msgstr "Tikslinė reikšmė"
 
-#: src/opt_ui_goals.c:325
+#: src/opt_ui_goals.c:326
 msgid "Exp →"
 msgstr "Laipsnio rodiklis →"
 
-#: src/opt_ui_goals.c:326
+#: src/opt_ui_goals.c:327
 msgid "Reduce →"
 msgstr "Agregavimas →"
 
-#: src/opt_ui_goals.c:327
+#: src/opt_ui_goals.c:328
 msgid "Weight"
 msgstr "Svoris"
 
-#: src/opt_ui_goals.c:328
+#: src/opt_ui_goals.c:329
 msgid "MHz lo"
 msgstr "Apatinė riba, MHz"
 
-#: src/opt_ui_goals.c:329
+#: src/opt_ui_goals.c:330
 msgid "MHz hi →"
 msgstr "Viršutinė riba, MHz →"
 
-#: src/opt_ui_goals.c:330
+#: src/opt_ui_goals.c:331
 msgid "Formula →"
 msgstr "Formulė →"
 
-#: src/opt_ui_goals.c:331
+#: src/opt_ui_goals.c:332
 msgid "Score"
 msgstr "Įvertis"
 
-#: src/opt_ui_goals.c:360
+#: src/opt_ui_goals.c:361
 msgid "Optimizer minimizes this value"
 msgstr "Optimizatorius minimizuoja šią reikšmę"
 
-#: src/opt_ui_goals.c:367
+#: src/opt_ui_goals.c:368
 msgid "+ Add Metric"
 msgstr "+ Pridėti rodiklį"
 
-#: src/opt_ui_session.c:95
-#, c-format
-msgid "%s  [Complete]"
-msgstr "%s  [Baigta]"
-
-#: src/opt_ui_session.c:99
-#, c-format
-msgid "opt_ui: optimization finished, best fitness: %.6g\n"
-msgstr "opt_ui: optimizavimas baigtas, geriausias tinkamumas: %.6g\n"
-
-#: src/opt_ui_session.c:138
-#, c-format
-msgid ""
-"No variables are flagged for optimization.\n"
-"Check the Opt column for variables to optimize."
-msgstr ""
-"Optimizuoti nepažymėtas nė vienas kintamasis.\n"
-"Stulpelyje „Optimizuoti“ pažymėkite kintamuosius, kuriuos reikia optimizuoti."
-
-#: src/opt_ui_session.c:171
+#: src/opt_ui_session.c:76
 #, c-format
 msgid ""
 "%d variable(s) have min >= max: %s\n"
@@ -6677,8 +6640,7 @@ msgstr ""
 "Kiekvienam optimizuojamam kintamajam nustatykite skirtingas mažiausią ir "
 "didžiausią reikšmes."
 
-#: src/opt_ui_session.c:201
-#, c-format
+#: src/opt_ui_session.c:116
 msgid ""
 "No fitness goals are enabled.\n"
 "Check at least one metric in the Fitness Goals grid."
@@ -6686,11 +6648,37 @@ msgstr ""
 "Neįjungtas nė vienas tinkamumo tikslas.\n"
 "Tinkamumo tikslų lentelėje pažymėkite bent vieną rodiklį."
 
-#: src/opt_ui_session.c:292
+#: src/opt_ui_session.c:143
+msgid ""
+"No variables are flagged for optimization.\n"
+"Check the Opt column for variables to optimize."
+msgstr ""
+"Optimizuoti nepažymėtas nė vienas kintamasis.\n"
+"Stulpelyje „Optimizuoti“ pažymėkite kintamuosius, kuriuos reikia optimizuoti."
+
+#: src/opt_ui_session.c:182
+msgid ""
+"An optimization is running.\n"
+"Wait for it to finish or press Cancel Optimization."
+msgstr ""
+"Vykdomas optimizavimas.\n"
+"Palaukite, kol jis bus baigtas, arba paspauskite „Atšaukti optimizavimą“."
+
+#: src/opt_ui_session.c:255
+#, c-format
+msgid "%s  [Complete]"
+msgstr "%s  [Baigta]"
+
+#: src/opt_ui_session.c:259
+#, c-format
+msgid "opt_ui: optimization finished, best fitness: %.6g\n"
+msgstr "opt_ui: optimizavimas baigtas, geriausias tinkamumas: %.6g\n"
+
+#: src/opt_ui_session.c:393
 msgid "Starting..."
 msgstr "Pradedama..."
 
-#: src/opt_ui_session.c:302
+#: src/opt_ui_session.c:403
 #, c-format
 msgid ""
 "Optimization failed to start.\n"
@@ -6699,7 +6687,7 @@ msgstr ""
 "Nepavyko pradėti optimizavimo.\n"
 "Išsami informacija pateikiama terminale."
 
-#: src/opt_ui_session.c:349
+#: src/opt_ui_session.c:450
 #, c-format
 msgid ""
 "Pass %d/%d  Iter %d  Evals %d  Fitness %.6g  Best %.6g  Stagnant %d  Cache "
@@ -7024,16 +7012,7 @@ msgstr "var '%s' round_result dydžio neatitikimas\n"
 msgid "var '%s' round_result has element <= 0\n"
 msgstr "var '%s' round_result turi elementą <= 0\n"
 
-#: src/radiation.c:1095
-#, c-format
-msgid ""
-"Average gain %.4f exceeds expected %.4f; check RP theta/phi ranges or model "
-"geometry\n"
-msgstr ""
-"Vidutinis stiprinimas %.4f viršija tikėtiną %.4f; reikia patikrinti RP theta/"
-"phi intervalus arba modelio geometriją\n"
-
-#: src/radiation.c:1099
+#: src/radiation.c:1122
 #, c-format
 msgid ""
 "Average gain: %.4f (%.2f dBi), efficiency: %.1f%%, solid angle: %.4f * pi "
@@ -7083,67 +7062,67 @@ msgstr ""
 "stiprinimo rodmenys pritaikyti prie %s, atkurta iš ankstesnio seanso; "
 "pasirinkite „Bendras stiprinimas“, kad būtų rodomas bendras stiprinimas\n"
 
-#: src/rc_config.c:1558
+#: src/rc_config.c:1561
 #, c-format
 msgid "stat failed for %s: %s\n"
 msgstr "stat nepavyko %s: %s\n"
 
-#: src/rc_config.c:1564
+#: src/rc_config.c:1567
 #, c-format
 msgid ""
 "Fixed %s directory permissions from 0%o to 0%o from bug introduced in "
 "4e62893b.\n"
 msgstr "Ištaisytos %s katalogo teisės iš 0%o į 0%o dėl klaidos 4e62893b.\n"
 
-#: src/rc_config.c:1597
+#: src/rc_config.c:1600
 #, c-format
 msgid "%s:%d: Line not parsed: %s\n"
 msgstr "%s:%d: eilutė neišanalizuota: %s\n"
 
-#: src/rc_config.c:1603
+#: src/rc_config.c:1606
 #, c-format
 msgid "%s:%d: Early end of file for %s: %s \n"
 msgstr "%s:%d: ankstyvoji failo pabaiga dėl %s: %s \n"
 
-#: src/rc_config.c:1628
+#: src/rc_config.c:1631
 #, c-format
 msgid "%s:%d: parse error (%s): %s \n"
 msgstr "%s:%d: analizės klaida (%s): %s \n"
 
-#: src/rc_config.c:1642
+#: src/rc_config.c:1645
 #, c-format
 msgid "Invalid sky model index %d in config, resetting to default\n"
 msgstr ""
 "Netinkamas dangaus modelio indeksas %d konfigūracijoje, grąžinamas "
 "numatytasis\n"
 
-#: src/rc_config.c:1648
+#: src/rc_config.c:1651
 #, c-format
 msgid "Invalid earth model index %d in config, resetting to default\n"
 msgstr ""
 "Netinkamas žemės modelio indeksas %d konfigūracijoje, grąžinamas "
 "numatytasis\n"
 
-#: src/rc_config.c:1654
+#: src/rc_config.c:1657
 #, c-format
 msgid "Invalid interp method %d in config, resetting to default\n"
 msgstr ""
 "Netinkamas interpoliavimo metodas %d konfigūracijoje, grąžinamas "
 "numatytasis\n"
 
-#: src/rc_config.c:1662
+#: src/rc_config.c:1665
 #, c-format
 msgid "Invalid flow visualization mode %d in config, resetting to default\n"
 msgstr ""
 "neteisinga srauto vizualizavimo veiksena %d konfigūracijoje, atkuriama "
 "numatytoji\n"
 
-#: src/rc_config.c:1827
+#: src/rc_config.c:1830
 #, c-format
 msgid "batch mode: skipping configuration save\n"
 msgstr "paketinis režimas: praleidžiamas konfigūracijos įrašymas\n"
 
-#: src/rc_config.c:1849
+#: src/rc_config.c:1852
 #, c-format
 msgid "cannot open xnec2c's config file %s: %s\n"
 msgstr "negalima atidaryti xnec2c konfigūracijos failo %s: %s\n"
@@ -7187,21 +7166,7 @@ msgstr "Žemės modelis"
 msgid "Interpolation"
 msgstr "Interpoliacija"
 
-#: src/rdpattern_ui.c:42
-msgid ""
-"Animation requires near field data.\n"
-"\n"
-"E-field animation: Add NE card to NEC file\n"
-"H-field animation: Add NH card to NEC file\n"
-"Poynting vector: Add both NE and NH cards"
-msgstr ""
-"Animacijai reikalingi artimojo lauko duomenys.\n"
-"\n"
-"E-lauko animacija: Pridėkite NE kortelę į NEC failą\n"
-"H-lauko animacija: Pridėkite NH kortelę į NEC failą\n"
-"Poynting vektorius: Pridėkite abi NE ir NH korteles"
-
-#: src/rdpattern_ui.c:62
+#: src/rdpattern_ui.c:52
 msgid ""
 "Choose the static near-field vector presentation.\n"
 "Close the animation window to enable this setting."
@@ -7209,7 +7174,7 @@ msgstr ""
 "Pasirenka statinio artimojo lauko vektorių pateikimą.\n"
 "Nuostata tampa prieinama uždarius animacijos langą."
 
-#: src/rdpattern_ui.c:64
+#: src/rdpattern_ui.c:54
 msgid ""
 "Choose the static near-field vector presentation.\n"
 "Applies while the animation window is closed."
@@ -7217,22 +7182,22 @@ msgstr ""
 "Pasirenka statinio artimojo lauko vektorių pateikimą.\n"
 "Taikoma, kai animacijos langas uždarytas."
 
-#: src/rdpattern_ui.c:132
+#: src/rdpattern_ui.c:122
 #, c-format
 msgid "gain_style %d out of range [0..%d], defaulting to GS_LINP\n"
 msgstr "gain_style %d už ribų [0..%d], numatytoji reikšmė GS_LINP\n"
 
-#: src/rdpattern_ui.c:547
+#: src/rdpattern_ui.c:507
 msgid "Gain in the direction of the viewer, for the current view angles."
 msgstr "Stiprinimas peržiūros kryptimi, esamiems žiūros kampams."
 
-#: src/rdpattern_ui.c:549
+#: src/rdpattern_ui.c:509
 msgid ""
 "Brightness temperature in the direction of the viewer, for the current view "
 "angles."
 msgstr "Ryškio temperatūra peržiūros kryptimi, esamiems žiūros kampams."
 
-#: src/rdpattern_ui.c:569 src/rdpattern_ui.c:575
+#: src/rdpattern_ui.c:529 src/rdpattern_ui.c:535
 msgid ""
 "Observation elevation angle. Shifts sky/earth boundary for antenna "
 "temperature evaluation. 0° = horizon."
@@ -7240,7 +7205,7 @@ msgstr ""
 "Stebėjimo pakėlimo kampas. Perkelia dangaus/žemės ribą antenos temperatūros "
 "vertinimui. 0° = horizontas."
 
-#: src/rdpattern_ui.c:572 src/rdpattern_ui.c:578
+#: src/rdpattern_ui.c:532 src/rdpattern_ui.c:538
 msgid ""
 "Observation elevation for antenna temperature.\n"
 "Select Gain Style → Noise Temperature to enable."
@@ -7248,7 +7213,7 @@ msgstr ""
 "Stebėjimo pakėlimo kampas antenos temperatūrai.\n"
 "Pasirinkite Stiprinimo stilius → Triukšmo temperatūra, kad įjungtumėte."
 
-#: src/rdpattern_ui.c:581
+#: src/rdpattern_ui.c:541
 msgid ""
 "Independent sky, earth, and interpolation selectors for noise temperature "
 "models."
@@ -7256,7 +7221,7 @@ msgstr ""
 "Nepriklausomi dangaus, žemės ir interpoliavimo parinkikliai triukšmo "
 "temperatūros modeliams."
 
-#: src/rdpattern_ui.c:583
+#: src/rdpattern_ui.c:543
 msgid ""
 "Sky and earth noise temperature models.\n"
 "Select Gain Style → Noise Temperature to enable."
@@ -7264,83 +7229,83 @@ msgstr ""
 "Dangaus ir žemės triukšmo temperatūros modeliai.\n"
 "Pasirinkite Stiprinimo stilius → Triukšmo temperatūra, kad įjungtumėte."
 
-#: src/rdpattern_ui.c:725
+#: src/rdpattern_ui.c:686
 msgid "Shift+Scroll to Scale Structure"
 msgstr "Shift+ritinimas: keisti struktūros mastelį"
 
-#: src/rdpattern_ui.c:866
+#: src/rdpattern_ui.c:827
 msgid "Total Gain"
 msgstr "Bendras stiprinimas"
 
-#: src/rdpattern_ui.c:867
+#: src/rdpattern_ui.c:828
 msgid "Horizontal Polarization"
 msgstr "Horizontalioji poliarizacija"
 
-#: src/rdpattern_ui.c:868
+#: src/rdpattern_ui.c:829
 msgid "Vertical Polarization"
 msgstr "Vertikalioji poliarizacija"
 
-#: src/rdpattern_ui.c:869
+#: src/rdpattern_ui.c:830
 msgid "RH Circular Polarization"
 msgstr "Dešininė apskritiminė poliarizacija"
 
-#: src/rdpattern_ui.c:870
+#: src/rdpattern_ui.c:831
 msgid "LH Circular Polarization"
 msgstr "Kairinė apskritiminė poliarizacija"
 
-#: src/rdpattern_ui.c:921
+#: src/rdpattern_ui.c:882
 msgid "Linear Power"
 msgstr "Tiesinė galia"
 
-#: src/rdpattern_ui.c:922
+#: src/rdpattern_ui.c:883
 msgid "Linear Voltage"
 msgstr "Tiesinė įtampa"
 
-#: src/rdpattern_ui.c:923
+#: src/rdpattern_ui.c:884
 msgid "ARRL Scale"
 msgstr "ARRL skalė"
 
-#: src/rdpattern_ui.c:924
+#: src/rdpattern_ui.c:885
 msgid "Logarithmic Scale"
 msgstr "Logaritminė skalė"
 
-#: src/rdpattern_ui.c:925
+#: src/rdpattern_ui.c:886
 msgid "Noise Temperature"
 msgstr "Triukšmo temperatūra"
 
-#: src/rdpattern_ui.c:926
+#: src/rdpattern_ui.c:887
 msgid "Noise Temp (log scale)"
 msgstr "Triukšmo temp. (log skalė)"
 
-#: src/rdpattern_ui.c:944
+#: src/rdpattern_ui.c:905
 msgid "Radiation Pattern: - "
 msgstr "Spinduliuotės diagrama: - "
 
-#: src/rdpattern_ui.c:956
+#: src/rdpattern_ui.c:917
 msgid " - Sky:"
 msgstr " - Dangus:"
 
-#: src/rdpattern_ui.c:958
+#: src/rdpattern_ui.c:919
 msgid " - Earth:"
 msgstr " - Žemė:"
 
-#: src/rdpattern_ui.c:968
+#: src/rdpattern_ui.c:929
 msgid "Near Fields:"
 msgstr "Artimieji laukai:"
 
-#: src/rdpattern_ui.c:970
+#: src/rdpattern_ui.c:931
 msgid " - E Field"
 msgstr " - E laukas"
 
-#: src/rdpattern_ui.c:972
+#: src/rdpattern_ui.c:933
 msgid " - H Field"
 msgstr " - H laukas"
 
-#: src/rdpattern_ui.c:974
+#: src/rdpattern_ui.c:935
 msgid " - Poynting Vector"
 msgstr " - Poynting vektorius"
 
-#: src/rdpattern_ui.c:985
+#: src/rdpattern_ui.c:946
 msgid "Frequency Data Plots - "
 msgstr "Dažnio duomenų grafikai - "
 
@@ -7445,7 +7410,7 @@ msgstr "Bendrosios nuostatos"
 msgid "Color"
 msgstr "Spalva"
 
-#: src/settings/render_settings_common.c:142 src/sy_overrides.c:1140
+#: src/settings/render_settings_common.c:142 src/sy_overrides.c:1146
 #, c-format
 msgid "failed to load glade: %s\n"
 msgstr "nepavyko įkelti glade: %s\n"
@@ -7494,16 +7459,6 @@ msgstr "gauta užbaigimo užklausa, išeinama\n"
 #, c-format
 msgid "default exit with signal: %d\n"
 msgstr "numatytasis išėjimas su signalu: %d\n"
-
-#: src/somnec.c:302
-#, c-format
-msgid "Hankel not valid for z = 0"
-msgstr "Hankel negalioja kai Z = 0"
-
-#: src/somnec.c:807
-#, c-format
-msgid "No convergence"
-msgstr "Nėra konvergencijos"
 
 #: src/sy_expr.c:137
 msgid "(further errors suppressed)\n"
@@ -7573,54 +7528,61 @@ msgstr "klaidinga eilutė (nėra dvitaškio): %s"
 msgid "Loaded %d symbol overrides from %s\n"
 msgstr "Įkelti %d simbolių pakeitimai iš %s\n"
 
-#: src/sy_expr.c:1471
+#: src/sy_expr.c:1510
 #, c-format
 msgid "cannot open %s for writing: %s\n"
 msgstr "nepavyko atidaryti %s rašymui: %s\n"
 
-#: src/sy_expr.c:1493
+#: src/sy_expr.c:1532
 #, c-format
 msgid "Saved %d symbol overrides to %s\n"
 msgstr "Išsaugoti %d simbolių pakeitimai į %s\n"
 
-#: src/sy_overrides.c:819
+#: src/sy_overrides.c:825
 msgid "Symbol"
 msgstr "Simbolis"
 
-#: src/sy_overrides.c:819
+#: src/sy_overrides.c:825
 msgid "Override"
 msgstr "Nustelbti"
 
-#: src/sy_overrides.c:819
+#: src/sy_overrides.c:825
 msgid "Opt"
 msgstr "Optimizuoti"
 
-#: src/sy_overrides.c:819
+#: src/sy_overrides.c:825
 msgid "Min"
 msgstr "Maž."
 
-#: src/sy_overrides.c:819
+#: src/sy_overrides.c:825
 msgid "Max"
 msgstr "Didž."
 
-#: src/sy_overrides.c:819
+#: src/sy_overrides.c:825
 msgid "Expression"
 msgstr "Reiškinys"
 
-#: src/sy_overrides.c:1154
+#: src/sy_overrides.c:1160
 #, c-format
 msgid "failed to get widgets from glade\n"
 msgstr "nepavyko gauti valdiklių iš glade\n"
 
-#: src/sy_overrides.c:1272
+#: src/sy_overrides.c:1376
+#, c-format
+msgid "Symbol Overrides lists no symbol %s, so no override box takes focus\n"
+msgstr ""
+"„Simbolių nustelbimai“ sąraše nėra simbolio %s, todėl joks nustelbimo "
+"laukelis negauna fokuso\n"
+
+#: src/sy_overrides.c:1426
 msgid "Input Symbols"
 msgstr "Įvesties simboliai"
 
-#: src/sy_overrides.c:1289
+#: src/sy_overrides.c:1443
 msgid "Calculated Symbols"
 msgstr "Apskaičiuotieji simboliai"
 
-#: src/sy_overrides.c:1534
+#: src/sy_overrides.c:1691
 msgid ""
 "Controls whether this parameter overrides the NEC model value.\n"
 "Uncheck Opt to control independently."
@@ -7665,47 +7627,39 @@ msgstr "tema '%s' nerasta, naudojama sena\n"
 msgid "width '%s' invalid, keeping current value\n"
 msgstr "plotis '%s' netinkamas, paliekama esama reikšmė\n"
 
-#: src/utils.c:300 src/utils.c:305
-#, c-format
-msgid ""
-"\n"
-"=== Notice: %s ===\n"
-"%s\n"
-"\n"
-msgstr ""
-"\n"
-"=== Pranešimas: %s ===\n"
-"%s\n"
-"\n"
-
-#: src/utils.c:452 src/utils.c:454
+#: src/utils.c:638 src/utils.c:640
 #, c-format
 msgid "Stop during freq loop, deadlock prevented: %s\n"
 msgstr "Sustabdymas dažnio ciklo metu, aklavietė išvengta: %s\n"
 
-#: src/utils.c:744
+#: src/utils.c:943
 #, c-format
 msgid "applying an OpenMP budget of %d threads\n"
 msgstr "Taikomas OpenMP %d gijų biudžetas\n"
 
-#: src/utils.c:759
+#: src/utils.c:958
 #, c-format
 msgid "%s[%d]: %f seconds\n"
 msgstr "%s[%d]: %f sekundės\n"
 
-#: src/utils.c:1224
+#: src/utils.c:983
+#, c-format
+msgid "xnec2c[%d]: %s: Failed to open file: %s\n"
+msgstr "xnec2c[%d]: %s: Nepavyko atidaryti failo: %s\n"
+
+#: src/utils.c:1423
 #, c-format
 msgid "  Backtrace:\n"
 msgstr "  Iškvietimų seka:\n"
 
 # xnec2c-exempt: symbol
-#: src/utils.c:1226
+#: src/utils.c:1425
 #, c-format
 msgid "    %d. %s\n"
 msgstr ""
 
 # xnec2c-exempt: symbol
-#: src/utils.c:1253
+#: src/utils.c:1452
 #, c-format
 msgid "%s:\n"
 msgstr ""
@@ -7748,45 +7702,26 @@ msgstr ""
 "validation: struktūros peržiūros priemonė atstatyta į numatytąją orientaciją "
 "dėl atkuriamumo\n"
 
-#: src/validation_dump.c:621 src/validation_dump.c:627
+#: src/validation_dump.c:621
 msgid "Validation Tree"
 msgstr "Validacijos medis"
 
 #: src/validation_dump.c:621
 #, c-format
-msgid "Cannot save: frequency loop not done"
-msgstr "Negalima išsaugoti: dažnio ciklas dar nebaigtas"
-
-#: src/validation_dump.c:627
-#, c-format
 msgid "Cannot create output directory"
 msgstr "Nepavyko sukurti išvesties katalogo"
 
-#: src/validation_dump.c:659
+#: src/validation_dump.c:653
 #, c-format
 msgid "validation tree written to: %s\n"
 msgstr "validacijos medis įrašytas į: %s\n"
 
-#: src/xnec2c.c:319
-#, c-format
-msgid ""
-"complex dielectric constant from file: %12.5E%+12.5Ej, requested: %12.5E"
-"%+12.5Ej\n"
-msgstr ""
-"kompleksinė dielektrinė konstanta iš failo: %12.5E%+12.5Ej, prašoma: %12.5E"
-"%+12.5Ej\n"
-
-#: src/xnec2c.c:322
-#, c-format
-msgid "Ground_Parameters():Error in ground parameters"
-msgstr "Ground_Parameters():Klaida įžeminimo parametruose"
-
-#: src/xnec2c.c:793
+#: src/xnec2c.c:810
 #, c-format
 msgid "%.6f MHz: %f seconds. (%s)\n"
 msgstr "%.6f MHz: %f sekundės. (%s)\n"
 
-#: src/xnec2c.c:1124
+#: src/xnec2c.c:1175
 #, c-format
 msgid ""
 "step %d raced: dispatched %.6f MHz, current %.6f MHz; will recalculate\n"
@@ -7794,108 +7729,108 @@ msgstr ""
 "žingsnis %d aplenktas: išsiųstas %.6f MHz, esamas %.6f MHz; bus "
 "perskaičiuota\n"
 
-#: src/xnec2c.c:1283
+#: src/xnec2c.c:1412
 #, c-format
 msgid "child %d has invalid pipe fd during forked collect\n"
 msgstr "vaikinis %d turi netinkamą vamzdelio fd šakotinio rinkimo metu\n"
 
-#: src/xnec2c.c:1331
+#: src/xnec2c.c:1460
 #, c-format
 msgid "Failed to read data from forked child\n"
 msgstr "Nepavyko nuskaityti duomenų iš atšakoto vaikinio proceso\n"
 
-#: src/xnec2c.c:1600
+#: src/xnec2c.c:1729
 #, c-format
 msgid "nearest step %g MHz differs from requested %g MHz\n"
 msgstr "artimiausias žingsnis %g MHz skiriasi nuo prašomo %g MHz\n"
 
-#: src/xnec2c.c:1604
+#: src/xnec2c.c:1733
 #, c-format
 msgid "post-sweep frequency set to %.4f MHz (VSWR %.2f)\n"
 msgstr "po skenavimo nustatytas dažnis %.4f MHz (VSWR %.2f)\n"
 
-#: src/xnec2c.c:1642
+#: src/xnec2c.c:1774
 #, c-format
 msgid "Frequency loop elapsed time: %f seconds. (%s)\n"
 msgstr "Dažnio ciklo praėjęs laikas: %f sekundės. (%s)\n"
 
-#: src/xnec2c.c:1687
+#: src/xnec2c.c:1823
 #, c-format
 msgid "batch canvas %d drew no frame at %dx%d\n"
 msgstr "paketinė drobė %d nenupiešė kadro esant %dx%d\n"
 
-#: src/xnec2c.c:1816
+#: src/xnec2c.c:1952
 #, c-format
 msgid "radiation pattern PNG capture: no computed step for %s\n"
 msgstr ""
 "spinduliuotės diagramos PNG fiksavimas: nėra apskaičiuoto žingsnio, skirto "
 "%s\n"
 
-#: src/xnec2c.c:1887
+#: src/xnec2c.c:2023
 #, c-format
 msgid "radiation pattern PNG capture failed for %s\n"
 msgstr "nepavyko fiksuoti spinduliuotės diagramos PNG, skirto %s\n"
 
-#: src/xnec2c.c:1893
+#: src/xnec2c.c:2029
 #, c-format
 msgid "radiation pattern PNG save failed for %s: %s\n"
 msgstr "nepavyko įrašyti spinduliuotės diagramos PNG %s: %s\n"
 
-#: src/xnec2c.c:1898
+#: src/xnec2c.c:2034
 #, c-format
 msgid "wrote radiation pattern PNG: %s\n"
 msgstr "įrašyta spinduliuotės diagramos PNG: %s\n"
 
-#: src/xnec2c.c:1935
+#: src/xnec2c.c:2071
 #, c-format
 msgid "multiple radiation pattern PNG formats require a .png filename: %s\n"
 msgstr ""
 "keli spinduliuotės diagramos PNG formatai reikalauja .png failo vardo: %s\n"
 
-#: src/xnec2c.c:1992
+#: src/xnec2c.c:2128
 #, c-format
 msgid "--%s capture failed for %s\n"
 msgstr "--%s užfiksuoti nepavyko: %s\n"
 
-#: src/xnec2c.c:1996
+#: src/xnec2c.c:2132
 #, c-format
 msgid "--%s save failed for %s: %s\n"
 msgstr "--%s išsaugoti nepavyko: %s: %s\n"
 
-#: src/xnec2c.c:2001
+#: src/xnec2c.c:2137
 #, c-format
 msgid "--%s wrote %s\n"
 msgstr "--%s įrašyta: %s\n"
 
-#: src/xnec2c.c:2042
+#: src/xnec2c.c:2178
 #, c-format
 msgid "--write-rdpat-png requires --batch\n"
 msgstr "--write-rdpat-png reikalauja --batch\n"
 
-#: src/xnec2c.c:2051
+#: src/xnec2c.c:2187
 #, c-format
 msgid "--%s requires --batch\n"
 msgstr "--%s reikalauja --batch\n"
 
-#: src/xnec2c.c:2131
+#: src/xnec2c.c:2268
 #, c-format
 msgid "sweep runs %d workers of %d threads each\n"
 msgstr "Perėjimas vykdo %d vykdytojus, po %d gijas kiekviename\n"
 
-#: src/xnec2c.c:2425
+#: src/xnec2c.c:2585
 #, c-format
 msgid "failed to start Frequency_Loop_Thread\n"
 msgstr "nepavyko paleisti Frequency_Loop_Thread\n"
 
-#: src/xnec2c.c:2605
+#: src/xnec2c.c:2780
 msgid "Frequency Sweep"
 msgstr "Dažnio ciklas"
 
-#: src/xnec2c.c:2606
+#: src/xnec2c.c:2781
 msgid "Recalculate the frequency sweep?"
 msgstr "Ar tikrai norite iš naujo apskaičiuoti dažnio ciklą?"
 
-#: src/xnec2c.c:2607
+#: src/xnec2c.c:2782
 #, c-format
 msgid ""
 "The sweep is calculated in full.  Running it again discards every calculated "

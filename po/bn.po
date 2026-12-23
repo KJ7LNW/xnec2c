@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xnec2c 4.4.18\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 10:57-0800\n"
+"POT-Creation-Date: 2026-12-22 19:40-0800\n"
 "PO-Revision-Date: 2025-12-27 16:01-0800\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -59,16 +59,16 @@ msgstr "বাম হাত"
 msgid "Animated"
 msgstr "অ্যানিমেটেড"
 
-#: resources/animate.glade:114 resources/xnec2c.glade:11114
+#: resources/animate.glade:114 resources/xnec2c.glade:11119
 msgid "_Reference Phase"
 msgstr "_রেফারেন্স দশা"
 
-#: resources/animate.glade:125 resources/xnec2c.glade:11125
+#: resources/animate.glade:125 resources/xnec2c.glade:11130
 msgid "_LIC Texture"
 msgstr "_LIC টেক্সচার"
 
-#: resources/animate.glade:136 resources/xnec2c.glade:11136
-#: resources/xnec2c.glade:12395
+#: resources/animate.glade:136 resources/xnec2c.glade:11141
+#: resources/xnec2c.glade:12400
 msgid "_Wireframe"
 msgstr "_ওয়্যারফ্রেম"
 
@@ -77,16 +77,15 @@ msgstr "_ওয়্যারফ্রেম"
 msgid "Static"
 msgstr "স্ট্যাটিক"
 
-#: resources/animate.glade:161 resources/xnec2c.glade:11161
+#: resources/animate.glade:161 resources/xnec2c.glade:11166
 msgid "Polarization _Axis"
 msgstr "পোলারাইজেশন _অক্ষ"
 
-#: resources/animate.glade:172 resources/xnec2c.glade:11172
+#: resources/animate.glade:172 resources/xnec2c.glade:11177
 msgid "Peak _Magnitude"
 msgstr "শীর্ষ _মান"
 
-#: resources/animate.glade:185 src/rdpattern_ui.c:404 src/rdpattern_ui.c:412
-#: src/rdpattern_ui.c:419
+#: resources/animate.glade:185
 msgid "Near Field Animation"
 msgstr "নিকট ক্ষেত্র অ্যানিমেশন"
 
@@ -144,7 +143,7 @@ msgstr "কোনোটি নয় (জ্যামিতি)"
 msgid "Show the bare structure geometry with no quantity coloring."
 msgstr "কোনো পরিমাণ রং ছাড়াই কাঠামো জ্যামিতি দেখান।"
 
-#: resources/animate.glade:498 resources/xnec2c.glade:11279
+#: resources/animate.glade:498 resources/xnec2c.glade:11284
 msgid "Currents"
 msgstr "কারেন্ট"
 
@@ -152,7 +151,7 @@ msgstr "কারেন্ট"
 msgid "Animate current magnitude and direction along the wires."
 msgstr "তারের সাথে কারেন্টের মাত্রা ও দিক অ্যানিমেট করুন।"
 
-#: resources/animate.glade:515 resources/xnec2c.glade:11294
+#: resources/animate.glade:515 resources/xnec2c.glade:11299
 msgid "Charges"
 msgstr "চার্জ"
 
@@ -530,8 +529,8 @@ msgstr ""
 "রঙে ক্লিপ হয়।"
 
 # xnec2c-exempt: notation
-#: resources/settings/color_settings.glade:285 resources/xnec2c.glade:11819
-#: resources/xnec2c.glade:13176
+#: resources/settings/color_settings.glade:285 resources/xnec2c.glade:11824
+#: resources/xnec2c.glade:13181
 msgid "dB"
 msgstr ""
 
@@ -823,7 +822,7 @@ msgid "Radiation Pattern"
 msgstr "বিকিরণ প্যাটার্ন"
 
 #: resources/settings/opengl_settings.glade:289
-#: resources/settings/opengl_settings.glade:363 resources/xnec2c.glade:7379
+#: resources/settings/opengl_settings.glade:363 resources/xnec2c.glade:7381
 msgid "Surface"
 msgstr "পৃষ্ঠতল"
 
@@ -901,8 +900,8 @@ msgstr "_বন্ধ করুন"
 msgid "Symbol Overrides"
 msgstr "প্রতীক ওভাররাইড"
 
-#: resources/sy_overrides.glade:82 src/opt_ui_session.c:137
-#: src/opt_ui_session.c:170 src/opt_ui_session.c:200 src/opt_ui_session.c:301
+#: resources/sy_overrides.glade:82 src/opt_ui_session.c:299
+#: src/opt_ui_session.c:402
 msgid "Optimization"
 msgstr "অপ্টিমাইজেশন"
 
@@ -1001,11 +1000,11 @@ msgid "Automatically apply changes and reload model after 300ms delay"
 msgstr ""
 "300ms বিলম্বের পরে স্বয়ংক্রিয়ভাবে পরিবর্তন প্রয়োগ করুন এবং মডেল পুনরায় লোড করুন"
 
-#: resources/sy_overrides.glade:714 src/geom_edit.c:3496
+#: resources/sy_overrides.glade:714 src/geom_edit.c:3457
 msgid "_Apply"
 msgstr "_প্রয়োগ করুন"
 
-#: resources/sy_overrides.glade:729 src/geom_edit.c:3495
+#: resources/sy_overrides.glade:729 src/geom_edit.c:3456
 msgid "_Cancel"
 msgstr "_বাতিল"
 
@@ -1056,21 +1055,21 @@ msgid "Arc Element (GA card)"
 msgstr "আর্ক উপাদান (GA কার্ড)"
 
 #: resources/xnec2c.glade:134 resources/xnec2c.glade:1131
-#: resources/xnec2c.glade:3558 resources/xnec2c.glade:14893 src/cmnd_edit.c:579
+#: resources/xnec2c.glade:3558 resources/xnec2c.glade:14898 src/cmnd_edit.c:624
 msgid "Tag Number"
 msgstr "ট্যাগ নম্বর"
 
-#: resources/xnec2c.glade:147 resources/xnec2c.glade:14988
+#: resources/xnec2c.glade:147 resources/xnec2c.glade:14993
 msgid "No. Segments"
 msgstr "সেগমেন্ট সংখ্যা"
 
 #: resources/xnec2c.glade:160 resources/xnec2c.glade:3584
-#: resources/xnec2c.glade:15084
+#: resources/xnec2c.glade:15089
 msgid "Segs % lambda"
 msgstr "সেগ % lambda"
 
 #: resources/xnec2c.glade:173 resources/xnec2c.glade:3597
-#: resources/xnec2c.glade:15180
+#: resources/xnec2c.glade:15185
 msgid "Wire Diameter"
 msgstr "তারের ব্যাস"
 
@@ -1087,7 +1086,7 @@ msgid "End 2 Angle"
 msgstr "প্রান্ত 2 কোণ"
 
 #: resources/xnec2c.glade:300 resources/xnec2c.glade:3794
-#: resources/xnec2c.glade:15245 src/cmnd_edit.c:2393
+#: resources/xnec2c.glade:15250 src/cmnd_edit.c:2435
 msgid "Conductivity S/m"
 msgstr "পরিবাহিতা S/m"
 
@@ -1101,11 +1100,11 @@ msgstr "তারের আর্ক ডেটা"
 #: resources/xnec2c.glade:2642 resources/xnec2c.glade:3328
 #: resources/xnec2c.glade:4128 resources/xnec2c.glade:4327
 #: resources/xnec2c.glade:4488 resources/xnec2c.glade:5020
-#: resources/xnec2c.glade:5656 resources/xnec2c.glade:7133
-#: resources/xnec2c.glade:8040 resources/xnec2c.glade:9046
-#: resources/xnec2c.glade:9326 resources/xnec2c.glade:13586
-#: resources/xnec2c.glade:14099 resources/xnec2c.glade:14698
-#: resources/xnec2c.glade:15534 resources/xnec2c.glade:15734
+#: resources/xnec2c.glade:5656 resources/xnec2c.glade:7135
+#: resources/xnec2c.glade:8042 resources/xnec2c.glade:9048
+#: resources/xnec2c.glade:9328 resources/xnec2c.glade:13591
+#: resources/xnec2c.glade:14104 resources/xnec2c.glade:14703
+#: resources/xnec2c.glade:15539 resources/xnec2c.glade:15739
 msgid "Delete Card"
 msgstr "কার্ড মুছুন"
 
@@ -1113,7 +1112,7 @@ msgstr "কার্ড মুছুন"
 msgid "Cylindrical Structure (GR card)"
 msgstr "সিলিন্ড্রিক্যাল স্ট্রাকচার (GR card)"
 
-#: resources/xnec2c.glade:568 resources/xnec2c.glade:9226
+#: resources/xnec2c.glade:568 resources/xnec2c.glade:9228
 msgid "Tag Number Increment"
 msgstr "ট্যাগ নম্বর বৃদ্ধি"
 
@@ -1177,7 +1176,7 @@ msgstr "সোর্স সেগমেন্টের ইম্পিড্য�
 msgid "Print Control"
 msgstr "প্রিন্ট নিয়ন্ত্রণ"
 
-#: resources/xnec2c.glade:1144 src/cmnd_edit.c:580
+#: resources/xnec2c.glade:1144 src/cmnd_edit.c:625
 msgid "Segment Number"
 msgstr "সেগমেন্ট নম্বর"
 
@@ -1404,8 +1403,8 @@ msgid "5.00"
 msgstr ""
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:3672 resources/xnec2c.glade:11852
-#: resources/xnec2c.glade:13052
+#: resources/xnec2c.glade:3672 resources/xnec2c.glade:11857
+#: resources/xnec2c.glade:13057
 msgid "1"
 msgstr ""
 
@@ -1463,7 +1462,7 @@ msgstr "Y-এ ব্যাসার্ধ (B2)"
 msgid "GH Card"
 msgstr "GH কার্ড"
 
-#: resources/xnec2c.glade:4201 resources/xnec2c.glade:15608
+#: resources/xnec2c.glade:4201 resources/xnec2c.glade:15613
 msgid "Interaction Approx Range (KH Card)"
 msgstr "ইন্টার‍্যাকশন আনুমানিক পরিসীমা (KH Card)"
 
@@ -1581,8 +1580,8 @@ msgid "NX"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:5336 resources/xnec2c.glade:11309
-#: resources/xnec2c.glade:12587
+#: resources/xnec2c.glade:5336 resources/xnec2c.glade:11314
+#: resources/xnec2c.glade:12592
 msgid "X"
 msgstr ""
 
@@ -1597,8 +1596,8 @@ msgid "NY"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:5431 resources/xnec2c.glade:11324
-#: resources/xnec2c.glade:12602
+#: resources/xnec2c.glade:5431 resources/xnec2c.glade:11329
+#: resources/xnec2c.glade:12607
 msgid "Y"
 msgstr ""
 
@@ -1613,8 +1612,8 @@ msgid "NZ"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:5526 resources/xnec2c.glade:11339
-#: resources/xnec2c.glade:12617
+#: resources/xnec2c.glade:5526 resources/xnec2c.glade:11344
+#: resources/xnec2c.glade:12622
 msgid "Z"
 msgstr ""
 
@@ -1648,7 +1647,7 @@ msgstr ""
 msgid "File Save"
 msgstr "ফাইল সংরক্ষণ"
 
-#: resources/xnec2c.glade:5968 src/nec2_model.c:297
+#: resources/xnec2c.glade:5968 src/nec2_model.c:321
 msgid "Comments"
 msgstr "মন্তব্য"
 
@@ -1684,7 +1683,7 @@ msgstr "প্রতিফলন"
 msgid "Scale"
 msgstr "স্কেল"
 
-#: resources/xnec2c.glade:6107 resources/xnec2c.glade:6392
+#: resources/xnec2c.glade:6107 resources/xnec2c.glade:6393
 msgid "Add Var (SY)"
 msgstr "ভেরিয়েবল যোগ করুন (SY)"
 
@@ -1692,76 +1691,76 @@ msgstr "ভেরিয়েবল যোগ করুন (SY)"
 msgid "Edit Geometry Data"
 msgstr "জ্যামিতি ডেটা সম্পাদনা"
 
-#: resources/xnec2c.glade:6182
+#: resources/xnec2c.glade:6183
 msgid "Geometry"
 msgstr "জ্যামিতি"
 
-#: resources/xnec2c.glade:6209
+#: resources/xnec2c.glade:6210
 msgid "Excitation"
 msgstr "এক্সাইটেশন"
 
-#: resources/xnec2c.glade:6223
+#: resources/xnec2c.glade:6224
 msgid "Radiation"
 msgstr "বিকিরণ"
 
-#: resources/xnec2c.glade:6237
+#: resources/xnec2c.glade:6238
 msgid "Frequency"
 msgstr "ফ্রিকোয়েন্সি"
 
-#: resources/xnec2c.glade:6251
+#: resources/xnec2c.glade:6252
 msgid "Near Fields"
 msgstr "নিকট ক্ষেত্র"
 
-#: resources/xnec2c.glade:6265
+#: resources/xnec2c.glade:6266
 msgid "Ground (GN)"
 msgstr "গ্রাউন্ড (GN)"
 
-#: resources/xnec2c.glade:6279
+#: resources/xnec2c.glade:6280
 msgid "Ground (GD)"
 msgstr "গ্রাউন্ড (GD)"
 
-#: resources/xnec2c.glade:6293
+#: resources/xnec2c.glade:6294
 msgid "Loading"
 msgstr "লোডিং"
 
-#: resources/xnec2c.glade:6307
+#: resources/xnec2c.glade:6308
 msgid "Kernel"
 msgstr "কার্নেল"
 
-#: resources/xnec2c.glade:6321
+#: resources/xnec2c.glade:6322
 msgid "Network"
 msgstr "নেটওয়ার্ক"
 
-#: resources/xnec2c.glade:6335
+#: resources/xnec2c.glade:6336
 msgid "Interaction"
 msgstr "ইন্টারঅ্যাকশন"
 
-#: resources/xnec2c.glade:6349
+#: resources/xnec2c.glade:6350
 msgid "Transm. Line"
 msgstr "ট্রান্সমিশন লাইন"
 
-#: resources/xnec2c.glade:6364
+#: resources/xnec2c.glade:6365
 msgid "Execute"
 msgstr "এক্সিকিউট"
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:6378
+#: resources/xnec2c.glade:6379
 msgid "Z₀"
 msgstr ""
 
-#: resources/xnec2c.glade:6412
+#: resources/xnec2c.glade:6413
 msgid "Edit Control Commands"
 msgstr "কন্ট্রোল কমান্ড সম্পাদনা"
 
-#: resources/xnec2c.glade:6467
+#: resources/xnec2c.glade:6469
 msgid "Commands"
 msgstr "কমান্ড"
 
-#: resources/xnec2c.glade:6514
+#: resources/xnec2c.glade:6516
 msgid "Unsaved Data"
 msgstr "অসংরক্ষিত ডেটা"
 
-#: resources/xnec2c.glade:6590
+#: resources/xnec2c.glade:6592
 msgid ""
 "Unsaved data in NEC2 Editor.\n"
 "Save NEC2 Editor data first?\n"
@@ -1769,384 +1768,384 @@ msgstr ""
 "NEC2 এডিটরে অসংরক্ষিত ডেটা আছে।\n"
 "প্রথমে NEC2 এডিটর ডেটা সংরক্ষণ করবেন?\n"
 
-#: resources/xnec2c.glade:6689
+#: resources/xnec2c.glade:6691
 msgid "Network Command (NT Card)"
 msgstr "নেটওয়ার্ক কমান্ড (NT Card)"
 
-#: resources/xnec2c.glade:6718
+#: resources/xnec2c.glade:6720
 msgid "Tag Number, Port 1  "
 msgstr "ট্যাগ নম্বর, পোর্ট 1  "
 
-#: resources/xnec2c.glade:6749
+#: resources/xnec2c.glade:6751
 msgid "Tag Number, Port 2  "
 msgstr "ট্যাগ নম্বর, পোর্ট 2  "
 
-#: resources/xnec2c.glade:6780
+#: resources/xnec2c.glade:6782
 msgid "Segment Num, Port 1"
 msgstr "সেগমেন্ট নম্বর, পোর্ট 1"
 
-#: resources/xnec2c.glade:6811
+#: resources/xnec2c.glade:6813
 msgid "Segment Num, Port 2"
 msgstr "সেগমেন্ট নম্বর, পোর্ট 2"
 
-#: resources/xnec2c.glade:6846 resources/xnec2c.glade:14394
+#: resources/xnec2c.glade:6848 resources/xnec2c.glade:14399
 msgid "Segment Identity"
 msgstr "সেগমেন্ট পরিচিতি"
 
-#: resources/xnec2c.glade:6876
+#: resources/xnec2c.glade:6878
 msgid "Element 1,1 Real Part"
 msgstr "উপাদান 1,1 বাস্তব অংশ"
 
-#: resources/xnec2c.glade:6908
+#: resources/xnec2c.glade:6910
 msgid "Element 1,2 Real Part"
 msgstr "উপাদান 1,2 বাস্তব অংশ"
 
-#: resources/xnec2c.glade:6940
+#: resources/xnec2c.glade:6942
 msgid "Element 2,2 Real Part"
 msgstr "উপাদান 2,2 বাস্তব অংশ"
 
-#: resources/xnec2c.glade:6972
+#: resources/xnec2c.glade:6974
 msgid "Element 1,1 Imag Part"
 msgstr "উপাদান 1,1 কাল্পনিক অংশ"
 
-#: resources/xnec2c.glade:7004
+#: resources/xnec2c.glade:7006
 msgid "Element 1,2 Imag Part"
 msgstr "উপাদান 1,2 কাল্পনিক অংশ"
 
-#: resources/xnec2c.glade:7036
+#: resources/xnec2c.glade:7038
 msgid "Element 2,2 Imag Part"
 msgstr "উপাদান 2,2 কাল্পনিক অংশ"
 
-#: resources/xnec2c.glade:7072
+#: resources/xnec2c.glade:7074
 msgid "Admittance Matrix Elements"
 msgstr "অ্যাডমিট্যান্স ম্যাট্রিক্স উপাদান"
 
-#: resources/xnec2c.glade:7287
+#: resources/xnec2c.glade:7289
 msgid "Patch Element (SP & SC Cards)"
 msgstr "প্যাচ উপাদান (SP ও SC Cards)"
 
-#: resources/xnec2c.glade:7311
+#: resources/xnec2c.glade:7313
 msgid "Arbitrary"
 msgstr "যেকোনো"
 
-#: resources/xnec2c.glade:7328
+#: resources/xnec2c.glade:7330
 msgid "Rectangle"
 msgstr "আয়তক্ষেত্র"
 
-#: resources/xnec2c.glade:7345
+#: resources/xnec2c.glade:7347
 msgid "Triangle"
 msgstr "ত্রিভুজ"
 
-#: resources/xnec2c.glade:7362
+#: resources/xnec2c.glade:7364
 msgid "Quadrilateral"
 msgstr "চতুর্ভুজ"
 
-#: resources/xnec2c.glade:7402
+#: resources/xnec2c.glade:7404
 msgid "Patch Type"
 msgstr "প্যাচের ধরন"
 
-#: resources/xnec2c.glade:7432
+#: resources/xnec2c.glade:7434
 msgid "Corners 1-2 sub-division (NX)"
 msgstr "কোণ 1-2 উপবিভাগ (NX)"
 
-#: resources/xnec2c.glade:7463
+#: resources/xnec2c.glade:7465
 msgid "Corners 2-3 sub-division (NY)"
 msgstr "কোণ 2-3 উপবিভাগ (NY)"
 
-#: resources/xnec2c.glade:7498
+#: resources/xnec2c.glade:7500
 msgid "Surface Sub-division"
 msgstr "পৃষ্ঠতল উপবিভাগ"
 
-#: resources/xnec2c.glade:7528 src/geom_edit.c:1662
+#: resources/xnec2c.glade:7530 src/geom_edit.c:1652
 msgid "Center - X"
 msgstr "কেন্দ্র - X"
 
-#: resources/xnec2c.glade:7560 src/geom_edit.c:1668
+#: resources/xnec2c.glade:7562 src/geom_edit.c:1658
 msgid "Normal - Elev."
 msgstr "অভিলম্ব - উন্নতি"
 
-#: resources/xnec2c.glade:7592 src/geom_edit.c:1664
+#: resources/xnec2c.glade:7594 src/geom_edit.c:1654
 msgid "Center - Y"
 msgstr "কেন্দ্র - Y"
 
-#: resources/xnec2c.glade:7624 src/geom_edit.c:1670
+#: resources/xnec2c.glade:7626 src/geom_edit.c:1660
 msgid "Normal - Azim."
 msgstr "অভিলম্ব - দিগংশ"
 
-#: resources/xnec2c.glade:7656 src/geom_edit.c:1666
+#: resources/xnec2c.glade:7658 src/geom_edit.c:1656
 msgid "Center - Z"
 msgstr "কেন্দ্র - Z"
 
-#: resources/xnec2c.glade:7688 src/geom_edit.c:1672
+#: resources/xnec2c.glade:7690 src/geom_edit.c:1662
 msgid "Patch Area"
 msgstr "প্যাচ ক্ষেত্রফল"
 
-#: resources/xnec2c.glade:7724
+#: resources/xnec2c.glade:7726
 msgid "SP/SM Cards"
 msgstr "SP/SM কার্ড"
 
-#: resources/xnec2c.glade:7760
+#: resources/xnec2c.glade:7762
 msgid "Corner 3 - X"
 msgstr "কোণ 3 - X"
 
-#: resources/xnec2c.glade:7792
+#: resources/xnec2c.glade:7794
 msgid "Corner 3 - Y"
 msgstr "কোণ 3 - Y"
 
-#: resources/xnec2c.glade:7824
+#: resources/xnec2c.glade:7826
 msgid "Corner 3 - Z"
 msgstr "কোণ 3 - Z"
 
-#: resources/xnec2c.glade:7872
+#: resources/xnec2c.glade:7874
 msgid "Corner 4 - X"
 msgstr "কোণ 4 - X"
 
-#: resources/xnec2c.glade:7904
+#: resources/xnec2c.glade:7906
 msgid "Corner 4 - Y"
 msgstr "কোণ 4 - Y"
 
-#: resources/xnec2c.glade:7936
+#: resources/xnec2c.glade:7938
 msgid "Corner 4 - Z"
 msgstr "কোণ 4 - Z"
 
-#: resources/xnec2c.glade:7979
+#: resources/xnec2c.glade:7981
 msgid "SC Card"
 msgstr "SC কার্ড"
 
-#: resources/xnec2c.glade:8195
+#: resources/xnec2c.glade:8197
 msgid "Quit xnec2c?"
 msgstr "xnec2c থেকে প্রস্থান করবেন?"
 
-#: resources/xnec2c.glade:8274
+#: resources/xnec2c.glade:8276
 msgid "Radiation Pattern (RP Card)"
 msgstr "বিকিরণ প্যাটার্ন (RP Card)"
 
-#: resources/xnec2c.glade:8301
+#: resources/xnec2c.glade:8303
 msgid "Normal (Space) Wave"
 msgstr "সাধারণ (স্পেস) তরঙ্গ"
 
-#: resources/xnec2c.glade:8317
+#: resources/xnec2c.glade:8319
 msgid "Space + Ground Wave"
 msgstr "স্পেস + গ্রাউন্ড তরঙ্গ"
 
-#: resources/xnec2c.glade:8333
+#: resources/xnec2c.glade:8335
 msgid "Linear Cliff"
 msgstr "রৈখিক ক্লিফ"
 
-#: resources/xnec2c.glade:8349
+#: resources/xnec2c.glade:8351
 msgid "Radial wire screen"
 msgstr "রেডিয়াল তার স্ক্রিন"
 
-#: resources/xnec2c.glade:8365
+#: resources/xnec2c.glade:8367
 msgid "Circular Cliff + Radials"
 msgstr "বৃত্তাকার ক্লিফ + রেডিয়াল"
 
-#: resources/xnec2c.glade:8381
+#: resources/xnec2c.glade:8383
 msgid "Circular Cliff"
 msgstr "বৃত্তাকার ক্লিফ"
 
-#: resources/xnec2c.glade:8397
+#: resources/xnec2c.glade:8399
 msgid "Linear Cliff + Radials"
 msgstr "রৈখিক ক্লিফ + রেডিয়াল"
 
-#: resources/xnec2c.glade:8415
+#: resources/xnec2c.glade:8417
 msgid "<b>See GN/GD Card Documentation</b>"
 msgstr "<b>GN/GD Card ডকুমেন্টেশন দেখুন</b>"
 
-#: resources/xnec2c.glade:8433
+#: resources/xnec2c.glade:8435
 msgid "Wave Type and Ground (I1)"
 msgstr "তরঙ্গের ধরন এবং গ্রাউন্ড (I1)"
 
-#: resources/xnec2c.glade:8461
+#: resources/xnec2c.glade:8463
 msgid "Major & Minor Axis & Total Gain"
 msgstr "প্রধান ও গৌণ অক্ষ ও মোট গেইন"
 
-#: resources/xnec2c.glade:8477
+#: resources/xnec2c.glade:8479
 msgid "Vertical, Horizontal & Total Gain"
 msgstr "উল্লম্ব, অনুভূমিক ও মোট গেইন"
 
-#: resources/xnec2c.glade:8493
+#: resources/xnec2c.glade:8495
 msgid "Major Axis Gain Normalized"
 msgstr "প্রধান অক্ষ গেইন নরমালাইজড"
 
-#: resources/xnec2c.glade:8509
+#: resources/xnec2c.glade:8511
 msgid "Vertical Axis Gain Normalized"
 msgstr "উল্লম্ব অক্ষ গেইন নরমালাইজড"
 
-#: resources/xnec2c.glade:8525
+#: resources/xnec2c.glade:8527
 msgid "Total Gain Normalized"
 msgstr "মোট গেইন নরমালাইজড"
 
-#: resources/xnec2c.glade:8541
+#: resources/xnec2c.glade:8543
 msgid "Print/Normalize Directive Gain"
 msgstr "প্রিন্ট/নির্দেশমূলক গেইন স্বাভাবিকীকরণ"
 
-#: resources/xnec2c.glade:8557
+#: resources/xnec2c.glade:8559
 msgid "No Normalized Gain"
 msgstr "নরমালাইজড গেইন নেই"
 
-#: resources/xnec2c.glade:8573
+#: resources/xnec2c.glade:8575
 msgid "Minor Axis Gain Normalized"
 msgstr "গৌণ অক্ষ গেইন নরমালাইজড"
 
-#: resources/xnec2c.glade:8589
+#: resources/xnec2c.glade:8591
 msgid "Horizontal Axis Gain Normalized"
 msgstr "অনুভূমিক অক্ষ গেইন নরমালাইজড"
 
-#: resources/xnec2c.glade:8605
+#: resources/xnec2c.glade:8607
 msgid "Print/Normalize Power Gain"
 msgstr "প্রিন্ট/পাওয়ার গেইন স্বাভাবিকীকরণ"
 
-#: resources/xnec2c.glade:8621
+#: resources/xnec2c.glade:8623
 msgid "No Gain Averaging"
 msgstr "গেইন গড় নেই"
 
-#: resources/xnec2c.glade:8637
+#: resources/xnec2c.glade:8639
 msgid "Points in Average Not Printed"
 msgstr "গড়ের পয়েন্ট প্রিন্ট হয়নি"
 
-#: resources/xnec2c.glade:8653
+#: resources/xnec2c.glade:8655
 msgid "Average Gain Computed"
 msgstr "গড় গেইন গণনা করা হয়েছে"
 
-#: resources/xnec2c.glade:8671
+#: resources/xnec2c.glade:8673
 msgid "<b>See RP Card Documentation</b>"
 msgstr "<b>RP কার্ড ডকুমেন্টেশন দেখুন</b>"
 
-#: resources/xnec2c.glade:8689
+#: resources/xnec2c.glade:8691
 msgid "Data Output Control (XNDA)"
 msgstr "ডেটা আউটপুট নিয়ন্ত্রণ (XNDA)"
 
-#: resources/xnec2c.glade:8719
+#: resources/xnec2c.glade:8721
 msgid "Points in Theta"
 msgstr "থিটায় পয়েন্ট"
 
-#: resources/xnec2c.glade:8733 src/cmnd_edit.c:2120
+#: resources/xnec2c.glade:8735 src/cmnd_edit.c:2162
 msgid "Initial Theta (deg)"
 msgstr "প্রারম্ভিক থিটা (deg)"
 
-#: resources/xnec2c.glade:8746 src/cmnd_edit.c:2121 src/cmnd_edit.c:3127
+#: resources/xnec2c.glade:8748 src/cmnd_edit.c:2163 src/cmnd_edit.c:3157
 msgid "Increment in Theta"
 msgstr "থিটা-তে বৃদ্ধি"
 
-#: resources/xnec2c.glade:8815 src/cmnd_edit.c:2119
+#: resources/xnec2c.glade:8817 src/cmnd_edit.c:2161
 msgid "Points in Phi"
 msgstr "ফাই-তে বিন্দু"
 
-#: resources/xnec2c.glade:8828
+#: resources/xnec2c.glade:8830
 msgid "Initial Phi (deg)"
 msgstr "প্রারম্ভিক ফাই (deg)"
 
-#: resources/xnec2c.glade:8841 src/cmnd_edit.c:3126
+#: resources/xnec2c.glade:8843 src/cmnd_edit.c:3156
 msgid "Increment in Phi"
 msgstr "ফাই-তে বৃদ্ধি"
 
-#: resources/xnec2c.glade:8910
+#: resources/xnec2c.glade:8912
 msgid "Field Point Distance"
 msgstr "ফিল্ড পয়েন্ট দূরত্ব"
 
-#: resources/xnec2c.glade:8942
+#: resources/xnec2c.glade:8944
 msgid "Gain Normalization"
 msgstr "গেইন স্বাভাবিকীকরণ"
 
-#: resources/xnec2c.glade:8984
+#: resources/xnec2c.glade:8986
 msgid "Radiation Pattern Parameters"
 msgstr "বিকিরণ প্যাটার্ন প্যারামিটার"
 
-#: resources/xnec2c.glade:9151
+#: resources/xnec2c.glade:9153
 msgid "Reflect Structure (GX card)"
 msgstr "কাঠামো প্রতিফলন (GX কার্ড)"
 
-#: resources/xnec2c.glade:9179
+#: resources/xnec2c.glade:9181
 msgid "Reflect in YZ plane"
 msgstr "YZ সমতলে প্রতিফলন"
 
-#: resources/xnec2c.glade:9194
+#: resources/xnec2c.glade:9196
 msgid "Reflect in XY plane"
 msgstr "XY সমতলে প্রতিফলন"
 
-#: resources/xnec2c.glade:9209
+#: resources/xnec2c.glade:9211
 msgid "Reflect in XZ plane"
 msgstr "XZ সমতলে প্রতিফলন"
 
-#: resources/xnec2c.glade:9265
+#: resources/xnec2c.glade:9267
 msgid "Reflect Options"
 msgstr "প্রতিফলন বিকল্প"
 
-#: resources/xnec2c.glade:9401
+#: resources/xnec2c.glade:9403
 msgid "Xnec2c: Frequency Data Plots"
 msgstr "Xnec2c: ফ্রিকোয়েন্সি ডেটা প্লট"
 
-#: resources/xnec2c.glade:9427 resources/xnec2c.glade:10455
-#: resources/xnec2c.glade:12076
+#: resources/xnec2c.glade:9429 resources/xnec2c.glade:10458
+#: resources/xnec2c.glade:12081
 msgid "_File"
 msgstr "_ফাইল"
 
-#: resources/xnec2c.glade:9489 resources/xnec2c.glade:10517
-#: resources/xnec2c.glade:12138
+#: resources/xnec2c.glade:9492 resources/xnec2c.glade:10521
+#: resources/xnec2c.glade:12143
 msgid "Save as _gnuplot"
 msgstr "_gnuplot হিসাবে সংরক্ষণ করুন"
 
-#: resources/xnec2c.glade:9500 resources/xnec2c.glade:12148
+#: resources/xnec2c.glade:9503 resources/xnec2c.glade:12153
 msgid "Save as _CSV"
 msgstr "_CSV হিসাবে সংরক্ষণ করুন"
 
-#: resources/xnec2c.glade:9512
+#: resources/xnec2c.glade:9515
 msgid "Save as _Touchstone (.SnP)"
 msgstr "_Touchstone (.SnP) হিসাবে সংরক্ষণ করুন"
 
-#: resources/xnec2c.glade:9519
+#: resources/xnec2c.glade:9522
 msgid "Save as S_1P: Reflection Only"
 msgstr "S_1P হিসাবে সংরক্ষণ করুন: শুধুমাত্র প্রতিফলন"
 
-#: resources/xnec2c.glade:9529
+#: resources/xnec2c.glade:9532
 msgid "Save as S2P: _Max Gain (S21)"
 msgstr "S2P হিসাবে সংরক্ষণ করুন: সর্বো_চ্চ গেইন (S21)"
 
-#: resources/xnec2c.glade:9539
+#: resources/xnec2c.glade:9542
 msgid "Save as S2P: _Viewer Gain (S21)"
 msgstr "S2P হিসাবে সংরক্ষণ করুন: _ভিউয়ার গেইন (S21)"
 
-#: resources/xnec2c.glade:9576 resources/xnec2c.glade:10892
-#: resources/xnec2c.glade:12182
+#: resources/xnec2c.glade:9579 resources/xnec2c.glade:10897
+#: resources/xnec2c.glade:12187
 msgid "_View"
 msgstr "_দেখুন"
 
-#: resources/xnec2c.glade:9585 resources/xnec2c.glade:10920
-#: resources/xnec2c.glade:12190
+#: resources/xnec2c.glade:9588 resources/xnec2c.glade:10925
+#: resources/xnec2c.glade:12195
 msgid "_Polarization"
 msgstr "_পোলারাইজেশন"
 
-#: resources/xnec2c.glade:9599 resources/xnec2c.glade:10934
-#: resources/xnec2c.glade:12204
+#: resources/xnec2c.glade:9602 resources/xnec2c.glade:10939
+#: resources/xnec2c.glade:12209
 msgid "_Total"
 msgstr "_মোট"
 
-#: resources/xnec2c.glade:9610 resources/xnec2c.glade:10945
-#: resources/xnec2c.glade:12215
+#: resources/xnec2c.glade:9613 resources/xnec2c.glade:10950
+#: resources/xnec2c.glade:12220
 msgid "_Horizontal"
 msgstr "_অনুভূমিক"
 
-#: resources/xnec2c.glade:9621 resources/xnec2c.glade:10956
-#: resources/xnec2c.glade:12226
+#: resources/xnec2c.glade:9624 resources/xnec2c.glade:10961
+#: resources/xnec2c.glade:12231
 msgid "_Vertical"
 msgstr "_উল্লম্ব"
 
-#: resources/xnec2c.glade:9632 resources/xnec2c.glade:10967
-#: resources/xnec2c.glade:12237
+#: resources/xnec2c.glade:9635 resources/xnec2c.glade:10972
+#: resources/xnec2c.glade:12242
 msgid "_Right Hand"
 msgstr "_ডান হাত"
 
-#: resources/xnec2c.glade:9643 resources/xnec2c.glade:10978
-#: resources/xnec2c.glade:12248
+#: resources/xnec2c.glade:9646 resources/xnec2c.glade:10983
+#: resources/xnec2c.glade:12253
 msgid "_Left Hand"
 msgstr "_বাম হাত"
 
-#: resources/xnec2c.glade:9658
+#: resources/xnec2c.glade:9661
 msgid "Max Gain _Second Trace"
 msgstr "সর্বোচ্চ গেইন _দ্বিতীয় ট্রেস"
 
-#: resources/xnec2c.glade:9667
+#: resources/xnec2c.glade:9670
 msgid ""
 "Plot the front-to-back ratio beside Max Gain: peak gain over the gain in the "
 "opposite direction."
@@ -2154,11 +2153,11 @@ msgstr ""
 "সর্বোচ্চ গেইনের পাশাপাশি সম্মুখ-পশ্চাৎ অনুপাত প্লট করুন: সর্বোচ্চ গেইন ও বিপরীত দিকের "
 "গেইনের অনুপাত।"
 
-#: resources/xnec2c.glade:9668
+#: resources/xnec2c.glade:9671
 msgid "F/_B Ratio"
 msgstr "F/_B অনুপাত"
 
-#: resources/xnec2c.glade:9678
+#: resources/xnec2c.glade:9681
 msgid ""
 "Plot the front-to-rear ratio beside Max Gain: peak gain over the strongest "
 "gain at the same elevation more than 90° away in azimuth."
@@ -2166,83 +2165,83 @@ msgstr ""
 "সর্বোচ্চ গেইনের পাশাপাশি সম্মুখ-পশ্চাদ্ভাগ অনুপাত প্লট করুন: সর্বোচ্চ গেইন ও একই "
 "এলিভেশনে অ্যাজিমুথে 90° থেকে বেশি দূরের সবচেয়ে শক্তিশালী গেইনের অনুপাত।"
 
-#: resources/xnec2c.glade:9679
+#: resources/xnec2c.glade:9682
 msgid "F/_R Ratio"
 msgstr "F/_R অনুপাত"
 
-#: resources/xnec2c.glade:9690
+#: resources/xnec2c.glade:9693
 msgid "_Net Gain"
 msgstr "_নেট গেইন"
 
-#: resources/xnec2c.glade:9705
+#: resources/xnec2c.glade:9708
 msgid "Show _Min/Max Values"
 msgstr "_ন্যূনতম/সর্বোচ্চ মান দেখান"
 
-#: resources/xnec2c.glade:9714
+#: resources/xnec2c.glade:9717
 msgid "Show _S11 (dB) Values"
 msgstr "_S11 (dB) মান দেখান"
 
-#: resources/xnec2c.glade:9723
+#: resources/xnec2c.glade:9726
 msgid "Clamp _VSWR Graph to 10"
 msgstr "_VSWR গ্রাফ 10-এ সীমাবদ্ধ করুন"
 
-#: resources/xnec2c.glade:9732
+#: resources/xnec2c.glade:9735
 msgid "Show Ta instead of TA"
 msgstr "TA-এর পরিবর্তে Ta দেখান"
 
-#: resources/xnec2c.glade:9741
+#: resources/xnec2c.glade:9744
 msgid "Round _X Axis Frequency Values"
 msgstr "_X অক্ষ ফ্রিকোয়েন্সি মান বৃত্তাকার করুন"
 
-#: resources/xnec2c.glade:9750
+#: resources/xnec2c.glade:9753
 msgid "S_wap Left/Right Click Frequency Selection"
 msgstr "_বাম/ডান ক্লিক ফ্রিকোয়েন্সি নির্বাচন পরিবর্তন করুন"
 
-#: resources/xnec2c.glade:9774 resources/xnec2c.glade:9976
+#: resources/xnec2c.glade:9777 resources/xnec2c.glade:9979
 #: src/measurements.c:490
 msgid "Max Gain"
 msgstr "সর্বোচ্চ গেইন"
 
-#: resources/xnec2c.glade:9789
+#: resources/xnec2c.glade:9792
 msgid "Direction"
 msgstr "দিক"
 
-#: resources/xnec2c.glade:9804
+#: resources/xnec2c.glade:9807
 msgid "Viewer"
 msgstr "ভিউয়ার"
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:9819 resources/xnec2c.glade:10081
+#: resources/xnec2c.glade:9822 resources/xnec2c.glade:10084
 #: src/freqplots/freqplots_core.c:65 src/freqplots/graphs/vswr_graph.c:55
 msgid "VSWR"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:9834
+#: resources/xnec2c.glade:9837
 msgid "Zr/Zi"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:9849
+#: resources/xnec2c.glade:9852
 msgid "Zm/Zph"
 msgstr ""
 
 # xnec2c-exempt: name
-#: resources/xnec2c.glade:9864
+#: resources/xnec2c.glade:9867
 msgid "Smith"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:9879
+#: resources/xnec2c.glade:9882
 msgid "G/Ta"
 msgstr ""
 
 # xnec2c-exempt: name
-#: resources/xnec2c.glade:9893
+#: resources/xnec2c.glade:9896
 msgid "AGT"
 msgstr ""
 
-#: resources/xnec2c.glade:9897
+#: resources/xnec2c.glade:9900
 msgid ""
 "Plots the average power gain over the directions the radiation pattern "
 "samples, at each frequency.\n"
@@ -2269,11 +2268,11 @@ msgstr ""
 "দেখায়।\n"
 "পরীক্ষাটি চালানো ও পড়ার পদ্ধতির জন্য ম্যানুয়ালের \"মডেলের ভ্যালিডেশন\" অংশ দেখুন।"
 
-#: resources/xnec2c.glade:9912
+#: resources/xnec2c.glade:9915
 msgid "Cond"
 msgstr "কন্ড"
 
-#: resources/xnec2c.glade:9916
+#: resources/xnec2c.glade:9919
 msgid ""
 "Plots the precision lost solving the antenna at each frequency, in decimal "
 "digits.\n"
@@ -2299,186 +2298,186 @@ msgstr ""
 "AGT ট্রেসের পাশে পড়ার জন্য ম্যানুয়ালের \"মডেলের ভ্যালিডেশন\" অংশ দেখুন।"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:9960 resources/xnec2c.glade:9995
-#: resources/xnec2c.glade:10030 resources/xnec2c.glade:10065
-#: resources/xnec2c.glade:10287 resources/xnec2c.glade:10322
-#: resources/xnec2c.glade:10357 resources/xnec2c.glade:13311
+#: resources/xnec2c.glade:9963 resources/xnec2c.glade:9998
+#: resources/xnec2c.glade:10033 resources/xnec2c.glade:10068
+#: resources/xnec2c.glade:10290 resources/xnec2c.glade:10325
+#: resources/xnec2c.glade:10360 resources/xnec2c.glade:13316
 msgid " - - -"
 msgstr ""
 
-#: resources/xnec2c.glade:10011 src/freqplots/graphs/impedance_graph.c:76
+#: resources/xnec2c.glade:10014 src/freqplots/graphs/impedance_graph.c:76
 msgid "Z-imag"
 msgstr "Z-কাল্পনিক"
 
-#: resources/xnec2c.glade:10046 src/freqplots/graphs/impedance_graph.c:74
+#: resources/xnec2c.glade:10049 src/freqplots/graphs/impedance_graph.c:74
 msgid "Z-real"
 msgstr "Z-বাস্তব"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:10101
+#: resources/xnec2c.glade:10104
 msgid " - - - - "
 msgstr ""
 
-#: resources/xnec2c.glade:10117
+#: resources/xnec2c.glade:10120
 msgid "Freq MHz"
 msgstr "ফ্রিকোয়েন্সি MHz"
 
-#: resources/xnec2c.glade:10156 resources/xnec2c.glade:10169
+#: resources/xnec2c.glade:10159 resources/xnec2c.glade:10172
 msgid "Port"
 msgstr "পোর্ট"
 
-#: resources/xnec2c.glade:10181
+#: resources/xnec2c.glade:10184
 msgid "Tx Line Z<sub>0</sub>"
 msgstr "Tx লাইন Z<sub>0</sub>"
 
-#: resources/xnec2c.glade:10196 resources/xnec2c.glade:11867
-#: resources/xnec2c.glade:13083
+#: resources/xnec2c.glade:10199 resources/xnec2c.glade:11872
+#: resources/xnec2c.glade:13088
 msgid "Freq Loop"
 msgstr "ফ্রিকোয়েন্সি লুপ"
 
-#: resources/xnec2c.glade:10268 resources/xnec2c.glade:13189
+#: resources/xnec2c.glade:10271 resources/xnec2c.glade:13194
 msgid "T<sub>A</sub>(Elev.°)"
 msgstr "T<sub>A</sub>(উন্নতি°)"
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:10303
+#: resources/xnec2c.glade:10306
 msgid "T<sub>a</sub>"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:10338
+#: resources/xnec2c.glade:10341
 msgid "G/T<sub>a</sub>"
 msgstr ""
 
-#: resources/xnec2c.glade:10410
+#: resources/xnec2c.glade:10413
 msgid "Frequency Data Plots"
 msgstr "ফ্রিকোয়েন্সি ডেটা প্লট"
 
-#: resources/xnec2c.glade:10528
+#: resources/xnec2c.glade:10532
 msgid "Save _Currents/Charges as CSV"
 msgstr "_কারেন্ট/চার্জ CSV হিসাবে সংরক্ষণ করুন"
 
-#: resources/xnec2c.glade:10547
+#: resources/xnec2c.glade:10551
 msgid "Optimization Settings"
 msgstr "অপ্টিমাইজেশন সেটিংস"
 
-#: resources/xnec2c.glade:10562
+#: resources/xnec2c.glade:10566
 msgid "Reload and write data on .NEC file changes"
 msgstr ".NEC ফাইল পরিবর্তনে ডেটা পুনরায় লোড এবং লিখুন"
 
-#: resources/xnec2c.glade:10569
+#: resources/xnec2c.glade:10573
 msgid "_Write files selected below, now."
 msgstr "নীচে নির্বাচিত ফাইলগুলি এখন _লিখুন।"
 
-#: resources/xnec2c.glade:10584
+#: resources/xnec2c.glade:10588
 msgid "After calculation, write <file>.csv"
 msgstr "গণনার পরে, <file>.csv লিখুন"
 
-#: resources/xnec2c.glade:10593
+#: resources/xnec2c.glade:10597
 msgid "After calculation, write <file>.s_1p"
 msgstr "গণনার পরে, <file>.s_1p লিখুন"
 
-#: resources/xnec2c.glade:10602
+#: resources/xnec2c.glade:10606
 msgid "After calculation, write <file>-_maxgain.s2p"
 msgstr "গণনার পরে, <file>-_maxgain.s2p লিখুন"
 
-#: resources/xnec2c.glade:10611
+#: resources/xnec2c.glade:10615
 msgid "After calculation, write <file>-_viewergain.s2p"
 msgstr "গণনার পরে, <file>-_viewergain.s2p লিখুন"
 
-#: resources/xnec2c.glade:10620
+#: resources/xnec2c.glade:10624
 msgid "After calculation, write <file>-_radpattern.csv"
 msgstr "গণনার পরে, <file>-_radpattern.csv লিখুন"
 
-#: resources/xnec2c.glade:10629
+#: resources/xnec2c.glade:10633
 msgid "After calculation, write <file>-_currents.csv"
 msgstr "গণনার পরে, <file>-_currents.csv লিখুন"
 
-#: resources/xnec2c.glade:10638
+#: resources/xnec2c.glade:10642
 msgid "After calculation, write <file>-_structure.gplot"
 msgstr "গণনার পরে, <file>-_structure.gplot লিখুন"
 
-#: resources/xnec2c.glade:10647
+#: resources/xnec2c.glade:10651
 msgid "After calculation, write <file>-_patch-currents.csv"
 msgstr "গণনার পরে, <file>-_patch-currents.csv লিখুন"
 
-#: resources/xnec2c.glade:10662
+#: resources/xnec2c.glade:10666
 msgid "_Math Libraries"
 msgstr "_গণিত লাইব্রেরি"
 
-#: resources/xnec2c.glade:10671
+#: resources/xnec2c.glade:10675
 msgid "_Interactive"
 msgstr "_ইন্টারেক্টিভ"
 
-#: resources/xnec2c.glade:10691
+#: resources/xnec2c.glade:10695
 msgid "_Batch"
 msgstr "_ব্যাচ"
 
-#: resources/xnec2c.glade:10717
+#: resources/xnec2c.glade:10721
 msgid "Mathlib _Help"
 msgstr "Mathlib _সাহায্য"
 
-#: resources/xnec2c.glade:10730
+#: resources/xnec2c.glade:10734
 msgid "Mathlib _Benchmarks"
 msgstr "Mathlib _বেঞ্চমার্ক"
 
-#: resources/xnec2c.glade:10741
+#: resources/xnec2c.glade:10746
 msgid "_Selected Mathlibs"
 msgstr "_নির্বাচিত Mathlibs"
 
-#: resources/xnec2c.glade:10755
+#: resources/xnec2c.glade:10760
 msgid "Select All/None"
 msgstr "সব/কিছুই নয় নির্বাচন করুন"
 
-#: resources/xnec2c.glade:10780
+#: resources/xnec2c.glade:10785
 msgid "_Parallel (-j N):\t\tO(N/J)"
 msgstr "_সমান্তরাল (-j N):\t\tO(N/J)"
 
-#: resources/xnec2c.glade:10789
+#: resources/xnec2c.glade:10794
 msgid "_Single Job (-j 1):\tO(N)"
 msgstr "_একক কাজ (-j 1):\tO(N)"
 
-#: resources/xnec2c.glade:10798
+#: resources/xnec2c.glade:10803
 msgid "_Iterate -j N/=2:\tO(N*log2(J))"
 msgstr "_পুনরাবৃত্তি -j N/=2:\tO(N*log2(J))"
 
-#: resources/xnec2c.glade:10807
+#: resources/xnec2c.glade:10812
 msgid "_Iterate -j N-=1:\tO(N*J)"
 msgstr "_পুনরাবৃত্তি -j N-=1:\tO(N*J)"
 
-#: resources/xnec2c.glade:10816
+#: resources/xnec2c.glade:10821
 msgid "_Threads (-j 1, --threads N/=2):\tO(N*log2(T))"
 msgstr "_থ্রেড (-j 1, --threads N/=2):\\\tO(N*log2(T))"
 
-#: resources/xnec2c.glade:10831
+#: resources/xnec2c.glade:10836
 msgid "Benchmark _Help"
 msgstr "বেঞ্চমার্ক _সাহায্য"
 
-#: resources/xnec2c.glade:10850
+#: resources/xnec2c.glade:10855
 msgid "Begin Frequency Loop at Startup"
 msgstr "স্টার্টআপে ফ্রিকোয়েন্সি লুপ শুরু করুন"
 
-#: resources/xnec2c.glade:10861
+#: resources/xnec2c.glade:10866
 msgid "Confirm Quit"
 msgstr "প্রস্থান নিশ্চিত করুন"
 
-#: resources/xnec2c.glade:10900
+#: resources/xnec2c.glade:10905
 msgid "_Radiation Pattern"
 msgstr "_বিকিরণ প্যাটার্ন"
 
-#: resources/xnec2c.glade:10910
+#: resources/xnec2c.glade:10915
 msgid "_Frequency Plots"
 msgstr "_ফ্রিকোয়েন্সি প্লট"
 
-#: resources/xnec2c.glade:10993
+#: resources/xnec2c.glade:10998
 msgid "_Visualization"
 msgstr "_ভিজ্যুয়ালাইজেশন"
 
-#: resources/xnec2c.glade:11009
+#: resources/xnec2c.glade:11014
 msgid "Color Scale"
 msgstr "রং স্কেল"
 
-#: resources/xnec2c.glade:11016
+#: resources/xnec2c.glade:11021
 msgid ""
 "Power transfer n^γ relative to this frequency step's peak.\n"
 "γ = 0.5 expands weak regions, γ = 1 is linear amplitude, γ = 2 shows the "
@@ -2494,11 +2493,11 @@ msgstr ""
 "শক্তির সমানুপাতিক।\n"
 "অ্যানিমেট ডায়ালগে γ সমন্বয় করুন।"
 
-#: resources/xnec2c.glade:11017
+#: resources/xnec2c.glade:11022
 msgid "_Power"
 msgstr "_পাওয়ার"
 
-#: resources/xnec2c.glade:11028
+#: resources/xnec2c.glade:11033
 msgid ""
 "Logarithmic scale over a user-set range R below the peak.\n"
 "Reveals weak detail that linear display hides; adjust R in the animate "
@@ -2508,11 +2507,11 @@ msgstr ""
 "লিনিয়ার ডিসপ্লে যে দুর্বল বিবরণ লুকায় তা প্রকাশ করে; অ্যানিমেট ডায়ালগে R সমন্বয় করুন।"
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:11029
+#: resources/xnec2c.glade:11034
 msgid "_dB"
 msgstr ""
 
-#: resources/xnec2c.glade:11040
+#: resources/xnec2c.glade:11045
 msgid ""
 "Inverse hyperbolic sine transfer: linear below the softening knee k, "
 "logarithmic above.\n"
@@ -2523,11 +2522,11 @@ msgstr ""
 "অ্যানিমেট ডায়ালগে k সমন্বয় করুন।"
 
 # xnec2c-exempt: name
-#: resources/xnec2c.glade:11041
+#: resources/xnec2c.glade:11046
 msgid "_Asinh"
 msgstr ""
 
-#: resources/xnec2c.glade:11052
+#: resources/xnec2c.glade:11057
 msgid ""
 "μ-law companding transfer: lifts weak detail with bounded compression.\n"
 "Adjust the compression in the animate dialog."
@@ -2536,11 +2535,11 @@ msgstr ""
 "অ্যানিমেট ডায়ালগে কম্প্রেশন সমন্বয় করুন।"
 
 # xnec2c-exempt: name
-#: resources/xnec2c.glade:11053
+#: resources/xnec2c.glade:11058
 msgid "μ-_law"
 msgstr ""
 
-#: resources/xnec2c.glade:11064
+#: resources/xnec2c.glade:11069
 msgid ""
 "Reinhard rational soft-compressor with knee k.\n"
 "Adjust k in the animate dialog."
@@ -2549,11 +2548,11 @@ msgstr ""
 "অ্যানিমেট ডায়ালগে k সমন্বয় করুন।"
 
 # xnec2c-exempt: name
-#: resources/xnec2c.glade:11065
+#: resources/xnec2c.glade:11070
 msgid "_Reinhard"
 msgstr ""
 
-#: resources/xnec2c.glade:11076
+#: resources/xnec2c.glade:11081
 msgid ""
 "Hyperbolic tangent transfer with contrast steepness a.\n"
 "Adjust a in the animate dialog."
@@ -2562,57 +2561,57 @@ msgstr ""
 "অ্যানিমেট ডায়ালগে a সমন্বয় করুন।"
 
 # xnec2c-exempt: name
-#: resources/xnec2c.glade:11077
+#: resources/xnec2c.glade:11082
 msgid "_Sigmoid"
 msgstr ""
 
-#: resources/xnec2c.glade:11088
+#: resources/xnec2c.glade:11093
 msgid ""
 "Full brightness for every magnitude; the color projection alone sets the "
 "rendering."
 msgstr "প্রতিটি মাত্রার জন্য সম্পূর্ণ উজ্জ্বলতা; কেবল রং প্রক্ষেপণ রেন্ডারিং নির্ধারণ করে।"
 
-#: resources/xnec2c.glade:11089
+#: resources/xnec2c.glade:11094
 msgid "_None"
 msgstr "_কোনোটি নয়"
 
-#: resources/xnec2c.glade:11107
+#: resources/xnec2c.glade:11112
 msgid "Patch Flow — Animated"
 msgstr "প্যাচ প্রবাহ — অ্যানিমেটেড"
 
-#: resources/xnec2c.glade:11154
+#: resources/xnec2c.glade:11159
 msgid "Patch Flow — Static"
 msgstr "প্যাচ প্রবাহ — স্ট্যাটিক"
 
-#: resources/xnec2c.glade:11187
+#: resources/xnec2c.glade:11192
 msgid "A_nimate"
 msgstr "অ্যা_নিমেট"
 
-#: resources/xnec2c.glade:11196 resources/xnec2c.glade:12512
+#: resources/xnec2c.glade:11201 resources/xnec2c.glade:12517
 msgid "Common _Projection"
 msgstr "সাধারণ _প্রক্ষেপণ"
 
-#: resources/xnec2c.glade:11206 resources/xnec2c.glade:12522
+#: resources/xnec2c.glade:11211 resources/xnec2c.glade:12527
 msgid "Common _Pan"
 msgstr "সাধারণ _প্যান"
 
-#: resources/xnec2c.glade:11223
+#: resources/xnec2c.glade:11228
 msgid "_Symbol Overrides"
 msgstr "_সিম্বল ওভাররাইড"
 
-#: resources/xnec2c.glade:11232
+#: resources/xnec2c.glade:11237
 msgid "Rendering _Settings..."
 msgstr "রেন্ডারিং _সেটিংস..."
 
-#: resources/xnec2c.glade:11243
+#: resources/xnec2c.glade:11248
 msgid "_Help"
 msgstr "_সাহায্য"
 
-#: resources/xnec2c.glade:11252
+#: resources/xnec2c.glade:11257
 msgid "_About"
 msgstr "_সম্পর্কে"
 
-#: resources/xnec2c.glade:11378
+#: resources/xnec2c.glade:11383
 msgid ""
 "Errors and warnings found in the NEC2 deck at its last load.\n"
 "Click to list them in the NEC2 editor."
@@ -2620,367 +2619,367 @@ msgstr ""
 "সর্বশেষ লোডে NEC2 ডেকে পাওয়া ত্রুটি ও সতর্কতা।\n"
 "NEC2 এডিটরে এগুলোর তালিকা দেখতে ক্লিক করুন।"
 
-#: resources/xnec2c.glade:11542
+#: resources/xnec2c.glade:11547
 msgid " Zoom"
 msgstr " জুম"
 
-#: resources/xnec2c.glade:11709 resources/xnec2c.glade:11770
-#: resources/xnec2c.glade:11818
+#: resources/xnec2c.glade:11714 resources/xnec2c.glade:11775
+#: resources/xnec2c.glade:11823
 msgid ""
 "Gain in the direction of the structure viewer, for the current view angles."
 msgstr "বর্তমান ভিউ কোণের জন্য স্ট্রাকচার ভিউয়ারের দিকে গেইন।"
 
-#: resources/xnec2c.glade:11710 resources/xnec2c.glade:13019
-#: src/freqplots/freqplots_core.c:62 src/rdpattern_ui.c:534
+#: resources/xnec2c.glade:11715 resources/xnec2c.glade:13024
+#: src/freqplots/freqplots_core.c:62 src/rdpattern_ui.c:494
 msgid "Gain"
 msgstr "গেইন"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:11725 resources/xnec2c.glade:11741
-#: resources/xnec2c.glade:13032 resources/xnec2c.glade:13293
+#: resources/xnec2c.glade:11730 resources/xnec2c.glade:11746
+#: resources/xnec2c.glade:13037 resources/xnec2c.glade:13298
 msgid "0.0"
 msgstr ""
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:11776
+#: resources/xnec2c.glade:11781
 msgid "- - - "
 msgstr ""
 
-#: resources/xnec2c.glade:11833 resources/xnec2c.glade:13068
+#: resources/xnec2c.glade:11838 resources/xnec2c.glade:13073
 msgid "Step"
 msgstr "ধাপ"
 
-#: resources/xnec2c.glade:11957 resources/xnec2c.glade:13116
+#: resources/xnec2c.glade:11962 resources/xnec2c.glade:13121
 msgid "Apply Freq"
 msgstr "ফ্রিক প্রয়োগ করুন"
 
-#: resources/xnec2c.glade:11977
+#: resources/xnec2c.glade:11982
 msgid "Frequency Mhz"
 msgstr "ফ্রিকোয়েন্সি MHz"
 
-#: resources/xnec2c.glade:12030
+#: resources/xnec2c.glade:12035
 msgid "Structure Geometry"
 msgstr "কাঠামো জ্যামিতি"
 
-#: resources/xnec2c.glade:12049
+#: resources/xnec2c.glade:12054
 msgid "Xnec2c: Radiation Patterns"
 msgstr "Xnec2c: বিকিরণ প্যাটার্ন"
 
-#: resources/xnec2c.glade:12263
+#: resources/xnec2c.glade:12268
 msgid "_Gain Scaling"
 msgstr "_গেইন স্কেলিং"
 
-#: resources/xnec2c.glade:12278
+#: resources/xnec2c.glade:12283
 msgid "Linear _Power"
 msgstr "লিনিয়ার _পাওয়ার"
 
-#: resources/xnec2c.glade:12289
+#: resources/xnec2c.glade:12294
 msgid "Linear _Voltage"
 msgstr "লিনিয়ার _ভোল্টেজ"
 
-#: resources/xnec2c.glade:12300
+#: resources/xnec2c.glade:12305
 msgid "_ARRL Style"
 msgstr "_ARRL স্টাইল"
 
-#: resources/xnec2c.glade:12311
+#: resources/xnec2c.glade:12316
 msgid "_Logarithmic"
 msgstr "_লগারিদমিক"
 
-#: resources/xnec2c.glade:12322
+#: resources/xnec2c.glade:12327
 msgid "_Noise Temperature"
 msgstr "_নয়েজ তাপমাত্রা"
 
-#: resources/xnec2c.glade:12333
+#: resources/xnec2c.glade:12338
 msgid "Noise Temp (_log scale)"
 msgstr "নয়েজ তাপমাত্রা (_লগ স্কেল)"
 
-#: resources/xnec2c.glade:12348
+#: resources/xnec2c.glade:12353
 msgid "Noise _Models"
 msgstr "নয়েজ _মডেল"
 
-#: resources/xnec2c.glade:12367
+#: resources/xnec2c.glade:12372
 msgid "_Gradient Key"
 msgstr "_গ্রেডিয়েন্ট কী"
 
-#: resources/xnec2c.glade:12377
+#: resources/xnec2c.glade:12382
 msgid "Draw St_yle"
 msgstr "ড্র _স্টাইল"
 
-#: resources/xnec2c.glade:12386
+#: resources/xnec2c.glade:12391
 msgid "S_urface"
 msgstr "পৃষ্ঠ_তল"
 
-#: resources/xnec2c.glade:12405
+#: resources/xnec2c.glade:12410
 msgid "_Both"
 msgstr "_উভয়"
 
-#: resources/xnec2c.glade:12420
+#: resources/xnec2c.glade:12425
 msgid "_Near Field"
 msgstr "_নিকট ক্ষেত্র"
 
-#: resources/xnec2c.glade:12435
+#: resources/xnec2c.glade:12440
 msgid "Near _E Field"
 msgstr "নিকট _E ক্ষেত্র"
 
-#: resources/xnec2c.glade:12445
+#: resources/xnec2c.glade:12450
 msgid "Near _H Field"
 msgstr "নিকট _H ক্ষেত্র"
 
-#: resources/xnec2c.glade:12455
+#: resources/xnec2c.glade:12460
 msgid "_Poynting Vector"
 msgstr "_পয়েন্টিং ভেক্টর"
 
-#: resources/xnec2c.glade:12464
+#: resources/xnec2c.glade:12469
 msgid "_Animate Dialog"
 msgstr "_অ্যানিমেট ডায়ালগ"
 
-#: resources/xnec2c.glade:12473
+#: resources/xnec2c.glade:12478
 msgid "_Total Field"
 msgstr "_মোট ক্ষেত্র"
 
-#: resources/xnec2c.glade:12482
+#: resources/xnec2c.glade:12487
 msgid "_Peak Value"
 msgstr "_শীর্ষ মান"
 
-#: resources/xnec2c.glade:12493
+#: resources/xnec2c.glade:12498
 msgid "_Instantaneous (φ=0)"
 msgstr "_তাৎক্ষণিক (φ=0)"
 
-#: resources/xnec2c.glade:12533
+#: resources/xnec2c.glade:12538
 msgid "_Overlay Structure"
 msgstr "_ওভারলে স্ট্রাকচার"
 
-#: resources/xnec2c.glade:12557
+#: resources/xnec2c.glade:12562
 msgid "Gain Pattern"
 msgstr "গেইন প্যাটার্ন"
 
-#: resources/xnec2c.glade:12572
+#: resources/xnec2c.glade:12577
 msgid "E/H Fields"
 msgstr "E/H ক্ষেত্র"
 
-#: resources/xnec2c.glade:12755
+#: resources/xnec2c.glade:12760
 msgid "Zoom % "
 msgstr "জুম % "
 
-#: resources/xnec2c.glade:12794
+#: resources/xnec2c.glade:12799
 msgid "Elev.°"
 msgstr "উন্নতি°"
 
-#: resources/xnec2c.glade:13136
+#: resources/xnec2c.glade:13141
 msgid "Frequency MHz"
 msgstr "ফ্রিকোয়েন্সি MHz"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:13153
+#: resources/xnec2c.glade:13158
 msgid "0.010"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:13207 resources/xnec2c.glade:13240
-#: resources/xnec2c.glade:13275
+#: resources/xnec2c.glade:13212 resources/xnec2c.glade:13245
+#: resources/xnec2c.glade:13280
 msgid "— K"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:13222
+#: resources/xnec2c.glade:13227
 msgid "T<sub>earth</sub>"
 msgstr ""
 
 # xnec2c-exempt: notation
-#: resources/xnec2c.glade:13257
+#: resources/xnec2c.glade:13262
 msgid "T<sub>sky</sub>"
 msgstr ""
 
-#: resources/xnec2c.glade:13377 src/rdpattern_ui.c:939
+#: resources/xnec2c.glade:13382 src/rdpattern_ui.c:900
 msgid "Radiation Patterns"
 msgstr "বিকিরণ প্যাটার্ন"
 
-#: resources/xnec2c.glade:13412
+#: resources/xnec2c.glade:13417
 msgid "Scale Structure (GS card)"
 msgstr "স্কেল স্ট্রাকচার (GS card)"
 
-#: resources/xnec2c.glade:13443
+#: resources/xnec2c.glade:13448
 msgid "Structure Scale Factor"
 msgstr "স্ট্রাকচার স্কেল ফ্যাক্টর"
 
-#: resources/xnec2c.glade:13456
+#: resources/xnec2c.glade:13461
 msgid "From Tag No."
 msgstr "Tag নং থেকে"
 
-#: resources/xnec2c.glade:13506
+#: resources/xnec2c.glade:13511
 msgid "To Tag No."
 msgstr "Tag নং পর্যন্ত"
 
-#: resources/xnec2c.glade:13541
+#: resources/xnec2c.glade:13546
 msgid "Scale Structure"
 msgstr "স্কেল স্ট্রাকচার"
 
-#: resources/xnec2c.glade:13718
+#: resources/xnec2c.glade:13723
 msgid "Co-ordinate Transformation (GM card)"
 msgstr "স্থানাঙ্ক রূপান্তর (GM card)"
 
-#: resources/xnec2c.glade:13748
+#: resources/xnec2c.glade:13753
 msgid "Tag Increment"
 msgstr "Tag বৃদ্ধি"
 
-#: resources/xnec2c.glade:13779
+#: resources/xnec2c.glade:13784
 msgid "Rotate about X"
 msgstr "X অক্ষে ঘোরান"
 
-#: resources/xnec2c.glade:13811
+#: resources/xnec2c.glade:13816
 msgid "Move along X"
 msgstr "X বরাবর সরান"
 
-#: resources/xnec2c.glade:13843
+#: resources/xnec2c.glade:13848
 msgid "New Structures"
 msgstr "নতুন স্ট্রাকচার"
 
-#: resources/xnec2c.glade:13874
+#: resources/xnec2c.glade:13879
 msgid "Rotate about Y"
 msgstr "Y অক্ষে ঘোরান"
 
-#: resources/xnec2c.glade:13906
+#: resources/xnec2c.glade:13911
 msgid "Move along Y"
 msgstr "Y বরাবর সরান"
 
-#: resources/xnec2c.glade:13938
+#: resources/xnec2c.glade:13943
 msgid "Start From Tag"
 msgstr "Tag থেকে শুরু"
 
-#: resources/xnec2c.glade:13970
+#: resources/xnec2c.glade:13975
 msgid "Rotate about Z"
 msgstr "Z অক্ষে ঘোরান"
 
-#: resources/xnec2c.glade:14002
+#: resources/xnec2c.glade:14007
 msgid "Move along Z"
 msgstr "Z বরাবর সরান"
 
-#: resources/xnec2c.glade:14038
+#: resources/xnec2c.glade:14043
 msgid "Co-ordinate Transformation Data"
 msgstr "স্থানাঙ্ক রূপান্তর ডেটা"
 
-#: resources/xnec2c.glade:14234
+#: resources/xnec2c.glade:14239
 msgid "Trans. Line Command (TL Card)"
 msgstr "ট্রান্স. লাইন কমান্ড (TL Card)"
 
-#: resources/xnec2c.glade:14264
+#: resources/xnec2c.glade:14269
 msgid "Tag Number, End 1  "
 msgstr "Tag নম্বর, প্রান্ত 1  "
 
-#: resources/xnec2c.glade:14296
+#: resources/xnec2c.glade:14301
 msgid "Tag Number, End 2  "
 msgstr "Tag নম্বর, প্রান্ত 2  "
 
-#: resources/xnec2c.glade:14327
+#: resources/xnec2c.glade:14332
 msgid "Segment Num, End 1"
 msgstr "Segment নম্বর, প্রান্ত 1"
 
-#: resources/xnec2c.glade:14359
+#: resources/xnec2c.glade:14364
 msgid "Segment Num, End 2"
 msgstr "Segment নম্বর, প্রান্ত 2"
 
-#: resources/xnec2c.glade:14423
+#: resources/xnec2c.glade:14428
 msgid "Crossed Transmission Line"
 msgstr "ক্রসড ট্রান্সমিশন লাইন"
 
-#: resources/xnec2c.glade:14441
+#: resources/xnec2c.glade:14446
 msgid "Characteristic Impedance"
 msgstr "বৈশিষ্ট্যগত ইম্পিড্যান্স"
 
-#: resources/xnec2c.glade:14473
+#: resources/xnec2c.glade:14478
 msgid "End 1 Y Real Part (S)"
 msgstr "প্রান্ত 1 Y বাস্তব অংশ (S)"
 
-#: resources/xnec2c.glade:14505
+#: resources/xnec2c.glade:14510
 msgid "End 2 Y Real Part (S)"
 msgstr "প্রান্ত 2 Y বাস্তব অংশ (S)"
 
-#: resources/xnec2c.glade:14537
+#: resources/xnec2c.glade:14542
 msgid "Length of Tx Line (m)"
 msgstr "Tx লাইনের দৈর্ঘ্য (m)"
 
-#: resources/xnec2c.glade:14569
+#: resources/xnec2c.glade:14574
 msgid "End 1 Y Imag Part (S)"
 msgstr "প্রান্ত 1 Y কাল্পনিক অংশ (S)"
 
-#: resources/xnec2c.glade:14601
+#: resources/xnec2c.glade:14606
 msgid "End 2 Y Imag Part (S)"
 msgstr "প্রান্ত 2 Y কাল্পনিক অংশ (S)"
 
-#: resources/xnec2c.glade:14637
+#: resources/xnec2c.glade:14642
 msgid "Transmission Line"
 msgstr "ট্রান্সমিশন লাইন"
 
-#: resources/xnec2c.glade:14864
+#: resources/xnec2c.glade:14869
 msgid "Wire Element (GW & GC cards)"
 msgstr "তার উপাদান (GW & GC cards)"
 
-#: resources/xnec2c.glade:14924
+#: resources/xnec2c.glade:14929
 msgid "Wire X1"
 msgstr "তার X1"
 
-#: resources/xnec2c.glade:14956
+#: resources/xnec2c.glade:14961
 msgid "Wire X2"
 msgstr "তার X2"
 
-#: resources/xnec2c.glade:15019
+#: resources/xnec2c.glade:15024
 msgid "Wire Y1"
 msgstr "তার Y1"
 
-#: resources/xnec2c.glade:15052
+#: resources/xnec2c.glade:15057
 msgid "Wire Y2"
 msgstr "তার Y2"
 
-#: resources/xnec2c.glade:15116
+#: resources/xnec2c.glade:15121
 msgid "Wire Z1"
 msgstr "তার Z1"
 
-#: resources/xnec2c.glade:15148
+#: resources/xnec2c.glade:15153
 msgid "Wire Z2"
 msgstr "তার Z2"
 
-#: resources/xnec2c.glade:15213
+#: resources/xnec2c.glade:15218
 msgid "Wire Length"
 msgstr "তারের দৈর্ঘ্য"
 
-#: resources/xnec2c.glade:15284
+#: resources/xnec2c.glade:15289
 msgid "Wire Data"
 msgstr "তারের ডেটা"
 
-#: resources/xnec2c.glade:15296
+#: resources/xnec2c.glade:15301
 msgid "Tapered Wire"
 msgstr "টেপার্ড তার"
 
-#: resources/xnec2c.glade:15338
+#: resources/xnec2c.glade:15343
 msgid "Length Taper"
 msgstr "দৈর্ঘ্য টেপার"
 
-#: resources/xnec2c.glade:15370
+#: resources/xnec2c.glade:15375
 msgid "Diameter Seg 1"
 msgstr "ব্যাস Seg 1"
 
-#: resources/xnec2c.glade:15402
+#: resources/xnec2c.glade:15407
 msgid "Diameter Seg N"
 msgstr "ব্যাস Seg N"
 
-#: resources/xnec2c.glade:15434
+#: resources/xnec2c.glade:15439
 msgid "Diam. Taper"
 msgstr "ব্যাস টেপার"
 
-#: resources/xnec2c.glade:15470
+#: resources/xnec2c.glade:15475
 msgid "Wire Taper Data"
 msgstr "তার টেপার ডেটা"
 
-#: resources/xnec2c.glade:15635
+#: resources/xnec2c.glade:15640
 msgid "Impedance (Zo) Ohm"
 msgstr "ইম্পিড্যান্স (Zo) Ohm"
 
 # xnec2c-exempt: symbol
-#: resources/xnec2c.glade:15650
+#: resources/xnec2c.glade:15655
 msgid "50.00"
 msgstr ""
 
-#: resources/xnec2c.glade:15673
+#: resources/xnec2c.glade:15678
 msgid "Transmission Line Impedance (Zo)"
 msgstr "ট্রান্সমিশন লাইন ইম্পিড্যান্স (Zo)"
 
@@ -3346,9 +3345,9 @@ msgid "config file does not exist or is not readable: %s\n"
 msgstr "কনফিগ ফাইল বিদ্যমান নেই বা পাঠযোগ্য নয়: %s\n"
 
 # xnec2c-exempt: symbol
-#: src/args.c:898 src/geometry.c:809 src/mathlib.c:844 src/mathlib.c:1149
-#: src/rdpattern_ui.c:404 src/rdpattern_ui.c:412 src/rdpattern_ui.c:419
-#: src/sy_expr.c:142 src/sy_expr.c:172 src/utils.c:785 src/xnec2c.c:1154
+#: src/args.c:898 src/callback_func.c:1217 src/callbacks.c:533 src/gnuplot.c:95
+#: src/gnuplot.c:146 src/gnuplot.c:205 src/mathlib.c:1104
+#: src/opt_ui_session.c:299 src/sy_expr.c:142 src/utils.c:984
 #, c-format
 msgid "%s"
 msgstr ""
@@ -3391,47 +3390,21 @@ msgid ""
 "stroke=%.2fms flush=%.2fms total=%.2fms cap=%d\n"
 msgstr ""
 
-#: src/calculations.c:117 src/calculations.c:1290
-#, c-format
-msgid "segment connection error for segment %5d\n"
-msgstr "সেগমেন্ট %5d-এর জন্য সেগমেন্ট সংযোগ ত্রুটি\n"
+#: src/callback_func.c:43
+msgid "No open NEC2 input file"
+msgstr "কোনো NEC2 ইনপুট ফাইল খোলা নেই"
 
-#: src/calculations.c:118
-#, c-format
-msgid "Segment connection error in tbf()"
-msgstr "tbf()-এ সেগমেন্ট সংযোগ ত্রুটি"
-
-#: src/calculations.c:908
-#, c-format
-msgid "step size limited at z= %10.5f\n"
-msgstr "Z= %10.5f-এ ধাপের আকার সীমিত\n"
-
-#: src/calculations.c:1072
-#, c-format
-msgid "segment connection error for segment %d\n"
-msgstr "সেগমেন্ট %d-এর জন্য সেগমেন্ট সংযোগ ত্রুটি\n"
-
-#: src/calculations.c:1073
-#, c-format
-msgid "Segment connection error in sbf()"
-msgstr "sbf()-এ সেগমেন্ট সংযোগ ত্রুটি"
-
-#: src/calculations.c:1291
-#, c-format
-msgid "Segment connection error in trio()"
-msgstr "trio()-এ সেগমেন্ট সংযোগ ত্রুটি"
-
-#: src/callback_func.c:80
+#: src/callback_func.c:124
 #, c-format
 msgid "failed to capture image for %s\n"
 msgstr "%s-এর জন্য ছবি ক্যাপচার করা যায়নি\n"
 
-#: src/callback_func.c:86
+#: src/callback_func.c:130
 #, c-format
 msgid "failed to save image %s: %s\n"
 msgstr "ছবি %s সংরক্ষণ করা যায়নি: %s\n"
 
-#: src/callback_func.c:150
+#: src/callback_func.c:194
 msgid ""
 "The frequency loop is running\n"
 "Are you sure you wish to end the calculation?"
@@ -3439,7 +3412,7 @@ msgstr ""
 "ফ্রিকোয়েন্সি লুপ চলছে\n"
 "আপনি কি নিশ্চিত যে গণনা শেষ করতে চান?"
 
-#: src/callback_func.c:154
+#: src/callback_func.c:198
 msgid ""
 "The frequency loop is running\n"
 "Are you sure you wish to close this window?"
@@ -3447,93 +3420,86 @@ msgstr ""
 "ফ্রিকোয়েন্সি লুপ চলছে\n"
 "আপনি কি নিশ্চিত যে এই উইন্ডোটি বন্ধ করতে চান?"
 
-#: src/callback_func.c:378
+#: src/callback_func.c:488
 #, c-format
 msgid "%s — %s%s, Tag Number %d"
 msgstr "%s — %s%s, ট্যাগ নম্বর %d"
 
 # xnec2c-exempt: symbol
-#: src/callback_func.c:384
+#: src/callback_func.c:494
 #, c-format
 msgid "%s — %s%s"
 msgstr ""
 
-#: src/callback_func.c:413
+#: src/callback_func.c:523
 #, c-format
 msgid "Card field %s holds %d, which none of its radio buttons shows\n"
 msgstr "কার্ড ফিল্ড %s-এ %d আছে, যা এর কোনো রেডিও বাটন দেখায় না\n"
 
-#: src/callback_func.c:742
+#: src/callback_func.c:853
 #, c-format
 msgid ""
 "Excitation type %d has no feedpoint: VSWR and impedance plots are hidden.\n"
 msgstr ""
 "এক্সাইটেশন প্রকার %d-এর কোনো ফিডপয়েন্ট নেই: VSWR এবং ইম্পিড্যান্স প্লট লুকানো আছে।\n"
 
-#: src/callback_func.c:806
+#: src/callback_func.c:917
 msgid "View Currents"
 msgstr "কারেন্ট দেখুন"
 
-#: src/callback_func.c:808
+#: src/callback_func.c:919
 msgid "View Charges"
 msgstr "চার্জ দেখুন"
 
-#: src/callback_func.c:810
+#: src/callback_func.c:921
 msgid "View Geometry"
 msgstr "জ্যামিতি দেখুন"
 
-#: src/callback_func.c:868
+#: src/callback_func.c:979
 msgid "PNG images (*.png)"
 msgstr "PNG ছবি (*.png)"
 
-#: src/callback_func.c:870
+#: src/callback_func.c:981
 msgid "GNUplot files (*.gplot)"
 msgstr "GNUplot ফাইল (*.gplot)"
 
-#: src/callback_func.c:872
+#: src/callback_func.c:983
 msgid "NEC2 files (*.nec)"
 msgstr "NEC2 ফাইল (*.nec)"
 
-#: src/callback_func.c:874
+#: src/callback_func.c:985
 msgid "Touchstone 1-port files (*.s1p)"
 msgstr "Touchstone 1-port ফাইল (*.s1p)"
 
-#: src/callback_func.c:876
+#: src/callback_func.c:987
 msgid "Touchstone 2-port files (*.s2p)"
 msgstr "Touchstone 2-port ফাইল (*.s2p)"
 
-#: src/callback_func.c:878
+#: src/callback_func.c:989
 msgid "Comma-separated CSV files (*.csv)"
 msgstr "কমা-বিভক্ত CSV ফাইল (*.csv)"
 
-#: src/callbacks.c:83 src/callbacks.c:99 src/freqplots/freqplots_core.c:69
-msgid "Antenna Temperature"
-msgstr "অ্যান্টেনা তাপমাত্রা"
+#: src/callbacks.c:55
+msgid ""
+"xnec2c was built without inotify support: the optimizer cannot be enabled."
+msgstr ""
+"xnec2c inotify সমর্থন ছাড়া তৈরি করা হয়েছে: অপ্টিমাইজার সক্রিয় করা যাবে না।"
 
-#: src/callbacks.c:84
+#: src/callbacks.c:112
 #, c-format
 msgid ""
-"Ground plane detected in model. Ta results will overcount ground effects. "
-"Free-space models are standard for antenna temperature evaluation."
+"Antenna temperature (Ta) overcounts ground: the model sets a ground, "
+"expected free space"
 msgstr ""
-"মডেলে গ্রাউন্ড প্লেন সনাক্ত হয়েছে। Ta ফলাফল গ্রাউন্ড প্রভাব অতিরিক্ত গণনা করবে। "
-"অ্যান্টেনা তাপমাত্রা মূল্যায়নের জন্য ফ্রি-স্পেস মডেল প্রমিত।"
+"অ্যান্টেনা তাপমাত্রা (Ta) গ্রাউন্ডকে অতিরিক্ত গণনা করে: মডেলে গ্রাউন্ড নির্ধারিত আছে, "
+"মুক্ত স্থান প্রত্যাশিত"
 
-#: src/callbacks.c:100
-#, c-format
-msgid ""
-"Max gain at θ=%.0f° (%.0f° from XY plane). Convention assumes beam in XY "
-"plane with observation elevation set by spinbutton."
-msgstr ""
-"θ=%.0f°-এ সর্বোচ্চ গেইন (XY সমতল থেকে %.0f°)। কনভেনশন অনুসারে বিম XY সমতলে এবং "
-"পর্যবেক্ষণ উন্নতি স্পিনবাটন দ্বারা সেট করা হয়।"
-
-#: src/callbacks.c:186 src/callbacks.c:503 src/callbacks.c:1637
-#: src/callbacks.c:1806
+#: src/callbacks.c:221 src/callbacks.c:582 src/callbacks.c:1726
+#: src/callbacks.c:1887
 msgid "Are you sure you wish to quit xnec2c?"
 msgstr "আপনি কি নিশ্চিত যে xnec2c থেকে প্রস্থান করতে চান?"
 
-#: src/callbacks.c:290
+#: src/callbacks.c:325
 msgid ""
 "A new NEC2 input file may not be created\n"
 "while the Frequency Loop is running"
@@ -3541,7 +3507,7 @@ msgstr ""
 "ফ্রিকোয়েন্সি লুপ চলাকালীন\n"
 "নতুন NEC2 ইনপুট ফাইল তৈরি করা যাবে না"
 
-#: src/callbacks.c:327
+#: src/callbacks.c:364
 msgid ""
 "A new NEC2 input file may not be opened\n"
 "while the Frequency Loop is running"
@@ -3549,47 +3515,30 @@ msgstr ""
 "ফ্রিকোয়েন্সি লুপ চলাকালীন\n"
 "নতুন NEC2 ইনপুট ফাইল খোলা যাবে না"
 
-#: src/callbacks.c:446
+#: src/callbacks.c:488
+msgid ""
+"No files are selected for writing. However, xnec2c will still reload and "
+"recalculate the input file on modification when triggered by inotify. Select "
+"files for writing in \"File->Optimization Settings\"."
+msgstr ""
+"লেখার জন্য কোনো ফাইল নির্বাচিত নেই। তবে inotify সংকেত দিলে xnec2c পরিবর্তিত "
+"ইনপুট ফাইলটি তবুও পুনরায় লোড ও পুনর্গণনা করবে। \"ফাইল->অপ্টিমাইজেশন সেটিংস\"-এ "
+"লেখার জন্য ফাইল নির্বাচন করুন।"
+
+#: src/callbacks.c:533
 msgid "xnec2c geometry optimizer"
 msgstr "xnec2c জ্যামিতি অপ্টিমাইজার"
 
-#: src/callbacks.c:447
-#, c-format
-msgid ""
-"xnec2c was built without inotify support: the optimizer cannot be enabled."
-msgstr ""
-"xnec2c inotify সমর্থন ছাড়া তৈরি করা হয়েছে: অপ্টিমাইজার সক্রিয় করা যাবে না।"
-
-#: src/callbacks.c:467
-msgid "Xnec2c Optimizer"
-msgstr "Xnec2c অপ্টিমাইজার"
-
-#: src/callbacks.c:467
-#, c-format
-msgid ""
-"No files are selected for writing. However, xnec2c will still reload and "
-"recalculate the input file on modification when triggered by inotify.Select "
-"files for writing in \"File->Optimization Settings\"."
-msgstr ""
-"লেখার জন্য কোনো ফাইল নির্বাচন করা হয়নি। তবে, inotify দ্বারা ট্রিগার হলে xnec2c "
-"এখনও পরিবর্তনের সময় ইনপুট ফাইল পুনরায় লোড এবং পুনঃগণনা করবে। \"File-"
-">Optimization Settings\"-এ লেখার জন্য ফাইল নির্বাচন করুন।"
-
-#: src/callbacks.c:934 src/callbacks.c:1251 src/callbacks.c:1832
+#: src/callbacks.c:1013 src/callbacks.c:1340 src/callbacks.c:1913
 msgid "Are you sure you wish to close this window?"
 msgstr "আপনি কি নিশ্চিত যে এই উইন্ডোটি বন্ধ করতে চান?"
 
-#: src/callbacks.c:1465
+#: src/callbacks.c:1554
 #, c-format
 msgid "OpenGL is not available on this display; cannot enable renderer.\n"
 msgstr "এই ডিসপ্লেতে OpenGL উপলব্ধ নেই; রেন্ডারার সক্রিয় করা যাচ্ছে না।\n"
 
-#: src/callbacks.c:1772
-#, c-format
-msgid "No open NEC2 input file"
-msgstr "কোনো NEC2 ইনপুট ফাইল খোলা নেই"
-
-#: src/callbacks.c:1865 src/callbacks.c:1893
+#: src/callbacks.c:1947 src/callbacks.c:1975
 msgid ""
 "NEC2 Editor's data may not be saved\n"
 "while the Frequency Loop is running"
@@ -3598,7 +3547,7 @@ msgstr ""
 "NEC2 এডিটরের ডেটা সংরক্ষণ করা যাবে না"
 
 # xnec2c-exempt: name
-#: src/callbacks.c:1877 src/callbacks.c:1901
+#: src/callbacks.c:1959 src/callbacks.c:1983
 msgid "untitled.nec"
 msgstr ""
 
@@ -3617,193 +3566,193 @@ msgstr "অবৈধ সেগমেন্ট স্কেল এনকোডি
 msgid "far-field contribution needs radiation pattern data\n"
 msgstr "দূর-ক্ষেত্র অবদানের জন্য বিকিরণ প্যাটার্ন ডেটা প্রয়োজন\n"
 
-#: src/cmnd_edit.c:581
+#: src/cmnd_edit.c:626
 msgid "Voltage Real Part"
 msgstr "ভোল্টেজ বাস্তব অংশ"
 
-#: src/cmnd_edit.c:582
+#: src/cmnd_edit.c:627
 msgid "Voltage Imaginary Part"
 msgstr "ভোল্টেজ কাল্পনিক অংশ"
 
-#: src/cmnd_edit.c:583 src/cmnd_edit.c:2131
+#: src/cmnd_edit.c:628 src/cmnd_edit.c:2173
 msgid "Normalization Factor"
 msgstr "নর্মালাইজেশন ফ্যাক্টর"
 
-#: src/cmnd_edit.c:584 src/cmnd_edit.c:585 src/cmnd_edit.c:586
-#: src/cmnd_edit.c:622 src/cmnd_edit.c:623 src/cmnd_edit.c:2383
-#: src/cmnd_edit.c:2394 src/cmnd_edit.c:2395
+#: src/cmnd_edit.c:629 src/cmnd_edit.c:630 src/cmnd_edit.c:631
+#: src/cmnd_edit.c:667 src/cmnd_edit.c:668 src/cmnd_edit.c:2425
+#: src/cmnd_edit.c:2436 src/cmnd_edit.c:2437
 msgid "  ** NOT USED **"
 msgstr "  ** ব্যবহৃত হয়নি **"
 
-#: src/cmnd_edit.c:604
+#: src/cmnd_edit.c:649
 msgid "Num of Theta Angles"
 msgstr "থিটা কোণের সংখ্যা"
 
-#: src/cmnd_edit.c:605
+#: src/cmnd_edit.c:650
 msgid "Num of Phi Angles"
 msgstr "ফাই কোণের সংখ্যা"
 
-#: src/cmnd_edit.c:606
+#: src/cmnd_edit.c:651
 msgid "Theta Angle (deg)"
 msgstr "থিটা কোণ (deg)"
 
-#: src/cmnd_edit.c:607
+#: src/cmnd_edit.c:652
 msgid "Phi Angle (deg)"
 msgstr "ফাই কোণ (deg)"
 
-#: src/cmnd_edit.c:608
+#: src/cmnd_edit.c:653
 msgid "Eta Angle (deg)"
 msgstr "ইটা কোণ (deg)"
 
-#: src/cmnd_edit.c:609
+#: src/cmnd_edit.c:654
 msgid "Theta Increment (deg)"
 msgstr "থিটা বৃদ্ধি (deg)"
 
-#: src/cmnd_edit.c:610
+#: src/cmnd_edit.c:655
 msgid "Phi Increment (deg)"
 msgstr "ফাই বৃদ্ধি (deg)"
 
-#: src/cmnd_edit.c:611
+#: src/cmnd_edit.c:656
 msgid "Minor/Major Axis"
 msgstr "গৌণ/প্রধান অক্ষ"
 
-#: src/cmnd_edit.c:624
+#: src/cmnd_edit.c:669
 msgid "X Position (m)"
 msgstr "X অবস্থান (m)"
 
-#: src/cmnd_edit.c:625
+#: src/cmnd_edit.c:670
 msgid "Y Position (m)"
 msgstr "Y অবস্থান (m)"
 
-#: src/cmnd_edit.c:626
+#: src/cmnd_edit.c:671
 msgid "Z Position (m)"
 msgstr "Z অবস্থান (m)"
 
-#: src/cmnd_edit.c:627
+#: src/cmnd_edit.c:672
 msgid "alpha Angle (deg)"
 msgstr "আলফা কোণ (deg)"
 
-#: src/cmnd_edit.c:628
+#: src/cmnd_edit.c:673
 msgid "beta Angle (deg)"
 msgstr "বিটা কোণ (deg)"
 
-#: src/cmnd_edit.c:629
+#: src/cmnd_edit.c:674
 msgid "Current Moment (A.m)"
 msgstr "কারেন্ট মোমেন্ট (A.m)"
 
-#: src/cmnd_edit.c:2108
+#: src/cmnd_edit.c:2150
 msgid "Points in Z"
 msgstr "Z-এ বিন্দু"
 
-#: src/cmnd_edit.c:2109
+#: src/cmnd_edit.c:2151
 msgid "Initial Z (m)"
 msgstr "প্রারম্ভিক Z (m)"
 
-#: src/cmnd_edit.c:2110
+#: src/cmnd_edit.c:2152
 msgid "Increment in Z"
 msgstr "Z-এ বৃদ্ধি"
 
-#: src/cmnd_edit.c:2111
+#: src/cmnd_edit.c:2153
 msgid "Field Point R (m)"
 msgstr "ফিল্ড বিন্দু R (m)"
 
-#: src/cmnd_edit.c:2122
+#: src/cmnd_edit.c:2164
 msgid "R (m) (Optional)"
 msgstr "R (m) (ঐচ্ছিক)"
 
-#: src/cmnd_edit.c:2135
+#: src/cmnd_edit.c:2177
 msgid "** NOT USED **"
 msgstr "** ব্যবহৃত হয়নি **"
 
-#: src/cmnd_edit.c:2357 src/cmnd_edit.c:2381
+#: src/cmnd_edit.c:2399 src/cmnd_edit.c:2423
 msgid "Resistance Ohm"
 msgstr "রোধ Ohm"
 
-#: src/cmnd_edit.c:2358
+#: src/cmnd_edit.c:2400
 msgid "Inductance uH"
 msgstr "ইন্ডাক্ট্যান্স uH"
 
-#: src/cmnd_edit.c:2359
+#: src/cmnd_edit.c:2401
 msgid "Capacitance pF"
 msgstr "ক্যাপাসিট্যান্স pF"
 
-#: src/cmnd_edit.c:2369
+#: src/cmnd_edit.c:2411
 msgid "Resistance Ohm/m"
 msgstr "রোধ Ohm/m"
 
-#: src/cmnd_edit.c:2370
+#: src/cmnd_edit.c:2412
 msgid "Inductance uH/m"
 msgstr "ইন্ডাক্ট্যান্স uH/m"
 
-#: src/cmnd_edit.c:2371
+#: src/cmnd_edit.c:2413
 msgid "Capacitance pF/m"
 msgstr "ক্যাপাসিট্যান্স pF/m"
 
-#: src/cmnd_edit.c:2382
+#: src/cmnd_edit.c:2424
 msgid "Reactance Ohm"
 msgstr "রিঅ্যাক্ট্যান্স Ohm"
 
-#: src/cmnd_edit.c:3103
+#: src/cmnd_edit.c:3133
 msgid "Points in X-axis"
 msgstr "X-অক্ষে বিন্দু"
 
-#: src/cmnd_edit.c:3104
+#: src/cmnd_edit.c:3134
 msgid "Points in Y-axis"
 msgstr "Y-অক্ষে বিন্দু"
 
-#: src/cmnd_edit.c:3105
+#: src/cmnd_edit.c:3135
 msgid "Points in Z-axis"
 msgstr "Z-অক্ষে বিন্দু"
 
-#: src/cmnd_edit.c:3106
+#: src/cmnd_edit.c:3136
 msgid "First Point X (m)"
 msgstr "প্রথম বিন্দু X (m)"
 
-#: src/cmnd_edit.c:3107
+#: src/cmnd_edit.c:3137
 msgid "First Point Y (m)"
 msgstr "প্রথম বিন্দু Y (m)"
 
-#: src/cmnd_edit.c:3108
+#: src/cmnd_edit.c:3138
 msgid "First Point Z (m)"
 msgstr "প্রথম বিন্দু Z (m)"
 
-#: src/cmnd_edit.c:3109
+#: src/cmnd_edit.c:3139
 msgid "Increment in X (m)"
 msgstr "X-এ বৃদ্ধি (m)"
 
-#: src/cmnd_edit.c:3110
+#: src/cmnd_edit.c:3140
 msgid "Increment in Y (m)"
 msgstr "Y-এ বৃদ্ধি (m)"
 
-#: src/cmnd_edit.c:3111
+#: src/cmnd_edit.c:3141
 msgid "Increment in Z (m)"
 msgstr "Z-এ বৃদ্ধি (m)"
 
-#: src/cmnd_edit.c:3119
+#: src/cmnd_edit.c:3149
 msgid "Points along R"
 msgstr "R বরাবর বিন্দু"
 
-#: src/cmnd_edit.c:3120
+#: src/cmnd_edit.c:3150
 msgid "Points along Phi"
 msgstr "ফাই বরাবর বিন্দু"
 
-#: src/cmnd_edit.c:3121
+#: src/cmnd_edit.c:3151
 msgid "Points along Theta"
 msgstr "থিটা বরাবর বিন্দু"
 
-#: src/cmnd_edit.c:3122
+#: src/cmnd_edit.c:3152
 msgid "First Point R (m)"
 msgstr "প্রথম বিন্দু R (m)"
 
-#: src/cmnd_edit.c:3123
+#: src/cmnd_edit.c:3153
 msgid "First Point Phi"
 msgstr "প্রথম বিন্দু ফাই"
 
-#: src/cmnd_edit.c:3124
+#: src/cmnd_edit.c:3154
 msgid "First Point Theta"
 msgstr "প্রথম বিন্দু থিটা"
 
-#: src/cmnd_edit.c:3125
+#: src/cmnd_edit.c:3155
 msgid "Increment in R (m)"
 msgstr "R-এ বৃদ্ধি (m)"
 
@@ -3832,191 +3781,399 @@ msgstr "তার বরাবর কারেন্ট নোড (সায়�
 msgid "invalid color tone %d, using power\n"
 msgstr "অবৈধ রং টোন %d, power ব্যবহার করা হচ্ছে\n"
 
-#: src/deck/deck_check.c:135
+#: src/deck/deck_check.c:138
+#, c-format
+msgid "Tag number (ITG) negative: is %d, must be at least 0"
+msgstr "ট্যাগ নম্বর (ITG) ঋণাত্মক: মান %d, কমপক্ষে 0 হতে হবে"
+
+#: src/deck/deck_check.c:145
+#, c-format
+msgid "Segment count (NS) too small: is %d, must be at least 1"
+msgstr "সেগমেন্ট সংখ্যা (NS) খুব কম: মান %d, কমপক্ষে 1 হতে হবে"
+
+#: src/deck/deck_check.c:151
 #, c-format
 msgid ""
-"Geometry data error\n"
-"Tag number is negative"
+"Segment count (NS) too large: is %d, expected at most %d, as its matrix "
+"needs terabytes"
 msgstr ""
-"জ্যামিতি ডেটা ত্রুটি\n"
-"ট্যাগ নম্বর ঋণাত্মক"
+"সেগমেন্ট সংখ্যা (NS) খুব বেশি: মান %d, সর্বোচ্চ %d প্রত্যাশিত, কারণ এর ম্যাট্রিক্সের "
+"জন্য কয়েক টেরাবাইট প্রয়োজন"
 
-#: src/deck/deck_check.c:143
+#: src/deck/deck_check.c:183
+#, c-format
+msgid "Arc span too large: is %g°, must be at most %g°"
+msgstr "বৃত্তচাপের বিস্তার খুব বেশি: মান %g°, সর্বোচ্চ %g° হতে হবে"
+
+#: src/deck/deck_check.c:216
+msgid "First taper radius (RAD1) missing: is 0, must be above 0"
+msgstr "টেপারের প্রথম ব্যাসার্ধ (RAD1) অনুপস্থিত: মান 0, 0-এর বেশি হতে হবে"
+
+#: src/deck/deck_check.c:221
+msgid "Last taper radius (RAD2) missing: is 0, must be above 0"
+msgstr "টেপারের শেষ ব্যাসার্ধ (RAD2) অনুপস্থিত: মান 0, 0-এর বেশি হতে হবে"
+
+#: src/deck/deck_check.c:248
+#, c-format
+msgid "GF card unsupported: xnec2c computes no NGF solution, remove the card"
+msgstr "GF কার্ড অসমর্থিত: xnec2c কোনো NGF সমাধান গণনা করে না, কার্ডটি সরিয়ে ফেলুন"
+
+#: src/deck/deck_check.c:276
 #, c-format
 msgid ""
-"Geometry data error\n"
-"Number of segments is less than 1"
+"First tag moved (ITS) not found: is %d, and no card above this one creates it"
 msgstr ""
-"জ্যামিতি ডেটা ত্রুটি\n"
-"সেগমেন্ট সংখ্যা 1-এর কম"
+"স্থানান্তরিত প্রথম ট্যাগ (ITS) পাওয়া যায়নি: মান %d, এবং এই কার্ডের উপরের কোনো "
+"কার্ড এটি তৈরি করে না"
 
-#: src/deck/deck_check.c:149
+#: src/deck/deck_check.c:384
 #, c-format
-msgid "warning - number of segments is greater than 1000000\n"
-msgstr "সতর্কতা - সেগমেন্ট সংখ্যা 1000000-এর বেশি\n"
+msgid "Frequency too low: is %g MHz, must be above 0 MHz"
+msgstr "ফ্রিকোয়েন্সি খুব কম: মান %g MHz, 0 MHz-এর বেশি হতে হবে"
 
-#: src/deck/deck_check.c:175 src/geometry.c:158
-#, c-format
-msgid "Arc angle exceeds 360 degrees"
-msgstr "চাপ কোণ 360 ডিগ্রি অতিক্রম করেছে"
-
-#: src/deck/deck_check.c:209
-#, c-format
-msgid "Geometry GC data card error"
-msgstr "জ্যামিতি GC ডেটা কার্ড ত্রুটি"
-
-#: src/deck/deck_check.c:233
+#: src/deck/deck_check.c:392
 #, c-format
 msgid ""
-"\"GF\" card (NGF solution)\n"
-"is not supported"
+"Frequency range reversed: is %g to %g MHz, expected lowest first, so xnec2c "
+"swaps them"
 msgstr ""
-"\"GF\" কার্ড (NGF সমাধান)\n"
-"সমর্থিত নয়"
+"ফ্রিকোয়েন্সি পরিসর উল্টানো: %g থেকে %g MHz, সর্বনিম্নটি প্রথমে প্রত্যাশিত, তাই "
+"xnec2c এগুলো সোয়াপ করে"
 
-#: src/deck/deck_check.c:262 src/input.c:843
+#: src/deck/deck_check.c:406
 #, c-format
-msgid "Move GM data card error"
-msgstr "Move GM ডেটা কার্ড ত্রুটি"
+msgid "Frequency multiplier negative: is %g, must be above 1"
+msgstr "ফ্রিকোয়েন্সি গুণক ঋণাত্মক: মান %g, 1-এর বেশি হতে হবে"
 
-#: src/deck/deck_check.c:351
-#, c-format
-msgid ""
-"Max frequency <= Min frequency in FR card\n"
-"Please check FR card data and correct"
-msgstr ""
-"FR কার্ডে সর্বোচ্চ ফ্রিকোয়েন্সি <= সর্বনিম্ন ফ্রিকোয়েন্সি\n"
-"অনুগ্রহ করে FR কার্ড ডেটা পরীক্ষা করে সংশোধন করুন"
-
-#: src/deck/deck_check.c:417
+#: src/deck/deck_check.c:413
 #, c-format
 msgid ""
-"radial wire g.s. approximation\n"
-"may not be used with Sommerfeld ground option"
+"Last frequency too low: is %g MHz, must be above the first frequency, %g MHz"
 msgstr ""
-"রেডিয়াল তার g.s. আনুমানিক\n"
-"Sommerfeld গ্রাউন্ড অপশনের সাথে ব্যবহার করা যাবে না"
+"শেষ ফ্রিকোয়েন্সি খুব কম: মান %g MHz, প্রথম ফ্রিকোয়েন্সি %g MHz-এর বেশি হতে হবে"
 
-#: src/deck/deck_check.c:447
+#: src/deck/deck_check.c:443
 #, c-format
 msgid ""
-"Data fault on loading card\n"
-"itag step1 is greater than itag step2"
+"Radial wire count (NRADL) too large: is %d, must be 0 over Sommerfeld ground "
+"(IPERF 2)"
 msgstr ""
-"লোডিং কার্ডে ডেটা ত্রুটি\n"
-"itag step1 itag step2-এর চেয়ে বড়"
+"রেডিয়াল তারের সংখ্যা (NRADL) খুব বেশি: মান %d, Sommerfeld গ্রাউন্ডের (IPERF 2) "
+"উপর 0 হতে হবে"
 
-#: src/deck/deck_check.c:474
+#: src/deck/deck_check.c:473
 #, c-format
 msgid ""
-"Transmission Line impedance = 0\n"
-"is not valid. Please correct NT or TL card"
+"Segment range reversed: is %d to %d, expected lowest first, so xnec2c swaps "
+"them"
 msgstr ""
-"ট্রান্সমিশন লাইন ইম্পিড্যান্স = 0\n"
-"বৈধ নয়। অনুগ্রহ করে NT বা TL কার্ড সংশোধন করুন"
+"সেগমেন্ট পরিসর উল্টানো: %d থেকে %d, সর্বনিম্নটি প্রথমে প্রত্যাশিত, তাই xnec2c এগুলো "
+"সোয়াপ করে"
 
-#: src/deck/deck_check.c:530
+#: src/deck/deck_check.c:502
+#, c-format
+msgid "Load type (LDTYP) unknown: is %d, must be from -1 to 5"
+msgstr "লোডের ধরন (LDTYP) অজানা: মান %d, -1 থেকে 5-এর মধ্যে হতে হবে"
+
+#: src/deck/deck_check.c:553
 #, c-format
 msgid ""
-"Surface wave option (I1=1)\n"
-"of RP command not implemented"
+"Line impedance (ZC) missing: is 0 Ω, must be nonzero, negative for a crossed "
+"line"
 msgstr ""
-"সারফেস ওয়েভ অপশন (I1=1)\n"
-"RP কমান্ডের বাস্তবায়িত হয়নি"
+"লাইন ইম্পিড্যান্স (ZC) অনুপস্থিত: মান 0 Ω, অশূন্য হতে হবে, ক্রসড লাইনের জন্য ঋণাত্মক"
 
-#: src/deck/deck_check.c:537
-msgid "NTH below 1; computing one theta angle"
-msgstr "NTH 1-এর কম; একটি থিটা কোণ গণনা করা হচ্ছে"
-
-#: src/deck/deck_check.c:539
-msgid "NPH below 1; computing one phi angle"
-msgstr "NPH 1-এর কম; একটি ফাই কোণ গণনা করা হচ্ছে"
-
-#: src/deck/deck_check.c:699
+#: src/deck/deck_check.c:609
 #, c-format
 msgid ""
-"%s card: tag 0 selects segment %d by absolute position in the structure, not "
-"within a tagged wire; give the wire a tag number and reference the segment "
-"within that tag unless absolute positioning is intended\n"
+"Surface wave mode (I1) unsupported: is 1, expected 0 or 2 to 6, so xnec2c "
+"skips this card"
 msgstr ""
-"%s কার্ড: ট্যাগ 0 ট্যাগযুক্ত তারের মধ্যে নয়, স্ট্রাকচারে পরম অবস্থান অনুযায়ী সেগমেন্ট "
-"%d নির্বাচন করে; পরম অবস্থান নির্ধারণ উদ্দেশ্য না হলে তারটিকে একটি ট্যাগ নম্বর দিন "
-"এবং সেই ট্যাগের মধ্যে সেগমেন্টটি উল্লেখ করুন\n"
+"সারফেস ওয়েভ মোড (I1) অসমর্থিত: মান 1, 0 অথবা 2 থেকে 6 প্রত্যাশিত, তাই xnec2c এই "
+"কার্ডটি বাদ দেয়"
 
-#: src/deck/deck_check.c:709 src/geometry.c:787
+#: src/deck/deck_check.c:617
 #, c-format
 msgid ""
-"Parameter specifying segment\n"
-"position in a group of equal tags is zero"
+"Theta angle count (NTH) too small: is %d, expected at least 1, computing 1"
 msgstr ""
-"সেগমেন্ট নির্দিষ্টকারী প্যারামিটার\n"
-"সমান ট্যাগ গ্রুপে অবস্থান শূন্য"
+"থিটা কোণের সংখ্যা (NTH) খুব কম: মান %d, কমপক্ষে 1 প্রত্যাশিত, 1টি গণনা করা হচ্ছে"
 
-#: src/deck/deck_check.c:722 src/geometry.c:806
+#: src/deck/deck_check.c:621
 #, c-format
 msgid ""
-"Segment tag number error: No segment found with tag %d.\n"
-"You are referencing an unknown tag or segment in a control card.\n"
-"Valid tags in your geometry are those assigned to GW/GA/GH/SP cards."
+"Phi angle count (NPH) too small: is %d, expected at least 1, computing 1"
 msgstr ""
-"সেগমেন্ট ট্যাগ নম্বর ত্রুটি: ট্যাগ %d সহ কোনো সেগমেন্ট পাওয়া যায়নি।\n"
-"আপনি একটি নিয়ন্ত্রণ কার্ডে অজানা ট্যাগ বা সেগমেন্ট উল্লেখ করছেন।\n"
-"আপনার জ্যামিতিতে বৈধ ট্যাগগুলি হল GW/GA/GH/SP কার্ডে নির্ধারিত।"
+"ফাই কোণের সংখ্যা (NPH) খুব কম: মান %d, কমপক্ষে 1 প্রত্যাশিত, 1টি গণনা করা হচ্ছে"
+
+#: src/deck/deck_check.c:768
+#, c-format
+msgid "Tag %d not found: lowest geometry tag is %d, highest is %d"
+msgstr "ট্যাগ %d পাওয়া যায়নি: জ্যামিতির সর্বনিম্ন ট্যাগ %d, সর্বোচ্চ %d"
+
+#: src/deck/deck_check.c:774
+#, c-format
+msgid "Tag %d not found: the geometry holds no tagged segment"
+msgstr "ট্যাগ %d পাওয়া যায়নি: জ্যামিতিতে ট্যাগযুক্ত কোনো সেগমেন্ট নেই"
+
+#: src/deck/deck_check.c:795
+#, c-format
+msgid ""
+"Segment chosen without a tag: segment %d of the whole structure is tag %d "
+"segment %d, expected that tag, as added wires shift the count"
+msgstr ""
+"ট্যাগ ছাড়া সেগমেন্ট নির্বাচিত: পুরো স্ট্রাকচারের সেগমেন্ট %d হলো ট্যাগ %d সেগমেন্ট "
+"%d, সেই ট্যাগ প্রত্যাশিত ছিল, কারণ যোগ করা তার গণনা বদলে দেয়"
+
+#: src/deck/deck_check.c:802
+#, c-format
+msgid ""
+"Segment chosen without a tag: segment %d counts through the whole structure, "
+"expected a tagged wire, as added wires shift the count"
+msgstr ""
+"ট্যাগ ছাড়া সেগমেন্ট নির্বাচিত: সেগমেন্ট %d পুরো স্ট্রাকচার জুড়ে গণনা করা হয়, ট্যাগযুক্ত "
+"তার প্রত্যাশিত ছিল, কারণ যোগ করা তার গণনা বদলে দেয়"
+
+#: src/deck/deck_check.c:845
+#, c-format
+msgid "Segment position too small: is %d, must be at least %d"
+msgstr "সেগমেন্টের অবস্থান খুব ছোট: মান %d, কমপক্ষে %d হতে হবে"
+
+#: src/deck/deck_check.c:864
+#, c-format
+msgid ""
+"Segment position too large: is %d, must be at most %d, the segment count of "
+"tag %d"
+msgstr ""
+"সেগমেন্টের অবস্থান খুব বড়: মান %d, সর্বোচ্চ %d হতে হবে, যা ট্যাগ %d-এর সেগমেন্ট "
+"সংখ্যা"
 
 # xnec2c-exempt: symbol
-#: src/deck/deck_problem.c:122 src/deck/deck_problem.c:126
-#: src/deck/deck_problem.c:130 src/deck/deck_problem.c:292 src/interface.c:227
-#: src/opt_file.c:342 src/opt_file.c:658 src/utils.c:417 src/utils.c:419
+#: src/deck/deck_problem.c:278 src/deck/deck_problem.c:282
+#: src/deck/deck_problem.c:286 src/deck/deck_problem.c:616 src/interface.c:227
+#: src/opt_file.c:342 src/opt_file.c:658 src/utils.c:603 src/utils.c:605
 #, c-format
 msgid "%s\n"
 msgstr ""
 
-#: src/deck/deck_text.c:289
-#, c-format
-msgid "Moved CM card from the geometry into the comments"
-msgstr "CM কার্ড জ্যামিতি থেকে মন্তব্যে সরানো হয়েছে"
-
-#: src/deck/deck_text.c:293
-#, c-format
-msgid "Moved CM card from the commands into the comments"
-msgstr "CM কার্ড কমান্ড থেকে মন্তব্যে সরানো হয়েছে"
-
-#: src/deck/deck_text.c:380
-#, c-format
-msgid "Comments lacked their CE card; inserted one"
-msgstr "মন্তব্যে CE কার্ড ছিল না; একটি যোগ করা হয়েছে"
-
-#: src/deck/deck_text.c:406 src/input.c:1069
-#, c-format
-msgid "Command card in geometry section"
-msgstr "জ্যামিতি বিভাগে কমান্ড কার্ড"
-
-#: src/deck/deck_text.c:439 src/input.c:2372
+#: src/deck/deck_step_diag.c:57
 #, c-format
 msgid ""
-"Geometry data card error\n"
-"Unexpected EOF while reading input file\n"
-"Appending a default GE card"
+"Segment joined one way: tag %s segment %s joins one that does not join back, "
+"their ends must coincide"
 msgstr ""
-"জ্যামিতি ডেটা কার্ড ত্রুটি\n"
-"ইনপুট ফাইল পড়ার সময় অপ্রত্যাশিত EOF\n"
-"ডিফল্ট GE কার্ড যোগ করা হচ্ছে"
+"সেগমেন্ট একমুখীভাবে সংযুক্ত: ট্যাগ %s সেগমেন্ট %s এমন একটির সঙ্গে যুক্ত যা ফিরতি যুক্ত "
+"নয়, এদের প্রান্ত মিলে যেতে হবে"
 
-#: src/deck/deck_text.c:446 src/input.c:2126
+#: src/deck/deck_step_diag.c:65
 #, c-format
 msgid ""
-"Command data card error\n"
-"Unexpected EOF while reading input file\n"
-"Appending a default EN card"
-msgstr ""
-"কমান্ড ডেটা কার্ড ত্রুটি\n"
-"ইনপুট ফাইল পড়ার সময় অপ্রত্যাশিত EOF\n"
-"ডিফল্ট EN কার্ড যোগ করা হচ্ছে"
+"Matrix singular: coincident segments or conflicting network cards cause this"
+msgstr "ম্যাট্রিক্স সিঙ্গুলার: সমাপতিত সেগমেন্ট বা পরস্পরবিরোধী নেটওয়ার্ক কার্ড এর কারণ"
 
-#: src/deck/deck_text.c:552 src/utils.c:784
+#: src/deck/deck_step_diag.c:72
 #, c-format
-msgid "xnec2c[%d]: %s: Failed to open file: %s\n"
-msgstr "xnec2c[%d]: %s: ফাইল খুলতে ব্যর্থ: %s\n"
+msgid ""
+"Sommerfeld ground did not converge: dielectric constant is %s, conductivity "
+"%s S/m, IPERF 0 avoids this integral"
+msgstr ""
+"Sommerfeld গ্রাউন্ড অভিসৃত হয়নি: ডাইইলেকট্রিক ধ্রুবক %s, পরিবাহিতা %s S/m, IPERF 0 "
+"এই ইন্টিগ্রাল এড়ায়"
+
+#: src/deck/deck_step_diag.c:80
+#, c-format
+msgid ""
+"Load (LD) matches no segment: sets tag %s segments %s to %s, the structure "
+"holds %s segments"
+msgstr ""
+"লোড (LD) কোনো সেগমেন্টের সঙ্গে মেলে না: ট্যাগ %s সেগমেন্ট %s থেকে %s নির্ধারণ "
+"করে, স্ট্রাকচারে %s সেগমেন্ট আছে"
+
+#: src/deck/deck_step_diag.c:88
+#, c-format
+msgid "Computation stopped: an xnec2c internal check failed"
+msgstr "গণনা থেমে গেছে: xnec2c-এর একটি অভ্যন্তরীণ পরীক্ষা ব্যর্থ হয়েছে"
+
+#: src/deck/deck_step_diag.c:94
+#, c-format
+msgid "Run problems not itemized: %s"
+msgstr "রানের যেসব সমস্যা আলাদাভাবে তালিকাভুক্ত নয়: %s"
+
+#: src/deck/deck_step_diag.c:101
+#, c-format
+msgid ""
+"Beam outside XY plane: gain peaks at θ = %s°, expected within %s° of 90° for "
+"antenna temperature"
+msgstr ""
+"বিম XY তলের বাইরে: গেইনের সর্বোচ্চ মান θ = %s°-এ, অ্যান্টেনা তাপমাত্রার জন্য "
+"সর্বোচ্চ %s° বিচ্যুতি প্রত্যাশিত, 90° থেকে"
+
+#: src/deck/deck_step_diag.c:109
+#, c-format
+msgid "Average gain above lossless bound: is %s, expected at most %s"
+msgstr "গড় গেইন ক্ষয়হীন সীমার উপরে: মান %s, সর্বোচ্চ %s প্রত্যাশিত"
+
+#: src/deck/deck_step_diag.c:116
+#, c-format
+msgid ""
+"Field integral did not converge: a wire, field point or ground is too close "
+"to tag %s segment %s"
+msgstr ""
+"ক্ষেত্র ইন্টিগ্রাল অভিসৃত হয়নি: কোনো তার, ক্ষেত্র বিন্দু বা গ্রাউন্ড ট্যাগ %s সেগমেন্ট %s-"
+"এর খুব কাছে"
+
+#: src/deck/deck_step_diag.c:124
+#, c-format
+msgid ""
+"Matrix nearly singular: pivot is %s, expected at least %s, first seen at tag "
+"%s segment %s, nearly coincident wires or patches cause this"
+msgstr ""
+"ম্যাট্রিক্স প্রায় সিঙ্গুলার: পিভট %s, কমপক্ষে %s প্রত্যাশিত, প্রথম দেখা গেছে ট্যাগ %s "
+"সেগমেন্ট %s-এ, প্রায় সমাপতিত তার বা প্যাচ এর কারণ"
+
+#: src/deck/deck_step_diag.c:132
+#, c-format
+msgid ""
+"Matrix nearly singular: pivot is %s, expected at least %s, first seen at the "
+"patch centered at (%s, %s, %s) m, nearly coincident wires or patches cause "
+"this"
+msgstr ""
+"ম্যাট্রিক্স প্রায় সিঙ্গুলার: পিভট %s, কমপক্ষে %s প্রত্যাশিত, প্রথম দেখা গেছে (%s, %s, "
+"%s) m-এ কেন্দ্রীভূত প্যাচে, প্রায় সমাপতিত তার বা প্যাচ এর কারণ"
+
+#: src/deck/deck_step_diag.c:449
+#, c-format
+msgid "%s, at %.3f MHz"
+msgstr "%s, %.3f MHz-এ"
+
+#: src/deck/deck_step_diag.c:451
+#, c-format
+msgid "%s, at %.3f–%.3f MHz (all steps)"
+msgstr "%s, %.3f–%.3f MHz-এ (সব ধাপ)"
+
+#: src/deck/deck_step_diag.c:456
+#, c-format
+msgid "%s, at %.3f–%.3f MHz"
+msgstr "%s, %.3f–%.3f MHz-এ"
+
+#: src/deck/deck_text.c:400
+#, c-format
+msgid "CM card moved to the comments: stood among the geometry cards"
+msgstr "CM কার্ড মন্তব্যে সরানো হয়েছে: এটি জ্যামিতি কার্ডগুলোর মধ্যে ছিল"
+
+#: src/deck/deck_text.c:404
+#, c-format
+msgid "CM card moved to the comments: stood among the command cards"
+msgstr "CM কার্ড মন্তব্যে সরানো হয়েছে: এটি কমান্ড কার্ডগুলোর মধ্যে ছিল"
+
+#: src/deck/deck_text.c:491
+#, c-format
+msgid "CE card added: the comments ended without one"
+msgstr "CE কার্ড যোগ করা হয়েছে: মন্তব্যগুলো এটি ছাড়াই শেষ হয়েছিল"
+
+#: src/deck/deck_text.c:517
+#, c-format
+msgid "GE card added: a command card followed the geometry cards without one"
+msgstr ""
+"GE কার্ড যোগ করা হয়েছে: এটি ছাড়াই জ্যামিতি কার্ডগুলোর পরে একটি কমান্ড কার্ড ছিল"
+
+#: src/deck/deck_text.c:565 src/input.c:2620
+#, c-format
+msgid "GE card added: the deck ended inside the geometry section"
+msgstr "GE কার্ড যোগ করা হয়েছে: ডেকটি জ্যামিতি অংশের ভেতরে শেষ হয়েছিল"
+
+#: src/deck/deck_text.c:570 src/input.c:2381
+#, c-format
+msgid "EN card added: the deck ended inside the command section"
+msgstr "EN কার্ড যোগ করা হয়েছে: ডেকটি কমান্ড অংশের ভেতরে শেষ হয়েছিল"
+
+#: src/deck/deck_text.c:1268
+msgid "the whole structure"
+msgstr "পুরো স্ট্রাকচার"
+
+#: src/deck/deck_text.c:1272
+msgid "every patch"
+msgstr "প্রতিটি প্যাচ"
+
+#: src/deck/deck_text.c:1277
+#, c-format
+msgid "tag %d and all after it"
+msgstr "ট্যাগ %d ও তার পরের সব ট্যাগ"
+
+#: src/deck/deck_text.c:1281
+#, c-format
+msgid "tag %d"
+msgstr "ট্যাগ %d"
+
+#: src/deck/deck_text.c:1285
+#, c-format
+msgid "tags %d–%d"
+msgstr "ট্যাগ %d–%d"
+
+#: src/deck/deck_text.c:1312
+#, c-format
+msgid "%s line %d moved %s"
+msgstr "%s লাইন %d %s সরিয়েছে"
+
+#: src/deck/deck_text.c:1317
+#, c-format
+msgid "%s line %d moved %s, adding %d to each tag"
+msgstr "%s লাইন %d %s সরিয়েছে, প্রতিটি ট্যাগে %d যোগ করে"
+
+#: src/deck/deck_text.c:1323
+#, c-format
+msgid "%s line %d scaled %s by %g"
+msgstr "%s লাইন %d %s স্কেল করেছে, গুণক %g"
+
+#: src/deck/deck_text.c:1360
+#, c-format
+msgid "%s, after %s (%s line %d)"
+msgstr "%s, এর আগে %s (%s লাইন %d)"
+
+#: src/deck/deck_text.c:1368
+#, c-format
+msgid "%s, after %s line %d copied tag %d (%s line %d) as tag %d"
+msgstr "%s, %s লাইন %d ট্যাগ %d (%s লাইন %d) ট্যাগ %d হিসেবে কপি করার পরে"
+
+#: src/deck/deck_text.c:1378
+#, c-format
+msgid "%s, after %s line %d copied the patch of %s line %d"
+msgstr "%s, %s লাইন %d %s লাইন %d-এর প্যাচ কপি করার পরে"
+
+#: src/deck/deck_text.c:1410
+#, c-format
+msgid "%s, then %s"
+msgstr "%s, তারপর %s"
+
+#: src/deck/deck_text.c:1415
+#, c-format
+msgid "%s, then %s line %d copied it as tag %d"
+msgstr "%s, তারপর %s লাইন %d সেটি ট্যাগ %d হিসেবে কপি করেছে"
+
+#: src/deck/deck_text.c:1422
+#, c-format
+msgid "%s, then %s line %d copied it"
+msgstr "%s, তারপর %s লাইন %d সেটি কপি করেছে"
+
+#: src/deck/deck_text.c:1794
+#, c-format
+msgid "tag %d segment %d"
+msgstr "ট্যাগ %d সেগমেন্ট %d"
+
+#: src/deck/deck_text.c:1798
+#, c-format
+msgid "tag %d segments %d–%d"
+msgstr "ট্যাগ %d সেগমেন্ট %d–%d"
+
+#: src/deck/deck_text.c:1820
+#, c-format
+msgid "%s (all)"
+msgstr "%s (সব)"
+
+#: src/deck/deck_text.c:1850
+#, c-format
+msgid "%s (%s line %d)"
+msgstr "%s (%s লাইন %d)"
 
 #: src/expr_edit.h:34
 msgid ""
@@ -4025,11 +4182,6 @@ msgid ""
 msgstr ""
 "এই মান একটি SY এক্সপ্রেশন দ্বারা নিয়ন্ত্রিত।\n"
 "এই মান পরিবর্তন করতে SY কার্ড সম্পাদনা করুন।"
-
-#: src/fields.c:938
-#, c-format
-msgid "step size limited at z= %10.5f"
-msgstr "z= %10.5f-এ ধাপের আকার সীমিত"
 
 #: src/fork.c:337 src/fork.c:598
 #, c-format
@@ -4084,6 +4236,10 @@ msgstr "ইম্পিড্যান্স (মাত্রা/দশা)"
 #: src/freqplots/freqplots_core.c:68 src/freqplots/graphs/smith_graph.c:512
 msgid "Smith Chart"
 msgstr "স্মিথ চার্ট"
+
+#: src/freqplots/freqplots_core.c:69
+msgid "Antenna Temperature"
+msgstr "অ্যান্টেনা তাপমাত্রা"
 
 #: src/freqplots/freqplots_core.c:70 src/measurements.c:509
 msgid "Average Gain"
@@ -4163,17 +4319,7 @@ msgstr ""
 msgid "Not available: excitation defines no feedpoint"
 msgstr "উপলব্ধ নয়: এক্সাইটেশন কোনো ফিডপয়েন্ট নির্ধারণ করে না"
 
-#: src/freqplots/freqplots_graph.c:137 src/freqplots/graphs/smith_graph.c:565
-#, c-format
-msgid "memory allocation for points failed\n"
-msgstr "পয়েন্টগুলির জন্য মেমরি বরাদ্দ ব্যর্থ\n"
-
-#: src/freqplots/freqplots_graph.c:138 src/freqplots/graphs/smith_graph.c:566
-#, c-format
-msgid "Draw_Graph():Memory allocation for points failed"
-msgstr "Draw_Graph():পয়েন্টগুলির জন্য মেমরি বরাদ্দ ব্যর্থ"
-
-#: src/freqplots/freqplots_graph.c:184
+#: src/freqplots/freqplots_graph.c:177
 #, c-format
 msgid ""
 "min:%.2f\n"
@@ -4353,361 +4499,284 @@ msgstr ""
 msgid "VSWR vs Frequency"
 msgstr "VSWR বনাম ফ্রিকোয়েন্সি"
 
-#: src/geom_edit.c:1677
+#: src/geom_edit.c:1667
 msgid "Corner 1 - X"
 msgstr "কোণ 1 - X"
 
-#: src/geom_edit.c:1679
+#: src/geom_edit.c:1669
 msgid "Corner 1 - Y"
 msgstr "কোণ 1 - Y"
 
-#: src/geom_edit.c:1681
+#: src/geom_edit.c:1671
 msgid "Corner 1 - Z"
 msgstr "কোণ 1 - Z"
 
-#: src/geom_edit.c:1683
+#: src/geom_edit.c:1673
 msgid "Corner 2 - X"
 msgstr "কোণ 2 - X"
 
-#: src/geom_edit.c:1685
+#: src/geom_edit.c:1675
 msgid "Corner 2 - Y"
 msgstr "কোণ 2 - Y"
 
-#: src/geom_edit.c:1687
+#: src/geom_edit.c:1677
 msgid "Corner 2 - Z"
 msgstr "কোণ 2 - Z"
 
-#: src/geom_edit.c:3491
+#: src/geom_edit.c:3453
 msgid "SY Card Editor"
 msgstr "SY কার্ড এডিটর"
 
-#: src/geom_edit.c:3504
+#: src/geom_edit.c:3465
 msgid "SY definition (e.g. FREQ=146, LAMBDA=300/FREQ):"
 msgstr "SY সংজ্ঞা (যেমন FREQ=146, LAMBDA=300/FREQ):"
 
-#: src/geom_edit.c:3640
+#: src/geometry.c:103
 #, c-format
-msgid "NEC2 editor window not open"
-msgstr "NEC2 এডিটর উইন্ডো খোলা নেই"
+msgid "Segments coincide: %s with %s"
+msgstr "সেগমেন্ট সমাপতিত: %s এবং %s"
+
+#: src/geometry.c:111
+#, c-format
+msgid ""
+"Segment ends nearly meet: are %3$s m apart, NEC2 joins ends within %4$s m, "
+"%1$s and %2$s"
+msgstr ""
+"সেগমেন্টের প্রান্ত প্রায় মিলিত: ব্যবধান %3$s m, NEC2 %4$s m-এর মধ্যে থাকা প্রান্ত "
+"যুক্ত করে, %1$s এবং %2$s"
 
 #: src/geometry.c:120
 #, c-format
-msgid "Number of segments < 1"
-msgstr "সেগমেন্ট সংখ্যা < 1"
+msgid ""
+"Segment too short beside neighbor: %1$s is %3$s m, expected at least %4$s m, "
+"%5$s%% of %2$s"
+msgstr ""
+"পাশের সেগমেন্টের তুলনায় সেগমেন্ট খুব ছোট: %1$s-এর দৈর্ঘ্য %3$s m, কমপক্ষে %4$s m "
+"প্রত্যাশিত, যা %2$s-এর %5$s%%"
 
-#: src/geometry.c:297
+#: src/geometry.c:123
+#, c-format
+msgid ""
+"Segment too short beside neighbor: %1$s are %3$s m, expected at least %4$s "
+"m, %5$s%% of %2$s"
+msgstr ""
+"পাশের সেগমেন্টের তুলনায় সেগমেন্ট খুব ছোট: %1$s-এর প্রতিটির দৈর্ঘ্য %3$s m, কমপক্ষে "
+"%4$s m প্রত্যাশিত, যা %2$s-এর %5$s%%"
+
+#: src/geometry.c:132
+#, c-format
+msgid "Segment too short: %s is %s m, expected at least %s m (%s λ) at %s MHz"
+msgstr ""
+"সেগমেন্ট খুব ছোট: %s-এর দৈর্ঘ্য %s m, কমপক্ষে %s m (%s λ) প্রত্যাশিত, %s MHz-এ"
+
+#: src/geometry.c:135
+#, c-format
+msgid "Segment too short: %s are %s m, expected at least %s m (%s λ) at %s MHz"
+msgstr ""
+"সেগমেন্ট খুব ছোট: %s-এর প্রতিটির দৈর্ঘ্য %s m, কমপক্ষে %s m (%s λ) প্রত্যাশিত, %s "
+"MHz-এ"
+
+#: src/geometry.c:144
+#, c-format
+msgid "Segment too long: %s is %s m, expected at most %s m (%s λ) at %s MHz"
+msgstr ""
+"সেগমেন্ট খুব দীর্ঘ: %s-এর দৈর্ঘ্য %s m, সর্বোচ্চ %s m (%s λ) প্রত্যাশিত, %s MHz-এ"
+
+#: src/geometry.c:147
+#, c-format
+msgid "Segment too long: %s are %s m, expected at most %s m (%s λ) at %s MHz"
+msgstr ""
+"সেগমেন্ট খুব দীর্ঘ: %s-এর প্রতিটির দৈর্ঘ্য %s m, সর্বোচ্চ %s m (%s λ) প্রত্যাশিত, %s "
+"MHz-এ"
+
+#: src/geometry.c:156
+#, c-format
+msgid ""
+"Segment long for fast-changing current: %s is %s m, expected at most %s m "
+"(%s λ) at %s MHz"
+msgstr ""
+"দ্রুত পরিবর্তনশীল কারেন্টের জন্য সেগমেন্ট দীর্ঘ: %s-এর দৈর্ঘ্য %s m, সর্বোচ্চ %s m (%s "
+"λ) প্রত্যাশিত, %s MHz-এ"
+
+#: src/geometry.c:159
+#, c-format
+msgid ""
+"Segment long for fast-changing current: %s are %s m, expected at most %s m "
+"(%s λ) at %s MHz"
+msgstr ""
+"দ্রুত পরিবর্তনশীল কারেন্টের জন্য সেগমেন্ট দীর্ঘ: %s-এর প্রতিটির দৈর্ঘ্য %s m, সর্বোচ্চ "
+"%s m (%s λ) প্রত্যাশিত, %s MHz-এ"
+
+#: src/geometry.c:168
+#, c-format
+msgid ""
+"Segment too thick for thin-wire kernel: %s has length/radius %s, expected at "
+"least %s, or %s with an EK card"
+msgstr ""
+"সরু-তার কার্নেলের জন্য সেগমেন্ট খুব মোটা: %s-এর দৈর্ঘ্য/ব্যাসার্ধ %s, কমপক্ষে %s "
+"প্রত্যাশিত, অথবা %s, যদি EK কার্ড থাকে"
+
+#: src/geometry.c:171
+#, c-format
+msgid ""
+"Segment too thick for thin-wire kernel: %s have length/radius %s, expected "
+"at least %s, or %s with an EK card"
+msgstr ""
+"সরু-তার কার্নেলের জন্য সেগমেন্ট খুব মোটা: %s-এর প্রতিটির দৈর্ঘ্য/ব্যাসার্ধ %s, কমপক্ষে "
+"%s প্রত্যাশিত, অথবা %s, যদি EK কার্ড থাকে"
+
+#: src/geometry.c:180
+#, c-format
+msgid ""
+"Segment too thick for extended kernel: %s has length/radius %s, expected at "
+"least %s"
+msgstr ""
+"সম্প্রসারিত কার্নেলের জন্য সেগমেন্ট খুব মোটা: %s-এর দৈর্ঘ্য/ব্যাসার্ধ %s, কমপক্ষে %s "
+"প্রত্যাশিত"
+
+#: src/geometry.c:183
+#, c-format
+msgid ""
+"Segment too thick for extended kernel: %s have length/radius %s, expected at "
+"least %s"
+msgstr ""
+"সম্প্রসারিত কার্নেলের জন্য সেগমেন্ট খুব মোটা: %s-এর প্রতিটির দৈর্ঘ্য/ব্যাসার্ধ %s, "
+"কমপক্ষে %s প্রত্যাশিত"
+
+#: src/geometry.c:192
+#, c-format
+msgid ""
+"Thin-wire kernel imprecise: %s has length/radius %s, expected at least %s, "
+"or %s with an EK card, for error within 1%%"
+msgstr ""
+"সরু-তার কার্নেল অসূক্ষ্ম: %s-এর দৈর্ঘ্য/ব্যাসার্ধ %s, কমপক্ষে %s প্রত্যাশিত, অথবা %s, "
+"যদি EK কার্ড থাকে, যাতে ত্রুটি 1%%-এর মধ্যে থাকে"
+
+#: src/geometry.c:195
+#, c-format
+msgid ""
+"Thin-wire kernel imprecise: %s have length/radius %s, expected at least %s, "
+"or %s with an EK card, for error within 1%%"
+msgstr ""
+"সরু-তার কার্নেল অসূক্ষ্ম: %s-এর প্রতিটির দৈর্ঘ্য/ব্যাসার্ধ %s, কমপক্ষে %s প্রত্যাশিত, "
+"অথবা %s, যদি EK কার্ড থাকে, যাতে ত্রুটি 1%%-এর মধ্যে থাকে"
+
+#: src/geometry.c:204
+#, c-format
+msgid ""
+"Extended kernel imprecise: %s has length/radius %s, expected at least %s for "
+"error within 1%%"
+msgstr ""
+"সম্প্রসারিত কার্নেল অসূক্ষ্ম: %s-এর দৈর্ঘ্য/ব্যাসার্ধ %s, কমপক্ষে %s প্রত্যাশিত, যাতে "
+"ত্রুটি 1%%-এর মধ্যে থাকে"
+
+#: src/geometry.c:207
+#, c-format
+msgid ""
+"Extended kernel imprecise: %s have length/radius %s, expected at least %s "
+"for error within 1%%"
+msgstr ""
+"সম্প্রসারিত কার্নেল অসূক্ষ্ম: %s-এর প্রতিটির দৈর্ঘ্য/ব্যাসার্ধ %s, কমপক্ষে %s প্রত্যাশিত, "
+"যাতে ত্রুটি 1%%-এর মধ্যে থাকে"
+
+#: src/geometry.c:224
+#, c-format
+msgid ""
+"Segment below ground: tag %d segment %d reaches z = %.4g m, must be at least "
+"0 m"
+msgstr ""
+"সেগমেন্ট গ্রাউন্ডের নিচে: ট্যাগ %d সেগমেন্ট %d পৌঁছায় z = %.4g m পর্যন্ত, কমপক্ষে 0 m "
+"হতে হবে"
+
+#: src/geometry.c:243
+#, c-format
+msgid ""
+"Segment in or across mirror plane: tag %d segment %d runs %s = %.4g to %.4g "
+"m, must stay on one side"
+msgstr ""
+"সেগমেন্ট রিফ্লেক্ট তলের মধ্যে বা তল অতিক্রম করে: ট্যাগ %d সেগমেন্ট %d বিস্তৃত %s = "
+"%.4g থেকে %.4g m, এক পাশে থাকতে হবে"
+
+#: src/geometry.c:262
+#, c-format
+msgid ""
+"Patch center in mirror plane: is at (%.4g, %.4g, %.4g) m, its %s must not be "
+"0"
+msgstr ""
+"প্যাচের কেন্দ্র রিফ্লেক্ট তলের মধ্যে: অবস্থান (%.4g, %.4g, %.4g) m, এর %s 0 হওয়া "
+"যাবে না"
+
+#: src/geometry.c:510
 #, c-format
 msgid "Error in conect(): np > n"
 msgstr "conect()-এ ত্রুটি: np > n"
 
-#: src/geometry.c:328 src/geometry.c:379
-#, c-format
-msgid "geometry data error: segment %d extends below ground\n"
-msgstr "জ্যামিতি ডেটা ত্রুটি: সেগমেন্ট %d ভূমির নিচে প্রসারিত\n"
-
-#: src/geometry.c:332 src/geometry.c:383
+#: src/geometry.c:598
 #, c-format
 msgid ""
-"Geometry data error\n"
-"Segment extends below ground"
+"Segment lies in the ground: tag %d segment %d has both ends at z = 0 m, one "
+"end must be above 0 m"
 msgstr ""
-"জ্যামিতি ডেটা ত্রুটি\n"
-"সেগমেন্ট ভূমির নিচে প্রসারিত"
+"সেগমেন্ট গ্রাউন্ডের তলে অবস্থিত: ট্যাগ %d সেগমেন্ট %d-এর উভয় প্রান্ত z = 0 m-এ, একটি "
+"প্রান্ত 0 m-এর উপরে হতে হবে"
 
-#: src/geometry.c:392
-#, c-format
-msgid "geometry data error: segment %d lies in ground plane\n"
-msgstr "জ্যামিতি ডেটা ত্রুটি: সেগমেন্ট %d গ্রাউন্ড প্লেনে অবস্থিত\n"
-
-#: src/geometry.c:396
-#, c-format
-msgid ""
-"Geometry data error\n"
-"Segment lies in ground plane"
-msgstr ""
-"জ্যামিতি ডেটা ত্রুটি\n"
-"সেগমেন্ট গ্রাউন্ড প্লেনে অবস্থিত"
-
-#: src/geometry.c:486
+#: src/geometry.c:689
 #, c-format
 msgid "Error: ipsym = 0"
 msgstr "ত্রুটি: ipsym = 0"
 
-#: src/geometry.c:539
+#: src/geometry.c:745
 #, c-format
 msgid ""
-"Segment connection count exceeds a full mesh, which is unlikely: data.n=%ld "
-"segj.maxcon=%lu\n"
+"Segment connections too many: tag %d segment %d holds %d, must be at most "
+"%d, overlapping segments cause this"
 msgstr ""
-"সেগমেন্ট সংযোগ গণনা একটি সম্পূর্ণ মেশ অতিক্রম করেছে, যা অসম্ভাব্য: data.n=%ld segj."
-"maxcon=%lu\n"
+"সেগমেন্টের সংযোগ খুব বেশি: ট্যাগ %d সেগমেন্ট %d-এর সংযোগ %d, সর্বোচ্চ %d হতে হবে, "
+"পরস্পরের উপর পড়া সেগমেন্ট এর কারণ"
 
-#: src/geometry.c:544
+#: src/geometry.c:1369
 #, c-format
 msgid ""
-"Segment connection count exceeds a full mesh, which is unlikely!\n"
-"Check for overlapping or nearly-connected segments\n"
+"Quadrilateral patch not flat: its halves tilt %.4g° apart, must be at most "
+"%.4g°"
 msgstr ""
-"সেগমেন্ট সংযোগ গণনা একটি সম্পূর্ণ মেশ অতিক্রম করেছে, যা অসম্ভাব্য!\n"
-"ওভারল্যাপিং বা প্রায়-সংযুক্ত সেগমেন্টগুলি পরীক্ষা করুন\n"
+"চতুর্ভুজ প্যাচ সমতল নয়: এর দুই অর্ধাংশের মধ্যে %.4g° হেলানো কোণ আছে, সর্বোচ্চ %.4g° "
+"হতে হবে"
 
-#: src/geometry.c:786
-#, c-format
-msgid ""
-"check data, parameter specifying segment: position in a group of equal tags "
-"must not be zero\n"
-msgstr ""
-"ডেটা পরীক্ষা করুন, সেগমেন্ট নির্দিষ্টকারী প্যারামিটার: সমান ট্যাগ গ্রুপে অবস্থান শূন্য "
-"হতে পারে না\n"
-
-#: src/geometry.c:802
-#, c-format
-msgid "no segment has an itag of %d\n"
-msgstr "%d itag সহ কোনো সেগমেন্ট নেই\n"
-
-#: src/geometry.c:1083
-#, c-format
-msgid ""
-"Corners of quadrilateral\n"
-"patch do not lie in a plane"
-msgstr ""
-"চতুর্ভুজ প্যাচের কোণগুলি\n"
-"একটি সমতলে অবস্থিত নয়"
-
-#: src/geometry.c:1188 src/geometry.c:1271 src/geometry.c:1355
-#, c-format
-msgid "geometry data error: segment %d lies in plane of symmetry\n"
-msgstr "জ্যামিতি ডেটা ত্রুটি: সেগমেন্ট %d প্রতিসাম্য সমতলে অবস্থিত\n"
-
-#: src/geometry.c:1192 src/geometry.c:1275 src/geometry.c:1359
-#, c-format
-msgid ""
-"Geometry data error\n"
-"Segment lies in plane of symmetry"
-msgstr ""
-"জ্যামিতি ডেটা ত্রুটি\n"
-"সেগমেন্ট প্রতিসাম্য সমতলে অবস্থিত"
-
-#: src/geometry.c:1228 src/geometry.c:1311 src/geometry.c:1392
-#, c-format
-msgid "geometry data error: patch %d lies in plane of symmetry\n"
-msgstr "জ্যামিতি ডেটা ত্রুটি: প্যাচ %d প্রতিসাম্য সমতলে অবস্থিত\n"
-
-#: src/geometry.c:1232 src/geometry.c:1315 src/geometry.c:1396
-#, c-format
-msgid ""
-"Geometry data error\n"
-"Patch lies in plane of symmetry"
-msgstr ""
-"জ্যামিতি ডেটা ত্রুটি\n"
-"প্যাচ প্রতিসাম্য সমতলে অবস্থিত"
-
-#: src/geometry.c:1505
-msgid "Probable invalid segment geometry.\n"
-msgstr "সম্ভাব্য অবৈধ সেগমেন্ট জ্যামিতি।\n"
-
-#: src/geometry.c:1507
-#, c-format
-msgid ""
-"Invalid segment geometry.\n"
-"See warnings in the console for detail.\n"
-"Trying to continue..."
-msgstr ""
-"অবৈধ সেগমেন্ট জ্যামিতি।\n"
-"বিস্তারিত জন্য কনসোলে সতর্কতা দেখুন।\n"
-"চালিয়ে যাওয়ার চেষ্টা করা হচ্ছে..."
-
-#: src/geometry.c:1538
-#, c-format
-msgid ""
-"tag=%d/seg=%d: endpoint distance=%.3e is too close (below connection "
-"threshold=%.3e); segment will connect to itself\n"
-msgstr ""
-"tag=%d/seg=%d: প্রান্তবিন্দু দূরত্ব=%.3e অত্যন্ত নিকটে (সংযোগ থ্রেশহোল্ড=%.3e-এর "
-"নিচে); সেগমেন্ট নিজের সাথে সংযুক্ত হবে\n"
-
-#: src/geometry.c:1543
-#, c-format
-msgid "tag=%d: suppressing additional self-connection warnings\n"
-msgstr "tag=%d: অতিরিক্ত স্ব-সংযোগ সতর্কতা দমন করা হচ্ছে\n"
-
-#: src/geometry.c:1589
-#, c-format
-msgid ""
-"tag=%d/seg=%d: coincides with tag=%d/seg=%d; NEC2 cannot separate the "
-"currents of coincident segments\n"
-msgstr ""
-"tag=%d/seg=%d: tag=%d/seg=%d-এর সঙ্গে মিলে গেছে; NEC2 সমাপতিত সেগমেন্টের "
-"কারেন্ট আলাদা করতে পারে না\n"
-
-#: src/geometry.c:1594
-#, c-format
-msgid "tag=%d: suppressing additional coincident segment warnings\n"
-msgstr "tag=%d: অতিরিক্ত সমাপতিত সেগমেন্টের সতর্কতা দমন করা হচ্ছে\n"
-
-#: src/geometry.c:1641
-#, c-format
-msgid ""
-"tag=%d/seg=%d: end gap=%.3e to tag=%d/seg=%d lies beyond connection "
-"threshold=%.3e but within %gx of it; NEC2 leaves these ends unconnected\n"
-msgstr ""
-"tag=%d/seg=%d: শেষ প্রান্তের gap=%.3e, tag=%d/seg=%d পর্যন্ত, সংযোগ threshold="
-"%.3e সীমার বাইরে কিন্তু তার %gx-এর মধ্যে; NEC2 এই প্রান্তগুলো অসংযুক্ত রাখে\n"
-
-#: src/geometry.c:1647
-#, c-format
-msgid "tag=%d: suppressing additional near-miss junction warnings\n"
-msgstr "tag=%d: প্রায়-সংযোগ জাংশনের অতিরিক্ত সতর্কতা দমন করা হচ্ছে\n"
-
-#: src/geometry.c:1702
-#, c-format
-msgid ""
-"tag=%d/seg=%d: length=%.3e is too short (and close enough) to tag=%d/seg=%d "
-"length=%.3e that connection detection may fail or short\n"
-msgstr ""
-"tag=%d/seg=%d: দৈর্ঘ্য=%.3e অত্যন্ত ছোট (এবং যথেষ্ট কাছে) tag=%d/seg=%d দৈর্ঘ্য="
-"%.3e যাতে সংযোগ সনাক্তকরণ ব্যর্থ বা শর্ট হতে পারে\n"
-
-#: src/geometry.c:1708
-#, c-format
-msgid ""
-"tag=%d: suppressing additional connection detection may fail or short "
-"warnings\n"
-msgstr "tag=%d: অতিরিক্ত সংযোগ সনাক্তকরণ ব্যর্থ বা শর্ট সতর্কতা দমন করা হচ্ছে\n"
-
-#: src/geometry.c:1742
-#, c-format
-msgid ""
-"tag=%d/seg=%d: length/wavelength ratio of %.3f < 0.001; similarity of "
-"current components leads to numerical inaccuracies (min=0.001, fine=0.05, "
-"recommended <= 0.1)\n"
-msgstr ""
-"tag=%d/seg=%d: দৈর্ঘ্য/তরঙ্গদৈর্ঘ্য অনুপাত %.3f < 0.001; কারেন্ট উপাদানগুলির সাদৃশ্য "
-"সাংখ্যিক অনির্ভুলতার দিকে নিয়ে যায় (min=0.001, fine=0.05, recommended <= 0.1)\n"
-
-#: src/geometry.c:1747
-#, c-format
-msgid "tag=%d: suppressing additional short wavelength ratio errors\n"
-msgstr "tag=%d: অতিরিক্ত ছোট তরঙ্গদৈর্ঘ্য অনুপাত ত্রুটি দমন করা হচ্ছে\n"
-
-#: src/geometry.c:1762
-#, c-format
-msgid ""
-"tag=%d/seg=%d: length/wavelength ratio of %.3f > 0.1; current sampling "
-"resolution limited by segment spacing (min=0.001, fine=0.05, recommended <= "
-"0.1)\n"
-msgstr ""
-"tag=%d/seg=%d: দৈর্ঘ্য/তরঙ্গদৈর্ঘ্য অনুপাত %.3f > 0.1; কারেন্ট স্যাম্পলিং রেজোলিউশন "
-"সেগমেন্ট ব্যবধান দ্বারা সীমিত (min=0.001, fine=0.05, recommended <= 0.1)\n"
-
-#: src/geometry.c:1767
-#, c-format
-msgid "tag=%d: suppressing additional long wavelength ratio warnings\n"
-msgstr "tag=%d: অতিরিক্ত দীর্ঘ তরঙ্গদৈর্ঘ্য অনুপাত সতর্কতা দমন করা হচ্ছে\n"
-
-#: src/geometry.c:1782
-#, c-format
-msgid ""
-"tag=%d/seg=%d: length/wavelength ratio of %.3f > 0.05; shorter segments "
-"increase accuracy in regions of rapid current change (min=0.001, fine=0.05, "
-"recommended <=0.1)\n"
-msgstr ""
-"tag=%d/seg=%d: দৈর্ঘ্য/তরঙ্গদৈর্ঘ্য অনুপাত %.3f > 0.05; দ্রুত কারেন্ট পরিবর্তনের অঞ্চলে "
-"ছোট সেগমেন্ট নির্ভুলতা বাড়ায় (min=0.001, fine=0.05, recommended <=0.1)\n"
-
-#: src/geometry.c:1787
-#, c-format
-msgid "tag=%d: suppressing additional accuracy improvement suggestions\n"
-msgstr "tag=%d: অতিরিক্ত নির্ভুলতা উন্নতি পরামর্শ দমন করা হচ্ছে\n"
-
-#: src/geometry.c:1818
-#, c-format
-msgid ""
-"tag=%d/seg=%d: length/radius ratio of %.1f < 2.0; standard thin-wire kernel "
-"field error exceeds 1%% by a large margin (min=2.0, 1%%accurate=8.0)\n"
-msgstr ""
-"tag=%d/seg=%d: দৈর্ঘ্য/ব্যাসার্ধ অনুপাত %.1f < 2.0; স্ট্যান্ডার্ড পাতলা-তার কার্নেল "
-"ক্ষেত্র ত্রুটি বড় ব্যবধানে 1%% অতিক্রম করেছে (min=2.0, 1%%accurate=8.0)\n"
-
-#: src/geometry.c:1823
-#, c-format
-msgid "tag=%d: suppressing additional standard kernel ratio errors\n"
-msgstr "tag=%d: অতিরিক্ত স্ট্যান্ডার্ড কার্নেল অনুপাত ত্রুটি দমন করা হচ্ছে\n"
-
-#: src/geometry.c:1838
-#, c-format
-msgid ""
-"tag=%d/seg=%d: length/radius ratio of %.1f < 8.0; standard thin-wire kernel "
-"field error exceeds 1%% (min=2.0, 1%%accurate=8.0)\n"
-msgstr ""
-"tag=%d/seg=%d: দৈর্ঘ্য/ব্যাসার্ধ অনুপাত %.1f < 8.0; স্ট্যান্ডার্ড পাতলা-তার কার্নেল "
-"ক্ষেত্র ত্রুটি 1%% অতিক্রম করেছে (min=2.0, 1%%accurate=8.0)\n"
-
-#: src/geometry.c:1843
-#, c-format
-msgid "tag=%d: suppressing additional standard kernel ratio warnings\n"
-msgstr "tag=%d: অতিরিক্ত স্ট্যান্ডার্ড কার্নেল অনুপাত সতর্কতা দমন করা হচ্ছে\n"
-
-#: src/geometry.c:1859
-#, c-format
-msgid ""
-"tag=%d/seg=%d: length/radius ratio of %.1f < 0.5; extended thin-wire kernel "
-"field error exceeds 1%% by a large margin (min=0.5, 1%%accurate=2.0)\n"
-msgstr ""
-"tag=%d/seg=%d: দৈর্ঘ্য/ব্যাসার্ধ অনুপাত %.1f < 0.5; এক্সটেন্ডেড পাতলা-তার কার্নেল "
-"ক্ষেত্র ত্রুটি বড় ব্যবধানে 1%% অতিক্রম করেছে (min=0.5, 1%%accurate=2.0)\n"
-
-#: src/geometry.c:1864
-#, c-format
-msgid "tag=%d: suppressing additional extended kernel ratio errors\n"
-msgstr "tag=%d: অতিরিক্ত এক্সটেন্ডেড কার্নেল অনুপাত ত্রুটি দমন করা হচ্ছে\n"
-
-#: src/geometry.c:1879
-#, c-format
-msgid ""
-"tag=%d/seg=%d: length/radius ratio of %.1f < 2.0; extended thin-wire kernel "
-"field error exceeds 1%% (min=0.5, 1%%accurate=2.0)\n"
-msgstr ""
-"tag=%d/seg=%d: দৈর্ঘ্য/ব্যাসার্ধ অনুপাত %.1f < 2.0; এক্সটেন্ডেড পাতলা-তার কার্নেল "
-"ক্ষেত্র ত্রুটি 1%% অতিক্রম করেছে (min=0.5, 1%%accurate=2.0)\n"
-
-#: src/geometry.c:1884
-#, c-format
-msgid "tag=%d: suppressing additional extended kernel ratio warnings\n"
-msgstr "tag=%d: অতিরিক্ত এক্সটেন্ডেড কার্নেল অনুপাত সতর্কতা দমন করা হচ্ছে\n"
-
-#: src/geometry.c:1901
+#: src/geometry.c:2010
 #, c-format
 msgid "Skipping overlap check for %d segments (use --force-verify to enable)\n"
 msgstr ""
 "%d সেগমেন্টের জন্য ওভারল্যাপ পরীক্ষা এড়িয়ে যাওয়া হচ্ছে (সক্রিয় করতে --force-verify "
 "ব্যবহার করুন)\n"
 
-#: src/geometry.c:1905
+#: src/geometry.c:2014
 #, c-format
 msgid "Forcing overlap check for %d segments\n"
 msgstr "%d সেগমেন্টের জন্য ওভারল্যাপ পরীক্ষা জোরপূর্বক করা হচ্ছে\n"
 
-#: src/geometry.c:1917
-#, c-format
-msgid "skipping frequency-dependent checks - no frequency data\n"
-msgstr "ফ্রিকোয়েন্সি-নির্ভর পরীক্ষা এড়িয়ে যাচ্ছে - কোনো ফ্রিকোয়েন্সি ডেটা নেই\n"
-
-#: src/gnuplot.c:43
-msgid "Gnuplot Data"
-msgstr "Gnuplot ডেটা"
-
-#: src/gnuplot.c:43 src/gnuplot.c:93 src/gnuplot.c:162
-#, c-format
+#: src/gnuplot.c:29
 msgid "Cannot save: the frequency sweep is incomplete"
 msgstr "সংরক্ষণ করা যাচ্ছে না: ফ্রিকোয়েন্সি সুইপ অসম্পূর্ণ"
 
-#: src/gnuplot.c:57
+#: src/gnuplot.c:31
+msgid ""
+"Cannot save: S-parameters need a feedpoint impedance, which this excitation "
+"does not provide"
+msgstr ""
+"সংরক্ষণ করা যাবে না: S-parameters-এর একটি ফিড পয়েন্ট ইম্পিড্যান্স প্রয়োজন, যা  এই "
+"এক্সাইটেশন সরবরাহ করে না"
+
+#: src/gnuplot.c:95
+msgid "Gnuplot Data"
+msgstr "Gnuplot ডেটা"
+
+#: src/gnuplot.c:109
 #, c-format
 msgid "# Reference impedance Z0 = %.2f Ohm\n"
 msgstr "# রেফারেন্স ইম্পিড্যান্স Z0 = %.2f Ohm\n"
 
-#: src/gnuplot.c:59
+#: src/gnuplot.c:111
 #, c-format
 msgid ""
 "# To plot in gnuplot you can modify this command.  Presently it plots MHz vs "
@@ -4717,66 +4786,57 @@ msgstr ""
 "বনাম zreal এবং zimag প্লট করে:\n"
 
 # xnec2c-exempt: notation
-#: src/gnuplot.c:60
+#: src/gnuplot.c:112
 #, c-format
 msgid ""
 "#    plot for [i=2:3]  'filename.gplot' using 1:i with lines smooth bezier "
 "title columnhead(i);\n"
 msgstr ""
 
-#: src/gnuplot.c:93 src/gnuplot.c:103
+#: src/gnuplot.c:146
 msgid "Touchstone Data"
 msgstr "Touchstone ডেটা"
 
-#: src/gnuplot.c:104
-#, c-format
-msgid ""
-"Cannot save: S-parameters need a feedpoint impedance, which this excitation "
-"does not provide"
-msgstr ""
-"সংরক্ষণ করা যাবে না: S-parameters-এর একটি ফিড পয়েন্ট ইম্পিড্যান্স প্রয়োজন, যা  এই "
-"এক্সাইটেশন সরবরাহ করে না"
-
-#: src/gnuplot.c:120
+#: src/gnuplot.c:162
 #, c-format
 msgid "! Reference impedance Z0 = %.2f Ohm\n"
 msgstr "! রেফারেন্স ইম্পিড্যান্স Z0 = %.2f Ohm\n"
 
-#: src/gnuplot.c:162
+#: src/gnuplot.c:205
 msgid "CSV Data"
 msgstr "সিএসভি ডেটা"
 
-#: src/gnuplot.c:245
+#: src/gnuplot.c:288
 #, c-format
 msgid "# Near E field\n"
 msgstr "# নিকট E ক্ষেত্র\n"
 
-#: src/gnuplot.c:272
+#: src/gnuplot.c:315
 #, c-format
 msgid "# Near H field\n"
 msgstr "# নিকট H ক্ষেত্র\n"
 
-#: src/gnuplot.c:312
+#: src/gnuplot.c:355
 #, c-format
 msgid "# Poynting Vector\n"
 msgstr "# পয়েন্টিং ভেক্টর\n"
 
-#: src/gnuplot.c:373
+#: src/gnuplot.c:416
 #, c-format
 msgid "# Radiation Pattern\n"
 msgstr "# বিকিরণ প্যাটার্ন\n"
 
-#: src/gnuplot.c:508
+#: src/gnuplot.c:551
 #, c-format
 msgid "# structure patch segments\n"
 msgstr "# স্ট্রাকচার প্যাচ সেগমেন্ট\n"
 
-#: src/gnuplot.c:543
+#: src/gnuplot.c:586
 #, c-format
 msgid "# structure wire segments\n"
 msgstr "# স্ট্রাকচার তার সেগমেন্ট\n"
 
-#: src/gnuplot.c:573
+#: src/gnuplot.c:616
 #, c-format
 msgid ""
 "View with: gnuplot -e \"set terminal qt; splot '%s' with lines; pause mouse "
@@ -4785,11 +4845,11 @@ msgstr ""
 "এটি দিয়ে দেখুন: gnuplot -e \"set terminal qt; splot '%s' with lines; pause "
 "mouse close\"\n"
 
-#: src/gnuplot.c:585
+#: src/gnuplot.c:628
 msgid "Save Currents and Charges to CSV"
 msgstr "কারেন্ট এবং চার্জ CSV-তে সংরক্ষণ করুন"
 
-#: src/gnuplot.c:586
+#: src/gnuplot.c:629
 #, c-format
 msgid ""
 "You must enable current data by clicking \"Currents\" or \"Charges\"in the "
@@ -4798,11 +4858,11 @@ msgstr ""
 "আপনাকে প্রধান xnec2c উইন্ডোতে \"Currents\" বা \"Charges\" ক্লিক করে কারেন্ট ডেটা "
 "সক্রিয় করতে হবে।"
 
-#: src/gnuplot.c:651 src/gnuplot.c:661
+#: src/gnuplot.c:694 src/gnuplot.c:704
 msgid "Save Patch Currents to CSV"
 msgstr "প্যাচ কারেন্ট CSV-তে সংরক্ষণ করুন"
 
-#: src/gnuplot.c:652
+#: src/gnuplot.c:695
 #, c-format
 msgid ""
 "You must enable current data by clicking \"Currents\" or \"Charges\" in the "
@@ -4811,308 +4871,271 @@ msgstr ""
 "আপনাকে প্রধান xnec2c উইন্ডোতে \"Currents\" বা \"Charges\" ক্লিক করে কারেন্ট ডেটা "
 "সক্রিয় করতে হবে।"
 
-#: src/gnuplot.c:662
+#: src/gnuplot.c:705
 #, c-format
 msgid "No surface patches in this model."
 msgstr "এই মডেলে কোনো সারফেস প্যাচ নেই।"
 
-#: src/ground.c:110
-#, c-format
-msgid "b less than a"
-msgstr "b, a-এর চেয়ে ছোট"
-
-#: src/ground.c:235
-#, c-format
-msgid "step size limited at z = %12.5E\n"
-msgstr "Z = %12.5E-এ ধাপের আকার সীমিত\n"
-
-#: src/input.c:161
+#: src/input.c:74
 #, c-format
 msgid ""
-"Error reading Comments\n"
-"Unexpected EOF (End of File)"
+"Segment lacks length or radius: %s is %s m long with radius %s m, both must "
+"be above 0 m"
 msgstr ""
-"মন্তব্য পড়তে ত্রুটি\n"
-"অপ্রত্যাশিত EOF (ফাইলের শেষ)"
+"সেগমেন্টের দৈর্ঘ্য বা ব্যাসার্ধ নেই: %s-এর দৈর্ঘ্য %s m এবং ব্যাসার্ধ %s m, উভয়ই 0 m-"
+"এর বেশি হতে হবে"
 
-#: src/input.c:175
+#: src/input.c:77
 #, c-format
 msgid ""
-"Error reading Comments\n"
-"Comment mnemonic short or missing"
+"Segment lacks length or radius: %s are %s m long with radius %s m, both must "
+"be above 0 m"
 msgstr ""
-"মন্তব্য পড়তে ত্রুটি\n"
-"মন্তব্য মেমোনিক ছোট বা অনুপস্থিত"
+"সেগমেন্টের দৈর্ঘ্য বা ব্যাসার্ধ নেই: %s-এর প্রতিটির দৈর্ঘ্য %s m এবং ব্যাসার্ধ %s m, "
+"উভয়ই 0 m-এর বেশি হতে হবে"
 
-#: src/input.c:186
+#: src/input.c:246
+#, c-format
+msgid "Spurious character %s: column %d, delete it"
+msgstr "অবাঞ্ছিত অক্ষর %s: কলাম %d, এটি মুছে ফেলুন"
+
+#: src/input.c:260
 #, c-format
 msgid ""
-"Read_Comments():\n"
-" Error reading input file\n"
-"Comment mnemonic incorrect"
+"Card name incomplete: holds %d of its 2 letters, a line must start with a "
+"card name"
 msgstr ""
-"Read_Comments():\n"
-" ইনপুট ফাইল পড়তে ত্রুটি\n"
-"মন্তব্য মেমোনিক ভুল"
+"কার্ডের নাম অসম্পূর্ণ: %dটি অক্ষর আছে, প্রয়োজন 2টি, প্রতিটি লাইন কার্ডের নাম দিয়ে শুরু "
+"হতে হবে"
 
-#: src/input.c:253
-#, c-format
-msgid "%s data card error: Spurious character '%c' at column %d\n"
-msgstr "%s ডেটা কার্ড ত্রুটি: ভুল অক্ষর '%c' কলাম %d-এ\n"
-
-#: src/input.c:359
-#, c-format
-msgid "%s: expression evaluation failed for \"%s\"\n"
-msgstr "%s: \"%s\"-এর জন্য এক্সপ্রেশন মূল্যায়ন ব্যর্থ\n"
-
-#: src/input.c:403
-#, c-format
-msgid "SY card: no line content available"
-msgstr "SY কার্ড: কোনো লাইন বিষয়বস্তু উপলব্ধ নেই"
-
-#: src/input.c:420
-#, c-format
-msgid "SY card: missing '=' in definition"
-msgstr "SY কার্ড: সংজ্ঞায় '=' অনুপস্থিত"
-
-#: src/input.c:459
-#, c-format
-msgid "SY card: symbol definition failed for %s=%s\n"
-msgstr "SY কার্ড: %s=%s-এর জন্য সিম্বল সংজ্ঞা ব্যর্থ\n"
-
-#: src/input.c:608
+#: src/input.c:276
 #, c-format
 msgid ""
-"GC card follows a GW card\n"
-"with non-zero wire radius"
-msgstr ""
-"GC কার্ড অশূন্য তার ব্যাসার্ধ সহ\n"
-"GW কার্ডের পরে এসেছে"
+"Card name unknown: xnec2c reads no geometry or command card of this name"
+msgstr "কার্ডের নাম অজানা: xnec2c এই নামের কোনো জ্যামিতি বা কমান্ড কার্ড পড়ে না"
 
-#: src/input.c:622
+#: src/input.c:366
+#, c-format
+msgid "%s, in \"%s\""
+msgstr "%s, \"%s\"-এর মধ্যে"
+
+#: src/input.c:475
+#, c-format
+msgid "Symbol %s overridden: Symbol Overrides sets %g, this card sets %g"
+msgstr ""
+"প্রতীক %s ওভাররাইড করা হয়েছে: প্রতীক ওভাররাইড %g নির্ধারণ করে, এই কার্ড %g "
+"নির্ধারণ করে"
+
+#: src/input.c:502
+#, c-format
+msgid "Symbol definition missing: the card is empty, must hold name=value"
+msgstr "প্রতীকের সংজ্ঞা অনুপস্থিত: কার্ডটি খালি, নাম=মান থাকতে হবে"
+
+#: src/input.c:521
+#, c-format
+msgid "Symbol definition %d incomplete: holds no =, must be name=value"
+msgstr "প্রতীকের সংজ্ঞা %d অসম্পূর্ণ: কোনো = নেই, নাম=মান হতে হবে"
+
+#: src/input.c:681
+#, c-format
+msgid "Tag increment (ITI) negative: is %d, must be at least %d"
+msgstr "ট্যাগ বৃদ্ধি (ITI) ঋণাত্মক: মান %d, কমপক্ষে %d হতে হবে"
+
+#: src/input.c:704
+#, c-format
+msgid "First field (I1) not blank: is %d, must be 0 on this card"
+msgstr "প্রথম ফিল্ড (I1) খালি নয়: মান %d, এই কার্ডে 0 হতে হবে"
+
+#: src/input.c:814
 #, c-format
 msgid ""
-"Geometry data error\n"
-"No GC card for tapered wire"
+"GC card unexpected: GW line %d sets radius %g m, a taper requires radius 0"
 msgstr ""
-"জ্যামিতি ডেটা ত্রুটি\n"
-"টেপার্ড তারের জন্য কোনো GC কার্ড নেই"
+"GC কার্ড অপ্রত্যাশিত: GW লাইন %d ব্যাসার্ধ %g m নির্ধারণ করে, টেপারের জন্য ব্যাসার্ধ "
+"0 প্রয়োজন"
 
-#: src/input.c:653
-#, c-format
-msgid "No GW card before GC card"
-msgstr "GC কার্ডের আগে কোনো GW কার্ড নেই"
-
-#: src/input.c:662
-#, c-format
-msgid "Geometry GX data card error"
-msgstr "জ্যামিতি GX ডেটা কার্ড ত্রুটি"
-
-#: src/input.c:686
-#, c-format
-msgid "Geometry GR data card error"
-msgstr "জ্যামিতি GR ডেটা কার্ড ত্রুটি"
-
-#: src/input.c:744
-#, c-format
-msgid "No geometry data cards"
-msgstr "কোনো জ্যামিতি ডেটা কার্ড নেই"
-
-#: src/input.c:757
-#, c-format
-msgid "Probable invalid segment geometry (see above)\n"
-msgstr "সম্ভাব্য অবৈধ সেগমেন্ট জ্যামিতি (উপরে দেখুন)\n"
-
-#: src/input.c:760
-#, c-format
-msgid "verify_segments() passed\n"
-msgstr "verify_segments() পাস হয়েছে\n"
-
-#: src/input.c:797
-#, c-format
-msgid "segment data error: tag=%d si=%f, bi=%f\n"
-msgstr "সেগমেন্ট ডেটা ত্রুটি: tag=%d si=%f, bi=%f\n"
-
-#: src/input.c:802
-#, c-format
-msgid "Segment data error, zero-length line?  See console."
-msgstr "সেগমেন্ট ডেটা ত্রুটি, শূন্য-দৈর্ঘ্যের লাইন? কনসোল দেখুন।"
-
-#: src/input.c:870
-#, c-format
-msgid "Patch data error"
-msgstr "Patch ডেটা ত্রুটি"
-
-#: src/input.c:900
+#: src/input.c:828
 #, c-format
 msgid ""
-"SC card follows an SP card\n"
-"with arbitrary patch type"
+"Wire radius (RAD) missing: is 0, must be above 0 unless a readable GC card "
+"follows"
 msgstr ""
-"SC কার্ড স্বেচ্ছাচারী প্যাচ প্রকার সহ\n"
-"SP কার্ডের পরে এসেছে"
+"তারের ব্যাসার্ধ (RAD) অনুপস্থিত: মান 0, পরে পাঠযোগ্য GC কার্ড না থাকলে 0-এর বেশি "
+"হতে হবে"
 
-#: src/input.c:923 src/input.c:946 src/input.c:967 src/input.c:987
-#: src/input.c:995
-#, c-format
-msgid "Patch data card error"
-msgstr "Patch ডেটা কার্ড ত্রুটি"
-
-#: src/input.c:1047
-#, c-format
-msgid "Ignoring CM card in geometry"
-msgstr "জ্যামিতিতে CM কার্ড উপেক্ষা করা হচ্ছে"
-
-#: src/input.c:1059
-#, c-format
-msgid "geometry data card error (nwire=%d)\n"
-msgstr "জ্যামিতি ডেটা কার্ড ত্রুটি (nwire=%d)\n"
-
-# xnec2c-exempt: symbol
-#: src/input.c:1060
-#, c-format
-msgid "%2s %3d %5d %10.5f %10.5f %10.5f %10.5f %10.5f %10.5f %10.5f\n"
-msgstr ""
-
-#: src/input.c:1075
-#, c-format
-msgid "Unrecognized geometry card"
-msgstr "অস্বীকৃত জ্যামিতি কার্ড"
-
-#: src/input.c:1100
-#, c-format
-msgid "Failed to initialize symbol table\n"
-msgstr "সিম্বল টেবিল আরম্ভ করতে ব্যর্থ\n"
-
-#: src/input.c:1101
-#, c-format
-msgid "Failed to initialize symbol table"
-msgstr "সিম্বল টেবিল আরম্ভ করতে ব্যর্থ"
-
-#: src/input.c:1235
-#, c-format
-msgid "No FR card: computing one step at the NEC-2 default %g MHz\n"
-msgstr "কোনো FR কার্ড নেই: NEC-2 ডিফল্ট %g MHz-এ এক ধাপ গণনা করা হচ্ছে\n"
-
-#: src/input.c:1294
+#: src/input.c:858
 #, c-format
 msgid ""
-"Theta > 90 deg. with ground specified\n"
-"Please check RP card data and correct"
+"GC card unexpected: follows no readable GW card, a taper must directly "
+"follow its wire"
 msgstr ""
-"গ্রাউন্ড নির্দিষ্ট করার সাথে Theta > 90 ডিগ্রি\n"
-"অনুগ্রহ করে RP কার্ড ডেটা পরীক্ষা করে সংশোধন করুন"
+"GC কার্ড অপ্রত্যাশিত: এর আগে কোনো পাঠযোগ্য GW কার্ড নেই, টেপার তার নিজের তারের "
+"ঠিক পরেই থাকতে হবে"
 
-#: src/input.c:1303 src/radiation.c:912
+#: src/input.c:867
+#, c-format
+msgid "Reflection digits (I2) negative: is %d, must be at least %d"
+msgstr "রিফ্লেক্ট অঙ্ক (I2) ঋণাত্মক: মান %d, কমপক্ষে %d হতে হবে"
+
+#: src/input.c:889
+#, c-format
+msgid "Cylinder copy count (I2) negative: is %d, must be at least %d"
+msgstr "সিলিন্ডার অনুলিপির সংখ্যা (I2) ঋণাত্মক: মান %d, কমপক্ষে %d হতে হবে"
+
+#: src/input.c:953
 #, c-format
 msgid ""
-"Theta > 90 deg with ground specified\n"
-"Please check RP card data and correct"
+"Structure empty: no card above GE creates a wire or patch, at least one must"
 msgstr ""
-"গ্রাউন্ড নির্দিষ্ট করার সাথে Theta > 90 ডিগ্রি\n"
-"অনুগ্রহ করে RP কার্ড ডেটা পরীক্ষা করে সংশোধন করুন"
+"স্ট্রাকচার খালি: GE-এর উপরের কোনো কার্ড তার বা প্যাচ তৈরি করে না, অন্তত একটি "
+"কার্ডকে তা করতে হবে"
 
-#: src/input.c:1437
+#: src/input.c:1050
 #, c-format
-msgid "CP card is ignored: coupling calculation not implemented\n"
-msgstr "CP কার্ড উপেক্ষা করা হয়েছে: কাপলিং গণনা বাস্তবায়িত নয়\n"
+msgid "Copy count (NRPT) negative: is %d, must be at least %d"
+msgstr "অনুলিপির সংখ্যা (NRPT) ঋণাত্মক: মান %d, কমপক্ষে %d হতে হবে"
 
-#: src/input.c:1537
+#: src/input.c:1057
 #, c-format
-msgid "Skipping duplicate FR card at %g MHz\n"
-msgstr "%g MHz-এ ডুপ্লিকেট FR কার্ড এড়িয়ে যাওয়া হচ্ছে\n"
+msgid "First tag moved (ITS) out of range: is %g, must be from 0 to %d"
+msgstr ""
+"স্থানান্তরিত প্রথম ট্যাগ (ITS) সীমার বাইরে: মান %g, 0 থেকে %d-এর মধ্যে হতে হবে"
 
-#: src/input.c:1602
+#: src/input.c:1091
 #, c-format
 msgid ""
-"Fix the GE/GN cards:\n"
-"The GE card specifies that a ground is present, but the GN indicates "
-"otherwise."
+"SC card missing: patch shape (NS) is %d, so a readable SC card must follow"
 msgstr ""
-"GE/GN কার্ড ঠিক করুন:\n"
-"GE কার্ড নির্দেশ করে যে গ্রাউন্ড আছে, কিন্তু GN অন্যথা নির্দেশ করে।"
+"SC কার্ড অনুপস্থিত: প্যাচের আকৃতি (NS) %d, তাই এর পরে একটি পাঠযোগ্য SC কার্ড থাকতে "
+"হবে"
 
-#: src/input.c:1646
+#: src/input.c:1123
 #, c-format
 msgid ""
-"data fault on loading card no %d: itag step1 %d is greater than itag step2 "
-"%d\n"
+"SC card unexpected: SP line %d sets patch shape (NS) %d, which takes no SC "
+"card"
 msgstr ""
-"লোডিং কার্ড নম্বর %d-এ ডেটা ত্রুটি: itag step1 %d itag step2 %d-এর চেয়ে বড়\n"
+"SC কার্ড অপ্রত্যাশিত: SP লাইন %d প্যাচের আকৃতি (NS) %d নির্ধারণ করে, যা কোনো SC "
+"কার্ড নেয় না"
 
-#: src/input.c:1796
+#: src/input.c:1165
 #, c-format
 msgid ""
-"Segment number\n"
-"error in NT or TL card"
+"SC card missing: an SM surface needs its third corner, so a readable SC card "
+"must follow"
 msgstr ""
-"NT বা TL কার্ডে\n"
-"সেগমেন্ট নম্বর ত্রুটি"
+"SC কার্ড অনুপস্থিত: SM পৃষ্ঠের তৃতীয় কোণবিন্দু প্রয়োজন, তাই এর পরে একটি পাঠযোগ্য SC "
+"কার্ড থাকতে হবে"
 
-#: src/input.c:1841
+#: src/input.c:1187
 #, c-format
-msgid "PQ and PT cards are ignored: printing to file not implemented\n"
-msgstr "PQ এবং PT কার্ড উপেক্ষা করা হয়েছে: ফাইলে মুদ্রণ বাস্তবায়িত নয়\n"
+msgid "Patch count (NX) too small: is %d, must be at least %d"
+msgstr "প্যাচ সংখ্যা (NX) খুব কম: মান %d, কমপক্ষে %d হতে হবে"
 
-#: src/input.c:1845
+#: src/input.c:1190
 #, c-format
-msgid "PL card is ignored: plotting to file not supported\n"
-msgstr "PL কার্ড উপেক্ষা করা হয়েছে: ফাইলে প্লটিং সমর্থিত নয়\n"
+msgid "Patch count (NY) too small: is %d, must be at least %d"
+msgstr "প্যাচ সংখ্যা (NY) খুব কম: মান %d, কমপক্ষে %d হতে হবে"
 
-#: src/input.c:1938
-msgid "Geometry card in command section"
-msgstr "কমান্ড বিভাগে জ্যামিতি কার্ড"
+#: src/input.c:1211
+#, c-format
+msgid ""
+"SC card unexpected: continues no patch above it, only SP shapes (NS) 1 and 3 "
+"chain SC cards"
+msgstr ""
+"SC কার্ড অপ্রত্যাশিত: এটি উপরের কোনো প্যাচের ধারাবাহিকতা নয়, শুধু SP আকৃতি (NS) 1 ও "
+"3 SC কার্ডের শৃঙ্খল গঠন করে"
 
-#: src/input.c:1941
-msgid "Unrecognized command card"
-msgstr "অস্বীকৃত কমান্ড কার্ড"
+#: src/input.c:1226
+#, c-format
+msgid "Patch shape (NS) unknown: is %d, must be 1 or 3 on a chained SC card"
+msgstr "প্যাচের আকৃতি (NS) অজানা: মান %d, শৃঙ্খলিত SC কার্ডে 1 বা 3 হতে হবে"
 
-#: src/input.c:1993
+#: src/input.c:1284
+#, c-format
+msgid ""
+"CT comment ignored: xnec2c reads comments from the CM cards above the "
+"geometry"
+msgstr "CT মন্তব্য উপেক্ষিত: xnec2c জ্যামিতির উপরের CM কার্ডগুলো থেকে মন্তব্য পড়ে"
+
+#: src/input.c:1304
+#, c-format
+msgid ""
+"GE card missing: %s is a command card, the geometry must end with a GE card"
+msgstr ""
+"GE কার্ড অনুপস্থিত: %s একটি কমান্ড কার্ড, জ্যামিতি একটি GE কার্ড দিয়ে শেষ হতে হবে"
+
+#: src/input.c:1475
+#, c-format
+msgid ""
+"FR card missing: no card sets a frequency, so xnec2c computes %g MHz, the "
+"NEC-2 default"
+msgstr ""
+"FR কার্ড অনুপস্থিত: কোনো কার্ড ফ্রিকোয়েন্সি নির্ধারণ করে না, তাই xnec2c %g MHz গণনা "
+"করে, যা NEC-2 ডিফল্ট"
+
+#: src/input.c:1540
+#, c-format
+msgid "Theta start (THETS) too large: is %g°, must be at most %g° over ground"
+msgstr "থিটার শুরু (THETS) খুব বড়: মান %g°, সর্বোচ্চ %g° হতে হবে, যখন গ্রাউন্ড থাকে"
+
+#: src/input.c:1549
+#, c-format
+msgid ""
+"Theta range too large: ends at %g°, expected at most %g° over ground, so "
+"xnec2c drops the rest"
+msgstr ""
+"থিটার পরিসর খুব বড়: শেষ হয় %g°-এ, সর্বোচ্চ %g° প্রত্যাশিত, যখন গ্রাউন্ড থাকে, তাই "
+"xnec2c বাকি অংশ বাদ দেয়"
+
+#: src/input.c:1675
+#, c-format
+msgid ""
+"CP card unsupported: xnec2c computes no antenna coupling, remove the card"
+msgstr "CP কার্ড অসমর্থিত: xnec2c অ্যান্টেনা কাপলিং গণনা করে না, কার্ডটি সরিয়ে ফেলুন"
+
+#: src/input.c:1777
+#, c-format
+msgid ""
+"FR card repeated: an earlier FR card sweeps the same steps from %g MHz, so "
+"xnec2c skips this one"
+msgstr ""
+"FR কার্ড পুনরাবৃত্ত: আগের একটি FR কার্ড %g MHz থেকে একই ধাপগুলো সুইপ করে, তাই "
+"xnec2c এটি বাদ দেয়"
+
+#: src/input.c:1849
+#, c-format
+msgid ""
+"Ground mismatch: GE line %d sets a ground, this GN card sets free space "
+"(IPERF -1)"
+msgstr ""
+"গ্রাউন্ডে অমিল: GE লাইন %d গ্রাউন্ড নির্ধারণ করে, এই GN কার্ড মুক্ত স্থান (IPERF -1) "
+"নির্ধারণ করে"
+
+#: src/input.c:2087
+#, c-format
+msgid "%s card unsupported: xnec2c writes no printed report, remove the card"
+msgstr "%s কার্ড অসমর্থিত: xnec2c কোনো মুদ্রিত প্রতিবেদন লেখে না, কার্ডটি সরিয়ে ফেলুন"
+
+#: src/input.c:2093
+#, c-format
+msgid "PL card unsupported: xnec2c writes no NEC-2 plot file, remove the card"
+msgstr "PL কার্ড অসমর্থিত: xnec2c কোনো NEC-2 প্লট ফাইল লেখে না, কার্ডটি সরিয়ে ফেলুন"
+
+#: src/input.c:2187
+#, c-format
+msgid ""
+"%s card misplaced: stands among the command cards, must stand above the GE "
+"card"
+msgstr ""
+"%s কার্ড ভুল স্থানে: এটি কমান্ড কার্ডগুলোর মধ্যে আছে, GE কার্ডের উপরে থাকতে হবে"
+
+#: src/input.c:2251
 #, c-format
 msgid ""
 "Missing or surface-wave RP card: Radiation pattern and gain calculations "
 "disabled\n"
 msgstr "অনুপস্থিত বা সারফেস-ওয়েভ RP কার্ড: বিকিরণ প্যাটার্ন এবং গেইন গণনা অক্ষম\n"
-
-#: src/input.c:2020
-#, c-format
-msgid "Unexpected exit from while loop"
-msgstr "while লুপ থেকে অপ্রত্যাশিত প্রস্থান"
-
-#: src/input.c:2144
-#, c-format
-msgid ""
-"Command data card error\n"
-"Mnemonic code too short or missing"
-msgstr ""
-"কমান্ড ডেটা কার্ড ত্রুটি\n"
-"মেমোনিক কোড খুব ছোট বা অনুপস্থিত"
-
-#: src/input.c:2182 src/input.c:2419
-#, c-format
-msgid ""
-"Data card error\n"
-"Spurious character in card"
-msgstr ""
-"ডেটা কার্ড ত্রুটি\n"
-"কার্ডে ভুল অক্ষর"
-
-#: src/input.c:2195 src/input.c:2228
-msgid "command data"
-msgstr "নির্দেশের উপাত্ত"
-
-#: src/input.c:2390
-#, c-format
-msgid ""
-"Geometry data card error\n"
-"Card's mnemonic code too short or missing"
-msgstr ""
-"জ্যামিতি ডেটা কার্ড ত্রুটি\n"
-"কার্ডের মেমোনিক কোড খুব ছোট বা অনুপস্থিত"
-
-#: src/input.c:2432 src/input.c:2464
-msgid "geometry data"
-msgstr "জ্যামিতির উপাত্ত"
 
 #: src/interface.c:138
 #, c-format
@@ -5133,11 +5156,6 @@ msgstr "xnec2c ফ্রিকোয়েন্সি প্লট: %s"
 #, c-format
 msgid "xnec2c Radiation Pattern: %s"
 msgstr "xnec2c বিকিরণ প্যাটার্ন: %s"
-
-#: src/interface.c:171
-#, c-format
-msgid "Fatal Error: builder could not find object '%s'"
-msgstr "মারাত্মক ত্রুটি: বিল্ডার '%s' অবজেক্ট খুঁজে পায়নি"
 
 #: src/interface.c:221
 #, c-format
@@ -5168,56 +5186,56 @@ msgstr ""
 msgid "failed to load animate.glade: %s\n"
 msgstr "animate.glade লোড করতে ব্যর্থ: %s\n"
 
-#: src/main.c:116
+#: src/main.c:119
 msgid "none (no display)"
 msgstr "কিছুই নয় (প্রদর্শন নেই)"
 
-#: src/main.c:119
+#: src/main.c:122
 #, c-format
 msgid "Detected %s windowing backend\n"
 msgstr "%s উইন্ডোয়িং ব্যাকএন্ড সনাক্ত হয়েছে\n"
 
-#: src/main.c:127
+#: src/main.c:130
 #, c-format
 msgid "--batch and --optimize are mutual exclusive.\n"
 msgstr "--batch এবং --optimize পারস্পরিক একচেটিয়া।\n"
 
-#: src/main.c:147
+#: src/main.c:150
 #, c-format
 msgid "input file path name too long ( > %d char )\n"
 msgstr "ইনপুট ফাইল পাথ নাম অনেক দীর্ঘ ( > %d অক্ষর )\n"
 
-#: src/main.c:154
+#: src/main.c:157
 #, c-format
 msgid "unexpected argument '%s' does not appear to be a .nec file\n"
 msgstr "অপ্রত্যাশিত আর্গুমেন্ট '%s' একটি .nec ফাইল বলে মনে হচ্ছে না\n"
 
-#: src/main.c:161
+#: src/main.c:164
 #, c-format
 msgid "unexpected argument: %s\n"
 msgstr "অপ্রত্যাশিত আর্গুমেন্ট: %s\n"
 
-#: src/main.c:167
+#: src/main.c:170
 #, c-format
 msgid "batch mode requires an input file\n"
 msgstr "ব্যাচ মোডে একটি ইনপুট ফাইল প্রয়োজন\n"
 
-#: src/main.c:177
+#: src/main.c:180
 #, c-format
 msgid "cannot open display: a running X11 or Wayland session is required\n"
 msgstr "ডিসপ্লে খোলা যাচ্ছে না: একটি চলমান X11 বা Wayland সেশন প্রয়োজন\n"
 
-#: src/main.c:200
+#: src/main.c:203
 #, c-format
 msgid "Forking %d jobs across %d processors.\n"
 msgstr "%d প্রসেসরজুড়ে %d জব ফর্ক করা হচ্ছে।\n"
 
-#: src/main.c:213 src/main.c:221
+#: src/main.c:216 src/main.c:224
 #, c-format
 msgid "exiting after fatal error: pipe() failed"
 msgstr "মারাত্মক ত্রুটির পর প্রস্থান: pipe() ব্যর্থ"
 
-#: src/main.c:230
+#: src/main.c:233
 #, c-format
 msgid "exiting after fatal error: fork() failed"
 msgstr "মারাত্মক ত্রুটির পর প্রস্থান: fork() ব্যর্থ"
@@ -5231,27 +5249,27 @@ msgstr ""
 "MKL থ্রেডিং লাইব্রেরি পরিবর্তন করতে পুনরায় চালু করুন।"
 
 # xnec2c-exempt: symbol
-#: src/mathlib.c:367 src/utils.c:789
+#: src/mathlib.c:386 src/utils.c:988
 #, c-format
 msgid "%s: %s\n"
 msgstr ""
 
-#: src/mathlib.c:372
+#: src/mathlib.c:391
 #, c-format
 msgid "%s: opened %s\n"
 msgstr "%s: %s খোলা হয়েছে\n"
 
-#: src/mathlib.c:380
+#: src/mathlib.c:399
 #, c-format
 msgid "%s: library not found or nonfunctional, skipping: %s\n"
 msgstr "%s: লাইব্রেরি পাওয়া যায়নি বা কার্যকর নয়, এড়িয়ে যাওয়া হচ্ছে: %s\n"
 
-#: src/mathlib.c:405
+#: src/mathlib.c:424
 #, c-format
 msgid "  %s: unable to bind %s: %s\n"
 msgstr "  %s: %s বাইন্ড করতে অক্ষম: %s\n"
 
-#: src/mathlib.c:433
+#: src/mathlib.c:452
 #, c-format
 msgid ""
 "%s=%s is set, so thread counts are not chosen per job, which affects "
@@ -5260,67 +5278,62 @@ msgstr ""
 "%s=%s সেট করা আছে, তাই প্রতি জবের থ্রেড সংখ্যা নির্বাচন করা হয় না, যা কর্মক্ষমতাকে "
 "প্রভাবিত করে\n"
 
-#: src/mathlib.c:453
+#: src/mathlib.c:472
 #, c-format
 msgid "%s: loaded\n"
 msgstr "%s: লোড হয়েছে\n"
 
-#: src/mathlib.c:523
+#: src/mathlib.c:542
 #, c-format
 msgid "Migrated legacy mathlib index %d to ID '%s'\n"
 msgstr "পুরানো mathlib ইন্ডেক্স %d থেকে ID '%s'-এ স্থানান্তরিত\n"
 
-#: src/mathlib.c:528
+#: src/mathlib.c:547
 #, c-format
 msgid ""
 "Legacy mathlib index %d out of range [0-%d], triggering first-run scan\n"
 msgstr ""
 "পুরানো mathlib ইন্ডেক্স %d পরিসরের বাইরে [0-%d], প্রথম-রান স্ক্যান চালু হচ্ছে\n"
 
-#: src/mathlib.c:576
+#: src/mathlib.c:595
 #, c-format
 msgid "Mathlib ID '%s' not found in available libraries.\n"
 msgstr "Mathlib ID '%s' উপলব্ধ লাইব্রেরিতে পাওয়া যায়নি।\n"
 
-#: src/mathlib.c:578
+#: src/mathlib.c:597
 #, c-format
 msgid "Mathlib '%s' is not available.\n"
 msgstr "Mathlib '%s' উপলব্ধ নয়।\n"
 
-#: src/mathlib.c:583
+#: src/mathlib.c:602
 #, c-format
 msgid "Selected first available mathlib: %s\n"
 msgstr "প্রথম উপলব্ধ mathlib নির্বাচিত: %s\n"
 
-#: src/mathlib.c:683
+#: src/mathlib.c:702
 #, c-format
 msgid "[%d]: mathlib.available=0, skipping: %s\n"
 msgstr "[%d]: mathlib.available=0, বাদ দেওয়া হচ্ছে: %s\n"
 
-#: src/mathlib.c:733
-msgid "Batch Math Library"
-msgstr "ব্যাচ গণিত লাইব্রেরি"
-
-#: src/mathlib.c:734
-#, c-format
+#: src/mathlib.c:751
 msgid ""
 "Selecting a batched math library has no effect unless -j is specified on the "
 "command line. (However, this selection will be saved for next time xnec2c is "
-"opened.)\n"
+"opened.)"
 msgstr ""
-"কমান্ড লাইনে -j নির্দিষ্ট না করলে ব্যাচ গণিত লাইব্রেরি নির্বাচনের কোনো প্রভাব নেই। "
-"(তবে, এই নির্বাচন পরের বার xnec2c খোলার জন্য সংরক্ষিত হবে।)\n"
+"কমান্ড লাইনে -j নির্দিষ্ট না করলে ব্যাচভিত্তিক গণিত লাইব্রেরি নির্বাচনের কোনো প্রভাব "
+"নেই। (তবে পরবর্তী বার xnec2c খোলার জন্য এই নির্বাচন সংরক্ষিত থাকবে।)"
 
-#: src/mathlib.c:773
+#: src/mathlib.c:806
 #, c-format
 msgid "%s: benchmark=%d\n"
 msgstr "%s: বেঞ্চমার্ক=%d\n"
 
-#: src/mathlib.c:844
+#: src/mathlib.c:881
 msgid "Mathlib Help"
 msgstr "Mathlib সাহায্য"
 
-#: src/mathlib.c:845
+#: src/mathlib.c:882
 msgid ""
 "Accelerated math libraries such as ATLAS, OpenBLAS and Intel MKL can speed "
 "up xnec2c EM simulations if available on your platform. Library detection "
@@ -5390,12 +5403,11 @@ msgstr ""
 "\n"
 "কপি-পেস্ট করার জন্য এই লেখাটি টার্মিনালে পাওয়া যায়।\n"
 
-#: src/mathlib.c:880
+#: src/mathlib.c:917
 msgid "Mathlib Benchmark Help"
 msgstr "Mathlib বেঞ্চমার্ক সাহায্য"
 
-#: src/mathlib.c:882
-#, c-format
+#: src/mathlib.c:919
 msgid ""
 "Jobs are forked and run in parallel by xnec2c, whereas threads are used by "
 "the mathlib implementation to parallelize the linear algebra calculation of "
@@ -5487,12 +5499,19 @@ msgstr ""
 "হয় না; সুইপে আপনার প্রসেসরের সংখ্যার চেয়ে গণনার জন্য কম ফ্রিকোয়েন্সি অবশিষ্ট থাকলে "
 "এই সংখ্যাটিই গুরুত্বপূর্ণ।\n"
 
-#: src/mathlib.c:981 src/mathlib.c:991 src/mathlib.c:998 src/mathlib.c:1004
-#: src/mathlib.c:1021 src/mathlib.c:1026 src/mathlib.c:1149
-msgid "Mathlib Benchmark"
-msgstr "Mathlib বেঞ্চমার্ক"
+#: src/mathlib.c:1010
+msgid "Benchmarks are disabled while optimization is activated."
+msgstr "অপ্টিমাইজেশন সক্রিয় থাকাকালীন বেঞ্চমার্ক নিষ্ক্রিয়।"
 
-#: src/mathlib.c:982
+#: src/mathlib.c:1012
+msgid "You must load a NEC2 input file before running benchmarks."
+msgstr "বেঞ্চমার্ক চালানোর আগে একটি NEC2 ইনপুট ফাইল লোড করতে হবে।"
+
+#: src/mathlib.c:1014
+msgid "You must select at least one math library to benchmark"
+msgstr "বেঞ্চমার্কের জন্য কমপক্ষে একটি গণিত লাইব্রেরি নির্বাচন করতে হবে"
+
+#: src/mathlib.c:1040
 #, c-format
 msgid ""
 "%s=%s states the thread count of every library that honors it, so a thread "
@@ -5503,18 +5522,7 @@ msgstr ""
 "বেঞ্চমার্ক প্রতিটি পাসে একই সংখ্যা পরিমাপ করে। থ্রেড সংখ্যা বেঞ্চমার্ক করতে এটি "
 "আনসেট করে পুনরায় চালু করুন।"
 
-#: src/mathlib.c:992
-#, c-format
-msgid "Benchmarks are disabled while optimization is activated."
-msgstr "অপ্টিমাইজেশন সক্রিয় থাকাকালীন বেঞ্চমার্ক নিষ্ক্রিয়।"
-
-#: src/mathlib.c:999
-#, c-format
-msgid "You must load a NEC2 input file before running benchmarks."
-msgstr "বেঞ্চমার্ক চালানোর আগে একটি NEC2 ইনপুট ফাইল লোড করতে হবে।"
-
-#: src/mathlib.c:1005
-#, c-format
+#: src/mathlib.c:1064
 msgid ""
 "Choosing a benchmark other than \"Single Job\" has no effect unless -j is "
 "specified on the command line."
@@ -5522,16 +5530,15 @@ msgstr ""
 "\"Single Job\" ছাড়া অন্য বেঞ্চমার্ক নির্বাচনের কোনো প্রভাব নেই যদি না কমান্ড লাইনে "
 "-j নির্দিষ্ট করা হয়।"
 
-#: src/mathlib.c:1022
-#, c-format
-msgid "You must select at least one math library to benchmark"
-msgstr "বেঞ্চমার্কের জন্য কমপক্ষে একটি গণিত লাইব্রেরি নির্বাচন করতে হবে"
+#: src/mathlib.c:1104 src/mathlib.c:1108 src/mathlib.c:1235
+msgid "Mathlib Benchmark"
+msgstr "Mathlib বেঞ্চমার্ক"
 
-#: src/mathlib.c:1027
+#: src/mathlib.c:1109
 msgid "Run the benchmark now?"
 msgstr "এখন বেঞ্চমার্ক চালাবেন?"
 
-#: src/mathlib.c:1028
+#: src/mathlib.c:1110
 #, c-format
 msgid ""
 "This will run a frequency loop benchmark for each detected linear algebra "
@@ -5581,28 +5588,28 @@ msgstr ""
 "\n"
 "বেঞ্চমার্ক সম্পূর্ণ হলে এই ডায়ালগটি বন্ধ হবে।"
 
-#: src/mathlib.c:1088
+#: src/mathlib.c:1170
 #, c-format
 msgid "Starting %s benchmark (%s %d)\n"
 msgstr "%s বেঞ্চমার্ক শুরু হচ্ছে (%s %d)\n"
 
-#: src/mathlib.c:1098
+#: src/mathlib.c:1180
 #, c-format
-msgid "Benchmark sweep did not run: FR_cards=%d steps_total=%d\n"
-msgstr "বেঞ্চমার্ক সুইপ চালানো হয়নি: FR_cards=%d steps_total=%d\n"
+msgid "Benchmark sweep did not run: FR_cards=%d steps_total=%d sweep=%s\n"
+msgstr "বেঞ্চমার্ক সুইপ চলেনি: FR_cards=%d steps_total=%d sweep=%s\n"
 
-#: src/mathlib.c:1103
+#: src/mathlib.c:1189
 #, c-format
 msgid "   %f seconds (%s %2d) %c\n"
 msgstr "   %f সেকেন্ড (%s %2d) %c\n"
 
-#: src/mathlib.c:1132
+#: src/mathlib.c:1218
 msgid "measured once: this library keeps the thread count it was built with"
 msgstr ""
 "একবার পরিমাপ করা হয়েছে: এই লাইব্রেরি যে থ্রেড সংখ্যা দিয়ে নির্মিত হয়েছিল তা বজায় "
 "রাখে"
 
-#: src/mathlib.c:1144
+#: src/mathlib.c:1230
 #, c-format
 msgid ""
 "\n"
@@ -5611,7 +5618,7 @@ msgstr ""
 "\n"
 "সেরা গণিত লাইব্রেরি: %s (%s %d): %f সেকেন্ড\n"
 
-#: src/mathlib.c:1147
+#: src/mathlib.c:1233
 #, c-format
 msgid ""
 "\n"
@@ -5620,7 +5627,7 @@ msgstr ""
 "\n"
 "কোনো ফল পাওয়া যায়নি?  এটি একটি বাগ।"
 
-#: src/mathlib.c:1200
+#: src/mathlib.c:1293
 #, c-format
 msgid ""
 "\n"
@@ -5648,39 +5655,28 @@ msgstr ""
 "* আরো বিস্তারিতের জন্য mkl_set_threading_layer() সম্পর্কে Intel-এর ডকুমেন্টেশন "
 "দেখুন।\n"
 
-#: src/mathlib.c:1433
+#: src/mathlib.c:1526
 #, c-format
 msgid "%s: thread count cannot be bounded, dlsym(%s): %s\n"
 msgstr "%s: থ্রেড সংখ্যা সীমাবদ্ধ করা যায় না, dlsym(%s): %s\n"
 
 # xnec2c-exempt: name
-#: src/mathlib.c:1481
+#: src/mathlib.c:1574
 #, c-format
 msgid "dlsym(mkl_set_threading_layer): %s\n"
 msgstr ""
 
-# xnec2c-exempt: notation
-#: src/matrix.c:1239
-#, c-format
-msgid "pivot(%d)= %16.8E\n"
-msgstr ""
-
-#: src/matrix.c:1273
-#, c-format
-msgid "LU Decomposition Failed: %d\n"
-msgstr "LU বিয়োজন ব্যর্থ: %d\n"
-
-#: src/matrix.c:1352
+#: src/matrix.c:1450
 #, c-format
 msgid "symmetry error - nrow:%d ncol:%d\n"
 msgstr "প্রতিসাম্য ত্রুটি - nrow:%d ncol:%d\n"
 
-#: src/matrix.c:1353
+#: src/matrix.c:1451
 #, c-format
 msgid "Symmetry error"
 msgstr "প্রতিসাম্য ত্রুটি"
 
-#: src/matrix.c:1457
+#: src/matrix.c:1555
 #, c-format
 msgid "Solving Failed: %d\n"
 msgstr "সমাধান ব্যর্থ: %d\n"
@@ -6051,67 +6047,21 @@ msgstr ""
 msgid "mem-report %s:   frame %d %s\n"
 msgstr "mem-report %s:   ফ্রেম %d %s\n"
 
-#: src/nec2_model.c:297 src/nec2_model.c:301 src/nec2_model.c:305
+#: src/nec2_model.c:321 src/nec2_model.c:325 src/nec2_model.c:329
 msgid "Card"
 msgstr "কার্ড"
 
-#: src/nec2_model.c:409
+#: src/nec2_model.c:433
 msgid "--- NEC2 Input File created or edited by "
 msgstr "--- NEC2 ইনপুট ফাইল তৈরি বা সম্পাদনা করেছেন "
 
-#: src/nec2_model.c:426
+#: src/nec2_model.c:450
 msgid "--- End Comments ---"
 msgstr "--- মন্তব্য সমাপ্ত ---"
 
-#: src/nec2_model.c:592
-#, c-format
-msgid ""
-"List_Comments():\n"
-"Error reading input file\n"
-"Unexpected EOF (End of File)"
-msgstr ""
-"List_Comments():\n"
-"ইনপুট ফাইল পড়তে ত্রুটি\n"
-"অপ্রত্যাশিত EOF (ফাইলের শেষ)"
-
-#: src/nec2_model.c:602
-#, c-format
-msgid ""
-"List_Comments():\n"
-"Error reading input file\n"
-"Comment mnemonic short or missing"
-msgstr ""
-"List_Comments():\n"
-"ইনপুট ফাইল পড়তে ত্রুটি\n"
-"মন্তব্য মেমোনিক সংক্ষিপ্ত বা অনুপস্থিত"
-
-#: src/nec2_model.c:902
+#: src/nec2_model.c:1050
 msgid "End Comments"
 msgstr "মন্তব্য সমাপ্ত"
-
-#: src/network.c:653
-#, c-format
-msgid "improper load type chosen, requested type is %d\n"
-msgstr "অনুচিত লোড প্রকার নির্বাচিত, অনুরোধকৃত প্রকার হল %d\n"
-
-#: src/network.c:654
-#, c-format
-msgid "Improper load type chose"
-msgstr "অনুচিত লোড প্রকার নির্বাচিত"
-
-#: src/network.c:742
-#, c-format
-msgid "loading data card error, no segment has an itag = %d\n"
-msgstr "ডেটা কার্ড লোড করতে ত্রুটি, কোনো সেগমেন্টে itag = %d নেই\n"
-
-#: src/network.c:743
-#, c-format
-msgid ""
-"Loading data card\n"
-"Tag number mismatch error"
-msgstr ""
-"ডেটা কার্ড লোড করা হচ্ছে\n"
-"ট্যাগ নম্বর অমিল ত্রুটি"
 
 #: src/opengl-engine/opengl_axes.c:130
 #, c-format
@@ -6495,78 +6445,59 @@ msgstr "গণনা: weight × reduce(transform(value, target, exp))"
 msgid "Remove this objective"
 msgstr "এই উদ্দেশ্যটি সরান"
 
-#: src/opt_ui_goals.c:321
+#: src/opt_ui_goals.c:322
 msgid "Measurement"
 msgstr "পরিমাপ"
 
-#: src/opt_ui_goals.c:322 src/sy_overrides.c:819
+#: src/opt_ui_goals.c:323 src/sy_overrides.c:825
 msgid "Value"
 msgstr "মান"
 
-#: src/opt_ui_goals.c:323
+#: src/opt_ui_goals.c:324
 msgid "Transform →"
 msgstr "রূপান্তর →"
 
-#: src/opt_ui_goals.c:324
+#: src/opt_ui_goals.c:325
 msgid "Target"
 msgstr "লক্ষ্য"
 
-#: src/opt_ui_goals.c:325
+#: src/opt_ui_goals.c:326
 msgid "Exp →"
 msgstr "সূচক →"
 
-#: src/opt_ui_goals.c:326
+#: src/opt_ui_goals.c:327
 msgid "Reduce →"
 msgstr "সমষ্টিকরণ →"
 
-#: src/opt_ui_goals.c:327
+#: src/opt_ui_goals.c:328
 msgid "Weight"
 msgstr "ভার"
 
-#: src/opt_ui_goals.c:328
+#: src/opt_ui_goals.c:329
 msgid "MHz lo"
 msgstr "নিম্নসীমা MHz"
 
-#: src/opt_ui_goals.c:329
+#: src/opt_ui_goals.c:330
 msgid "MHz hi →"
 msgstr "ঊর্ধ্বসীমা MHz →"
 
-#: src/opt_ui_goals.c:330
+#: src/opt_ui_goals.c:331
 msgid "Formula →"
 msgstr "সূত্র →"
 
-#: src/opt_ui_goals.c:331
+#: src/opt_ui_goals.c:332
 msgid "Score"
 msgstr "স্কোর"
 
-#: src/opt_ui_goals.c:360
+#: src/opt_ui_goals.c:361
 msgid "Optimizer minimizes this value"
 msgstr "অপ্টিমাইজার এই মানটি সর্বনিম্ন করে"
 
-#: src/opt_ui_goals.c:367
+#: src/opt_ui_goals.c:368
 msgid "+ Add Metric"
 msgstr "+ পরিমাপসূচক যোগ করুন"
 
-#: src/opt_ui_session.c:95
-#, c-format
-msgid "%s  [Complete]"
-msgstr "%s  [সম্পন্ন]"
-
-#: src/opt_ui_session.c:99
-#, c-format
-msgid "opt_ui: optimization finished, best fitness: %.6g\n"
-msgstr "opt_ui: অপ্টিমাইজেশন সম্পন্ন, সেরা ফিটনেস: %.6g\n"
-
-#: src/opt_ui_session.c:138
-#, c-format
-msgid ""
-"No variables are flagged for optimization.\n"
-"Check the Opt column for variables to optimize."
-msgstr ""
-"অপ্টিমাইজেশনের জন্য কোনো চলক চিহ্নিত নেই।\n"
-"যেসব চলক অপ্টিমাইজ করবেন, সেগুলো অপ্টিমাইজেশন কলামে চিহ্নিত করুন।"
-
-#: src/opt_ui_session.c:171
+#: src/opt_ui_session.c:76
 #, c-format
 msgid ""
 "%d variable(s) have min >= max: %s\n"
@@ -6575,8 +6506,7 @@ msgstr ""
 "%d টি চলকের সর্বনিম্ন মান >= সর্বোচ্চ মান: %s\n"
 "অপ্টিমাইজেশনের প্রতিটি চলকের জন্য আলাদা সর্বনিম্ন ও সর্বোচ্চ মান নির্ধারণ করুন।"
 
-#: src/opt_ui_session.c:201
-#, c-format
+#: src/opt_ui_session.c:116
 msgid ""
 "No fitness goals are enabled.\n"
 "Check at least one metric in the Fitness Goals grid."
@@ -6584,11 +6514,37 @@ msgstr ""
 "উপযোগিতার কোনো লক্ষ্য সক্রিয় নেই।\n"
 "উপযোগিতার লক্ষ্য ছকে অন্তত একটি পরিমাপসূচক চিহ্নিত করুন।"
 
-#: src/opt_ui_session.c:292
+#: src/opt_ui_session.c:143
+msgid ""
+"No variables are flagged for optimization.\n"
+"Check the Opt column for variables to optimize."
+msgstr ""
+"অপ্টিমাইজেশনের জন্য কোনো চলক চিহ্নিত নেই।\n"
+"যেসব চলক অপ্টিমাইজ করবেন, সেগুলো অপ্টিমাইজেশন কলামে চিহ্নিত করুন।"
+
+#: src/opt_ui_session.c:182
+msgid ""
+"An optimization is running.\n"
+"Wait for it to finish or press Cancel Optimization."
+msgstr ""
+"একটি অপ্টিমাইজেশন চলছে।\n"
+"এটি শেষ হওয়া পর্যন্ত অপেক্ষা করুন অথবা অপ্টিমাইজেশন বাতিল করুন চাপুন।"
+
+#: src/opt_ui_session.c:255
+#, c-format
+msgid "%s  [Complete]"
+msgstr "%s  [সম্পন্ন]"
+
+#: src/opt_ui_session.c:259
+#, c-format
+msgid "opt_ui: optimization finished, best fitness: %.6g\n"
+msgstr "opt_ui: অপ্টিমাইজেশন সম্পন্ন, সেরা ফিটনেস: %.6g\n"
+
+#: src/opt_ui_session.c:393
 msgid "Starting..."
 msgstr "শুরু হচ্ছে..."
 
-#: src/opt_ui_session.c:302
+#: src/opt_ui_session.c:403
 #, c-format
 msgid ""
 "Optimization failed to start.\n"
@@ -6597,7 +6553,7 @@ msgstr ""
 "অপ্টিমাইজেশন শুরু করা যায়নি।\n"
 "বিস্তারিত জানতে টার্মিনাল দেখুন।"
 
-#: src/opt_ui_session.c:349
+#: src/opt_ui_session.c:450
 #, c-format
 msgid ""
 "Pass %d/%d  Iter %d  Evals %d  Fitness %.6g  Best %.6g  Stagnant %d  Cache "
@@ -6915,16 +6871,7 @@ msgstr "var '%s' round_result আকার অমিল\n"
 msgid "var '%s' round_result has element <= 0\n"
 msgstr "var '%s' round_result-এ উপাদান <= 0 আছে\n"
 
-#: src/radiation.c:1095
-#, c-format
-msgid ""
-"Average gain %.4f exceeds expected %.4f; check RP theta/phi ranges or model "
-"geometry\n"
-msgstr ""
-"গড় গেইন %.4f প্রত্যাশিত %.4f ছাড়িয়ে গেছে; RP theta/phi পরিসর বা মডেল জ্যামিতি "
-"পরীক্ষা করুন\n"
-
-#: src/radiation.c:1099
+#: src/radiation.c:1122
 #, c-format
 msgid ""
 "Average gain: %.4f (%.2f dBi), efficiency: %.1f%%, solid angle: %.4f * pi "
@@ -6971,12 +6918,12 @@ msgstr ""
 "গেইন রিডআউট %s-এ স্কেল করা হয়েছে, পূর্ববর্তী সেশন থেকে পুনরুদ্ধার করা হয়েছে; মোট "
 "গেইন পড়তে মোট গেইন নির্বাচন করুন\n"
 
-#: src/rc_config.c:1558
+#: src/rc_config.c:1561
 #, c-format
 msgid "stat failed for %s: %s\n"
 msgstr "%s-এর জন্য stat ব্যর্থ: %s\n"
 
-#: src/rc_config.c:1564
+#: src/rc_config.c:1567
 #, c-format
 msgid ""
 "Fixed %s directory permissions from 0%o to 0%o from bug introduced in "
@@ -6985,47 +6932,47 @@ msgstr ""
 "%s ডিরেক্টরির অনুমতি 4e62893b-এ প্রবর্তিত বাগ থেকে 0%o থেকে 0%o-তে ঠিক করা "
 "হয়েছে।\n"
 
-#: src/rc_config.c:1597
+#: src/rc_config.c:1600
 #, c-format
 msgid "%s:%d: Line not parsed: %s\n"
 msgstr "%s:%d: লাইন পার্স করা হয়নি: %s\n"
 
-#: src/rc_config.c:1603
+#: src/rc_config.c:1606
 #, c-format
 msgid "%s:%d: Early end of file for %s: %s \n"
 msgstr "%s:%d: %s-এর জন্য ফাইলের অকালীন শেষ: %s \n"
 
-#: src/rc_config.c:1628
+#: src/rc_config.c:1631
 #, c-format
 msgid "%s:%d: parse error (%s): %s \n"
 msgstr "%s:%d: পার্স ত্রুটি (%s): %s \n"
 
-#: src/rc_config.c:1642
+#: src/rc_config.c:1645
 #, c-format
 msgid "Invalid sky model index %d in config, resetting to default\n"
 msgstr "কনফিগে অবৈধ sky মডেল সূচক %d, ডিফল্টে পুনরায় সেট করা হচ্ছে\n"
 
-#: src/rc_config.c:1648
+#: src/rc_config.c:1651
 #, c-format
 msgid "Invalid earth model index %d in config, resetting to default\n"
 msgstr "কনফিগে অবৈধ earth মডেল সূচক %d, ডিফল্টে পুনরায় সেট করা হচ্ছে\n"
 
-#: src/rc_config.c:1654
+#: src/rc_config.c:1657
 #, c-format
 msgid "Invalid interp method %d in config, resetting to default\n"
 msgstr "কনফিগে অবৈধ interp পদ্ধতি %d, ডিফল্টে পুনরায় সেট করা হচ্ছে\n"
 
-#: src/rc_config.c:1662
+#: src/rc_config.c:1665
 #, c-format
 msgid "Invalid flow visualization mode %d in config, resetting to default\n"
 msgstr "কনফিগে অবৈধ প্রবাহ ভিজ্যুয়ালাইজেশন মোড %d, ডিফল্টে রিসেট করা হচ্ছে\n"
 
-#: src/rc_config.c:1827
+#: src/rc_config.c:1830
 #, c-format
 msgid "batch mode: skipping configuration save\n"
 msgstr "ব্যাচ মোড: কনফিগারেশন সংরক্ষণ এড়িয়ে যাওয়া হচ্ছে\n"
 
-#: src/rc_config.c:1849
+#: src/rc_config.c:1852
 #, c-format
 msgid "cannot open xnec2c's config file %s: %s\n"
 msgstr "xnec2c-এর কনফিগ ফাইল %s খোলা যাচ্ছে না: %s\n"
@@ -7066,21 +7013,7 @@ msgstr "মাটি মডেল"
 msgid "Interpolation"
 msgstr "ইন্টারপোলেশন"
 
-#: src/rdpattern_ui.c:42
-msgid ""
-"Animation requires near field data.\n"
-"\n"
-"E-field animation: Add NE card to NEC file\n"
-"H-field animation: Add NH card to NEC file\n"
-"Poynting vector: Add both NE and NH cards"
-msgstr ""
-"অ্যানিমেশনের জন্য নিকট ক্ষেত্র ডেটা প্রয়োজন।\n"
-"\n"
-"E-ফিল্ড অ্যানিমেশন: NEC ফাইলে NE কার্ড যোগ করুন\n"
-"H-ফিল্ড অ্যানিমেশন: NEC ফাইলে NH কার্ড যোগ করুন\n"
-"পয়েন্টিং ভেক্টর: NE এবং NH উভয় কার্ড যোগ করুন"
-
-#: src/rdpattern_ui.c:62
+#: src/rdpattern_ui.c:52
 msgid ""
 "Choose the static near-field vector presentation.\n"
 "Close the animation window to enable this setting."
@@ -7088,7 +7021,7 @@ msgstr ""
 "স্ট্যাটিক নিকট ক্ষেত্র ভেক্টর উপস্থাপনা নির্বাচন করুন।\n"
 "এই সেটিং সক্রিয় করতে অ্যানিমেশন উইন্ডো বন্ধ করুন।"
 
-#: src/rdpattern_ui.c:64
+#: src/rdpattern_ui.c:54
 msgid ""
 "Choose the static near-field vector presentation.\n"
 "Applies while the animation window is closed."
@@ -7096,22 +7029,22 @@ msgstr ""
 "স্ট্যাটিক নিকট ক্ষেত্র ভেক্টর উপস্থাপনা নির্বাচন করুন।\n"
 "অ্যানিমেশন উইন্ডো বন্ধ থাকলে প্রযোজ্য।"
 
-#: src/rdpattern_ui.c:132
+#: src/rdpattern_ui.c:122
 #, c-format
 msgid "gain_style %d out of range [0..%d], defaulting to GS_LINP\n"
 msgstr "gain_style %d পরিসরের বাইরে [0..%d], GS_LINP-এ ডিফল্ট করা হচ্ছে\n"
 
-#: src/rdpattern_ui.c:547
+#: src/rdpattern_ui.c:507
 msgid "Gain in the direction of the viewer, for the current view angles."
 msgstr "বর্তমান ভিউ কোণের জন্য ভিউয়ারের দিকে গেইন।"
 
-#: src/rdpattern_ui.c:549
+#: src/rdpattern_ui.c:509
 msgid ""
 "Brightness temperature in the direction of the viewer, for the current view "
 "angles."
 msgstr "বর্তমান ভিউ কোণের জন্য ভিউয়ারের দিকে ব্রাইটনেস তাপমাত্রা।"
 
-#: src/rdpattern_ui.c:569 src/rdpattern_ui.c:575
+#: src/rdpattern_ui.c:529 src/rdpattern_ui.c:535
 msgid ""
 "Observation elevation angle. Shifts sky/earth boundary for antenna "
 "temperature evaluation. 0° = horizon."
@@ -7119,7 +7052,7 @@ msgstr ""
 "পর্যবেক্ষণ উন্নতি কোণ। অ্যান্টেনা তাপমাত্রা মূল্যায়নের জন্য আকাশ/পৃথিবী সীমানা "
 "স্থানান্তর করে। 0° = দিগন্ত।"
 
-#: src/rdpattern_ui.c:572 src/rdpattern_ui.c:578
+#: src/rdpattern_ui.c:532 src/rdpattern_ui.c:538
 msgid ""
 "Observation elevation for antenna temperature.\n"
 "Select Gain Style → Noise Temperature to enable."
@@ -7127,13 +7060,13 @@ msgstr ""
 "অ্যান্টেনা তাপমাত্রার জন্য পর্যবেক্ষণ উন্নতি কোণ।\n"
 "সক্রিয় করতে Gain Style → Noise Temperature নির্বাচন করুন।"
 
-#: src/rdpattern_ui.c:581
+#: src/rdpattern_ui.c:541
 msgid ""
 "Independent sky, earth, and interpolation selectors for noise temperature "
 "models."
 msgstr "নয়েজ তাপমাত্রা মডেলের জন্য স্বাধীন sky, earth এবং ইন্টারপোলেশন নির্বাচক।"
 
-#: src/rdpattern_ui.c:583
+#: src/rdpattern_ui.c:543
 msgid ""
 "Sky and earth noise temperature models.\n"
 "Select Gain Style → Noise Temperature to enable."
@@ -7141,83 +7074,83 @@ msgstr ""
 "Sky এবং earth নয়েজ তাপমাত্রা মডেল।\n"
 "সক্রিয় করতে Gain Style → Noise Temperature নির্বাচন করুন।"
 
-#: src/rdpattern_ui.c:725
+#: src/rdpattern_ui.c:686
 msgid "Shift+Scroll to Scale Structure"
 msgstr "স্ট্রাকচার স্কেল করতে Shift+Scroll ব্যবহার করুন"
 
-#: src/rdpattern_ui.c:866
+#: src/rdpattern_ui.c:827
 msgid "Total Gain"
 msgstr "মোট গেইন"
 
-#: src/rdpattern_ui.c:867
+#: src/rdpattern_ui.c:828
 msgid "Horizontal Polarization"
 msgstr "অনুভূমিক পোলারাইজেশন"
 
-#: src/rdpattern_ui.c:868
+#: src/rdpattern_ui.c:829
 msgid "Vertical Polarization"
 msgstr "উল্লম্ব পোলারাইজেশন"
 
-#: src/rdpattern_ui.c:869
+#: src/rdpattern_ui.c:830
 msgid "RH Circular Polarization"
 msgstr "RH বৃত্তাকার পোলারাইজেশন"
 
-#: src/rdpattern_ui.c:870
+#: src/rdpattern_ui.c:831
 msgid "LH Circular Polarization"
 msgstr "LH বৃত্তাকার পোলারাইজেশন"
 
-#: src/rdpattern_ui.c:921
+#: src/rdpattern_ui.c:882
 msgid "Linear Power"
 msgstr "রৈখিক পাওয়ার"
 
-#: src/rdpattern_ui.c:922
+#: src/rdpattern_ui.c:883
 msgid "Linear Voltage"
 msgstr "রৈখিক ভোল্টেজ"
 
-#: src/rdpattern_ui.c:923
+#: src/rdpattern_ui.c:884
 msgid "ARRL Scale"
 msgstr "ARRL স্কেল"
 
-#: src/rdpattern_ui.c:924
+#: src/rdpattern_ui.c:885
 msgid "Logarithmic Scale"
 msgstr "লগারিদমিক স্কেল"
 
-#: src/rdpattern_ui.c:925
+#: src/rdpattern_ui.c:886
 msgid "Noise Temperature"
 msgstr "নয়েজ তাপমাত্রা"
 
-#: src/rdpattern_ui.c:926
+#: src/rdpattern_ui.c:887
 msgid "Noise Temp (log scale)"
 msgstr "নয়েজ তাপমাত্রা (লগ স্কেল)"
 
-#: src/rdpattern_ui.c:944
+#: src/rdpattern_ui.c:905
 msgid "Radiation Pattern: - "
 msgstr "বিকিরণ প্যাটার্ন: - "
 
-#: src/rdpattern_ui.c:956
+#: src/rdpattern_ui.c:917
 msgid " - Sky:"
 msgstr " - আকাশ:"
 
-#: src/rdpattern_ui.c:958
+#: src/rdpattern_ui.c:919
 msgid " - Earth:"
 msgstr " - মাটি:"
 
-#: src/rdpattern_ui.c:968
+#: src/rdpattern_ui.c:929
 msgid "Near Fields:"
 msgstr "নিকট ক্ষেত্রসমূহ:"
 
-#: src/rdpattern_ui.c:970
+#: src/rdpattern_ui.c:931
 msgid " - E Field"
 msgstr " - E ক্ষেত্র"
 
-#: src/rdpattern_ui.c:972
+#: src/rdpattern_ui.c:933
 msgid " - H Field"
 msgstr " - H ক্ষেত্র"
 
-#: src/rdpattern_ui.c:974
+#: src/rdpattern_ui.c:935
 msgid " - Poynting Vector"
 msgstr " - পয়েন্টিং ভেক্টর"
 
-#: src/rdpattern_ui.c:985
+#: src/rdpattern_ui.c:946
 msgid "Frequency Data Plots - "
 msgstr "ফ্রিকোয়েন্সি ডেটা প্লট - "
 
@@ -7321,7 +7254,7 @@ msgstr "সাধারণ"
 msgid "Color"
 msgstr "রং"
 
-#: src/settings/render_settings_common.c:142 src/sy_overrides.c:1140
+#: src/settings/render_settings_common.c:142 src/sy_overrides.c:1146
 #, c-format
 msgid "failed to load glade: %s\n"
 msgstr "glade লোড করতে ব্যর্থ: %s\n"
@@ -7370,16 +7303,6 @@ msgstr "সমাপ্তির অনুরোধ পাওয়া গেছ
 #, c-format
 msgid "default exit with signal: %d\n"
 msgstr "সিগন্যাল দিয়ে ডিফল্ট প্রস্থান: %d\n"
-
-#: src/somnec.c:302
-#, c-format
-msgid "Hankel not valid for z = 0"
-msgstr "Z = 0 এর জন্য Hankel বৈধ নয়"
-
-#: src/somnec.c:807
-#, c-format
-msgid "No convergence"
-msgstr "অভিসারণ নেই"
 
 #: src/sy_expr.c:137
 msgid "(further errors suppressed)\n"
@@ -7449,54 +7372,60 @@ msgstr "বিকৃত লাইন (কোলন নেই): %s"
 msgid "Loaded %d symbol overrides from %s\n"
 msgstr "%d প্রতীক ওভাররাইড %s থেকে লোড হয়েছে\n"
 
-#: src/sy_expr.c:1471
+#: src/sy_expr.c:1510
 #, c-format
 msgid "cannot open %s for writing: %s\n"
 msgstr "%s লেখার জন্য খোলা যাচ্ছে না: %s\n"
 
-#: src/sy_expr.c:1493
+#: src/sy_expr.c:1532
 #, c-format
 msgid "Saved %d symbol overrides to %s\n"
 msgstr "%d প্রতীক ওভাররাইড %s-এ সংরক্ষিত হয়েছে\n"
 
-#: src/sy_overrides.c:819
+#: src/sy_overrides.c:825
 msgid "Symbol"
 msgstr "প্রতীক"
 
-#: src/sy_overrides.c:819
+#: src/sy_overrides.c:825
 msgid "Override"
 msgstr "ওভাররাইড"
 
-#: src/sy_overrides.c:819
+#: src/sy_overrides.c:825
 msgid "Opt"
 msgstr "অপ্টিমাইজেশন"
 
-#: src/sy_overrides.c:819
+#: src/sy_overrides.c:825
 msgid "Min"
 msgstr "সর্বনিম্ন"
 
-#: src/sy_overrides.c:819
+#: src/sy_overrides.c:825
 msgid "Max"
 msgstr "সর্বোচ্চ"
 
-#: src/sy_overrides.c:819
+#: src/sy_overrides.c:825
 msgid "Expression"
 msgstr "রাশি"
 
-#: src/sy_overrides.c:1154
+#: src/sy_overrides.c:1160
 #, c-format
 msgid "failed to get widgets from glade\n"
 msgstr "glade থেকে উইজেট পেতে ব্যর্থ\n"
 
-#: src/sy_overrides.c:1272
+#: src/sy_overrides.c:1376
+#, c-format
+msgid "Symbol Overrides lists no symbol %s, so no override box takes focus\n"
+msgstr ""
+"প্রতীক ওভাররাইড তালিকায় %s প্রতীক নেই, তাই কোনো ওভাররাইড বক্স ফোকাস পায় না\n"
+
+#: src/sy_overrides.c:1426
 msgid "Input Symbols"
 msgstr "ইনপুট প্রতীকসমূহ"
 
-#: src/sy_overrides.c:1289
+#: src/sy_overrides.c:1443
 msgid "Calculated Symbols"
 msgstr "গণনাকৃত প্রতীকসমূহ"
 
-#: src/sy_overrides.c:1534
+#: src/sy_overrides.c:1691
 msgid ""
 "Controls whether this parameter overrides the NEC model value.\n"
 "Uncheck Opt to control independently."
@@ -7539,47 +7468,39 @@ msgstr "theme '%s' পাওয়া যায়নি, লিগ্যাস�
 msgid "width '%s' invalid, keeping current value\n"
 msgstr "width '%s' অবৈধ, বর্তমান মান রাখা হচ্ছে\n"
 
-#: src/utils.c:300 src/utils.c:305
-#, c-format
-msgid ""
-"\n"
-"=== Notice: %s ===\n"
-"%s\n"
-"\n"
-msgstr ""
-"\n"
-"=== বিজ্ঞপ্তি: %s ===\n"
-"%s\n"
-"\n"
-
-#: src/utils.c:452 src/utils.c:454
+#: src/utils.c:638 src/utils.c:640
 #, c-format
 msgid "Stop during freq loop, deadlock prevented: %s\n"
 msgstr "ফ্রিকোয়েন্সি লুপের সময় থামুন, ডেডলক প্রতিরোধ করা হয়েছে: %s\n"
 
-#: src/utils.c:744
+#: src/utils.c:943
 #, c-format
 msgid "applying an OpenMP budget of %d threads\n"
 msgstr "%d থ্রেডের একটি OpenMP বাজেট প্রয়োগ করা হচ্ছে\n"
 
-#: src/utils.c:759
+#: src/utils.c:958
 #, c-format
 msgid "%s[%d]: %f seconds\n"
 msgstr "%s[%d]: %f সেকেন্ড\n"
 
-#: src/utils.c:1224
+#: src/utils.c:983
+#, c-format
+msgid "xnec2c[%d]: %s: Failed to open file: %s\n"
+msgstr "xnec2c[%d]: %s: ফাইল খুলতে ব্যর্থ: %s\n"
+
+#: src/utils.c:1423
 #, c-format
 msgid "  Backtrace:\n"
 msgstr "  ব্যাকট্রেস:\n"
 
 # xnec2c-exempt: symbol
-#: src/utils.c:1226
+#: src/utils.c:1425
 #, c-format
 msgid "    %d. %s\n"
 msgstr ""
 
 # xnec2c-exempt: symbol
-#: src/utils.c:1253
+#: src/utils.c:1452
 #, c-format
 msgid "%s:\n"
 msgstr ""
@@ -7620,44 +7541,26 @@ msgstr ""
 "validation: পুনরুৎপাদনযোগ্যতার জন্য স্ট্রাকচার ভিউয়ার ডিফল্ট ওরিয়েন্টেশনে রিসেট করা "
 "হয়েছে\n"
 
-#: src/validation_dump.c:621 src/validation_dump.c:627
+#: src/validation_dump.c:621
 msgid "Validation Tree"
 msgstr "ভ্যালিডেশন ট্রি"
 
 #: src/validation_dump.c:621
 #, c-format
-msgid "Cannot save: frequency loop not done"
-msgstr "সংরক্ষণ করা যাবে না: ফ্রিকোয়েন্সি লুপ শেষ হয়নি"
-
-#: src/validation_dump.c:627
-#, c-format
 msgid "Cannot create output directory"
 msgstr "আউটপুট ডিরেক্টরি তৈরি করা যাচ্ছে না"
 
-#: src/validation_dump.c:659
+#: src/validation_dump.c:653
 #, c-format
 msgid "validation tree written to: %s\n"
 msgstr "ভ্যালিডেশন ট্রি লেখা হয়েছে: %s\n"
 
-#: src/xnec2c.c:319
-#, c-format
-msgid ""
-"complex dielectric constant from file: %12.5E%+12.5Ej, requested: %12.5E"
-"%+12.5Ej\n"
-msgstr ""
-"ফাইল থেকে জটিল পরাবৈদ্যুতিক ধ্রুবক: %12.5E%+12.5Ej, অনুরোধকৃত: %12.5E%+12.5Ej\n"
-
-#: src/xnec2c.c:322
-#, c-format
-msgid "Ground_Parameters():Error in ground parameters"
-msgstr "Ground_Parameters():গ্রাউন্ড প্যারামিটারে ত্রুটি"
-
-#: src/xnec2c.c:793
+#: src/xnec2c.c:810
 #, c-format
 msgid "%.6f MHz: %f seconds. (%s)\n"
 msgstr "%.6f MHz: %f সেকেন্ড। (%s)\n"
 
-#: src/xnec2c.c:1124
+#: src/xnec2c.c:1175
 #, c-format
 msgid ""
 "step %d raced: dispatched %.6f MHz, current %.6f MHz; will recalculate\n"
@@ -7665,105 +7568,105 @@ msgstr ""
 "ধাপ %d রেস করেছে: প্রেরণ করা হয়েছে %.6f MHz, বর্তমান %.6f MHz; পুনরায় গণনা করা "
 "হবে\n"
 
-#: src/xnec2c.c:1283
+#: src/xnec2c.c:1412
 #, c-format
 msgid "child %d has invalid pipe fd during forked collect\n"
 msgstr "চাইল্ড %d ফর্কড কালেক্টের সময় অবৈধ পাইপ fd আছে\n"
 
-#: src/xnec2c.c:1331
+#: src/xnec2c.c:1460
 #, c-format
 msgid "Failed to read data from forked child\n"
 msgstr "ফর্ক করা চাইল্ড থেকে ডেটা পড়তে ব্যর্থ\n"
 
-#: src/xnec2c.c:1600
+#: src/xnec2c.c:1729
 #, c-format
 msgid "nearest step %g MHz differs from requested %g MHz\n"
 msgstr "নিকটতম ধাপ %g MHz অনুরোধকৃত %g MHz থেকে ভিন্ন\n"
 
-#: src/xnec2c.c:1604
+#: src/xnec2c.c:1733
 #, c-format
 msgid "post-sweep frequency set to %.4f MHz (VSWR %.2f)\n"
 msgstr "সুইপ-পরবর্তী ফ্রিকোয়েন্সি %.4f MHz-এ নির্ধারিত (VSWR %.2f)\n"
 
-#: src/xnec2c.c:1642
+#: src/xnec2c.c:1774
 #, c-format
 msgid "Frequency loop elapsed time: %f seconds. (%s)\n"
 msgstr "ফ্রিকোয়েন্সি লুপ অতিবাহিত সময়: %f সেকেন্ড। (%s)\n"
 
-#: src/xnec2c.c:1687
+#: src/xnec2c.c:1823
 #, c-format
 msgid "batch canvas %d drew no frame at %dx%d\n"
 msgstr "ব্যাচ ক্যানভাস %d %dx%d-এ কোনো ফ্রেম আঁকেনি\n"
 
-#: src/xnec2c.c:1816
+#: src/xnec2c.c:1952
 #, c-format
 msgid "radiation pattern PNG capture: no computed step for %s\n"
 msgstr "বিকিরণ প্যাটার্ন PNG ক্যাপচার: %s-এর জন্য কোনো গণিতকৃত ধাপ নেই\n"
 
-#: src/xnec2c.c:1887
+#: src/xnec2c.c:2023
 #, c-format
 msgid "radiation pattern PNG capture failed for %s\n"
 msgstr "%s-এর জন্য বিকিরণ প্যাটার্ন PNG ক্যাপচার ব্যর্থ হয়েছে\n"
 
-#: src/xnec2c.c:1893
+#: src/xnec2c.c:2029
 #, c-format
 msgid "radiation pattern PNG save failed for %s: %s\n"
 msgstr "%s-এর জন্য বিকিরণ প্যাটার্ন PNG সংরক্ষণ ব্যর্থ হয়েছে: %s\n"
 
-#: src/xnec2c.c:1898
+#: src/xnec2c.c:2034
 #, c-format
 msgid "wrote radiation pattern PNG: %s\n"
 msgstr "বিকিরণ প্যাটার্ন PNG লেখা হয়েছে: %s\n"
 
-#: src/xnec2c.c:1935
+#: src/xnec2c.c:2071
 #, c-format
 msgid "multiple radiation pattern PNG formats require a .png filename: %s\n"
 msgstr "একাধিক বিকিরণ প্যাটার্ন PNG বিন্যাসের জন্য একটি .png ফাইলনাম প্রয়োজন: %s\n"
 
-#: src/xnec2c.c:1992
+#: src/xnec2c.c:2128
 #, c-format
 msgid "--%s capture failed for %s\n"
 msgstr "--%s %s-এর ক্যাপচার ব্যর্থ হয়েছে\n"
 
-#: src/xnec2c.c:1996
+#: src/xnec2c.c:2132
 #, c-format
 msgid "--%s save failed for %s: %s\n"
 msgstr "--%s %s-এর সংরক্ষণ ব্যর্থ হয়েছে: %s\n"
 
-#: src/xnec2c.c:2001
+#: src/xnec2c.c:2137
 #, c-format
 msgid "--%s wrote %s\n"
 msgstr "--%s %s লেখা হয়েছে\n"
 
-#: src/xnec2c.c:2042
+#: src/xnec2c.c:2178
 #, c-format
 msgid "--write-rdpat-png requires --batch\n"
 msgstr "--write-rdpat-png-এর জন্য --batch প্রয়োজন\n"
 
-#: src/xnec2c.c:2051
+#: src/xnec2c.c:2187
 #, c-format
 msgid "--%s requires --batch\n"
 msgstr "--%s-এর জন্য --batch প্রয়োজন\n"
 
-#: src/xnec2c.c:2131
+#: src/xnec2c.c:2268
 #, c-format
 msgid "sweep runs %d workers of %d threads each\n"
 msgstr "সুইপ প্রতিটিতে %d থ্রেডের %d কর্মী চালায়\n"
 
-#: src/xnec2c.c:2425
+#: src/xnec2c.c:2585
 #, c-format
 msgid "failed to start Frequency_Loop_Thread\n"
 msgstr "Frequency_Loop_Thread শুরু করতে ব্যর্থ\n"
 
-#: src/xnec2c.c:2605
+#: src/xnec2c.c:2780
 msgid "Frequency Sweep"
 msgstr "ফ্রিকোয়েন্সি সুইপ"
 
-#: src/xnec2c.c:2606
+#: src/xnec2c.c:2781
 msgid "Recalculate the frequency sweep?"
 msgstr "ফ্রিকোয়েন্সি সুইপ কি পুনরায় গণনা করা হবে?"
 
-#: src/xnec2c.c:2607
+#: src/xnec2c.c:2782
 #, c-format
 msgid ""
 "The sweep is calculated in full.  Running it again discards every calculated "
