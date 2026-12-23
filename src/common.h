@@ -722,6 +722,7 @@ typedef struct
   double cab, sab, salp;   /* Direction cosines */
   int icon1, icon2;         /* End connectivity */
   int itag;                 /* Tag number */
+  int icopy;                /* 1-based segment this one copies, 0 for none */
 } wire_segment_t;
 
 /* Lowest and highest nonzero tag the wire segments carry, both 0 when no
@@ -740,6 +741,7 @@ typedef struct
   double px, py, pz;       /* Patch center coordinates */
   double pbi;               /* Surface area */
   double psalp;             /* Z component - sin(a) */
+  int icopy;                /* 1-based patch this one copies, 0 for none */
 } surface_patch_t;
 
 /* Per-patch 4 rectangle corners, 1 entry per patch */

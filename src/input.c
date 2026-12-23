@@ -734,6 +734,11 @@ datagn( void )
   data.mp=0;
   isct=0;
 
+  /* Empty the arrays the previous deck filled, so each element a card creates
+   * arrives zeroed and names no element it copies */
+  mem_array_realloc( &data.segments, 0 );
+  mem_array_realloc( &data.patches, 0 );
+
   readgm_reset_count();
 
   /* read geometry data card and branch to */

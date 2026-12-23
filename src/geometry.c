@@ -370,7 +370,7 @@ arc( int itg, int ns, double rada,
   static void
 subph( int nx, int ny )
 {
-  int mia, ix, iy, mi;
+  int mia, ix, iy, mi, icopy;
   double xs, ys, zs, xa, xst, s1x, s1y;
   double s1z, s2x, s2y, s2z, saln, xt, yt;
 
@@ -395,6 +395,10 @@ subph( int nx, int ny )
       data.patches[iy].t2x = data.patches[ix].t2x;
       data.patches[iy].t2y = data.patches[ix].t2y;
       data.patches[iy].t2z = data.patches[ix].t2z;
+
+      /* Follow a copied patch that this shift moves as well */
+      data.patches[iy].icopy = data.patches[ix].icopy +
+        ((data.patches[ix].icopy > nx) ? 3 : 0);
     }
 
   } /* if( (ny == 0) || (nx != m) ) */
@@ -413,6 +417,7 @@ subph( int nx, int ny )
   s2y= data.patches[mi].t2y;
   s2z= data.patches[mi].t2z;
   saln= data.patches[mi].psalp;
+  icopy= data.patches[mi].icopy;
   xt= xst;
   yt= xst;
 
@@ -437,6 +442,7 @@ subph( int nx, int ny )
     data.patches[mia].t2y = s2y;
     data.patches[mia].t2z = s2z;
     data.patches[mia].psalp = saln;
+    data.patches[mia].icopy = icopy;
 
     if( ix == 2)
       yt= -yt;
@@ -1139,6 +1145,9 @@ move( double rox, double roy,
         if(data.segments[i].itag != 0)
           data.segments[k].itag = data.segments[i].itag + itgi;
 
+        /* A segment moved in place still copies the segment it copied before */
+        data.segments[k].icopy = (k == i) ? data.segments[i].icopy : (i + 1);
+
         k++;
 
       } /* for( i = i1; i < data.n; i++ ) */
@@ -1182,6 +1191,9 @@ move( double rox, double roy,
         data.patches[k].t2z = xi* zx+ yi* zy+ zi* zz;
         data.patches[k].psalp = data.patches[i].psalp;
         data.patches[k].pbi = data.patches[i].pbi;
+
+        /* A patch moved in place still copies the patch it copied before */
+        data.patches[k].icopy = (k == i) ? data.patches[i].icopy : (i + 1);
         k++;
 
       } /* for( i = i1; i < data.m; i++ ) */
@@ -1457,6 +1469,7 @@ reflc( int ix, int iy, int iz, int iti, int nop )
             data.segments[nx].itag = itagi+ iti;
 
           data.segments[nx].bi = data.segments[i].bi;
+          data.segments[nx].icopy = i + 1;
 
         } /* for( i = 0; i < data.n; i++ ) */
 
@@ -1489,6 +1502,7 @@ reflc( int ix, int iy, int iz, int iti, int nop )
           data.patches[nx].t2z = -data.patches[i].t2z;
           data.patches[nx].psalp = -data.patches[i].psalp;
           data.patches[nx].pbi = data.patches[i].pbi;
+          data.patches[nx].icopy = i + 1;
         }
 
         data.m= data.m*2;
@@ -1530,6 +1544,7 @@ reflc( int ix, int iy, int iz, int iti, int nop )
             data.segments[nx].itag = itagi+ iti;
 
           data.segments[nx].bi = data.segments[i].bi;
+          data.segments[nx].icopy = i + 1;
 
         } /* for( i = n2-1; i < data.n; i++ ) */
 
@@ -1562,6 +1577,7 @@ reflc( int ix, int iy, int iz, int iti, int nop )
           data.patches[nx].t2z = data.patches[i].t2z;
           data.patches[nx].psalp = -data.patches[i].psalp;
           data.patches[nx].pbi = data.patches[i].pbi;
+          data.patches[nx].icopy = i + 1;
 
         } /* for( i = m2; i <= data.m; i++ ) */
 
@@ -1604,6 +1620,7 @@ reflc( int ix, int iy, int iz, int iti, int nop )
           data.segments[nx].itag = itagi+ iti;
 
         data.segments[nx].bi = data.segments[i].bi;
+        data.segments[nx].icopy = i + 1;
       }
 
       data.n= data.n*2;
@@ -1633,6 +1650,7 @@ reflc( int ix, int iy, int iz, int iti, int nop )
       data.patches[nx].t2z = data.patches[i].t2z;
       data.patches[nx].psalp = -data.patches[i].psalp;
       data.patches[nx].pbi = data.patches[i].pbi;
+      data.patches[nx].icopy = i + 1;
     }
 
     data.m= data.m*2;
@@ -1667,6 +1685,7 @@ reflc( int ix, int iy, int iz, int iti, int nop )
       data.segments[i].y2 = xk* ss+ yk* cs;
       data.segments[i].z2 = data.segments[k].z2;
       data.segments[i].bi = data.segments[k].bi;
+      data.segments[i].icopy = k + 1;
       itagi= data.segments[k].itag;
 
       if( itagi == 0)
@@ -1703,6 +1722,7 @@ reflc( int ix, int iy, int iz, int iti, int nop )
     data.patches[i].t2z = data.patches[k].t2z;
     data.patches[i].psalp = data.patches[k].psalp;
     data.patches[i].pbi = data.patches[k].pbi;
+    data.patches[i].icopy = k + 1;
 
   } /* for( i = nx; i < data.m; i++ ) */
 
