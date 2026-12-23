@@ -710,38 +710,40 @@ load_names_segment( const deck_card_fields_t *card )
  * @ref: the reference's fields
  * @card: the card's fields
  *
- * A position below 1 that the row accepts names the tag alone, as a card
- * selecting every segment of a tag does, and a range end past the first
- * position extends the reference to that end.
+ * A position below 1 that the row accepts names every segment of the tag, or
+ * of the structure for a zero tag, and leaves a range end unread, as load()
+ * does; from position 1 on, a range end past the first position extends the
+ * reference to that end.
  *
- * Return: DECK_FIELD_NONE for a zero tag, which selects segments by absolute
- * position, or when the tag carries every position named; else the tag's
- * field when no segment carries the tag, or the field of the first position
- * past the tag's segments
+ * Return: DECK_FIELD_NONE when the structure holds every segment named; else
+ * the tag's field when no segment carries the tag, or the field of the first
+ * position past the tag's segments, or past the structure's for a zero tag
  */
   static deck_field_t
 tag_ref_missing_field( const deck_tag_ref_t *ref, const deck_card_fields_t *card )
 {
   int tag = card_int_field( card, ref->tag );
-  int first = MAX( card_int_field( card, ref->segment ), 1 );
+  int segment = card_int_field( card, ref->segment );
+  int first = MAX( segment, 1 );
   int last;
   deck_field_t missing;
 
-  /* Extend the reference to a range end past its first position */
-  if( ref->segment_last == DECK_FIELD_NONE )
+  /* Extend the reference to a range end past its first position, which a
+   * position naming every segment leaves unread */
+  if( (ref->segment_last == DECK_FIELD_NONE) || (segment < 1) )
     last = first;
   else
     last = MAX( card_int_field( card, ref->segment_last ), first );
 
   /* Name the tag when it carries no segment, else the first position past
-   * its segments */
-  if( tag == 0 )
+   * its segments; a zero tag naming the whole structure lacks none */
+  if( (tag == 0) && (segment < 1) )
     missing = DECK_FIELD_NONE;
-  else if( segment_of_tag( tag, 1 ) < 0 )
+  else if( (tag != 0) && (isegno( tag, 1 ) < 0) )
     missing = ref->tag;
-  else if( segment_of_tag( tag, first ) < 0 )
+  else if( isegno( tag, first ) < 0 )
     missing = ref->segment;
-  else if( segment_of_tag( tag, last ) < 0 )
+  else if( isegno( tag, last ) < 0 )
     missing = ref->segment_last;
   else
     missing = DECK_FIELD_NONE;
@@ -783,26 +785,86 @@ tag_missing_report( deck_problems_t *list, deck_card_t at, deck_field_t field, i
  * @list: problem list taking the problem
  * @at: the card holding the reference
  * @field: the card's field holding the zero tag
- * @segment: the segment's number in the structure, from 1
+ * @segment: the segment's number in the structure, which holds it, from 1
  */
   static void
 tag_absolute_report( deck_problems_t *list, deck_card_t at, deck_field_t field, int segment )
 {
   int idx = segment - 1;
 
-  if( (idx < data.n) && (data.segments[idx].itag != 0) )
+  if( data.segments[idx].itag != 0 )
     deck_problem_add( list, at, DECK_WARNING, field,
         _("Segment chosen without a tag: segment %d of the whole structure is "
           "tag %d segment %d, expected that tag, as added wires shift the count"),
         segment, data.segments[idx].itag, segment_tag_position( idx ) );
   else
   {
-    /* No tag names an untagged wire's segment or a number past the last one */
+    /* No tag names an untagged wire's segment */
     deck_problem_add( list, at, DECK_WARNING, field,
         _("Segment chosen without a tag: segment %d counts through the whole "
           "structure, expected a tagged wire, as added wires shift the count"),
         segment );
   }
+}
+
+/*-----------------------------------------------------------------------*/
+
+/**
+ * position_missing_report() - list a tag reference naming a position past the
+ * last segment it counts
+ * @list: problem list taking the problem
+ * @at: the card holding the reference
+ * @field: the card's field naming the position
+ * @tag: the reference's tag, 0 when it counts through the whole structure
+ * @position: the position the field names
+ */
+  static void
+position_missing_report( deck_problems_t *list, deck_card_t at, deck_field_t field,
+    int tag, int position )
+{
+  if( tag != 0 )
+    deck_problem_add( list, at, DECK_ERROR, field,
+        _("Segment position too large: is %d, must be at most %d, the segment "
+          "count of tag %d"),
+        position, segment_tag_count( tag ), tag );
+  else
+  {
+    /* A zero tag counts tagged and untagged segments alike */
+    deck_problem_add( list, at, DECK_ERROR, field,
+        _("Segment number too large: is %d, must be at most %d, the segment "
+          "count of the whole structure"),
+        position, data.n );
+  }
+}
+
+/*-----------------------------------------------------------------------*/
+
+/**
+ * tag_ref_position_min() - give the lowest position a tag reference accepts
+ * @ref: the reference's fields
+ * @card: the card's fields
+ *
+ * On a card whose position 0 names every segment, a zero tag names the whole
+ * structure only while its range end is 0 too, since load() runs a stated
+ * range from the first position itself.
+ *
+ * Return: 1 for such a card stating a zero tag and a range end, else the
+ * lowest position @ref accepts
+ */
+  static int
+tag_ref_position_min( const deck_tag_ref_t *ref, const deck_card_fields_t *card )
+{
+  gboolean range_stated = (ref->segment_last != DECK_FIELD_NONE) &&
+    (card_int_field( card, ref->segment_last ) != 0);
+  int position_min;
+
+  if( (ref->position_min == 0) && (card_int_field( card, ref->tag ) == 0) &&
+      range_stated )
+    position_min = 1;
+  else
+    position_min = ref->position_min;
+
+  return( position_min );
 }
 
 /*-----------------------------------------------------------------------*/
@@ -818,7 +880,8 @@ tag_absolute_report( deck_problems_t *list, deck_card_t at, deck_field_t field, 
  * structure, so geometry inserted ahead of it moves the reference onto
  * another conductor; tagging the wire and selecting the segment within that
  * tag binds the reference to the intended conductor. The card is accepted
- * either way, since absolute positioning is legal NEC input.
+ * with a warning while the structure holds that segment, since absolute
+ * positioning is legal NEC input.
  *
  * Return: DECK_CARD_SKIP when the reference names a position below the lowest
  * its card accepts or a segment no wire carries, else DECK_CARD_ACCEPT
@@ -829,21 +892,22 @@ tag_ref_check( deck_problems_t *list, deck_card_t at, const deck_tag_ref_t *ref,
 {
   int tag = card_int_field( card, ref->tag );
   int segment = card_int_field( card, ref->segment );
+  int position_min = tag_ref_position_min( ref, card );
   deck_field_t missing = tag_ref_missing_field( ref, card );
   deck_card_verdict_t verdict;
 
-  if( (tag == 0) && (segment > 0) )
+  if( (tag == 0) && (segment > 0) && (missing == DECK_FIELD_NONE) )
   {
     /* List a segment selected by absolute position */
     tag_absolute_report( list, at, ref->tag, segment );
     verdict = DECK_CARD_ACCEPT;
   }
-  else if( segment < ref->position_min )
+  else if( segment < position_min )
   {
     /* The reference's position lies below every position its card names */
     deck_problem_add( list, at, DECK_ERROR, ref->segment,
         _("Segment position too small: is %d, must be at least %d"),
-        segment, ref->position_min );
+        segment, position_min );
     verdict = DECK_CARD_SKIP;
   }
   else if( missing == DECK_FIELD_NONE )
@@ -859,11 +923,9 @@ tag_ref_check( deck_problems_t *list, deck_card_t at, const deck_tag_ref_t *ref,
   }
   else
   {
-    /* The reference names a position past its tag's segments */
-    deck_problem_add( list, at, DECK_ERROR, missing,
-        _("Segment position too large: is %d, must be at most %d, the segment "
-          "count of tag %d"),
-        card_int_field( card, missing ), segment_tag_count( tag ), tag );
+    /* The reference names a position past the segments it counts */
+    position_missing_report( list, at, missing, tag,
+        card_int_field( card, missing ) );
     verdict = DECK_CARD_SKIP;
   }
 

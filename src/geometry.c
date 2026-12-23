@@ -1040,15 +1040,22 @@ segment_tag_range( void )
 
 /*-----------------------------------------------------------------------*/
 
-/* isegno returns the segment number of the mth segment having the */
-/* tag number itagi.  if itagi=0 segment number m is returned. */
+/**
+ * isegno() - find the segment number a tag and position name
+ * @itagi: tag number the segment carries, or 0 to count through the whole
+ *         structure
+ * @mx: position of the segment among the segments counted, from 1
+ *
+ * Return: the segment's number in the structure, from 1, or -1 when fewer
+ * than mx segments are counted or mx lies below 1
+ */
   int
 isegno( int itagi, int mx)
 {
   int iseg;
 
   if( itagi == 0)
-    iseg = mx;
+    iseg = ((mx >= 1) && (mx <= data.n)) ? mx : -1;
   else
     iseg = segment_of_tag( itagi, mx );
 
