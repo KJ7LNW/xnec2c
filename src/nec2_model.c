@@ -1096,8 +1096,8 @@ cell_edited_callback(
           {
             /* A refused expression leaves the cell's card as it was, and its
              * cell reopens holding the typed text and the messages */
-            cell_refusal_reopen( GTK_TREE_VIEW(user_data), cell, model, &iter,
-                new_text, messages );
+            cell_refusal_reopen( GTK_TREE_VIEW(user_data),
+                GTK_CELL_RENDERER(cell), model, &iter, new_text, messages );
             g_free( messages );
             return;
           }
