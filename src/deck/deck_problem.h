@@ -70,13 +70,14 @@ typedef enum
 } deck_locus_kind_t;
 
 /* Part of a structure element or near field a problem names: where the element
- * or the first field point lies, how finely its card divides the element, or
- * whether the element has any length and radius; DECK_PART_NONE, the zero
- * value, for a problem no single part holds */
+ * or the first field point lies, how long the element is, how finely its card
+ * divides it against its radius, or whether it has any length and radius;
+ * DECK_PART_NONE, the zero value, for a problem no single part holds */
 typedef enum
 {
   DECK_PART_NONE,
   DECK_PART_POSITION,
+  DECK_PART_LENGTH,
   DECK_PART_SUBDIVISION,
   DECK_PART_EXTENT,
   DECK_PART_COUNT
@@ -93,6 +94,9 @@ typedef struct
   int index;
 
   deck_element_part_t part;
+
+  /* 1-based segment the problem compares this one with, 0 for none */
+  int partner;
 } deck_locus_t;
 
 /* Position of one card in the deck and in the NEC2 editor */

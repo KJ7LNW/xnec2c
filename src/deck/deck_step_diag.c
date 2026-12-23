@@ -147,6 +147,7 @@ static gboolean
 step_locus_same( const deck_locus_t *a, const deck_locus_t *b )
 {
   return( (a->kind == b->kind) && (a->index == b->index) &&
+      (a->partner == b->partner) &&
       (a->part == b->part) );
 }
 

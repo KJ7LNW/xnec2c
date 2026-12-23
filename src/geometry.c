@@ -98,6 +98,7 @@ static const deck_segment_check_t segment_checks[SEGMENT_CHECK_COUNT] =
   {
     .severity = DECK_WARNING,
     .part     = DECK_PART_POSITION,
+    .mutual   = TRUE,
     /* xgettext:c-format */
     .single   = N_("Segments coincide: %s with %s"),
   },
@@ -105,6 +106,7 @@ static const deck_segment_check_t segment_checks[SEGMENT_CHECK_COUNT] =
   {
     .severity = DECK_WARNING,
     .part     = DECK_PART_POSITION,
+    .mutual   = TRUE,
     /* xgettext:c-format */
     .single   = N_("Segment ends nearly meet: are %3$s m apart, NEC2 joins ends "
       "within %4$s m, %1$s and %2$s"),
@@ -113,7 +115,7 @@ static const deck_segment_check_t segment_checks[SEGMENT_CHECK_COUNT] =
   [SEGMENT_CHECK_NEIGHBOR] =
   {
     .severity = DECK_WARNING,
-    .part     = DECK_PART_SUBDIVISION,
+    .part     = DECK_PART_LENGTH,
     /* xgettext:c-format */
     .single   = N_("Segment too short beside neighbor: %1$s is %3$s m, expected "
       "at least %4$s m, %5$s%% of %2$s"),
@@ -125,7 +127,7 @@ static const deck_segment_check_t segment_checks[SEGMENT_CHECK_COUNT] =
   [SEGMENT_CHECK_LENGTH_MIN] =
   {
     .severity = DECK_WARNING,
-    .part     = DECK_PART_SUBDIVISION,
+    .part     = DECK_PART_LENGTH,
     /* xgettext:c-format */
     .single   = N_("Segment too short: %s is %s m, expected at least %s m (%s λ) "
       "at %s MHz"),
@@ -137,7 +139,7 @@ static const deck_segment_check_t segment_checks[SEGMENT_CHECK_COUNT] =
   [SEGMENT_CHECK_LENGTH_MAX] =
   {
     .severity = DECK_WARNING,
-    .part     = DECK_PART_SUBDIVISION,
+    .part     = DECK_PART_LENGTH,
     /* xgettext:c-format */
     .single   = N_("Segment too long: %s is %s m, expected at most %s m (%s λ) "
       "at %s MHz"),
@@ -149,7 +151,7 @@ static const deck_segment_check_t segment_checks[SEGMENT_CHECK_COUNT] =
   [SEGMENT_CHECK_LENGTH_FINE] =
   {
     .severity = DECK_INFO,
-    .part     = DECK_PART_SUBDIVISION,
+    .part     = DECK_PART_LENGTH,
     /* xgettext:c-format */
     .single   = N_("Segment long for fast-changing current: %s is %s m, expected "
       "at most %s m (%s λ) at %s MHz"),
@@ -1112,13 +1114,29 @@ move( double rox, double roy,
   ix=1;
   if( data.n > 0)
   {
+    ix= isegno( its, 1);
+    if( ix < 0 ) return( FALSE ); /* my addition, error */
+    if( ix < 1) ix= 1;
+  }
+  else
+  {
+    /* A structure of patches alone moves whole */
+  }
+
+  /* Mark the card while each segment still holds the tag it changes */
+  if( nrpt == 0 )
+    deck_card_transform_mark( &(deck_transform_t){ .kind = DECK_TRANSFORM_MOVE,
+        .segment = ix - 1, .tag_step = itgi } );
+  else
+  {
+    /* The copies name this card through the structure size marked at it */
+  }
+
+  if( data.n > 0)
+  {
     int ir;
 
-    i1= isegno( its, 1);
-    if( i1 < 0 ) return( FALSE ); /* my addition, error */
-    if( i1 < 1) i1= 1;
-
-    ix= i1;
+    i1= ix;
     if( nrpt == 0) k= i1-1;
     else
     {
@@ -1768,8 +1786,8 @@ verify_coincident_segments(void)
   gboolean retval = TRUE;
   deck_segment_fault_t *faults = NULL;
 
-  /* List each segment at its card against the first earlier segment it
-   * coincides with */
+  /* List each segment with the first earlier segment it coincides with, at the
+   * later of the cards placing them */
   for (int j = 0; j < data.n; j++) {
     int i = 0;
 
@@ -1829,8 +1847,8 @@ verify_near_miss_junctions(void)
   gboolean retval = TRUE;
   deck_segment_fault_t *faults = NULL;
 
-  /* List each segment at its card against the first earlier segment whose
-   * end it nearly meets */
+  /* List each segment with the first earlier segment whose end it nearly
+   * meets, at the later of the cards placing them */
   for (int j = 0; j < data.n; j++) {
     int i = 0;
 

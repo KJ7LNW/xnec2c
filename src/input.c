@@ -725,6 +725,7 @@ datagn( void )
   double xw1, xw2, yw1, yw2, zw1, zw2;
   double dummy;
   deck_card_t card;
+  deck_transform_t scale;
   deck_read_t gc_read;
 
   data.ipsym=0;
@@ -895,8 +896,13 @@ datagn( void )
         continue;
 
       case GS: /* "gs" card, scale structure dimensions by factor xw1 */
+        /* Zero tags cover the whole structure */
+        scale = (deck_transform_t){ .kind = DECK_TRANSFORM_SCALE, .factor = xw1 };
+
         if( (itg > 0) && (ns > 0) && (ns >= itg) )
         {
+          scale.tags = (deck_span_t){ .first = itg, .last = ns };
+
           for( i = 0; i < data.n; i++ )
           {
             if( (data.segments[i].itag >= itg) && (data.segments[i].itag <= ns) )
@@ -924,6 +930,8 @@ datagn( void )
           data.segments[i].z2 = data.segments[i].z2 * xw1;
           data.segments[i].bi = data.segments[i].bi * xw1;
         }
+
+        deck_card_transform_mark( &scale );
 
         yw1= xw1* xw1;
         for( i = 0; i < data.m; i++ )

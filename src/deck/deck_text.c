@@ -26,7 +26,28 @@ typedef struct
   /* Index of the first segment and patch the card adds, by location kind; -1
    * for a card the geometry parser has not read at its loop */
   int         first[DECK_LOCUS_COUNT];
+
+  /* What the card changes in place among the elements of earlier cards */
+  deck_transform_t transform;
+
+  /* Tag each segment held ahead of a card adding an increment to tags, by
+   * segment index; a managed array, NULL for any other card */
+  int        *tags;
 } deck_card_row_t;
+
+/* One card in the chain that built a structure element: the card creating it,
+ * or one copying, moving or scaling it */
+typedef struct
+{
+  /* card_rows[] index of the card; -1 ahead of the creating card */
+  int row;
+
+  /* 0-based index among its kind of the element the card made or changed */
+  int index;
+} deck_element_step_t;
+
+/* Test of a card in the chain that built the element at a structure location */
+typedef gboolean (*deck_card_test_t)( deck_locus_t locus, int row );
 
 /* One card of the deck file: its text as Load_Line() returns it, the offset
  * Load_Line() leaves after reading it, its physical line and its capitalized
@@ -46,8 +67,8 @@ typedef struct
   deck_section_t  next;
 } deck_section_end_t;
 
-/* Card field holding one part of the elements a geometry card adds, or of the
- * field points a near field card computes */
+/* Part of its elements a geometry card sets, or of its field points a near
+ * field card sets, and the card field holding it */
 typedef struct
 {
   const char          *mnemonic;
@@ -90,39 +111,41 @@ static const deck_section_end_t section_ends[DECK_SECTION_COUNT] =
   [DECK_SECTION_COMMAND]  = { .close = "EN", .next = DECK_SECTION_COMMAND  },
 };
 
-/* Fields holding each element part per mnemonic, ended by a row naming no
- * mnemonic; a part no row names for a card names the whole card.
+/* Parts each card sets and the field holding each, ended by a row naming no
+ * mnemonic and no field; a card copying, moving or scaling an element leaves
+ * each part no row names as an earlier card set it.
  * The position field is the first end's or corner's X on GW, SP and SM cards,
- * the first end's angle on GA, the length on GH, on GM the X translation
- * placing its copies, and on NE and NH the first field point's X or radius;
- * the subdivision field is the segment count of GW, GA and GH, and their extent
- * field is their position field */
+ * the first end's angle on GA, the length on GH, the X translation on GM, and
+ * on NE and NH the first field point's X or radius; GX and GR place their
+ * copies through no field of their own.
+ * The length and subdivision fields are the segment count of GW, GA and GH,
+ * and their extent field is their position field.  A GS card scales length and
+ * radius alike, which leaves the subdivision, through its scale factor */
 static const deck_element_part_field_t element_part_fields[] =
 {
   { .mnemonic = "GW", .part = DECK_PART_POSITION, .field = DECK_FIELD_F1 },
   { .mnemonic = "GA", .part = DECK_PART_POSITION, .field = DECK_FIELD_F2 },
   { .mnemonic = "GH", .part = DECK_PART_POSITION, .field = DECK_FIELD_F2 },
   { .mnemonic = "GM", .part = DECK_PART_POSITION, .field = DECK_FIELD_F4 },
+  { .mnemonic = "GS", .part = DECK_PART_POSITION, .field = DECK_FIELD_F1 },
+  { .mnemonic = "GX", .part = DECK_PART_POSITION, .field = DECK_FIELD_NONE },
+  { .mnemonic = "GR", .part = DECK_PART_POSITION, .field = DECK_FIELD_NONE },
   { .mnemonic = "SP", .part = DECK_PART_POSITION, .field = DECK_FIELD_F1 },
   { .mnemonic = "SM", .part = DECK_PART_POSITION, .field = DECK_FIELD_F1 },
   { .mnemonic = "NE", .part = DECK_PART_POSITION, .field = DECK_FIELD_F1 },
   { .mnemonic = "NH", .part = DECK_PART_POSITION, .field = DECK_FIELD_F1 },
+  { .mnemonic = "GW", .part = DECK_PART_LENGTH, .field = DECK_FIELD_I2 },
+  { .mnemonic = "GA", .part = DECK_PART_LENGTH, .field = DECK_FIELD_I2 },
+  { .mnemonic = "GH", .part = DECK_PART_LENGTH, .field = DECK_FIELD_I2 },
+  { .mnemonic = "GS", .part = DECK_PART_LENGTH, .field = DECK_FIELD_F1 },
   { .mnemonic = "GW", .part = DECK_PART_SUBDIVISION, .field = DECK_FIELD_I2 },
   { .mnemonic = "GA", .part = DECK_PART_SUBDIVISION, .field = DECK_FIELD_I2 },
   { .mnemonic = "GH", .part = DECK_PART_SUBDIVISION, .field = DECK_FIELD_I2 },
   { .mnemonic = "GW", .part = DECK_PART_EXTENT, .field = DECK_FIELD_F1 },
   { .mnemonic = "GA", .part = DECK_PART_EXTENT, .field = DECK_FIELD_F2 },
   { .mnemonic = "GH", .part = DECK_PART_EXTENT, .field = DECK_FIELD_F2 },
-  { .mnemonic = NULL }
-};
-
-/* Parts a copy keeps as the card creating its source set them, ended by
- * DECK_PART_NONE; the card making the copy sets every other part anew */
-static const deck_element_part_t copy_kept_parts[] =
-{
-  DECK_PART_SUBDIVISION,
-  DECK_PART_EXTENT,
-  DECK_PART_NONE
+  { .mnemonic = "GS", .part = DECK_PART_EXTENT, .field = DECK_FIELD_F1 },
+  { .mnemonic = NULL, .field = DECK_FIELD_NONE }
 };
 
 /* Card each kind of structure location lists at: the GE card closes the
@@ -613,7 +636,7 @@ static void
 deck_text_close( void )
 {
   Close_File( &input_fp );
-  mem_array_free( &card_rows );
+  deck_card_table_free();
 }
 
 /**
@@ -746,8 +769,8 @@ deck_card_unread( void )
  * @segments: wire segments the structure holds before the card adds its own
  * @patches: surface patches the structure holds before the card adds its own
  *
- * Marks the card the parser read last, so deck_card_of_element() names the
- * card that added a segment or patch.
+ * Marks the card the parser read last, so deck_element_row() names the card that
+ * added a segment or patch.
  */
 void
 deck_card_elements_mark( int segments, int patches )
@@ -763,6 +786,42 @@ deck_card_elements_mark( int segments, int patches )
   {
     card_rows[idx].first[DECK_LOCUS_SEGMENT] = segments;
     card_rows[idx].first[DECK_LOCUS_PATCH] = patches;
+  }
+}
+
+/**
+ * deck_card_transform_mark() - record what the geometry card read last changes
+ * in place
+ * @transform: the change and the elements it covers
+ *
+ * A card moving or scaling elements in place adds none, so deck_element_row()
+ * never names it.  A card adding an increment to tags marks ahead of adding it,
+ * since this records each segment's tag as it stands.
+ */
+void
+deck_card_transform_mark( const deck_transform_t *transform )
+{
+  int idx = deck_card_current_index();
+
+  /* The geometry parser marks a card it has just read */
+  if( idx < 0 )
+  {
+    BUG( "no card read to mark as changing segments from %d on in place\n",
+        transform->segment );
+    return;
+  }
+
+  card_rows[idx].transform = *transform;
+
+  if( (transform->tag_step != 0) && (data.n > 0) )
+  {
+    mem_array_realloc( &card_rows[idx].tags, data.n );
+    for( int seg = 0; seg < data.n; seg++ )
+      card_rows[idx].tags[seg] = data.segments[seg].itag;
+  }
+  else
+  {
+    /* The card leaves every tag as it stands */
   }
 }
 
@@ -809,23 +868,6 @@ deck_element_row( deck_locus_kind_t kind, int index )
     idx--;
 
   return( idx - 1 );
-}
-
-/**
- * deck_card_of_element() - name the geometry card that added a structure element
- * @kind: element kind, a wire segment or a surface patch
- * @index: 0-based index of the element among its kind
- *
- * Return: the card; a card of section DECK_SECTION_NONE when no marked card
- * added the element
- */
-static deck_card_t
-deck_card_of_element( deck_locus_kind_t kind, int index )
-{
-  deck_card_t none = { .section = DECK_SECTION_NONE };
-  int idx = deck_element_row( kind, index );
-
-  return( (idx >= 0) ? card_rows[idx].card : none );
 }
 
 /**
@@ -882,58 +924,125 @@ deck_element_source( deck_locus_kind_t kind, int index )
 }
 
 /**
- * deck_copy_keeps_part() - report whether a copy keeps a part of its source
- * @part: part a problem names
+ * deck_segment_tag_after() - give the tag a segment held once a card was read
+ * @index: 0-based index of the segment
+ * @row: card_rows[] index of the card, the segment's own or one read after it
  *
- * Return: TRUE when the card creating the source set @part for its copies too
- */
-static gboolean
-deck_copy_keeps_part( deck_element_part_t part )
-{
-  const deck_element_part_t *kept = copy_kept_parts;
-
-  while( (*kept != DECK_PART_NONE) && (*kept != part) )
-    kept++;
-
-  return( *kept != DECK_PART_NONE );
-}
-
-/**
- * deck_part_element() - name the element whose card set a part of a structure
- * element
- * @kind: element kind, a wire segment or a surface patch
- * @index: 0-based index of the element among its kind
- * @part: part a problem names
+ * A card adding an increment to tags records them as they stood ahead of it, so
+ * the first such card read after @row holds the segment's tag.
  *
- * Return: 0-based index of the first element of the copy chain for a part
- * copies keep, else @index
+ * Return: the tag, 0 for a segment holding none
  */
 static int
-deck_part_element( deck_locus_kind_t kind, int index, deck_element_part_t part )
+deck_segment_tag_after( int index, int row )
 {
-  int element = index;
-  int source = deck_copy_keeps_part( part ) ?
-    deck_element_source( kind, index ) : -1;
+  int count = mem_array_count( card_rows );
+  int idx = row + 1;
 
-  while( source >= 0 )
-  {
-    element = source;
-    source = deck_element_source( kind, element );
-  }
+  /* A card recording no tags counts 0 of them */
+  while( (idx < count) && (index >= mem_array_count(card_rows[idx].tags)) )
+    idx++;
 
-  return( element );
+  return( (idx < count) ? card_rows[idx].tags[index] :
+      data.segments[index].itag );
 }
 
 /**
- * element_part_field() - name the card field holding one part of the
- * elements a geometry card adds or of the points a near field card computes
- * @mnemonic: mnemonic of the card
- * @part: part a fault names
+ * deck_card_transforms() - report whether a card changed an element in place
+ * @row: card_rows[] index of the card, read after the element's own
+ * @kind: element kind, a wire segment or a surface patch
+ * @index: 0-based index of the element among its kind
  *
- * Return: the field, DECK_FIELD_NONE for a part no field of the card holds
+ * Return: TRUE when the card moved or scaled the element; a card changing any
+ * element in place changes every patch
  */
-static deck_field_t
-element_part_field( const char *mnemonic, deck_element_part_t part )
+static gboolean
+deck_card_transforms( int row, deck_locus_kind_t kind, int index )
+{
+  const deck_transform_t *transform = &card_rows[row].transform;
+  gboolean covered;
+
+  if( transform->kind == DECK_TRANSFORM_NONE ) return( FALSE );
+
+  if( kind == DECK_LOCUS_SEGMENT )
+  {
+    int tag = deck_segment_tag_after( index, row );
+
+    covered = (index >= transform->segment) &&
+      ((transform->tags.first == 0) ||
+       ((tag >= transform->tags.first) && (tag <= transform->tags.last)));
+  }
+  else if( kind == DECK_LOCUS_PATCH )
+    covered = TRUE;
+  else
+  {
+    BUG( "location kind %d names no element a card changes\n", (int)kind );
+    covered = FALSE;
+  }
+
+  return( covered );
+}
+
+/**
+ * deck_element_step_before() - name the last card ahead of another that made or
+ * changed an element
+ * @kind: element kind, a wire segment or a surface patch
+ * @index: 0-based index of the element among its kind
+ * @before: card_rows[] index of the other card, read after the element's own;
+ * the card count for the last card of all
+ *
+ * Return: the card's step; a row of -1 when no marked card added the element
+ */
+static deck_element_step_t
+deck_element_step_before( deck_locus_kind_t kind, int index, int before )
+{
+  int adder = deck_element_row( kind, index );
+  deck_element_step_t step = { .row = adder, .index = index };
+
+  if( adder < 0 ) return( step );
+
+  /* A card changing the element in place was read after the one adding it */
+  step.row = before - 1;
+  while( (step.row > adder) && !deck_card_transforms(step.row, kind, index) )
+    step.row--;
+
+  return( step );
+}
+
+/**
+ * deck_element_step_prior() - name the card that built an element ahead of
+ * another card of its chain
+ * @kind: element kind, a wire segment or a surface patch
+ * @step: the other card's step
+ *
+ * Return: the card's step, on the element @step's card changed in place or
+ * copied; a row of -1 for the card creating the element
+ */
+static deck_element_step_t
+deck_element_step_prior( deck_locus_kind_t kind, deck_element_step_t step )
+{
+  deck_element_step_t none = { .row = -1, .index = step.index };
+  int index;
+
+  if( step.row < 0 ) return( none );
+
+  index = (card_rows[step.row].transform.kind != DECK_TRANSFORM_NONE) ?
+    step.index : deck_element_source( kind, step.index );
+
+  return( (index >= 0) ?
+      deck_element_step_before(kind, index, step.row) : none );
+}
+
+/**
+ * element_part_row() - find the row of one part a card sets
+ * @mnemonic: mnemonic of the card
+ * @part: part a problem names
+ *
+ * Return: the part's element_part_fields[] row; the table's last row, naming no
+ * mnemonic and no field, for a part the card leaves
+ */
+static const deck_element_part_field_t *
+element_part_row( const char *mnemonic, deck_element_part_t part )
 {
   const deck_element_part_field_t *row = element_part_fields;
 
@@ -941,7 +1050,154 @@ element_part_field( const char *mnemonic, deck_element_part_t part )
       !((row->part == part) && (strcmp(row->mnemonic, mnemonic) == 0)) )
     row++;
 
-  return( (row->mnemonic != NULL) ? row->field : DECK_FIELD_NONE );
+  return( row );
+}
+
+/**
+ * deck_transform_whole() - report whether a card changes the whole structure in
+ * place
+ * @transform: the card's change
+ *
+ * Return: TRUE when the change covers every segment and patch
+ */
+static gboolean
+deck_transform_whole( const deck_transform_t *transform )
+{
+  return( (transform->kind != DECK_TRANSFORM_NONE) &&
+      (transform->segment == 0) && (transform->tags.first == 0) );
+}
+
+/**
+ * deck_card_changed_both() - report whether a card changed in place both
+ * segments a problem compares
+ * @locus: structure location of the problem
+ * @row: card_rows[] index of a card in the chain of the location's element
+ *
+ * Moving or scaling two segments alike keeps how they lie and measure against
+ * each other.
+ *
+ * Return: TRUE when it changed both, FALSE for a problem comparing none
+ */
+static gboolean
+deck_card_changed_both( deck_locus_t locus, int row )
+{
+  deck_element_step_t step;
+
+  if( (locus.partner == 0) ||
+      (card_rows[row].transform.kind == DECK_TRANSFORM_NONE) ) return( FALSE );
+
+  step = deck_element_step_before( locus.kind, locus.partner - 1,
+      mem_array_count(card_rows) );
+  while( step.row > row )
+    step = deck_element_step_prior( locus.kind, step );
+
+  return( step.row == row );
+}
+
+/**
+ * deck_card_changed_part() - report whether a card changed what a problem
+ * states of its element
+ * @locus: structure location of the problem
+ * @row: card_rows[] index of a card in the chain of the location's element
+ *
+ * Return: TRUE when the card gave the location's part a new value, or changed
+ * it against the segment the problem compares
+ */
+static gboolean
+deck_card_changed_part( deck_locus_t locus, int row )
+{
+  const char *mnemonic = card_rows[row].card.mnemonic;
+
+  return( (element_part_row(mnemonic, locus.part)->mnemonic != NULL) &&
+      !deck_card_changed_both(locus, row) );
+}
+
+/**
+ * deck_card_sets_part() - report whether a problem can stem from a card's change
+ * to its element
+ * @locus: structure location of the problem
+ * @row: card_rows[] index of a card in the chain of the location's element
+ *
+ * A factor above 0 keeps an element of no length or radius as it was, and one
+ * scaling the whole structure keeps where each element lies against the ground
+ * and the mirror planes.  A pair's segments keep their places against each other
+ * only when the card changed both, which deck_card_changed_part() tests.
+ *
+ * Return: TRUE when the card set the location's part, FALSE when it left the
+ * problem an earlier card's part holds
+ */
+static gboolean
+deck_card_sets_part( deck_locus_t locus, int row )
+{
+  const deck_transform_t *transform = &card_rows[row].transform;
+  gboolean kept = dl_fgt( transform->factor, 0.0 ) &&
+    ((locus.part == DECK_PART_EXTENT) ||
+     ((locus.part == DECK_PART_POSITION) && (locus.partner == 0) &&
+      deck_transform_whole(transform)));
+
+  return( !kept && deck_card_changed_part(locus, row) );
+}
+
+/**
+ * deck_card_named() - report whether a problem's text names a card
+ * @locus: structure location of the problem
+ * @row: card_rows[] index of a card in the chain of the location's element
+ *
+ * Return: TRUE for a card accounting for the element's tag or for the values
+ * the problem states
+ */
+static gboolean
+deck_card_named( deck_locus_t locus, int row )
+{
+  const deck_transform_t *transform = &card_rows[row].transform;
+
+  return( (transform->kind == DECK_TRANSFORM_NONE) ||
+      (transform->tag_step != 0) || deck_card_changed_part(locus, row) );
+}
+
+/**
+ * deck_element_step_from() - find the last card passing a test in the chain that
+ * built an element
+ * @locus: structure location of a problem at the element
+ * @step: step the search starts from
+ * @test: test of a card
+ *
+ * Return: the card's step, or the creating card's when no later one passes; a
+ * row of -1 when no marked card added the element
+ */
+static deck_element_step_t
+deck_element_step_from( deck_locus_t locus, deck_element_step_t step,
+    deck_card_test_t test )
+{
+  deck_element_step_t prior = deck_element_step_prior( locus.kind, step );
+
+  while( (prior.row >= 0) && !test(locus, step.row) )
+  {
+    step = prior;
+    prior = deck_element_step_prior( locus.kind, step );
+  }
+
+  return( step );
+}
+
+/**
+ * deck_part_card() - name the card that last set the part a problem names
+ * @locus: structure location of the problem, at a segment or patch
+ *
+ * Return: the last card of the element's chain setting the location's part, or
+ * the card creating the element when none sets it; a card of section
+ * DECK_SECTION_NONE when no marked card added the element
+ */
+static deck_card_t
+deck_part_card( deck_locus_t locus )
+{
+  deck_card_t none = { .section = DECK_SECTION_NONE };
+  deck_element_step_t last = deck_element_step_before( locus.kind, locus.index,
+      mem_array_count(card_rows) );
+  deck_element_step_t step =
+    deck_element_step_from( locus, last, deck_card_sets_part );
+
+  return( (step.row >= 0) ? card_rows[step.row].card : none );
 }
 
 /**
@@ -988,38 +1244,132 @@ deck_locus_resolve( deck_locus_t locus )
 
   address.card = (row->mnemonic != NULL) ?
     deck_card_last( row->section, row->mnemonic ) :
-    deck_card_of_element( locus.kind,
-        deck_part_element(locus.kind, locus.index, locus.part) );
-  address.field = element_part_field( address.card.mnemonic, locus.part );
+    deck_part_card( locus );
+  address.field = element_part_row( address.card.mnemonic, locus.part )->field;
 
   return( address );
 }
 
 /**
- * deck_copy_source_text() - complete a problem's text with the first card that
- * copied its element
+ * deck_transform_cover_text() - name the elements a card changes in place
+ * @kind: kind of the element a problem lies at, a wire segment or a surface
+ * patch
+ * @row: card_rows[] index of the card
+ *
+ * Return: the translated text; released with g_free()
+ */
+static gchar *
+deck_transform_cover_text( deck_locus_kind_t kind, int row )
+{
+  const deck_transform_t *transform = &card_rows[row].transform;
+  gchar *text;
+
+  if( deck_transform_whole(transform) )
+    text = g_strdup( _("the whole structure") );
+  else if( kind == DECK_LOCUS_PATCH )
+  {
+    /* A patch carries no tag, and each such card changes every patch */
+    text = g_strdup( _("every patch") );
+  }
+  else if( transform->segment > 0 )
+  {
+    /* Name the first segment's tag as it stood ahead of the card */
+    text = g_strdup_printf( _("tag %d and all after it"),
+        deck_segment_tag_after(transform->segment, row - 1) );
+  }
+  else if( transform->tags.first == transform->tags.last )
+    text = g_strdup_printf( _("tag %d"), transform->tags.first );
+  else
+  {
+    /* Name a tag range by both its ends */
+    text = g_strdup_printf( _("tags %d–%d"), transform->tags.first,
+        transform->tags.last );
+  }
+
+  return( text );
+}
+
+/**
+ * deck_transform_text() - tell what a card changes in place
+ * @kind: kind of the element a problem lies at, a wire segment or a surface
+ * patch
+ * @row: card_rows[] index of the card
+ *
+ * Return: the translated text; released with g_free()
+ */
+static gchar *
+deck_transform_text( deck_locus_kind_t kind, int row )
+{
+  const deck_transform_t *transform = &card_rows[row].transform;
+  deck_card_t card = card_rows[row].card;
+  gchar *cover = deck_transform_cover_text( kind, row );
+  gchar *text = NULL;
+
+  switch( transform->kind )
+  {
+    case DECK_TRANSFORM_MOVE:
+      if( transform->tag_step == 0 )
+        text = g_strdup_printf( _("%s line %d moved %s"), card.mnemonic,
+            card.line, cover );
+      else
+      {
+        /* Account for tags no creating card holds */
+        text = g_strdup_printf( _("%s line %d moved %s, adding %d to each tag"),
+            card.mnemonic, card.line, cover, transform->tag_step );
+      }
+      break;
+
+    case DECK_TRANSFORM_SCALE:
+      text = g_strdup_printf( _("%s line %d scaled %s by %g"), card.mnemonic,
+          card.line, cover, transform->factor );
+      break;
+
+    case DECK_TRANSFORM_NONE:
+    case DECK_TRANSFORM_COUNT:
+      BUG( "%s line %d changes no element in place\n", card.mnemonic, card.line );
+      text = g_strdup( cover );
+      break;
+  }
+  g_free( cover );
+
+  return( text );
+}
+
+/**
+ * deck_step_first_text() - complete a problem's text with the first card that
+ * copied, moved or scaled its element
  * @kind: element kind, a wire segment or a surface patch
- * @index: 0-based index of the copy among its kind
- * @source: 0-based index of the element it came from, which its own card
- * creates
+ * @step: that card's step
+ * @created: step of the card creating the element
  * @detail: translated problem text
  *
  * Return: the translated text; released with g_free()
  */
 static gchar *
-deck_copy_source_text( deck_locus_kind_t kind, int index, int source,
-    const char *detail )
+deck_step_first_text( deck_locus_kind_t kind, deck_element_step_t step,
+    deck_element_step_t created, const char *detail )
 {
-  deck_card_t copier = deck_card_of_element( kind, index );
-  deck_card_t creator = deck_card_of_element( kind, source );
+  deck_card_t copier = card_rows[step.row].card;
+  deck_card_t creator = card_rows[created.row].card;
   gchar *text;
 
-  if( kind == DECK_LOCUS_SEGMENT )
+  if( card_rows[step.row].transform.kind != DECK_TRANSFORM_NONE )
   {
+    gchar *change = deck_transform_text( kind, step.row );
+
+    text = g_strdup_printf( _("%s, after %s (%s line %d)"), detail, change,
+        creator.mnemonic, creator.line );
+    g_free( change );
+  }
+  else if( kind == DECK_LOCUS_SEGMENT )
+  {
+    /* Name both tags as they stood once the card made its copy */
     text = g_strdup_printf(
         _("%s, after %s line %d copied tag %d (%s line %d) as tag %d"),
-        detail, copier.mnemonic, copier.line, data.segments[source].itag,
-        creator.mnemonic, creator.line, data.segments[index].itag );
+        detail, copier.mnemonic, copier.line,
+        deck_segment_tag_after(created.index, step.row),
+        creator.mnemonic, creator.line,
+        deck_segment_tag_after(step.index, step.row) );
   }
   else if( kind == DECK_LOCUS_PATCH )
   {
@@ -1038,30 +1388,39 @@ deck_copy_source_text( deck_locus_kind_t kind, int index, int source,
 }
 
 /**
- * deck_copy_next_text() - complete a problem's text with a further card that
- * copied its element
+ * deck_step_next_text() - complete a problem's text with a further card that
+ * copied, moved or scaled its element
  * @kind: element kind, a wire segment or a surface patch
- * @index: 0-based index of the card's copy among its kind
- * @detail: translated problem text naming the earlier copies
+ * @step: that card's step
+ * @detail: translated problem text naming the earlier cards
  *
  * Return: the translated text; released with g_free()
  */
 static gchar *
-deck_copy_next_text( deck_locus_kind_t kind, int index, const char *detail )
+deck_step_next_text( deck_locus_kind_t kind, deck_element_step_t step,
+    const char *detail )
 {
-  deck_card_t copier = deck_card_of_element( kind, index );
+  deck_card_t copier = card_rows[step.row].card;
   gchar *text;
 
-  if( kind == DECK_LOCUS_SEGMENT )
+  if( card_rows[step.row].transform.kind != DECK_TRANSFORM_NONE )
   {
-    text = g_strdup_printf( _("%s, then %s line %d as tag %d"), detail,
-        copier.mnemonic, copier.line, data.segments[index].itag );
+    gchar *change = deck_transform_text( kind, step.row );
+
+    text = g_strdup_printf( _("%s, then %s"), detail, change );
+    g_free( change );
+  }
+  else if( kind == DECK_LOCUS_SEGMENT )
+  {
+    text = g_strdup_printf( _("%s, then %s line %d copied it as tag %d"), detail,
+        copier.mnemonic, copier.line,
+        deck_segment_tag_after(step.index, step.row) );
   }
   else if( kind == DECK_LOCUS_PATCH )
   {
     /* A patch carries no tag */
-    text = g_strdup_printf( _("%s, then %s line %d"), detail, copier.mnemonic,
-        copier.line );
+    text = g_strdup_printf( _("%s, then %s line %d copied it"), detail,
+        copier.mnemonic, copier.line );
   }
   else
   {
@@ -1073,31 +1432,33 @@ deck_copy_next_text( deck_locus_kind_t kind, int index, const char *detail )
 }
 
 /**
- * deck_copy_chain_text() - complete a problem's text with every card that
- * copied its element
- * @kind: element kind, a wire segment or a surface patch
- * @index: 0-based index of the element among its kind
+ * deck_step_chain_text() - complete a problem's text with the cards that
+ * account for its element's tag and values
+ * @locus: structure location of the problem
+ * @step: step of the last card named
  * @detail: translated problem text
  *
- * Return: the translated text naming the copies in deck order, @detail alone
- * for an element its own card creates; released with g_free()
+ * Return: the translated text naming the cards in deck order, @detail alone
+ * for the card creating the element; released with g_free()
  */
 static gchar *
-deck_copy_chain_text( deck_locus_kind_t kind, int index, const char *detail )
+deck_step_chain_text( deck_locus_t locus, deck_element_step_t step,
+    const char *detail )
 {
-  int source = deck_element_source( kind, index );
+  deck_element_step_t prior = deck_element_step_prior( locus.kind, step );
   gchar *text;
 
-  if( source < 0 )
-    text = g_strdup( detail );
-  else if( deck_element_source(kind, source) < 0 )
-    text = deck_copy_source_text( kind, index, source, detail );
+  if( prior.row < 0 ) return( g_strdup(detail) );
+
+  prior = deck_element_step_from( locus, prior, deck_card_named );
+  if( deck_element_step_prior(locus.kind, prior).row < 0 )
+    text = deck_step_first_text( locus.kind, step, prior, detail );
   else
   {
-    /* Name the copies the source came through ahead of this one */
-    gchar *earlier = deck_copy_chain_text( kind, source, detail );
+    /* Name the cards the element came through ahead of this one */
+    gchar *earlier = deck_step_chain_text( locus, prior, detail );
 
-    text = deck_copy_next_text( kind, index, earlier );
+    text = deck_step_next_text( locus.kind, step, earlier );
     g_free( earlier );
   }
 
@@ -1105,22 +1466,28 @@ deck_copy_chain_text( deck_locus_kind_t kind, int index, const char *detail )
 }
 
 /**
- * deck_locus_text() - complete a problem's text with the copies that produced
- * the element at its structure location
+ * deck_locus_text() - complete a problem's text with the cards that copied,
+ * moved or scaled the element at its structure location
  * @locus: structure location the problem lies at
  * @detail: translated problem text
  *
- * Return: the translated text, @detail alone for an element no card copied and
- * for a kind whose locus_kinds[] row names its card; released with g_free()
+ * Return: the translated text, @detail alone for an element whose creating card
+ * alone accounts for the problem and for a kind whose locus_kinds[] row names
+ * its card; released with g_free()
  */
 gchar *
 deck_locus_text( deck_locus_t locus, const char *detail )
 {
   const deck_locus_kind_row_t *row = deck_locus_kind_row( locus.kind );
+  deck_element_step_t last;
 
   if( (row == NULL) || (row->mnemonic != NULL) ) return( g_strdup(detail) );
 
-  return( deck_copy_chain_text(locus.kind, locus.index, detail) );
+  last = deck_element_step_before( locus.kind, locus.index,
+      mem_array_count(card_rows) );
+
+  return( deck_step_chain_text(locus,
+        deck_element_step_from(locus, last, deck_card_named), detail) );
 }
 
 /**
@@ -1133,7 +1500,7 @@ deck_locus_text( deck_locus_t locus, const char *detail )
  *
  * The problem names the card field holding the location's part, or the whole
  * card for a part none of the card's fields holds, and its text ends with the
- * cards that copied the location's element.
+ * cards that copied, moved or scaled the location's element.
  */
 void
 deck_locus_report( deck_problems_t *list, deck_locus_t locus,
@@ -1157,19 +1524,21 @@ deck_locus_report( deck_problems_t *list, deck_locus_t locus,
 /**
  * deck_segment_span() - give the span holding one segment
  * @index: 0-based index of the segment
+ * @partner: 1-based segment the problem compares it with, 0 for none
  * @part: part of the segment a problem names
  *
  * Return: the segment's tag and the card that set @part, both ends at its
  * position within the tag
  */
 static deck_segment_span_t
-deck_segment_span( int index, deck_element_part_t part )
+deck_segment_span( int index, int partner, deck_element_part_t part )
 {
   int position = segment_tag_position( index );
 
   return( (deck_segment_span_t){
       .card = deck_locus_resolve( (deck_locus_t){
-        .kind = DECK_LOCUS_SEGMENT, .index = index, .part = part } ).card,
+        .kind = DECK_LOCUS_SEGMENT, .index = index, .partner = partner,
+        .part = part } ).card,
       .tag = data.segments[index].itag,
       .index = index,
       .positions = { .first = position, .last = position } } );
@@ -1194,7 +1563,7 @@ deck_locus_segments( deck_locus_t locus )
   if( (row == NULL) || !row->segment ) return( span );
 
   if( likely((locus.index >= 0) && (locus.index < data.n)) )
-    span = deck_segment_span( locus.index, locus.part );
+    span = deck_segment_span( locus.index, locus.partner, locus.part );
   else
   {
     /* Damaged pipe data or a producer's bad value */
@@ -1206,26 +1575,30 @@ deck_locus_segments( deck_locus_t locus )
 }
 
 /**
- * deck_copy_chains_same() - report whether the same cards built two segments
+ * deck_step_chains_same() - report whether the same cards built two segments
  * @a: 0-based index of a segment
  * @b: 0-based index of a segment
  *
  * Return: TRUE when one card created the segments both come from, and the same
- * cards copied each of them on under the same tags
+ * cards copied, moved or scaled each of them on under the same tags
  */
 static gboolean
-deck_copy_chains_same( int a, int b )
+deck_step_chains_same( int a, int b )
 {
-  while( (a >= 0) && (b >= 0) &&
-      (deck_element_row(DECK_LOCUS_SEGMENT, a) ==
-       deck_element_row(DECK_LOCUS_SEGMENT, b)) &&
-      (data.segments[a].itag == data.segments[b].itag) )
+  int count = mem_array_count( card_rows );
+  deck_element_step_t left =
+    deck_element_step_before( DECK_LOCUS_SEGMENT, a, count );
+  deck_element_step_t right =
+    deck_element_step_before( DECK_LOCUS_SEGMENT, b, count );
+
+  while( (left.row >= 0) && (left.row == right.row) &&
+      (data.segments[left.index].itag == data.segments[right.index].itag) )
   {
-    a = deck_element_source( DECK_LOCUS_SEGMENT, a );
-    b = deck_element_source( DECK_LOCUS_SEGMENT, b );
+    left = deck_element_step_prior( DECK_LOCUS_SEGMENT, left );
+    right = deck_element_step_prior( DECK_LOCUS_SEGMENT, right );
   }
 
-  return( (a < 0) && (b < 0) );
+  return( (left.row < 0) && (right.row < 0) );
 }
 
 /**
@@ -1241,7 +1614,7 @@ deck_segment_spans_join( const deck_segment_span_t *a, const deck_segment_span_t
 {
   return( deck_card_same(a->card, b->card) && (a->tag == b->tag) &&
       deck_spans_join(&a->positions, &b->positions) &&
-      deck_copy_chains_same(a->index, b->index) );
+      deck_step_chains_same(a->index, b->index) );
 }
 
 /**
@@ -1277,16 +1650,17 @@ deck_segment_fault_widen( deck_segment_fault_t *fault, const deck_segment_fault_
  * deck_segment_fault_init() - give the range holding one faulty segment
  * @check: check the segment fails
  * @index: 0-based index of the segment
+ * @partner: 1-based segment it fails against, 0 for none
  * @values: values @check's text gives, in order
  *
- * Return: the range, failing against no other segment
+ * Return: the range, its span failing against left empty
  */
 static deck_segment_fault_t
 deck_segment_fault_init( const deck_segment_check_t *check, int index,
-    const double *values )
+    int partner, const double *values )
 {
   deck_segment_fault_t fault = { .check = check,
-    .span = deck_segment_span( index, check->part ) };
+    .span = deck_segment_span( index, partner, check->part ) };
 
   deck_value_ranges_init( fault.values, values, check->digits );
 
@@ -1330,7 +1704,7 @@ void
 deck_segment_fault_add( deck_segment_fault_t **faults,
     const deck_segment_check_t *check, int index, const double *values )
 {
-  deck_segment_fault_t fault = deck_segment_fault_init( check, index, values );
+  deck_segment_fault_t fault = deck_segment_fault_init( check, index, 0, values );
 
   deck_segment_fault_append( faults, &fault );
 }
@@ -1345,18 +1719,32 @@ deck_segment_fault_add( deck_segment_fault_t **faults,
  * @partner: 0-based index of the segment it fails against
  * @values: values @check's text gives, in order; NULL for a text giving none
  *
- * The fault lists at the card that set @index's faulty part, as a compiler
- * reports a redefinition at its second site, and its text names the card and
- * line that set the same part of @partner.
+ * The fault lists at the card that set @index's faulty part, and its text names
+ * the card and line that set the same part of @partner.  A mutual check's
+ * segments trade places when @partner's card stands later, as a compiler
+ * reports a redefinition at its second site.
  */
 void
 deck_segment_pair_fault_add( deck_segment_fault_t **faults,
     const deck_segment_check_t *check, int index, int partner,
     const double *values )
 {
-  deck_segment_fault_t fault = deck_segment_fault_init( check, index, values );
+  deck_segment_fault_t fault =
+    deck_segment_fault_init( check, index, partner + 1, values );
+  deck_segment_span_t other =
+    deck_segment_span( partner, index + 1, check->part );
 
-  fault.partner = deck_segment_span( partner, check->part );
+  if( check->mutual && (other.card.number > fault.span.card.number) )
+  {
+    fault.partner = fault.span;
+    fault.span = other;
+  }
+  else
+  {
+    /* The faulty segment, or the one the later card set, comes first */
+    fault.partner = other;
+  }
+
   deck_segment_fault_append( faults, &fault );
 }
 
@@ -1532,6 +1920,10 @@ deck_segment_faults_report( deck_segment_fault_t **faults )
   for( int idx = 0; idx < count; idx++ )
   {
     deck_segment_fault_t *fault = &ranges[idx];
+
+    /* A partner's positions start from 1, 0 for a check comparing no pairs */
+    int partner = (fault->partner.positions.first > 0) ?
+      (fault->partner.index + 1) : 0;
     gchar *text;
 
     /* Carry a range into the one continuing it */
@@ -1544,7 +1936,8 @@ deck_segment_faults_report( deck_segment_fault_t **faults )
     text = deck_segment_fault_text( fault );
     deck_locus_report( deck_load_problems(),
         (deck_locus_t){ .kind = DECK_LOCUS_SEGMENT, .index = fault->span.index,
-          .part = fault->check->part }, fault->check->severity, "%s", text );
+          .partner = partner, .part = fault->check->part },
+        fault->check->severity, "%s", text );
     g_free( text );
   }
 
@@ -1625,10 +2018,13 @@ deck_repair_append( deck_section_t section, const char *mnemonic,
 }
 
 /**
- * deck_card_table_free() - release the card table at teardown
+ * deck_card_table_free() - release the card table and the tags its rows record
  */
 void
 deck_card_table_free( void )
 {
+  for( int idx = 0; idx < mem_array_count(card_rows); idx++ )
+    mem_array_free( &card_rows[idx].tags );
+
   mem_array_free( &card_rows );
 }

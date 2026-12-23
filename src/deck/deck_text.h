@@ -12,12 +12,45 @@
 /* Most values a segment check's text gives */
 #define DECK_SEGMENT_CHECK_VALUES 4
 
+/* How a geometry card changes elements of earlier cards in place */
+typedef enum
+{
+  DECK_TRANSFORM_NONE,
+  DECK_TRANSFORM_MOVE,
+  DECK_TRANSFORM_SCALE,
+  DECK_TRANSFORM_COUNT
+} deck_transform_kind_t;
+
+/* In-place change one geometry card makes to every patch and to the segments
+ * from one on whose tags lie in a range */
+typedef struct
+{
+  deck_transform_kind_t kind;
+
+  /* 0-based index of the first segment covered */
+  int                   segment;
+
+  /* Tags covered, both ends included; zeros for a card covering every tag */
+  deck_span_t           tags;
+
+  /* Increment added to the tag of each covered segment holding one */
+  int                   tag_step;
+
+  /* Factor multiplying each length and radius; 0 for a move */
+  double                factor;
+} deck_transform_t;
+
 /* What one segment geometry check lists: the severity and the faulty part of
  * its problems, and their text */
 typedef struct
 {
   deck_severity_t      severity;
   deck_element_part_t  part;
+
+  /* Either segment of a failing pair can hold the fault, so the problem lists
+   * at the later of the cards that set their faulty part; FALSE for a check
+   * naming the faulty segment itself */
+  gboolean             mutual;
 
   /* Text for one segment, and text for a range of them, NULL when the first
    * reads for both.  Each takes strings: the faulty segments, the segments they
@@ -40,14 +73,14 @@ typedef struct
 } deck_address_t;
 
 /* Contiguous segments of one tag that one card creates, or that the same cards
- * copy from segments one card creates */
+ * copy, move or scale from segments one card creates */
 typedef struct
 {
   /* Card that set the part of the segments a problem names */
   deck_card_t card;
   int         tag;
 
-  /* 0-based index of one of the segments, whose copy chain they all share */
+  /* 0-based index of one of the segments, which the same cards built */
   int         index;
 
   /* Positions within the tag, from 1; 0 for a span holding no segment */
@@ -64,6 +97,7 @@ deck_card_t deck_card_current( void );
 gboolean deck_card_unread( void );
 void deck_card_elements_mark( int segments, int patches );
 void deck_card_elements_shift( deck_locus_kind_t kind, int index, int count );
+void deck_card_transform_mark( const deck_transform_t *transform );
 deck_card_t deck_card_last( deck_section_t section, const char *mnemonic );
 void deck_locus_report( deck_problems_t *list, deck_locus_t locus,
     deck_severity_t severity, const char *fmt, ... )
