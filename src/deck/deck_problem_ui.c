@@ -23,14 +23,31 @@ const severity_style_t severity_styles[DECK_SEVERITY_COUNT] =
                      .row_color = "error_color" },
 };
 
-/* Problem lists the indicator counts, the pane shows and the card list rows
- * paint: the current load's, then its sweeps' */
+/* Problem lists the indicator counts, the pane shows, the card list rows paint
+ * and deck_problem_ui_lists_clear() empties: the current load's, then its
+ * sweeps' */
 const problem_list_get_t shown_lists[] =
 {
   deck_load_problems,
   deck_run_problems,
   NULL,
 };
+
+/**
+ * deck_problem_ui_lists_clear() - empty every shown problem list
+ *
+ * Touches no widget: the exit cleanup runs it in xnec2c once the windows are
+ * gone and in each forked child, which builds none.  A caller leaving the
+ * windows open calls deck_problem_ui_refresh() to show the emptied lists.
+ */
+void
+deck_problem_ui_lists_clear( void )
+{
+  int idx;
+
+  for( idx = 0; shown_lists[idx] != NULL; idx++ )
+    deck_problems_clear( shown_lists[idx]() );
+}
 
 /**
  * problem_count_show() - show the shown lists' count of one severity in an

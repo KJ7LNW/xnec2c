@@ -1379,8 +1379,7 @@ engine_buffers_free( void )
   /* Free the deck's card table, the last load's problems and its sweeps'
    * problems; parent and children each read the deck. */
   deck_card_table_free();
-  deck_problems_clear( deck_load_problems() );
-  deck_problems_clear( deck_run_problems() );
+  deck_problem_ui_lists_clear();
 
   /* child_procs is inherited across fork(); both processes free their copy. */
   child_procs_free();

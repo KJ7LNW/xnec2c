@@ -12,6 +12,7 @@
 #include "../common.h"
 
 void deck_problem_ui_attach( void );
+void deck_problem_ui_lists_clear( void );
 void deck_problem_ui_refresh( void );
 void deck_problem_ui_run_clear( void );
 void deck_problem_ui_mark_selected( GtkTreeView *view );

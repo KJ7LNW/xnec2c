@@ -131,8 +131,7 @@ input_load_release_failed( void )
 input_deck_close( void )
 {
   Close_File( &input_fp );
-  deck_problems_clear( deck_load_problems() );
-  deck_problems_clear( deck_run_problems() );
+  deck_problem_ui_lists_clear();
   nec2_editor_items_sync();
   deck_problem_ui_refresh();
 }
@@ -202,11 +201,9 @@ Open_Input_File( gpointer arg )
 
   mem_array_free(&freqplots_main_view()->fr_plots);
 
-  /* Start the load's problem list empty; this load owns it */
-  deck_problems_clear( deck_load_problems() );
-
-  /* Drop the run problems of the model this load replaces */
-  deck_problems_clear( deck_run_problems() );
+  /* Drop the load and run problems of the model this load replaces; the load's
+   * own problems fill the emptied list */
+  deck_problem_ui_lists_clear();
 
   /* Read input file, record failures; a file that fails to open is not
    * parsed, and a deck whose problem list holds an error is rejected */
