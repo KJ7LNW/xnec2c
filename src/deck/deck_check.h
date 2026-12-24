@@ -49,6 +49,8 @@ typedef struct
 
 deck_card_verdict_t deck_check_card( deck_problems_t *list, deck_card_t at,
     deck_card_fields_t *card );
+deck_card_verdict_t deck_check_patch_chained( deck_problems_t *list,
+    deck_card_t at, const deck_card_fields_t *card );
 deck_card_verdict_t deck_check_tag_refs( deck_problems_t *list, deck_card_t at,
     const deck_card_fields_t *card );
 gboolean deck_field_names_tag( const char *mnemonic, const deck_card_fields_t *card,

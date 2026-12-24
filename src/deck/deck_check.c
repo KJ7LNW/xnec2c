@@ -52,6 +52,14 @@ static deck_card_verdict_t check_ngf_card( deck_problems_t *list,
     deck_card_t at, deck_card_fields_t *_card );
 static deck_card_verdict_t check_move( deck_problems_t *list,
     deck_card_t at, deck_card_fields_t *card );
+static deck_card_verdict_t check_reflection( deck_problems_t *list,
+    deck_card_t at, deck_card_fields_t *card );
+static deck_card_verdict_t check_cylinder( deck_problems_t *list,
+    deck_card_t at, deck_card_fields_t *card );
+static deck_card_verdict_t check_patch( deck_problems_t *list,
+    deck_card_t at, deck_card_fields_t *card );
+static deck_card_verdict_t check_surface( deck_problems_t *list,
+    deck_card_t at, deck_card_fields_t *card );
 static deck_card_verdict_t check_frequency_range( deck_problems_t *list,
     deck_card_t at, deck_card_fields_t *card );
 static deck_card_verdict_t check_ground_radials( deck_problems_t *list,
@@ -64,8 +72,10 @@ static deck_card_verdict_t check_pattern_request( deck_problems_t *list,
     deck_card_t at, deck_card_fields_t *card );
 static gboolean excitation_names_segment( const deck_card_fields_t *card );
 static gboolean load_names_segment( const deck_card_fields_t *card );
+static int card_int_field( const deck_card_fields_t *card, deck_field_t field );
 
-/* Checks per card mnemonic, ended by a row naming no mnemonic */
+/* Checks per card mnemonic, ended by a row naming no mnemonic; an SC card has
+ * none, since deck_check_patch_chained() checks only one chaining a patch */
 static const deck_card_check_t deck_card_checks[] =
 {
   { .mnemonic = "GW", .check = Tag_Seg_Error },
@@ -74,6 +84,10 @@ static const deck_card_check_t deck_card_checks[] =
   { .mnemonic = "GC", .check = check_taper_radii },
   { .mnemonic = "GF", .check = check_ngf_card },
   { .mnemonic = "GM", .check = check_move },
+  { .mnemonic = "GX", .check = check_reflection },
+  { .mnemonic = "GR", .check = check_cylinder },
+  { .mnemonic = "SP", .check = check_patch },
+  { .mnemonic = "SM", .check = check_surface },
   { .mnemonic = "FR", .check = check_frequency_range },
   { .mnemonic = "GN", .check = check_ground_radials },
   { .mnemonic = "LD", .check = check_load },
@@ -252,24 +266,78 @@ check_ngf_card( deck_problems_t *list, deck_card_t at, deck_card_fields_t *_card
 /*-----------------------------------------------------------------------*/
 
 /**
- * check_move() - check that a GM card starts the structure it moves at a tag a
- * segment carries
+ * card_field_below() - list an integer field holding less than its minimum
  * @list: problem list taking the failure
  * @at: the card checked
- * @card: the card's fields, F7 its ITS, the tag whose first segment starts the
- *        structure moved; an ITS of 0 moves the whole structure
+ * @card: the card's fields
+ * @field: one of DECK_FIELD_I1 to DECK_FIELD_I4
+ * @minimum: the least value the field takes
+ * @fmt: translated error format naming the field and taking its value, then
+ *       @minimum
  *
- * Return: DECK_CARD_SKIP when the structure holds segments and none carries
- * ITS, else DECK_CARD_ACCEPT
+ * Return: TRUE when the field lies below @minimum, its error listed at @at
+ */
+  static gboolean
+card_field_below( deck_problems_t *list, deck_card_t at,
+    const deck_card_fields_t *card, deck_field_t field, int minimum,
+    const char *fmt )
+{
+  int value = card_int_field( card, field );
+  gboolean below = (value < minimum);
+
+  if( below )
+    deck_problem_add( list, at, DECK_ERROR, field, fmt, value, minimum );
+  else
+  {
+    /* The field holds a value its card takes */
+  }
+
+  return( below );
+}
+
+/*-----------------------------------------------------------------------*/
+
+/**
+ * check_move() - check a GM card's copy count and the tag its move starts at
+ * @list: problem list taking each failure
+ * @at: the card checked
+ * @card: the card's fields, I2 its copy count and F7 its ITS, the tag whose
+ *        first segment starts the structure moved; an ITS of 0 moves the whole
+ *        structure, and an accepted ITS is rounded in place to its tag number
+ *
+ * Return: DECK_CARD_SKIP for a negative copy count, an ITS outside the tag
+ * numbers, or an ITS no segment carries in a structure holding segments, else
+ * DECK_CARD_ACCEPT
  */
   static deck_card_verdict_t
 check_move( deck_problems_t *list, deck_card_t at, deck_card_fields_t *card )
 {
-  /* Round ITS to the tag number move() searches for */
-  int its = (int)( card->fv[6] + 0.5 );
+  double first_tag = card->fv[6];
+  gboolean first_tag_outside = isnan(first_tag) || (first_tag < 0.0) ||
+    (first_tag >= (double)G_MAXINT + 0.5);
+
+  /* Round ITS to the tag number move() searches for; an int holds none
+   * outside the range */
+  int its = first_tag_outside ? 0 : (int)( first_tag + 0.5 );
+  gboolean copies_below = card_field_below( list, at, card, DECK_FIELD_I2, 0,
+      /* xgettext:c-format */
+      _("Copy count (NRPT) negative: is %d, must be at least %d") );
   deck_card_verdict_t verdict;
 
-  if( (its > 0) && (data.n > 0) && (segment_of_tag( its, 1 ) < 0) )
+  if( first_tag_outside )
+  {
+    /* No segment carries a tag number outside the integer range */
+    deck_problem_add( list, at, DECK_ERROR, DECK_FIELD_F7,
+        _("First tag moved (ITS) out of range: is %g, must be from 0 "
+          "to %d"), first_tag, G_MAXINT );
+    verdict = DECK_CARD_SKIP;
+  }
+  else if( copies_below )
+  {
+    /* The copy count listed above keeps the card out of the model */
+    verdict = DECK_CARD_SKIP;
+  }
+  else if( (its > 0) && (data.n > 0) && (segment_of_tag( its, 1 ) < 0) )
   {
     /* The card starts its move at a tag no segment carries */
     deck_problem_add( list, at, DECK_ERROR, DECK_FIELD_F7,
@@ -280,10 +348,182 @@ check_move( deck_problems_t *list, deck_card_t at, deck_card_fields_t *card )
   else
   {
     /* ITS names a carried tag or the whole structure, or no segment exists */
+    card->fv[6] = its;
     verdict = DECK_CARD_ACCEPT;
   }
 
   return( verdict );
+}
+
+/*-----------------------------------------------------------------------*/
+
+/**
+ * symmetry_fields_below() - list the negative fields of a card reflecting or
+ * rotating the structure
+ * @list: problem list taking each failure
+ * @at: the GX or GR card
+ * @card: the card's fields, I1 its tag increment
+ * @copies_fmt: translated error format naming what I2 states and taking its
+ *              value, then its minimum
+ *
+ * Return: TRUE when either field is negative, each such field listed
+ */
+  static gboolean
+symmetry_fields_below( deck_problems_t *list, deck_card_t at,
+    const deck_card_fields_t *card, const char *copies_fmt )
+{
+  gboolean tag_below = card_field_below( list, at, card, DECK_FIELD_I1, 0,
+      /* xgettext:c-format */
+      _("Tag increment (ITI) negative: is %d, must be at least %d") );
+  gboolean copies_below = card_field_below( list, at, card, DECK_FIELD_I2, 0,
+      copies_fmt );
+
+  return( tag_below || copies_below );
+}
+
+/*-----------------------------------------------------------------------*/
+
+/**
+ * check_reflection() - check a GX card's tag increment and reflection digits
+ * @list: problem list taking each failure
+ * @at: the card checked
+ * @card: the card's fields, I1 its tag increment and I2 its reflection digits
+ *
+ * Return: DECK_CARD_SKIP when either field is negative, else DECK_CARD_ACCEPT
+ */
+  static deck_card_verdict_t
+check_reflection( deck_problems_t *list, deck_card_t at, deck_card_fields_t *card )
+{
+  gboolean below = symmetry_fields_below( list, at, card,
+      /* xgettext:c-format */
+      _("Reflection digits (I2) negative: is %d, must be at least %d") );
+
+  return( below ? DECK_CARD_SKIP : DECK_CARD_ACCEPT );
+}
+
+/*-----------------------------------------------------------------------*/
+
+/**
+ * check_cylinder() - check a GR card's tag increment and copy count
+ * @list: problem list taking each failure
+ * @at: the card checked
+ * @card: the card's fields, I1 its tag increment and I2 its copy count
+ *
+ * Return: DECK_CARD_SKIP when either field is negative, else DECK_CARD_ACCEPT
+ */
+  static deck_card_verdict_t
+check_cylinder( deck_problems_t *list, deck_card_t at, deck_card_fields_t *card )
+{
+  gboolean below = symmetry_fields_below( list, at, card,
+      /* xgettext:c-format */
+      _("Cylinder copy count (I2) negative: is %d, must be at least %d") );
+
+  return( below ? DECK_CARD_SKIP : DECK_CARD_ACCEPT );
+}
+
+/*-----------------------------------------------------------------------*/
+
+/**
+ * patch_first_field_set() - list a patch card's first field holding a value
+ * @list: problem list taking the failure
+ * @at: the SP card, or the SC card chained after another patch
+ * @card: the card's fields, I1 the field NEC-2 leaves blank
+ *
+ * Return: TRUE when the field holds a value, listed at @at
+ */
+  static gboolean
+patch_first_field_set( deck_problems_t *list, deck_card_t at,
+    const deck_card_fields_t *card )
+{
+  gboolean set = (card->iv[0] != 0);
+
+  if( set )
+    deck_problem_add( list, at, DECK_ERROR, DECK_FIELD_I1,
+        _("First field (I1) not blank: is %d, must be 0 on this card"),
+        card->iv[0] );
+  else
+  {
+    /* The field is blank, or holds the 0 a blank field reads as */
+  }
+
+  return( set );
+}
+
+/*-----------------------------------------------------------------------*/
+
+/**
+ * check_patch() - check that an SP card's first field is blank
+ * @list: problem list taking the failure
+ * @at: the card checked
+ * @card: the card's fields, I1 the field NEC-2 leaves blank
+ *
+ * Return: DECK_CARD_SKIP when the field holds a value, else DECK_CARD_ACCEPT
+ */
+  static deck_card_verdict_t
+check_patch( deck_problems_t *list, deck_card_t at, deck_card_fields_t *card )
+{
+  gboolean set = patch_first_field_set( list, at, card );
+
+  return( set ? DECK_CARD_SKIP : DECK_CARD_ACCEPT );
+}
+
+/*-----------------------------------------------------------------------*/
+
+/**
+ * check_surface() - check an SM card's patch counts
+ * @list: problem list taking each failure
+ * @at: the card checked
+ * @card: the card's fields, I1 its patch count along the surface's first side
+ *        and I2 along its second
+ *
+ * Return: DECK_CARD_SKIP when either count is below 1, else DECK_CARD_ACCEPT
+ */
+  static deck_card_verdict_t
+check_surface( deck_problems_t *list, deck_card_t at, deck_card_fields_t *card )
+{
+  gboolean nx_below = card_field_below( list, at, card, DECK_FIELD_I1, 1,
+      /* xgettext:c-format */
+      _("Patch count (NX) too small: is %d, must be at least %d") );
+  gboolean ny_below = card_field_below( list, at, card, DECK_FIELD_I2, 1,
+      /* xgettext:c-format */
+      _("Patch count (NY) too small: is %d, must be at least %d") );
+
+  return( (nx_below || ny_below) ? DECK_CARD_SKIP : DECK_CARD_ACCEPT );
+}
+
+/*-----------------------------------------------------------------------*/
+
+/**
+ * deck_check_patch_chained() - check an SC card chaining a patch of its own
+ * after another patch
+ * @list: problem list taking each failure
+ * @at: the card checked
+ * @card: the card's fields, I1 the field NEC-2 leaves blank and I2 its patch
+ *        shape
+ *
+ * An SC card continuing an SP or SM card states neither field, so its reader
+ * calls this check for a chained card alone.
+ *
+ * Return: DECK_CARD_SKIP when the first field holds a value or the shape is
+ * none an SC card chains, else DECK_CARD_ACCEPT
+ */
+  deck_card_verdict_t
+deck_check_patch_chained( deck_problems_t *list, deck_card_t at,
+    const deck_card_fields_t *card )
+{
+  gboolean first_field_set = patch_first_field_set( list, at, card );
+  gboolean shape_unknown = (card->iv[1] != 1) && (card->iv[1] != 3);
+
+  if( shape_unknown )
+    deck_problem_add( list, at, DECK_ERROR, DECK_FIELD_I2,
+        _("Patch shape (NS) unknown: is %d, must be 1 or 3 on a chained "
+          "SC card"), card->iv[1] );
+  else
+  {
+    /* The card chains a rectangular or a quadrilateral patch */
+  }
+
+  return( (first_field_set || shape_unknown) ? DECK_CARD_SKIP : DECK_CARD_ACCEPT );
 }
 
 /*-----------------------------------------------------------------------*/

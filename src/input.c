@@ -630,88 +630,6 @@ segment_checks_enabled( void )
 
 /*-----------------------------------------------------------------------*/
 
-/**
- * card_field_below() - list a geometry card's integer field holding less than
- * its minimum
- * @at: the card holding the field
- * @field: the field
- * @value: the value the field holds
- * @minimum: the least value the field takes
- * @fmt: translated error format naming the field and taking @value, then
- *       @minimum
- *
- * Return: TRUE when @value lies below @minimum, its error listed at @at
- */
-  static gboolean
-card_field_below( deck_card_t at, deck_field_t field, int value, int minimum,
-    const char *fmt )
-{
-  gboolean below = (value < minimum);
-
-  if( below )
-    deck_problem_add( deck_load_problems(), at, DECK_ERROR, field, fmt,
-        value, minimum );
-  else
-  {
-    /* The field holds a value its card takes */
-  }
-
-  return( below );
-}
-
-/*-----------------------------------------------------------------------*/
-
-/**
- * symmetry_fields_below() - list the negative fields of a card reflecting or
- * rotating the structure
- * @at: the GX or GR card
- * @tag_increment: the card's I1 field
- * @copies: the card's I2 field
- * @copies_fmt: translated error format naming what I2 states and taking its
- *              value, then its minimum
- *
- * Return: TRUE when either field is negative, each such field listed
- */
-  static gboolean
-symmetry_fields_below( deck_card_t at, int tag_increment, int copies,
-    const char *copies_fmt )
-{
-  gboolean tag_below = card_field_below( at, DECK_FIELD_I1, tag_increment, 0,
-      /* xgettext:c-format */
-      _("Tag increment (ITI) negative: is %d, must be at least %d") );
-  gboolean copies_below = card_field_below( at, DECK_FIELD_I2, copies, 0,
-      copies_fmt );
-
-  return( tag_below || copies_below );
-}
-
-/*-----------------------------------------------------------------------*/
-
-/**
- * patch_first_field_set() - list a patch card's first field holding a value
- * @at: the SP card, or the SC card chained after another patch
- * @value: the value its I1 field holds
- *
- * Return: TRUE when the field NEC-2 leaves blank holds @value, listed at @at
- */
-  static gboolean
-patch_first_field_set( deck_card_t at, int value )
-{
-  gboolean set = (value != 0);
-
-  if( set )
-    deck_problem_add( deck_load_problems(), at, DECK_ERROR, DECK_FIELD_I1,
-        _("First field (I1) not blank: is %d, must be 0 on this card"), value );
-  else
-  {
-    /* The field is blank, or holds the 0 a blank field reads as */
-  }
-
-  return( set );
-}
-
-/*-----------------------------------------------------------------------*/
-
 /* datagn is the main routine for input of geometry data. */
   static gboolean
 datagn( void )
@@ -862,10 +780,7 @@ datagn( void )
         /* reflect structure along x,y, or z */
         /* axes or rotate to form cylinder.  */
       case GX: /* "gx" card */
-        if( symmetry_fields_below( card, itg, ns,
-              /* xgettext:c-format */
-              _("Reflection digits (I2) negative: is %d, must be at least %d") ) )
-          continue;
+        if( deck_check_card( deck_load_problems(), card, &fields ) == DECK_CARD_SKIP ) continue;
 
         iy= ns/10;
         iz= ns- iy*10;
@@ -884,10 +799,7 @@ datagn( void )
         continue;
 
       case GR: /* "gr" card */
-        if( symmetry_fields_below( card, itg, ns,
-              /* xgettext:c-format */
-              _("Cylinder copy count (I2) negative: is %d, must be at least %d") ) )
-          continue;
+        if( deck_check_card( deck_load_problems(), card, &fields ) == DECK_CARD_SKIP ) continue;
 
         ix=-1;
         iz = 0;
@@ -1043,32 +955,14 @@ datagn( void )
         /* "gm" card, move structure or reproduce */
         /* original structure in new positions.   */
       case GM:
-        {
-          int tgf = (int)(rad + 0.5);
-          gboolean copies_below = card_field_below( card, DECK_FIELD_I2, ns, 0,
-              /* xgettext:c-format */
-              _("Copy count (NRPT) negative: is %d, must be at least %d") );
+        if( deck_check_card( deck_load_problems(), card, &fields ) == DECK_CARD_SKIP ) continue;
+        xw1= xw1* TORAD;
+        yw1= yw1* TORAD;
+        zw1= zw1* TORAD;
 
-          /* A first tag past the integer range rounds to a negative tag */
-          gboolean first_tag_outside = (tgf < 0) || (rad < 0.0);
-
-          if( first_tag_outside )
-            deck_report( DECK_ERROR, DECK_FIELD_F7,
-                _("First tag moved (ITS) out of range: is %g, must be from 0 "
-                  "to %d"), rad, G_MAXINT );
-          else
-          {
-            /* ITS rounds to a tag number, or to 0 for the whole structure */
-          }
-
-          if( copies_below || first_tag_outside ) continue;
-          if( deck_check_card( deck_load_problems(), card, &fields ) == DECK_CARD_SKIP ) continue;
-          xw1= xw1* TORAD;
-          yw1= yw1* TORAD;
-          zw1= zw1* TORAD;
-          if( !move(xw1, yw1, zw1, xw2, yw2, zw2, (int)(rad+.5), ns, itg) )
-            return( FALSE );
-        }
+        /* The check rounded ITS to its tag number */
+        if( !move(xw1, yw1, zw1, xw2, yw2, zw2, (int)fields.fv[6], ns, itg) )
+          return( FALSE );
         continue;
 
       case SP: /* "sp" card, generate single new patch */
@@ -1140,7 +1034,7 @@ datagn( void )
           yw2= yw2* TORAD;
         }
 
-        if( patch_first_field_set(card, itg) ) continue;
+        if( deck_check_card( deck_load_problems(), card, &fields ) == DECK_CARD_SKIP ) continue;
 
         if( (ns == 2) || (ns == 4) )
           isct=1;
@@ -1181,16 +1075,7 @@ datagn( void )
           z4= zw1+ z3- zw2;
         }
 
-        {
-          gboolean nx_below = card_field_below( card, DECK_FIELD_I1, itg, 1,
-              /* xgettext:c-format */
-              _("Patch count (NX) too small: is %d, must be at least %d") );
-          gboolean ny_below = card_field_below( card, DECK_FIELD_I2, ns, 1,
-              /* xgettext:c-format */
-              _("Patch count (NY) too small: is %d, must be at least %d") );
-
-          if( nx_below || ny_below ) continue;
-        }
+        if( deck_check_card( deck_load_problems(), card, &fields ) == DECK_CARD_SKIP ) continue;
 
         if( !patch(itg, ns, xw1, yw1, zw1, xw2,
             yw2, zw2, x3, y3, z3, x4, y4, z4) )
@@ -1213,25 +1098,8 @@ datagn( void )
           continue;
         }
 
+        if( deck_check_patch_chained( deck_load_problems(), card, &fields ) == DECK_CARD_SKIP ) continue;
         ns++;
-
-        {
-          gboolean first_field_set = patch_first_field_set( card, itg );
-
-          /* ns holds the card's patch shape plus one */
-          gboolean shape_unknown = (ns != 2) && (ns != 4);
-
-          if( shape_unknown )
-            deck_report( DECK_ERROR, DECK_FIELD_I2,
-                _("Patch shape (NS) unknown: is %d, must be 1 or 3 on a chained "
-                  "SC card"), ns - 1 );
-          else
-          {
-            /* The card chains a rectangular or a quadrilateral patch */
-          }
-
-          if( first_field_set || shape_unknown ) continue;
-        }
 
         xs1= x4;
         ys1= y4;

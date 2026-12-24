@@ -44,6 +44,10 @@ expr_edit_field_protected( const gchar *expr )
  * gtk_spin_button_update).  Evaluates expression text via sy_evaluate
  * so GTK receives the correct numeric value instead of a failed strtod
  * parse.  A refused expression keeps its text and the field's value.
+ * An expression evaluating outside the field's range keeps its text and
+ * gives the field the nearest value in the range, so the card's checks,
+ * which read the text, judge the value typed.  A new expression leaving
+ * the field's value as it was still signals a change to the field's editor.
  * Returns FALSE for plain numbers to let GTK handle normally.
  */
 static gint
@@ -55,6 +59,7 @@ expr_spin_input_cb( GtkSpinButton *spin,
   if( sy_is_expression(text) )
   {
     gchar *messages = sy_evaluate_collect(text, new_val);
+    gboolean unsignaled = FALSE;
 
     /* A refused expression keeps the field's value, so the field shows
      * what was typed and its card check lists the evaluator's messages */
@@ -65,13 +70,32 @@ expr_spin_input_cb( GtkSpinButton *spin,
     }
     else
     {
-      /* The expression's value is the field's new value */
+      gdouble lower, upper;
+
+      /* GTK answers a value outside the range by signaling a change, and
+       * the change handler updates the field, which holds the expression
+       * still, so the update would never end */
+      gtk_spin_button_get_range(spin, &lower, &upper);
+      *new_val = CLAMP(*new_val, lower, upper);
+
+      unsignaled = dl_feq(*new_val, gtk_spin_button_get_value(spin)) &&
+        (g_strcmp0(text, g_object_get_data(G_OBJECT(spin), "expr-text")) != 0);
     }
 
     /* Update stored expression copy to match current entry text,
      * so the output handler displays the latest user-typed expression */
     g_object_set_data_full(G_OBJECT(spin), "expr-text",
         g_strdup(text), g_free);
+
+    /* GTK signals a changed value alone, while the editor has to read a new
+     * expression too.  The change handler's own update finds this text
+     * stored, which ends the signaling */
+    if( unsignaled )
+      g_signal_emit_by_name(spin, "value-changed");
+    else
+    {
+      /* GTK signals the changed value, or the field held this text before */
+    }
 
     return TRUE;
   }
@@ -174,6 +198,7 @@ expr_edit_write_field( GtkSpinButton *spin,
  * Reads the spin button text on apply.  Detects whether the user typed
  * a plain number or an expression, evaluates accordingly, and reports
  * both the numeric value and the expression text (or "" for plain).
+ * A refused expression reports the value the field kept.
  */
 gboolean
 expr_edit_save_field( GtkSpinButton *spin,
@@ -188,11 +213,12 @@ expr_edit_save_field( GtkSpinButton *spin,
     if( messages != NULL )
     {
       /* Preserve the failed expression text so the user can see and fix it.
-       * Set numeric to zero as a safe default; the card check lists the
-       * evaluator's messages at the field. */
+       * Report the value the field kept, so the card's checks judge no
+       * number the user never typed; the card check lists the evaluator's
+       * messages at the field. */
       g_free(messages);
       g_strlcpy(expr_out, text, sz);
-      *value = 0.0;
+      *value = gtk_spin_button_get_value(spin);
       return FALSE;
     }
     g_strlcpy(expr_out, text, sz);
