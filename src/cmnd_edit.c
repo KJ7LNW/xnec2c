@@ -48,33 +48,20 @@ Insert_EN_Card( GtkListStore *store, GtkTreeIter *iter )
 
 /*------------------------------------------------------------------------*/
 
-/* Shadow expression text populated by the most recent Get_Command_Data() call.
- * "" when the corresponding field is plain numeric. */
-static char cmnd_edit_iexprs[4][EXPR_FIELD_LEN];
-static char cmnd_edit_fexprs[6][EXPR_FIELD_LEN];
-
-/* Separate expression text for the GD card row.
- * The GN and GD rows are separate treeview rows with independent shadow
- * columns; cmnd_edit_fexprs holds GN's expressions only. */
-static char gd_fexprs[4][EXPR_FIELD_LEN];
-
-/* GD integer fields are always zero per NEC2 spec;
- * used to clear leaked GN expressions from GD shadow columns. */
-static char gd_iexprs[4][EXPR_FIELD_LEN];
-
 /* Get_Command_Data()
  *
- * Gets command data from a treeview row.  Also reads shadow expression
- * columns into cmnd_edit_iexprs/cmnd_edit_fexprs so that card editors
- * can display expressions in
- * spinbuttons via expr_edit_write_field().
+ * Gets command data from a treeview row.  Also reads its shadow expression
+ * columns into exprs, the expression texts of the card the caller edits, so
+ * that card editors can display expressions in spinbuttons via
+ * expr_edit_write_field().
  */
 
   static void
 Get_Command_Data(
     GtkListStore *store,
     GtkTreeIter *iter,
-    int *iv, double *fv )
+    int *iv, double *fv,
+    card_exprs_t *exprs )
 {
   gint idc;
   gchar *expr = NULL;
@@ -90,7 +77,7 @@ Get_Command_Data(
       /* Read shadow expression column */
       gtk_tree_model_get(GTK_TREE_MODEL(store), iter,
           CMND_EXPR_COL(idc), &expr, -1);
-      g_strlcpy(cmnd_edit_iexprs[idc - CMND_COL_I1],
+      g_strlcpy(exprs->i[idc - CMND_COL_I1],
           expr != NULL ? expr : "", EXPR_FIELD_LEN);
       g_free(expr);
       expr = NULL;
@@ -103,7 +90,7 @@ Get_Command_Data(
       /* Read shadow expression column */
       gtk_tree_model_get(GTK_TREE_MODEL(store), iter,
           CMND_EXPR_COL(idc), &expr, -1);
-      g_strlcpy(cmnd_edit_fexprs[idc - CMND_COL_F1],
+      g_strlcpy(exprs->f[idc - CMND_COL_F1],
           expr != NULL ? expr : "", EXPR_FIELD_LEN);
       g_free(expr);
       expr = NULL;
@@ -166,14 +153,14 @@ command_card_fields( const int *iv, const double *fv )
  * @iter: the card's row
  * @iv: the card's integer fields I1 to I4
  * @fv: the card's float fields F1 to F6
+ * @exprs: the card's field expression texts
  *
- * Preserves existing shadow expression columns so that expressions loaded
- * from file are not discarded when the card editor writes back unchanged
- * fields.
+ * The expression texts, which the card's Get_Command_Data() read filled, let
+ * expressions loaded from file survive a write of unchanged fields.
  */
   static void
 command_row_write( GtkListStore *store, GtkTreeIter *iter, const int *iv,
-    const double *fv )
+    const double *fv, card_exprs_t *exprs )
 {
   gint idc;
 
@@ -188,13 +175,12 @@ command_row_write( GtkListStore *store, GtkTreeIter *iter, const int *iv,
     gtk_list_store_set( store, iter, idc, fv[idc - CMND_COL_F1], -1 );
   }
 
-  /* Re-write shadow expression columns from last Get_Command_Data() read.
-   * Card editors that use expr_edit_save_field() will have updated
-   * cmnd_edit_iexprs/cmnd_edit_fexprs before writing their rows. */
+  /* Write the card's shadow expression columns from its expression texts,
+   * which its editor's expr_edit_save_field() calls update */
   expr_edit_write_exprs(store, iter,
-      CMND_COL_EI1, cmnd_edit_iexprs, 4);
+      CMND_COL_EI1, exprs->i, 4);
   expr_edit_write_exprs(store, iter,
-      CMND_COL_EF1, cmnd_edit_fexprs, 6);
+      CMND_COL_EF1, exprs->f, 6);
 
   /* The fields now hold the card, replacing an unreadable card's raw text */
   gtk_list_store_set( store, iter, CMND_COL_RAW, "", -1 );
@@ -208,8 +194,9 @@ command_row_write( GtkListStore *store, GtkTreeIter *iter, const int *iv,
 /* Set_Command_Data()
  *
  * Sets data into a command row once the card's checks find no error in
- * it; the card editor's fields show what the checks found.  A card
- * holding no row gains a blank row named name first, which a refused
+ * it; the card editor's fields show what the checks found.  Writes the
+ * row's shadow expression columns from exprs, the card's expression texts.
+ * A card holding no row gains a blank row named name first, which a refused
  * write removes again.  Returns TRUE when the row took the data.
  */
 
@@ -218,7 +205,8 @@ Set_Command_Data(
     GtkListStore *store,
     GtkTreeIter *iter,
     const gchar *name,
-    int *iv, double *fv )
+    int *iv, double *fv,
+    card_exprs_t *exprs )
 {
   card_write_t cards[] =
   {
@@ -230,7 +218,7 @@ Set_Command_Data(
   /* Check the card its own card editor writes before it reaches the row */
   written = command_rows_admit( card_editor_of(name), cards );
   if( written )
-    command_row_write( store, iter, iv, fv );
+    command_row_write( store, iter, iv, fv, exprs );
   else
   {
     /* A refused card left its row as it was, and no row of its own */
@@ -382,6 +370,9 @@ Excitation_Command( int action )
   /* For reading/writing to EX row */
   static GtkTreeIter iter_ex;
 
+  /* Expression texts of the card's fields */
+  static card_exprs_t exprs;
+
   int idx, idi, idf;
 
   /* Integer data (I1-I4) */
@@ -447,7 +438,7 @@ Excitation_Command( int action )
       (action == EDITOR_OK) )
   {
     /* A refused card keeps the editor open, its edits unapplied */
-    if( !Set_Command_Data( cmnd_store, &iter_ex, "EX", iv, fv ) )
+    if( !Set_Command_Data( cmnd_store, &iter_ex, "EX", iv, fv, &exprs ) )
     {
       save_data = TRUE;
       busy = FALSE;
@@ -478,14 +469,14 @@ Excitation_Command( int action )
           excitation_command, cmnd_treeview, cmnd_store, &iter_ex, name );
 
       /* Get data from command editor */
-      Get_Command_Data( cmnd_store, &iter_ex, iv, fv );
+      Get_Command_Data( cmnd_store, &iter_ex, iv, fv, &exprs );
 
       /* Write int data to the command editor; show expression text when present */
       for( idi = SPIN_COL_I2; idi <= SPIN_COL_I3; idi++ )
       {
         spin = GTK_SPIN_BUTTON(
             Builder_Get_Object(excitation_editor_builder, ispin[idi - SPIN_COL_I2]) );
-        expr_edit_write_field(spin, (gdouble)iv[idi], cmnd_edit_iexprs[idi]);
+        expr_edit_write_field(spin, (gdouble)iv[idi], exprs.i[idi]);
       }
 
       /* Write float data to the command editor; show expression text when present */
@@ -493,7 +484,7 @@ Excitation_Command( int action )
       {
         spin = GTK_SPIN_BUTTON(
             Builder_Get_Object(excitation_editor_builder, fspin[idf]) );
-        expr_edit_write_field(spin, fv[idf], cmnd_edit_fexprs[idf]);
+        expr_edit_write_field(spin, fv[idf], exprs.f[idf]);
       }
 
       /* Set radio buttons */
@@ -518,7 +509,7 @@ Excitation_Command( int action )
       /* Gray out excitation type radios when I1 carries an expression */
       expr_edit_protect_widgets(excitation_editor_builder,
           (const char **)typrdbtn, EX_TYPRDBTN,
-          cmnd_edit_iexprs[SPIN_COL_I1]);
+          exprs.i[SPIN_COL_I1]);
 
       /* Gray out print control checkbuttons when I4 carries an expression */
       {
@@ -527,7 +518,7 @@ Excitation_Command( int action )
           "excitation_i420_checkbutton"
         };
         expr_edit_protect_widgets(excitation_editor_builder,
-            ex_checks, 2, cmnd_edit_iexprs[SPIN_COL_I4]);
+            ex_checks, 2, exprs.i[SPIN_COL_I4]);
       }
 
       label = TRUE;
@@ -583,7 +574,7 @@ Excitation_Command( int action )
 
     spin = GTK_SPIN_BUTTON(
         Builder_Get_Object(excitation_editor_builder, ispin[idi - SPIN_COL_I2]) );
-    expr_edit_save_field(spin, &val, cmnd_edit_iexprs[idi], EXPR_FIELD_LEN);
+    expr_edit_save_field(spin, &val, exprs.i[idi], EXPR_FIELD_LEN);
     iv[idi] = (gint)val;
   }
 
@@ -592,7 +583,7 @@ Excitation_Command( int action )
   {
     spin = GTK_SPIN_BUTTON(
         Builder_Get_Object(excitation_editor_builder, fspin[idf]) );
-    expr_edit_save_field(spin, &fv[idf], cmnd_edit_fexprs[idf], EXPR_FIELD_LEN);
+    expr_edit_save_field(spin, &fv[idf], exprs.f[idf], EXPR_FIELD_LEN);
   }
 
   /* Set spin button labels */
@@ -700,6 +691,9 @@ Frequency_Command( int action )
   /* For reading/writing to FR row */
   static GtkTreeIter iter_fr;
 
+  /* Expression texts of the card's fields */
+  static card_exprs_t exprs;
+
   int idf;
 
   /* Integer data (I1-I4) */
@@ -743,7 +737,7 @@ Frequency_Command( int action )
       (action == EDITOR_OK) )
   {
     /* A refused card keeps the editor open, its edits unapplied */
-    if( !Set_Command_Data( cmnd_store, &iter_fr, "FR", iv, fv ) )
+    if( !Set_Command_Data( cmnd_store, &iter_fr, "FR", iv, fv, &exprs ) )
     {
       save_data = TRUE;
       busy = FALSE;
@@ -758,7 +752,7 @@ Frequency_Command( int action )
 
     spin = GTK_SPIN_BUTTON( Builder_Get_Object(
           frequency_editor_builder, "frequency_num_spinbutton") );
-    expr_edit_save_field(spin, &val, cmnd_edit_iexprs[SPIN_COL_I2], EXPR_FIELD_LEN);
+    expr_edit_save_field(spin, &val, exprs.i[SPIN_COL_I2], EXPR_FIELD_LEN);
     iv[SPIN_COL_I2] = (gint)val;
   }
 
@@ -767,7 +761,7 @@ Frequency_Command( int action )
   {
     spin = GTK_SPIN_BUTTON(
         Builder_Get_Object(frequency_editor_builder, fspin[idf]) );
-    expr_edit_save_field(spin, &fv[idf], cmnd_edit_fexprs[idf], EXPR_FIELD_LEN);
+    expr_edit_save_field(spin, &fv[idf], exprs.f[idf], EXPR_FIELD_LEN);
   }
 
   /* Respond to user action */
@@ -792,13 +786,13 @@ Frequency_Command( int action )
                     name );
 
       /* Get data from command editor */
-      Get_Command_Data( cmnd_store, &iter_fr, iv, fv );
+      Get_Command_Data( cmnd_store, &iter_fr, iv, fv, &exprs );
 
       /* Write int data to the command editor; show expression text when present */
       spin = GTK_SPIN_BUTTON( Builder_Get_Object(
             frequency_editor_builder, "frequency_num_spinbutton") );
       expr_edit_write_field(spin, (gdouble)iv[SPIN_COL_I2],
-          cmnd_edit_iexprs[SPIN_COL_I2]);
+          exprs.i[SPIN_COL_I2]);
 
       /* Write float data to the command editor; F1-F2 have shadow columns;
        * F3 (max freq) is derived and uses plain display. */
@@ -806,7 +800,7 @@ Frequency_Command( int action )
       {
         spin = GTK_SPIN_BUTTON(
             Builder_Get_Object(frequency_editor_builder, fspin[idf]) );
-        expr_edit_write_field(spin, fv[idf], cmnd_edit_fexprs[idf]);
+        expr_edit_write_field(spin, fv[idf], exprs.f[idf]);
       }
 
       /* Calculate and set end freq to editor */
@@ -841,7 +835,7 @@ Frequency_Command( int action )
           "frequency_mul_radiobutton"
         };
         expr_edit_protect_widgets(frequency_editor_builder,
-            fr_radios, 2, cmnd_edit_iexprs[SPIN_COL_I1]);
+            fr_radios, 2, exprs.i[SPIN_COL_I1]);
       }
       break;
 
@@ -865,7 +859,7 @@ Frequency_Command( int action )
       fstep = FALSE;
 
       /* Recalculate I2 only when it has no SY expression */
-      if( !expr_edit_field_protected(cmnd_edit_iexprs[SPIN_COL_I2]) )
+      if( !expr_edit_field_protected(exprs.i[SPIN_COL_I2]) )
       {
         if( iv[SPIN_COL_I1] == 0 ) /* Additive stepping */
           iv[SPIN_COL_I2] = (gint)((fv[SPIN_COL_F3] -
@@ -888,7 +882,7 @@ Frequency_Command( int action )
 
   /* Calculate and set freq step to editor; skip when F2 has SY expression */
   if( fstep && (iv[SPIN_COL_I2] > 1) &&
-      !expr_edit_field_protected(cmnd_edit_fexprs[SPIN_COL_F2]) )
+      !expr_edit_field_protected(exprs.f[SPIN_COL_F2]) )
   {
     if( iv[SPIN_COL_I1] == 0 ) /* Additive stepping */
       fv[SPIN_COL_F2] = (fv[SPIN_COL_F3]-fv[SPIN_COL_F1]) /
@@ -954,6 +948,9 @@ Ground_Command( int action )
 
   /* For reading/writing to GN/GD row */
   static GtkTreeIter iter_gn, iter_gd;
+
+  /* Expression texts of the GN and GD cards' fields */
+  static card_exprs_t gn, gd;
 
   int idx, idf;
 
@@ -1033,22 +1030,10 @@ Ground_Command( int action )
       return( FALSE );
     }
 
-    command_row_write( cmnd_store, &iter_gn, iv, fv );
+    command_row_write( cmnd_store, &iter_gn, iv, fv, &gn );
     if( both )
-    {
       command_row_write( cmnd_store, &iter_gd, &iv[CMND_NUM_ICOLS],
-          &fv[CMND_NUM_FCOLS] );
-
-      /* Overwrite GD shadow columns with GD-specific expressions;
-       * command_row_write wrote GN's cmnd_edit_fexprs, which are wrong */
-      expr_edit_write_exprs(cmnd_store, &iter_gd,
-          CMND_COL_EF1, gd_fexprs, 4);
-
-      /* GD integer fields are always zero per NEC2 spec;
-       * clear leaked GN expressions from shadow columns */
-      expr_edit_write_exprs(cmnd_store, &iter_gd,
-          CMND_COL_EI1, gd_iexprs, 4);
-    }
+          &fv[CMND_NUM_FCOLS], &gd );
     else
     {
       /* A ground lacking radials or a second medium keeps no GD row */
@@ -1109,14 +1094,7 @@ Ground_Command( int action )
                     name );
 
       /* Get data from command editor */
-      Get_Command_Data( cmnd_store, &iter_gn, iv, fv );
-
-      /* Preserve GN expressions; a subsequent GD Get_Command_Data
-       * will overwrite the module statics with the GD row's values. */
-      char gn_iexprs[4][EXPR_FIELD_LEN];
-      char gn_fexprs[6][EXPR_FIELD_LEN];
-      memcpy(gn_iexprs, cmnd_edit_iexprs, sizeof(gn_iexprs));
-      memcpy(gn_fexprs, cmnd_edit_fexprs, sizeof(gn_fexprs));
+      Get_Command_Data( cmnd_store, &iter_gn, iv, fv, &gn );
 
       /* Set ground type radio buttons */
       card_radio_activate( ground_editor_builder, rdbutton, GN_RDBTN, -1,
@@ -1128,7 +1106,7 @@ Ground_Command( int action )
         {
           spin = GTK_SPIN_BUTTON(
               Builder_Get_Object(ground_editor_builder, fspin[idf]) );
-          expr_edit_write_field( spin, fv[idf], gn_fexprs[idf] );
+          expr_edit_write_field( spin, fv[idf], gn.f[idf] );
         }
 
       /* Radial ground screen specified */
@@ -1145,14 +1123,14 @@ Ground_Command( int action )
         spin = GTK_SPIN_BUTTON( Builder_Get_Object(
               ground_editor_builder, "ground_nrad_spinbutton") );
         expr_edit_write_field( spin, (gdouble)iv[SPIN_COL_I2],
-            gn_iexprs[SPIN_COL_I2] );
+            gn.i[SPIN_COL_I2] );
 
         /* Write radial data to the command editor; show expressions */
         for( idf = SPIN_COL_F3; idf <= SPIN_COL_F4; idf++ )
         {
           spin = GTK_SPIN_BUTTON(
               Builder_Get_Object(ground_editor_builder, fspin[idf+4]) );
-          expr_edit_write_field( spin, fv[idf], gn_fexprs[idf] );
+          expr_edit_write_field( spin, fv[idf], gn.f[idf] );
         }
 
         /* Check for a following GD card, read data */
@@ -1162,21 +1140,18 @@ Ground_Command( int action )
           scmd = both = TRUE;
 
           /* Write GD card data to the command editor; show expressions.
-           * Get_Command_Data overwrites cmnd_edit statics with GD values;
-           * gn_iexprs/gn_fexprs preserve the GN row's expressions. */
+           * GD integer fields are always zero per NEC2 spec, so they hold
+           * no expression. */
           Get_Command_Data( cmnd_store, &iter_gd,
-              &iv[CMND_NUM_ICOLS], &fv[CMND_NUM_FCOLS] );
+              &iv[CMND_NUM_ICOLS], &fv[CMND_NUM_FCOLS], &gd );
+          memset( gd.i, 0, sizeof(gd.i) );
           for( idf = SPIN_COL_F1; idf <= SPIN_COL_F4; idf++ )
           {
             spin = GTK_SPIN_BUTTON(
                 Builder_Get_Object(ground_editor_builder, fspin[idf+2]) );
             expr_edit_write_field(
-                spin, fv[idf+CMND_NUM_FCOLS], cmnd_edit_fexprs[idf] );
+                spin, fv[idf+CMND_NUM_FCOLS], gd.f[idf] );
           }
-
-          /* Restore GN expressions after GD Get_Command_Data overwrote statics */
-          memcpy(cmnd_edit_iexprs, gn_iexprs, sizeof(cmnd_edit_iexprs));
-          memcpy(cmnd_edit_fexprs, gn_fexprs, sizeof(cmnd_edit_fexprs));
 
           /* Set 2nd medium check button */
           toggle = GTK_TOGGLE_BUTTON( Builder_Get_Object(
@@ -1200,7 +1175,7 @@ Ground_Command( int action )
         {
           spin = GTK_SPIN_BUTTON(
               Builder_Get_Object(ground_editor_builder, fspin[idf]) );
-          expr_edit_write_field( spin, fv[idf], gn_fexprs[idf] );
+          expr_edit_write_field( spin, fv[idf], gn.f[idf] );
         }
 
       } /* if( (fv[SPIN_COL_F3] > 0) && (fv[SPIN_COL_F4] > 0) ) */
@@ -1218,14 +1193,14 @@ Ground_Command( int action )
        * when I1 carries an expression */
       expr_edit_protect_widgets(ground_editor_builder,
           (const char **)rdbutton, GN_RDBTN,
-          cmnd_edit_iexprs[SPIN_COL_I1]);
+          gn.i[SPIN_COL_I1]);
       {
         const char *gn_checks[] = {
           "ground_radl_checkbutton",
           "ground_secmd_checkbutton"
         };
         expr_edit_protect_widgets(ground_editor_builder,
-            gn_checks, 2, cmnd_edit_iexprs[SPIN_COL_I1]);
+            gn_checks, 2, gn.i[SPIN_COL_I1]);
       }
       break;
 
@@ -1303,13 +1278,13 @@ Ground_Command( int action )
 
     spin = GTK_SPIN_BUTTON( Builder_Get_Object(
           ground_editor_builder, "ground_nrad_spinbutton") );
-    expr_edit_save_field(spin, &val, cmnd_edit_iexprs[SPIN_COL_I2], EXPR_FIELD_LEN);
+    expr_edit_save_field(spin, &val, gn.i[SPIN_COL_I2], EXPR_FIELD_LEN);
     iv[SPIN_COL_I2] = (gint)val;
   }
   else
   {
     iv[SPIN_COL_I2] = 0;
-    cmnd_edit_iexprs[SPIN_COL_I2][0] = '\0';
+    gn.i[SPIN_COL_I2][0] = '\0';
   }
 
   /*** Read float data from the command editor ***/
@@ -1320,10 +1295,10 @@ Ground_Command( int action )
     for( idf = SPIN_COL_F1; idf <= SPIN_COL_F6; idf++ )
     {
       fv[idf] = 0.0;
-      cmnd_edit_fexprs[idf][0] = '\0';
+      gn.f[idf][0] = '\0';
     }
     iv[SPIN_COL_I2] = 0;
-    cmnd_edit_iexprs[SPIN_COL_I2][0] = '\0';
+    gn.i[SPIN_COL_I2][0] = '\0';
   }
   else /* Finite ground */
   {
@@ -1332,7 +1307,7 @@ Ground_Command( int action )
     {
       spin = GTK_SPIN_BUTTON(
           Builder_Get_Object(ground_editor_builder, fspin[idf]) );
-      expr_edit_save_field(spin, &fv[idf], cmnd_edit_fexprs[idf], EXPR_FIELD_LEN);
+      expr_edit_save_field(spin, &fv[idf], gn.f[idf], EXPR_FIELD_LEN);
     }
 
     /* If both radial and 2nd medium, GD card is needed */
@@ -1343,14 +1318,14 @@ Ground_Command( int action )
       {
         spin = GTK_SPIN_BUTTON(
             Builder_Get_Object(ground_editor_builder, fspin[idf+4]) );
-        expr_edit_save_field(spin, &fv[idf], cmnd_edit_fexprs[idf], EXPR_FIELD_LEN);
+        expr_edit_save_field(spin, &fv[idf], gn.f[idf], EXPR_FIELD_LEN);
       }
 
       /* Set 1st medium & radial screen parameters to GN card */
       for( idf = SPIN_COL_F5; idf <= SPIN_COL_F6; idf++ )
       {
         fv[idf] = 0.0;
-        cmnd_edit_fexprs[idf][0] = '\0';
+        gn.f[idf][0] = '\0';
       }
 
       /* Set 2nd medium parameters to GD card; capture expressions */
@@ -1360,7 +1335,15 @@ Ground_Command( int action )
             Builder_Get_Object(ground_editor_builder, fspin[idf]) );
         expr_edit_save_field(spin,
             &fv[idf - SPIN_COL_F3 + CMND_NUM_FCOLS],
-            gd_fexprs[idf - SPIN_COL_F3], EXPR_FIELD_LEN);
+            gd.f[idf - SPIN_COL_F3], EXPR_FIELD_LEN);
+      }
+
+      /* Clear the GD card's F5 and F6, which NEC2 reads nothing from and
+       * the editor shows no field for */
+      for( idf = SPIN_COL_F5; idf <= SPIN_COL_F6; idf++ )
+      {
+        fv[idf + CMND_NUM_FCOLS] = 0.0;
+        gd.f[idf][0] = '\0';
       }
 
     }
@@ -1372,12 +1355,12 @@ Ground_Command( int action )
         {
           spin = GTK_SPIN_BUTTON(
               Builder_Get_Object(ground_editor_builder, fspin[idf+4]) );
-          expr_edit_save_field(spin, &fv[idf], cmnd_edit_fexprs[idf], EXPR_FIELD_LEN);
+          expr_edit_save_field(spin, &fv[idf], gn.f[idf], EXPR_FIELD_LEN);
         }
         for( idf = SPIN_COL_F5; idf <= SPIN_COL_F6; idf++ )
         {
           fv[idf] = 0.0;
-          cmnd_edit_fexprs[idf][0] = '\0';
+          gn.f[idf][0] = '\0';
         }
       } /* if( radl ) */
       else if( scmd ) /* If second medium only, read parameters */
@@ -1386,13 +1369,13 @@ Ground_Command( int action )
         {
           spin = GTK_SPIN_BUTTON(
               Builder_Get_Object(ground_editor_builder, fspin[idf]) );
-          expr_edit_save_field(spin, &fv[idf], cmnd_edit_fexprs[idf], EXPR_FIELD_LEN);
+          expr_edit_save_field(spin, &fv[idf], gn.f[idf], EXPR_FIELD_LEN);
         }
       }
       else for( idf = SPIN_COL_F3; idf <= SPIN_COL_F6; idf++ )
       {
         fv[idf] = 0.0;
-        cmnd_edit_fexprs[idf][0] = '\0';
+        gn.f[idf][0] = '\0';
       }
 
     } /* else of if( both ) */
@@ -1675,6 +1658,9 @@ Ground2_Command( int action )
   /* For reading/writing to GD row */
   static GtkTreeIter iter_gd;
 
+  /* Expression texts of the card's fields */
+  static card_exprs_t exprs;
+
   int idf;
 
   /* Integer data (I1-I4) */
@@ -1717,7 +1703,7 @@ Ground2_Command( int action )
       (action == EDITOR_OK) )
   {
     /* A refused card keeps the editor open, its edits unapplied */
-    if( !Set_Command_Data( cmnd_store, &iter_gd, "GD", iv, fv ) )
+    if( !Set_Command_Data( cmnd_store, &iter_gd, "GD", iv, fv, &exprs ) )
     {
       save_data = TRUE;
       busy = FALSE;
@@ -1747,18 +1733,18 @@ Ground2_Command( int action )
                     name );
 
       /* Get data from command editor */
-      Get_Command_Data( cmnd_store, &iter_gd, iv, fv );
+      Get_Command_Data( cmnd_store, &iter_gd, iv, fv, &exprs );
 
-      /* GD integer fields are always zero; clear any leaked expressions */
+      /* GD integer fields are always zero, so they hold no expression */
       for( idf = 0; idf < 4; idf++ )
-        cmnd_edit_iexprs[idf][0] = '\0';
+        exprs.i[idf][0] = '\0';
 
       /* Write float data to the command editor; F1-F4 have shadow columns */
       for( idf = SPIN_COL_F1; idf <= SPIN_COL_F4; idf++ )
       {
         spin = GTK_SPIN_BUTTON(
             Builder_Get_Object(ground2_editor_builder, fspin[idf]) );
-        expr_edit_write_field(spin, fv[idf], cmnd_edit_fexprs[idf]);
+        expr_edit_write_field(spin, fv[idf], exprs.f[idf]);
       }
       break;
 
@@ -1776,7 +1762,7 @@ Ground2_Command( int action )
       {
         spin = GTK_SPIN_BUTTON(
             Builder_Get_Object(ground2_editor_builder, fspin[idf]) );
-        expr_edit_save_field(spin, &fv[idf], cmnd_edit_fexprs[idf], EXPR_FIELD_LEN);
+        expr_edit_save_field(spin, &fv[idf], exprs.f[idf], EXPR_FIELD_LEN);
       }
 
       save_data = TRUE;
@@ -1812,6 +1798,9 @@ Radiation_Command( int action )
 
   /* For reading/writing to RP row */
   static GtkTreeIter iter_rp;
+
+  /* Expression texts of the card's fields */
+  static card_exprs_t exprs;
 
   int idx, idi, idf, xnda;
 
@@ -1922,7 +1911,7 @@ Radiation_Command( int action )
       (action == EDITOR_OK) )
   {
     /* A refused card keeps the editor open, its edits unapplied */
-    if( !Set_Command_Data( cmnd_store, &iter_rp, "RP", iv, fv ) )
+    if( !Set_Command_Data( cmnd_store, &iter_rp, "RP", iv, fv, &exprs ) )
     {
       save_data = TRUE;
       busy = FALSE;
@@ -1954,7 +1943,7 @@ Radiation_Command( int action )
                     name );
 
       /* Get data from command editor */
-      Get_Command_Data( cmnd_store, &iter_rp, iv, fv );
+      Get_Command_Data( cmnd_store, &iter_rp, iv, fv, &exprs );
 
       /* Set wave type radio buttons */
       card_radio_activate( radiation_editor_builder, wrdbtn, RP_WRDBTN, 0,
@@ -1988,7 +1977,7 @@ Radiation_Command( int action )
       {
         spin = GTK_SPIN_BUTTON(
             Builder_Get_Object(radiation_editor_builder, ispin[idi-SPIN_COL_I2]) );
-        expr_edit_write_field(spin, (gdouble)iv[idi], cmnd_edit_iexprs[idi]);
+        expr_edit_write_field(spin, (gdouble)iv[idi], exprs.i[idi]);
       }
 
       /* Write float data to the command editor; F1-F6 have shadow columns */
@@ -1996,26 +1985,26 @@ Radiation_Command( int action )
       {
         spin = GTK_SPIN_BUTTON(
             Builder_Get_Object(radiation_editor_builder, fspin[idf]) );
-        expr_edit_write_field(spin, fv[idf], cmnd_edit_fexprs[idf]);
+        expr_edit_write_field(spin, fv[idf], exprs.f[idf]);
       }
       /* Gray out wave type radios when I1 carries an expression */
       expr_edit_protect_widgets(radiation_editor_builder,
           (const char **)wrdbtn, RP_WRDBTN,
-          cmnd_edit_iexprs[SPIN_COL_I1]);
+          exprs.i[SPIN_COL_I1]);
 
       /* Gray out XNDA radios when I4 carries an expression */
       expr_edit_protect_widgets(radiation_editor_builder,
           (const char **)xrdbtn, RP_XRDBTN,
-          cmnd_edit_iexprs[SPIN_COL_I4]);
+          exprs.i[SPIN_COL_I4]);
       expr_edit_protect_widgets(radiation_editor_builder,
           (const char **)nrdbtn, RP_NRDBTN,
-          cmnd_edit_iexprs[SPIN_COL_I4]);
+          exprs.i[SPIN_COL_I4]);
       expr_edit_protect_widgets(radiation_editor_builder,
           (const char **)drdbtn, RP_DRDBTN,
-          cmnd_edit_iexprs[SPIN_COL_I4]);
+          exprs.i[SPIN_COL_I4]);
       expr_edit_protect_widgets(radiation_editor_builder,
           (const char **)ardbtn, RP_ARDBTN,
-          cmnd_edit_iexprs[SPIN_COL_I4]);
+          exprs.i[SPIN_COL_I4]);
 
       label = TRUE;
       break;
@@ -2102,7 +2091,7 @@ Radiation_Command( int action )
 
     spin = GTK_SPIN_BUTTON(
         Builder_Get_Object(radiation_editor_builder, ispin[idi-SPIN_COL_I2]) );
-    expr_edit_save_field(spin, &val, cmnd_edit_iexprs[idi], EXPR_FIELD_LEN);
+    expr_edit_save_field(spin, &val, exprs.i[idi], EXPR_FIELD_LEN);
     iv[idi] = (gint)val;
   }
   /* Read float data from the command editor; capture expression text */
@@ -2110,7 +2099,7 @@ Radiation_Command( int action )
   {
     spin = GTK_SPIN_BUTTON(
         Builder_Get_Object(radiation_editor_builder, fspin[idf]) );
-    expr_edit_save_field(spin, &fv[idf], cmnd_edit_fexprs[idf], EXPR_FIELD_LEN);
+    expr_edit_save_field(spin, &fv[idf], exprs.f[idf], EXPR_FIELD_LEN);
   }
 
   /* Set labels according to wave/ground type */
@@ -2181,6 +2170,9 @@ Loading_Command( int action )
 
   /* For reading/writing to LD row */
   static GtkTreeIter iter_ld;
+
+  /* Expression texts of the card's fields */
+  static card_exprs_t exprs;
 
   int idx, idi, idf;
 
@@ -2253,7 +2245,7 @@ Loading_Command( int action )
       (action == EDITOR_OK) )
   {
     /* A refused card keeps the editor open, its edits unapplied */
-    if( !Set_Command_Data( cmnd_store, &iter_ld, "LD", iv, fv ) )
+    if( !Set_Command_Data( cmnd_store, &iter_ld, "LD", iv, fv, &exprs ) )
     {
       save_data = TRUE;
       busy = FALSE;
@@ -2291,7 +2283,7 @@ Loading_Command( int action )
                     name );
 
       /* Get data from command editor */
-      Get_Command_Data( cmnd_store, &iter_ld, iv, fv );
+      Get_Command_Data( cmnd_store, &iter_ld, iv, fv, &exprs );
 
       /* Lumped/Distributed loading, convert parameters to right units */
       if( (iv[SPIN_COL_I1] >= 0) && (iv[SPIN_COL_I1] <= 3) )
@@ -2305,7 +2297,7 @@ Loading_Command( int action )
       {
         spin = GTK_SPIN_BUTTON(
             Builder_Get_Object(loading_editor_builder, ispin[idi-SPIN_COL_I2]) );
-        expr_edit_write_field(spin, (gdouble)iv[idi], cmnd_edit_iexprs[idi]);
+        expr_edit_write_field(spin, (gdouble)iv[idi], exprs.i[idi]);
       }
 
       /* Write float data to the command editor; F1-F3 have shadow columns */
@@ -2313,7 +2305,7 @@ Loading_Command( int action )
       {
         spin = GTK_SPIN_BUTTON(
             Builder_Get_Object(loading_editor_builder, fspin[idf]) );
-        expr_edit_write_field(spin, fv[idf], cmnd_edit_fexprs[idf]);
+        expr_edit_write_field(spin, fv[idf], exprs.f[idf]);
       }
 
       /* Set active radio button */
@@ -2323,7 +2315,7 @@ Loading_Command( int action )
       /* Gray out loading type radios when I1 carries an expression */
       expr_edit_protect_widgets(loading_editor_builder,
           (const char **)rdbutton, LD_RDBTN,
-          cmnd_edit_iexprs[SPIN_COL_I1]);
+          exprs.i[SPIN_COL_I1]);
 
       label = TRUE;
       break;
@@ -2426,7 +2418,7 @@ Loading_Command( int action )
 
     spin = GTK_SPIN_BUTTON(
         Builder_Get_Object(loading_editor_builder, ispin[idi-SPIN_COL_I2]) );
-    expr_edit_save_field(spin, &val, cmnd_edit_iexprs[idi], EXPR_FIELD_LEN);
+    expr_edit_save_field(spin, &val, exprs.i[idi], EXPR_FIELD_LEN);
     iv[idi] = (gint)val;
   }
 
@@ -2435,7 +2427,7 @@ Loading_Command( int action )
   {
     spin = GTK_SPIN_BUTTON(
         Builder_Get_Object(loading_editor_builder, fspin[idf]) );
-    expr_edit_save_field(spin, &fv[idf], cmnd_edit_fexprs[idf], EXPR_FIELD_LEN);
+    expr_edit_save_field(spin, &fv[idf], exprs.f[idf], EXPR_FIELD_LEN);
   }
 
   /* Clear or convert parameters to right units for NEC2 */
@@ -2445,12 +2437,12 @@ Loading_Command( int action )
       for( idi = SPIN_COL_I2; idi <= SPIN_COL_I4; idi++ )
       {
         iv[idi] = 0;
-        cmnd_edit_iexprs[idi][0] = '\0';
+        exprs.i[idi][0] = '\0';
       }
       for( idf = SPIN_COL_F1; idf <= SPIN_COL_F3; idf++ )
       {
         fv[idf] = 0.0;
-        cmnd_edit_fexprs[idf][0] = '\0';
+        exprs.f[idf][0] = '\0';
       }
       break;
 
@@ -2497,6 +2489,9 @@ Network_Command( int action )
 
   /* For reading/writing to NT row */
   static GtkTreeIter iter_nt;
+
+  /* Expression texts of the card's fields */
+  static card_exprs_t exprs;
 
   int idi, idf;
 
@@ -2550,7 +2545,7 @@ Network_Command( int action )
       (action == EDITOR_OK) )
   {
     /* A refused card keeps the editor open, its edits unapplied */
-    if( !Set_Command_Data( cmnd_store, &iter_nt, "NT", iv, fv ) )
+    if( !Set_Command_Data( cmnd_store, &iter_nt, "NT", iv, fv, &exprs ) )
     {
       save_data = TRUE;
       busy = FALSE;
@@ -2581,14 +2576,14 @@ Network_Command( int action )
                     name );
 
       /* Get data from command editor */
-      Get_Command_Data( cmnd_store, &iter_nt, iv, fv );
+      Get_Command_Data( cmnd_store, &iter_nt, iv, fv, &exprs );
 
       /* Write int data to the command editor; I1-I4 have shadow columns */
       for( idi = SPIN_COL_I1; idi <= SPIN_COL_I4; idi++ )
       {
         spin = GTK_SPIN_BUTTON(
             Builder_Get_Object(network_editor_builder, ispin[idi]) );
-        expr_edit_write_field(spin, (gdouble)iv[idi], cmnd_edit_iexprs[idi]);
+        expr_edit_write_field(spin, (gdouble)iv[idi], exprs.i[idi]);
       }
 
       /* Write float data to the command editor; F1-F6 have shadow columns */
@@ -2596,7 +2591,7 @@ Network_Command( int action )
       {
         spin = GTK_SPIN_BUTTON(
             Builder_Get_Object(network_editor_builder, fspin[idf]) );
-        expr_edit_write_field(spin, fv[idf], cmnd_edit_fexprs[idf]);
+        expr_edit_write_field(spin, fv[idf], exprs.f[idf]);
       }
       break;
 
@@ -2618,7 +2613,7 @@ Network_Command( int action )
 
     spin = GTK_SPIN_BUTTON(
         Builder_Get_Object(network_editor_builder, ispin[idi]) );
-    expr_edit_save_field(spin, &val, cmnd_edit_iexprs[idi], EXPR_FIELD_LEN);
+    expr_edit_save_field(spin, &val, exprs.i[idi], EXPR_FIELD_LEN);
     iv[idi] = (gint)val;
   }
 
@@ -2627,7 +2622,7 @@ Network_Command( int action )
   {
     spin = GTK_SPIN_BUTTON(
         Builder_Get_Object(network_editor_builder, fspin[idf]) );
-    expr_edit_save_field(spin, &fv[idf], cmnd_edit_fexprs[idf], EXPR_FIELD_LEN);
+    expr_edit_save_field(spin, &fv[idf], exprs.f[idf], EXPR_FIELD_LEN);
   }
 
   busy = FALSE;
@@ -2658,6 +2653,9 @@ Txline_Command( int action )
 
   /* For reading/writing to TL row */
   static GtkTreeIter iter_tl;
+
+  /* Expression texts of the card's fields */
+  static card_exprs_t exprs;
 
   int idi, idf;
 
@@ -2712,7 +2710,7 @@ Txline_Command( int action )
       (action == EDITOR_OK) )
   {
     /* A refused card keeps the editor open, its edits unapplied */
-    if( !Set_Command_Data( cmnd_store, &iter_tl, "TL", iv, fv ) )
+    if( !Set_Command_Data( cmnd_store, &iter_tl, "TL", iv, fv, &exprs ) )
     {
       save_data = TRUE;
       busy = FALSE;
@@ -2743,7 +2741,7 @@ Txline_Command( int action )
                     name );
 
       /* Get data from command editor */
-      Get_Command_Data( cmnd_store, &iter_tl, iv, fv );
+      Get_Command_Data( cmnd_store, &iter_tl, iv, fv, &exprs );
 
       /* Set crossed txline checkbutton */
       if( fv[SPIN_COL_F1] < 0.0 )
@@ -2767,7 +2765,7 @@ Txline_Command( int action )
       {
         spin = GTK_SPIN_BUTTON(
             Builder_Get_Object(txline_editor_builder, ispin[idi]) );
-        expr_edit_write_field(spin, (gdouble)iv[idi], cmnd_edit_iexprs[idi]);
+        expr_edit_write_field(spin, (gdouble)iv[idi], exprs.i[idi]);
       }
 
       /* Write float data to the command editor; F1-F6 have shadow columns */
@@ -2775,7 +2773,7 @@ Txline_Command( int action )
       {
         spin = GTK_SPIN_BUTTON(
             Builder_Get_Object(txline_editor_builder, fspin[idf]) );
-        expr_edit_write_field(spin, fv[idf], cmnd_edit_fexprs[idf]);
+        expr_edit_write_field(spin, fv[idf], exprs.f[idf]);
       }
 
       break;
@@ -2807,7 +2805,7 @@ Txline_Command( int action )
 
     spin = GTK_SPIN_BUTTON(
         Builder_Get_Object(txline_editor_builder, ispin[idi]) );
-    expr_edit_save_field(spin, &val, cmnd_edit_iexprs[idi], EXPR_FIELD_LEN);
+    expr_edit_save_field(spin, &val, exprs.i[idi], EXPR_FIELD_LEN);
     iv[idi] = (gint)val;
   }
 
@@ -2816,14 +2814,14 @@ Txline_Command( int action )
   {
     spin = GTK_SPIN_BUTTON(
         Builder_Get_Object(txline_editor_builder, fspin[idf]) );
-    expr_edit_save_field(spin, &fv[idf], cmnd_edit_fexprs[idf], EXPR_FIELD_LEN);
+    expr_edit_save_field(spin, &fv[idf], exprs.f[idf], EXPR_FIELD_LEN);
   }
 
   /* Crossed line negates F1; clear expression since sign is modified */
   if( crossed )
   {
     fv[SPIN_COL_F1] = -fv[SPIN_COL_F1];
-    cmnd_edit_fexprs[0][0] = '\0';
+    exprs.f[0][0] = '\0';
   }
 
   busy = FALSE;
@@ -2857,6 +2855,9 @@ Nearfield_Command( int action )
   static GtkTreeIter
     iter_ne,
     iter_nh;
+
+  /* Expression texts of the fields the NE and NH cards share */
+  static card_exprs_t exprs;
 
   int idi, idf;
 
@@ -2929,7 +2930,7 @@ Nearfield_Command( int action )
     gboolean written = TRUE;
 
     if( nref )
-      written = Set_Command_Data( cmnd_store, &iter_ne, "NE", iv, fv );
+      written = Set_Command_Data( cmnd_store, &iter_ne, "NE", iv, fv, &exprs );
     else
     {
       /* No electric near field requested */
@@ -2943,7 +2944,7 @@ Nearfield_Command( int action )
       {
         /* With no NE row, the NH row lands after the selected row */
       }
-      written = Set_Command_Data( cmnd_store, &iter_nh, "NH", iv, fv ) && written;
+      written = Set_Command_Data( cmnd_store, &iter_nh, "NH", iv, fv, &exprs ) && written;
     }
     else
     {
@@ -2999,14 +3000,14 @@ Nearfield_Command( int action )
       iter_nh = iter_ne;
 
       /* Get data from command editor */
-      Get_Command_Data( cmnd_store, &iter_ne, iv, fv );
+      Get_Command_Data( cmnd_store, &iter_ne, iv, fv, &exprs );
 
       /* Write int data to the command editor (I2-I4); show expressions */
       for( idi = SPIN_COL_I2; idi <= SPIN_COL_I4; idi++ )
       {
         spin = GTK_SPIN_BUTTON(
             Builder_Get_Object(nearfield_editor_builder, ispin[idi-SPIN_COL_I2]) );
-        expr_edit_write_field(spin, (gdouble)iv[idi], cmnd_edit_iexprs[idi]);
+        expr_edit_write_field(spin, (gdouble)iv[idi], exprs.i[idi]);
       }
 
       /* Write float data to the command editor; F1-F6 have shadow columns */
@@ -3014,7 +3015,7 @@ Nearfield_Command( int action )
       {
         spin = GTK_SPIN_BUTTON(
             Builder_Get_Object(nearfield_editor_builder, fspin[idf]) );
-        expr_edit_write_field(spin, fv[idf], cmnd_edit_fexprs[idf]);
+        expr_edit_write_field(spin, fv[idf], exprs.f[idf]);
       }
 
       /* Set radio buttons */
@@ -3150,7 +3151,7 @@ Nearfield_Command( int action )
 
     spin = GTK_SPIN_BUTTON(
         Builder_Get_Object(nearfield_editor_builder, ispin[idi-SPIN_COL_I2]) );
-    expr_edit_save_field(spin, &val, cmnd_edit_iexprs[idi], EXPR_FIELD_LEN);
+    expr_edit_save_field(spin, &val, exprs.i[idi], EXPR_FIELD_LEN);
     iv[idi] = (gint)val;
   }
 
@@ -3159,7 +3160,7 @@ Nearfield_Command( int action )
   {
     spin = GTK_SPIN_BUTTON(
         Builder_Get_Object(nearfield_editor_builder, fspin[idf]) );
-    expr_edit_save_field(spin, &fv[idf], cmnd_edit_fexprs[idf], EXPR_FIELD_LEN);
+    expr_edit_save_field(spin, &fv[idf], exprs.f[idf], EXPR_FIELD_LEN);
   }
 
   busy = FALSE;

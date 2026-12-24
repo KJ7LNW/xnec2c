@@ -63,23 +63,11 @@ Insert_GE_Card( GtkListStore *store, GtkTreeIter *iter )
 
 /*------------------------------------------------------------------------*/
 
-/* Shadow expression text of the card a geometry card editor edits, which the
- * editor passes to Get_Geometry_Data() and Set_Geometry_Data():
- * geom_edit_iexprs holds I1-I2 expression text, geom_edit_fexprs F1-F7.
- * "" when the corresponding field is plain numeric. */
-static char geom_edit_iexprs[2][EXPR_FIELD_LEN];
-static char geom_edit_fexprs[7][EXPR_FIELD_LEN];
-
-/* Separate expression text for the SC card row in the patch editor.
- * The SP and SC rows are separate treeview rows with independent shadow
- * columns; geom_edit_fexprs holds SP's expressions only. */
-static char patch_sc_fexprs[7][EXPR_FIELD_LEN];
-
 /* Get_Geometry_Data()
  *
  * Gets geometry data from a treeview row.  Also reads its shadow expression
- * columns into iexprs and fexprs, the expression buffers of the card the
- * caller edits, so that card editors can display expressions in
+ * columns into exprs, the expression texts of the card the caller edits, so
+ * that card editors can display expressions in
  * spinbuttons via expr_edit_write_field().
  */
 
@@ -88,8 +76,7 @@ Get_Geometry_Data(
     GtkListStore *store,
     GtkTreeIter *iter,
     int *iv, double *fv,
-    gchar iexprs[][EXPR_FIELD_LEN],
-    gchar fexprs[][EXPR_FIELD_LEN] )
+    card_exprs_t *exprs )
 {
   gint idi, idf;
   gchar *expr = NULL;
@@ -105,7 +92,7 @@ Get_Geometry_Data(
       /* Read shadow expression column */
       gtk_tree_model_get(GTK_TREE_MODEL(store), iter,
           GEOM_EXPR_COL(idi), &expr, -1);
-      g_strlcpy(iexprs[idi - GEOM_COL_I1],
+      g_strlcpy(exprs->i[idi - GEOM_COL_I1],
           expr != NULL ? expr : "", EXPR_FIELD_LEN);
       g_free(expr);
       expr = NULL;
@@ -118,7 +105,7 @@ Get_Geometry_Data(
       /* Read shadow expression column */
       gtk_tree_model_get(GTK_TREE_MODEL(store), iter,
           GEOM_EXPR_COL(idf), &expr, -1);
-      g_strlcpy(fexprs[idf - GEOM_COL_F1],
+      g_strlcpy(exprs->f[idf - GEOM_COL_F1],
           expr != NULL ? expr : "", EXPR_FIELD_LEN);
       g_free(expr);
       expr = NULL;
@@ -182,19 +169,17 @@ geometry_card_fields( const int *iv, const double *fv )
  * @iter: the card's row
  * @iv: the card's integer fields I1 and I2
  * @fv: the card's float fields F1 to F7
- * @iexprs: the card's I1 and I2 expression texts
- * @fexprs: the card's F1 to F7 expression texts
+ * @exprs: the card's field expression texts
  *
- * The expression buffers, which the card's Get_Geometry_Data() read filled,
- * let expressions loaded from file survive a write of unchanged fields.
+ * The expression texts, which the card's Get_Geometry_Data() read filled, let
+ * expressions loaded from file survive a write of unchanged fields.
  */
   static void
 geometry_row_write(
     GtkListStore *store,
     GtkTreeIter *iter,
     const int *iv, const double *fv,
-    gchar iexprs[][EXPR_FIELD_LEN],
-    gchar fexprs[][EXPR_FIELD_LEN] )
+    card_exprs_t *exprs )
 {
   gint idi, idf;
 
@@ -209,12 +194,12 @@ geometry_row_write(
     gtk_list_store_set( store, iter, idf, fv[idf - GEOM_COL_F1], -1 );
   }
 
-  /* Write the card's shadow expression columns from its expression
-   * buffers, which its editor's expr_edit_save_field() calls update */
+  /* Write the card's shadow expression columns from its expression texts,
+   * which its editor's expr_edit_save_field() calls update */
   expr_edit_write_exprs(store, iter,
-      GEOM_COL_EI1, iexprs, 2);
+      GEOM_COL_EI1, exprs->i, 2);
   expr_edit_write_exprs(store, iter,
-      GEOM_COL_EF1, fexprs, 7);
+      GEOM_COL_EF1, exprs->f, 7);
 
   /* The fields now hold the card, replacing an unreadable card's raw text */
   gtk_list_store_set( store, iter, GEOM_COL_RAW, "", -1 );
@@ -229,8 +214,8 @@ geometry_row_write(
  *
  * Sets data into a geometry row once the card's checks find no error in
  * it; the card editor's fields show what the checks found.  Writes the
- * row's shadow expression columns from iexprs and fexprs, the card's
- * expression buffers.  A card holding no row gains a blank row named name
+ * row's shadow expression columns from exprs, the card's expression
+ * texts.  A card holding no row gains a blank row named name
  * first, which a refused write removes again.  Returns TRUE when the row
  * took the data.
  */
@@ -241,8 +226,7 @@ Set_Geometry_Data(
     GtkTreeIter *iter,
     const gchar *name,
     int *iv, double *fv,
-    gchar iexprs[][EXPR_FIELD_LEN],
-    gchar fexprs[][EXPR_FIELD_LEN] )
+    card_exprs_t *exprs )
 {
   card_write_t cards[] =
   {
@@ -254,7 +238,7 @@ Set_Geometry_Data(
   /* Check the card its own card editor writes before it reaches the row */
   written = geometry_rows_admit( card_editor_of(name), cards );
   if( written )
-    geometry_row_write( store, iter, iv, fv, iexprs, fexprs );
+    geometry_row_write( store, iter, iv, fv, exprs );
   else
   {
     /* A refused card left its row as it was, and no row of its own */
@@ -417,8 +401,7 @@ wire_tag_rename_free( GtkListStore *store, int old_tag, int new_tag )
  * @iter: the wire's row
  * @iv: the card's I1 and I2, I1 its tag
  * @fv: the card's F1 to F7
- * @iexprs: the card's I1 and I2 expression texts
- * @fexprs: the card's F1 to F7 expression texts
+ * @exprs: the card's field expression texts
  *
  * While another wire keeps the old tag or carries the new one, the command
  * cards keep their tags, and the reload lists the references left unresolved.
@@ -428,8 +411,7 @@ wire_row_write(
     GtkListStore *store,
     GtkTreeIter *iter,
     const int *iv, const double *fv,
-    gchar iexprs[][EXPR_FIELD_LEN],
-    gchar fexprs[][EXPR_FIELD_LEN] )
+    card_exprs_t *exprs )
 {
   gint old_tag;
 
@@ -437,7 +419,7 @@ wire_row_write(
    * blank row holds tag 0, which no reference follows */
   gtk_tree_model_get( GTK_TREE_MODEL(store), iter, GEOM_COL_I1, &old_tag, -1 );
 
-  geometry_row_write( store, iter, iv, fv, iexprs, fexprs );
+  geometry_row_write( store, iter, iv, fv, exprs );
 
   /* Carry the references to the free tag the renumbered wire holds alone */
   if( wire_tag_rename_free( store, old_tag, iv[SPIN_COL_I1] ) )
@@ -460,8 +442,7 @@ wire_row_write(
  * @name: the card's mnemonic
  * @iv: the card's I1 and I2, I1 its tag
  * @fv: the card's F1 to F7
- * @iexprs: the card's I1 and I2 expression texts
- * @fexprs: the card's F1 to F7 expression texts
+ * @exprs: the card's field expression texts
  *
  * Return: TRUE when the row took the data
  */
@@ -471,8 +452,7 @@ wire_row_set(
     GtkTreeIter *iter,
     const gchar *name,
     int *iv, double *fv,
-    gchar iexprs[][EXPR_FIELD_LEN],
-    gchar fexprs[][EXPR_FIELD_LEN] )
+    card_exprs_t *exprs )
 {
   card_write_t cards[] =
   {
@@ -484,7 +464,7 @@ wire_row_set(
   /* Check the card its own card editor writes before it reaches the row */
   written = geometry_rows_admit( card_editor_of(name), cards );
   if( written )
-    wire_row_write( store, iter, iv, fv, iexprs, fexprs );
+    wire_row_write( store, iter, iv, fv, exprs );
   else
   {
     /* A refused card left its row as it was, and no row of its own */
@@ -580,26 +560,6 @@ geometry_row_insert_missing( GtkTreeIter *iter, const gchar *name )
   return( inserted );
 
 } /* geometry_row_insert_missing() */
-
-/*------------------------------------------------------------------------*/
-
-/**
- * geometry_exprs_clear() - empty the field expressions a geometry card
- * editor shows and writes for a card's row
- * @iexprs: the card's I1 and I2 field expressions
- * @fexprs: the card's F1-F7 field expressions
- *
- * A card that gains its row on Apply holds no expressions, while an editor's
- * expression buffers still hold those of the last row read into them.
- */
-
-  static void
-geometry_exprs_clear( gchar iexprs[][EXPR_FIELD_LEN], gchar fexprs[][EXPR_FIELD_LEN] )
-{
-  memset( iexprs, 0, 2 * sizeof(*iexprs) );
-  memset( fexprs, 0, 7 * sizeof(*fexprs) );
-
-} /* geometry_exprs_clear() */
 
 /*------------------------------------------------------------------------*/
 
@@ -758,21 +718,19 @@ wire_radius_make( gdouble radius, const gchar *expr )
  * wire_taper_read() - read a tapered wire's GC row into the wire editor
  * @iter_gc:   the GC row
  * @fv:        the wire editor's float fields
- * @gc_iexprs: the GC card's integer field expressions
- * @gc_fexprs: the GC card's float field expressions
+ * @gc:        the GC card's field expression texts
  *
  * Fills the taper fields WIRE_RLEN to WIRE_DIAN from the GC card's F1-F3,
- * and the GC card's expression buffers from its row; the GC card's other
+ * and the GC card's expression texts from its row; the GC card's other
  * fields stay out of the wire's fields.
  */
   static void
-wire_taper_read( GtkTreeIter *iter_gc, double *fv,
-    gchar gc_iexprs[][EXPR_FIELD_LEN], gchar gc_fexprs[][EXPR_FIELD_LEN] )
+wire_taper_read( GtkTreeIter *iter_gc, double *fv, card_exprs_t *gc )
 {
   int gc_iv[2], idx;
   double gc_fv[7];
 
-  Get_Geometry_Data( geom_store, iter_gc, gc_iv, gc_fv, gc_iexprs, gc_fexprs );
+  Get_Geometry_Data( geom_store, iter_gc, gc_iv, gc_fv, gc );
   for( idx = WIRE_RLEN; idx <= WIRE_DIAN; idx++ )
     fv[idx] = gc_fv[idx - WIRE_RLEN];
   fv[WIRE_RDIA] = fv[WIRE_RLEN];
@@ -799,10 +757,8 @@ Wire_Editor( int action )
     iter_gw,
     iter_gc;
 
-  /* Expression text of the GC row's fields, apart from the GW row's */
-  static gchar
-    gc_iexprs[2][EXPR_FIELD_LEN],
-    gc_fexprs[7][EXPR_FIELD_LEN];
+  /* Expression texts of the GW and GC cards' fields */
+  static card_exprs_t gw, gc;
 
   /* Radius field the wire holds untapered, which a taper check zeroes and an
    * uncheck restores */
@@ -908,10 +864,10 @@ Wire_Editor( int action )
 
     /* Set GW data to treeview, and GC card data if taper */
     wire_row_write( geom_store, &iter_gw, iv, fv,
-        geom_edit_iexprs, geom_edit_fexprs );
+        &gw );
     if( taper )
       geometry_row_write( geom_store, &iter_gc,
-          &iv[SPIN_COL_I3], &fv[WIRE_RLEN], gc_iexprs, gc_fexprs );
+          &iv[SPIN_COL_I3], &fv[WIRE_RLEN], &gc );
     else
     {
       /* An untapered wire holds no GC card */
@@ -941,7 +897,7 @@ Wire_Editor( int action )
     gdouble val = 0.0;
 
     spin = GTK_SPIN_BUTTON( Builder_Get_Object(wire_editor_builder, ispin[idi]) );
-    expr_edit_save_field(spin, &val, geom_edit_iexprs[idi], EXPR_FIELD_LEN);
+    expr_edit_save_field(spin, &val, gw.i[idi], EXPR_FIELD_LEN);
     iv[idi] = (gint)val;
   }
 
@@ -953,17 +909,20 @@ Wire_Editor( int action )
     spin = GTK_SPIN_BUTTON( Builder_Get_Object(wire_editor_builder, fspin[idx]) );
 
     if( idx <= WIRE_DIA )
-      expr_edit_save_field(spin, &fv[idx], geom_edit_fexprs[idx], EXPR_FIELD_LEN);
+      expr_edit_save_field(spin, &fv[idx], gw.f[idx], EXPR_FIELD_LEN);
     else if( idx <= WIRE_DIAN )
-      expr_edit_save_field(spin, &fv[idx], gc_fexprs[idx - WIRE_RLEN], EXPR_FIELD_LEN);
+      expr_edit_save_field(spin, &fv[idx], gc.f[idx - WIRE_RLEN],
+                           EXPR_FIELD_LEN);
     else
       fv[idx] = gtk_spin_button_get_value( spin );
   }
 
   /* The diameter fields give the cards' radii */
-  fv[WIRE_DIA]  = diameter_field_radius( fv[WIRE_DIA], geom_edit_fexprs[WIRE_DIA] );
-  fv[WIRE_DIA1] = diameter_field_radius( fv[WIRE_DIA1], gc_fexprs[WIRE_DIA1 - WIRE_RLEN] );
-  fv[WIRE_DIAN] = diameter_field_radius( fv[WIRE_DIAN], gc_fexprs[WIRE_DIAN - WIRE_RLEN] );
+  fv[WIRE_DIA]  = diameter_field_radius( fv[WIRE_DIA], gw.f[WIRE_DIA] );
+  fv[WIRE_DIA1] = diameter_field_radius( fv[WIRE_DIA1],
+                                        gc.f[WIRE_DIA1 - WIRE_RLEN] );
+  fv[WIRE_DIAN] = diameter_field_radius( fv[WIRE_DIAN],
+                                        gc.f[WIRE_DIAN - WIRE_RLEN] );
 
   /* Respond to user action */
   double max_freq = freq_editor_mhz();
@@ -1007,14 +966,14 @@ Wire_Editor( int action )
         taper = TRUE;
 
         /* Get tapered wire data from tree view */
-        wire_taper_read( &iter_gc, fv, gc_iexprs, gc_fexprs );
+        wire_taper_read( &iter_gc, fv, &gc );
 
         /* Check for a preceding GW card.
          * If card is GW, get wire data */
         if( Check_Card_Name(geom_store, &iter_gw, PREVIOUS, "GW") )
         {
           Get_Geometry_Data( geom_store, &iter_gw, iv, fv,
-              geom_edit_iexprs, geom_edit_fexprs );
+              &gw );
         } /* if( Check_Card_Name(geom_store, &iter_gw, PREVIOUS, "GW") ) */
         else
         {
@@ -1022,7 +981,7 @@ Wire_Editor( int action )
            * GC card's tapered wire gains its own GW row on Apply, of zero
            * radius and holding no expressions */
           card_row_forget( &iter_gw );
-          geometry_exprs_clear( geom_edit_iexprs, geom_edit_fexprs );
+          memset( &gw, 0, sizeof(gw) );
           fv[WIRE_DIA] = 0.0;
         }
       }
@@ -1030,7 +989,7 @@ Wire_Editor( int action )
       {
         /* Get wire data from tree view */
         Get_Geometry_Data( geom_store, &iter_gw, iv, fv,
-            geom_edit_iexprs, geom_edit_fexprs );
+            &gw );
 
         /* Get wire conductivity if specified in LD card */
         s = Get_Wire_Conductivity( cmnd_store, iv[SPIN_COL_I1] );
@@ -1038,7 +997,7 @@ Wire_Editor( int action )
 
         /* A wire shows its GC card's expressions once its GC row is read, so
          * a GC row an Apply inserts holds none */
-        geometry_exprs_clear( gc_iexprs, gc_fexprs );
+        memset( &gc, 0, sizeof(gc) );
 
         /*** Get tapered wire data if dia = 0 ***/
         if( fv[WIRE_DIA] == 0.0 )
@@ -1050,7 +1009,7 @@ Wire_Editor( int action )
           if( Check_Card_Name(geom_store, &iter_gc, NEXT, "GC") )
           {
             /* Get wire taper data from tree view */
-            wire_taper_read( &iter_gc, fv, gc_iexprs, gc_fexprs );
+            wire_taper_read( &iter_gc, fv, &gc );
           }
           else
           {
@@ -1073,7 +1032,7 @@ Wire_Editor( int action )
       } /* if( strcmp(name, "GC") == 0 ) */
 
       /* Keep this wire's radius field for a taper uncheck to restore */
-      untapered = wire_radius_make( fv[WIRE_DIA], geom_edit_fexprs[WIRE_DIA] );
+      untapered = wire_radius_make( fv[WIRE_DIA], gw.f[WIRE_DIA] );
       break;
 
     case WIRE_EDITOR_TAPR: /* Show taper wire data if button checked */
@@ -1085,15 +1044,15 @@ Wire_Editor( int action )
       {
         /* Zero a tapered wire's radius and its expression, keeping both for
          * an uncheck */
-        untapered = wire_radius_make( fv[WIRE_DIA], geom_edit_fexprs[WIRE_DIA] );
+        untapered = wire_radius_make( fv[WIRE_DIA], gw.f[WIRE_DIA] );
         fv[WIRE_DIA] = 0.0;
-        geom_edit_fexprs[WIRE_DIA][0] = '\0';
+        gw.f[WIRE_DIA][0] = '\0';
       }
       else
       {
         /* Restore the radius field the wire held untapered */
         fv[WIRE_DIA] = untapered.radius;
-        g_strlcpy( geom_edit_fexprs[WIRE_DIA], untapered.expr, EXPR_FIELD_LEN );
+        g_strlcpy( gw.f[WIRE_DIA], untapered.expr, EXPR_FIELD_LEN );
       } /* if( taper ) */
       save_data = TRUE;
       break;
@@ -1246,7 +1205,7 @@ Wire_Editor( int action )
   {
     spin = GTK_SPIN_BUTTON(
         Builder_Get_Object(wire_editor_builder, ispin[idi]) );
-    expr_edit_write_field(spin, (gdouble)iv[idi], geom_edit_iexprs[idi]);
+    expr_edit_write_field(spin, (gdouble)iv[idi], gw.i[idi]);
   }
 
   /* Write float data to the wire editor (F1 to F7 and taper); WIRE_X1 to
@@ -1259,9 +1218,9 @@ Wire_Editor( int action )
         Builder_Get_Object(wire_editor_builder, fspin[idx]) );
 
     if( idx <= WIRE_DIA )
-      expr_edit_write_field(spin, fv[idx], geom_edit_fexprs[idx]);
+      expr_edit_write_field(spin, fv[idx], gw.f[idx]);
     else if( idx <= WIRE_DIAN )
-      expr_edit_write_field(spin, fv[idx], gc_fexprs[idx - WIRE_RLEN]);
+      expr_edit_write_field(spin, fv[idx], gc.f[idx - WIRE_RLEN]);
     else
       expr_edit_write_field(spin, fv[idx], "");
   }
@@ -1308,16 +1267,18 @@ patch_sc_chained( const GtkTreeIter *iter_sc )
  * @iter_sc: the SC row
  * @iv: the patch editor's integer fields, the SC card's from SPIN_COL_I3
  * @fv: the patch editor's float fields, the SC card's from PATCH_X3
+ * @sc: the SC card's field expression texts
  */
   static void
-patch_sc_row_write( GtkTreeIter *iter_sc, const gint *iv, const gdouble *fv )
+patch_sc_row_write( GtkTreeIter *iter_sc, const gint *iv, const gdouble *fv,
+    card_exprs_t *sc )
 {
   /* The editor computes the SC card's integer fields, so they hold no
    * expression */
-  gchar sc_iexprs[GEOM_NUM_ICOLS][EXPR_FIELD_LEN] = { { '\0' } };
+  memset( sc->i, 0, sizeof(sc->i) );
 
   geometry_row_write( geom_store, iter_sc,
-      &iv[SPIN_COL_I3], &fv[PATCH_X3], sc_iexprs, patch_sc_fexprs );
+      &iv[SPIN_COL_I3], &fv[PATCH_X3], sc );
 }
 
 /*------------------------------------------------------------------------*/
@@ -1336,6 +1297,9 @@ Patch_Editor( int action )
   static GtkTreeIter
     iter_sp,
     iter_sc;
+
+  /* Expression texts of the SP or SM card's and the SC card's fields */
+  static card_exprs_t sp, sc;
 
   int idx, idi;
 
@@ -1409,7 +1373,7 @@ Patch_Editor( int action )
     iv[SPIN_COL_I2] = ptype; /* Patch type */
 
     /* The patch count an SM card held in I1 leaves no expression behind */
-    geom_edit_iexprs[SPIN_COL_I1][0] = '\0';
+    sp.i[SPIN_COL_I1][0] = '\0';
   }
   else /* Set int data from the patch editor (SM card); capture expressions */
   {
@@ -1419,25 +1383,25 @@ Patch_Editor( int action )
 
       spin = GTK_SPIN_BUTTON(
           Builder_Get_Object(patch_editor_builder, ispin[idi]) );
-      expr_edit_save_field(spin, &val, geom_edit_iexprs[idi], EXPR_FIELD_LEN);
+      expr_edit_save_field(spin, &val, sp.i[idi], EXPR_FIELD_LEN);
       iv[idi] = (gint)val;
     }
   }
 
   /* Read float data from the patch editor; capture expression text.
-   * SP card: F1-F6 (PATCH_X1-PATCH_Z2) use geom_edit_fexprs.
-   * SC card: F1-F6 (PATCH_X3-PATCH_Z4) use patch_sc_fexprs. */
+   * SP card: F1-F6 (PATCH_X1-PATCH_Z2) use sp.
+   * SC card: F1-F6 (PATCH_X3-PATCH_Z4) use sc. */
   for( idx = PATCH_X1; idx <= PATCH_Z2; idx++ )
   {
     spin = GTK_SPIN_BUTTON(
         Builder_Get_Object(patch_editor_builder, fspin[idx]) );
-    expr_edit_save_field(spin, &fv[idx], geom_edit_fexprs[idx], EXPR_FIELD_LEN);
+    expr_edit_save_field(spin, &fv[idx], sp.f[idx], EXPR_FIELD_LEN);
   }
   for( idx = PATCH_X3; idx <= PATCH_Z4; idx++ )
   {
     spin = GTK_SPIN_BUTTON(
         Builder_Get_Object(patch_editor_builder, fspin[idx-1]) );
-    expr_edit_save_field(spin, &fv[idx], patch_sc_fexprs[idx-PATCH_X3], EXPR_FIELD_LEN);
+    expr_edit_save_field(spin, &fv[idx], sc.f[idx-PATCH_X3], EXPR_FIELD_LEN);
   }
 
   /* Save data to nec2 editor if appropriate */
@@ -1462,7 +1426,7 @@ Patch_Editor( int action )
           idx <= PATCH_Z4; idx++ )
       {
         fv[idx] = 0.0;
-        patch_sc_fexprs[idx - PATCH_X3][0] = '\0';
+        sc.f[idx - PATCH_X3][0] = '\0';
       }
     }
     else
@@ -1492,12 +1456,12 @@ Patch_Editor( int action )
     }
 
     if( chained )
-      patch_sc_row_write( &iter_sc, iv, fv );
+      patch_sc_row_write( &iter_sc, iv, fv, &sc );
     else
     {
       /* Set SP data to treeview, the row taking its patch type's card name */
       geometry_row_write( geom_store, &iter_sp, iv, fv,
-          geom_edit_iexprs, geom_edit_fexprs );
+          &sp );
       gtk_list_store_set( geom_store, &iter_sp, GEOM_COL_NAME, name, -1 );
 
       /* Set SC card data to treeview if non arbitrary */
@@ -1505,7 +1469,7 @@ Patch_Editor( int action )
         Remove_Row( geom_store, &iter_sc );
       else
       {
-        patch_sc_row_write( &iter_sc, iv, fv );
+        patch_sc_row_write( &iter_sc, iv, fv, &sc );
 
         /* Keep the SP or SM row directly ahead of the SC row; an SP row
          * inserted after an SC card lacking one moves there */
@@ -1544,15 +1508,14 @@ Patch_Editor( int action )
       {
         /* Get patch data from SC row in tree view */
         Get_Geometry_Data( geom_store, &iter_sc,
-            &iv[SPIN_COL_I3], &fv[PATCH_X3], geom_edit_iexprs,
-            geom_edit_fexprs );
+            &iv[SPIN_COL_I3], &fv[PATCH_X3], &sc );
 
         /* Check for a preceding SP | SM card.
          * If card is SP, get patch data */
         if( Check_Card_Name(geom_store, &iter_sp, PREVIOUS, "SP") )
         {
           Get_Geometry_Data( geom_store, &iter_sp, iv, fv,
-              geom_edit_iexprs, geom_edit_fexprs );
+              &sp );
           ptype = iv[SPIN_COL_I2];
         } /* if( Check_Card_Name(geom_store, &iter_sp, PREVIOUS, "SP") ) */
         else /* Look for a previous SM card */
@@ -1561,7 +1524,7 @@ Patch_Editor( int action )
           if( Check_Card_Name(geom_store, &iter_sp, PREVIOUS, "SM") )
           {
             Get_Geometry_Data( geom_store, &iter_sp, iv, fv,
-                geom_edit_iexprs, geom_edit_fexprs );
+                &sp );
             ptype = PATCH_SURF;
           }
           else if( patch_sc_chained(&iter_sc) )
@@ -1591,7 +1554,7 @@ Patch_Editor( int action )
         {
           /* Get patch data from treeview */
           Get_Geometry_Data( geom_store, &iter_sp, iv, fv,
-              geom_edit_iexprs, geom_edit_fexprs );
+              &sp );
           ptype = iv[SPIN_COL_I2];
 
           /*** Get SC card data if patch type non-arbitrary ***/
@@ -1600,8 +1563,7 @@ Patch_Editor( int action )
             /* If next card is SC, get data */
             if( Check_Card_Name(geom_store, &iter_sc, NEXT, "SC") )
               Get_Geometry_Data( geom_store, &iter_sc,
-                  &iv[SPIN_COL_I3], &fv[PATCH_X3], geom_edit_iexprs,
-                  geom_edit_fexprs );
+                  &iv[SPIN_COL_I3], &fv[PATCH_X3], &sc );
             else
             {
               /* The row Check_Card_Name reached belongs to another card, so
@@ -1616,14 +1578,13 @@ Patch_Editor( int action )
         {
           /* Get patch data from treeview */
           Get_Geometry_Data( geom_store, &iter_sp, iv, fv,
-              geom_edit_iexprs, geom_edit_fexprs );
+              &sp );
           ptype = PATCH_SURF;
 
           /* If next card is SC, get data */
           if( Check_Card_Name(geom_store, &iter_sc, NEXT, "SC") )
             Get_Geometry_Data( geom_store, &iter_sc,
-                &iv[SPIN_COL_I3], &fv[PATCH_X3], geom_edit_iexprs,
-                geom_edit_fexprs );
+                &iv[SPIN_COL_I3], &fv[PATCH_X3], &sc );
           else
           {
             /* The row Check_Card_Name reached belongs to another card, so
@@ -1643,27 +1604,13 @@ Patch_Editor( int action )
         /* A non-arbitrary patch keeps the SC row its Edit found, if any */
       }
 
-      /* Re-read expression arrays from correct iters after multiple
-       * Get_Geometry_Data calls that overwrite module statics. */
-      if( gtk_list_store_iter_is_valid(geom_store, &iter_sp) )
-      {
-        expr_edit_read_exprs(geom_store, &iter_sp,
-            GEOM_COL_EI1, geom_edit_iexprs, 2);
-        expr_edit_read_exprs(geom_store, &iter_sp,
-            GEOM_COL_EF1, geom_edit_fexprs, 7);
-      }
+      /* The SP row an SC card lacking one gains on Apply holds no
+       * expressions */
+      if( !gtk_list_store_iter_is_valid(geom_store, &iter_sp) )
+        memset( &sp, 0, sizeof(sp) );
       else
       {
-        /* The SP row an SC card lacking one gains on Apply holds no
-         * expressions */
-        geometry_exprs_clear( geom_edit_iexprs, geom_edit_fexprs );
-      }
-      if( gtk_list_store_iter_is_valid(geom_store, &iter_sc) )
-        expr_edit_read_exprs(geom_store, &iter_sc,
-            GEOM_COL_EF1, patch_sc_fexprs, 7);
-      else
-      {
-        /* A patch holding no SC row keeps the SC fields its editor shows */
+        /* The SP or SM row's read filled its card's expression texts */
       }
 
       ptset = TRUE;
@@ -1800,7 +1747,7 @@ Patch_Editor( int action )
   /* Gray out patch type radio buttons when I2 carries an expression */
   expr_edit_protect_widgets(patch_editor_builder,
       (const char **)rbutton, 5,
-      geom_edit_iexprs[SPIN_COL_I2]);
+      sp.i[SPIN_COL_I2]);
 
   /* Set the card name a save gives the patch row */
   Strlcpy( name, (ptype == PATCH_SURF ? "SM" : "SP"), sizeof(name) );
@@ -1811,23 +1758,23 @@ Patch_Editor( int action )
     {
       spin = GTK_SPIN_BUTTON(
           Builder_Get_Object(patch_editor_builder, ispin[idi]) );
-      expr_edit_write_field(spin, (gdouble)iv[idi], geom_edit_iexprs[idi]);
+      expr_edit_write_field(spin, (gdouble)iv[idi], sp.i[idi]);
     }
 
   /* Write float data to the patch editor; show expression text when present.
    * SP card: F1-F6 (PATCH_X1-PATCH_Z2) have shadow columns.
-   * SC card: F1-F6 (PATCH_X3-PATCH_Z4) use patch_sc_fexprs. */
+   * SC card: F1-F6 (PATCH_X3-PATCH_Z4) use sc. */
   for( idx = PATCH_X1; idx <= PATCH_Z2; idx++ )
   {
     spin = GTK_SPIN_BUTTON(
         Builder_Get_Object(patch_editor_builder, fspin[idx]) );
-    expr_edit_write_field(spin, fv[idx], geom_edit_fexprs[idx]);
+    expr_edit_write_field(spin, fv[idx], sp.f[idx]);
   }
   for( idx = PATCH_X3; idx <= PATCH_Z4; idx++ )
   {
     spin = GTK_SPIN_BUTTON(
         Builder_Get_Object(patch_editor_builder, fspin[idx-1]) );
-    expr_edit_write_field(spin, fv[idx], patch_sc_fexprs[idx-PATCH_X3]);
+    expr_edit_write_field(spin, fv[idx], sc.f[idx-PATCH_X3]);
   }
 
   busy = FALSE;
@@ -1858,6 +1805,9 @@ Arc_Editor( int action )
 
   /* For reading/writing to GA rows */
   static GtkTreeIter iter_ga;
+
+  /* Expression texts of the card's fields */
+  static card_exprs_t exprs;
 
   int idx, idi;
 
@@ -1914,7 +1864,7 @@ Arc_Editor( int action )
   {
     /* A refused card keeps the editor open, its edits unapplied */
     if( !wire_row_set( geom_store, &iter_ga, "GA", iv, fv,
-        geom_edit_iexprs, geom_edit_fexprs ) )
+        &exprs ) )
     {
       save_data = TRUE;
       busy = FALSE;
@@ -1935,7 +1885,7 @@ Arc_Editor( int action )
 
     spin = GTK_SPIN_BUTTON(
         Builder_Get_Object(arc_editor_builder, ispin[idi]) );
-    expr_edit_save_field(spin, &val, geom_edit_iexprs[idi], EXPR_FIELD_LEN);
+    expr_edit_save_field(spin, &val, exprs.i[idi], EXPR_FIELD_LEN);
     iv[idi] = (gint)val;
   }
 
@@ -1944,7 +1894,7 @@ Arc_Editor( int action )
   {
     spin = GTK_SPIN_BUTTON(
         Builder_Get_Object(arc_editor_builder, fspin[idx]) );
-    expr_edit_save_field(spin, &fv[idx], geom_edit_fexprs[idx], EXPR_FIELD_LEN);
+    expr_edit_save_field(spin, &fv[idx], exprs.f[idx], EXPR_FIELD_LEN);
   }
 
   fv[ARC_DIA] /= 2.0;
@@ -1984,7 +1934,7 @@ Arc_Editor( int action )
 
       /* Get arc data from tree view */
       Get_Geometry_Data(
-          geom_store, &iter_ga, iv, fv, geom_edit_iexprs, geom_edit_fexprs );
+          geom_store, &iter_ga, iv, fv, &exprs );
 
       /* Get wire conductivity if specified in LD card */
       s = Get_Wire_Conductivity( cmnd_store, iv[SPIN_COL_I1] );
@@ -2048,7 +1998,7 @@ Arc_Editor( int action )
   {
     spin = GTK_SPIN_BUTTON(
         Builder_Get_Object(arc_editor_builder, ispin[idi]) );
-    expr_edit_write_field(spin, (gdouble)iv[idi], geom_edit_iexprs[idi]);
+    expr_edit_write_field(spin, (gdouble)iv[idi], exprs.i[idi]);
   }
 
   /* Write float data to the arc editor.
@@ -2060,7 +2010,7 @@ Arc_Editor( int action )
         Builder_Get_Object(arc_editor_builder, fspin[idx]) );
 
     if( idx < ARC_PCL )
-      expr_edit_write_field(spin, fv[idx], geom_edit_fexprs[idx]);
+      expr_edit_write_field(spin, fv[idx], exprs.f[idx]);
     else
       expr_edit_write_field(spin, fv[idx], "");
   }
@@ -2100,6 +2050,9 @@ Helix_Editor( int action )
 
   /* For reading/writing to GH rows */
   static GtkTreeIter iter_gh;
+
+  /* Expression texts of the card's fields */
+  static card_exprs_t exprs;
 
   gint idx;
   gdouble ftmp;
@@ -2195,7 +2148,7 @@ Helix_Editor( int action )
     /* Save data to NEC2 editor treeview; a refused card keeps the editor
      * open, its edits unapplied */
     if( !wire_row_set( geom_store, &iter_gh, "GH", iv, fv,
-        geom_edit_iexprs, geom_edit_fexprs ) )
+        &exprs ) )
     {
       save_data = TRUE;
       busy = FALSE;
@@ -2214,12 +2167,12 @@ Helix_Editor( int action )
 
     spin = GTK_SPIN_BUTTON(
         Builder_Get_Object( helix_editor_builder, ispin[SPIN_COL_I1]) );
-    expr_edit_save_field(spin, &val, geom_edit_iexprs[SPIN_COL_I1], EXPR_FIELD_LEN);
+    expr_edit_save_field(spin, &val, exprs.i[SPIN_COL_I1], EXPR_FIELD_LEN);
     iv[SPIN_COL_I1] = (gint)val;
 
     spin = GTK_SPIN_BUTTON(
         Builder_Get_Object( helix_editor_builder, ispin[SPIN_COL_I2]) );
-    expr_edit_save_field(spin, &val, geom_edit_iexprs[SPIN_COL_I2], EXPR_FIELD_LEN);
+    expr_edit_save_field(spin, &val, exprs.i[SPIN_COL_I2], EXPR_FIELD_LEN);
     seg_turn = (gint)val;
   }
 
@@ -2230,7 +2183,7 @@ Helix_Editor( int action )
         Builder_Get_Object(helix_editor_builder, fspin[idx]) );
 
     if( idx <= HELIX_DIA )
-      expr_edit_save_field(spin, &fv[idx], geom_edit_fexprs[idx], EXPR_FIELD_LEN);
+      expr_edit_save_field(spin, &fv[idx], exprs.f[idx], EXPR_FIELD_LEN);
     else
       fv[idx] = gtk_spin_button_get_value( spin );
   }
@@ -2239,15 +2192,15 @@ Helix_Editor( int action )
   helix_len = fv[SPIN_COL_F2];
 
   /* Link a1-b1 radius spinbuttons; skip if target carries an expression */
-  if( link_a1b1 && !expr_edit_field_protected(geom_edit_fexprs[HELIX_RYZO]) )
+  if( link_a1b1 && !expr_edit_field_protected(exprs.f[HELIX_RYZO]) )
     fv[HELIX_RYZO] = fv[HELIX_RXZO];
 
   /* Link b1-a2 radius spinbuttons */
-  if( link_b1a2 && !expr_edit_field_protected(geom_edit_fexprs[HELIX_RXZHL]) )
+  if( link_b1a2 && !expr_edit_field_protected(exprs.f[HELIX_RXZHL]) )
     fv[HELIX_RXZHL] = fv[HELIX_RYZO];
 
   /* Link a2-b2 radius spinbuttons */
-  if( link_a2b2 && !expr_edit_field_protected(geom_edit_fexprs[HELIX_RYZHL]) )
+  if( link_a2b2 && !expr_edit_field_protected(exprs.f[HELIX_RYZHL]) )
     fv[HELIX_RYZHL] = fv[HELIX_RXZHL];
 
   /*** Respond to user action ***/
@@ -2279,7 +2232,7 @@ Helix_Editor( int action )
 
       /* Get helix data from tree view */
       Get_Geometry_Data( geom_store, &iter_gh, iv, fv,
-          geom_edit_iexprs, geom_edit_fexprs );
+          &exprs );
 
       /* Get wire conductivity if specified in LD card */
       s = Get_Wire_Conductivity( cmnd_store, iv[SPIN_COL_I1] );
@@ -2519,10 +2472,10 @@ Helix_Editor( int action )
   spin = GTK_SPIN_BUTTON(
       Builder_Get_Object(helix_editor_builder, ispin[SPIN_COL_I1]) );
   expr_edit_write_field(spin, (gdouble)iv[SPIN_COL_I1],
-      geom_edit_iexprs[SPIN_COL_I1]);
+      exprs.i[SPIN_COL_I1]);
   spin = GTK_SPIN_BUTTON(
       Builder_Get_Object(helix_editor_builder, ispin[SPIN_COL_I2]) );
-  expr_edit_write_field(spin, seg_turn, geom_edit_iexprs[SPIN_COL_I2]);
+  expr_edit_write_field(spin, seg_turn, exprs.i[SPIN_COL_I2]);
 
   /* Write float data to the helix editor.
    * F1-F7 (HELIX_TSPACE to HELIX_DIA, indices 0-6) have shadow columns;
@@ -2538,7 +2491,7 @@ Helix_Editor( int action )
         Builder_Get_Object(helix_editor_builder, fspin[idx]) );
 
     if( idx <= HELIX_DIA )
-      expr_edit_write_field(spin, fv[idx], geom_edit_fexprs[idx]);
+      expr_edit_write_field(spin, fv[idx], exprs.f[idx]);
     else
       expr_edit_write_field(spin, fv[idx], "");
   }
@@ -2598,6 +2551,9 @@ Reflect_Editor( int action )
   /* For reading/writing to GX row */
   static GtkTreeIter iter_gx;
 
+  /* Expression texts of the card's fields */
+  static card_exprs_t exprs;
+
   int idx, ck;
 
   /* Integer type data */
@@ -2645,7 +2601,7 @@ Reflect_Editor( int action )
 
     /* Write shadow expression columns for I1 (I2 from checkbuttons) */
     expr_edit_write_exprs(geom_store, &iter_gx,
-        GEOM_COL_EI1, geom_edit_iexprs, 2);
+        GEOM_COL_EI1, exprs.i, 2);
 
     save_data = FALSE;
   } /* Save on Apply, OK, or New with unapplied edits */
@@ -2675,7 +2631,7 @@ Reflect_Editor( int action )
 
       /* Read shadow expression columns */
       expr_edit_read_exprs(geom_store, &iter_gx,
-          GEOM_COL_EI1, geom_edit_iexprs, 2);
+          GEOM_COL_EI1, exprs.i, 2);
 
       /* Set reflection axes check buttons */
       {
@@ -2696,12 +2652,13 @@ Reflect_Editor( int action )
       /* Set tag num increment; show expression text when present */
       spin = GTK_SPIN_BUTTON(
           Builder_Get_Object(reflect_editor_builder, "reflect_taginc_spinbutton") );
-      expr_edit_write_field(spin, (gdouble)iv[SPIN_COL_I1], geom_edit_iexprs[SPIN_COL_I1]);
+      expr_edit_write_field(spin, (gdouble)iv[SPIN_COL_I1],
+                            exprs.i[SPIN_COL_I1]);
 
       /* Gray out reflection axis checkbuttons when I2 carries an expression */
       expr_edit_protect_widgets(reflect_editor_builder,
           (const char **)ckbutton, 3,
-          geom_edit_iexprs[SPIN_COL_I2]);
+          exprs.i[SPIN_COL_I2]);
       break;
 
     case EDITOR_CANCEL: /* Cancel reflect editor */
@@ -2736,7 +2693,7 @@ Reflect_Editor( int action )
 
     spin = GTK_SPIN_BUTTON(
         Builder_Get_Object(reflect_editor_builder, "reflect_taginc_spinbutton") );
-    expr_edit_save_field(spin, &val, geom_edit_iexprs[SPIN_COL_I1], EXPR_FIELD_LEN);
+    expr_edit_save_field(spin, &val, exprs.i[SPIN_COL_I1], EXPR_FIELD_LEN);
     iv[SPIN_COL_I1] = (gint)val;
   }
 
@@ -2767,6 +2724,9 @@ Scale_Editor( int action )
 
   /* For reading/writing to GS row */
   static GtkTreeIter iter_gs;
+
+  /* Expression texts of the card's fields */
+  static card_exprs_t exprs;
 
   /* Integer type data */
   static gint iv[2];
@@ -2824,9 +2784,9 @@ Scale_Editor( int action )
 
     /* Write shadow expression columns */
     expr_edit_write_exprs(geom_store, &iter_gs,
-        GEOM_COL_EI1, geom_edit_iexprs, 2);
+        GEOM_COL_EI1, exprs.i, 2);
     expr_edit_write_exprs(geom_store, &iter_gs,
-        GEOM_COL_EF1, geom_edit_fexprs, 7);
+        GEOM_COL_EF1, exprs.f, 7);
 
     save_data = FALSE;
   } /* Save on Apply, OK, or New with unapplied edits */
@@ -2866,22 +2826,22 @@ Scale_Editor( int action )
 
       /* Read shadow expression columns */
       expr_edit_read_exprs(geom_store, &iter_gs,
-          GEOM_COL_EI1, geom_edit_iexprs, 2);
+          GEOM_COL_EI1, exprs.i, 2);
       expr_edit_read_exprs(geom_store, &iter_gs,
-          GEOM_COL_EF1, geom_edit_fexprs, 7);
+          GEOM_COL_EF1, exprs.f, 7);
 
       /* Enter tag from-to data to scale editor; show expressions */
       for( idi = SPIN_COL_I1; idi <= SPIN_COL_I2; idi++ )
       {
         spin = GTK_SPIN_BUTTON(
             Builder_Get_Object(scale_editor_builder, ispin[idi]) );
-        expr_edit_write_field(spin, (gdouble)iv[idi], geom_edit_iexprs[idi]);
+        expr_edit_write_field(spin, (gdouble)iv[idi], exprs.i[idi]);
       }
 
       /* Set scale factor to scale editor; show expression */
       spin = GTK_SPIN_BUTTON( Builder_Get_Object(
             scale_editor_builder, "scale_factor_spinbutton") );
-      expr_edit_write_field(spin, scale, geom_edit_fexprs[0]);
+      expr_edit_write_field(spin, scale, exprs.f[0]);
       break;
 
     case EDITOR_CANCEL: /* Cancel scale editor */
@@ -2898,14 +2858,14 @@ Scale_Editor( int action )
 
         spin = GTK_SPIN_BUTTON(
             Builder_Get_Object(scale_editor_builder, ispin[idi]) );
-        expr_edit_save_field(spin, &val, geom_edit_iexprs[idi], EXPR_FIELD_LEN);
+        expr_edit_save_field(spin, &val, exprs.i[idi], EXPR_FIELD_LEN);
         iv[idi] = (gint)val;
       }
 
       /* Read scale from the scale editor; capture expression text */
       spin = GTK_SPIN_BUTTON( Builder_Get_Object(
             scale_editor_builder, "scale_factor_spinbutton") );
-      expr_edit_save_field(spin, &scale, geom_edit_fexprs[0], EXPR_FIELD_LEN);
+      expr_edit_save_field(spin, &scale, exprs.f[0], EXPR_FIELD_LEN);
 
       save_data = TRUE;
 
@@ -2938,6 +2898,9 @@ Cylinder_Editor( int action )
 
   /* For reading/writing to GR row */
   static GtkTreeIter iter_gr;
+
+  /* Expression texts of the card's fields */
+  static card_exprs_t exprs;
 
   int idi;
 
@@ -2985,7 +2948,7 @@ Cylinder_Editor( int action )
 
     /* Write shadow expression columns */
     expr_edit_write_exprs(geom_store, &iter_gr,
-        GEOM_COL_EI1, geom_edit_iexprs, 2);
+        GEOM_COL_EI1, exprs.i, 2);
 
     save_data = FALSE;
   } /* Save on Apply, OK, or New with unapplied edits */
@@ -3016,14 +2979,14 @@ Cylinder_Editor( int action )
 
       /* Read shadow expression columns */
       expr_edit_read_exprs(geom_store, &iter_gr,
-          GEOM_COL_EI1, geom_edit_iexprs, 2);
+          GEOM_COL_EI1, exprs.i, 2);
 
       /* Write int data to the cylinder editor; show expressions */
       for( idi = SPIN_COL_I1; idi <= SPIN_COL_I2; idi++ )
       {
         spin = GTK_SPIN_BUTTON(
             Builder_Get_Object(cylinder_editor_builder, ispin[idi]));
-        expr_edit_write_field(spin, (gdouble)iv[idi], geom_edit_iexprs[idi]);
+        expr_edit_write_field(spin, (gdouble)iv[idi], exprs.i[idi]);
       }
       break;
 
@@ -3045,7 +3008,7 @@ Cylinder_Editor( int action )
 
     spin = GTK_SPIN_BUTTON(
         Builder_Get_Object(cylinder_editor_builder, ispin[idi]));
-    expr_edit_save_field(spin, &val, geom_edit_iexprs[idi], EXPR_FIELD_LEN);
+    expr_edit_save_field(spin, &val, exprs.i[idi], EXPR_FIELD_LEN);
     iv[idi] = (gint)val;
   }
 
@@ -3076,6 +3039,9 @@ Transform_Editor( int action )
 
   /* For reading/writing to GM row */
   static GtkTreeIter iter_gm;
+
+  /* Expression texts of the card's fields */
+  static card_exprs_t exprs;
 
   int idx, idi, idf;
 
@@ -3130,7 +3096,7 @@ Transform_Editor( int action )
   {
     /* A refused card keeps the editor open, its edits unapplied */
     if( !Set_Geometry_Data( geom_store, &iter_gm, "GM", iv, fv,
-        geom_edit_iexprs, geom_edit_fexprs ) )
+        &exprs ) )
     {
       save_data = TRUE;
       busy = FALSE;
@@ -3161,7 +3127,7 @@ Transform_Editor( int action )
 
       /* Get integer data from transform editor */
       Get_Geometry_Data( geom_store, &iter_gm, iv, fv,
-          geom_edit_iexprs, geom_edit_fexprs );
+          &exprs );
 
       /* Write int data to the transform editor; show expressions when present.
        * I1-I2 have shadow cols; I3 is stored in F7, no shadow col. */
@@ -3172,7 +3138,7 @@ Transform_Editor( int action )
             Builder_Get_Object(transform_editor_builder, ispin[idi]));
 
         if( idi < SPIN_COL_I3 )
-          expr_edit_write_field(spin, (gdouble)iv[idi], geom_edit_iexprs[idi]);
+          expr_edit_write_field(spin, (gdouble)iv[idi], exprs.i[idi]);
         else
           expr_edit_write_field(spin, (gdouble)iv[idi], "");
       }
@@ -3181,7 +3147,7 @@ Transform_Editor( int action )
       {
         spin = GTK_SPIN_BUTTON(
             Builder_Get_Object(transform_editor_builder, fspin[idf]));
-        expr_edit_write_field(spin, fv[idf], geom_edit_fexprs[idf]);
+        expr_edit_write_field(spin, fv[idf], exprs.f[idf]);
       }
       break;
 
@@ -3206,7 +3172,7 @@ Transform_Editor( int action )
         Builder_Get_Object(transform_editor_builder, ispin[idi]));
 
     if( idi < SPIN_COL_I3 )
-      expr_edit_save_field(spin, &val, geom_edit_iexprs[idi], EXPR_FIELD_LEN);
+      expr_edit_save_field(spin, &val, exprs.i[idi], EXPR_FIELD_LEN);
     else
       val = gtk_spin_button_get_value( spin );
     iv[idi] = (gint)val;
@@ -3217,7 +3183,7 @@ Transform_Editor( int action )
   {
     spin = GTK_SPIN_BUTTON(
         Builder_Get_Object(transform_editor_builder, fspin[idx]));
-    expr_edit_save_field(spin, &fv[idx], geom_edit_fexprs[idx], EXPR_FIELD_LEN);
+    expr_edit_save_field(spin, &fv[idx], exprs.f[idx], EXPR_FIELD_LEN);
   }
 
   fv[SPIN_COL_F7] = (gdouble)iv[SPIN_COL_I3];
@@ -3335,9 +3301,9 @@ Gend_Editor( int action )
       else BUG( "GE card list iterator names no row\n" );
 
       /* Gray out ground-end radios when I1 carries an expression.
-       * Gend_Editor does not use Get_Geometry_Data (which populates
-       * the geom_edit_iexprs module statics), so read shadow columns
-       * directly from the store into a local array. */
+       * Gend_Editor does not use Get_Geometry_Data (which fills a
+       * card_exprs_t record), so read shadow columns directly from the
+       * store into a local array. */
       {
         char ge_iexprs[1][EXPR_FIELD_LEN];
 

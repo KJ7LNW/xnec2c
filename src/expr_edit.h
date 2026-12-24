@@ -29,6 +29,18 @@
  */
 #define EXPR_FIELD_LEN  256
 
+/*
+ * Expression texts of one card's numeric fields, at the indices
+ * deck_card_fields_t gives the fields: geometry cards fill I1, I2 and F1 to
+ * F7, command cards I1 to I4 and F1 to F6.  A field holding a plain number
+ * holds "".  Each card editor owns one record per card it shows.
+ */
+typedef struct
+{
+  gchar i[4][EXPR_FIELD_LEN];
+  gchar f[7][EXPR_FIELD_LEN];
+} card_exprs_t;
+
 /* Tooltip text shown on widgets disabled by an SY expression */
 #define EXPR_TOOLTIP \
   _("Value is controlled by an SY expression.\n" \
