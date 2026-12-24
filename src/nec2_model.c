@@ -1254,52 +1254,192 @@ Save_Treeview_Data( GtkTreeView *tree_view, int ncols, FILE *nec2_fp )
 /*------------------------------------------------------------------------*/
 
 /**
+ * nec2_editor_deck_text() - compose the deck text of the NEC2 editor's card lists
+ * @size: receives the text's length in bytes
+ *
+ * Return: the text, which the caller releases with free(); NULL when the memory
+ * stream holding it fails
+ */
+  static char *
+nec2_editor_deck_text( size_t *size )
+{
+  char *text = NULL;
+  FILE *text_fp = open_memstream( &text, size );
+
+  if( text_fp == NULL )
+  {
+    BUG( "deck text memory stream failed to open: %s\n", strerror(errno) );
+    return( NULL );
+  }
+
+  /* Write numbers with the decimal point the deck format requires */
+  locale_t prior_locale = numeric_locale_enter(FILE_NUMERIC_LOCALE);
+
+  /* Write the comment cards */
+  Save_Treeview_Data( cmnt_treeview, CMNT_NUM_VIS_COLS, text_fp );
+
+  /* Write the geometry cards */
+  Save_Treeview_Data( geom_treeview, GEOM_NUM_VIS_COLS, text_fp );
+
+  /* Write the command cards */
+  Save_Treeview_Data( cmnd_treeview, CMND_NUM_VIS_COLS, text_fp );
+
+  numeric_locale_leave(prior_locale);
+
+  /* Close the stream on either outcome, which stores the text and its length */
+  gboolean composed = (ferror(text_fp) == 0);
+  composed = (fclose(text_fp) == 0) && composed;
+
+  if( !composed )
+  {
+    BUG( "deck text memory stream failed to hold the deck\n" );
+    free( text );
+    text = NULL;
+  }
+  else
+  {
+    /* The text holds every card */
+  }
+
+  return( text );
+} /* nec2_editor_deck_text() */
+
+/*------------------------------------------------------------------------*/
+
+/**
+ * deck_stream_finish() - write a deck's text to its replacement stream and close it
+ * @stream: stream opened on the deck file, an existing or a new one
+ * @text: the deck file's new contents
+ * @size: length of @text in bytes
+ * @error: receives the reason a write or the close fails
+ *
+ * Closing the stream renames the text over an existing deck file. A refused
+ * write closes it canceled instead, which leaves that file's previous text.
+ *
+ * Return: TRUE once the deck file holds @text
+ */
+  static gboolean
+deck_stream_finish( GOutputStream *stream, const char *text, size_t size, GError **error )
+{
+  gboolean finished;
+
+  if( g_output_stream_write_all(stream, text, size, NULL, NULL, error) )
+    finished = g_output_stream_close( stream, NULL, error );
+  else
+  {
+    GCancellable *cancel = g_cancellable_new();
+
+    /* The write's error is the one reported, so the close reports none */
+    g_cancellable_cancel( cancel );
+    g_output_stream_close( stream, cancel, NULL );
+    g_object_unref( cancel );
+    finished = FALSE;
+  }
+
+  return( finished );
+} /* deck_stream_finish() */
+
+/*------------------------------------------------------------------------*/
+
+/**
+ * deck_file_replace() - replace a deck file's contents whole
+ * @path: deck file to write
+ * @text: the file's new contents
+ * @size: length of @text in bytes
+ *
+ * GIO writes the contents beside an existing file and renames them over it, so
+ * a failed write leaves the previous deck for every later load, the file
+ * watcher's included. GIO writes a new file directly, so a failed write removes
+ * it. A failure raises the error dialog, naming the file and the reason.
+ *
+ * Return: TRUE once the file holds @text
+ */
+  static gboolean
+deck_file_replace( const char *path, const char *text, size_t size )
+{
+  GError *error = NULL;
+  char target[PATH_MAX];
+
+  /* Name the file a symbolic link leads to, since GIO overwrites a link's file
+   * in place; a path naming no file yet stands as given */
+  gboolean exists = (realpath(path, target) != NULL);
+  GFile *file = g_file_new_for_path( exists ? target : path );
+  GFileOutputStream *stream = exists ?
+    g_file_replace( file, NULL, FALSE, G_FILE_CREATE_NONE, NULL, &error ) :
+    g_file_create( file, G_FILE_CREATE_NONE, NULL, &error );
+  gboolean replaced = (stream != NULL) &&
+    deck_stream_finish( G_OUTPUT_STREAM(stream), text, size, &error );
+
+  /* Remove the partial file this save created; the write's error is the one
+   * reported */
+  if( (stream != NULL) && !replaced && !exists )
+    g_file_delete( file, NULL, NULL );
+  else
+  {
+    /* The file holds the new deck or its previous one, or never opened */
+  }
+
+  g_clear_object( &stream );
+
+  if( !replaced )
+  {
+    g_prefix_error( &error, "%s: ", path );
+    Stop( ERR_STOP, "%s", error->message );
+    g_error_free( error );
+  }
+  else
+  {
+    /* The file holds the new deck */
+  }
+
+  g_object_unref( file );
+
+  return( replaced );
+} /* deck_file_replace() */
+
+/*------------------------------------------------------------------------*/
+
+/**
  * Save_Nec2_Input_File() - write the NEC2 editor's card lists to a deck file
  * @treeview_window: unread; the card lists belong to nec2_edit_window
  * @nec2_file: path of the deck file to write
  *
  * Ends the NEC2 save request whether or not the file is written, and marks the
- * editor saved once it is.
+ * editor saved once it is. A failed write is reported and keeps the editor
+ * unsaved.
  *
  * Return: TRUE once the deck file is written; FALSE when the editor is closed,
- * the path is empty or the file cannot be opened
+ * the path is empty or the file cannot be written
  */
   gboolean
 Save_Nec2_Input_File( GtkWidget *treeview_window, char *nec2_file )
 {
-  FILE *nec2_fp = NULL;
-
   /* The save request ends here, written or not */
   ClearFlag( NEC2_SAVE );
 
   /* Abort if editor window is not opened */
   if( nec2_edit_window == NULL ) return( FALSE );
 
-  /* Open NEC2 input file for writing */
+  /* Abort if no path names the file */
   if( strlen(nec2_file) == 0 ) return( FALSE );
-  if( !Open_File(&nec2_fp, nec2_file, "w") ) return( FALSE );
 
-  /* Write numbers with the decimal point the deck format requires */
-  locale_t prior_locale = numeric_locale_enter(FILE_NUMERIC_LOCALE);
+  /* Compose the whole deck before its file changes */
+  size_t size = 0;
+  char *text = nec2_editor_deck_text( &size );
+  gboolean saved = (text != NULL) && deck_file_replace( nec2_file, text, size );
+  free( text );
 
-  /* Save comments to file */
-  Save_Treeview_Data( cmnt_treeview, CMNT_NUM_VIS_COLS, nec2_fp );
+  if( saved )
+  {
+    ClearFlag( NEC2_EDIT_SAVE );
+    canvas_queue_redraw(CANVAS_STRUCTURE, TRUE);
+  }
+  else
+  {
+    /* The edits stay in the editor, marked unsaved */
+  }
 
-  /* Save geometry to file */
-  Save_Treeview_Data( geom_treeview, GEOM_NUM_VIS_COLS, nec2_fp );
-
-  /* Save commands to file */
-  Save_Treeview_Data( cmnd_treeview, CMND_NUM_VIS_COLS, nec2_fp );
-
-  /* Close file to re-open in read mode */
-  Close_File( &nec2_fp );
-
-  numeric_locale_leave(prior_locale);
-
-  ClearFlag( NEC2_EDIT_SAVE );
-
-  canvas_queue_redraw(CANVAS_STRUCTURE, TRUE);
-  return( TRUE );
+  return( saved );
 } /* Save_Nec2_Input_File() */
 
 /*------------------------------------------------------------------------*/
@@ -1360,8 +1500,8 @@ nec2_editor_apply_due( void )
  * model from the saved deck
  * @_data: unused; the queued apply carries no data
  *
- * A save that fails keeps the edits unsaved, and Open_File() reports the
- * failure.
+ * A save that fails keeps the edits unsaved, and Save_Nec2_Input_File() reports
+ * the failure.
  */
   static void
 nec2_editor_apply_idle( gpointer _data )
