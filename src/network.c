@@ -678,10 +678,8 @@ load( int *ldtyp, int *ldtag, int *ldtagf, int *ldtagt,
           if( (ichk < ldtagf[istepx]) || (ichk > ldtagt[istepx]) )
             continue;
         }
-        else ichk=1;
 
       } /* if( ldtags != 0) */
-      else ichk=1;
 
       /* calculation of lamda*imped. per unit length, */
       /* jump to appropriate section for loading type */
@@ -729,13 +727,6 @@ load( int *ldtyp, int *ldtag, int *ldtagf, int *ldtagt,
 
       zload.zarray[i] += zt;
     } /* for( i = l1-1; i < l2; i++ ) */
-
-    if( ichk == 0 )
-    {
-      freq_step_diag_raise( &(step_diag_t){ .msg = STEP_MSG_LOAD_UNMATCHED,
-          .locus = { .kind = DECK_LOCUS_STRUCTURE },
-          .values = { ldtags, ldtagf[istepx], ldtagt[istepx], data.n } } );
-    }
 
   } /* while( TRUE ) */
 

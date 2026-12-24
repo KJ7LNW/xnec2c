@@ -18,8 +18,6 @@
  * STEP_MSG_JOINT_ONE_WAY - tag, segment position within the tag
  * STEP_MSG_MATRIX_SINGULAR - none
  * STEP_MSG_SOMMERFELD_DIVERGED - dielectric constant, conductivity in S/m
- * STEP_MSG_LOAD_UNMATCHED - tag, first segment, last segment, segments the
- *   structure holds
  * STEP_MSG_INTERNAL - none
  * STEP_MSG_UNLISTED - diagnostics the step's record had no slot for, which
  *   the record's reader raises and no computation does
@@ -39,7 +37,6 @@ typedef enum
   STEP_MSG_JOINT_ONE_WAY,
   STEP_MSG_MATRIX_SINGULAR,
   STEP_MSG_SOMMERFELD_DIVERGED,
-  STEP_MSG_LOAD_UNMATCHED,
   STEP_MSG_INTERNAL,
   STEP_MSG_UNLISTED,
   STEP_MSG_BEAM_OFF_AXIS,

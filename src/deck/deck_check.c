@@ -726,8 +726,8 @@ check_load_tag_steps( deck_problems_t *list, deck_card_t at, deck_card_fields_t 
  * check_load_type() - check that an LD card names a load type NEC2 defines
  * @list: problem list taking the failure
  * @at: the card checked
- * @card: the card's fields, I1 its load type: 0 to 5 a load, -1 the reset of
- *        every earlier load, as load() reads it
+ * @card: the card's fields, I1 its load type: 0 to 5 a load load() computes,
+ *        -1 the reset of every earlier load
  *
  * Return: DECK_CARD_SKIP for a load type outside -1 to 5, else DECK_CARD_ACCEPT
  */
@@ -758,7 +758,8 @@ check_load_type( deck_problems_t *list, deck_card_t at, const deck_card_fields_t
  * @card: the card's fields; check_load_tag_steps() runs a high to low range
  *        forwards in place
  *
- * Both checks run, so a card failing both lists both problems.
+ * Both checks run on a load, so a card failing both lists both problems; a
+ * type -1 card reads no range, so its range goes unchecked.
  *
  * Return: check_load_type()'s verdict; the range check always accepts
  */
@@ -767,7 +768,8 @@ check_load( deck_problems_t *list, deck_card_t at, deck_card_fields_t *card )
 {
   deck_card_verdict_t verdict = check_load_type( list, at, card );
 
-  check_load_tag_steps( list, at, card );
+  if( load_names_segment(card) )
+    check_load_tag_steps( list, at, card );
 
   return( verdict );
 }

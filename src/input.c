@@ -1769,6 +1769,21 @@ Read_Commands( void )
           if( deck_check_tag_refs( deck_load_problems(), deck_card_current(),
                 &fields ) == DECK_CARD_SKIP )
             continue;
+
+          /* Clear every load ahead of a type -1 card, from the computed
+           * impedances and the structure drawing alike */
+          if( itmp1 == -1 )
+          {
+            zload.nload  = 0;
+            zload.nldseg = 0;
+            continue;
+          }
+
+          /* Load nothing on a structure of patches alone, whose segment
+           * count load() divides by */
+          if( data.n == 0 )
+            continue;
+
           itmp3 = fields.iv[2];
           itmp4 = fields.iv[3];
           if( itmp4 == 0) itmp4= itmp3;
@@ -1795,9 +1810,7 @@ Read_Commands( void )
 
           /*** My addition, for drawing structure ***/
           /* Work out absolute seg number of loaded segments (!) */
-          if( itmp1 == -1 ) /* Null all loads */
-            zload.nldseg = 0;
-          else if( itmp2 == 0 ) /* No tag num */
+          if( itmp2 == 0 ) /* No tag num */
           {
             if( itmp3 == 0 ) /* All segs loaded */
             {

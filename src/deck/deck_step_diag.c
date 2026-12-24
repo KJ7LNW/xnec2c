@@ -73,14 +73,6 @@ static const step_message_t step_messages[STEP_MSG_COUNT] =
       "conductivity %s S/m, IPERF 0 avoids this integral"),
     .digits   = { 4, 4 },
   },
-  [STEP_MSG_LOAD_UNMATCHED] =
-  {
-    .severity = DECK_ERROR,
-    /* xgettext:c-format */
-    .format   = N_("Load (LD) matches no segment: sets tag %s segments %s to %s, "
-      "the structure holds %s segments"),
-    .digits   = { 10, 10, 10, 10 },
-  },
   [STEP_MSG_INTERNAL] =
   {
     .severity = DECK_ERROR,
