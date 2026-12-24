@@ -1039,18 +1039,20 @@ cell_edited_callback(
   selection = gtk_tree_view_get_selection( GTK_TREE_VIEW(user_data) );
   gtk_tree_selection_get_selected( selection, &model, &iter );
 
-  /* Blank cells cause problems */
+  /* A blank cell takes its column's empty value and holds no expression; a CE
+   * card's comment takes its default text */
   if( strcmp(new_text, "") == 0 )
   {
+    GtkListStore *store = GTK_LIST_STORE(model);
     gchar *name;
 
     gtk_tree_model_get( model, &iter, 0, &name, -1 );
-    if( strcmp(name, "CE") == 0 )
-      gtk_list_store_set( GTK_LIST_STORE(model),
-          &iter, column, _("End Comments"), -1 );
+    if( (store == cmnt_store) && (column == CMNT_COL_COMMENT) &&
+        (strcmp(name, "CE") == 0) )
+      gtk_list_store_set( store, &iter, column, _("End Comments"), -1 );
     else
-      gtk_list_store_set( GTK_LIST_STORE(model),
-          &iter, column, 0, -1 );
+      Zero_Store( store, &iter, gtk_tree_model_get_n_columns(model),
+          column, column );
     g_free(name);
   }
   else
