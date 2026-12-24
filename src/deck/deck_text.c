@@ -1139,6 +1139,21 @@ deck_card_sets_part( deck_locus_t locus, int row )
 }
 
 /**
+ * deck_card_draws_part() - report whether a problem can stem from what a card
+ * drew, copied or moved
+ * @locus: structure location of the problem
+ * @row: card_rows[] index of a card in the chain of the location's element
+ *
+ * Return: TRUE when the card set the location's part without scaling it
+ */
+static gboolean
+deck_card_draws_part( deck_locus_t locus, int row )
+{
+  return( (card_rows[row].transform.kind != DECK_TRANSFORM_SCALE) &&
+      deck_card_sets_part(locus, row) );
+}
+
+/**
  * deck_card_named() - report whether a problem's text names a card
  * @locus: structure location of the problem
  * @row: card_rows[] index of a card in the chain of the location's element
@@ -1183,21 +1198,36 @@ deck_element_step_from( deck_locus_t locus, deck_element_step_t step,
 /**
  * deck_part_card() - name the card that last set the part a problem names
  * @locus: structure location of the problem, at a segment or patch
+ * @test: test of a card setting the part
  *
- * Return: the last card of the element's chain setting the location's part, or
- * the card creating the element when none sets it; a card of section
- * DECK_SECTION_NONE when no marked card added the element
+ * Return: the last card of the element's chain passing @test, or the card
+ * creating the element when none passes; a card of section DECK_SECTION_NONE
+ * when no marked card added the element
  */
 static deck_card_t
-deck_part_card( deck_locus_t locus )
+deck_part_card( deck_locus_t locus, deck_card_test_t test )
 {
   deck_card_t none = { .section = DECK_SECTION_NONE };
   deck_element_step_t last = deck_element_step_before( locus.kind, locus.index,
       mem_array_count(card_rows) );
-  deck_element_step_t step =
-    deck_element_step_from( locus, last, deck_card_sets_part );
+  deck_element_step_t step = deck_element_step_from( locus, last, test );
 
   return( (step.row >= 0) ? card_rows[step.row].card : none );
+}
+
+/**
+ * deck_card_address() - name a card and its field holding a part
+ * @card: card a problem lists at
+ * @part: part the problem names
+ *
+ * Return: the card and field, DECK_FIELD_NONE for a part no field of the card
+ * holds
+ */
+static deck_address_t
+deck_card_address( deck_card_t card, deck_element_part_t part )
+{
+  return( (deck_address_t){ .card = card,
+      .field = element_part_row( card.mnemonic, part )->field } );
 }
 
 /**
@@ -1242,12 +1272,9 @@ deck_locus_resolve( deck_locus_t locus )
 
   if( unlikely(row == NULL) ) return( address );
 
-  address.card = (row->mnemonic != NULL) ?
-    deck_card_last( row->section, row->mnemonic ) :
-    deck_part_card( locus );
-  address.field = element_part_row( address.card.mnemonic, locus.part )->field;
-
-  return( address );
+  return( deck_card_address( (row->mnemonic != NULL) ?
+        deck_card_last( row->section, row->mnemonic ) :
+        deck_part_card( locus, deck_card_sets_part ), locus.part ) );
 }
 
 /**
@@ -1491,6 +1518,25 @@ deck_locus_text( deck_locus_t locus, const char *detail )
 }
 
 /**
+ * deck_address_report() - record a problem at a card, its text ending with the
+ * cards that copied, moved or scaled its element
+ * @list: problem list receiving the problem
+ * @address: card and field the problem lists at
+ * @locus: structure location the problem lies at
+ * @severity: problem severity
+ * @detail: translated problem text
+ */
+static void
+deck_address_report( deck_problems_t *list, deck_address_t address,
+    deck_locus_t locus, deck_severity_t severity, const char *detail )
+{
+  gchar *text = deck_locus_text( locus, detail );
+
+  deck_problem_add( list, address.card, severity, address.field, "%s", text );
+  g_free( text );
+}
+
+/**
  * deck_locus_report() - record a problem at the card holding a structure location
  * @list: problem list receiving the problem
  * @locus: structure location the problem lies at
@@ -1506,19 +1552,15 @@ void
 deck_locus_report( deck_problems_t *list, deck_locus_t locus,
     deck_severity_t severity, const char *fmt, ... )
 {
-  deck_address_t address = deck_locus_resolve( locus );
   va_list args;
-  gchar *detail, *text;
+  gchar *detail;
 
   va_start( args, fmt );
   detail = g_strdup_vprintf( fmt, args );
   va_end( args );
 
-  text = deck_locus_text( locus, detail );
+  deck_address_report( list, deck_locus_resolve(locus), locus, severity, detail );
   g_free( detail );
-
-  deck_problem_add( list, address.card, severity, address.field, "%s", text );
-  g_free( text );
 }
 
 /**
@@ -1719,10 +1761,10 @@ deck_segment_fault_add( deck_segment_fault_t **faults,
  * @partner: 0-based index of the segment it fails against
  * @values: values @check's text gives, in order; NULL for a text giving none
  *
- * The fault lists at the card that set @index's faulty part, and its text names
- * the card and line that set the same part of @partner.  A mutual check's
- * segments trade places when @partner's card stands later, as a compiler
- * reports a redefinition at its second site.
+ * The range records the card that set @index's faulty part and the one that set
+ * the same part of @partner.  A mutual check's segments trade places when
+ * @partner's card stands later, as a compiler reports a redefinition at its
+ * second site.
  */
 void
 deck_segment_pair_fault_add( deck_segment_fault_t **faults,
@@ -1862,6 +1904,59 @@ deck_segment_partner_text( const deck_segment_span_t *partner )
 }
 
 /**
+ * deck_segment_range_format() - give the text a check lists several segments with
+ * @check: the check
+ *
+ * Return: the untranslated format, the one-segment text when it reads for both
+ */
+static const char *
+deck_segment_range_format( const deck_segment_check_t *check )
+{
+  return( (check->range != NULL) ? check->range : check->single );
+}
+
+/**
+ * deck_segment_check_text() - fill in a check's text
+ * @format: the check's text for one segment or for a range of them
+ * @segments: translated name of the faulty segments
+ * @partner: translated name of the segments they fail against, NULL when the
+ * check compares no pairs
+ * @values: lowest and highest of each value the text gives, in order
+ * @digits: significant digits each value shows, ended by 0
+ *
+ * Return: the translated one-line text; released with g_free()
+ */
+static gchar *
+deck_segment_check_text( const char *format, const gchar *segments,
+    const gchar *partner, const deck_value_range_t *values, const int *digits )
+{
+  gchar *shown[DECK_SEGMENT_CHECK_VALUES] = { NULL };
+
+  /* Strings the text takes: the segments, their partners when the check
+   * compares pairs, then each value */
+  const gchar *args[DECK_SEGMENT_CHECK_VALUES + 2] = { segments, partner };
+  int count = (partner == NULL) ? 1 : 2;
+  gchar *text;
+
+  _Static_assert( G_N_ELEMENTS(args) == 6,
+      "the format call below passes each string of args" );
+
+  for( int idx = 0; digits[idx] > 0; idx++ )
+  {
+    shown[idx] = deck_value_range_text( &values[idx], digits[idx] );
+    args[count++] = shown[idx];
+  }
+
+  text = g_strdup_printf( _(format),
+      args[0], args[1], args[2], args[3], args[4], args[5] );
+
+  for( int idx = 0; idx < DECK_SEGMENT_CHECK_VALUES; idx++ )
+    g_free( shown[idx] );
+
+  return( text );
+}
+
+/**
  * deck_segment_fault_text() - compose the problem text of a range
  * @fault: range of faulty segments
  *
@@ -1872,37 +1967,214 @@ deck_segment_fault_text( const deck_segment_fault_t *fault )
 {
   const deck_segment_check_t *check = fault->check;
   gboolean single =
-    (fault->span.positions.first == fault->span.positions.last) ||
-    (check->range == NULL);
+    (fault->span.positions.first == fault->span.positions.last);
+  gchar *segments = deck_segment_subject_text( &fault->span );
+  gchar *partner = deck_segment_partner_text( &fault->partner );
+  gchar *text = deck_segment_check_text(
+      single ? check->single : deck_segment_range_format(check),
+      segments, partner, fault->values, check->digits );
 
-  /* Strings the check's text takes: the segments, their partners when the check
-   * compares pairs, then each value */
-  gchar *args[DECK_SEGMENT_CHECK_VALUES + 2] =
-  {
-    deck_segment_subject_text( &fault->span ),
-    deck_segment_partner_text( &fault->partner ),
-  };
-  int count = (args[1] == NULL) ? 1 : 2;
-  gchar *text;
-
-  _Static_assert( G_N_ELEMENTS(args) == 6,
-      "the format call below passes each string of args" );
-
-  for( int idx = 0; check->digits[idx] > 0; idx++ )
-    args[count++] = deck_value_range_text( &fault->values[idx], check->digits[idx] );
-
-  text = g_strdup_printf( _(single ? check->single : check->range),
-      args[0], args[1], args[2], args[3], args[4], args[5] );
-
-  for( int idx = 0; idx < count; idx++ )
-    g_free( args[idx] );
+  g_free( segments );
+  g_free( partner );
 
   return( text );
 }
 
 /**
+ * deck_card_row() - give a card's place in the card table
+ * @card: card a problem lists at
+ *
+ * Return: the card's card_rows[] index, its number counting places from 1; -1
+ * for a card of section DECK_SECTION_NONE
+ */
+static int
+deck_card_row( deck_card_t card )
+{
+  return( card.number - 1 );
+}
+
+/**
+ * deck_wire_faulty() - report whether a wire holds a faulty segment
+ * @faults: ranges of faulty segments
+ * @count: number of ranges
+ * @wire: span of the wire's segments
+ *
+ * Return: TRUE when a range covers any of the wire's segments
+ */
+static gboolean
+deck_wire_faulty( const deck_segment_fault_t *faults, int count,
+    const deck_segment_span_t *wire )
+{
+  int idx = 0;
+
+  while( (idx < count) && !((faults[idx].span.tag == wire->tag) &&
+        (faults[idx].span.positions.first <= wire->positions.last) &&
+        (faults[idx].span.positions.last >= wire->positions.first)) )
+    idx++;
+
+  return( idx < count );
+}
+
+/**
+ * deck_scaled_wires_faulty() - report whether every wire a card scaled holds a
+ * faulty segment
+ * @faults: ranges failing one check, each listing at the card
+ * @count: number of ranges
+ *
+ * A wire is a run of segments the same cards built under one tag, a copy of a
+ * scaled wire included.
+ *
+ * Return: TRUE when a range covers part of each wire whose faulty part the card
+ * set
+ */
+static gboolean
+deck_scaled_wires_faulty( const deck_segment_fault_t *faults, int count )
+{
+  gboolean faulty = TRUE;
+  int first = 0;
+
+  while( faulty && (first < data.n) )
+  {
+    deck_segment_span_t wire =
+      deck_segment_span( first, 0, faults->check->part );
+    int end = first + 1;
+
+    while( (end < data.n) && deck_step_chains_same(first, end) )
+      end++;
+    wire.positions.last += end - first - 1;
+
+    /* A wire whose part another card set has no bearing on this one */
+    faulty = !deck_card_same( wire.card, faults->span.card ) ||
+      deck_wire_faulty( faults, count, &wire );
+    first = end;
+  }
+
+  return( faulty );
+}
+
+/**
+ * deck_segment_faults_list() - list each range of faulty segments as one problem
+ * @faults: ranges
+ * @count: number of ranges
+ * @test: test of the card a range lists at
+ */
+static void
+deck_segment_faults_list( const deck_segment_fault_t *faults, int count,
+    deck_card_test_t test )
+{
+  for( int idx = 0; idx < count; idx++ )
+  {
+    const deck_segment_fault_t *fault = &faults[idx];
+
+    /* A partner's positions start from 1, 0 for a check comparing no pairs */
+    deck_locus_t locus =
+    {
+      .kind    = DECK_LOCUS_SEGMENT,
+      .index   = fault->span.index,
+      .partner = (fault->partner.positions.first > 0) ?
+        (fault->partner.index + 1) : 0,
+      .part    = fault->check->part,
+    };
+    gchar *detail = deck_segment_fault_text( fault );
+
+    deck_address_report( deck_load_problems(),
+        deck_card_address(deck_part_card(locus, test), locus.part), locus,
+        fault->check->severity, detail );
+    g_free( detail );
+  }
+}
+
+/**
+ * deck_scaled_fault_list() - list the ranges on every wire a card scaled as one
+ * problem at that card
+ * @faults: ranges failing one check, each listing at the card
+ * @count: number of ranges
+ */
+static void
+deck_scaled_fault_list( const deck_segment_fault_t *faults, int count )
+{
+  const deck_segment_check_t *check = faults->check;
+  deck_address_t address = deck_card_address( faults->span.card, check->part );
+  deck_segment_fault_t every = *faults;
+  gchar *detail, *change;
+
+  for( int idx = 1; idx < count; idx++ )
+    deck_value_ranges_widen( every.values, faults[idx].values, check->digits );
+
+  /* Wires failing against different segments leave those unnamed */
+  detail = deck_segment_check_text( deck_segment_range_format(check),
+      _("segments on every scaled wire"),
+      (faults->partner.positions.first > 0) ? _("the segment each joins") : NULL,
+      every.values, check->digits );
+  change = deck_transform_text( DECK_LOCUS_SEGMENT, deck_card_row(address.card) );
+
+  deck_problem_add( deck_load_problems(), address.card, check->severity,
+      address.field, _("%s, after %s"), detail, change );
+  g_free( detail );
+  g_free( change );
+}
+
+/**
+ * deck_card_faults_list() - list the ranges failing one check at one card
+ * @faults: ranges
+ * @count: number of ranges
+ *
+ * A wrong scale factor gives every wire it scaled the fault, so the scaling
+ * card holds a fault they all have, while a fault on some of them lies in how
+ * each was drawn.  A mutual check compares where two wires lie, so its fault
+ * stays at the card that brought them together.
+ */
+static void
+deck_card_faults_list( const deck_segment_fault_t *faults, int count )
+{
+  int row = deck_card_row( faults->span.card );
+  gboolean scaled = !faults->check->mutual && (row >= 0) &&
+    (card_rows[row].transform.kind == DECK_TRANSFORM_SCALE);
+
+  if( !scaled )
+    deck_segment_faults_list( faults, count, deck_card_sets_part );
+  else if( !deck_scaled_wires_faulty(faults, count) )
+    deck_segment_faults_list( faults, count, deck_card_draws_part );
+  else if( count > 1 )
+    deck_scaled_fault_list( faults, count );
+  else
+  {
+    /* One range on the one wire scaled names its segments */
+    deck_segment_faults_list( faults, count, deck_card_sets_part );
+  }
+}
+
+/**
+ * deck_segment_faults_merge() - carry each range into the one it continues
+ * @faults: sorted ranges, whose first places take the merged ones
+ * @count: number of ranges, at least 1
+ *
+ * Return: number of merged ranges
+ */
+static int
+deck_segment_faults_merge( deck_segment_fault_t *faults, int count )
+{
+  int last = 0;
+
+  for( int idx = 1; idx < count; idx++ )
+  {
+    if( deck_segment_faults_join(&faults[last], &faults[idx]) )
+      deck_segment_fault_widen( &faults[last], &faults[idx] );
+    else
+    {
+      /* Start a range the last one does not reach */
+      last++;
+      faults[last] = faults[idx];
+    }
+  }
+
+  return( last + 1 );
+}
+
+/**
  * deck_segment_faults_report() - list each range of faulty segments as one
- * problem, then free them
+ * problem, a fault every wire of a scaling card has as one at that card, then
+ * free them
  * @faults: managed array of ranges, set to NULL once freed
  */
 void
@@ -1916,29 +2188,18 @@ deck_segment_faults_report( deck_segment_fault_t **faults )
   /* A GM card copying several tags separates each tag's copies in the structure;
    * sorting brings the ranges that meet within a tag together */
   qsort( ranges, (size_t)count, sizeof(*ranges), deck_segment_fault_compare );
+  count = deck_segment_faults_merge( ranges, count );
 
-  for( int idx = 0; idx < count; idx++ )
+  /* List the ranges of one check and card together, which the sort brings side
+   * by side */
+  for( int first = 0, end = 0; first < count; first = end )
   {
-    deck_segment_fault_t *fault = &ranges[idx];
+    end = first + 1;
+    while( (end < count) && (ranges[end].check == ranges[first].check) &&
+        deck_card_same(ranges[end].span.card, ranges[first].span.card) )
+      end++;
 
-    /* A partner's positions start from 1, 0 for a check comparing no pairs */
-    int partner = (fault->partner.positions.first > 0) ?
-      (fault->partner.index + 1) : 0;
-    gchar *text;
-
-    /* Carry a range into the one continuing it */
-    if( (idx + 1 < count) && deck_segment_faults_join(fault, &ranges[idx + 1]) )
-    {
-      deck_segment_fault_widen( &ranges[idx + 1], fault );
-      continue;
-    }
-
-    text = deck_segment_fault_text( fault );
-    deck_locus_report( deck_load_problems(),
-        (deck_locus_t){ .kind = DECK_LOCUS_SEGMENT, .index = fault->span.index,
-          .partner = partner, .part = fault->check->part },
-        fault->check->severity, "%s", text );
-    g_free( text );
+    deck_card_faults_list( &ranges[first], end - first );
   }
 
   mem_array_free( faults );
