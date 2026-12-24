@@ -23,6 +23,13 @@
 #include "sy_expr.h"
 #include "deck/deck_problem_ui.h"
 
+/* The LD card's load type giving a wire its conductivity */
+#define LD_TYPE_WIRE_CONDUCTIVITY 5
+
+/* Bound, S/m, on the change that rounding makes to a conductivity shown to
+ * three decimals, the fewest an editor's conductivity field shows */
+#define CONDUCTIVITY_FIELD_ROUNDING 6.0e-4
+
 /* A wire's radius field: its radius and the expression text typing it, ""
  * for a typed number */
 typedef struct
@@ -563,65 +570,95 @@ geometry_row_insert_missing( GtkTreeIter *iter, const gchar *name )
 
 /*------------------------------------------------------------------------*/
 
-/* Set_Wire_Conductivity()
+/**
+ * wire_conductivity_row_seek() - find the command card loading a wire's tag
+ * with a conductivity
+ * @store: the command card list
+ * @iter: set to the row found
+ * @tag: the wire's tag number
  *
- * Sets the wire conductivity specified in a geometry editor
- * (wire, arc, helix) to a loading card (LD row) in commands treview
+ * A load of another type on the tag, eg a trap, gives it no conductivity.
+ *
+ * Return: TRUE when a row holds an LD card of the conductivity load type
+ * naming @tag
+ */
+  static gboolean
+wire_conductivity_row_seek( GtkListStore *store, GtkTreeIter *iter, int tag )
+{
+  gboolean found = FALSE;
+  gboolean more;
+  gint type, row_tag;
+
+  more = gtk_tree_model_get_iter_first( GTK_TREE_MODEL(store), iter ) &&
+    card_row_seek( store, iter, "LD" );
+  while( more && !found )
+  {
+    gtk_tree_model_get( GTK_TREE_MODEL(store), iter,
+        CMND_COL_I1, &type, CMND_COL_I2, &row_tag, -1 );
+    found = (type == LD_TYPE_WIRE_CONDUCTIVITY) && (row_tag == tag);
+    if( !found )
+      more = gtk_tree_model_iter_next( GTK_TREE_MODEL(store), iter ) &&
+        card_row_seek( store, iter, "LD" );
+    else
+    {
+      /* The iterator stays on the tag's conductivity load */
+    }
+  }
+
+  return( found );
+
+} /* wire_conductivity_row_seek() */
+
+/*------------------------------------------------------------------------*/
+
+/**
+ * Set_Wire_Conductivity() - store the conductivity a wire, arc or helix
+ * editor gives its wire in the command card loading the wire's tag with one
+ * @store: the command card list
+ * @tag: the wire's tag number
+ * @s: the conductivity, S/m
+ *
+ * A tag holding no conductivity load gains one ahead of the closing card.  A
+ * load already holding @s keeps the expression giving it, since an editor
+ * also writes the conductivity it read once its wire takes another tag.
  */
 
   static void
-Set_Wire_Conductivity( int tag, double s, GtkListStore *store )
+Set_Wire_Conductivity( GtkListStore *store, int tag, double s )
 {
-  int idx, nchld;
-  GtkTreeIter iter_ld;
-  gchar *str;
+  GtkTreeIter iter_ld, closing;
+  gchar held_expr[1][EXPR_FIELD_LEN];
+  gdouble held;
 
-  /* Find num of rows and first iter, abort if tree empty */
-  nchld = gtk_tree_model_iter_n_children(
-      GTK_TREE_MODEL(store), NULL);
-  if(!gtk_tree_model_get_iter_first(GTK_TREE_MODEL(store), &iter_ld))
-    return;
-
-  /* Look for an LD card with tag number = tag */
-  for( idx = 0; idx < nchld; )
+  if( wire_conductivity_row_seek( store, &iter_ld, tag ) )
   {
     gtk_tree_model_get( GTK_TREE_MODEL(store),
-        &iter_ld, GEOM_COL_NAME, &str, -1 );
+        &iter_ld, CMND_COL_F1, &held, -1 );
+    expr_edit_read_exprs( store, &iter_ld, CMND_COL_EF1, held_expr, 1 );
 
-    if( strcmp(str, "LD") == 0 )
+    /* A save writes a field's expression ahead of its number, so another
+     * conductivity replaces both */
+    if( expr_edit_field_protected( held_expr[0] ) &&
+        dl_feq_eps( held, s, CONDUCTIVITY_FIELD_ROUNDING ) )
     {
-      g_free( str );
-      gint tag_val;
-      gtk_tree_model_get( GTK_TREE_MODEL(store),
-          &iter_ld, GEOM_COL_I2, &tag_val, -1 );
-      if( tag_val == tag )
-        break;
+      /* The expression already gives the wire this conductivity */
     }
-    else g_free( str );
-
-    idx++;
-    if( !gtk_tree_model_iter_next(
-          GTK_TREE_MODEL(store), &iter_ld) )
-      break;
-
-  } /* for( idx = 0; idx < nchld; idx++ ) */
-
-  /* If not found LD card with tagnum = tag, insert new */
-  if( idx >= nchld )
-  {
-    gtk_tree_model_iter_nth_child(
-        GTK_TREE_MODEL(store), &iter_ld, NULL, nchld-1 );
-    gtk_list_store_insert_before( store, &iter_ld, &iter_ld );
-    gtk_list_store_set(
-        store, &iter_ld, CMND_COL_NAME, "LD", -1 );
-
-    Zero_Store(store, &iter_ld, CMND_NUM_COLS, CMND_COL_I1, -1);
+    else
+      gtk_list_store_set( store, &iter_ld,
+          CMND_COL_F1, s, CMND_COL_EF1, "", -1 );
   }
-
-  /* Set LD card parameters */
-  gtk_list_store_set( store, &iter_ld, CMND_COL_I1, 5, -1 );
-  gtk_list_store_set( store, &iter_ld, CMND_COL_I2, tag, -1 );
-  gtk_list_store_set( store, &iter_ld, CMND_COL_F1, s, -1 );
+  else
+  {
+    /* An empty list gains the closing card the new load stands ahead of */
+    Insert_EN_Card( store, &closing );
+    gtk_tree_model_iter_nth_child( GTK_TREE_MODEL(store), &closing, NULL,
+        gtk_tree_model_iter_n_children( GTK_TREE_MODEL(store), NULL ) - 1 );
+    gtk_list_store_insert_before( store, &iter_ld, &closing );
+    Zero_Store( store, &iter_ld, CMND_NUM_COLS, CMND_COL_I1, -1 );
+    gtk_list_store_set( store, &iter_ld, CMND_COL_NAME, "LD",
+        CMND_COL_I1, LD_TYPE_WIRE_CONDUCTIVITY, CMND_COL_I2, tag,
+        CMND_COL_F1, s, -1 );
+  }
 
   /* Scroll tree view to bottom */
   gtk_adjustment_set_value( geom_adjustment,
@@ -644,27 +681,13 @@ Get_Wire_Conductivity( GtkListStore *store, int tag )
 {
   GtkTreeIter iter_ld;
   gdouble s = 0.0;
-  gboolean found = FALSE;
-  gboolean more;
 
-  /* Look for the LD card of loading type 5, wire conductivity,
-   * whose tag number = tag */
-  more = gtk_tree_model_get_iter_first( GTK_TREE_MODEL(store), &iter_ld );
-  while( more && !found )
+  if( wire_conductivity_row_seek( store, &iter_ld, tag ) )
+    gtk_tree_model_get( GTK_TREE_MODEL(store),
+        &iter_ld, CMND_COL_F1, &s, -1 );
+  else
   {
-    gchar *name;
-    gint type, tag_val;
-
-    gtk_tree_model_get( GTK_TREE_MODEL(store), &iter_ld, CMND_COL_NAME, &name,
-        CMND_COL_I1, &type, CMND_COL_I2, &tag_val, -1 );
-    found = (g_strcmp0( name, "LD" ) == 0) && (type == 5) && (tag_val == tag);
-    g_free( name );
-
-    if( found )
-      gtk_tree_model_get( GTK_TREE_MODEL(store),
-          &iter_ld, CMND_COL_F1, &s, -1 );
-    else
-      more = gtk_tree_model_iter_next( GTK_TREE_MODEL(store), &iter_ld );
+    /* No load gives the wire's tag a conductivity */
   }
 
   return( s );
@@ -875,7 +898,7 @@ Wire_Editor( int action )
 
     /* Set wire conductivity (loading card) */
     if( load_wire )
-      Set_Wire_Conductivity( iv[SPIN_COL_I1], s, cmnd_store );
+      Set_Wire_Conductivity( cmnd_store, iv[SPIN_COL_I1], s );
 
     /* An untapered wire keeps no GC row */
     if( !taper )
@@ -1873,7 +1896,7 @@ Arc_Editor( int action )
 
     /* Set wire conductivity (loading card) */
     if( load_wire )
-      Set_Wire_Conductivity( iv[SPIN_COL_I1], s, cmnd_store );
+      Set_Wire_Conductivity( cmnd_store, iv[SPIN_COL_I1], s );
 
     save_data = load_wire = FALSE;
   } /* Save on Apply, OK, or New with unapplied edits */
@@ -2156,7 +2179,7 @@ Helix_Editor( int action )
     }
 
     /* Set wire conductivity (loading card) */
-    if( load_wire ) Set_Wire_Conductivity( iv[SPIN_COL_I1], s, cmnd_store );
+    if( load_wire ) Set_Wire_Conductivity( cmnd_store, iv[SPIN_COL_I1], s );
 
     save_data = load_wire = FALSE;
   } /* Save on Apply, OK, or New with unapplied edits */

@@ -33,7 +33,7 @@ static gboolean command_row_insert_missing( GtkTreeIter *iter, const gchar *name
  * Inserts a default EN card if missing
  */
 
-  static void
+  void
 Insert_EN_Card( GtkListStore *store, GtkTreeIter *iter )
 {
   /* Insert default EN card if list is clear */

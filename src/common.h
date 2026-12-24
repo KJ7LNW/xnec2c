@@ -1855,6 +1855,7 @@ gboolean on_escape_key_press_event(GtkWidget *widget, GdkEventKey *event, gpoint
 gboolean Excitation_Command(int action);
 gboolean Frequency_Command(int action);
 gboolean Ground_Command(int action);
+void Insert_EN_Card(GtkListStore *store, GtkTreeIter *iter);
 void command_free_space_grounds_remove(void);
 void command_tags_rename(int old_tag, int new_tag);
 gboolean Ground2_Command(int action);
