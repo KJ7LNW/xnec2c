@@ -1166,9 +1166,11 @@ Save_Treeview_Data( GtkTreeView *tree_view, int ncols, FILE *nec2_fp )
 
     if( raw_data != NULL && raw_data[0] != '\0' )
     {
-      /* Raw row: emit the card's mnemonic, then its raw text verbatim */
+      /* Raw row: emit the card's mnemonic, one space, then its raw text from
+       * its first non-blank character, since that text holds the blanks its
+       * card had after the mnemonic */
       gtk_tree_model_get( list_store, &iter, 0, &str_data, -1 );
-      fprintf(nec2_fp, "%s %s\n", str_data, raw_data);
+      fprintf(nec2_fp, "%s %s\n", str_data, g_strchug(raw_data));
       g_free(str_data);
       g_free(raw_data);
       valid = gtk_tree_model_iter_next(list_store, &iter);
