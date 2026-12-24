@@ -31,27 +31,31 @@ typedef struct
 	char *suffix;
 	char *debug_name;
 	void (*save_fn)(char *);
+
+	/* Names why save_fn refuses to write now, NULL for a file it always
+	 * writes */
+	const char *(*refusal)(void);
 } optimizer_save_entry_t;
 
 static optimizer_save_entry_t save_entries[] =
 {
 	{ &rc_config.opt_write_csv, &rc_config.filename_csv,
-	  ".csv", NULL, Save_FreqPlots_CSV },
+	  ".csv", NULL, Save_FreqPlots_CSV, freqplots_data_save_refusal },
 	{ &rc_config.opt_write_s1p, &rc_config.filename_s1p,
-	  ".s1p", NULL, Save_FreqPlots_S1P },
+	  ".s1p", NULL, Save_FreqPlots_S1P, touchstone_save_refusal },
 	{ &rc_config.opt_write_s2p_max_gain, &rc_config.filename_s2p_max_gain,
-	  "-maxgain.s2p", NULL, Save_FreqPlots_S2P_Max_Gain },
+	  "-maxgain.s2p", NULL, Save_FreqPlots_S2P_Max_Gain, touchstone_save_refusal },
 	{ &rc_config.opt_write_s2p_viewer_gain, &rc_config.filename_s2p_viewer_gain,
-	  "-viewergain.s2p", NULL, Save_FreqPlots_S2P_Viewer_Gain },
+	  "-viewergain.s2p", NULL, Save_FreqPlots_S2P_Viewer_Gain, touchstone_save_refusal },
 	{ &rc_config.opt_write_rdpat, &rc_config.filename_rdpat,
-	  "-radpattern.csv", "rdpat", Save_RadPattern_CSV },
+	  "-radpattern.csv", "rdpat", Save_RadPattern_CSV, NULL },
 	{ &rc_config.opt_write_currents, &rc_config.filename_currents,
-	  "-currents.csv", "currents", Save_Currents_CSV },
+	  "-currents.csv", "currents", Save_Currents_CSV, currents_save_refusal },
 	{ &rc_config.opt_write_gnuplot_structure, &rc_config.filename_gnuplot_structure,
-	  "-structure.gplot", "gnuplot structure", Save_Struct_Gnuplot_Data },
+	  "-structure.gplot", "gnuplot structure", Save_Struct_Gnuplot_Data, NULL },
 	{ &rc_config.opt_write_patch_currents, &rc_config.filename_patch_currents,
-	  "-patch-currents.csv", "patch currents", Save_Patch_Currents_CSV },
-	{ NULL, NULL, NULL, NULL, NULL }
+	  "-patch-currents.csv", "patch currents", Save_Patch_Currents_CSV, patch_currents_save_refusal },
+	{ NULL, NULL, NULL, NULL, NULL, NULL }
 };
 
 static gboolean optimize_launch_pending(void);
@@ -80,6 +84,26 @@ int opt_have_files_to_save(void)
 	return 0;
 }
 
+/**
+ * optimizer_file_save - write one optimizer output file unless its save refuses
+ * @entry: the file's row in save_entries[]
+ * @filename: path to write
+ *
+ * The write runs unattended, so a refused file logs its reason and is skipped.
+ * The save itself answers a refusal with a dialog or a program error report.
+ * The caller holds freq_data_lock from the refusal through the write.
+ */
+static void
+optimizer_file_save(const optimizer_save_entry_t *entry, char *filename)
+{
+	const char *refusal = (entry->refusal != NULL) ? entry->refusal() : NULL;
+
+	if (refusal != NULL)
+		pr_warn("%s: %s\n", filename, refusal);
+	else
+		entry->save_fn(filename);
+}
+
 /* Writes out frequency-dependent
  * data for the external Optimizer */
 void
@@ -92,14 +116,14 @@ _Write_Optimizer_Data(void)
 	{
 		// Menu checkbox path: auto-generate filename from input_file
 		if (e->opt_flag && *e->opt_flag)
-			e->save_fn(str_append(filename, rc_config.input_file, e->suffix, n));
+			optimizer_file_save(e, str_append(filename, rc_config.input_file, e->suffix, n));
 
 		// CLI path: use user-specified filename
 		if (e->filename && *e->filename)
 		{
 			if (e->debug_name)
 				pr_debug("saving %s: %s\n", e->debug_name, *e->filename);
-			e->save_fn(*e->filename);
+			optimizer_file_save(e, *e->filename);
 		}
 	}
 } // Write_Optimizer_Data()

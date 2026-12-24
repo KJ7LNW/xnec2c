@@ -24,11 +24,12 @@
 #include "anim/near_field_anim.h"
 #include "touchstone.h"
 
-/* Name why each data save cannot run, for its disabled menu item's tooltip
- * and the save's refusal */
+/* Name why each data save cannot run, for its disabled menu item's tooltip,
+ * the save's refusal and the optimizer output writer's skipped file */
 static const char *const save_sweep_incomplete_reason = N_("Cannot save: the frequency sweep is incomplete");
 static const char *const save_no_impedance_reason =
 	N_("Cannot save: S-parameters need a feedpoint impedance, which this excitation does not provide");
+static const char *const save_no_patch_reason = N_("No surface patches in this model.");
 
 /*-----------------------------------------------------------------------*/
 
@@ -73,6 +74,20 @@ const char *
 currents_save_refusal(void)
 {
 	return CRNT_FSTEP_AVAILABLE(calc_data.freq_step) ? NULL : _(save_sweep_incomplete_reason);
+}
+
+/**
+ * patch_currents_save_refusal() - Name why the current frequency step's patch currents cannot be saved
+ *
+ * Return: the translated reason, NULL while the step holds current data and
+ * the model holds a surface patch
+ */
+const char *
+patch_currents_save_refusal(void)
+{
+	const char *refusal = currents_save_refusal();
+
+	return (refusal == NULL && data.m == 0) ? _(save_no_patch_reason) : refusal;
 }
 
 /*-----------------------------------------------------------------------*/
@@ -682,29 +697,21 @@ void Save_Currents_CSV(char *filename)
 
 /* Save_Patch_Currents_CSV()
  *
- * Saves surface patch current data to a CSV file
+ * Saves surface patch current data to a CSV file.  The caller asks
+ * patch_currents_save_refusal() first.
  */
 void Save_Patch_Currents_CSV(char *filename)
 {
 	FILE *fp = NULL;
 
-	int fstep = calc_data.freq_step;
-	if( !CRNT_FSTEP_AVAILABLE(fstep) )
+	const char *refusal = patch_currents_save_refusal();
+	if (refusal != NULL)
 	{
-		Notice(GTK_BUTTONS_OK, _("Save Patch Currents to CSV"),
-			_("You must enable current data by clicking \"Currents\" or \"Charges\" "
-			"in the main xnec2c window."));
+		BUG("%s: patch currents save called while refused: %s\n", filename, refusal);
 		return;
 	}
 
-	crnt_t *cf = &crnt_fstep[fstep];
-
-	if (data.m == 0)
-	{
-		Notice(GTK_BUTTONS_OK, _("Save Patch Currents to CSV"),
-			_("No surface patches in this model."));
-		return;
-	}
+	crnt_t *cf = &crnt_fstep[calc_data.freq_step];
 
 	if (!Open_File(&fp, filename, "w"))
 		return;

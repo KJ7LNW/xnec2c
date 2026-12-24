@@ -1963,6 +1963,7 @@ void Save_FreqPlots_Gnuplot_Data(char *filename);
 const char *freqplots_data_save_refusal(void);
 const char *touchstone_save_refusal(void);
 const char *currents_save_refusal(void);
+const char *patch_currents_save_refusal(void);
 void Save_RadPattern_Gnuplot_Data(char *filename);
 void Save_RadPattern_CSV(char *filename);
 void Save_Struct_Gnuplot_Data(char *filename);
