@@ -1671,6 +1671,7 @@ void on_wire_pcl_spinbutton_value_changed(GtkSpinButton *spinbutton, gpointer us
 void on_wire_data_spinbutton_value_changed(GtkSpinButton *spinbutton, gpointer user_data);
 void on_wire_tagnum_spinbutton_value_changed(GtkSpinButton *spinbutton, gpointer user_data);
 void on_wire_len_spinbutton_value_changed(GtkSpinButton *spinbutton, gpointer user_data);
+void on_wire_dia_spinbutton_value_changed(GtkSpinButton *spinbutton, gpointer user_data);
 void on_wire_taper_checkbutton_toggled(GtkToggleButton *togglebutton, gpointer user_data);
 void on_wire_rlen_spinbutton_value_changed(GtkSpinButton *spinbutton, gpointer user_data);
 void on_wire_rdia_spinbutton_value_changed(GtkSpinButton *spinbutton, gpointer user_data);

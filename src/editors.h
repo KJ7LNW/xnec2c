@@ -56,6 +56,7 @@ enum EDITOR_FUNC
   WIRE_EDITOR_DIAN,
   WIRE_EDITOR_RDIA,
   WIRE_EDITOR_TAPR,
+  WIRE_EDITOR_DIA,
 
   /* Helix editor function actions */
   HELIX_EDITOR_NTURN,

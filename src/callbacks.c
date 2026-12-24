@@ -2389,6 +2389,22 @@ on_wire_len_spinbutton_value_changed(
 }
 
 
+/**
+ * on_wire_dia_spinbutton_value_changed - take a diameter typed in the wire
+ * editor
+ * @spinbutton: the diameter field
+ * @user_data:  unused, part of the GTK signal signature
+ */
+  void
+on_wire_dia_spinbutton_value_changed(
+    GtkSpinButton   *spinbutton,
+    gpointer         user_data)
+{
+  gtk_spin_button_update( spinbutton );
+  Wire_Editor( WIRE_EDITOR_DIA );
+}
+
+
   void
 on_wire_taper_checkbutton_toggled(
     GtkToggleButton *togglebutton,

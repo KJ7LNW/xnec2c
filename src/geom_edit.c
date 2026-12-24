@@ -1080,6 +1080,18 @@ Wire_Editor( int action )
       save_data = TRUE;
       break;
 
+    case WIRE_EDITOR_DIA: /* Diameter typed */
+      /* A wire is tapered exactly when it holds no radius */
+      taper = (fv[WIRE_DIA] == 0.0);
+      if( taper )
+      {
+        /* Unchecking the taper box restores the radius typed over */
+      }
+      else
+        untapered = wire_radius_make( fv[WIRE_DIA], gw.f[WIRE_DIA] );
+      save_data = TRUE;
+      break;
+
     case EDITOR_CANCEL: /* Cancel wire editor */
       /* Remove cards */
       Remove_Row( geom_store, &iter_gw );
